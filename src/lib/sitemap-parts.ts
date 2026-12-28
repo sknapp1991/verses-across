@@ -1,7 +1,8 @@
 /**
  * The sitemap, in parts (docs/seo-plan.md plan #11 / 1.7): /sitemap.xml is an index (src/app/sitemap.xml/route.ts)
  * of /sitemap/<id>.xml files (src/app/sitemap/[part]/route.ts; plain route handlers, not the sitemap.ts convention, which claims /sitemap.xml): "pages" (home, the directory, About and the other pages),
- * "articles", "themes", "lab" (the public Study lab), and one per tradition (shelf, on Library Across) holding its works' and books' own pages
+ * "articles", "themes", "lab" (the public Study lab), and one per tradition (shelf, on Library Across) holding the tradition's own page
+ * (/traditions/<id>, Verses Across), its works' and books' own pages
  * (/read/bible, /read/bible/jhn: src/lib/landing.ts) and its chapters. Search Console then shows
  * indexed counts per part (which traditions Google reads), and the 50,000-addresses-per-file limit is far off.
  *
@@ -24,6 +25,7 @@ import { POP_PAGES, popIndexable, popPagePath } from "./pop-pages";
 import { stubTarget } from "./stub-chapters";
 import { DOORWAYS, doorwayPath } from "./restricted-doorways";
 import { isTraditionDoorway, START_HERE_PATH } from "./tradition-doorways";
+import { hubIds, hubPath } from "./tradition-hubs";
 
 export type SitemapEntry = { url: string; lastModified?: string; priority?: number };
 export type SitemapPart = { id: string; entries: SitemapEntry[] };
@@ -105,6 +107,8 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
   // The works' and books' own pages (src/lib/landing.ts), then the chapters, by the tradition (shelf) each book is first
   // shelved under (a work's page: its first book's).
   const byTradition = new Map<string, SitemapEntry[]>();
+  // each tradition's own page first (/traditions/<id>, tradition-hubs.ts; Verses Across only)
+  for (const id of hubIds(side)) byTradition.set(id, [{ url: `${origin}${hubPath(id)}`, priority: 0.8 }]);
   for (const w of catalog.works.filter((w) => sideOfWork(w.id) === side)) {
     const books = booksOfWork(w.id);
     const work = workLandingPath(w.id);

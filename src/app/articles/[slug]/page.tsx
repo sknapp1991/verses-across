@@ -6,11 +6,20 @@ import index from "../../../../public/articles/index.json";
 import { shelfCopy, shortDescription, type Article, type ArticleSummary } from "@/lib/articles";
 import { FEED_PATH, FEED_TITLE } from "@/lib/article-feed";
 import { ArticleReader } from "@/components/article-reader";
+import { TRADITION_DOORWAYS } from "@/lib/tradition-doorways";
+import { hasHub, hubPath } from "@/lib/tradition-hubs";
+import { TRADITION_PAGES } from "@/lib/traditions";
 
 const ARTICLES = index as ArticleSummary[];
 /** The article's share picture, made at build time (scripts/build-article-og.tsx). */
 const ogImage = (slug: string) => `/og/articles/${slug}.png`;
 type Props = { params: Promise<{ slug: string }> };
+
+/** A doorway article's tradition page (/traditions/<id>), linked at its end; Kabbalah's is Judaism's. */
+function traditionOf(slug: string): { href: string; name: string } | undefined {
+  const door = TRADITION_DOORWAYS.find((d) => d.slug === slug);
+  return door && hasHub(door.id) ? { href: hubPath(door.id), name: TRADITION_PAGES[door.id].name } : undefined;
+}
 
 /** Published articles and those in review (unlisted, noindex previews). Drafts are never built. */
 export function generateStaticParams() {
@@ -74,7 +83,7 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <script dangerouslySetInnerHTML={{ __html: depthScript }} />
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
-      <ArticleReader article={article} library={library} />
+      <ArticleReader article={article} library={library} tradition={traditionOf(meta.slug)} />
     </>
   );
 }

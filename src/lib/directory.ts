@@ -13,6 +13,7 @@ import { booksOfWork, catalog, serverReadHref } from "./catalog";
 import { hasLayers, layerGroups, layerLabel, type Layer } from "./library-layers";
 import { LIBRARY_SHELVES, SITE_SIDE, type Side } from "./site";
 import { bookLandingPath } from "./landing";
+import { hasHub, hubPath } from "./tradition-hubs";
 import type { Collection, Religion } from "./schema";
 
 /** The directory's address on each site. */
@@ -40,6 +41,9 @@ export const bookDirectoryHref = (work: string, book: string) => `${DIRECTORY_PA
 /** A tradition's (or a shelf's) place in the directory. */
 export const directoryHref = (religionId?: string, collectionId?: string) =>
   `${DIRECTORY_PATH}${religionId ? `#${collectionId ? shelfAnchor(religionId, collectionId) : traditionAnchor(religionId)}` : ""}`;
+
+/** Where a link to a tradition goes: its own page (/traditions/<id>, tradition-hubs.ts), or (none) its place here. */
+export const traditionPageHref = (religionId: string) => (hasHub(religionId) ? hubPath(religionId) : directoryHref(religionId));
 
 /** The readable books of a shelf (no "coming soon"), each linked to its page (else its first chapter; no ?v=). */
 function shelfBooks(c: Collection): DirBook[] {

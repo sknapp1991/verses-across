@@ -7,7 +7,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { serverReadHref, versionsForWork, type BookEntry } from "@/lib/catalog";
-import { directoryHref, DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
+import { directoryHref, DIRECTORY_NAME, DIRECTORY_PATH, traditionPageHref } from "@/lib/directory";
 import { getLanguage } from "@/lib/languages";
 import {
   chapterCount,
@@ -238,7 +238,7 @@ export async function LandingPage({ l }: { l: Page }) {
             {shelf && (
               <>
                 {" › "}
-                <Link href={directoryHref(shelf.religion.id)} className={CRUMB}>
+                <Link href={traditionPageHref(shelf.religion.id)} prefetch={false} className={CRUMB}>
                   {shelf.religion.name}
                 </Link>
                 {/* the shelf too, unless a work's books fill several (the Bible: Old and New Testament…) */}

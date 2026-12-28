@@ -25,6 +25,8 @@
  * Library Across has no Articles or Study lab: its Themes stays a row in More, and no Go deeper strip shows.
  */
 import Link from "next/link";
+import { hasHub, hubPath } from "@/lib/tradition-hubs";
+import { START_HERE_PATH } from "@/lib/tradition-doorways";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { FROM_HOME, HOME_RETURN } from "./page-chrome";
 import { DEFAULT_VERSIONS, catalog, chapterTitle, findBook, readHref, serverReadHref, type BookRef } from "@/lib/catalog";
@@ -338,6 +340,27 @@ function ExploreRow() {
           );
         })}
       </div>
+      {/* each tile's tradition in brief, its own page (/traditions/<id>: overview, timeline, every text; tradition-hubs.ts),
+          and the list of all of them: soft chips in the tradition's colour, under the row (the owner's yes, Dec 28) */}
+      <ul aria-label="Traditions in brief" className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+        <li aria-hidden="true" className="text-muted">
+          In brief:
+        </li>
+        {tiles
+          .filter((t) => hasHub(t.trad))
+          .map((t) => (
+            <li key={t.trad} data-trad={t.trad}>
+              <Link href={hubPath(t.trad)} prefetch={false} className="tc-tint inline-flex min-h-11 items-center rounded-full px-3.5 font-medium text-ink hover:underline">
+                {t.name}
+              </Link>
+            </li>
+          ))}
+        <li>
+          <Link href={START_HERE_PATH} prefetch={false} className="inline-flex min-h-11 items-center px-2 text-muted underline-offset-2 hover:text-ink hover:underline">
+            All traditions →
+          </Link>
+        </li>
+      </ul>
     </section>
   );
 }

@@ -60,7 +60,7 @@ import { SimilarBooks } from "./similar-books";
 import { ColoursNewsAtChapterEnd } from "./colours-news";
 import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
-import { directoryHref } from "@/lib/directory";
+import { directoryHref, traditionPageHref } from "@/lib/directory";
 import { StudyPathBar } from "./study-path-bar";
 import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
@@ -933,9 +933,10 @@ function ChapterHeader({
             {book.religion.name} · {book.collection.name}
           </p>
         ) : (
-          // Where the book sits, as real links into the "All scriptures" page (docs/seo-plan.md: crawlable breadcrumbs)
+          // Where the book sits, as real links (docs/seo-plan.md: crawlable breadcrumbs): the tradition's own page
+          // (/traditions/<id>, src/lib/tradition-hubs.ts; else its place in "All scriptures"), the shelf in "All scriptures"
           <nav aria-label="Breadcrumb" className="truncate text-xs font-medium uppercase tracking-wider text-faint pland:hidden">
-            <Link href={directoryHref(book.religion.id)} className="hover:text-muted hover:underline">
+            <Link href={traditionPageHref(book.religion.id)} prefetch={false} className="hover:text-muted hover:underline">
               {book.religion.name}
             </Link>
             {" · "}

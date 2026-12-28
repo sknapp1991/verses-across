@@ -8,8 +8,12 @@ import { TraditionDoorwayGrid } from "@/components/tradition-doorways";
 import { START_HERE_PATH, START_HERE_TITLE, TRADITION_DOORWAYS } from "@/lib/tradition-doorways";
 import index from "../../../public/articles/index.json";
 import type { ArticleSummary } from "@/lib/articles";
+import { hubIds, hubPath } from "@/lib/tradition-hubs";
+import { TRADITION_PAGES } from "@/lib/traditions";
 
 const PUBLISHED = (index as ArticleSummary[]).filter((a) => a.status === "published");
+/** The traditions with a page of their own (src/lib/tradition-hubs.ts), by name, in the library menu's order. */
+const HUBS = hubIds("scriptures").map((id) => ({ id, name: TRADITION_PAGES[id].name }));
 
 export const metadata: Metadata = pageMetadata({
   title: START_HERE_TITLE,
@@ -33,6 +37,7 @@ export default function TraditionsPage() {
       "@type": "ItemList",
       itemListElement: list.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `${SITE_ORIGIN}/articles/${t.slug}` })),
     },
+    hasPart: HUBS.map((h) => ({ "@type": "CollectionPage", name: h.name, url: `${SITE_ORIGIN}${hubPath(h.id)}` })),
   };
   return (
     <main className="h-app overflow-y-auto overflow-x-hidden bg-paper text-muted">
@@ -50,6 +55,22 @@ export default function TraditionsPage() {
           </p>
         </header>
         <TraditionDoorwayGrid articles={PUBLISHED} detail />
+        {/* each tradition's own page (/traditions/<id>, src/app/traditions/[id]): its overview, timeline, key passages and every text */}
+        <section aria-labelledby="in-brief-h" className="space-y-3 pt-2">
+          <h2 id="in-brief-h" className="font-serif text-xl font-semibold text-ink">
+            Each tradition in brief
+          </h2>
+          <p className="max-w-3xl text-sm">Beliefs, history, key passages and every text of the tradition on this site, on one page.</p>
+          <ul className="flex flex-wrap gap-2">
+            {HUBS.map((h) => (
+              <li key={h.id} data-trad={h.id}>
+                <Link href={hubPath(h.id)} prefetch={false} className="tc-tint inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-ink hover:underline">
+                  {h.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <p className="border-t border-line pt-4 text-sm">
           Also: <Link href="/articles" className="underline underline-offset-2 hover:text-ink">all articles</Link> ·{" "}
           <Link href="/scriptures" className="underline underline-offset-2 hover:text-ink">all scriptures</Link>

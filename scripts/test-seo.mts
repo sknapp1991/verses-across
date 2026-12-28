@@ -21,11 +21,16 @@ import type { ArticleSummary } from "../src/lib/articles";
 import { bookLandingPath, landingCrumbs, landingDescription, landingIntro, landingPaths, landingTitle, resolveLanding, shelvesOf, versionBookCounts, versionsWithBook, workLandingPath } from "../src/lib/landing";
 import { chapterThemes, relatedThemes, themeMetaDescription, themeQueryTitle, themeSearchTitle, themeShape, themeSpeakers, themesUnder, themeTopic, type ThemeShape } from "../src/lib/theme-titles";
 import type { Theme, ThemeSummary } from "../src/lib/themes";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
 import { POP_PAGES, popIndexable } from "../src/lib/pop-pages";
 import { stubTarget } from "../src/lib/stub-chapters";
 import { DOORWAYS, doorwayPath } from "../src/lib/restricted-doorways";
+import { hasHub, hubIds, hubPath, traditionWorkIds } from "../src/lib/tradition-hubs";
+import { hubArticles, hubDescription, hubImage, hubJsonLd, hubMetadata, hubStudyPaths, hubTitle, hubWorks } from "../src/lib/tradition-hub-data";
+import { TRADITION_PAGE_IDS } from "../src/lib/tradition-ids";
+import { TRADITION_PAGES } from "../src/lib/traditions";
+import { traditionPageHref } from "../src/lib/directory";
 
 let failed = 0;
 let passed = 0;
@@ -62,6 +67,8 @@ function oldSitemap(side: Side): string[] {
   if (side === "scriptures") urls.push(`${SITE}/study-lab`, ...PUBLIC_LAB_PAGES.map((p) => `${SITE}${p.href}`), ...POP_PAGES.filter(popIndexable).map((p) => `${SITE}/pop-culture-bible/${p.item.id}`));
   // the doorway pages for texts their communities keep private (restricted-doorways.ts), Verses Across only
   if (side === "scriptures") urls.push(...DOORWAYS.map((d) => `${SITE}${doorwayPath(d.id)}`));
+  // (Dec 28) each tradition's own page, /traditions/<id> (tradition-hubs.ts), Verses Across only
+  if (side === "scriptures") urls.push(...hubIds(side).map((id) => `${SITE}/traditions/${id}`));
   return urls;
 }
 
@@ -207,11 +214,13 @@ for (const side of ["scriptures", "library"] as Side[]) {
     (chapterJsonLd(w, b, c)!["@graph"][0] as { itemListElement: { item: string }[] }).itemListElement.map((x) => x.item);
   const j1 = crumbs("bible", "jhn", "1");
   check("John 1 crumbs distinct", new Set(j1).size, j1.length);
-  check("John 1 crumbs: site › Holy Bible › John › John 1", j1, [`${SITE}/`, `${SITE}/read/bible`, `${SITE}/read/bible/jhn`, `${SITE}/read/bible/jhn/1`]);
+  // (Dec 28) the tradition's own page after the site
+  check("John 1 crumbs: site › Christianity › Holy Bible › John › John 1", j1, [`${SITE}/`, `${SITE}/traditions/christianity`, `${SITE}/read/bible`, `${SITE}/read/bible/jhn`, `${SITE}/read/bible/jhn/1`]);
   const t1 = crumbs("tao-te-ching", "ttc", "1");
   check("Tao Te Ching 1 crumbs distinct", new Set(t1).size, t1.length);
-  check("Tao Te Ching 1 crumbs: site › its page › chapter (one book: one page)", t1, [`${SITE}/`, `${SITE}/read/tao-te-ching`, `${SITE}/read/tao-te-ching/ttc/1`]);
-  check("Thomas 1 crumbs: site › chapter (the work is that chapter)", crumbs("thomas", "gth", "1"), [`${SITE}/`, `${SITE}/read/thomas/gth/1`]);
+  check("Tao Te Ching 1 crumbs: site › Taoism › its page › chapter (one book: one page)", t1, [`${SITE}/`, `${SITE}/traditions/taoism`, `${SITE}/read/tao-te-ching`, `${SITE}/read/tao-te-ching/ttc/1`]);
+  check("Thomas 1 crumbs: site › Christianity › chapter (the work is that chapter)", crumbs("thomas", "gth", "1"), [`${SITE}/`, `${SITE}/traditions/christianity`, `${SITE}/read/thomas/gth/1`]);
+  check("Tanakh Genesis 1 crumbs go through Judaism", crumbs("tanakh", "gen", "1")[1], `${SITE}/traditions/judaism`);
 }
 
 
@@ -293,7 +302,8 @@ for (const side of ["scriptures", "library"] as Side[]) {
   check("an index without the work: every version, unknown", versionsWithBook("bible", "gen", { texts: {} }).known, false);
   const counts = versionBookCounts("bible", booksOfWork("bible").filter((b) => ["gen", "jhn"].includes(b.id)), offline);
   check("books per version", [counts?.kjv, counts?.tisch, counts?.web], [2, 1, 0]);
-  check("landingCrumbs for the Bible's page", landingCrumbs({ work: "bible" }, "Verses Across", SITE).map((c) => c.item), [`${SITE}/`, `${SITE}/read/bible`]);
+  check("landingCrumbs for the Bible's page", landingCrumbs({ work: "bible" }, "Verses Across", SITE).map((c) => c.item), [`${SITE}/`, `${SITE}/traditions/christianity`, `${SITE}/read/bible`]);
+  check("landingCrumbs for a Library Across book: no tradition page", landingCrumbs({ work: "psychological-origin-of-religion" }, "Library Across", SITE).map((c) => c.item).some((u) => u.includes("/traditions/")), false);
 }
 
 /* ---- theme pages (src/lib/theme-titles.ts) ---- */
@@ -380,6 +390,115 @@ for (const side of ["scriptures", "library"] as Side[]) {
   const sideIds = new Set(scripture.map((t) => t.id));
   const someChapter = Object.keys(real).find((r) => r.startsWith("bible/"))!.replace(/:[^:]*$/, "");
   check(`${someChapter} has themes (real refs)`, chapterThemes(real, someChapter, sideIds, scripture.map((t) => t.id)).length > 0, true);
+}
+
+
+/* ---- tradition hubs, /traditions/<id> (src/lib/tradition-hubs.ts, tradition-hub-data.ts; Dec 28) ---- */
+{
+  const ids = hubIds("scriptures");
+  const hubTradIds = TRADITION_PAGE_IDS.filter((id) => traditionWorkIds(id).some((w) => sideOfWork(w) === "scriptures"));
+  check("hubs: every tradition page with a text on Verses Across", ids, hubTradIds);
+  check("hubs: none on Library Across", hubIds("library"), []);
+  check("hubs: Psychology (Library Across's books) has none", hasHub("psychology", "scriptures"), false);
+  check("hubs: unknown or upper-case id has none", [hasHub("nope", "scriptures"), hasHub("CHRISTIANITY", "scriptures"), hasHub("", "scriptures")], [false, false, false]);
+  check("hubs: at least 20", ids.length >= 20, true);
+  check("hubs: every one has its page data", ids.filter((id) => !TRADITION_PAGES[id]?.name || !TRADITION_PAGES[id]?.tagline), []);
+  check("hub address", hubPath("sikhism"), "/traditions/sikhism");
+  check("a tradition link goes to its hub", traditionPageHref("christianity"), "/traditions/christianity");
+  check("a tradition with no hub keeps the directory link", traditionPageHref("psychology").startsWith("/scriptures#") || traditionPageHref("psychology").startsWith("/books#"), true);
+
+  // titles: unique among hubs and unlike every work's and book's page title
+  const titles = ids.map((id) => hubTitle(TRADITION_PAGES[id].name, id));
+  check("secular thought isn't called sacred", hubTitle("Philosophy", "secular").includes("sacred"), false);
+  check("hub titles unique", new Set(titles).size, titles.length);
+  check("hub titles name the tradition", ids.filter((id, i) => !titles[i].startsWith(TRADITION_PAGES[id].name)), []);
+  const landingTitles = new Set(landingPaths("scriptures").map((l) => { const r = resolveLanding(l.work, l.book, "scriptures"); return r && r.kind !== "redirect" ? landingTitle(r, catalog.versions.filter((v) => v.work === l.work)) : ""; }));
+  check("hub titles unlike any work/book page title", titles.filter((t) => landingTitles.has(t)), []);
+
+  const parts = sitemapParts("scriptures");
+  for (const id of ids) {
+    const page = TRADITION_PAGES[id];
+    const works = hubWorks(id, "scriptures");
+    const d = hubDescription(page.tagline, works, page.startHere.map((x) => x.work));
+    check(`${id}: has texts`, works.length > 0, true);
+    check(`${id}: description 50-160 chars`, d.length >= 50 && d.length <= 160 ? "ok" : `${d.length}: ${d}`, "ok");
+    check(`${id}: description names a text`, / Read .+, free\.$/.test(d) ? "ok" : d, "ok");
+    check(`${id}: title under 66 chars`, hubTitle(page.name, id).length <= 65 ? "ok" : hubTitle(page.name, id), "ok");
+    const meta = hubMetadata(page, "scriptures");
+    check(`${id}: metadata canonical, og:url and picture`, [meta.alternates?.canonical, (meta.openGraph as { url?: string })?.url, !!(meta.openGraph as { images?: unknown[] })?.images?.length], [`/traditions/${id}`, `/traditions/${id}`, true]);
+    check(`${id}: works link to their own pages (or their one chapter)`, works.filter((w) => w.href !== (workLandingPath(w.work) ?? `/read/${w.work}/${booksOfWork(w.work)[0].id}/1`)).map((w) => w.work), []);
+    check(`${id}: every work linked once`, new Set(works.map((w) => w.work)).size, works.length);
+    // in the sitemap: first in its tradition's part
+    const part = parts.find((p) => p.id === id);
+    check(`${id}: hub first in its sitemap part`, part?.entries[0]?.url, `${SITE}/traditions/${id}`);
+    // structured data
+    const ld = hubJsonLd({ id, name: page.name, description: d, works, siteName: "Verses Across", origin: SITE, listPath: "/traditions", listName: "Traditions" });
+    const crumbs = ld["@graph"][0] as { "@type": string; itemListElement: { position: number; item: string }[] };
+    const cp = ld["@graph"][1] as { "@type": string; "@id": string; url: string; mainEntity: { itemListElement: { position: number; item: { "@type": string; url: string } }[] } };
+    check(`${id}: JSON-LD shape`, [crumbs["@type"], crumbs.itemListElement.map((c) => c.position), crumbs.itemListElement[2].item, cp["@type"], cp["@id"], cp.url], ["BreadcrumbList", [1, 2, 3], `${SITE}/traditions/${id}`, "CollectionPage", `${SITE}/traditions/${id}`, `${SITE}/traditions/${id}`]);
+    check(`${id}: JSON-LD lists its texts as Books with full addresses`, cp.mainEntity.itemListElement.filter((x, i) => x.position !== i + 1 || x.item["@type"] !== "Book" || !x.item.url.startsWith(`${SITE}/read/`)).length + (cp.mainEntity.itemListElement.length === works.length ? 0 : 1), 0);
+    check(`${id}: JSON-LD round-trips`, JSON.parse(JSON.stringify(ld))["@context"], "https://schema.org");
+  }
+  check("no 'sacred' in any hub title (the Yezidi books are disputed; philosophy and myths aren't scripture)", ids.filter((id) => /sacred/i.test(hubTitle(TRADITION_PAGES[id].name, id))), []);
+  check("mythology shelves say myths", ["greco-roman", "european", "ancient-near-east"].every((id) => hubTitle("X", id).includes("myths")), true);
+  check("a long line is cut at a clause so a text fits", hubDescription(`${"word ".repeat(15)}one, two: ${"more ".repeat(20)}`.trim(), [{ work: "a", name: "Alpha", href: "/read/a", books: 1, chapters: 1 }]).endsWith("Read Alpha, free."), true);
+  // links to the hubs (rendered per request) are never prefetched
+  for (const f of ["src/components/reader.tsx", "src/app/page.tsx", "src/components/landing-page.tsx", "src/app/traditions/page.tsx", "src/components/directory-page.tsx", "src/components/article-reader.tsx", "src/components/home-page.tsx"]) {
+    const src = readFileSync(f, "utf8");
+    const links = [...src.matchAll(/<Link\s+href=\{(?:traditionPageHref|hubPath|tradition\.href)[^>]*>/g)].map((m) => m[0]);
+    check(`${f}: hub links found, all prefetch={false}`, links.length > 0 && links.every((l) => l.includes("prefetch={false}")), true);
+  }
+  // the app's Home shows the hubs (under Explore)
+  check("app Home links the hubs", /hubPath\(t\.trad\)/.test(readFileSync("src/components/home-page.tsx", "utf8")), true);
+  // "/": the plain Home is never hidden for good when the app fails to start
+  check("layout: 5 s fallback un-hides the plain Home", /setTimeout\(function\(\)\{if\(!D\.hasAttribute\("data-root-up"\)\)\{D\.removeAttribute\("data-root-js"\);D\.removeAttribute\("data-resume"\)\}\},5000\)/.test(readFileSync("src/app/layout.tsx", "utf8")), true);
+  check("root-home marks the app as up", /setAttribute\("data-root-up", ""\)/.test(readFileSync("src/components/root-home.tsx", "utf8")), true);
+  // descriptions: the one line, then texts while it fits
+  check("description adds texts that fit", hubDescription("A short line.", [{ work: "a", name: "Alpha", href: "/read/a", books: 1, chapters: 1 }]), "A short line. Read Alpha, free.");
+  check("description: the page's start-here texts first", hubDescription("Line.", [{ work: "a", name: "Alpha", href: "/read/a", books: 1, chapters: 1 }, { work: "b", name: "The Beta", href: "/read/b", books: 1, chapters: 1 }], ["b"]), "Line. Read the Beta, Alpha, free.");
+  check("description never over 160", hubDescription("x".repeat(200), []).length <= 160, true);
+  // share picture: the doorway article's
+  check("Sikhism's picture is its doorway's", hubImage("sikhism", "Sikhism")?.url, "/og/articles/tradition-sikhism.png");
+  // articles: the doorway first (Judaism: Judaism, then Kabbalah), only published ones
+  const jud = hubArticles("judaism", ["Judaism"]);
+  check("Judaism's articles start with its two doorways", jud.slice(0, 2).map((a) => a.slug), ["tradition-judaism", "tradition-kabbalah"]);
+  const pub = new Set((articleIndex as ArticleSummary[]).filter((a) => a.status === "published").map((a) => a.slug));
+  check("hub articles are all published", ids.flatMap((id) => hubArticles(id, [TRADITION_PAGES[id].name]).filter((a) => !pub.has(a.slug)).map((a) => a.slug)), []);
+  check("European hub finds the Norse articles' label", hubArticles("european", ["Pre-Christian Europe"]).some((a) => !a.slug.startsWith("tradition-")), (articleIndex as ArticleSummary[]).some((a) => a.status === "published" && a.traditions.includes("Norse religion")));
+  // study paths: the ones that read from the tradition
+  check("Judaism's study paths include the Kabbalah path", hubStudyPaths("judaism").some((p) => p.id === "kabbalah"), true);
+  check("study path links open the path", hubStudyPaths("judaism").every((p) => p.href.startsWith("/study-paths?path=")), true);
+
+  // the app's address for a tradition (/read?tradition=<id>) names the hub as its main copy, and isn't noindex
+  const app = readFileSync("src/app/read/(app)/page.tsx", "utf8");
+  check("/read?tradition= points to the hub (canonical)", /hasHub\(page\.id\)\s*\?\s*\{[\s\S]*?\.\.\.hubMetadata\(page, SITE_SIDE\)/.test(app), true);
+  check("/read?tradition= noindex only without a hub", (app.match(/index: false/g) ?? []).length === 2 && /: \{\s*title: `\$\{page\.name\}: an overview`[\s\S]*robots: \{ index: false/.test(app), true);
+  const route = readFileSync("src/app/traditions/[id]/page.tsx", "utf8");
+  check("hub route: unknown id is a real 404", /if \(!page\) notFound\(\)/.test(route), true);
+}
+
+/* ---- nothing kept out of search is in the sitemap ---- */
+{
+  const all = sitemapParts("scriptures").flatMap((p) => p.entries.map((e) => e.url.replace(SITE, "")));
+  // every page without a [parameter] in its address whose metadata says noindex (src/app/**/page.tsx)
+  const NOINDEX: string[] = [];
+  const walk = (dir: string, path: string) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (!e.isDirectory()) continue;
+      if (e.name.startsWith("[") || e.name.startsWith("_") || e.name.startsWith("@")) continue;
+      const sub = e.name.startsWith("(") ? path : `${path}/${e.name}`;
+      const page = `${dir}/${e.name}/page.tsx`;
+      // (a noindex that holds only some of the time, "x ? {} : { robots… }" on one line, doesn't count: /articles before its first article)
+      if (existsSync(page) && readFileSync(page, "utf8").split("\n").some((l) => /robots: \{ index: false/.test(l) && !/\?\s*\{\}\s*:/.test(l))) NOINDEX.push(sub || "/");
+      walk(`${dir}/${e.name}`, sub);
+    }
+  };
+  walk("src/app", "");
+  check("found the noindex pages (/read, /memorize…)", ["/read", "/memorize", "/groups", "/hard-days"].every((p) => NOINDEX.includes(p)), true);
+  check("no noindex page in the sitemap", all.filter((u) => NOINDEX.includes(u)), []);
+  const review = (articleIndex as ArticleSummary[]).filter((a) => a.status !== "published").map((a) => `/articles/${a.slug}`);
+  check("no article in review in the sitemap", all.filter((u) => review.includes(u)), []);
+  check("no query addresses (?tradition=) in the sitemap", all.filter((u) => u.includes("?")), []);
 }
 
 console.log(`${passed} passed, ${failed} failed`);

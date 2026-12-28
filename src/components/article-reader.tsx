@@ -338,7 +338,11 @@ function pickDepth(article: Article): Depth {
  * One article in up to three depths (Short / Medium / Extensive) on one page: a switch under the title, remembered
  * for the next article, shareable with ?depth=; a reading-progress bar; contents for the longer depths.
  */
-export function ArticleReader({ article, library = [] }: { article: Article; library?: ArticleSummary[] }) {
+/**
+ * `tradition`: a doorway article's tradition page (/traditions/<id>, src/lib/tradition-hubs.ts), linked at the end:
+ * the tradition in brief and every text of it on the site.
+ */
+export function ArticleReader({ article, library = [], tradition }: { article: Article; library?: ArticleSummary[]; tradition?: { href: string; name: string } }) {
   // counted (anonymously, once a day in this tab) for the bookcase's "Most read" shelf: published articles only
   useEffect(() => {
     if (article.status === "published") countArticle(article.slug);
@@ -730,6 +734,13 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
         )}
 
         <footer id="about-this-article" className="scroll-mt-20 space-y-2 border-t border-line pt-6 text-sm">
+          {tradition && (
+            <p>
+              <Link href={tradition.href} prefetch={false} className={`${a} inline-flex min-h-11 items-center font-medium text-ink`}>
+                {tradition.name} in brief: beliefs, history, key passages and every text on this site →
+              </Link>
+            </p>
+          )}
           {article.aiNote && <p>{article.aiNote}</p>}
           <p>
             {tier.sources?.length ? "Quotations are from the translations on this site listed above." : "Quotations are from the translations on this site."}{" "}

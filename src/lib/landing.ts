@@ -18,6 +18,7 @@ import { booksOfWork, catalog, chapterTitle, sideOfWork, versionsForWork, WORK_N
 import { getLanguage } from "./languages";
 import { ORIGINS, SITE_SIDE, type Side } from "./site";
 import type { Version } from "./schema";
+import { hasHub, hubPath } from "./tradition-hubs";
 
 export const workName = (work: string) => catalog.works.find((w) => w.id === work)?.name ?? work;
 /** A work's name inside a sentence: "the Holy Bible", "the Quran"; a name that is a list or has a colon stays as it is
@@ -229,6 +230,10 @@ export const chapterLabel = (b: BookEntry, c: number) => chapterTitle(b, c, b.id
 /** The structured-data breadcrumb of a work's, a book's or a chapter's page: the site, the work, the book, the chapter. */
 export function landingCrumbs(o: { work: string; book?: string; chapterName?: string; chapterUrl?: string }, siteName: string, origin: string): { name: string; item: string }[] {
   const crumbs = [{ name: siteName, item: `${origin}/` }];
+  // the tradition's own page (/traditions/<id>), when the work's first shelf has one
+  const books = booksOfWork(o.work);
+  const shelf = shelvesOf(o.book ? books.filter((x) => x.id === o.book) : books)[0];
+  if (shelf && hasHub(shelf.religion.id, sideOfWork(o.work))) crumbs.push({ name: shelf.religion.name, item: origin + hubPath(shelf.religion.id) });
   const w = workLandingPath(o.work);
   if (w) crumbs.push({ name: workName(o.work), item: origin + w });
   if (o.book) {

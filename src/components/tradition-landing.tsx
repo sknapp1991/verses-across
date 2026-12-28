@@ -17,7 +17,8 @@ import {
 import { findRefs } from "@/lib/refs";
 import { loadChapterServer } from "@/lib/seo";
 import { TraditionNav } from "@/components/tradition-nav";
-import { doorwayHref, doorwayOfTradition } from "@/lib/tradition-doorways";
+import { doorwayHref, doorwayOfTradition, START_HERE_PATH } from "@/lib/tradition-doorways";
+import { BackLink, PageChrome } from "@/components/page-chrome";
 import { SITE_SIDE } from "@/lib/site";
 import { doorwayPath, doorwaysOf } from "@/lib/restricted-doorways";
 import { TradFigures } from "@/components/trad-figures";
@@ -80,7 +81,27 @@ function Linked({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-function Heading({ id, children }: { id: string; children: React.ReactNode }) {
+/**
+ * The page's own scroll box (TraditionNav finds it by data-trad-scroll): in the app, over the main area (as Home has:
+ * the frame's <main> does not scroll; without it opening a tradition in the menu slid the top bar away, my brother,
+ * hub 34737874); at the hub's own address, the page itself with the info pages' top bar.
+ */
+function Scroll({ hub, children }: { hub: boolean; children: React.ReactNode }) {
+  if (hub)
+    return (
+      <main data-trad-scroll className="h-app overflow-y-auto overflow-x-hidden overscroll-contain bg-paper text-muted">
+        <PageChrome fallback={START_HERE_PATH} />
+        {children}
+      </main>
+    );
+  return (
+    <div data-trad-scroll className="absolute inset-0 overflow-y-auto overscroll-contain bg-paper">
+      {children}
+    </div>
+  );
+}
+
+export function Heading({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <div className="mb-3 scroll-mt-32" id={id}>
       <h2 className="font-serif text-xl font-semibold text-ink md:text-2xl">
@@ -189,7 +210,23 @@ const Paras = ({ text }: { text: string }) => (
   </div>
 );
 
-export async function TraditionLanding({ page }: { page: TraditionPage }) {
+/**
+ * `hub`: the page at its own address, /traditions/<id> (src/app/traditions/[id]): a page of its own (not inside the
+ * reading frame), with a way back to the list of traditions, and `children` (its texts, articles, themes and study
+ * paths: tradition-hub.tsx) after "Start reading". In the app (/read?tradition=<id>) it is as my brother made it.
+ */
+export async function TraditionLanding({
+  page,
+  hub = false,
+  more = [],
+  children,
+}: {
+  page: TraditionPage;
+  hub?: boolean;
+  /** the chips for `children`'s sections in the "On this page" bar (after "Start reading") */
+  more?: { id: string; title: string }[];
+  children?: React.ReactNode;
+}) {
   const religion = catalog.religions.find((r) => r.id === page.id);
   const passages = page.sections.find((s) => s.id === "passages");
   const texts =
@@ -202,16 +239,18 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
   return (
     // its own scroll box, as Home has (the frame's <main> does not scroll: without it the whole window scrolled, and
     // opening a tradition in the menu slid the top bar away; my brother, hub 34737874)
-    <div
-      data-trad-scroll
-      className="absolute inset-0 overflow-y-auto overscroll-contain bg-paper"
-    >
+    <Scroll hub={hub}>
       <article
         data-trad={page.id}
         className="trad-landing mx-auto w-full max-w-4xl pb-16"
       >
         {/* ---- hero ---- */}
         <header className="trad-hero rounded-b-3xl px-5 pb-8 pt-10 md:px-10 md:pt-14">
+          {hub && (
+            <BackLink fallback={START_HERE_PATH} className="mb-3 text-sm leading-8 text-muted underline underline-offset-2 hover:text-ink">
+              ← All traditions
+            </BackLink>
+          )}
           <p
             className="text-xs font-semibold uppercase tracking-[0.18em]"
             style={{ color: "var(--tc, var(--accent))" }}
@@ -253,7 +292,7 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
         {/* ---- on this page ---- */}
         <TraditionNav
           trad={page.id}
-          items={[...nav, { id: "start", title: "Start reading" }]}
+          items={[...nav, { id: "start", title: "Start reading" }, ...more]}
         />
 
         <div className="space-y-12 px-5 pt-8 md:px-10">
@@ -430,6 +469,8 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
             </ul>
           </section>
 
+          {children}
+
           <footer className="border-t border-line pt-4 text-xs leading-relaxed text-faint">
             <p>
               An overview written for this site in neutral terms and
@@ -446,6 +487,6 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
           </footer>
         </div>
       </article>
-    </div>
+    </Scroll>
   );
 }

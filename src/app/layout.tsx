@@ -84,10 +84,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             off, unset in Advanced, with a book open; or a #sync= / #group= link) → <html data-resume>, which hides the
             plain Home so it never flashes (simple-home.ts resumeRuleJs, tested against rootChoice; data-mode is set just
             before). And <html data-root-js>: the app will take over "/", so the plain Home's list of links is hidden
-            (its space kept), so a phone doesn't see one set of links swap for another. */}
+            (its space kept), so a phone doesn't see one set of links swap for another. If the app never starts (its
+            script failed to load: an old browser, offline), both come off after 5 s, so the plain Home shows instead of a
+            blank page (root-home.tsx marks <html data-root-up> once it runs). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"{}");var t=Array.isArray(s.tabs)?s.tabs.filter(function(x){return typeof x==="string"}).slice(0,${JSON.stringify(MAX_TABS)}):[];var S=${JSON.stringify(SCRIPTURE_WORK_IDS)},lib=${JSON.stringify(SITE_SIDE === "library")},n=0;for(var i=0;i<t.length;i++)if(!/^[apf]:/.test(t[i])&&(S.indexOf(t[i].split("/")[0])<0)===lib)n++;var D=document.documentElement;if(n>1)D.setAttribute("data-tabs","");if(location.pathname==="/"){D.setAttribute("data-root-js","");if(${resumeRuleJs("s", "n", 'D.getAttribute("data-mode")==="simple"')})D.setAttribute("data-resume","")}}catch(e){}})();`,
+            __html: `(function(){try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"{}");var t=Array.isArray(s.tabs)?s.tabs.filter(function(x){return typeof x==="string"}).slice(0,${JSON.stringify(MAX_TABS)}):[];var S=${JSON.stringify(SCRIPTURE_WORK_IDS)},lib=${JSON.stringify(SITE_SIDE === "library")},n=0;for(var i=0;i<t.length;i++)if(!/^[apf]:/.test(t[i])&&(S.indexOf(t[i].split("/")[0])<0)===lib)n++;var D=document.documentElement;if(n>1)D.setAttribute("data-tabs","");if(location.pathname==="/"){D.setAttribute("data-root-js","");setTimeout(function(){if(!D.hasAttribute("data-root-up")){D.removeAttribute("data-root-js");D.removeAttribute("data-resume")}},5000);if(${resumeRuleJs("s", "n", 'D.getAttribute("data-mode")==="simple"')})D.setAttribute("data-resume","")}}catch(e){}})();`,
           }}
         />
         {/* Desktop Safari (older versions) keeps 100dvh at the size the window had when the page loaded, so after

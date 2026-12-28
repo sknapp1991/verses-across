@@ -1,7 +1,8 @@
 /**
  * "/": the site's main address (the canonical, the sitemap's first entry, the installed app's start page).
  * The server's HTML is a plain Home: the title (with what the site is), a short intro, the main ways in, and every
- * tradition linked into the "All scriptures" directory (real links, so search engines and a first paint have
+ * tradition linked to its own page (/traditions/<id>; else its place in the "All scriptures" directory) and the well-known
+ * texts to theirs (real links, so search engines and a first paint have
  * something; docs/seo-plan.md plan #3 and #6), plus the site's structured data (WebSite + Organization). In the
  * browser, src/components/root-home.tsx then shows the full app's Home here (Simple's and Advanced's), or (Advanced's
  * "Open on: where I left off", and #sync= / #group= links) goes on to the reader.
@@ -9,10 +10,11 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { chapterTitle, DEFAULT_LOCATION, findBook, readHref } from "@/lib/catalog";
+import { chapterTitle, DEFAULT_LOCATION, findBook, readHref, sideOfWork } from "@/lib/catalog";
 import { SITE_NAME, SITE_SIDE, SITE_TAGLINE } from "@/lib/site";
 import { firstPick, homeLine } from "@/lib/simple-home";
-import { directory, directoryBookCount, DIRECTORY_NAME, DIRECTORY_PATH, directoryHref } from "@/lib/directory";
+import { directory, directoryBookCount, DIRECTORY_NAME, DIRECTORY_PATH, traditionPageHref } from "@/lib/directory";
+import { workLandingPath, workName } from "@/lib/landing";
 import { jsonLdHtml, pageMetadata, siteJsonLd } from "@/lib/page-meta";
 import { RootHome } from "@/components/root-home";
 import { SocialRow } from "@/components/social-row";
@@ -28,6 +30,18 @@ export const metadata: Metadata = {
   // the layout's "%s · Verses Across" would say the name twice
   title: { absolute: `${SITE_NAME}: ${homeLine(library, false).replace(/\.$/, "")}` },
 };
+
+/**
+ * Well-known texts, each linked to its own page (/read/<work>), so the plain Home links into the library itself, not
+ * only its list (docs/seo-plan.md 1.6: "no page links to the works"). Verses Across only; a work missing from the
+ * catalog, or without a page of its own, is left out.
+ */
+const POPULAR = library
+  ? []
+  : ["bible", "tanakh", "quran", "gita", "dhammapada", "tao-te-ching", "ggs", "upanishads", "analects", "yoga-sutras", "talmud", "enoch", "meqabyan", "zohar", "meditations", "gilgamesh"].flatMap((w) => {
+      const href = sideOfWork(w) === "scriptures" ? workLandingPath(w) : null;
+      return href ? [{ href, name: workName(w) }] : [];
+    });
 
 const LINKS: { href: string; title: string; text: string }[] = library
   ? [
@@ -86,12 +100,26 @@ export default function Root() {
                 <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                   {TRADITIONS.map((t) => (
                     <li key={t.id}>
-                      <Link href={directoryHref(t.id)} className="text-accent underline-offset-2 hover:underline">
+                      <Link href={traditionPageHref(t.id)} prefetch={false} className="text-accent underline-offset-2 hover:underline">
                         {t.name}
                       </Link>
                     </li>
                   ))}
                 </ul>
+                {POPULAR.length > 0 && (
+                  <>
+                    <h2 className="mt-8 font-serif text-xl font-semibold text-ink">Well-known texts</h2>
+                    <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                      {POPULAR.map((w) => (
+                        <li key={w.href}>
+                          <Link href={w.href} prefetch={false} className="text-accent underline-offset-2 hover:underline">
+                            {w.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 <SocialRow className="mt-8" />
                 {/* About last, in a footer of its own, as on the app's Home (home-page.tsx; my brother, hub 44c5dfa9).
                     Send feedback is a form that needs the app, so it shows once the app's Home takes over. */}

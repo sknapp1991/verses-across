@@ -33,6 +33,8 @@ export function RootHome({ children }: { children: ReactNode }) {
   // (false on the server and the first load, so both render the plain Home and agree)
   const [app, setApp] = useState(() => booted && choose().choice === "home");
   useEffect(() => {
+    // the app is running: the pre-paint script's 5 s fallback (layout.tsx) leaves the plain Home hidden
+    document.documentElement.setAttribute("data-root-up", "");
     booted = true;
     const { ref, s, invite, choice } = choose();
     if (choice === "reader") {

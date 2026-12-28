@@ -25,6 +25,11 @@ const SHORT: Record<string, string> = {
   branches: "Branches",
   passages: "Passages",
   start: "Read",
+  // the tradition's own page adds these (tradition-hub.tsx)
+  texts: "All texts",
+  articles: "Articles",
+  themes: "Themes",
+  paths: "Paths",
 };
 const KEY = (trad: string) => `va-trad-scroll:${trad}`;
 
