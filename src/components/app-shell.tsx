@@ -184,6 +184,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex h-app flex-col">
+      {/* Keyboard: the first Tab on a chapter offers a jump past the menus to the first verse (else ~140 Tabs on a desktop) */}
+      {onChapter && <SkipToText />}
       <BackupNudge />
       <TopBar onOpenLibrary={() => setDrawerOpen(true)} menuOnDesk={listFolded} />
       {/* (the slot keeps the bar's room until it shows: globals.css, .tabbar-slot; Simple mode hides it: one book at a time) */}
@@ -563,5 +565,36 @@ function ResizableSheet({ children }: { children: ReactNode }) {
     >
       {children}
     </div>
+  );
+}
+
+/** First verse of the chapter on screen: its verse-number button (opens its menu), else the verse itself, else the text. */
+function focusFirstVerse(): boolean {
+  const sc = document.querySelector<HTMLElement>(".reader-scroll");
+  if (!sc) return false;
+  const verse = sc.querySelector<HTMLElement>("[data-v]");
+  const target = verse?.querySelector<HTMLElement>("[data-verse-box]") ?? verse ?? sc;
+  if (!target.matches("button, a[href], [tabindex]")) {
+    // focusable for this jump only: gone again once focus moves on (the text area stays out of the Tab order)
+    target.tabIndex = -1;
+    target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
+  }
+  (verse ?? target).scrollIntoView({ block: "center" });
+  target.focus({ preventScroll: true });
+  return true;
+}
+
+/** "Skip to the text": hidden until it has keyboard focus, then a pill at the top left. */
+function SkipToText() {
+  return (
+    <a
+      href="#v1"
+      onClick={(e) => {
+        if (focusFirstVerse()) e.preventDefault();
+      }}
+      className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:flex focus:min-h-11 focus:items-center focus:rounded-full focus:border focus:border-accent focus:bg-panel focus:px-4 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg"
+    >
+      Skip to the text
+    </a>
   );
 }

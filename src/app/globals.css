@@ -2865,6 +2865,17 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 @supports (width: 1cqw) {
   .book-mood-art img { height: clamp(10rem, 40cqw, 17rem); }
 }
+/* The reader's width for its column widths and full-width rows (reader.tsx): the measured inner width (--readw, px, set
+   by a ResizeObserver) once known; before that, the container width where the browser has container units, else the
+   window's width (Safari 15.6). (Used through var(), so 100cqw resolves on the rows inside, as before.) */
+.reader-scroll { --rw: var(--readw, 100vw); }
+@supports (width: 1cqw) {
+  .reader-scroll { --rw: var(--readw, 100cqw); }
+}
+/* (print: the page's width, not the screen's measured one) */
+@media print {
+  .reader-scroll { --readw: initial !important; }
+}
 @media (orientation: landscape) and (max-height: 500px) {
   .book-mood-art img { height: 8rem; }
 }

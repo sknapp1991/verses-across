@@ -5,7 +5,7 @@ import { TextMenuButton, TextSettingsButton, ViewToggle, WidthButton } from "./c
 import { SkipFrontMatter } from "./skip-front-matter";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createContext, Fragment, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { createContext, Fragment, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { alignVerses, rangeLabel, type AlignedRow } from "@/lib/align";
 import { GoDeeper } from "./go-deeper";
 import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, isLiteratureWork, booksOfWork, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
@@ -66,6 +66,8 @@ import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
 import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood } from "./book-mood";
+/** useLayoutEffect in the browser, useEffect on the server (no warning there). */
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** `shown`: the version whose text is in the column (the AI gap filler where it stands in for a missing book). */
 type Col = { version: Version; entry: ChapterEntry; retry: () => void; book: string; shown: Version };
@@ -283,7 +285,7 @@ function NextChapterFlow({
   const heads = entries.map((e) => (e?.status === "ok" ? e.data.head : undefined));
   return (
     <div ref={box} aria-hidden>
-      <div className={`border-t border-line ${column ? "sticky left-0 w-[100cqw]" : ""}`}>
+      <div className={`border-t border-line ${column ? "sticky left-0 w-[var(--rw)]" : ""}`}>
         <ChapterHeader title={chapterTitle(book, next.chapter)} bookRef={next} versions={versions} preview titleOnly />
       </div>
       {column ? (
@@ -701,6 +703,24 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
   useEffect(() => {
     if (tabTitle) document.title = tabTitle;
   }, [tabTitle]);
+  // The reading area's inner width in px (--readw), behind the column widths and the full-width rows (--rw: globals.css,
+  // .reader-scroll). Measured rather than 100cqw: Safari 15.6 has no container units (the whole grid rule was dropped, so
+  // the columns fell into one), and Chrome's 100cqw counts the scrollbar (a ~10px sideways scroll with columns).
+  // (a layout effect: set before the first paint, so Safari 15.6 never shows a frame at the window's width)
+  useIsoLayoutEffect(() => {
+    const sc = scroller.current;
+    if (!sc) return;
+    const set = (w: number) => {
+      if (w > 0) sc.style.setProperty("--readw", `${Math.floor(w)}px`);
+    };
+    const cs = getComputedStyle(sc);
+    set(sc.getBoundingClientRect().width - (sc.offsetWidth - sc.clientWidth) - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
+    if (typeof ResizeObserver === "undefined") return;
+    // (the content box, unrounded: without the scrollbar and padding)
+    const ro = new ResizeObserver((entries) => set(entries[0].contentRect.width));
+    ro.observe(sc);
+    return () => ro.disconnect();
+  }, [valid]);
 
   if (!valid || !book) return <NotFound />;
 
@@ -713,10 +733,10 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     : wide
       ? settings.colWidth
         ? `${settings.colWidth}rem`
-        : `max(11rem, min(17rem, calc(100cqw / ${Math.max(1, Math.min(3, versions.length))})))`
+        : `max(11rem, min(17rem, calc(var(--rw) / ${Math.max(1, Math.min(3, versions.length))})))`
       : settings.colWidth
         ? `${settings.colWidth}rem`
-        : "85cqw";
+        : "calc(var(--rw) * 0.85)";
   const style = {
     "--reader-size": `calc(${fontSize}px * var(--zoom, 1))`, // (the app's Zoom scales the reading text too)
     "--colmin": colMin,
@@ -753,21 +773,21 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       style={style}
       data-bt-scroll // the bottom tab bar slides away while this scrolls down (bottom-tabs.tsx)
       data-contrast={settings.textContrast}
-      className={`@container absolute inset-0 touch-pan-x touch-pan-y overflow-auto overscroll-contain ${
+      className={`reader-scroll @container absolute inset-0 touch-pan-x touch-pan-y overflow-auto overscroll-contain ${
         column ? "snap-x snap-mandatory desk:snap-none" : ""
       }`}
     >
       <div ref={content}>
       {mood && (
-        <div className={column ? "sticky left-0 w-[100cqw]" : ""}>
+        <div className={column ? "sticky left-0 w-[var(--rw)]" : ""}>
           <BookMoodHeader art={mood} title={title} />
         </div>
       )}
-      <div className={column ? "sticky left-0 w-[100cqw] desk:hidden" : "desk:hidden"}>
+      <div className={column ? "sticky left-0 w-[var(--rw)] desk:hidden" : "desk:hidden"}>
         <ChapterHeader title={title} subtitle={subtitle} bookRef={ref} versions={versions} prev={prev} next={next} titleOnly />
       </div>
       <ChapterBar bookRef={ref} versions={versions} prev={prev} next={next} column={column} />
-      <div className={column ? "sticky left-0 w-[100cqw] px-3 desk:w-auto" : "px-3"}>
+      <div className={column ? "sticky left-0 w-[var(--rw)] px-3 desk:w-auto" : "px-3"}>
         <SkipFrontMatter work={ref.work} book={ref.book} chapter={ref.chapter} entry={book} versions={versions} />
       </div>
 
@@ -795,7 +815,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       </VerseCtx.Provider>
       </ListenCtx.Provider>
 
-      <div ref={chapterEnd} className={column ? "sticky left-0 w-[100cqw]" : ""}>
+      <div ref={chapterEnd} className={column ? "sticky left-0 w-[var(--rw)]" : ""}>
         {allLoaded && <StudiedBox bookRef={ref} title={title} />}
         {/* an optional reflection: one gentle question and a private note (Dec 22, chapter-reflection.tsx) */}
         {allLoaded && <ChapterReflection key={chapterId} bookRef={ref} title={title} />}
@@ -1047,7 +1067,7 @@ function ChapterBar({ bookRef, versions, prev, next, column }: { bookRef: BookRe
   return (
     <div
       data-no-swipe
-      className={`sticky top-0 z-20 h-[57px] border-b border-line bg-paper/95 backdrop-blur pland:h-[45px] desk:hidden ${column ? "left-0 w-[100cqw]" : ""}`}
+      className={`sticky top-0 z-20 h-[57px] border-b border-line bg-paper/95 backdrop-blur pland:h-[45px] desk:hidden ${column ? "left-0 w-[var(--rw)]" : ""}`}
     >
       <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-2 px-3 md:px-8">
         <button
@@ -1093,7 +1113,9 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
   return (
     // A container: when the reading area is narrow (panels open beside it) the settings fold into one button,
     // so the bar stays one row.
-    <div data-no-swipe className="@container relative z-20 hidden shrink-0 border-b border-line bg-paper desk:block">
+    // (z-[26]: its pop-ups, the version picker among them, open over the floating ‹ › pill, z-[25] in floating-nav.tsx,
+    // and stay under the top bar's pop-ups, z-30)
+    <div data-no-swipe data-reader-toolbar className="@container relative z-[26] hidden shrink-0 border-b border-line bg-paper desk:block">
     <div className="flex items-center gap-3 px-4 py-1.5 md:px-6">
       <div className="min-w-0 flex-1">
         <p className="truncate text-[11px] font-medium uppercase leading-4 tracking-wider text-faint">

@@ -124,7 +124,9 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
   const above = !custom && raised ? (barTop != null ? barTop - ph - 10 : !wide ? H - ph - 12 - 60 - tabbarPx() : null) : null;
   // Phone default: above the home indicator (the bottom safe area is ~34 px in full screen on iPhones).
   const safeBottom = safeAreaBottom();
-  const top = Math.min(H - ph - 6, Math.max(6, above ?? (phoneDefault ? H - ph - 18 - Math.max(safeBottom, tabbarPx()) : y * H - ph / 2)));
+  // Never under the desktop reader bar (above it, z-[26]) or the phone's bottom tab bar (z-30), wherever it was dragged.
+  const barBottom = typeof document === "undefined" ? 0 : (document.querySelector("[data-reader-toolbar]")?.getBoundingClientRect().bottom ?? 0);
+  const top = Math.min(H - ph - 6 - tabbarPx(), Math.max(Math.max(6, barBottom + 6), above ?? (phoneDefault ? H - ph - 18 - Math.max(safeBottom, tabbarPx()) : y * H - ph / 2)));
   const aside = !wide && navSeen && !dragging;
 
   const startDrag = (e: React.PointerEvent) => {
@@ -184,7 +186,9 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
       // Placed by a transform, not left / top: a fixed element whose left / top changes (the phone's address bar
       // showing or hiding changes the window height it's measured from) counts as a layout shift; a transform doesn't.
       style={{ left: 0, top: 0, transform: `translate(${Math.round(left)}px, ${Math.round(top)}px)` }}
-      className={`fixed z-40 flex items-center gap-0.5 rounded-full border border-line/70 bg-panel/55 p-0.5 shadow-lg backdrop-blur-sm transition-opacity duration-300 ${
+      // z-[25]: over the reader's sticky bars (z-20), under the desktop reader bar (z-[26]), the sheets, the word card and pop-ups (z-30 and up), so it
+      // never draws on top of the version picker or a word card (Dec 28 test round)
+      className={`fixed z-[25] flex items-center gap-0.5 rounded-full border border-line/70 bg-panel/55 p-0.5 shadow-lg backdrop-blur-sm transition-opacity duration-300 ${
         aside
           ? "pointer-events-none opacity-0"
           : dragging
