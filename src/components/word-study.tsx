@@ -7,7 +7,10 @@
  */
 import { selectXref } from "@/lib/ui-store";
 import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
-import { getVersion } from "@/lib/catalog";
+import Link from "next/link";
+import { findBook, getVersion } from "@/lib/catalog";
+import { derivNums, padNum, renderings, unpadNum } from "@/lib/strongs-marks";
+import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
 import { APPROX, lexicon, loadTags, spans, TAGGED, type LexEntry } from "@/lib/strongs";
 import { getLanguage } from "@/lib/languages";
@@ -21,7 +24,11 @@ import { openSearch } from "./search-store";
 import { DRAWER_W, useStudyDrawerShowing } from "@/lib/study-drawer";
 
 export type WordPick = { work: string; book: string; chapter: number; v: string; version: string; word: string; offset: number };
-type State = { pick: WordPick; nums: string[] | null } | null;
+/**
+ * via "num": opened from a KJV+ number (strongs-numbers.tsx), so it shows with Words mode off and its lights fade.
+ * base: the word's own numbers, while the card shows a related word tapped in it (a "back" chip returns).
+ */
+type State = { pick: WordPick; nums: string[] | null; via?: "num"; base?: string[] } | null;
 
 let state: State = null;
 const subs = new Set<() => void>();
@@ -39,6 +46,19 @@ const useWordState = () =>
     () => null,
   );
 export const closeWordStudy = () => set(null);
+
+/** A KJV+ number was tapped: the card for its word, with its numbers already known. */
+export function openWordNums(pick: WordPick, nums: string[]) {
+  set({ pick, nums, via: "num" });
+}
+/** Show a related word (a root, or a word built from this one) in the card; back() returns to the word's own. */
+function swapTo(num: string) {
+  if (!state) return;
+  set({ ...state, nums: [num], base: state.base ?? state.nums ?? [] });
+}
+function swapBack() {
+  if (state?.base) set({ ...state, nums: state.base, base: undefined });
+}
 
 /* ---------- finding the word under a tap ---------- */
 
@@ -126,6 +146,7 @@ function useMatchHighlights(scroller: RefObject<HTMLDivElement | null>, rowsKey:
     const want = new Set(s.nums);
     const { pick } = s;
     let live = true;
+    const timers: number[] = [];
     (async () => {
       const strong: Range[] = [];
       const soft: Range[] = [];
@@ -145,10 +166,40 @@ function useMatchHighlights(scroller: RefObject<HTMLDivElement | null>, rowsKey:
       if (!live) return;
       css.highlights!.set("word-match", new H(...strong));
       css.highlights!.set("word-match-soft", new H(...soft));
+      // From a KJV+ number: the words light up, then fade (softer, then gone) while the card stays open.
+      if (s.via === "num") {
+        timers.push(
+          window.setTimeout(() => {
+            css.highlights!.delete("word-match");
+            css.highlights!.set("word-match-soft", new H(...strong, ...soft));
+          }, 1600),
+          window.setTimeout(clear, 2800),
+        );
+      }
     })();
     return () => {
       live = false;
+      timers.forEach((t) => window.clearTimeout(t));
       clear();
+    };
+  }, [s, scroller, rowsKey]);
+}
+
+/** KJV+ numbers for the word just picked pulse once (an animation that fades out; still under reduced motion). */
+function usePulseNumbers(scroller: RefObject<HTMLDivElement | null>, rowsKey: unknown) {
+  const s = useWordState();
+  useEffect(() => {
+    const sc = scroller.current;
+    if (!s?.nums?.length || !sc) return;
+    const want = new Set(s.nums);
+    const lit = [...sc.querySelectorAll<HTMLElement>(".sn")].filter((el) => (el.dataset.nums ?? "").split(" ").some((n) => want.has(n)));
+    lit.forEach((el) => el.classList.remove("sn-lit"));
+    if (lit.length) void sc.offsetWidth; // one reflow, so the animation restarts when the same number is tapped again
+    lit.forEach((el) => el.classList.add("sn-lit"));
+    const t = window.setTimeout(() => lit.forEach((el) => el.classList.remove("sn-lit")), 2800);
+    return () => {
+      window.clearTimeout(t);
+      lit.forEach((el) => el.classList.remove("sn-lit"));
     };
   }, [s, scroller, rowsKey]);
 }
@@ -398,22 +449,176 @@ function HanChars({ word, english, onClose }: { word: string; english?: string |
   );
 }
 
+/* ---------- one Strong's entry in the card (KJV+: the full entry, its family, how this version renders it) ---------- */
+
+/** The words built from this one (Word journeys' family index, scripts/build-word-family.mts), most used first. */
+function useFamily(n: string) {
+  const [got, setGot] = useState<{ n: string; kids: Kin[] } | null>(null);
+  useEffect(() => {
+    let live = true;
+    childrenOf(padNum(n)).then(
+      (kids) => live && setGot({ n, kids }),
+      () => live && setGot({ n, kids: [] }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [n]);
+  return got?.n === n ? got.kids : null;
+}
+
+/** How the version on screen renders this number in this book (from the tags already loaded for the book). */
+function useRenderings(n: string, pick: WordPick) {
+  const key = `${n}|${pick.version}|${pick.book}`;
+  const [got, setGot] = useState<{ key: string; list: { form: string; n: number }[] } | null>(null);
+  useEffect(() => {
+    if (pick.work !== "bible" || !TAGGED.has(pick.version)) return;
+    let live = true;
+    loadTags(pick.version, pick.book).then((t) => live && setGot({ key, list: renderings(t, n, 6) }));
+    return () => {
+      live = false;
+    };
+  }, [key, n, pick.work, pick.version, pick.book]);
+  return got?.key === key ? got.list : null;
+}
+
+/** A Strong's number inside text, as a button that shows that word in the card. */
+function NumLink({ n, children }: { n: string; children?: React.ReactNode }) {
+  return (
+    <button type="button" onClick={() => swapTo(n)} className={`sn-chip-num font-semibold hover:underline ${n[0] === "H" ? "sn-ink-h" : "sn-ink-g"}`}>
+      {children ?? n}
+    </button>
+  );
+}
+
+/** The derivation note with each number it names tappable ("from G575 (ἀπό) and G2525 (καθίστημι)"). */
+function Deriv({ deriv, self }: { deriv: string; self: string }) {
+  const parts: React.ReactNode[] = [];
+  const re = /\b([HG])0*(\d{1,4})\b/g;
+  let at = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(deriv))) {
+    if (m.index > at) parts.push(deriv.slice(at, m.index));
+    const n = m[1] + m[2];
+    parts.push(n === self ? n : <NumLink key={`${m.index}`} n={n} />);
+    at = m.index + m[0].length;
+  }
+  if (at < deriv.length) parts.push(deriv.slice(at));
+  return <>{parts}</>;
+}
+
+function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPick }) {
+  const kids = useFamily(n);
+  const used = useRenderings(n, pick);
+  const hebrew = n[0] === "H";
+  const abbr = getVersion(pick.version)?.abbr ?? pick.version;
+  const bookName = findBook(pick.work, pick.book)?.name.split(" · ")[0] ?? pick.book;
+  const roots = derivNums(e?.deriv, n);
+  return (
+    <div className="text-sm">
+      <p className="flex flex-wrap items-baseline gap-x-2">
+        {e?.lemma && (
+          <span className="font-serif text-lg" lang={hebrew ? "he" : "el"}>
+            {e.lemma}
+          </span>
+        )}
+        {e?.translit && <span className="italic text-muted">{e.translit}</span>}
+        {e?.pron && <span className="text-xs text-faint" title="How Strong’s dictionary spells out the sound">({e.pron})</span>}
+        <span className={`text-xs font-semibold ${hebrew ? "sn-ink-h" : "sn-ink-g"}`}>Strong’s {n}</span>
+      </p>
+      {e?.def && <p className="mt-0.5">{e.def}</p>}
+      {e?.kjv && <p className="mt-0.5 text-xs text-muted">KJV renders it: {e.kjv}</p>}
+      {used && used.length > 0 && (
+        <p className="mt-0.5 text-xs text-muted">
+          In {bookName}, {abbr} has it as:{" "}
+          {used.map((u, i) => (
+            <span key={u.form}>
+              {i > 0 && " · "}
+              <span className="text-ink" lang={getVersion(pick.version)?.language}>
+                {u.form}
+              </span>
+              {u.n > 1 && <span className="text-faint"> ×{u.n}</span>}
+            </span>
+          ))}
+        </p>
+      )}
+      {e?.orig ? (
+        <p className="mt-0.5 text-xs text-faint">
+          {e.orig.toLocaleString()} times in the {hebrew ? "Hebrew Old Testament" : "Greek New Testament"}
+        </p>
+      ) : null}
+      {e?.deriv && (
+        <p className="mt-1.5 text-xs text-muted">
+          <span className="font-medium text-ink">Comes from: </span>
+          {roots.length ? <Deriv deriv={e.deriv} self={n} /> : e.deriv}
+        </p>
+      )}
+      {kids && kids.length > 0 && (
+        <div className="mt-1.5 text-xs">
+          <p className="font-medium">Words built from it</p>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {kids.slice(0, 8).map(([k, lemma, tr, gloss]) => {
+              const kn = unpadNum(k);
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => swapTo(kn)}
+                  title={`Strong’s ${kn}`}
+                  className={`inline-flex min-h-9 items-center gap-1 rounded-full bg-raised px-2.5 py-1 text-left hover:ring-1 hover:ring-accent ${hebrew ? "sn-chip-h" : "sn-chip-g"}`}
+                >
+                  <span className="font-serif text-sm" lang={hebrew ? "he" : "el"}>
+                    {lemma}
+                  </span>
+                  {tr && <span className="italic text-muted">{tr}</span>}
+                  {gloss && <span className="text-muted">· {gloss}</span>}
+                </button>
+              );
+            })}
+            {kids.length > 8 && (
+              <Link prefetch={false} href={`/word-journeys?w=${n}`} className="inline-flex min-h-9 items-center px-2 text-muted hover:text-ink">
+                +{kids.length - 8} more
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
+      <p className="mt-1.5 text-xs">
+        <Link prefetch={false} href={`/word-journeys?w=${n}`} className="inline-flex min-h-9 items-center gap-1 font-medium text-accent hover:underline">
+          Every place it’s used <span aria-hidden>→</span>
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+/** The tagged versions by name, for the "no word links" note (lib/strongs.ts TAGGED). */
+function taggedNames() {
+  const names = [...TAGGED].map((id) => getVersion(id)?.abbr ?? id);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names.join("");
+}
+
 export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: RefObject<HTMLDivElement | null>; rowsKey: unknown; versions: string[]; raised: boolean }) {
-  const { wordMode } = useSettings();
+  const { wordMode, strongsNums, uiMode } = useSettings();
   const s = useWordState();
   useMatchHighlights(scroller, rowsKey);
+  usePulseNumbers(scroller, rowsKey);
   const lex = useLex(s?.nums ?? null);
   const dict = useDictionary(s?.pick ?? null);
   useEffect(() => {
-    if (!wordMode) closeWordStudy();
+    if (!wordMode && state?.via !== "num") closeWordStudy();
   }, [wordMode]);
+  useEffect(() => {
+    if ((!strongsNums || uiMode === "simple") && state?.via === "num") closeWordStudy();
+  }, [strongsNums, uiMode]);
   const drawer = useStudyDrawerShowing(); // (the word card sits beside the Study Lab drawer, not over it)
-  if (!wordMode) return null;
+  // (opened from a KJV+ number, the card shows with Words mode off)
+  if (!wordMode && s?.via !== "num") return null;
 
   // The "tap any word" note is the strip under the top bar (ModeBanner).
   if (!s) return null;
 
-  const { pick, nums } = s;
+  const { pick, nums, via, base } = s;
   const bible = pick.work === "bible";
   const untagged = bible ? versions.filter((id) => !TAGGED.has(id)).map((id) => getVersion(id)?.abbr ?? id) : [];
   const approx = APPROX.has(pick.version);
@@ -439,7 +644,12 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
         </button>
       </div>
 
-      {dict && <Dictionary key={dict.head} card={dict} lang={getVersion(pick.version)?.language ?? "en"} />}
+      {base && (
+        <button type="button" onClick={swapBack} className="mt-1 inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-xs text-muted hover:border-accent hover:text-ink">
+          <span aria-hidden>←</span> Back to “{pick.word}”
+        </button>
+      )}
+      {dict && !base && <Dictionary key={dict.head} card={dict} lang={getVersion(pick.version)?.language ?? "en"} />}
       {dict === null && !bible && (
         <p className="mt-2 text-sm text-muted">
           {hasWords(getVersion(pick.version)?.language ?? "")
@@ -453,31 +663,20 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
         <p className="mt-2 text-sm text-muted">
           {TAGGED.has(pick.version)
             ? "This word isn’t linked to a Hebrew or Greek word in this version (small words and added words often aren’t)."
-            : "This version has no word links to the Hebrew and Greek. Tap the word in KJV, WEB, Reina-Valera, Luther or the Greek / Hebrew to see it across versions."}
+            : `This version has no word links to the Hebrew and Greek. Tap the word in ${taggedNames()} to see it across versions.`}
         </p>
       )}
       {bible && nums && nums.length > 0 && (
         <div className="mt-2 space-y-3">
           {(lex ?? nums.map((n) => [n, null] as [string, LexEntry | null])).map(([n, e]) => (
-            <div key={n} className="text-sm">
-              <p className="flex flex-wrap items-baseline gap-x-2">
-                {e?.lemma && <span className="font-serif text-lg">{e.lemma}</span>}
-                {e?.translit && <span className="italic text-muted">{e.translit}</span>}
-                <span className="text-xs text-faint">Strong’s {n}</span>
-              </p>
-              {e?.def && <p className="mt-0.5">{e.def}</p>}
-              {e?.kjv && <p className="mt-0.5 text-xs text-muted">KJV renders it: {e.kjv}</p>}
-              {e?.orig ? (
-                <p className="mt-0.5 text-xs text-faint">
-                  {e.orig.toLocaleString()} times in the {n.startsWith("H") ? "Hebrew Old Testament" : "Greek New Testament"}
-                </p>
-              ) : null}
-            </div>
+            <LexBlock key={n} n={n} e={e} pick={pick} />
           ))}
-          <p className="flex items-center gap-2 text-xs text-muted">
-            <span className="word-match-swatch inline-block h-3 w-6 rounded-sm" /> same word in this verse
-            <span className="word-match-soft-swatch inline-block h-3 w-6 rounded-sm" /> elsewhere in the chapter
-          </p>
+          {via !== "num" && (
+            <p className="flex items-center gap-2 text-xs text-muted">
+              <span className="word-match-swatch inline-block h-3 w-6 rounded-sm" /> same word in this verse
+              <span className="word-match-soft-swatch inline-block h-3 w-6 rounded-sm" /> elsewhere in the chapter
+            </p>
+          )}
           {approx && <p className="text-xs text-faint">Word links in this version are machine-made and can be off by a word.</p>}
           {untagged.length > 0 && <p className="text-xs text-faint">No word links for: {untagged.join(", ")}.</p>}
         </div>

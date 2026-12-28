@@ -57,6 +57,7 @@ import { HighlightModeToggle } from "./highlight-mode";
 import { WordModeToggle } from "./word-study";
 import { XrefToggle } from "./xref-panel";
 import { RedLetterToggle } from "./red-letter";
+import { StrongsToggle } from "./strongs-numbers";
 import { LevelMarksControl } from "./reading-levels";
 import { useLevel } from "./progress-panel";
 import { usePdfBook, useShareBook, useShareHere } from "./read-together";
@@ -194,6 +195,7 @@ function Body({ section }: { section: string }) {
         {only === "text" && (
           <Section id="reading" title="Reading">
             <RedLetterToggle />
+            <StrongsToggle />
             <ChapterSwipeControl />
             {/* the one way into the Speed reader from a chapter (Dec 23, hub 2b39107e) */}
             <SpeedReadRow />

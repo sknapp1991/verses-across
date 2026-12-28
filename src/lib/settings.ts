@@ -117,6 +117,8 @@ export type Settings = {
   xrefOtherSide: boolean;
   /** Words of Jesus in red (versions that mark them). */
   redLetter: boolean;
+  /** KJV+: a small Strong's number after each word that has one, in Bibles tagged with them (strongs-numbers.tsx). */
+  strongsNums: boolean;
   xrefOthers: string[];
   /** Swipe sideways to change chapter: one finger, two fingers, or off. */
   chapterSwipe: "one" | "two" | "off";
@@ -293,6 +295,7 @@ const DEFAULTS: Settings = {
   xrefSame: true,
   xrefOtherSide: false,
   redLetter: false,
+  strongsNums: false,
   xrefOthers: [],
   chapterSwipe: "one",
   continuousScroll: false,
@@ -415,6 +418,7 @@ function read(): Settings {
       xrefSame: (p as { xrefSame?: unknown }).xrefSame !== false,
       xrefOtherSide: (p as { xrefOtherSide?: unknown }).xrefOtherSide === true,
       redLetter: (p as { redLetter?: unknown }).redLetter === true,
+      strongsNums: (p as { strongsNums?: unknown }).strongsNums === true,
       xrefOthers: Array.isArray((p as { xrefOthers?: unknown }).xrefOthers) ? ((p as { xrefOthers: unknown[] }).xrefOthers.filter((x) => typeof x === "string") as string[]) : [],
       chapterSwipe: p.chapterSwipe === "two" || p.chapterSwipe === "off" ? p.chapterSwipe : "one",
       continuousScroll: (p as { continuousScroll?: unknown }).continuousScroll === true,
@@ -491,7 +495,7 @@ export function getSettings(): Settings {
 }
 
 /** Settings that follow you to other devices with sync (sizes and layout stay per device; letter and word spacing follow, as an access need). */
-export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "addonsOn", "letterSpacing", "wordSpacing", "restDays", "bibleCanon", "streakView"] as const;
+export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "strongsNums", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "addonsOn", "letterSpacing", "wordSpacing", "restDays", "bibleCanon", "streakView"] as const;
 
 /** A saved or synced "Which books are in your Bible?" (anything unknown: "any"). */
 export const cleanCanon = (x: unknown): Canon => (isCanon(x) ? x : "any");

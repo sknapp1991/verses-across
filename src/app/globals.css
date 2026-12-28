@@ -1534,6 +1534,65 @@ dialog.sheet[open] {
   background-color: var(--panel); /* (Safari 15.6: no color-mix) */
   background-color: color-mix(in srgb, var(--accent) 18%, transparent);
 }
+/* KJV+ original-word numbers (strongs-numbers.tsx): an empty aria-hidden span after a word, its digits drawn here so the verse's
+   text (copy, tap-a-word, read-along) is unchanged. Hebrew numbers warm, Greek cool; machine-matched ones dotted.
+   (Safari 15.6: no color-mix / :has here.) */
+.sn {
+  display: inline;
+  margin: 0;
+  margin-inline-start: 0.08em;
+  font: 600 0.56em/0 var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  vertical-align: 0.62em;
+  color: #1d4ed8;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: 4px;
+  opacity: 0.85;
+  transition: opacity 150ms, background-color 150ms;
+}
+.sn::before {
+  content: attr(data-n);
+}
+/* (taps: reader.tsx asks strongs-numbers.tsx numberAt() for a number within a few px of the tap, so the words around
+   a number keep their own taps; no padded hit area overlapping the text) */
+.sn:hover {
+  opacity: 1;
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
+}
+.sn-h { color: #b45309; }
+.sn-hg { color: #7c3aed; }
+.sn-approx::before {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+.dark .sn { color: #93c5fd; }
+.dark .sn-h { color: #fbbf24; }
+.dark .sn-hg { color: #c4b5fd; }
+.sn-ink-g { color: #1d4ed8; }
+.sn-ink-h { color: #b45309; }
+.dark .sn-ink-g { color: #93c5fd; }
+.dark .sn-ink-h { color: #fbbf24; }
+.sn-chip-g { box-shadow: inset 2px 0 0 #3b82f6; }
+.sn-chip-h { box-shadow: inset 2px 0 0 #d97706; }
+/* the number(s) for the word just tapped: a glow that fades out */
+.sn-lit {
+  opacity: 1;
+  animation: sn-lit 2.6s ease-out forwards;
+}
+@keyframes sn-lit {
+  0%, 35% { background-color: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
+  100% { background-color: transparent; box-shadow: 0 0 0 3px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn { transition: none; }
+  .sn-lit { animation: none; background-color: var(--accent-soft); }
+}
+
 /* Reading levels (underlines; colour-blind friendly order: blue → purple → orange → red, archaic dotted) */
 ::highlight(lvl-b1) {
   text-decoration: underline 2px #3b82f6;

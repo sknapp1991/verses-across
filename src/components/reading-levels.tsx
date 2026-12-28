@@ -43,8 +43,14 @@ export function useLevelMarks(scroller: RefObject<HTMLDivElement | null>, rowsKe
         const nodes: Text[] = [];
         const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
         for (let t = w.nextNode(); t; t = w.nextNode()) nodes.push(t as Text);
+        // (the whole verse's text: KJV+ numbers and red letters split it into several nodes, and the name rule below
+        // looks at what comes before a word in the verse, not just in its node)
+        const full = el.textContent ?? "";
+        let base = 0;
         for (const node of nodes) {
           const text = node.data;
+          const nodeAt = base;
+          base += text.length;
           for (const tok of tokenize(text)) {
             let k = levelKey(tok.raw, lang);
             if (!Object.prototype.hasOwnProperty.call(levels, k) && lang === "en" && k.endsWith("'s")) k = k.slice(0, -2);
@@ -52,7 +58,7 @@ export function useLevelMarks(scroller: RefObject<HTMLDivElement | null>, rowsKe
             const lvl = levels[k];
             if (!marked(lvl, levelMarks)) continue;
             // Names (capitalised mid-sentence, e.g. "Moses") aren't vocabulary to learn.
-            if (lvl !== "archaic" && /^\p{Lu}/u.test(tok.raw) && /[\p{L},]\s*$/u.test(text.slice(0, tok.start))) continue;
+            if (lvl !== "archaic" && /^\p{Lu}/u.test(tok.raw) && /[\p{L},]\s*$/u.test(full.slice(Math.max(0, nodeAt + tok.start - 40), nodeAt + tok.start))) continue;
             const r = document.createRange();
             r.setStart(node, tok.start);
             r.setEnd(node, tok.end);

@@ -56,15 +56,32 @@ export async function lexicon(num: string): Promise<LexEntry | null> {
 
 export type Span = { start: number; end: number; nums: string[] };
 
-/** Where each tagged word sits in our verse text (searched in order; the tags follow the text). */
+const LETTER = /[\p{L}\p{M}\p{N}]/u;
+/** Is text[start, end) a whole word (no letter glued on either side)? */
+const whole = (text: string, start: number, end: number) => !LETTER.test(text.charAt(start - 1)) && !LETTER.test(text.charAt(end));
+
+/** The next place `surface` sits in `text` from `pos` as a whole word (exact case first, then any case), or -1. */
+function findWhole(text: string, lower: string, surface: string, pos: number) {
+  for (const [hay, needle] of [
+    [text, surface],
+    [lower, surface.toLowerCase()],
+  ]) {
+    for (let i = hay.indexOf(needle, pos); i >= 0; i = hay.indexOf(needle, i + 1)) if (whole(text, i, i + needle.length)) return i;
+  }
+  return -1;
+}
+
+/**
+ * Where each tagged word sits in our verse text (searched in order; the tags follow the text). A tag matches a whole
+ * word ("in" is not found inside "beginning"); a surface that only occurs inside a longer word is left out.
+ */
 export function spans(text: string, tags: Tag[]): Span[] {
   const out: Span[] = [];
   const lower = text.toLowerCase();
   let pos = 0;
   for (const [surface, ...nums] of tags) {
     if (!surface) continue;
-    let i = text.indexOf(surface, pos);
-    if (i < 0) i = lower.indexOf(surface.toLowerCase(), pos);
+    const i = findWhole(text, lower, surface, pos);
     if (i < 0) continue;
     out.push({ start: i, end: i + surface.length, nums });
     pos = i + surface.length;

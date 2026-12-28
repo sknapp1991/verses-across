@@ -3,10 +3,12 @@
  * Red-letter words of Jesus (toggle). Ranges come from public/redletter (scripts/build-redletter.ts);
  * only versions whose source marks the words of Jesus have them (KJV, WEB, French LSG).
  */
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { updateSettings, useSettings } from "@/lib/settings";
 import { Switch } from "./controls";
 import { SITE_SIDE } from "@/lib/site";
+import { verseMarks, versePieces } from "@/lib/strongs-marks";
+import { snMark, useVerseTags } from "./strongs-numbers";
 
 type Ranges = Record<string, [number, number][]>; // "ch:v" → [start, end)
 let index: Promise<Record<string, string[]>> | null = null;
@@ -54,23 +56,26 @@ export function useRedLetter(work: string, book: string, versions: string[]) {
 const EMPTY = new Map<string, Ranges>();
 export const RedLetterCtx = createContext<Map<string, Ranges>>(EMPTY);
 
-/** The verse text, with the words of Jesus in red when there are any. */
+/**
+ * The verse text, with the words of Jesus in red when there are any, and (KJV+, strongs-numbers.tsx) a small Strong's
+ * number after each tagged word when those are on.
+ */
 export function VerseWords({ t, version, chapter, v }: { t: string; version: string; chapter: number; v: string }): ReactNode {
   const r = useContext(RedLetterCtx).get(version)?.[`${chapter}:${v}`];
-  if (!r?.length) return t;
-  const out: ReactNode[] = [];
-  let at = 0;
-  r.forEach(([a, b], i) => {
-    if (a > at) out.push(t.slice(at, a));
-    out.push(
+  const tags = useVerseTags(version, chapter, v);
+  const marks = useMemo(() => verseMarks(t, tags), [t, tags]);
+  if (!r?.length && !marks.length) return t;
+  return versePieces(t, r ?? [], marks).map((p, i) =>
+    "mark" in p ? (
+      snMark(p.mark, version, `m${i}`)
+    ) : p.red ? (
       <span key={i} className="red-letter">
-        {t.slice(a, b)}
-      </span>,
-    );
-    at = b;
-  });
-  if (at < t.length) out.push(t.slice(at));
-  return out;
+        {p.text}
+      </span>
+    ) : (
+      p.text
+    ),
+  );
 }
 
 /** The toggle (the top bar's display options and the More sheet). Not on Library Across: it has no Bible. */

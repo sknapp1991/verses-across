@@ -40,6 +40,7 @@ import {
   ZoomRow,
 } from "./controls";
 import { RedLetterToggle } from "./red-letter";
+import { StrongsToggle } from "./strongs-numbers";
 import { LevelMarksControl } from "./reading-levels";
 import { OfflineDownloadsButton } from "./downloads-dialog";
 import { InstallAppButton } from "./install-app";
@@ -202,6 +203,7 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         {/* Easier reading, letter and word spacing (Dec 22, rec. 10; the switch Dec 24): here only, not in the Aa sheet, to keep that short on phones */}
         <TextSpacingControls />
         <RedLetterToggle />
+        <StrongsToggle />
         <ChapterSwipeControl />
         {/* Phones, Verses Across: the tab bar at the bottom (bottom-tabs.tsx); on by default */}
         {SITE_SIDE === "scriptures" && (

@@ -32,6 +32,7 @@ import { VerseQuick, type QuickAt } from "./verse-quick";
 import { pickWord, WordStudy } from "./word-study";
 import { LevelLegend, useLevelMarks } from "./reading-levels";
 import { RedLetterCtx, useRedLetter, VerseWords } from "./red-letter";
+import { numberTap, StrongsCtx, StrongsHover, StrongsNote, useStrongsMarks } from "./strongs-numbers";
 import { DiffMark } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
 import { ChapterReflection } from "./chapter-reflection";
@@ -470,7 +471,10 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
   });
   const ra = useReadAlong({ cols, rows, bookRef: ref, next, versions, scroller, setVersions });
   const red = useRedLetter(ref.work, ref.book, versions);
-  useLevelMarks(scroller, `${rows.length}|${red.size}|${ref.book}|${ref.chapter}|${versions.join(",")}`);
+  // KJV+ numbers (strongs-numbers.tsx): they split the verse's text nodes, so the underlines and word lights re-measure
+  const sn = useStrongsMarks(ref.work, ref.book, versions);
+  useLevelMarks(scroller, `${rows.length}|${red.size}|${sn.tags.size}|${ref.book}|${ref.chapter}|${versions.join(",")}`);
+  const wordRowsKey = useMemo(() => ({ rows, sn, red }), [rows, sn, red]);
   const study = useStudy();
   // Each verse keeps its marks object while its own marks are unchanged: highlighting one verse re-renders that verse.
   const marks = useSameMarks(useMemo(() => chapterMarks(study.items, ref.work, ref.book, ref.chapter), [study.items, ref.work, ref.book, ref.chapter]));
@@ -497,6 +501,8 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     textTap(v, version, p) {
       const r = { ...ref, verse: v };
       if (drawer) selectStudyVerse({ ...r, version });
+      // KJV+: a tap on one of the small original-word numbers opens its word card (any other tap is unchanged)
+      if (settings.strongsNums && numberTap(p, { work: ref.work, book: ref.book, chapter: ref.chapter, v, version })) return;
       if (settings.wordMode && settings.uiMode !== "simple") void pickWord(p.x, p.y, { work: ref.work, book: ref.book, chapter: ref.chapter, v, version });
       else if (settings.xrefMode) showXref(r);
       else if (settings.highlightMode) {
@@ -768,6 +774,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       <ListenCtx.Provider value={ra}>
       <VerseCtx.Provider value={actions}>
       <RedLetterCtx.Provider value={red}>
+      <StrongsCtx.Provider value={sn}>
         {column ? (
           <ColumnView
             cols={cols}
@@ -783,6 +790,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
         ) : (
           <StackedView cols={cols} rows={rows} marks={marks} />
         )}
+      </StrongsCtx.Provider>
       </RedLetterCtx.Provider>
       </VerseCtx.Provider>
       </ListenCtx.Provider>
@@ -850,7 +858,9 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     <PhoneSheets raised={ra.speech.open} />
     <VerseMenu textsFor={textsFor} versions={versions} onReadFrom={ra.supported ? ra.readFrom : undefined} />
     <LevelLegend raised={ra.speech.open} />
-    <WordStudy scroller={scroller} rowsKey={rows} versions={versions} raised={ra.speech.open} />
+    <StrongsNote versions={versions} raised={ra.speech.open} />
+    <StrongsHover />
+    <WordStudy scroller={scroller} rowsKey={wordRowsKey} versions={versions} raised={ra.speech.open} />
     <VerseQuick
       at={quick}
       bookRef={ref}

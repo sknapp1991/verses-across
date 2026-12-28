@@ -17,6 +17,7 @@ import { InstallAppButton } from "./install-app";
 import { TourButton } from "./tour";
 import { ListenTopButton } from "./audio-player";
 import { RedLetterToggle } from "./red-letter";
+import { StrongsToggle } from "./strongs-numbers";
 import { MoreSheet } from "./more-sheet";
 import { setPageWork } from "@/lib/side";
 import { noteVisit } from "@/lib/reading-position";
@@ -146,6 +147,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
             <SavedSetups />
             <PopHeading>Reading</PopHeading>
             <RedLetterToggle />
+            <StrongsToggle />
             <ChapterSwipeControl />
             <PopHeading>This device</PopHeading>
             <PrivacyControl heading />
