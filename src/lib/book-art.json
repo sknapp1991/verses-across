@@ -29,6 +29,1656 @@
       }
     }
   },
+  "bible/exo": {
+    "dir": "exo",
+    "alt": "A wet sandy path running out across the sea between high cliffs toward a low sun on the horizon",
+    "light": {
+      "accent": "#264342",
+      "soft": "#e7eeeb",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 8.27,
+        "accentOnClassicPaper": 10.24,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 10.69,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#8aa8a7",
+      "soft": "#24312d",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.3,
+        "textOnSoftWorst": 4.68,
+        "inkOnAccent": 7.58,
+        "textOverBackdropWorst": 4.93
+      }
+    }
+  },
+  "bible/lev": {
+    "dir": "lev",
+    "alt": "A fire burning on a low square altar of rough stones at dusk, thin smoke rising over dark hills",
+    "light": {
+      "accent": "#684338",
+      "soft": "#f2ece7",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 6.7,
+        "accentOnClassicPaper": 8.22,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 8.58,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#c4978b",
+      "soft": "#35261f",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.22,
+        "textOnSoftWorst": 5.0,
+        "inkOnAccent": 7.49,
+        "textOverBackdropWorst": 5.3
+      }
+    }
+  },
+  "bible/num": {
+    "dir": "num",
+    "alt": "Rows of thatched tents across a wide desert valley below a tall white cloud",
+    "light": {
+      "accent": "#7c6028",
+      "soft": "#f3ecdf",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 5.92,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#d3b279",
+      "soft": "#392d19",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 5.45,
+        "accentOnClassicPaper": 9.23,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 9.59,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/deu": {
+    "dir": "deu",
+    "alt": "The view from a bare mountain ridge over green and golden plains, a winding river and a hazy distant sea",
+    "light": {
+      "accent": "#61692e",
+      "soft": "#efefe2",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.7,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#a6ac6e",
+      "soft": "#30301e",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.72,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 8.02,
+        "textOverBackdropWorst": 4.66
+      }
+    }
+  },
+  "bible/jos": {
+    "dir": "jos",
+    "alt": "A heap of large wet river stones on the bank of a broad brown river in clear morning sun",
+    "light": {
+      "accent": "#855b36",
+      "soft": "#f1ece3",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.68,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.93,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#c8a078",
+      "soft": "#362c1e",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.71,
+        "textOnSoftWorst": 4.74,
+        "inkOnAccent": 8.01,
+        "textOverBackdropWorst": 4.67
+      }
+    }
+  },
+  "bible/jdg": {
+    "dir": "jdg",
+    "alt": "A white fleece glistening with dew on a dry earthen threshing floor",
+    "light": {
+      "accent": "#746243",
+      "soft": "#f0ece5",
+      "ink": "#ffffff",
+      "backdrop": 0.065,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#b8a584",
+      "soft": "#332d21",
+      "ink": "#100e0b",
+      "backdrop": 0.125,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.72,
+        "textOnSoftWorst": 4.73,
+        "inkOnAccent": 8.02,
+        "textOverBackdropWorst": 4.66
+      }
+    }
+  },
+  "bible/rut": {
+    "dir": "rut",
+    "alt": "A wheat field in late afternoon light, part of it flattened with loose stalks lying between the standing rows",
+    "light": {
+      "accent": "#73632c",
+      "soft": "#f5edde",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.68,
+        "inkOnAccent": 5.9,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#e3c285",
+      "soft": "#392d17",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 6.51,
+        "accentOnClassicPaper": 10.93,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 11.35,
+        "textOverBackdropWorst": 4.66
+      }
+    }
+  },
+  "bible/1sa": {
+    "dir": "1sa",
+    "alt": "Five smooth pale stones and a leather pouch on a flat rock beside a clear stream in a green valley",
+    "light": {
+      "accent": "#2a7059",
+      "soft": "#e6efe9",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#6db69b",
+      "soft": "#25322a",
+      "ink": "#100e0b",
+      "backdrop": 0.125,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.76,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 8.06,
+        "textOverBackdropWorst": 4.64
+      }
+    }
+  },
+  "bible/2sa": {
+    "dir": "2sa",
+    "alt": "Wet new grass on rolling green hills as sunlight breaks through retreating rain clouds",
+    "light": {
+      "accent": "#5c6b06",
+      "soft": "#f2f2df",
+      "ink": "#ffffff",
+      "backdrop": 0.08,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.68,
+        "textOnSoftWorst": 4.82,
+        "inkOnAccent": 5.93,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#bcc449",
+      "soft": "#303017",
+      "ink": "#100e0b",
+      "backdrop": 0.105,
+      "contrast": {
+        "accentWorstBackground": 5.82,
+        "accentOnClassicPaper": 9.84,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 10.22,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/1ki": {
+    "dir": "1ki",
+    "alt": "A view from the mouth of a rocky cave over a misty mountain valley under clearing storm clouds",
+    "light": {
+      "accent": "#504152",
+      "soft": "#f0eced",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 7.37,
+        "accentOnClassicPaper": 9.1,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 9.49,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#b5a2b6",
+      "soft": "#2f272b",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.79,
+        "textOnSoftWorst": 5.0,
+        "inkOnAccent": 8.09,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/2ki": {
+    "dir": "2ki",
+    "alt": "A towering flame-coloured cloud shaped like galloping horses above a river at sunset, a cloak lying on the bank",
+    "light": {
+      "accent": "#945328",
+      "soft": "#f4ebe3",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.94,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#e09366",
+      "soft": "#3b281a",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.51,
+        "textOnSoftWorst": 4.84,
+        "inkOnAccent": 7.8,
+        "textOverBackdropWorst": 4.79
+      }
+    }
+  },
+  "bible/1ch": {
+    "dir": "1ch",
+    "alt": "Stacks of cut cedar logs and squared stone blocks on a hilltop above rolling valleys in morning light",
+    "light": {
+      "accent": "#8e563a",
+      "soft": "#f3ebe4",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 5.94,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#d7997a",
+      "soft": "#38271c",
+      "ink": "#100e0b",
+      "backdrop": 0.105,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.71,
+        "textOnSoftWorst": 4.92,
+        "inkOnAccent": 8.01,
+        "textOverBackdropWorst": 4.66
+      }
+    }
+  },
+  "bible/2ch": {
+    "dir": "2ch",
+    "alt": "Tall bronze pillars in a stone temple courtyard, a glowing golden cloud pouring from its open doorway",
+    "light": {
+      "accent": "#756320",
+      "soft": "#f6eedc",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.65,
+        "textOnSoftWorst": 4.73,
+        "inkOnAccent": 5.89,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#dbc37c",
+      "soft": "#392e14",
+      "ink": "#100e0b",
+      "backdrop": 0.105,
+      "contrast": {
+        "accentWorstBackground": 6.38,
+        "accentOnClassicPaper": 10.74,
+        "textOnSoftWorst": 4.6,
+        "inkOnAccent": 11.16,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/ezr": {
+    "dir": "ezr",
+    "alt": "Courses of pale foundation stones laid on cleared earth, mallets and coiled ropes set down, under a pink dawn sky",
+    "light": {
+      "accent": "#875849",
+      "soft": "#f7eae3",
+      "ink": "#ffffff",
+      "backdrop": 0.065,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.68,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 5.93,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#eeb4a1",
+      "soft": "#3f2215",
+      "ink": "#100e0b",
+      "backdrop": 0.115,
+      "contrast": {
+        "accentWorstBackground": 6.16,
+        "accentOnClassicPaper": 10.33,
+        "textOnSoftWorst": 5.01,
+        "inkOnAccent": 10.73,
+        "textOverBackdropWorst": 4.66
+      }
+    }
+  },
+  "bible/neh": {
+    "dir": "neh",
+    "alt": "A rebuilt city wall of mixed red and sandy stone with a heavy timber gate, shovels leaning against it in low sun",
+    "light": {
+      "accent": "#7b4b2b",
+      "soft": "#f4ebe4",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 5.65,
+        "accentOnClassicPaper": 6.94,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 7.24,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#d09d83",
+      "soft": "#39281b",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.81,
+        "textOnSoftWorst": 4.88,
+        "inkOnAccent": 8.11,
+        "textOverBackdropWorst": 4.61
+      }
+    }
+  },
+  "bible/tob": {
+    "dir": "tob",
+    "alt": "A brown dog on a riverside path beside a large silver fish lying on a flat rock",
+    "light": {
+      "accent": "#57676e",
+      "soft": "#ecedec",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#99abb3",
+      "soft": "#292c2b",
+      "ink": "#100e0b",
+      "backdrop": 0.115,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.77,
+        "textOnSoftWorst": 4.87,
+        "inkOnAccent": 8.07,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/jdt": {
+    "dir": "jdt",
+    "alt": "A cloth travel bag, a clay jug, figs and a round loaf on a stone sill above a hill town at night",
+    "light": {
+      "accent": "#423e4a",
+      "soft": "#eeebeb",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 8.04,
+        "accentOnClassicPaper": 9.95,
+        "textOnSoftWorst": 4.6,
+        "inkOnAccent": 10.39,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#a5a1b0",
+      "soft": "#2d282a",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.33,
+        "textOnSoftWorst": 5.0,
+        "inkOnAccent": 7.62,
+        "textOverBackdropWorst": 4.9
+      }
+    }
+  },
+  "bible/est": {
+    "dir": "est",
+    "alt": "A golden sceptre resting on a purple cushion on white marble steps between purple and cream drapes",
+    "light": {
+      "accent": "#503148",
+      "soft": "#f2ebec",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 8.71,
+        "accentOnClassicPaper": 10.68,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 11.15,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#c29cb5",
+      "soft": "#33242b",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.68,
+        "textOnSoftWorst": 5.08,
+        "inkOnAccent": 7.98,
+        "textOverBackdropWorst": 4.68
+      }
+    }
+  },
+  "bible/1ma": {
+    "dir": "1ma",
+    "alt": "An altar of uncut stones in a stone hall, cut greenery heaped around its base and small clay lamps burning along the walls",
+    "light": {
+      "accent": "#303a46",
+      "soft": "#ececee",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 8.98,
+        "accentOnClassicPaper": 11.09,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 11.57,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#97a2b7",
+      "soft": "#27282d",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.22,
+        "textOnSoftWorst": 5.09,
+        "inkOnAccent": 7.49,
+        "textOverBackdropWorst": 5.34
+      }
+    }
+  },
+  "bible/2ma": {
+    "dir": "2ma",
+    "alt": "Flames leaping from wood on a round stone altar on a hilltop as the sun breaks through storm clouds",
+    "light": {
+      "accent": "#536678",
+      "soft": "#ebedec",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.92,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#8fabbf",
+      "soft": "#282c2d",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.73,
+        "textOnSoftWorst": 4.91,
+        "inkOnAccent": 8.03,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/job": {
+    "dir": "job",
+    "alt": "A huge tower of dust and cloud rising over an empty desert plain under a dark stormy sky",
+    "light": {
+      "accent": "#7e5e40",
+      "soft": "#f1ebe4",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#be9d7e",
+      "soft": "#352b1f",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.35,
+        "textOnSoftWorst": 4.81,
+        "inkOnAccent": 7.63,
+        "textOverBackdropWorst": 4.89
+      }
+    }
+  },
+  "bible/psa": {
+    "dir": "psa",
+    "alt": "Sheep grazing on green pastures beside a still, winding stream among gentle hills",
+    "light": {
+      "accent": "#5e6922",
+      "soft": "#f0f0e1",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.74,
+        "inkOnAccent": 5.94,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#9cb06c",
+      "soft": "#30301c",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.81,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 8.12,
+        "textOverBackdropWorst": 4.6
+      }
+    }
+  },
+  "bible/pro": {
+    "dir": "pro",
+    "alt": "A sunlit hall of stone pillars and arches with a table laid with loaves and a clay jug",
+    "light": {
+      "accent": "#845c24",
+      "soft": "#f3ebe0",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.68,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 5.93,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#cca062",
+      "soft": "#392d1b",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.73,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 8.03,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/ecc": {
+    "dir": "ecc",
+    "alt": "A bare tree leaning on dry hills as a large pale sun sets in a dusty pink sky",
+    "light": {
+      "accent": "#965235",
+      "soft": "#f3ebe4",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 5.9,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#db9a6e",
+      "soft": "#39281c",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.81,
+        "textOnSoftWorst": 4.88,
+        "inkOnAccent": 8.12,
+        "textOverBackdropWorst": 4.6
+      }
+    }
+  },
+  "bible/sng": {
+    "dir": "sng",
+    "alt": "A blossoming tree with young green fruit beside a vineyard, lilies and wildflowers below and doves on a low stone wall",
+    "light": {
+      "accent": "#885754",
+      "soft": "#f3ebe6",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#d4998e",
+      "soft": "#37241e",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.75,
+        "textOnSoftWorst": 5.05,
+        "inkOnAccent": 8.05,
+        "textOverBackdropWorst": 4.64
+      }
+    }
+  },
+  "bible/wis": {
+    "dir": "wis",
+    "alt": "A fountain of bright sparks rising from a stubble field into a blue evening sky",
+    "light": {
+      "accent": "#3f5985",
+      "soft": "#e9edf0",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 5.49,
+        "accentOnClassicPaper": 6.79,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 7.08,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#87aade",
+      "soft": "#212a34",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.78,
+        "textOnSoftWorst": 5.04,
+        "inkOnAccent": 8.08,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/sir": {
+    "dir": "sir",
+    "alt": "A tall evergreen on a mountain slope with wild roses blooming at its foot and snowy peaks behind",
+    "light": {
+      "accent": "#a6453a",
+      "soft": "#f5ebe7",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#f68a7a",
+      "soft": "#3a201a",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.81,
+        "textOnSoftWorst": 5.18,
+        "inkOnAccent": 8.12,
+        "textOverBackdropWorst": 4.6
+      }
+    }
+  },
+  "bible/isa": {
+    "dir": "isa",
+    "alt": "A straight earthen road through a desert in bloom with coral flowers and new pools, toward pink mountains",
+    "light": {
+      "accent": "#3a6c69",
+      "soft": "#e7eeea",
+      "ink": "#ffffff",
+      "backdrop": 0.065,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 5.93,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#80b1ad",
+      "soft": "#27312d",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.78,
+        "textOnSoftWorst": 4.66,
+        "inkOnAccent": 8.08,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/jer": {
+    "dir": "jer",
+    "alt": "A potter's workshop with a large clay jar on a stone wheel, finished pots on the shelves and light from one window",
+    "light": {
+      "accent": "#71502e",
+      "soft": "#f3ebe2",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 5.69,
+        "accentOnClassicPaper": 7.0,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 7.31,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#d09e6d",
+      "soft": "#382b1c",
+      "ink": "#100e0b",
+      "backdrop": 0.13,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.78,
+        "textOnSoftWorst": 4.74,
+        "inkOnAccent": 8.08,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/lam": {
+    "dir": "lam",
+    "alt": "An empty walled hilltop city with an open gate under heavy violet evening clouds",
+    "light": {
+      "accent": "#595667",
+      "soft": "#eeedec",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 5.52,
+        "accentOnClassicPaper": 6.82,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 7.12,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#a09fbc",
+      "soft": "#2b282a",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.22,
+        "textOnSoftWorst": 5.03,
+        "inkOnAccent": 7.49,
+        "textOverBackdropWorst": 5.3
+      }
+    }
+  },
+  "bible/bar": {
+    "dir": "bar",
+    "alt": "Stars and the Milky Way over a quiet river winding through a flat plain lined with date palms",
+    "light": {
+      "accent": "#3e4d65",
+      "soft": "#ebedee",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 6.66,
+        "accentOnClassicPaper": 8.21,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 8.57,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#92a6c4",
+      "soft": "#25292f",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.46,
+        "textOnSoftWorst": 5.04,
+        "inkOnAccent": 7.75,
+        "textOverBackdropWorst": 4.82
+      }
+    }
+  },
+  "bible/ezk": {
+    "dir": "ezk",
+    "alt": "A wide river running between sandy banks lined with fruit trees in full leaf",
+    "light": {
+      "accent": "#324631",
+      "soft": "#eaeee6",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 7.93,
+        "accentOnClassicPaper": 9.76,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 10.18,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#97ae92",
+      "soft": "#283023",
+      "ink": "#100e0b",
+      "backdrop": 0.105,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.79,
+        "textOnSoftWorst": 4.72,
+        "inkOnAccent": 8.09,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/dan": {
+    "dir": "dan",
+    "alt": "Two lions asleep side by side in a stone den, a shaft of light falling from a round opening above",
+    "light": {
+      "accent": "#714f22",
+      "soft": "#f3ebe0",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 5.79,
+        "accentOnClassicPaper": 7.1,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 7.41,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#b99f73",
+      "soft": "#392c1b",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.31,
+        "textOnSoftWorst": 4.66,
+        "inkOnAccent": 7.59,
+        "textOverBackdropWorst": 4.92
+      }
+    }
+  },
+  "bible/sus": {
+    "dir": "sus",
+    "alt": "A walled garden with a still pool shaded by olive trees, folded linen and a flask of oil on a stone bench",
+    "light": {
+      "accent": "#5c5f33",
+      "soft": "#efefe2",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 5.2,
+        "accentOnClassicPaper": 6.42,
+        "textOnSoftWorst": 4.71,
+        "inkOnAccent": 6.7,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#aaaa7d",
+      "soft": "#302f1d",
+      "ink": "#100e0b",
+      "backdrop": 0.135,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.74,
+        "textOnSoftWorst": 4.68,
+        "inkOnAccent": 8.04,
+        "textOverBackdropWorst": 4.64
+      }
+    }
+  },
+  "bible/bel": {
+    "dir": "bel",
+    "alt": "Footprints in fine ash across the stone floor of a pillared temple at dawn, empty dishes on a wooden table",
+    "light": {
+      "accent": "#716339",
+      "soft": "#f0ebe2",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.6,
+        "inkOnAccent": 5.94,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#caaf86",
+      "soft": "#362d1e",
+      "ink": "#100e0b",
+      "backdrop": 0.135,
+      "contrast": {
+        "accentWorstBackground": 5.22,
+        "accentOnClassicPaper": 8.82,
+        "textOnSoftWorst": 4.69,
+        "inkOnAccent": 9.17,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/hos": {
+    "dir": "hos",
+    "alt": "Rain falling on ploughed fields running toward a misty valley between wooded hills",
+    "light": {
+      "accent": "#4e6967",
+      "soft": "#eaedea",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#89aeb7",
+      "soft": "#292f2b",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.77,
+        "textOnSoftWorst": 4.75,
+        "inkOnAccent": 8.07,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/jol": {
+    "dir": "jol",
+    "alt": "Sheaves of cut wheat on a stone threshing floor between rows of vines heavy with dark grapes",
+    "light": {
+      "accent": "#5c2e25",
+      "soft": "#f4eae5",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 8.72,
+        "accentOnClassicPaper": 10.78,
+        "textOnSoftWorst": 4.6,
+        "inkOnAccent": 11.26,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#cf9b99",
+      "soft": "#39221b",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.76,
+        "textOnSoftWorst": 5.11,
+        "inkOnAccent": 8.06,
+        "textOverBackdropWorst": 4.64
+      }
+    }
+  },
+  "bible/amo": {
+    "dir": "amo",
+    "alt": "A broad waterfall pouring into a rushing stream between brown moorland banks",
+    "light": {
+      "accent": "#8b5829",
+      "soft": "#f3ece2",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 5.94,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#d89b62",
+      "soft": "#392c1b",
+      "ink": "#100e0b",
+      "backdrop": 0.125,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.76,
+        "textOnSoftWorst": 4.7,
+        "inkOnAccent": 8.06,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/oba": {
+    "dir": "oba",
+    "alt": "An eagle on a large nest high on a sheer red sandstone cliff above a narrow gorge",
+    "light": {
+      "accent": "#753c2c",
+      "soft": "#f4ebe5",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 6.7,
+        "accentOnClassicPaper": 8.24,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 8.6,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#dd9682",
+      "soft": "#39241b",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.73,
+        "textOnSoftWorst": 5.03,
+        "inkOnAccent": 8.03,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/jon": {
+    "dir": "jon",
+    "alt": "A small wooden sailing ship tossed on high green waves, two large fish leaping from the water nearby",
+    "light": {
+      "accent": "#253e24",
+      "soft": "#e7eee3",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 9.13,
+        "accentOnClassicPaper": 11.22,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 11.71,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#88b191",
+      "soft": "#263221",
+      "ink": "#100e0b",
+      "backdrop": 0.14,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.73,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 8.03,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/mic": {
+    "dir": "mic",
+    "alt": "A grapevine heavy with purple grapes shading a wooden bench by a low stone wall on a sunny hillside",
+    "light": {
+      "accent": "#46364d",
+      "soft": "#efeced",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 8.67,
+        "accentOnClassicPaper": 10.67,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 11.13,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#b2a2c2",
+      "soft": "#2e262c",
+      "ink": "#100e0b",
+      "backdrop": 0.115,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.79,
+        "textOnSoftWorst": 5.06,
+        "inkOnAccent": 8.09,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/nam": {
+    "dir": "nam",
+    "alt": "Dark storm clouds and lightning over mountains and a winding river through a dry golden valley",
+    "light": {
+      "accent": "#7e601a",
+      "soft": "#f1ede1",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.66,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#c1a35c",
+      "soft": "#362e1c",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.63,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 7.92,
+        "textOverBackdropWorst": 4.72
+      }
+    }
+  },
+  "bible/hab": {
+    "dir": "hab",
+    "alt": "A stone watchtower on a ridge at dawn, looking over a wide plain toward a thin line of light",
+    "light": {
+      "accent": "#65587e",
+      "soft": "#eeebed",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 5.01,
+        "accentOnClassicPaper": 6.19,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 6.46,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#b0a1cc",
+      "soft": "#2b262d",
+      "ink": "#100e0b",
+      "backdrop": 0.13,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.76,
+        "textOnSoftWorst": 5.13,
+        "inkOnAccent": 8.06,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/zep": {
+    "dir": "zep",
+    "alt": "Early sunlight over the flat roofs of a quiet hill town, hazy hills beyond",
+    "light": {
+      "accent": "#7a5f4b",
+      "soft": "#f3ebe2",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.9,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#d6ab8a",
+      "soft": "#382b1c",
+      "ink": "#100e0b",
+      "backdrop": 0.115,
+      "contrast": {
+        "accentWorstBackground": 5.26,
+        "accentOnClassicPaper": 8.89,
+        "textOnSoftWorst": 4.73,
+        "inkOnAccent": 9.24,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/hag": {
+    "dir": "hag",
+    "alt": "Cut logs stacked beside a mountain path, a stone house on the green slope below high peaks",
+    "light": {
+      "accent": "#50593a",
+      "soft": "#eceee4",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 5.78,
+        "accentOnClassicPaper": 7.14,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 7.45,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#a2ac87",
+      "soft": "#2e2f21",
+      "ink": "#100e0b",
+      "backdrop": 0.13,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.75,
+        "textOnSoftWorst": 4.68,
+        "inkOnAccent": 8.05,
+        "textOverBackdropWorst": 4.64
+      }
+    }
+  },
+  "bible/zec": {
+    "dir": "zec",
+    "alt": "Two olive trees on either side of a golden bowl of oil on a stone wall, oil running down the stones, in soft evening light",
+    "light": {
+      "accent": "#6c6626",
+      "soft": "#f5f0de",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.77,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#d5c787",
+      "soft": "#362f16",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 6.41,
+        "accentOnClassicPaper": 10.89,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 11.31,
+        "textOverBackdropWorst": 4.6
+      }
+    }
+  },
+  "bible/mal": {
+    "dir": "mal",
+    "alt": "Calves leaping in a pasture by an open wooden stall as a bright sun rises behind rays of cloud",
+    "light": {
+      "accent": "#925608",
+      "soft": "#f7ebdb",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.65,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.89,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#e19946",
+      "soft": "#3f2b13",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.79,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 8.1,
+        "textOverBackdropWorst": 4.61
+      }
+    }
+  },
+  "bible/1es": {
+    "dir": "1es",
+    "alt": "A wooden cart loaded with silver and gold jugs packed in straw on a dusty road through dry golden hills",
+    "light": {
+      "accent": "#6e6517",
+      "soft": "#f1ede2",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#bba66e",
+      "soft": "#352e1d",
+      "ink": "#100e0b",
+      "backdrop": 0.14,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.77,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 8.07,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/2es": {
+    "dir": "2es",
+    "alt": "A wide field of wildflowers under a lilac evening sky, the sun setting behind a line of trees",
+    "light": {
+      "accent": "#69607a",
+      "soft": "#eeebee",
+      "ink": "#ffffff",
+      "backdrop": 0.07,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 5.92,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#bbb2d0",
+      "soft": "#2b252d",
+      "ink": "#100e0b",
+      "backdrop": 0.13,
+      "contrast": {
+        "accentWorstBackground": 5.45,
+        "accentOnClassicPaper": 9.19,
+        "textOnSoftWorst": 5.15,
+        "inkOnAccent": 9.54,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/man": {
+    "dir": "man",
+    "alt": "A heavy iron chain lying in loops on a stone floor as warm light comes through a small high window",
+    "light": {
+      "accent": "#314650",
+      "soft": "#ebedec",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 7.7,
+        "accentOnClassicPaper": 9.48,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 9.89,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#7dabc6",
+      "soft": "#272b2d",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.53,
+        "textOnSoftWorst": 4.94,
+        "inkOnAccent": 7.82,
+        "textOverBackdropWorst": 4.78
+      }
+    }
+  },
+  "bible/3ma": {
+    "dir": "3ma",
+    "alt": "Two elephants walking away down a straight dusty road across dry plains as a great shaft of light opens in the clouds",
+    "light": {
+      "accent": "#466972",
+      "soft": "#eaedeb",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 5.93,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#9db9bb",
+      "soft": "#282e2c",
+      "ink": "#100e0b",
+      "backdrop": 0.105,
+      "contrast": {
+        "accentWorstBackground": 5.24,
+        "accentOnClassicPaper": 8.88,
+        "textOnSoftWorst": 4.8,
+        "inkOnAccent": 9.22,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/4ma": {
+    "dir": "4ma",
+    "alt": "A tall grassy headland of grey rock standing firm as green waves break around its base",
+    "light": {
+      "accent": "#3a544a",
+      "soft": "#eaeee9",
+      "ink": "#ffffff",
+      "backdrop": 0.065,
+      "contrast": {
+        "accentWorstBackground": 6.38,
+        "accentOnClassicPaper": 7.88,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 8.22,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#91aea1",
+      "soft": "#283028",
+      "ink": "#100e0b",
+      "backdrop": 0.115,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.75,
+        "textOnSoftWorst": 4.73,
+        "inkOnAccent": 8.05,
+        "textOverBackdropWorst": 4.64
+      }
+    }
+  },
+  "bible/mat": {
+    "dir": "mat",
+    "alt": "A hillside of white wild lilies above a wide blue lake, small birds in a bright sky",
+    "light": {
+      "accent": "#336c75",
+      "soft": "#e9edec",
+      "ink": "#ffffff",
+      "backdrop": 0.07,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#96c0ca",
+      "soft": "#272f2d",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 5.55,
+        "accentOnClassicPaper": 9.42,
+        "textOnSoftWorst": 4.75,
+        "inkOnAccent": 9.78,
+        "textOverBackdropWorst": 4.6
+      }
+    }
+  },
+  "bible/mrk": {
+    "dir": "mrk",
+    "alt": "An empty rowing boat on a glassy lake at sunset as the storm clouds peel away",
+    "light": {
+      "accent": "#374546",
+      "soft": "#e8edea",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 7.8,
+        "accentOnClassicPaper": 9.63,
+        "textOnSoftWorst": 4.6,
+        "inkOnAccent": 10.05,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#9faaa8",
+      "soft": "#28302c",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.78,
+        "textOnSoftWorst": 4.7,
+        "inkOnAccent": 8.08,
+        "textOverBackdropWorst": 4.62
+      }
+    }
+  },
+  "bible/luk": {
+    "dir": "luk",
+    "alt": "A flock of sheep around a small campfire on a night hillside, a great swirl of light in the sky above a village",
+    "light": {
+      "accent": "#2e4155",
+      "soft": "#eaeced",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 8.19,
+        "accentOnClassicPaper": 10.1,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 10.55,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#9ba6cd",
+      "soft": "#252a2f",
+      "ink": "#100e0b",
+      "backdrop": 0.1,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.71,
+        "textOnSoftWorst": 4.98,
+        "inkOnAccent": 8.01,
+        "textOverBackdropWorst": 4.66
+      }
+    }
+  },
   "bible/jhn": {
     "dir": "jhn",
     "alt": "A small clay lamp burning on a stone by a still lake before dawn",
@@ -56,6 +1706,696 @@
         "textOnSoftWorst": 5.05,
         "inkOnAccent": 7.52,
         "textOverBackdropWorst": 5.26
+      }
+    }
+  },
+  "bible/act": {
+    "dir": "act",
+    "alt": "Wind blowing a white curtain through an open shuttered window into a bare whitewashed room, small lamps burning on the walls and dry leaves on the floor",
+    "light": {
+      "accent": "#8e571d",
+      "soft": "#f2ebe3",
+      "ink": "#ffffff",
+      "backdrop": 0.07,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 5.92,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#dfa77f",
+      "soft": "#372b1d",
+      "ink": "#100e0b",
+      "backdrop": 0.125,
+      "contrast": {
+        "accentWorstBackground": 5.25,
+        "accentOnClassicPaper": 8.82,
+        "textOnSoftWorst": 4.77,
+        "inkOnAccent": 9.17,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/rom": {
+    "dir": "rom",
+    "alt": "An old olive tree with bands tied around its trunk on a sunny hillside of terraced groves",
+    "light": {
+      "accent": "#626844",
+      "soft": "#edede5",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.65,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.9,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#a4b282",
+      "soft": "#303023",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 4.88,
+        "accentOnClassicPaper": 8.2,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 8.52,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/1co": {
+    "dir": "1co",
+    "alt": "A bronze hand mirror lying on a dark wooden table, dimly reflecting a window",
+    "light": {
+      "accent": "#49332a",
+      "soft": "#f2ebe6",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 9.08,
+        "accentOnClassicPaper": 11.21,
+        "textOnSoftWorst": 4.6,
+        "inkOnAccent": 11.7,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#b79c91",
+      "soft": "#35271f",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.21,
+        "textOnSoftWorst": 4.97,
+        "inkOnAccent": 7.49,
+        "textOverBackdropWorst": 5.82
+      }
+    }
+  },
+  "bible/2co": {
+    "dir": "2co",
+    "alt": "A cracked clay jar in a dark stone niche, golden light shining through its cracks",
+    "light": {
+      "accent": "#634120",
+      "soft": "#f3ebe1",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 7.13,
+        "accentOnClassicPaper": 8.75,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 9.13,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#b59d87",
+      "soft": "#3a2b1b",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.21,
+        "textOnSoftWorst": 4.74,
+        "inkOnAccent": 7.49,
+        "textOverBackdropWorst": 5.09
+      }
+    }
+  },
+  "bible/gal": {
+    "dir": "gal",
+    "alt": "A wooden ox yoke lying in the grass by an open field gate, a path running off across the fields",
+    "light": {
+      "accent": "#646815",
+      "soft": "#eff0e2",
+      "ink": "#ffffff",
+      "backdrop": 0.065,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.68,
+        "textOnSoftWorst": 4.73,
+        "inkOnAccent": 5.92,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#a4ad5d",
+      "soft": "#30301c",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.71,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 8.01,
+        "textOverBackdropWorst": 4.66
+      }
+    }
+  },
+  "bible/eph": {
+    "dir": "eph",
+    "alt": "A bronze helmet, a round shield, sandals and leather belts laid on a stone bench under an arch open to the hills",
+    "light": {
+      "accent": "#62636e",
+      "soft": "#e9eeec",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.68,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 5.93,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#bdd3d7",
+      "soft": "#26302e",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 7.08,
+        "accentOnClassicPaper": 11.93,
+        "textOnSoftWorst": 4.71,
+        "inkOnAccent": 12.4,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/php": {
+    "dir": "php",
+    "alt": "A straight packed-earth track between two posts hung with laurel wreaths, open fields beyond",
+    "light": {
+      "accent": "#5c6939",
+      "soft": "#eeefe3",
+      "ink": "#ffffff",
+      "backdrop": 0.09,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.65,
+        "textOnSoftWorst": 4.68,
+        "inkOnAccent": 5.9,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#b2bb81",
+      "soft": "#2f301f",
+      "ink": "#100e0b",
+      "backdrop": 0.1,
+      "contrast": {
+        "accentWorstBackground": 5.41,
+        "accentOnClassicPaper": 9.12,
+        "textOnSoftWorst": 4.66,
+        "inkOnAccent": 9.48,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/col": {
+    "dir": "col",
+    "alt": "A great old tree with deep roots beside a stream and a low stone wall in green meadows",
+    "light": {
+      "accent": "#6b6632",
+      "soft": "#f0efe2",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.65,
+        "textOnSoftWorst": 4.73,
+        "inkOnAccent": 5.89,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#b0a962",
+      "soft": "#31301c",
+      "ink": "#100e0b",
+      "backdrop": 0.105,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.7,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 8.0,
+        "textOverBackdropWorst": 4.67
+      }
+    }
+  },
+  "bible/1th": {
+    "dir": "1th",
+    "alt": "Wooden sailing boats moored along a stone quay in a calm harbour as the sun rises over the hills",
+    "light": {
+      "accent": "#365353",
+      "soft": "#e8edeb",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 6.44,
+        "accentOnClassicPaper": 7.93,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 8.28,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#77b2bb",
+      "soft": "#27312e",
+      "ink": "#100e0b",
+      "backdrop": 0.115,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.81,
+        "textOnSoftWorst": 4.66,
+        "inkOnAccent": 8.12,
+        "textOverBackdropWorst": 4.6
+      }
+    }
+  },
+  "bible/2th": {
+    "dir": "2th",
+    "alt": "A massive rock standing in a dark, restless sea under heavy clouds, sunlight on its face",
+    "light": {
+      "accent": "#1b3748",
+      "soft": "#ecedee",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 9.61,
+        "accentOnClassicPaper": 11.9,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 12.42,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#a0a2d2",
+      "soft": "#262a2f",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.6,
+        "textOnSoftWorst": 5.01,
+        "inkOnAccent": 7.89,
+        "textOverBackdropWorst": 4.73
+      }
+    }
+  },
+  "bible/1ti": {
+    "dir": "1ti",
+    "alt": "A single marble column on a broad stone base among pale ruins under a clear blue sky",
+    "light": {
+      "accent": "#40697e",
+      "soft": "#e9eeee",
+      "ink": "#ffffff",
+      "backdrop": 0.065,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 5.92,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#6fafd4",
+      "soft": "#242d30",
+      "ink": "#100e0b",
+      "backdrop": 0.14,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.76,
+        "textOnSoftWorst": 4.85,
+        "inkOnAccent": 8.06,
+        "textOverBackdropWorst": 4.64
+      }
+    }
+  },
+  "bible/2ti": {
+    "dir": "2ti",
+    "alt": "A laurel branch and a worn cloak on a stone bench below a barred window in a bare room at evening",
+    "light": {
+      "accent": "#5b3c28",
+      "soft": "#f3ebe4",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 7.68,
+        "accentOnClassicPaper": 9.44,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 9.85,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#aca196",
+      "soft": "#38291c",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.31,
+        "textOnSoftWorst": 4.85,
+        "inkOnAccent": 7.59,
+        "textOverBackdropWorst": 4.92
+      }
+    }
+  },
+  "bible/tit": {
+    "dir": "tit",
+    "alt": "A rocky island harbour with moored sailing boats, white stone houses and tall cypresses above clear turquoise water",
+    "light": {
+      "accent": "#306e64",
+      "soft": "#e7eeea",
+      "ink": "#ffffff",
+      "backdrop": 0.065,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 5.91,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#73b3aa",
+      "soft": "#25322d",
+      "ink": "#100e0b",
+      "backdrop": 0.115,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.75,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 8.05,
+        "textOverBackdropWorst": 4.64
+      }
+    }
+  },
+  "bible/phm": {
+    "dir": "phm",
+    "alt": "An open wooden gate in a dry-stone wall at evening, a dirt path leading to a village on the hills",
+    "light": {
+      "accent": "#584145",
+      "soft": "#f0ecea",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 7.29,
+        "accentOnClassicPaper": 8.95,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 9.34,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#baa2a5",
+      "soft": "#302725",
+      "ink": "#100e0b",
+      "backdrop": 0.12,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.8,
+        "textOnSoftWorst": 5.02,
+        "inkOnAccent": 8.1,
+        "textOverBackdropWorst": 4.61
+      }
+    }
+  },
+  "bible/heb": {
+    "dir": "heb",
+    "alt": "An iron anchor with its rope on a pebble shore beside a calm sea, a soft glow on the horizon",
+    "light": {
+      "accent": "#6b644a",
+      "soft": "#f4eedf",
+      "ink": "#ffffff",
+      "backdrop": 0.065,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.67,
+        "textOnSoftWorst": 4.71,
+        "inkOnAccent": 5.92,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#daccb0",
+      "soft": "#362e18",
+      "ink": "#100e0b",
+      "backdrop": 0.105,
+      "contrast": {
+        "accentWorstBackground": 6.9,
+        "accentOnClassicPaper": 11.71,
+        "textOnSoftWorst": 4.67,
+        "inkOnAccent": 12.17,
+        "textOverBackdropWorst": 4.61
+      }
+    }
+  },
+  "bible/jas": {
+    "dir": "jas",
+    "alt": "Young green shoots in a furrowed field under gathering rain clouds, two water jars by a stone wall",
+    "light": {
+      "accent": "#695235",
+      "soft": "#f2ece3",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 5.7,
+        "accentOnClassicPaper": 7.04,
+        "textOnSoftWorst": 4.63,
+        "inkOnAccent": 7.35,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#cba691",
+      "soft": "#372c1d",
+      "ink": "#100e0b",
+      "backdrop": 0.155,
+      "contrast": {
+        "accentWorstBackground": 4.95,
+        "accentOnClassicPaper": 8.34,
+        "textOnSoftWorst": 4.73,
+        "inkOnAccent": 8.67,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/1pe": {
+    "dir": "1pe",
+    "alt": "A house of many-coloured fitted stones with a tiled roof in warm afternoon light",
+    "light": {
+      "accent": "#8a5a0c",
+      "soft": "#f5ebdd",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 5.94,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#d89d54",
+      "soft": "#3c2b16",
+      "ink": "#100e0b",
+      "backdrop": 0.115,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.81,
+        "textOnSoftWorst": 4.68,
+        "inkOnAccent": 8.12,
+        "textOverBackdropWorst": 4.6
+      }
+    }
+  },
+  "bible/2pe": {
+    "dir": "2pe",
+    "alt": "A bright morning star over dark mountain valleys at dawn, a lantern glowing on a wall in the foreground",
+    "light": {
+      "accent": "#745c7c",
+      "soft": "#efebee",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 5.9,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#bc9dc3",
+      "soft": "#2d252d",
+      "ink": "#100e0b",
+      "backdrop": 0.125,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.74,
+        "textOnSoftWorst": 5.12,
+        "inkOnAccent": 8.04,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/1jn": {
+    "dir": "1jn",
+    "alt": "Sunlight pouring through a forest canopy onto a quiet path beside a still pool",
+    "light": {
+      "accent": "#556c19",
+      "soft": "#f4f2df",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.66,
+        "textOnSoftWorst": 4.84,
+        "inkOnAccent": 5.9,
+        "textOverBackdropWorst": 4.63
+      }
+    },
+    "dark": {
+      "accent": "#d0cf70",
+      "soft": "#312f16",
+      "ink": "#100e0b",
+      "backdrop": 0.105,
+      "contrast": {
+        "accentWorstBackground": 6.72,
+        "accentOnClassicPaper": 11.34,
+        "textOnSoftWorst": 4.71,
+        "inkOnAccent": 11.78,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/2jn": {
+    "dir": "2jn",
+    "alt": "A straight path between apple trees heavy with red fruit, leading to a sunlit cottage",
+    "light": {
+      "accent": "#753123",
+      "soft": "#f6eae4",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 7.31,
+        "accentOnClassicPaper": 9.05,
+        "textOnSoftWorst": 4.6,
+        "inkOnAccent": 9.44,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#e7927d",
+      "soft": "#3c2219",
+      "ink": "#100e0b",
+      "backdrop": 0.11,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.8,
+        "textOnSoftWorst": 5.08,
+        "inkOnAccent": 8.1,
+        "textOverBackdropWorst": 4.61
+      }
+    }
+  },
+  "bible/3jn": {
+    "dir": "3jn",
+    "alt": "A sunny courtyard with an open wooden door, bread and a clay jug set on a table beside it",
+    "light": {
+      "accent": "#503023",
+      "soft": "#f5ebe5",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 9.11,
+        "accentOnClassicPaper": 11.22,
+        "textOnSoftWorst": 4.65,
+        "inkOnAccent": 11.71,
+        "textOverBackdropWorst": 4.62
+      }
+    },
+    "dark": {
+      "accent": "#e0948d",
+      "soft": "#3a251a",
+      "ink": "#100e0b",
+      "backdrop": 0.125,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.76,
+        "textOnSoftWorst": 4.95,
+        "inkOnAccent": 8.06,
+        "textOverBackdropWorst": 4.63
+      }
+    }
+  },
+  "bible/jud": {
+    "dir": "jud",
+    "alt": "Withered trees with dry hanging fruit on a cliff above a foaming sea under racing clouds",
+    "light": {
+      "accent": "#253533",
+      "soft": "#e8edea",
+      "ink": "#ffffff",
+      "backdrop": 0.055,
+      "contrast": {
+        "accentWorstBackground": 9.91,
+        "accentOnClassicPaper": 12.26,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 12.79,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#65b4b7",
+      "soft": "#27312c",
+      "ink": "#100e0b",
+      "backdrop": 0.135,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 7.73,
+        "textOnSoftWorst": 4.67,
+        "inkOnAccent": 8.03,
+        "textOverBackdropWorst": 4.65
+      }
+    }
+  },
+  "bible/rev": {
+    "dir": "rev",
+    "alt": "A clear river running through a green valley between rows of fruit trees, pale cliffs in the distance",
+    "light": {
+      "accent": "#466b5f",
+      "soft": "#e7eeea",
+      "ink": "#ffffff",
+      "backdrop": 0.06,
+      "contrast": {
+        "accentWorstBackground": 4.6,
+        "accentOnClassicPaper": 5.69,
+        "textOnSoftWorst": 4.61,
+        "inkOnAccent": 5.93,
+        "textOverBackdropWorst": 4.61
+      }
+    },
+    "dark": {
+      "accent": "#88b6a7",
+      "soft": "#26312b",
+      "ink": "#100e0b",
+      "backdrop": 0.1,
+      "contrast": {
+        "accentWorstBackground": 4.89,
+        "accentOnClassicPaper": 8.23,
+        "textOnSoftWorst": 4.66,
+        "inkOnAccent": 8.54,
+        "textOverBackdropWorst": 4.65
       }
     }
   },
