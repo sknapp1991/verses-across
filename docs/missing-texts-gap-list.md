@@ -429,8 +429,8 @@ Just behind these: the **Dasam Granth** and **Bhai Gurdas** (Sikh; AI, source li
 | Welsh: Book of Taliesin, Black Book of Carmarthen (Four Ancient Books of Wales) | W. F. Skene, 1868 | IA `fourancientbooks01skenuoft` (seen) | PD | ~150k | Middle Welsh | M | |
 | Welsh Triads | Skene 1868 / Probert | unverified | PD | ~15k | Middle Welsh | L | Avoid Iolo's *Barddas* (1862) unless labelled a forgery. |
 | Scottish Gaelic: *Carmina Gadelica* vols 1-2 | A. Carmichael, 1900 | IA vol 1 `carminagadelicah03carm`, vol 2 `carminagadelicah04carm` (1900; done). `h01carm`/`h02carm` are the 1928 2nd ed. | PD (1900; vols 3+ are 1940-71, not) | ~200k | Gaelic in the same book | M | **Done** (English only, `carmina-gadelica`; Gaelic still to do). Prayers and blessings, Celtic Christian. Beloved. |
-| Norse: Heimskringla (Ynglinga saga) | Samuel Laing, 1844/1889 | IA `heimskringlaorsa01snor` (seen) | PD | ~400k | Old Norse PD | L | |
-| Danish: Saxo Grammaticus books 1-9 | Oliver Elton, 1894 | IA `firstninebookso00saxo` (seen) | PD | ~150k | Latin | M | Norse gods and Hamlet's source. |
+| Norse: Heimskringla (Ynglinga saga) | Samuel Laing, 1844 | Wikisource (validated transcription of the 1844 vol 1, IA `b29324920_0001`); `heimskringlaorsa01snor` is the 1889 revision; PG #598 has no Ynglinga saga | PD | ~15k (Ynglinga + Preface) | Old Norse PD | L | **Done** (Ynglinga saga + Snorri's Preface only, `ynglinga-saga`). The later sagas of the Heimskringla not done. |
+| Danish: Saxo Grammaticus books 1-9 | Oliver Elton, 1894 | IA `cu31924089406593` (done; `firstninebookso00saxo` lacks pp. 32-84) | PD | ~140k | Latin | M | **Done** (on the site, `saxo`; Preface and Books 1-9). Norse gods and Hamlet's source. |
 | Germanic: Nibelungenlied | Shumway / Armour | PG #1151, #3636 (seen) | PD | ~120k | MHG | L | Library Across maybe. |
 | Estonian: *Kalevipoeg* | W. F. Kirby, *Hero of Esthonia*, 1895 (retelling) | IA `heroofesthoniaot02kirbuoft` (seen) | PD | ~80k | Estonian 1857-61 PD | L | AI from the Estonian for a real translation. |
 | Finnish: *Kanteletar* | none PD English | - | | ~50k | Finnish PD | L | |

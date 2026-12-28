@@ -25,7 +25,7 @@ The Welsh [Mabinogion](/read/mabinogion/mabinogion/6) is medieval storytelling, 
 
 The Finnish [Kalevala](/read/kalevala/kalevala/1) was arranged by Elias Lönnrot in the nineteenth century from songs handed down by memory. The world is formed from a broken egg, and the old singer Väinämöinen wins contests with words of power.
 
-From Ireland the library also has two early tales, [The Voyage of Bran](/read/voyage-of-bran/voyage-of-bran/1) and [The Second Battle of Moytura](/read/cath-maige-tuired/cath-maige-tuired/1), and from Scotland the [Carmina Gadelica](/read/carmina-gadelica/invocations/1), Gaelic Christian prayers and blessings with some older folk elements.
+From Ireland the library also has two early tales, [The Voyage of Bran](/read/voyage-of-bran/voyage-of-bran/1) and [The Second Battle of Moytura](/read/cath-maige-tuired/cath-maige-tuired/1), and from Scotland the [Carmina Gadelica](/read/carmina-gadelica/invocations/1), Gaelic Christian prayers and blessings with some older folk elements. From Scandinavia come two histories that tell the old gods as men: Snorri's [Ynglinga saga](/read/ynglinga-saga/ynglinga-saga/1) and the first nine books of Saxo Grammaticus's [Danish History](/read/saxo/saxo-1/1).
 
 Our library does not yet hold texts for Slavic, Baltic or Anglo-Saxon religion.
 

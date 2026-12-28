@@ -1,0 +1,49 @@
+# Elton's "Additions and Corrections" (1894, the leaf after the Index; archive.org cu31924089406593, leaf 567), each
+# row read on the page images: "page|as printed|as corrected". A page range ("68-81") changes every occurrence on
+# those pages; a single page must hold the words exactly once. Entries for the Introduction, the notes and the
+# Appendixes are left out (not imported), and so are "223, for Frode read FRODE" and "366, for Harald read HARALD"
+# (small capitals only). "58, for siezed read seized": the vote of the scans already reads "seized".
+#
+# "29, top, for Vaarnsland read Värnsland": the word stands at the top of p. 9 (none on p. 29): a misprint for 9.
+9|Vaarnsland|Värnsland
+30|assailed Handvan,|assailed Handwan,
+# "30, line 2": the second Handvan on p. 30 is in the same story
+30|captured Handvan,|captured Handwan,
+# "62, for Helgi read Helge": Ro's brother, on pp. 62-64 (the Helgi of Halogaland in Book 3 is another man). Book 3
+# opens "When Helgi had slain Hodbrodd" (p. 83): the errata does not reach it, so it stays as printed.
+62-64|Helgi|Helge
+# "68 and 78, for Ingell read Ingild": Agnar's father, once on each page
+68-78|Ingell|Ingild
+# "72 foll., for Bjarke, Hjalte, read Biarke, Hialte": the episode begins on p. 68, and the Index's own
+# "Hialte, 68, 71" shows the correction is meant for the whole of it (pp. 68-81)
+68-81|Bjarke|Biarke
+68-81|Hjalte|Hialte
+# "74, for Skulde, Rute, read Skulda, Ruta": Rolf's sister and Hiartuar's wife, throughout the episode (pp. 68-80)
+68-80|Skulde|Skulda
+68-80|Rute|Ruta
+87-87|Cuse|Kuse
+94|Hrossthiolf|Hrossthiof
+# "95, after Hrosstheow add Hróptr" (the comma is ours)
+95|[Hrosstheow]|[Hrosstheow, Hróptr]
+# "104 foll., for Koll read Koller": Horwendil's foe in Book 3 (the Kolls of Books 1 and 5 are other men)
+104-106|Koll|Koller
+112|knotted tapestry|woven knots
+126|there was a women|there was a woman
+135|Vermund|Wermund
+# "192, for Rutenians read Ruthenians (bis)": both on p. 192 ("Rutenian fleet", p. 191, is left as printed)
+192-192|Rutenians|Ruthenians
+194|Olimar|Olmar
+196|Esthonia and Kurland|Esthonia and Kurland with Öland
+199|Aswit|Aswid
+202|district of Wig|district of Wik
+208-208|Kervil|Kerwil
+263|king's nephew Erik|king's grandson Erik
+275-277|Blackmen|Blacmen
+288-290|Regnald|Ragnald
+288|Drott|Drota
+296|in Skane|in Skaane
+343|at Gotland|at Gothland
+349|tossing a goat's hide from one to the other|with mutual motion of goatish backs
+368|Helle,|Ella,
+370|the succeeding king|the king chosen in his stead
+379|He unhallowed the error of misbelievers, pulled down the shrines,|He pulled down the shrines that had been profaned by the error of misbelievers,

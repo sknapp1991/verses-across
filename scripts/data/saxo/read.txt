@@ -1,0 +1,174 @@
+# Readings from the page images (archive.org cu31924089406593), Dec 28: "book:paragraph|as the vote left it|as printed".
+# Book 0 is Saxo's Preface. Each row must match exactly once (¦ stands for a bar).
+# p5,6; pencil strokes round 'terrify' in this scan
+0:6|dost more/terrify\to/thy foes|dost more terrify to thy foes
+# p33,34
+1:64|named Vi¥e, shrinking|named Uffe, shrinking
+# p43,44
+1:88|when lie has parted|when he has parted
+# p36,37
+1:72|to thegodFrey.|to the god Frey.
+# p61,62
+2:33|He left three sons, Halfdan, and Skat|He left three sons, Halfdan, Ro, and Skat
+# p63
+2:35|went back freeboofcing to|went back freebooting to
+# p65,66
+2:38|exposed to the names, with|exposed to the flames, with
+# p46
+2:3|the belly heedfuUy,|the belly heedfully,
+# p56,57
+2:25|" King! most of us|"O King! most of us
+# p62
+2:34|called Hunding's- Bane,|called Hunding's-Bane,
+# p73
+2:48|let each man, he is valorous|let each man, as he is valorous
+# p73,74
+2:49|See how the furious and confident|See how the enemy, furious and confident
+# p73,74
+2:49|as though sure o. victory|as though sure of victory
+# p75,76
+2:54|as a rg,-¦ torrent|as a torrent
+# p78; printed 'laughto', spaced here
+2:58|with one laugh cover|with one laugh to cover
+# p81,82
+2:69|HiARTUAR rejoiced|Hiartuar rejoiced
+# p88,89
+3:9|of Balder 's insolence|of Balder's insolence
+# p89
+3:10|as if j' they would|as if they would
+# p89
+3:10|for war. doth prosperity|for war. Thus doth prosperity
+# p99,100; 'H 2' is the printer's signature
+3:25|by the h guile of|by the guile of
+# p104,105,106; printed 'Koll', Elton's correction 'Koller'
+3:30|KoU, marvelled at|Koller marvelled at
+# p156,157
+5:10|that Jie might not|that he might not
+# p156,157
+5:10|was ruthless, to tillers|was ruthless, but to tillers
+# p175,176,177
+5:90|child of the unvanquished,be too|child of the unvanquished, be too
+# p178,179,180; 'N 2' is the signature
+5:92|Nought n but death|Nought but death
+# p171
+5:81|addere mas re/fit.'"|addere mas renuit?"
+# p187,188,189
+5:101|their fathers.{/) But|their fathers. (f) But
+# p187,188,189
+5:101|same crime. (Q Also|same crime. (l) Also
+# p190
+5:104|allied himself with 01m ar. King|allied himself with Olmar, King
+# p192,193,194
+5:113|in battle. (6) He also|in battle. (b) He also
+# p192,193,194
+5:113|from four.(/) He|from four. (f) He
+# p229,230
+6:22|carry oft "the wives|carry off the wives
+# p226,227,228
+6:20|cut off' his last|cut off his last
+# p230,231,232
+6:23|services for the duel. they|services for the duel, they
+# p212
+6:1|one HiARN, very|one Hiarn, very
+# p225,226
+6:18|in them, and. thinking|in them, and, thinking
+# p238
+6:28|ceremoniouslysolemnised. solemnised.|ceremoniously solemnised.
+# p220
+6:8|a heart that is un warlike|a heart that is unwarlike
+# p291,292,293
+7:83|Half rejoined that|Halfdan rejoined that
+# p272
+7:19|' Quit the care|"Quit the care
+# p272
+7:20|" thou whom I have sought|"O thou whom I have sought
+# p284
+7:66|Sweet, 0 my bride|Sweet, O my bride
+# p307
+7:107|Redward[?], Rand and Erand f?].|Redward [?], Rand and Erand [?].
+# p309,310,311,312
+8:2|So the maidens T have named|So the maidens I have named
+# p312,313
+8:4|in the town F[i]alui;|in the town F[i]alu;
+# p314,315,316
+8:6|going over the land.|going over the dry land.
+# p329,330
+8:25|commonly called Rolung.|commonly called Rölung.
+# p332,333,334
+8:29|who used al/ other times|who used at other times
+# p339,340
+8:34|meant to flee. z And|meant to flee. And
+# p372
+9:12|taking all the sons he had by Thora,in addition toUbbe,|taking all the sons he had by Thora, in addition to Ubbe,
+# p372,373,374,375,376
+9:13|upon them. [31] Meanwhile|upon them. Meanwhile
+# p372,373,374,375,376
+9:13|grandfather Esbem to|grandfather Esbern to
+# p364,365,366
+9:6|brothers Si ward, Biorn, Agnar, and I war.|brothers Siward, Biorn, Agnar, and Iwar.
+# p369,370
+9:10|fleet of Si ward had|fleet of Siward had
+# p385,386
+9:24|England, tho greater|England, the greater
+# p386,387,388,389,390
+9:27|with the fulne>s of|with the fulness of
+# p259
+6:114|"When, 0 King Hakon|"When, O King Hakon
+# p325,326
+8:17|standard, 0 War-god|standard, O War-god
+# p327,328
+8:21|peoples, 0 Semgala|peoples, O Semgala
+# p65,66
+2:38|when the f casters asked|when the feasters asked
+# p78
+2:58|sank down half -conscious|sank down half-conscious
+# p226,227,228; 'Q 2' is the signature
+6:20|Russians,from the mountain Q 2 hiding-places|Russians, from the mountain hiding-places
+# p230,231,232
+6:23|than Hanef 's.|than Hanef's.
+# p202,203
+5:132|to death. (6) He also|to death. (b) He also
+# p243,244; 'K 2' is the signature
+6:32|Helge leapt K 2 from|Helge leapt from
+# p244,245
+6:33|scar. Half dan had|scar. Halfdan had
+# p291,292,293
+7:83|that Half dan was|that Halfdan was
+# p272,273
+7:24|marry Ottar 's sister|marry Ottar's sister
+# p274,275,276,277; 'T 2' is the signature
+7:27|get on by t the most|get on by the most
+# p323,324; 'Y 2' is the signature
+8:15|executioner, he y wore|executioner, he wore
+# p332,333,334
+8:29|put a live dog it;|put a live dog in it;
+# p254
+6:76|Thou who nowlickest|Thou who now lickest
+# p376,377,378
+9:14|charge of I war, and|charge of Iwar, and
+# p90,91
+3:12|remembered that Rolfs father|remembered that Rolf's father
+# p96,97,98,99
+3:22|put one Oiler [Wuldor?]|put one Oller [Wuldor?]
+# p96,97,98,99
+3:22|ten years Oiler held|ten years Oller held
+# p127,128
+4:12|But Arnleth, having|But Amleth, having
+# p145,146,147; the r is worn
+4:35|When Buyiwil attacked|When Huyrwil attacked
+# p342,343
+8:39|landed at Rligen,|landed at Rügen,
+# p312,313
+8:4|Story-teller Holinstein the White|Story-teller Holmstein the White
+# p99
+3:23|Thus Oiler was driven|Thus Oller was driven
+# p312
+8:3|by the Wienie Mere.|by the Wienic Mere.
+# p278; Signe's verses run on, each opened again
+7:32|delights in fierceness."|delights in fierceness.
+# p278
+7:33|He who strictly judges|"He who strictly judges
+# p278; the mark is worn to a dot
+7:34|This man is not prized|"This man is not prized
+# p256
+6:93|For oft has the virtue of another|"For oft has the virtue of another

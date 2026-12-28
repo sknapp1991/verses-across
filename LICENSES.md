@@ -570,6 +570,51 @@ beside it are not given). Every page was read against the page images; each book
 
 Each text was then checked by an independent whole-verse sample against the page images (the SBE texts read in full).
 
+## The Ynglinga saga, from Snorri Sturluson's Heimskringla (Samuel Laing) (added Dec 28 2026, `scripts/import-ynglinga.ts`)
+
+- The Heimskringla; or, Chronicle of the Kings of Norway, translated from the Icelandic of Snorro Sturleson by Samuel
+  Laing (1780-1868), vol. 1 (London: Longman, Brown, Green and Longmans, 1844), pp. 211-261: Snorri's Preface
+  (pp. 211-215) and Saga I, the Ynglinga saga (pp. 216-261). Public domain (published 1844). Only these two are on
+  the site, not the rest of the Heimskringla. Snorri, a Christian Icelandic scholar, wrote it around 1230; it
+  presents Odin and the Æsir as human chiefs who came from Asia and were worshipped as gods after their deaths
+  (euhemerism), and draws on older poems, above all Thjodolf of Hvin's Ynglingatal. The licence note and the shelf
+  note say so.
+- Chapter = Laing's chapter (he counts 55; modern editions of the Old Norse count 50), titled with his side-note
+  heading; verse = paragraph; each stanza of the skaldic verse is its own verse, lines kept. Laing's verse renderings
+  are free rhymed paraphrases. Left out: Laing's footnotes and his introduction and memoir of Snorri. The Preface's
+  small-capital sub-heading ("Of the Priest Are hinn Frode") is verse 6 of the Preface, set in ordinary letters.
+- Not used: Project Gutenberg #598 (Laing's Heimskringla, Douglas B. Killings) has no Ynglinga saga (it starts at
+  Halfdan the Black) and follows the 1889 edition revised by R. B. Anderson; archive.org `heimskringlaorsa01snor` (the
+  gap list's lead) is that 1889 revision too. The 1844 printing is used instead.
+- Text: Wikisource's transcription of the 1844 printing (Index "The Heimskringla; or, Chronicle of the Kings of
+  Norway Vol 1.djvu", djvu pages 225-275, all 51 pages proofread and validated by a second reader), read page by page
+  from each Page's wikitext (US public domain; a faithful transcription adds no new copyright). The scan behind it is
+  archive.org `b29324920_0001` (Wellcome Collection). Witnesses: archive.org's own OCR of that scan and of a second
+  copy of the 1844 printing, `TheHeimskringlao000365908v1SnorReyk` (National Library of Iceland); 99.9% and 99.7% of
+  the words align. Listed as doubts: every word both OCRs read otherwise than the transcription (even if not the same
+  way), every stop both read otherwise, a ; or : where an OCR has a comma or full stop, and a comma against a full
+  stop where both OCRs and the next word's capital agree (in prose; the OCRs read the verse's small commas as stops).
+  All 69 left after the fixes were looked at, the doubtful ones on the page images, and are listed in the importer.
+  The OCRs cannot see every slip of a stop, so a few may remain.
+- 25 slips in the validated transcription (24 in the text, 1 in a heading) were mended on the page images (`FIXES`
+  and `TITLE_FIXES` in the importer): names and words misread by an earlier OCR and kept ("Adds" for Adils twice,
+  "Granular" and "Grammar" for Granmar, "Ingaild", "Sayre" for Savre, "Saiming" and "Seeming" for Sæming,
+  "Hugieilds" for Hugleik's, "Henke" for Nerike, "Itaumarige" for Raumarige, "Avolf" for wolf, "hut" for but, "How"
+  for Now, "ERODE" for Frode, the side-note "Hirovard"), two opening
+  quotation marks lost before stanzas, stops ("Brave.," "far and wide." "sons." "men;" for commas in the print;
+  "Upsal, Since" for a full stop), a
+  space lost at a footnote ("Mikillatihad"), and a speck of ink taken for a full stop ("How. wretched"). Words the
+  print breaks at a line's end are joined as the print spells them elsewhere (north-east, forefathers).
+- The saga's title ("I. Ynglinga Saga, or the Story of the Yngling Family...") is taken off; the page before it ends
+  with Wikisource's paragraph mark, which the import keeps, so the Preface ends with its own last words.
+- Hard checks: no wiki markup, footnote marks or figures stuck to words, brackets balanced, double quotation marks
+  balanced through each chapter (a poem reopens each stanza), spacing (`scripts/test-ynglinga.mts`, with planted
+  mistakes).
+- Spot check: ten verses drawn at random (1:1, 7:1, 12:1, 21:2, 22:1, 23:1, 27:1, 29:1, 52:1, 53:1) were
+  read against the page images, the first eight to ten printed lines of each: one difference ("men;" for "men," in
+  21:2), now mended; in those lines the rest agree word for word and stop for stop. (Two slips later in 29:1, "How"
+  and "Upsal,", were found afterwards by a review and the wider witness pass, and are mended.)
+
 ## Carmina Gadelica, vols 1-2 (added Dec 28 2026, `scripts/import-carmina-gadelica.ts`)
 
 - Carmina Gadelica: Hymns and Incantations, orally collected in the Highlands and Islands of Scotland and translated
@@ -642,6 +687,48 @@ Each text was then checked by an independent whole-verse sample against the page
 - Spot check: ten sections drawn at random (Bran 12, 49, 53, 63, 65; Moytura 36, 38, 64, 107, 124) were read again
   against the page images after the import: no differences.
 
+
+## Saxo Grammaticus, The Danish History, Books 1-9 (Oliver Elton) (added Dec 28 2026, `scripts/import-saxo.ts`)
+
+- The First Nine Books of the Danish History of Saxo Grammaticus, translated by Oliver Elton (1861-1945), with some
+  considerations on Saxo's sources, historical methods, and folk-lore by Frederick York Powell (London: David Nutt,
+  1894), pp. 1-390. Public domain (published 1894; Elton died 1945). Saxo, a Christian Danish clerk in the service of
+  Archbishop Absalon of Lund, wrote his Gesta Danorum in Latin around 1200; the first nine books retell Norse myth and
+  Danish legend as history (Odin and Thor as mortal sorcerers worshipped as gods, Balder as a demigod) and hold the story of
+  Amleth, Shakespeare's source for Hamlet. The licence note and the shelf note say so.
+- Taken: Saxo's Preface and Books 1-9 (book ids `saxo-preface`, `saxo-1` ... `saxo-9`). Verse = Elton's paragraph;
+  Elton does not divide the books, so the chapters (4 to 9 a book, 66 in all) and their titles are ours, at the turns
+  of the story. Left out: York Powell's Introduction, Elton's footnotes, the four Appendixes (passages from the later
+  books, among them Toke and the apple), the Index, and the margin page numbers of Müller's Latin edition. The
+  flyting of Gotwar and Erik (Book 5) is printed in Saxo's Latin, untranslated, and is given so.
+- Text: archive.org's OCR (djvu.xml) of Cornell's scan of the 1894 printing, `cu31924089406593`, the base; running
+  heads, footnotes (smaller type after a gap), printer's signatures ("H 2", "Q 2") and margin numbers taken off by
+  the page layout. Each word settled by a vote with three more scans of the same printing (`firstninebooksof00saxouoft`,
+  `firstninebooksd00powegoog`, and `firstninebookso00saxo`, the scan the gap list named, which lacks pp. 32-84) and
+  Project Gutenberg's e-text #1150 (Douglas B. Killings, 2006, from the 1905 Norroena Society reprint of the same
+  translation; weight 0.5, ties only). 818 words were settled by the vote; 26 changes the vote's dictionary rules
+  made against the readings (names such as Hother read as "Mother", Swerting as "Swelling") were kept as read; one
+  line the base OCR lost was put back from two other scans; 162 doubts were listed and read on the page images.
+  86 readings settled on the page images are rows in `scripts/data/saxo/read.txt` (signature marks in the text,
+  lost words and quotation marks, the lettered laws "(b)", "(f)", "(l)" of Book 5, names: Huyrwil, Oller, Rügen,
+  Holmstein, Amleth).
+- Whole-text check against the Gutenberg e-text: every run of five or more words in one and not the other was read
+  on the page images (14: Elton's bracketed headings and passages the 1905 reprint rewords or leaves out are in the
+  1894 print; Gutenberg's own additions, such as parenthetical glosses taken from Elton's notes, are not). Paragraphs:
+  the four scans' indents vote; the 26 places where the result and Gutenberg's paragraphs differ at the start of a
+  printed line were read on the images (112 more of Gutenberg's breaks fall inside a printed line).
+- Elton's own Additions and Corrections (the leaf after the Index) are applied (`scripts/data/saxo/errata.txt`, 70
+  places): mostly name spellings (Biarke and Hialte for Bjarke and Hjalte, Skulda and Ruta, Kuse, Koller, Wik, Kerwil,
+  Blacmen, Ragnald, Drota, Gothland), "woven knots", "the king chosen in his stead", and two rewordings (pp. 349,
+  379). His "29, top, for Vaarnsland" is applied at the top of p. 9, the only Vaarnsland (a misprint for 9); his name
+  corrections are taken over the whole episode they belong to (stated row by row in the file).
+- The print's own slips are kept as printed: "tha even this" (p. 197), "it semed" (p. 182), "befel" (p. 385), "the
+  names of some them" (p. 213), "a soothsayer a a kind of divine oracle" (p. 369), "more terrify to thy foes" (p. 6), "be besought" for he besought (p. 87), "may stand fast," closing
+  Gram's speech before "Thus speaking" (p. 21). Ro's brother is "Helge" in Book 2 (after Elton's correction for p. 62)
+  but "Helgi" in Book 3 (p. 83), as printed; not made one.
+  "laughto" (p. 78) is given as "laugh to" (a missing space).
+- Spot check: ten pages picked at random before reading (pp. 32, 65, 91, 168, 182, 189, 216, 227, 364, 372), about
+  six lines each, read against the images: no differences.
 ## The Zohar's Lekh Lekha (Nurho de Manhar) and Tomer Devorah (added Dec 28 2026, `scripts/import-zohar-demanhar.ts`, `scripts/import-tomer-devorah.ts`)
 
 - The Lekh Lekha portion of the Zohar (Genesis 12-17), in "The Sepher ha-Zohar, or Book of Light" by Nurho de Manhar
