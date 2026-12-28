@@ -107,7 +107,7 @@ function loadInter(book: string, chapter: number): Promise<Inter | null> {
 /* ---------------- small pieces ---------------- */
 
 const fontFor = (lang: string) =>
-  lang === "he" ? { fontFamily: 'var(--font-hebrew), "SBL Hebrew", "Ezra SIL", serif' } : lang === "el" ? { fontFamily: "var(--font-greek), var(--font-serif)" } : undefined;
+  lang === "he" || lang === "yi" ? { fontFamily: 'var(--font-hebrew), "SBL Hebrew", "Ezra SIL", serif' } : lang === "el" ? { fontFamily: "var(--font-greek), var(--font-serif)" } : undefined;
 
 function Diffed({ parts, unique }: { parts: DiffPart[]; unique: (key: string) => boolean }) {
   return (

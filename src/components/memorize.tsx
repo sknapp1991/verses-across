@@ -63,7 +63,7 @@ const btnOn = "min-h-11 rounded-xl border border-line bg-accent px-3 text-sm fon
 const field = "min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink";
 
 function fontFor(lang: string): CSSProperties | undefined {
-  if (lang === "he") return { fontFamily: 'var(--font-hebrew), "SBL Hebrew", "Ezra SIL", serif' };
+  if (lang === "he" || lang === "yi") return { fontFamily: 'var(--font-hebrew), "SBL Hebrew", "Ezra SIL", serif' };
   if (lang === "ar" || lang === "fa" || lang === "ur") return { fontFamily: 'var(--font-arabic), "Noto Naskh Arabic", serif' };
   if (lang === "el") return { fontFamily: "var(--font-greek), var(--font-serif)" };
   return undefined;

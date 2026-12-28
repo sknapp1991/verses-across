@@ -17,6 +17,7 @@ export const LANGUAGES: Language[] = [
   { code: "de", name: "German", native: "Deutsch", dir: "ltr" },
   { code: "ru", name: "Russian", native: "Русский", dir: "ltr" },
   { code: "uk", name: "Ukrainian", native: "Українська", dir: "ltr" },
+  { code: "pl", name: "Polish", native: "Polski", dir: "ltr" },
   // Modern Chinese: the script is part of the code (zh-Hans / zh-Hant), so the reader's `lang` attribute picks the right
   // glyph forms and `:lang(zh)` font rules still match. Plain "zh" stays the Classical Chinese of the originals.
   { code: "zh-Hans", name: "Chinese (Simplified)", native: "简体中文", dir: "ltr" },
@@ -39,6 +40,7 @@ export const LANGUAGES: Language[] = [
   { code: "el", name: "Greek", native: "Ελληνικά", dir: "ltr" },
   { code: "ar", name: "Arabic", native: "العربية", dir: "rtl" },
   { code: "he", name: "Hebrew", native: "עברית", dir: "rtl" },
+  { code: "yi", name: "Yiddish", native: "ייִדיש", dir: "rtl" },
   { code: "pi", name: "Pali", native: "Pāli", dir: "ltr" },
   { code: "sa", name: "Sanskrit", native: "संस्कृतम्", dir: "ltr" },
   { code: "zh", name: "Classical Chinese", native: "文言", dir: "ltr" },

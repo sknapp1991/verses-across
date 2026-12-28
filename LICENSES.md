@@ -191,6 +191,38 @@ Joel 4, psalm titles as verse 1).
 - The Ten Commandments (Exodus 20, Deuteronomy 5), Psalm 70 and Nehemiah 7 are divided into verses
   differently in the two editions; those verses show as gaps rather than being forced into line.
 
+## Jewish translations in other languages (added 2026-12-28, `scripts/import-sefaria-tanakh.ts`)
+
+Shown with the Tanakh, in the same numbering as JPS 1917. All through Sefaria's API; each licence field was read on
+2026-12-28 for that exact version, and the importer stops if it changes.
+
+| Version | Language | Printed | Translators | Sefaria's licence field | Coverage |
+|---|---|---|---|---|---|
+| Die vier und zwanzig Bücher (Zunz) | German | 1838 | H. Arnheim (d. 1869), J. Fürst (d. 1873), M. Sachs (d. 1864), ed. L. Zunz (d. 1886) | Public Domain | 39 books |
+| Luzzatto | Italian | 1872 | S. D. Luzzatto (d. 1865) | Public Domain | Genesis, Exodus, Esther |
+| Cylkow | Polish | 1883-1914 | I. Cylkow (d. 1908) | Public Domain | 34 books (Cylkow did not publish Daniel, Ezra, Nehemiah or Chronicles) |
+| Yehoyesh | Yiddish | 1941 edition | Yehoyash (d. 1927) | CC0 or Public Domain, book by book | 39 books; Isaiah 5:8-30 and 8 other verses missing |
+
+The Yiddish transcription is the Yehoyesh Project's (directed by Leonard Prager), shared through the Open Siddur
+Project; the Zunz text was digitized by Igor Itkin. Left out: Luzzatto's Leviticus (5 of 27 chapters), the books of
+his that Sefaria marks "unknown", and the French Bible du Rabbinat (held: its text is not matched to the 1899 print).
+
+**Yiddish gaps** (counted against the numbering of the other versions): 32 verses are joined to the verse before, where
+their text is; they show as gaps. Missing from the source: Isaiah 5:8-30, Exodus 5:19 and 37:24, Leviticus 13:38-39,
+1 Kings 6:25-26, 2 Kings 4:36 and 25:12.
+
+**Yiddish, US status.** Yehoyash died in 1927 and the edition transcribed (1941) is posthumous. Renewal search on
+2026-12-28: NYPL's transcription of the Catalog of Copyright Entries book renewals (github.com/NYPL/cce-renewals),
+files for 1950-1971, searched for Yehoash, Yehoyesh, Bloomgarden, Blumgarten and Yiddish Bible titles. The only
+renewal found is R136085 (17 Sep 1954, Evlin Bloomgarden Dworkin, child of S. Bloomgarden) for the Yiddish
+Pentateuch registered 27 Sep 1926 (A949357); a 1926 publication is now out of US copyright by age. None was found for
+the Prophets and Writings volumes or the 1938 and 1941 editions. The Stanford renewal database could not be queried
+(bot check), and this is not a legal clearance: the status rests on that search and on Sefaria's and Open Siddur's
+public-domain marking.
+
+**Zunz text.** The transcription is not fully proofread. About 110 clear slips are fixed by the importer
+(`ZUNZ_FIXES`), checked against the OCR of the 1848 printing and a word list; others are likely to remain.
+
 ## Dhammapada (Buddhism, added Nov 2026)
 
 26 chapters (vaggas), traditional verse numbers 1–423.

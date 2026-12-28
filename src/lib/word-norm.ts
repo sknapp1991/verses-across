@@ -56,7 +56,7 @@ export function romanKey(raw: string): string {
     .replace(/[^a-z]/g, "");
 }
 
-const STRIP_MARKS = new Set(["la", "el", "ru", "he", "ar", "grc"]);
+const STRIP_MARKS = new Set(["la", "el", "ru", "he", "yi", "ar", "grc"]);
 
 export function normWord(raw: string, lang: string): string {
   let w = raw.normalize("NFC").toLowerCase().replace(/[’ʼ‘`´]/g, "'").replace(/^'+|'+$/g, "");

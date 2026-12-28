@@ -308,6 +308,9 @@ No AI translation of scripture needed except finishing AX.
 4. Import Indonesian, Swahili, Tagalog, Yoruba, Hausa, Tamil, Telugu, Marathi, Punjabi Bibles.
 5. Add Tanzil human Qur'an translations for every Tier 1 + Tier 2 language (needs D1/D2 decision).
 6. Import Sefaria PD German/French/Italian/Polish Jewish texts.
+   Held (2026-12-28): the French Bible du Rabbinat (`rabbinat-1899`). Sefaria's text is French Wikisource's, not
+   proofread there, and some words and names differ from the 1899 print (Lia/Léa, Genesis 31:2), so it may follow a
+   later printing still under copyright. The importer makes it only with `--held`.
 7. Finish AX Italian + Russian Deuterocanon.
 8. Build `src/i18n` + `t()` + language picker; extract strings; ship es/pt/fr UI.
 9. Write per-language glossaries + briefs; run Shelf A into Spanish and Hindi first as the pilot, measure error rate.

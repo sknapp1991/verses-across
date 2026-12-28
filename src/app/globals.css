@@ -1385,7 +1385,8 @@ dialog.sheet[open] {
 .reader-text:lang(el) {
   font-family: var(--font-greek), var(--font-serif);
 }
-.reader-text:lang(he) {
+.reader-text:lang(he),
+.reader-text:lang(yi) { /* Yiddish: the same Hebrew letters and points */
   font-family: var(--font-hebrew), "SBL Hebrew", "Ezra SIL", serif;
   font-size: calc(var(--reader-size) * 1.12);
   line-height: calc(var(--reader-leading, 1.65) + 0.2); /* room for vowel points and cantillation marks */
@@ -2801,11 +2802,13 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(tl),
 .reader-text:lang(sw),
 .reader-text:lang(yo),
-.reader-text:lang(ha) {
+.reader-text:lang(ha),
+.reader-text:lang(pl) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
 .reader-text :lang(he),
+.reader-text :lang(yi),
 .reader-text :lang(hbo),
 .reader-text :lang(arc),
 .reader-text :lang(ar),

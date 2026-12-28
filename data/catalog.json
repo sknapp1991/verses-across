@@ -741,6 +741,38 @@
       "licensed": false, "versification": "heb"
     },
     {
+      "id": "zunz-1838", "work": "tanakh", "abbr": "Zunz", "name": "Die vier und zwanzig Bücher (Zunz, 1838)",
+      "language": "de", "kind": "native", "dir": "ltr", "year": 1838, "yearNote": "Berlin 1838",
+      "translator": "H. Arnheim, Julius Fürst and Michael Sachs, edited by Leopold Zunz",
+      "license": "Public Domain", "licenseNote": "Sefaria's transcription is not fully proofread: clear slips were fixed after a check against the OCR of the 1848 printing, and others are likely to remain.",
+      "attribution": "Die vier und zwanzig Bücher der Heiligen Schrift, edited by Dr. Zunz (Berlin, 1838), public domain, digitized by Igor Itkin, via Sefaria.",
+      "sourceUrl": "https://www.sefaria.org/Genesis.1?ven=german%7CDie_vier_und_zwanzig_B%C3%BCcher_der_Heiligen_Schrift._Unter_der_Redaction_von_Dr._Zunz_%C3%BCbersetzt_von_H._Arnheim%2C_Dr._Julius_F%C3%BCrst%2C_Dr._M._Sachs._Berlin_1838_%5Bde%5D&lang=bi", "licensed": false, "versification": "heb"
+    },
+    {
+      "id": "luzzatto", "work": "tanakh", "abbr": "Luzzatto", "name": "Luzzatto (Italian, 1872)",
+      "language": "it", "kind": "native", "dir": "ltr", "year": 1872,
+      "translator": "Samuel David Luzzatto",
+      "license": "Public Domain", "licenseNote": "Genesis, Exodus and Esther only.",
+      "attribution": "Italian translation by Samuel David Luzzatto (1872), public domain, via Sefaria.",
+      "sourceUrl": "https://www.sefaria.org/Genesis.1?ven=italian%7CIl_Pentateuco._Traduzione_italiana_di_Samuel_David_Luzzatto%2C_1872_%5Bit%5D&lang=bi", "licensed": false, "versification": "heb"
+    },
+    {
+      "id": "cylkow", "work": "tanakh", "abbr": "Cylkow", "name": "Cylkow (Polish)",
+      "language": "pl", "kind": "native", "dir": "ltr", "year": 1883, "yearNote": "published book by book, 1883 to 1914",
+      "translator": "Izaak Cylkow",
+      "license": "Public Domain", "licenseNote": "Has only the books Cylkow published: not Daniel, Ezra, Nehemiah or Chronicles.",
+      "attribution": "Polish translation by Izaak Cylkow (1841-1908), public domain, via Sefaria.",
+      "sourceUrl": "https://www.sefaria.org/Genesis.1?ven=polish%7CBible_in_Polish%2C_trans._Izaak_Cylkow%2C_1841_-_1908_%5Bpl%5D&lang=bi", "licensed": false, "versification": "heb"
+    },
+    {
+      "id": "yehoyesh", "work": "tanakh", "abbr": "Yehoyesh", "name": "Yehoyesh (Yiddish)",
+      "language": "yi", "kind": "native", "dir": "rtl", "year": 1941, "yearNote": "translation by Yehoyash (died 1927); text of the 1941 New York edition",
+      "translator": "Yehoyash (Solomon Blumgarten)",
+      "license": "CC0 / Public Domain", "licenseNote": "32 verses are joined to the verse before (their text is there). Missing from the source: Isaiah 5:8-30 and 8 other verses (Exodus 5:19 and 37:24; Leviticus 13:38-39; 1 Kings 6:25-26; 2 Kings 4:36 and 25:12).",
+      "attribution": "Yiddish translation by Yehoyash, public domain; transcribed by the Yehoyesh Project and shared through the Open Siddur Project, via Sefaria.",
+      "sourceUrl": "https://www.sefaria.org/Genesis.1?ven=yiddish%7CYehoyesh%27s_Yiddish_Tanakh_Translation_%5Byi%5D&lang=bi", "licensed": false, "versification": "heb"
+    },
+    {
       "id": "sujato", "work": "dhammapada", "abbr": "Sujato", "name": "Sayings of the Dhamma (Bhikkhu Sujato)",
       "language": "en", "kind": "native", "dir": "ltr", "year": 2021,
       "translator": "Bhikkhu Sujato",

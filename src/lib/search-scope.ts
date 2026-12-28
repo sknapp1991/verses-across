@@ -99,7 +99,7 @@ export function latestOr<T>(key: string, got: { key: string; list: T[] } | null)
 
 /** The writing system of each language we carry (a query is matched against versions written the same way). */
 const SCRIPT_OF: Record<string, string> = {
-  ru: "Cyrillic", uk: "Cyrillic", el: "Greek", he: "Hebrew", ar: "Arabic", fa: "Arabic", ur: "Arabic",
+  ru: "Cyrillic", uk: "Cyrillic", el: "Greek", he: "Hebrew", yi: "Hebrew", ar: "Arabic", fa: "Arabic", ur: "Arabic",
   hi: "Devanagari", sa: "Devanagari", bn: "Bengali", pa: "Gurmukhi", ko: "Hangul", gez: "Ethiopic",
   zh: "Han", "zh-Hans": "Han", "zh-Hant": "Han",
 };
