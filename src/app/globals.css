@@ -1419,8 +1419,9 @@ dialog.sheet[open] {
   line-height: calc(var(--reader-leading, 1.65) + 0.1);
   word-break: keep-all; /* Korean wraps between words, like English */
 }
-/* Devanagari (Hindi) and Bengali: matras sit above and below the line, so a little more leading. */
-.reader-text:lang(hi) {
+/* Devanagari (Hindi, Marathi) and Bengali: matras sit above and below the line, so a little more leading. */
+.reader-text:lang(hi),
+.reader-text:lang(mr) {
   font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", Mangal, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.25);
@@ -1429,6 +1430,16 @@ dialog.sheet[open] {
   font-family: "Noto Serif Bengali", "Noto Sans Bengali", "Kohinoor Bangla", "Bangla Sangam MN", "Nirmala UI", Vrinda, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.25);
+}
+.reader-text:lang(ta) {
+  font-family: "Noto Serif Tamil", "Noto Sans Tamil", "Tamil Sangam MN", "Nirmala UI", Latha, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.25);
+}
+.reader-text:lang(te) {
+  font-family: "Noto Serif Telugu", "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", "Nirmala UI", Gautami, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.3); /* vowel signs and stacked consonants reach far above and below */
 }
 /* Persian: the Naskh web font we already ship for Arabic (it has the Persian letters), then system fonts. */
 .reader-text:lang(fa) {
@@ -2781,14 +2792,16 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 /* ===== end Info pages facelift ===== */
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
-   1. Indonesian, Tagalog and Swahili are in Latin letters too, so they get the reader's letter spacing.
+   1. Indonesian, Tagalog, Swahili, Yoruba and Hausa are in Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
    inherit the spacing either. Word spacing (--reader-wordsp) is safe in every script and stays. */
 .reader-text:lang(id),
 .reader-text:lang(tl),
-.reader-text:lang(sw) {
+.reader-text:lang(sw),
+.reader-text:lang(yo),
+.reader-text:lang(ha) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
@@ -2802,6 +2815,9 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(syr),
 .reader-text :lang(hi),
 .reader-text :lang(bn),
+.reader-text :lang(mr),
+.reader-text :lang(ta),
+.reader-text :lang(te),
 .reader-text :lang(pa),
 .reader-text :lang(sa),
 .reader-text :lang(pi) {

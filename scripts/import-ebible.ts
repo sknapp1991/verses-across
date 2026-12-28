@@ -7,10 +7,11 @@
  * Downloads are cached in data/raw/ (git-ignored); --force re-downloads.
  * Verify the licence on the eBible details page BEFORE adding a version to the catalog.
  */
-import { mkdir, readFile, rm, writeFile, access } from "node:fs/promises";
+import { mkdir, readFile, rm, stat, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 import { unzipSync, strFromU8 } from "fflate";
 import { catalogSchema, chapterSchema, type Chapter } from "../src/lib/schema";
+import { VPL_CUTS_VERSES, VPL_MENDED } from "./ebible-cuts";
 
 const ROOT = path.resolve(__dirname, "..");
 const RAW_DIR = path.join(ROOT, "data", "raw");
@@ -47,7 +48,14 @@ async function exists(p: string) {
 const FIXES: Record<string, [string, string, string][]> = {
   luther1912: [["JDG 11:25", "gerechtet 518heeft oder", "gerechtet oder"]], // stray digits and a Dutch word
   leeser: [["PSA 5:3", "1ook up", "look up"]],
-  "tgl-ulb": [["2CH 3:16", " *", ""]], // a stray asterisk
+  "tgl-ulb": [
+    ["2CH 3:16", " *", ""], // a stray asterisk
+    // Headings of the five books of Psalms that the source types into the verse beside them.
+    ["PSA 41:13", " Ikalawang Aklat", ""],
+    ["PSA 72:20", " Ikatlong Libro", ""],
+    ["PSA 90:1", "Ika-apat na aklat. ", ""],
+    ["PSA 106:48", " Ikalimang Aklat", ""],
+  ],
 };
 
 /**
@@ -65,11 +73,45 @@ const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]
   ],
   // Vietnamese 1923 notes the Hebrew verse number in parentheses where it differs: "(030-1) Môi-se nói…".
   "vie1923": [[/\(\d{1,3}[-:]\d+\)\s*/g, ""]],
-  // Open Urdu Contemporary Version: a right-to-left mark left over from a verse-range label ("13:38‏") starts a few verses.
-  "urd-oucv": [[/^\u200f\s*/, ""]],
+  // Open Urdu Contemporary Version: stray left-to-right and right-to-left marks, at the start of verses and inside words.
+  "urd-oucv": [[/[\u200e\u200f]/g, ""]],
+  // Marathi IRV has one stray C1 control character inside Zechariah 8:3.
+  "mar-irv": [[/\u0090/g, ""]],
+  // The Swahili Neno leaves USFM's line-break mark "//" in three verses of 1 Chronicles 25.
+  "swh-onen": [[/\s*\/\/\s*/g, " "]],
   // Tagalog ULB prints a lone "-" where it gave a verse's words together with its neighbour (see its versification map).
   "tgl-ulb": [[/^\s*-\s*$/, ""]],
 };
+
+/** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */
+function usfmVerses(files: Record<string, Uint8Array>) {
+  const out = new Map<string, string>();
+  for (const [name, data] of Object.entries(files)) {
+    if (!name.endsWith(".usfm")) continue;
+    // Direction marks sit inside some verse ranges ("38\u200f-39"), and "//" is USFM's optional line break: the VPL drops both.
+    const src = strFromU8(data).replace(/[\u200e\u200f]/g, "").replace(/[ \t]*\/\/[ \t]*/g, " ");
+    const code = /\\id (\S+)/.exec(src)?.[1].toLowerCase();
+    const body = src
+      .replace(/\\(f|x|fe|fm)\s[\s\S]*?\\\1\*/g, "") // footnotes, their marks, cross-references
+      .split(/\r?\n/)
+      .filter((l) => !/^\\(ms\d?|mr|s\d?|r|sp|qa|cl|iex)(?![a-z0-9])/.test(l)) // headings and editors' notes
+      .join("\n");
+    const unmark = (s: string) => s.replace(/\\\+?[a-z]+\d*\*/g, "").replace(/\\\+?[a-z]+\d* ?/g, "");
+    let ch = "";
+    let v = "";
+    let title = ""; // \d lines before verse 1: the VPL prints them as part of that verse
+    for (const part of body.split(/(\\c \d+|\\v \d+(?:-\d+)?)/)) {
+      if (part.startsWith("\\c ")) {
+        ch = part.slice(3);
+        v = "";
+        title = "";
+      } else if (part.startsWith("\\v ")) v = part.slice(3).split("-")[0];
+      else if (v) out.set(`${code} ${ch}:${v}`, unmark((v === "1" ? title : "") + part));
+      else title = part.split(/\r?\n/).filter((l) => l.startsWith("\\d ")).join(" ") + " ";
+    }
+  }
+  return out;
+}
 
 /** Light, meaning-preserving cleanup. Never changes words. */
 function cleanText(raw: string, stripBrackets: boolean) {
@@ -113,7 +155,9 @@ async function main() {
   const lines: string[] = [];
   for (const part of parts) {
     const zipPath = path.join(RAW_DIR, `${part.id}_vpl.zip`);
-    if (force || !(await exists(zipPath))) {
+    const mended = VPL_MENDED[part.id];
+    const stale = !!mended && (await exists(zipPath)) && (await stat(zipPath)).mtime < new Date(mended);
+    if (force || stale || !(await exists(zipPath))) {
       const url = `https://ebible.org/Scriptures/${part.id}_vpl.zip`;
       console.log(`Downloading ${url}`);
       const res = await fetch(url);
@@ -134,6 +178,23 @@ async function main() {
       lines.push(line);
     }
   }
+
+  // 2b. Verses the VPL cuts short (see VPL_CUTS_VERSES)
+  let usfm = new Map<string, string>();
+  if (VPL_CUTS_VERSES.has(version.id)) {
+    const id = parts[0].id;
+    const zipPath = path.join(RAW_DIR, `${id}_usfm.zip`);
+    if (force || !(await exists(zipPath))) {
+      const url = `https://ebible.org/Scriptures/${id}_usfm.zip`;
+      console.log(`Downloading ${url}`);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`download failed: ${res.status} ${url}`);
+      await writeFile(zipPath, Buffer.from(await res.arrayBuffer()));
+    }
+    usfm = usfmVerses(unzipSync(new Uint8Array(await readFile(zipPath))));
+  }
+  let restored = 0;
+  const unmatched: string[] = []; // USFM has more than the VPL, but not as "the same words and then more"
 
   // 3. Parse "GEN 1:1 text"
   type Raw = { book: string; ch: number; v: string; t: string };
@@ -165,6 +226,15 @@ async function main() {
     const k = `${book} ${ch}`;
     maxSlot.set(k, Math.max(maxSlot.get(k) ?? 0, parseInt(v)));
     let src = rawText;
+    const whole = usfm.get(`${VPL_TO_BOOK[code] ?? code.toLowerCase()} ${chS}:${v}`); // USFM ids match ours
+    if (whole !== undefined) {
+      // Only ever adds to the end of the VPL's words; any other difference keeps the VPL.
+      const bare = (s: string) => s.replace(/[\s¶\u200e\u200f]/g, "");
+      if (bare(whole).startsWith(bare(src)) && bare(whole) !== bare(src)) {
+        src = whole;
+        restored++;
+      } else if (bare(whole).length > bare(src).length) unmatched.push(`${code} ${chS}:${v}`);
+    }
     for (const [re, to] of SOURCE_CLEAN[version.id] ?? []) src = typeof to === "string" ? src.replace(re, to) : src.replace(re, to);
     let t = cleanText(src, !!version.import.stripBrackets);
     for (const [ref, from, to] of FIXES[version.id] ?? [])
@@ -292,6 +362,9 @@ async function main() {
   for (const byCh of chapters.values())
     for (const list of byCh.values()) list.sort((a, b) => parseInt(a.v) - parseInt(b.v) || a.v.localeCompare(b.v));
   if (skippedRanges) console.log(`  ${skippedRanges} verse(s) in reordered sections left out (see import.skipChapters)`);
+  if (restored) console.log(`  ${restored} verse(s) the VPL cut short, read whole from the USFM`);
+  if (unmatched.length)
+    console.warn(`  CHECK ${unmatched.length} verse(s) longer in the USFM but not matching the VPL (VPL kept): ${unmatched.slice(0, 8).join(", ")}`);
   if (merged) console.log(`  ${merged} slot(s) shared by two source verses (combined in one cell)`);
   if (emptySlots) console.log(`  ${emptySlots} empty verse slot(s) in source (shown as gaps)`);
   if (setAside.size)

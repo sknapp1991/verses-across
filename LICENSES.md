@@ -44,13 +44,18 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | 和合本 Chinese Union Version (Traditional, "Shangdi" edition) | Chinese (Traditional) | 1919 | as above | Public domain | [cmn-cu89t](https://ebible.org/Scriptures/details.php?id=cmn-cu89t) |
 | Indian Revised Version (IRV) हिंदी | Hindi | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [hin2017](https://ebible.org/Scriptures/details.php?id=hin2017) |
 | Indian Revised Version (IRV) বাংলা | Bengali | 2019 | Bridge Connectivity Solutions Pvt. Ltd. | **CC BY-SA 4.0**: credit + share-alike (see below) | [benirv](https://ebible.org/Scriptures/details.php?id=benirv) |
-| Biblica® Open Urdu Contemporary Version™ | Urdu | 2024 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike, title kept (see below) | [urdoucv](https://ebible.org/Scriptures/details.php?id=urdoucv) |
+| Open Urdu Contemporary Version | Urdu | 2024 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [urdoucv](https://ebible.org/Scriptures/details.php?id=urdoucv) |
 | Kinh Thánh (1923/1925) | Vietnamese | 1925 | William Cadman et al. (Christian and Missionary Alliance) | Public domain (NT since 2019, OT since 2021) | [vie1934](https://ebible.org/Scriptures/details.php?id=vie1934) |
 | ترجمه قدیم Old Persian Version | Persian | 1895 | Robert Bruce, revising Martyn (NT) and Glen (OT) | Public domain | [pesOPV](https://ebible.org/Scriptures/details.php?id=pesOPV) |
 | Біблія, Куліш–Пулюй | Ukrainian | 1905 | P. Kulish, I. Puluj, I. Nechui-Levytsky | Public domain | [ukr1871](https://ebible.org/Scriptures/details.php?id=ukr1871) |
 | Alkitab Terjemahan Sederhana Indonesia (TSI) | Indonesian | 2021 | Yayasan Alkitab BahasaKita (Albata), Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [ind](https://ebible.org/Scriptures/details.php?id=ind) |
 | Banal na Bibliya (Tagalog Unlocked Literal Bible) | Tagalog | 2018 | Door43 World Missions Community | **CC BY-SA 4.0**: credit + share-alike (see below) | [tglulb](https://ebible.org/Scriptures/details.php?id=tglulb) |
-| Biblica® Toleo Wazi Neno: Bibilia Takatifu™ | Swahili | 2015 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike, title kept (see below) | [swhonen](https://ebible.org/Scriptures/details.php?id=swhonen) |
+| Open Kiswahili Contemporary Version (Toleo Wazi Neno) | Swahili | 2015 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [swhonen](https://ebible.org/Scriptures/details.php?id=swhonen) |
+| Indian Revised Version (IRV) தமிழ் | Tamil | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [tam2017](https://ebible.org/Scriptures/details.php?id=tam2017) |
+| Indian Revised Version (IRV) తెలుగు | Telugu | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [tel2017](https://ebible.org/Scriptures/details.php?id=tel2017) |
+| Indian Revised Version (IRV) मराठी | Marathi | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [mar](https://ebible.org/Scriptures/details.php?id=mar) |
+| Open Yoruba Contemporary Bible | Yoruba | 2017 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [yor](https://ebible.org/Scriptures/details.php?id=yor) |
+| Open Hausa Contemporary Bible | Hausa | 2020 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [hausa](https://ebible.org/Scriptures/details.php?id=hausa) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -58,9 +63,8 @@ be shown and shared with credit, but anything derived from them must carry the s
 fills gaps inside them (gap-fills, if ever made, are translated from the Hebrew/Greek instead). Changes we made are
 listed in each version's licence note in the reader: the Hindi IRV's printed cross-references, e.g. "(इब्रा. 1:10)",
 and the square brackets around supplied words (Hindi, Bengali) are left out; the words are unaltered and the
-licensors do not endorse these changes. Biblica's terms ask that the Urdu text keep its title and copyright notice
-(both shown in the credits) and say: "The original Work by its copyright holders is available for free at
-www.biblica.com and open.bible." The Vietnamese text drops the source's notes of Hebrew verse numbers, e.g. "(030-1)".
+licensors do not endorse these changes. The Urdu text is one of the four Biblica texts described below. The Vietnamese
+text drops the source's notes of Hebrew verse numbers, e.g. "(030-1)".
 Where a version numbers verses differently, `data/versification/<id>.json` maps it onto the site's KJV grid; a verse a
 translation leaves out (e.g. John 5:4 in the Chinese and Persian) shows as a gap.
 
@@ -68,11 +72,35 @@ The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence 
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).
 They are never gap-filled. TSI has the New Testament and 21 Old Testament books so far; its joined verses are shown
 joined and its footnotes are left out. The Tagalog ULB's lone "-" placeholders (a verse given with its neighbour) become
-joined verse numbers and one stray asterisk in 2 Chronicles 3:16 is removed. The Swahili text is unaltered apart from
-formatting; as with the Urdu text, Biblica's terms ask that it keep its title and copyright notice (both shown in the
-credits) and say: "The original Work by its copyright holders is available for free at www.biblica.com and open.bible."
+joined verse numbers, one stray asterisk in 2 Chronicles 3:16 is removed, and so are the headings of the books of
+Psalms that the source types into four verses ("Ikalawang Aklat" in Psalm 41:13, "Ikatlong Libro" in 72:20, "Ika-apat na
+aklat" in 90:1, "Ikalimang Aklat" in 106:48). Revelation 4:8 has an opening quotation mark and no closing one: it is
+printed that way in the source and is left so.
 Not taken: Alkitab Yang Terbuka (AYT), whose own terms limit use to non-commercial, and Tanzil's translations
 (non-commercial).
+
+The Tamil, Telugu, Marathi, Yoruba and Hausa rows were added on 2026-12-28, each licence read that day on the version's
+eBible.org copyright page (all state Creative Commons Attribution Share-Alike 4.0). They are never gap-filled. Footnotes,
+cross-references and section headings are left out, joined verses are shown joined, and one stray control character in
+the Marathi Zechariah 8:3 is removed; the words are unaltered. The Telugu Song of Songs keeps the bracketed part headings
+and speaker labels the source prints inside its verses.
+
+**The four Biblica texts** (Urdu, Swahili, Yoruba, Hausa; CC BY-SA 4.0). We change them: footnotes, cross-references and
+section headings are left out, the Urdu text's stray text-direction marks are removed, and so is the line-break
+mark "//" in three verses of the Swahili 1 Chronicles 25. eBible.org's copyright pages
+for the Yoruba and Hausa texts say a modified copy must drop Biblica's trademark, so all four are listed under their
+titles without it. Each is credited with its copyright line, the licence and Biblica's own notice: "The original work by
+Biblica, Inc. is available for free at www.biblica.com and open.bible." (Yoruba, Hausa) or "The original Work by its
+copyright holders is available for free at www.biblica.com and open.bible." (Urdu, Swahili). "Biblica" is Biblica's
+trademark; they do not endorse these changes.
+
+eBible.org's plain-verse export cuts some verses short (14 Yoruba, 14 Hausa, 19 Swahili and 96 Urdu verses); those are
+read whole from the publisher's USFM. The Arabic Van Dyck was re-imported on 2026-12-28 from eBible's current file: 17
+verses changed, restoring endings the older copy had cut and bringing in the publisher's own corrections of spelling and
+grammar.
+Not taken: the Korean Bible of 1910 (public domain, but eBible.org's copy is damaged: verses folded into their
+neighbours in brackets, and some repeated or out of order), and the Tamil and Telugu Easy-to-Read Versions (not
+redistributable).
 
 ## Our AI translations: licence (Dec 22 2026, Skylar's decision)
 

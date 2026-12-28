@@ -1,0 +1,25 @@
+{
+  "$comment": "Maps mar-irv verse slots onto the canonical \"eng\" grid used by kjv. Joined verses come from the \\v N-M markers in eBible.org's USFM (the VPL file keeps only the first number); extra verses the source counts at the end of 3 John or Revelation 12 go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "gen 1:17": "gen 1:17-18",
+    "dan 4:28": "dan 4:28-29",
+    "mrk 7:16": "mrk 7:16-17",
+    "mrk 9:43": "mrk 9:43-44",
+    "mrk 9:45": "mrk 9:45-46",
+    "mrk 9:47": "mrk 9:47-48",
+    "mrk 15:27": "mrk 15:27-28",
+    "jhn 10:14": "jhn 10:14-15",
+    "rom 16:24": "rom 16:24-25",
+    "gal 1:1": "gal 1:1-2",
+    "eph 3:14": "eph 3:14-15",
+    "eph 6:2": "eph 6:2-3",
+    "col 2:3": "col 2:3-4",
+    "2jn 1:1": "2jn 1:1-2",
+    "act 15:14": "act 15:14-15",
+    "1pe 2:2": "1pe 2:2-3",
+    "1pe 3:1": "1pe 3:1-2",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}
