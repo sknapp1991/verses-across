@@ -5,7 +5,9 @@
  *     book-mood.tsx and the CSS expect; scripts/book-art/finish.py makes them), each under 140 KB;
  *  2. the key's book matches the folder, and palette.py lists the same books (its BOOKS is where the alt text lives);
  *  3. the alt text is one plain sentence (no "image of", no trailing full stop, like the pilot's);
- *  4. every contrast palette.py recorded is at least 4.5 (WCAG AA), light and dark.
+ *  4. every contrast palette.py recorded is at least 4.5 (WCAG AA), light and dark;
+ *  5. no accent is nearly grey: HLS saturation at least palette.py's SAT_FLOOR (0.15), the pilot aside, whose colours
+ *     stay exactly as first published (their accents are pinned below).
  * The checks also run on a planted bad entry, so a check that can't fail fails here.
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -80,6 +82,26 @@ for (const [key, e] of Object.entries(art)) {
   }
 }
 check("covers the pilot", ["bible/gen", "bible/jhn", "enoch/1en"].every((k) => k in art));
+
+/** HLS saturation of a #rrggbb (Python's colorsys, as palette.py measures it). */
+export function hlsSat(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const hi = Math.max(r, g, b),
+    lo = Math.min(r, g, b),
+    l = (hi + lo) / 2;
+  if (hi === lo) return 0;
+  return l <= 0.5 ? (hi - lo) / (hi + lo) : (hi - lo) / (2 - hi - lo);
+}
+const PILOT_ACCENTS: Record<string, [string, string]> = { "bible/gen": ["#7b5e32", "#c29e69"], "bible/jhn": ["#3d6597", "#83a4cd"], "enoch/1en": ["#3b6691", "#80a6cb"] };
+const floor = Number(/^SAT_FLOOR = ([\d.]+)/m.exec(readFileSync(join(ROOT, "scripts/book-art/palette.py"), "utf8"))?.[1]);
+check("palette.py has a saturation floor", floor >= 0.1 && floor <= 0.3, String(floor));
+const grey = Object.entries(art).flatMap(([k, e]) =>
+  ["bible/gen", "bible/jhn", "enoch/1en"].includes(k) ? [] : (["light", "dark"] as const).filter((m) => hlsSat((e[m] as unknown as { accent: string }).accent) < floor).map((m) => `${k} ${m}`),
+);
+check("no accent under the saturation floor (pilot aside)", grey.length === 0, grey.join(", "));
+for (const [k, [l, d]] of Object.entries(PILOT_ACCENTS))
+  check(`pilot ${k} unchanged`, (art[k].light as unknown as { accent: string }).accent === l && (art[k].dark as unknown as { accent: string }).accent === d);
+check("planted: a grey accent is under the floor", hlsSat("#62636e") < floor && hlsSat("#2a6c80") >= floor);
 
 // palette.py writes book-art.json from its BOOKS list: the same keys, or one of them was hand-edited
 const py = readFileSync(join(ROOT, "scripts/book-art/palette.py"), "utf8");

@@ -2808,32 +2808,63 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
   letter-spacing: 0;
 }
 
-/* Book mood, preview only (components/book-mood.tsx): on the reader's wrapper, only while ?mood=1 is remembered.
+/* Book mood (components/book-mood.tsx): the wrapper, painting and backdrop are in the page for every book with art;
+   they show only under html[data-mood="on"] (set before the first paint: theme-script.ts, book-mood-flag.ts).
    The accent tokens are set again here, with their --color-* twins (those are worked out on <html>, so changing
-   --accent lower down wouldn't reach the utilities). */
-.book-mood {
+   --accent lower down wouldn't reach the utilities). data-mood-keep (a Custom look whose own colours fail 4.5 with the
+   book's: lib/mood-contrast.ts) leaves out "accent" or "soft", so the look's own colour comes through. */
+html[data-mood="on"] .book-mood { --mood-back: var(--mood-l-back); }
+html[data-mood="on"].dark .book-mood { --mood-back: var(--mood-d-back); }
+html[data-mood="on"] .book-mood:not([data-mood-keep~="accent"]) {
   --accent: var(--mood-l);
   --accent-text: var(--mood-l);
-  --accent-soft: var(--mood-l-soft);
   --accent-ink: var(--mood-l-ink);
   --color-accent: var(--mood-l);
   --color-accent-text: var(--mood-l);
-  --color-accent-soft: var(--mood-l-soft);
   --color-accent-ink: var(--mood-l-ink);
-  --mood-back: var(--mood-l-back);
 }
-.dark .book-mood {
+html[data-mood="on"].dark .book-mood:not([data-mood-keep~="accent"]) {
   --accent: var(--mood-d);
   --accent-text: var(--mood-d);
-  --accent-soft: var(--mood-d-soft);
   --accent-ink: var(--mood-d-ink);
   --color-accent: var(--mood-d);
   --color-accent-text: var(--mood-d);
-  --color-accent-soft: var(--mood-d-soft);
   --color-accent-ink: var(--mood-d-ink);
-  --mood-back: var(--mood-d-back);
 }
-.book-mood .book-mood-title { color: var(--accent-text); }
+html[data-mood="on"] .book-mood:not([data-mood-keep~="soft"]) {
+  --accent-soft: var(--mood-l-soft);
+  --color-accent-soft: var(--mood-l-soft);
+}
+html[data-mood="on"].dark .book-mood:not([data-mood-keep~="soft"]) {
+  --accent-soft: var(--mood-d-soft);
+  --color-accent-soft: var(--mood-d-soft);
+}
+/* a Custom look before its check has run (book-mood.tsx useMoodKeep: "pending"): the look's own colours, no wash
+   (after the rules above, same weight, so it wins) */
+html[data-mood="on"][data-palette="custom"] .book-mood[data-mood-keep~="pending"] {
+  --accent: inherit;
+  --accent-text: inherit;
+  --accent-ink: inherit;
+  --accent-soft: inherit;
+  --color-accent: inherit;
+  --color-accent-text: inherit;
+  --color-accent-ink: inherit;
+  --color-accent-soft: inherit;
+}
+html[data-mood="on"] .book-mood .book-mood-title { color: var(--accent-text); }
+/* off: no room and no colour. The pictures are never in an attribute (book-mood.tsx): their URLs are custom properties
+   (--mood-head, --mood-head-sm, --mood-bg) used only here, under html[data-mood="on"], so mood off fetches nothing in
+   any browser (Safari before 16.4 has no lazy images). */
+html:not([data-mood="on"]) .book-mood-head,
+html:not([data-mood="on"]) .book-mood-backdrop,
+.book-mood[data-mood-keep~="back"] .book-mood-backdrop,
+html[data-palette="custom"] .book-mood[data-mood-keep~="pending"] .book-mood-backdrop { display: none; }
+html[data-mood="on"] .book-mood-backdrop { background-image: var(--mood-bg); }
+/* the 800 px painting, or the 1600 px one where the box is over 800 device pixels wide (the box is at most 64rem) */
+html[data-mood="on"] .book-mood-pic { background-image: var(--mood-head-sm); }
+@media (min-width: 801px), (-webkit-min-device-pixel-ratio: 1.5) and (min-width: 534px), (-webkit-min-device-pixel-ratio: 2) and (min-width: 401px), (-webkit-min-device-pixel-ratio: 3) and (min-width: 267px), (min-resolution: 1.5dppx) and (min-width: 534px), (min-resolution: 2dppx) and (min-width: 401px), (min-resolution: 3dppx) and (min-width: 267px) {
+  html[data-mood="on"] .book-mood-pic { background-image: var(--mood-head); }
+}
 .book-mood-backdrop {
   position: absolute;
   top: 0;
@@ -2852,18 +2883,19 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
   -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
 }
-.book-mood-art img {
+.book-mood-pic {
   display: block;
   width: 100%;
   height: 11rem;
-  object-fit: cover;
-  object-position: 50% 65%;
+  background-size: cover;
+  background-position: 50% 65%;
+  background-repeat: no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 76%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 76%, transparent);
 }
 /* (cqw: the reading column's width; Safari 15.6 keeps the fixed height above) */
 @supports (width: 1cqw) {
-  .book-mood-art img { height: clamp(10rem, 40cqw, 17rem); }
+  .book-mood-pic { height: clamp(10rem, 40cqw, 17rem); }
 }
 /* The reader's width for its column widths and full-width rows (reader.tsx): the measured inner width (--readw, px, set
    by a ResizeObserver) once known; before that, the container width where the browser has container units, else the
@@ -2877,7 +2909,7 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
   .reader-scroll { --readw: initial !important; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  .book-mood-art img { height: 8rem; }
+  .book-mood-pic { height: 8rem; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .book-mood-backdrop { display: none; }

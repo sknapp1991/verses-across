@@ -4,6 +4,7 @@ import { startAccentJs, startPaletteJs } from "./palette";
 import { customTokensJs } from "./custom-palette";
 import { themeColorJs } from "./theme-color";
 import { readingVarsJs } from "./text-spacing";
+import { moodInitJs } from "./book-mood-flag";
 
 /** Shared by the server layout (inline <head> script) and the client settings store. */
 export const STORAGE_KEY = "gs:settings:v1";
@@ -29,11 +30,16 @@ export const STORAGE_KEY = "gs:settings:v1";
  *   there from the first paint (globals.css --tabbar-room), with no jump when the bar mounts;
  * - sets the reading text's typeface and letter and word spacing on <html> (text-spacing.ts readingVarsJs: --reader-font,
  *   --reader-tracking, --reader-wordsp; Dec 24), so the chapter text that comes with the page is drawn as chosen from the
- *   first paint (the Readable font, "Easier reading"), with no jump when the app starts.
+ *   first paint (the Readable font, "Easier reading"), with no jump when the app starts;
+ * - marks book mood, html[data-mood="on"] (book-mood-flag.ts: the Settings switch, the default and this device's ?mood=1
+ *   preview), so a chapter's painting has its room from the first paint and a #verse link lands on its verse. Its own
+ *   step, after the rest: a failure above (or unreadable settings) can't stop it.
  */
 const OLD_HOSTS = SITE_SIDE === "library" ? String.raw`/^www\.libraryacross\.com$/` : String.raw`/^(www\.)?snoopwiggy\.com$|^www\.versesacross\.com$/`;
 export const THEME_INIT_SCRIPT = `(function(){try{var h=location.hostname;if(${OLD_HOSTS}.test(h)&&(localStorage.getItem("gs:moved:v1")==="1"||!localStorage.getItem(${JSON.stringify(
   STORAGE_KEY,
 )}))){location.replace(${JSON.stringify(SITE_ORIGIN)}+location.pathname+location.search+location.hash);return;}}catch(e){}try{var r=localStorage.getItem(${JSON.stringify(
   STORAGE_KEY,
-)}),s=JSON.parse(r||"{}");var t=s.theme,p=${startPaletteJs("r", "s")};var d=p==="night"||t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.setAttribute("data-palette",p);${themeColorJs("p", "d", "s")}if(p==="custom"){${customTokensJs("s", "d")}}var a=p==="custom"?"":${startAccentJs("s")};if(a)document.documentElement.setAttribute("data-accent",a);if(${startModeJs("r", "s")})document.documentElement.setAttribute("data-mode","simple");if(localStorage.getItem("va-version-notes:v1")==="hidden")document.documentElement.setAttribute("data-notes","hidden");${SITE_SIDE === "scriptures" ? 'if(s.bottomTabs!==false)document.documentElement.setAttribute("data-btabs","1");' : ""}var z=s.appZoom;if(typeof z==="number"&&z!==100&&z>=70&&z<=150)document.documentElement.style.setProperty("--zoom",String(z/100));${readingVarsJs("s")}}catch(e){}})();`;
+)}),s=JSON.parse(r||"{}");var t=s.theme,p=${startPaletteJs("r", "s")};var d=p==="night"||t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.setAttribute("data-palette",p);${themeColorJs("p", "d", "s")}if(p==="custom"){${customTokensJs("s", "d")}}var a=p==="custom"?"":${startAccentJs("s")};if(a)document.documentElement.setAttribute("data-accent",a);if(${startModeJs("r", "s")})document.documentElement.setAttribute("data-mode","simple");if(localStorage.getItem("va-version-notes:v1")==="hidden")document.documentElement.setAttribute("data-notes","hidden");${SITE_SIDE === "scriptures" ? 'if(s.bottomTabs!==false)document.documentElement.setAttribute("data-btabs","1");' : ""}var z=s.appZoom;if(typeof z==="number"&&z!==100&&z>=70&&z<=150)document.documentElement.style.setProperty("--zoom",String(z/100));${readingVarsJs("s")}}catch(e){}})();(function(){var s={};try{s=JSON.parse(localStorage.getItem(${JSON.stringify(
+  STORAGE_KEY,
+)})||"{}")||{}}catch(e){}try{${moodInitJs("s")}}catch(e){}})();`;

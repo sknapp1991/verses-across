@@ -41,6 +41,7 @@ import {
 } from "./controls";
 import { RedLetterToggle } from "./red-letter";
 import { StrongsToggle } from "./strongs-numbers";
+import { BookMoodToggle } from "./book-mood";
 import { LevelMarksControl } from "./reading-levels";
 import { OfflineDownloadsButton } from "./downloads-dialog";
 import { InstallAppButton } from "./install-app";
@@ -199,6 +200,8 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
           <FontSizeControl />
         </Row>
         <ColoursControl />
+        {/* the book paintings (book-mood.tsx; only where book mood is available) */}
+        <BookMoodToggle />
         <TypographyControls />
         {/* Easier reading, letter and word spacing (Dec 22, rec. 10; the switch Dec 24): here only, not in the Aa sheet, to keep that short on phones */}
         <TextSpacingControls />

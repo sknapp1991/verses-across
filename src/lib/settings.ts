@@ -130,6 +130,12 @@ export type Settings = {
   autoStudied: boolean;
   /** Floating ‹ › chapter buttons (fade while scrolling). */
   floatingNav: boolean;
+  /**
+   * Book mood (book-mood.tsx, Dec 28): true (the default) follows the switch in book-mood-flag.ts (on for everyone once
+   * the owner turns it on; until then this device's ?mood=1 preview); false hides the painting, the backdrop and the
+   * book's colours. Per device; read before the first paint too (theme-script.ts sets html[data-mood]).
+   */
+  bookMood: boolean;
   /** Phone: a bottom tab bar (Read, Search, My Study, Plans, More; bottom-tabs.tsx). Off until the owner has tried it. */
   bottomTabs: boolean;
   /**
@@ -302,6 +308,7 @@ const DEFAULTS: Settings = {
   continuousLibrary: true,
   autoStudied: true,
   floatingNav: true,
+  bookMood: true,
   bottomTabs: true, // on by default on Verses Across phones (owner, Dec 15); an explicit false stays off
   showProgress: true,
   streakView: null,
@@ -425,6 +432,7 @@ function read(): Settings {
       continuousLibrary: (p as { continuousLibrary?: unknown }).continuousLibrary !== false,
       autoStudied: (p as { autoStudied?: unknown }).autoStudied !== false,
       floatingNav: p.floatingNav !== false,
+      bookMood: (p as { bookMood?: unknown }).bookMood !== false,
       bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs !== false,
       showProgress: (p as { showProgress?: unknown }).showProgress !== false,
       streakView: isStreakView((p as { streakView?: unknown }).streakView) ? (p as { streakView: StreakView }).streakView : null,

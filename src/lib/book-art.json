@@ -46,15 +46,15 @@
       }
     },
     "dark": {
-      "accent": "#8aa8a7",
+      "accent": "#6dacbf",
       "soft": "#24312d",
       "ink": "#100e0b",
       "backdrop": 0.16,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 7.3,
+        "accentWorstBackground": 4.62,
+        "accentOnClassicPaper": 7.34,
         "textOnSoftWorst": 4.68,
-        "inkOnAccent": 7.58,
+        "inkOnAccent": 7.62,
         "textOverBackdropWorst": 4.93
       }
     }
@@ -303,28 +303,28 @@
     "dir": "1ki",
     "alt": "A view from the mouth of a rocky cave over a misty mountain valley under clearing storm clouds",
     "light": {
-      "accent": "#504152",
+      "accent": "#563f50",
       "soft": "#f0eced",
       "ink": "#ffffff",
       "backdrop": 0.05,
       "contrast": {
-        "accentWorstBackground": 7.37,
-        "accentOnClassicPaper": 9.1,
+        "accentWorstBackground": 7.34,
+        "accentOnClassicPaper": 9.05,
         "textOnSoftWorst": 4.65,
-        "inkOnAccent": 9.49,
+        "inkOnAccent": 9.45,
         "textOverBackdropWorst": 4.62
       }
     },
     "dark": {
-      "accent": "#b5a2b6",
+      "accent": "#baa1b2",
       "soft": "#2f272b",
       "ink": "#100e0b",
       "backdrop": 0.12,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 7.79,
+        "accentWorstBackground": 4.61,
+        "accentOnClassicPaper": 7.8,
         "textOnSoftWorst": 5.0,
-        "inkOnAccent": 8.09,
+        "inkOnAccent": 8.1,
         "textOverBackdropWorst": 4.62
       }
     }
@@ -483,28 +483,28 @@
     "dir": "tob",
     "alt": "A brown dog on a riverside path beside a large silver fish lying on a flat rock",
     "light": {
-      "accent": "#57676e",
+      "accent": "#58647f",
       "soft": "#ecedec",
       "ink": "#ffffff",
       "backdrop": 0.06,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 5.66,
+        "accentWorstBackground": 4.61,
+        "accentOnClassicPaper": 5.68,
         "textOnSoftWorst": 4.64,
-        "inkOnAccent": 5.91,
+        "inkOnAccent": 5.93,
         "textOverBackdropWorst": 4.62
       }
     },
     "dark": {
-      "accent": "#99abb3",
+      "accent": "#98abb3",
       "soft": "#292c2b",
       "ink": "#100e0b",
       "backdrop": 0.115,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 7.77,
+        "accentWorstBackground": 4.61,
+        "accentOnClassicPaper": 7.78,
         "textOnSoftWorst": 4.87,
-        "inkOnAccent": 8.07,
+        "inkOnAccent": 8.09,
         "textOverBackdropWorst": 4.63
       }
     }
@@ -513,28 +513,28 @@
     "dir": "jdt",
     "alt": "A cloth travel bag, a clay jug, figs and a round loaf on a stone sill above a hill town at night",
     "light": {
-      "accent": "#423e4a",
+      "accent": "#4b435b",
       "soft": "#eeebeb",
       "ink": "#ffffff",
       "backdrop": 0.055,
       "contrast": {
-        "accentWorstBackground": 8.04,
-        "accentOnClassicPaper": 9.95,
+        "accentWorstBackground": 7.22,
+        "accentOnClassicPaper": 8.93,
         "textOnSoftWorst": 4.6,
-        "inkOnAccent": 10.39,
+        "inkOnAccent": 9.32,
         "textOverBackdropWorst": 4.6
       }
     },
     "dark": {
-      "accent": "#a5a1b0",
+      "accent": "#c594b5",
       "soft": "#2d282a",
       "ink": "#100e0b",
       "backdrop": 0.16,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 7.33,
+        "accentWorstBackground": 4.59,
+        "accentOnClassicPaper": 7.31,
         "textOnSoftWorst": 5.0,
-        "inkOnAccent": 7.62,
+        "inkOnAccent": 7.6,
         "textOverBackdropWorst": 4.9
       }
     }
@@ -903,15 +903,15 @@
     "dir": "lam",
     "alt": "An empty walled hilltop city with an open gate under heavy violet evening clouds",
     "light": {
-      "accent": "#595667",
+      "accent": "#4f586b",
       "soft": "#eeedec",
       "ink": "#ffffff",
       "backdrop": 0.05,
       "contrast": {
-        "accentWorstBackground": 5.52,
-        "accentOnClassicPaper": 6.82,
+        "accentWorstBackground": 5.54,
+        "accentOnClassicPaper": 6.84,
         "textOnSoftWorst": 4.65,
-        "inkOnAccent": 7.12,
+        "inkOnAccent": 7.14,
         "textOverBackdropWorst": 4.61
       }
     },
@@ -976,15 +976,15 @@
       }
     },
     "dark": {
-      "accent": "#97ae92",
+      "accent": "#96af92",
       "soft": "#283023",
       "ink": "#100e0b",
       "backdrop": 0.105,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 7.79,
+        "accentWorstBackground": 4.61,
+        "accentOnClassicPaper": 7.81,
         "textOnSoftWorst": 4.72,
-        "inkOnAccent": 8.09,
+        "inkOnAccent": 8.12,
         "textOverBackdropWorst": 4.62
       }
     }
@@ -1083,15 +1083,15 @@
     "dir": "hos",
     "alt": "Rain falling on ploughed fields running toward a misty valley between wooded hills",
     "light": {
-      "accent": "#4e6967",
+      "accent": "#446361",
       "soft": "#eaedea",
       "ink": "#ffffff",
       "backdrop": 0.06,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 5.67,
+        "accentWorstBackground": 5.1,
+        "accentOnClassicPaper": 6.28,
         "textOnSoftWorst": 4.63,
-        "inkOnAccent": 5.91,
+        "inkOnAccent": 6.56,
         "textOverBackdropWorst": 4.62
       }
     },
@@ -1473,15 +1473,15 @@
     "dir": "2es",
     "alt": "A wide field of wildflowers under a lilac evening sky, the sun setting behind a line of trees",
     "light": {
-      "accent": "#69607a",
+      "accent": "#745b7c",
       "soft": "#eeebee",
       "ink": "#ffffff",
       "backdrop": 0.07,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 5.67,
+        "accentWorstBackground": 4.62,
+        "accentOnClassicPaper": 5.7,
         "textOnSoftWorst": 4.61,
-        "inkOnAccent": 5.92,
+        "inkOnAccent": 5.95,
         "textOverBackdropWorst": 4.61
       }
     },
@@ -1623,28 +1623,28 @@
     "dir": "mrk",
     "alt": "An empty rowing boat on a glassy lake at sunset as the storm clouds peel away",
     "light": {
-      "accent": "#374546",
+      "accent": "#234b44",
       "soft": "#e8edea",
       "ink": "#ffffff",
       "backdrop": 0.05,
       "contrast": {
-        "accentWorstBackground": 7.8,
-        "accentOnClassicPaper": 9.63,
+        "accentWorstBackground": 7.54,
+        "accentOnClassicPaper": 9.31,
         "textOnSoftWorst": 4.6,
-        "inkOnAccent": 10.05,
+        "inkOnAccent": 9.72,
         "textOverBackdropWorst": 4.62
       }
     },
     "dark": {
-      "accent": "#9faaa8",
+      "accent": "#5cb4c6",
       "soft": "#28302c",
       "ink": "#100e0b",
       "backdrop": 0.16,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 7.78,
+        "accentWorstBackground": 4.59,
+        "accentOnClassicPaper": 7.77,
         "textOnSoftWorst": 4.7,
-        "inkOnAccent": 8.08,
+        "inkOnAccent": 8.07,
         "textOverBackdropWorst": 4.62
       }
     }
@@ -1863,15 +1863,15 @@
     "dir": "eph",
     "alt": "A bronze helmet, a round shield, sandals and leather belts laid on a stone bench under an arch open to the hills",
     "light": {
-      "accent": "#62636e",
+      "accent": "#2a6c80",
       "soft": "#e9eeec",
       "ink": "#ffffff",
       "backdrop": 0.055,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 5.68,
+        "accentWorstBackground": 4.58,
+        "accentOnClassicPaper": 5.66,
         "textOnSoftWorst": 4.64,
-        "inkOnAccent": 5.93,
+        "inkOnAccent": 5.91,
         "textOverBackdropWorst": 4.61
       }
     },
@@ -2056,15 +2056,15 @@
       }
     },
     "dark": {
-      "accent": "#aca196",
+      "accent": "#db916e",
       "soft": "#38291c",
       "ink": "#100e0b",
       "backdrop": 0.16,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 7.31,
+        "accentWorstBackground": 4.61,
+        "accentOnClassicPaper": 7.32,
         "textOnSoftWorst": 4.85,
-        "inkOnAccent": 7.59,
+        "inkOnAccent": 7.61,
         "textOverBackdropWorst": 4.92
       }
     }
@@ -2116,15 +2116,15 @@
       }
     },
     "dark": {
-      "accent": "#baa2a5",
+      "accent": "#bba2a3",
       "soft": "#302725",
       "ink": "#100e0b",
       "backdrop": 0.12,
       "contrast": {
-        "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 7.8,
+        "accentWorstBackground": 4.59,
+        "accentOnClassicPaper": 7.78,
         "textOnSoftWorst": 5.02,
-        "inkOnAccent": 8.1,
+        "inkOnAccent": 8.08,
         "textOverBackdropWorst": 4.61
       }
     }
@@ -2223,13 +2223,13 @@
     "dir": "2pe",
     "alt": "A bright morning star over dark mountain valleys at dawn, a lantern glowing on a wall in the foreground",
     "light": {
-      "accent": "#745c7c",
+      "accent": "#705b8b",
       "soft": "#efebee",
       "ink": "#ffffff",
       "backdrop": 0.045,
       "contrast": {
         "accentWorstBackground": 4.6,
-        "accentOnClassicPaper": 5.66,
+        "accentOnClassicPaper": 5.65,
         "textOnSoftWorst": 4.62,
         "inkOnAccent": 5.9,
         "textOverBackdropWorst": 4.64

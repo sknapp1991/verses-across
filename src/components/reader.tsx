@@ -65,7 +65,7 @@ import { StudyPathBar } from "./study-path-bar";
 import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
-import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood } from "./book-mood";
+import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood, useMoodKeep } from "./book-mood";
 /** useLayoutEffect in the browser, useEffect on the server (no warning there). */
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -374,8 +374,10 @@ function NextChapterFlow({
  */
 export function ReaderView({ themes }: { themes?: { chapter: string; list: { id: string; name: string }[] } } = {}) {
   const { ref, entry: book, versions, setVersions } = useReaderState();
-  // preview only (?mood=1): the book's painting and colour (book-mood.tsx)
+  // the book's painting and colour (book-mood.tsx): in the page for every book with art, shown only under
+  // html[data-mood="on"] (preview ?mood=1 for now; Settings > Reading turns it off), so its room is there from the first paint
   const mood = useBookMood(ref.work, ref.book);
+  const moodKeep = useMoodKeep(mood); // (a Custom look: parts under 4.5 keep the look's own colour)
   // (the verse menu's "Themes in this chapter" shows only for a chapter with themes: lib/chapter-themes.ts)
   useEffect(() => {
     if (themes) noteChapterThemes(themes.chapter, themes.list.length > 0);
@@ -756,7 +758,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     <>
     {/* the reading on the left; the Study Lab drawer docks beside it (desktop), never over it */}
     <div className="absolute inset-0 flex">
-    <div className={`relative min-w-0 flex-1${mood ? " book-mood" : ""}`} style={mood && moodVars(mood)}>
+    <div className={`relative min-w-0 flex-1${mood ? " book-mood" : ""}`} style={mood && moodVars(mood)} data-mood-keep={moodKeep || undefined}>
     <div className="absolute inset-0 flex flex-col">
     {/* Desktop: the chapter's name and the text settings stay at the top while the text scrolls. */}
     <ReaderToolbar title={title} subtitle={subtitle} bookRef={ref} versions={versions} prev={prev} next={next} />

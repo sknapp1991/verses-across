@@ -137,6 +137,14 @@ ORDER = ("gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh tob jd
          "jhn act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev").split()
 PILOT = {"bible/gen", "bible/jhn", "enoch/1en"}  # made by the first method below; kept exactly as published
 APART = 6.0  # the smallest colour difference (CIE76 delta E) wanted between two books' accents
+SAT_FLOOR = 0.15  # (Dec 28) the least HLS saturation an accent may have, so none comes out nearly grey (eph, jdt, mrk
+#                   were); not for the pilot. Measured on the final hex, after rounding.
+
+
+def sat(c):
+    """HLS saturation of the colour as it will be written (rounded to hex)."""
+    r, g, b = (int(hexs(c)[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return colorsys.rgb_to_hls(r, g, b)[2]
 
 
 def lab(c):
@@ -253,9 +261,10 @@ def candidates(h0, band, mode, grounds):
     return out
 
 
-def painted_entry(key, folder, alt, band, looks, placed, recent):
+def painted_entry(key, folder, alt, band, looks, placed, recent, kept=None):
     """Everything else: the AA-passing colour nearest (in Lab) to the painting's own accent, then nudged inside its
-    hue band until it is APART from every earlier book (or, failing that, from the books just before it)."""
+    hue band until it is APART from every earlier book (or, failing that, from the books just before it).
+    `kept` = {mode: hex}: an accent already published, used as it is when it still passes AA and the saturation floor."""
     im = Image.open(ROOT / "public/book-art" / folder / "header.webp").convert("RGB")
     h, s, l = dominant(im, *band)
     want = lab(at(h, s, l))
@@ -264,30 +273,47 @@ def painted_entry(key, folder, alt, band, looks, placed, recent):
     entry = {"dir": folder, "alt": alt}
     for mode in ("light", "dark"):
         alpha, grounds, soft, base = grounds_and_soft(looks, mode, ends, h, min(s, 0.78))
+        old = (kept or {}).get(mode)  # the published record for this mode
+        # (WCAG's 4.5 on the hex as shipped: a published hex can land a rounding step under the 4.6 it was picked for)
+        if old and sat(rgb(old["accent"])) >= SAT_FLOOR and min(ratio(rgb(old["accent"]), g) for g in grounds) >= 4.5:
+            again = record(rgb(old["accent"]), (255, 255, 255) if mode == "light" else (16, 14, 11), alpha, grounds, soft, base, looks, mode, ends)
+            # looks unchanged: the published record byte for byte (its ratios were taken before the hex was rounded)
+            entry[mode] = old if all(again[k] == old.get(k) for k in ("soft", "ink", "backdrop")) else again
+            continue
         cands = candidates(h, band, mode, grounds)
         if not cands:
             raise SystemExit(f"{key} {mode}: accent can't reach AA in hue band {band}")
+        # never nearly grey: keep only colours at or over the saturation floor (all of them, if none is)
+        cands = [c for c in cands if sat(c[0]) >= SAT_FLOOR] or cands
         pick = None
         for against in (placed[mode], recent[mode], []):
             fine = [c for c in cands if all(de(c[1], o) >= APART for o in against)]
             if fine:
                 pick = min(fine, key=lambda c: de(c[1], want))[0]
                 break
-        acc = pick
-        if min(ratio(acc, g) for g in grounds) < AA:
+        acc = rgb(hexs(pick))  # (the hex as shipped, so the recorded ratios are the real ones)
+        if min(ratio(acc, g) for g in grounds) < 4.5:
             raise SystemExit(f"{key} {mode}: accent can't reach AA")
         entry[mode] = record(acc, (255, 255, 255) if mode == "light" else (16, 14, 11), alpha, grounds, soft, base, looks, mode, ends)
     return entry
 
 
 def main():
+    """Published accents stay as they are (the owner saw them) while they pass AA and the saturation floor; only the
+    others are picked again, clear of every kept one. --fresh picks every book again from scratch."""
+    import sys
     looks = surfaces()
+    out = ROOT / "src/lib/book-art.json"
+    published = {} if "--fresh" in sys.argv or not out.exists() else json.loads(out.read_text(encoding="utf-8"))
+    kept = {k: {m: e[m] for m in ("light", "dark") if sat(rgb(e[m]["accent"])) >= SAT_FLOOR}
+            for k, e in published.items() if k in BOOKS and k not in PILOT}
     rank = {f"bible/{b}": i for i, b in enumerate(ORDER)}
     keys = sorted(BOOKS, key=lambda k: (rank.get(k, len(ORDER)), list(BOOKS).index(k)))
     result, placed, order_done = {}, {"light": [], "dark": []}, []
     pilots = {k: pilot_entry(k, *BOOKS[k], looks) for k in keys if k in PILOT}  # fixed: every other book keeps clear of them
     for m in ("light", "dark"):
         placed[m] += [lab(rgb(e[m]["accent"])) for e in pilots.values()]
+        placed[m] += [lab(rgb(v[m]["accent"])) for v in kept.values() if m in v]  # (a re-picked book keeps clear of them too)
     for key in keys:
         if key in PILOT:
             result[key] = pilots[key]
@@ -295,11 +321,11 @@ def main():
             continue
         folder, alt, band = BOOKS[key]
         recent = {m: [lab(rgb(result[k][m]["accent"])) for k in order_done[-2:]] for m in ("light", "dark")}
-        result[key] = painted_entry(key, folder, alt, band, looks, placed, recent)
+        result[key] = painted_entry(key, folder, alt, band, looks, placed, recent, kept.get(key))
         for m in ("light", "dark"):
             placed[m].append(lab(rgb(result[key][m]["accent"])))
         order_done.append(key)
-    (ROOT / "src/lib/book-art.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     print("looks checked:", {k: len(v) for k, v in looks.items()})
 
