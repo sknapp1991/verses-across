@@ -570,6 +570,62 @@ beside it are not given). Every page was read against the page images; each book
 
 Each text was then checked by an independent whole-verse sample against the page images (the SBE texts read in full).
 
+## The Zohar's Lekh Lekha (Nurho de Manhar) and Tomer Devorah (added Dec 28 2026, `scripts/import-zohar-demanhar.ts`, `scripts/import-tomer-devorah.ts`)
+
+- The Lekh Lekha portion of the Zohar (Genesis 12-17), in "The Sepher ha-Zohar, or Book of Light" by Nurho de Manhar
+  (a pseudonym), serialised in The Word, ed. H. W. Percival (New York: Theosophical Publishing Co.); Lekh Lekha ran in
+  vols 14-17 (1912-1913). Public domain (published before 1931). He wrote it for a Theosophical magazine: an
+  occultist's free rendering, not a scholarly translation, and it brings in Theosophical terms ("karma", "planes",
+  "higher self") that are not in the Aramaic.
+- Text: the Internet Sacred Text Archive's transcription (archive.sacred-texts.com/jud/zdm/), scanned from and proofed
+  against the Wizard's Bookshelf photographic reprint (San Diego, 1980) by J. B. Hare, 2005; read at a gentle pace with
+  an honest user agent, as its robots.txt allows. Hare's notice, kept here as he asks: "Scanned at sacred-texts.com,
+  October 2005. Proofed and formatted by John Bruno Hare. This text is in the public domain in the United States because
+  it was originally published prior to January 1st, 1923. This file may be used for any non-commercial purpose provided
+  this notice of attribution is left intact in all copies, electronic or printed." The text itself is public domain in
+  the US, and in his production notes Hare "explicitly donate[s]" his redactions to the public domain, so the notice
+  does not bind as a licence; we follow it anyway: Verses Across is free and non-commercial, and the reader's
+  attribution credits him and the archive.
+- Chapters follow the transcriber's numbering, not de Manhar's or the Zohar's: Hare "added running chapter numbers in
+  Roman numerals solely as placeholders ... and should not be used for citation purposes". Lekh Lekha is his LXXX-CI,
+  given here as chapters 1-22, titled with his number and de Manhar's heading where there is one. Verse = paragraph.
+- Checked against the magazine: archive.org's OCR of Google's scans of Harvard's copies of The Word (`word00percgoog`
+  vol. 14, `word04percgoog` vol. 15, `word02percgoog` vol. 16, `word00unkngoog` vol. 17) covers all of Lekh Lekha but
+  two short lines. Words: after the corrections below, 99.37% of its 23,455 words agree exactly with that OCR; each of
+  the 148 that still differ was looked at (on the page image where the OCR's word was a real word), and all are the
+  OCR's errors.
+  The 22 corrected slips include "eves" for "eyes", "sec" for "see", "Nov" for "Now", "hot" for "not", "he" for "be",
+  "tour" for "four", "teeth (H)" for "heth (H)", "Troy." for "Prov.", "XLI" for "XLV", "XII. II" for "XII. 11" and
+  "covenant a," for "covenant * * *". Punctuation: the marks around the matching words were compared too (389
+  differences, nearly all the OCR's: it drops small marks and reads opening quotation marks as * or ^); the ones that
+  could be the transcription's were read on the page images, and 15 more slips are corrected ("in. this" for "in this",
+  "that is. the" for "that is, the", "nations' Because" for "nations? Because", "(Deut. 1V.4)" for "(Deut. IV.4)",
+  "full-divine" for "full divine", stray spaces and stops). 8 random passages were also read against the page images.
+  All corrections are rows in the importer. "Peace to all beings." after the end of the section is not in the magazine
+  and is left out.
+- Left out: de Manhar's preface and footnotes, and everything sacred-texts added (page numbers, the Zohar folios and
+  Bible references in the margin, notes). Only the errata Hare marked (as links to his errata page) are put back to
+  what the print has; the misprints kept are listed in `scripts/data/zohar-demanhar/errata-kept.txt` (24 of them in Lekh
+  Lekha; 15 of those also appear misspelt in the scans' OCR, e.g. "Arnarphel", "Bablyon", "Bleseed"). Hare also
+  corrected some minor punctuation and spelling silently; where the scans show it, the print's reading is given
+  ("apostacy", and the misprint "poined" for "joined"), otherwise his stands. The printed table in chapter 1 is one verse, a line per row. "--" is given as the print's dash.
+- Held back: his Introduction, Bereshith and Noah (about 119,000 words). The same comparison showed the transcription
+  has OCR damage, mostly real words in the wrong place, about 0.9 per 1,000 words where scans exist; in the parts with
+  no scan the same kind shows up ("Tune had begun", "would he unappreciated", "fend and dispute"). No scan of The Word's
+  earlier volumes was found for the Introduction, Bereshith or Noah chapters 16-32 (Noah 1-15 and 33-39 are in vols 11
+  and 14 and were corrected the same way). On the checked part, a word-list check and a local-model read (qwen3.5 9B)
+  each found about 70% of the known slips (together about 80%), and both were tuned on those very slips, so the true
+  rate is lower: too many would be left, and every fix would be a guess without a scan. So those books are not
+  shipped; they are still built into `data/raw` for later proofreading.
+- Tomer Devorah (The Palm Tree of Deborah), Moses Cordovero (d. 1570; first printed 1588), English translation by R.
+  Francis Nataf, Sefaria 2019: **CC0** in Sefaria's versions API (`versionTitle` "Tomer Devorah, translated by R. Francis
+  Nataf, Sefaria 2019", `license` "CC0", checked 2026-12-28; the importer refuses any other licence). Only the English
+  is taken; Sefaria's Hebrew of this book (Torat Emet) is CC-BY-NC. Chapter = Cordovero's chapter (its bold heading
+  becomes the chapter title); verse = Sefaria's paragraph (133). Italics dropped, curly apostrophes and quotation marks
+  made straight; Nataf's [bracketed] additions kept. Two slips in Sefaria's text are kept as they stand and noted in the
+  version's licence note: "recieves" (1:10) and a quotation in 1:9 that opens without its mark. A born-digital text,
+  so no OCR checks apply.
+
 ## Gap list row 5: the Zohar's Sifra di-Tzeniuta and two Idras (added Dec 24 2026, `scripts/import-zohar.ts`)
 
 - The Book of Concealed Mystery, the Greater Holy Assembly and the Lesser Holy Assembly, from S. L. MacGregor Mathers

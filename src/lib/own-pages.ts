@@ -82,6 +82,7 @@ export const BOOK_NAMES: readonly { work: string; book: string; names: readonly 
   { work: "thomas", book: "gth", names: ["Gospel of Thomas"] },
   { work: "kebra-nagast", book: "kebra-nagast", names: ["Kebra Nagast"] },
   { work: "sepher-yetzirah", book: "sepher-yetzirah", names: ["Sefer Yetzirah", "Sepher Yetzirah"] },
+  { work: "tomer-devorah", book: "tomer-devorah", names: ["Tomer Devorah", "Tomer Dvorah"] },
   { work: "gilgamesh", book: "gilgamesh", names: ["Epic of Gilgamesh"] },
   { work: "enuma-elish", book: "enuma-elish", names: ["Enuma Elish", "Enūma Eliš"] },
   { work: "hammurabi", book: "hammurabi", names: ["Code of Hammurabi"] },

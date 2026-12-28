@@ -1,0 +1,88 @@
+# de Manhar's Zohar: the print's misprints kept (Hare's errata at archive.sacred-texts.com/jud/zdm/errata.htm, put back to the print).
+# Written by scripts/import-zohar-demanhar.ts. page | errata number | as printed (kept) | as Hare corrected it
+# Only pages zdm089-zdm110 (Lekh Lekha) are shipped; the rest belong to the books held back.
+zdm005.htm | 4 | lonlely | lonely
+zdm006.htm | 5 | magnificance | magnificence
+zdm006.htm | 6 | thorne | throne
+zdm009.htm | 7 | worldy | worldly
+zdm009.htm | 8 | occuring | occurring
+zdm009.htm | 9 | thir | their
+zdm010.htm | 10 | progresssive | progressive
+zdm019.htm | 11 | Pharoah | Pharaoh
+zdm021.htm | 12 | Sam. xxiii. 21 | 2 Sam. 23:21
+zdm021.htm | 13 | writen | written
+zdm023.htm | 14 | xxvl | xxvi
+zdm025.htm | 15 | andrognous | androgynous
+zdm025.htm | 16 | vallies | valleys
+zdm025.htm | 17 | Sor | S or
+zdm025.htm | 18 | protoganists | protagonists
+zdm025.htm | 19 | persuasve | persuasive
+zdm025.htm | 20 | psychical | physical
+zdm026.htm | 21 | sacrified | sacrificed
+zdm032.htm | 22 | fruitifying | fructifying
+zdm033.htm | 23 | foresaken | foreskin
+zdm035.htm | 24 | androgeneous | androgynous
+zdm036.htm | 25 | sepherotic | sephirotic
+zdm038.htm | 26 | existencies | existences
+zdm040.htm | 27 | becomng | becoming
+zdm041.htm | 28 | wth | with
+zdm046.htm | 29 | xxxliii | xxxviii
+zdm051.htm | 30 | betwen | between
+zdm051.htm | 31 | Ion. | Jonah
+zdm051.htm | 32 | LV. II. | LXII
+zdm052.htm | 33 | courtisan | courtesan
+zdm052.htm | 34 | Ichosaphat | Jehoshaphat
+zdm052.htm | 35 | polluation | pollution
+zdm052.htm | 36 | antedeluvians | antediluvians
+zdm052.htm | 37 | antedeluvians | antediluvians
+zdm052.htm | 38 | Abrathar | Abiathar
+zdm053.htm | 39 | antedeluvians | antediluvians
+zdm059.htm | 41 | or | for
+zdm059.htm | 42 | CXXXB | CXXXV
+zdm061.htm | 43 | therefoe | therefore
+zdm063.htm | 44 | Schecuna | Shekinah
+zdm064.htm | 45 | male |  
+zdm068.htm | 46 | benignty | benignity
+zdm068.htm | 47 | T | Th
+zdm070.htm | 48 | indiscernable | indiscernible
+zdm071.htm | 49 | B | 8
+zdm071.htm | 50 | Je | Jer
+zdm074.htm | 51 | selfbuilt | self-built
+zdm075.htm | 52 | primordeal | primordial
+zdm078.htm | 53 | inquiity | iniquity
+zdm078.htm | 54 | himeslf | himself
+zdm079.htm | 55 | evileye | evil eye
+zdm080.htm | 56 | revole | revolve
+zdm081.htm | 57 | creepig | creeping
+zdm081.htm | 58 | himeslf | himself
+zdm081.htm | 59 | reremembered | remembered
+zdm082.htm | 60 | hyda | Hyda
+zdm082.htm | 61 | sevour | savour
+zdm082.htm | 62 | brillancy | brilliancy
+zdm084.htm | 63 | presumptious | presumptuous
+zdm086.htm | 64 | catastrophies | catastrophes
+zdm088.htm | 65 | presreve | preserve
+zdm089.htm | 66 | it it | it
+zdm089.htm | 67 | come | become
+zdm090.htm | 68 | hld | hold
+zdm091.htm | 69 | existnce | existence
+zdm094.htm | 70 | alagorical | allegorical
+zdm096.htm | 71 | presnt | present
+zdm096.htm | 72 | Holyland | Holy land
+zdm100.htm | 73 | Lard | Lud
+zdm101.htm | 74 | Arnarphel | Amrafel
+zdm102.htm | 75 | the | thee
+zdm103.htm | 76 | grather | gather
+zdm104.htm | 77 | inn-keepr's | inn-keeper's
+zdm105.htm | 78 | pentateuch | Pentateuch
+zdm106.htm | 79 | Fithful | Faithful
+zdm106.htm | 80 | obdience | obedience
+zdm106.htm | 81 | soughtto | sought to
+zdm106.htm | 82 | serpet | serpent
+zdm106.htm | 83 | accreu | accrue
+zdm106.htm | 84 | Sephera | Sephira
+zdm106.htm | 85 | wanderth | wandereth
+zdm106.htm | 86 | in in | in
+zdm108.htm | 87 | femal | female
+zdm109.htm | 88 | Bleseed | Blessed
+zdm110.htm | 89 | Bablyon | Babylon

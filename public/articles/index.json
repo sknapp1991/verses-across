@@ -273,6 +273,7 @@
   "description": "A doorway to Kabbalah: the Sefer Yetzirah, the Zohar and who wrote it, Isaac Luria of Safed, Hasidism, the Tree of Life, and where to start reading.",
   "summary": "Kabbalah is the mystical tradition within Judaism: a way of reading the Torah, the commandments and creation itself as signs of how the hidden God is made known. This doorway covers its early books, the Zohar and the debate over who wrote it, the masters of Safed, Hasidism, the Tree of Life described in words, the Christian and occult Cabala that grew beside it, and a path into the texts on this site.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Kabbalistic quotations are from W. Wynn Westcott's Sepher Yetzirah (1893) and S. L. MacGregor Mathers' Kabbalah Unveiled (1887), which Mathers made from Knorr von Rosenroth's Latin; both translators were occultists, and both are in the public domain. Scripture is quoted from the JPS 1917 Tanakh, the Mishnah from Joshua Kulp's translation and the Talmud from the William Davidson edition. The Bahir, the rest of the Zohar, Luria's teaching, Hasidism and present-day practice are described and not quoted.",
+  "modified": "2026-12-28",
   "cover": {
    "src": "/article-img/tradition-kabbalah/safed-hills.webp",
    "alt": "Terraced green hills at dusk, an old stone town with cypress and olive trees on the slope, blue mountains beyond.",
@@ -280,15 +281,15 @@
   },
   "depths": {
    "short": {
-    "words": 472,
-    "minutes": 2
+    "words": 511,
+    "minutes": 3
    },
    "medium": {
-    "words": 1954,
+    "words": 1995,
     "minutes": 10
    },
    "long": {
-    "words": 3398,
+    "words": 3439,
     "minutes": 17
    }
   }
@@ -1092,7 +1093,7 @@
   "description": "A doorway to Judaism from the Tanakh, Mishnah and Talmud: one God, the covenant and commandments, the Sabbath, feasts and fasts, and where to start.",
   "summary": "Judaism is a people, a teaching and a way of life. It confesses one God, keeps a covenant through the commandments, rests each seventh day and marks the year with feasts and fasts. This page describes it from its own books, the Tanakh, the Mishnah and the Talmud, and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: the JPS 1917 Tanakh, Charles Taylor's Pirkei Avot, Joshua Kulp's Mishnah, the William Davidson Talmud and Eliyahu Touger's Mishneh Torah (the last three are modern open-licensed translations). The Zohar, Maimonides' thirteen principles, the branches of Judaism, the festival customs and the history after the Bible are described and not quoted.",
-  "modified": "2026-12-24",
+  "modified": "2026-12-28",
   "cover": {
    "src": "/article-img/tradition-judaism/jerusalem-hills.webp",
    "alt": "Old limestone walls on terraced hills with olive trees, glowing at sunset.",
