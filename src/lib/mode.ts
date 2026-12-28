@@ -3,8 +3,8 @@
  * Simple / Advanced (my brother, Nov 28). Advanced is everything as it was. A first visit starts in Simple on a phone and
  * in Advanced on a computer or tablet (Dec 1; simple-home.ts deviceMode); a saved mode is kept. Simple keeps the reader with
  * one version, the verse of the day, search, highlights and notes, read aloud, reading plans, articles and the home
- * page basics, and hides the study tools: compare columns, the full version picker, interlinear, Strong's and Words
- * mode, the Study lab, badges, levels and Progress, study groups, the open-books tab bar and the tour's advanced steps.
+ * page basics, and hides the study tools: compare columns, the full version picker, interlinear, Words mode (and the
+ * Strong's numbers, unless the reader switches them on in the Aa Text panel; their column-header "#" stays hidden), the Study lab, badges, levels and Progress, study groups, the open-books tab bar and the tour's advanced steps.
  * A reader in a family group keeps it in Simple (Dec 1): joining never switches modes, and the Study groups panel, a
  * "My group" row in the menu and a group card on Home show only while the reader is in at least one group.
  *

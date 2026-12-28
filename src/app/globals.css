@@ -1600,9 +1600,20 @@ dialog.sheet[open] {
   0%, 35% { background-color: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
   100% { background-color: transparent; box-shadow: 0 0 0 3px transparent; }
 }
+/* just switched on (strongs-numbers.tsx setStrongsNums sets html[data-sn-flash] for 3 s): each number put in meanwhile
+   lights up once, then fades to its usual look */
+html[data-sn-flash] .sn:not(.sn-lit) {
+  animation: sn-on 1.8s ease-out;
+}
+@keyframes sn-on {
+  0% { opacity: 0; }
+  20%, 45% { opacity: 1; background-color: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+  100% { background-color: transparent; box-shadow: 0 0 0 2px transparent; }
+}
 @media (prefers-reduced-motion: reduce) {
   .sn { transition: none; }
   .sn-lit { animation: none; background-color: var(--accent-soft); }
+  html[data-sn-flash] .sn:not(.sn-lit) { animation: none; }
 }
 
 /* Reading levels (underlines; colour-blind friendly order: blue → purple → orange → red, archaic dotted) */

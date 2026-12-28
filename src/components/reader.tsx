@@ -1,6 +1,6 @@
 "use client";
 import { noteChapterThemes } from "@/lib/chapter-themes";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { TextMenuButton, TextSettingsButton, ViewToggle, WidthButton } from "./controls";
 import { SkipFrontMatter } from "./skip-front-matter";
 import Link from "next/link";
@@ -32,7 +32,8 @@ import { VerseQuick, type QuickAt } from "./verse-quick";
 import { pickWord, WordStudy } from "./word-study";
 import { LevelLegend, useLevelMarks } from "./reading-levels";
 import { RedLetterCtx, useRedLetter, VerseWords } from "./red-letter";
-import { numberTap, StrongsCtx, StrongsHover, StrongsNote, useStrongsMarks } from "./strongs-numbers";
+import { numberTap, numsShownNow, setStrongsNums, StrongsCtx, StrongsHover, StrongsNote, useNumsParam, useStrongsMarks, useStrongsOn } from "./strongs-numbers";
+import { NUMS_NAME, numsButtonFor, numsButtonLabel } from "@/lib/strongs-marks";
 import { DiffMark } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
 import { ChapterReflection } from "./chapter-reflection";
@@ -477,6 +478,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
   const red = useRedLetter(ref.work, ref.book, versions);
   // KJV+ numbers (strongs-numbers.tsx): they split the verse's text nodes, so the underlines and word lights re-measure
   const sn = useStrongsMarks(ref.work, ref.book, versions);
+  useNumsParam(`${ref.work}/${ref.book}/${ref.chapter}`); // ?nums=1 / ?nums=0: this visit only, not saved
   useLevelMarks(scroller, `${rows.length}|${red.size}|${sn.tags.size}|${ref.book}|${ref.chapter}|${versions.join(",")}`);
   const wordRowsKey = useMemo(() => ({ rows, sn, red }), [rows, sn, red]);
   const study = useStudy();
@@ -506,7 +508,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       const r = { ...ref, verse: v };
       if (drawer) selectStudyVerse({ ...r, version });
       // KJV+: a tap on one of the small original-word numbers opens its word card (any other tap is unchanged)
-      if (settings.strongsNums && numberTap(p, { work: ref.work, book: ref.book, chapter: ref.chapter, v, version })) return;
+      if (numsShownNow() && numberTap(p, { work: ref.work, book: ref.book, chapter: ref.chapter, v, version })) return;
       if (settings.wordMode && settings.uiMode !== "simple") void pickWord(p.x, p.y, { work: ref.work, book: ref.book, chapter: ref.chapter, v, version });
       else if (settings.xrefMode) showXref(r);
       else if (settings.highlightMode) {
@@ -802,6 +804,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
             cols={cols}
             rows={rows}
             marks={marks}
+            bible={ref.work === "bible"}
             onReorder={(from, to) => {
               const next = [...versions];
               const [x] = next.splice(from, 1);
@@ -1194,6 +1197,40 @@ function VersionPlay({ id, verse, label }: { id: string; verse?: string; label: 
   );
 }
 
+/**
+ * "#" beside a tagged Bible's name in its column header (Dec 28, the owner: the numbers one tap from the text): the
+ * original-word numbers on or off. One setting for every column (strongs-numbers.tsx setStrongsNums), so each "#"
+ * shows the same state and any of them switches all. Advanced only: .adv-only hides it in Simple before the first paint
+ * (Simple keeps the header plain; its switch is in the Aa Text panel). One stable name with aria-pressed (screen readers
+ * hear "Original-word numbers, pressed"); the hover tip says what a click will do. A 24 px mark with a 44 px tap area
+ * that starts at its own left edge (the ▶ or ⓘ before it keeps all of its own) and reaches 20 px into the space after
+ * it; before hydration it renders "off", as the server does.
+ */
+function NumsButton() {
+  const on = useStrongsOn(); // (this visit's ?nums= or the saved setting: what is on screen)
+  if (SITE_SIDE === "library") return null;
+  const tip = numsButtonLabel(on);
+  return (
+    <button
+      type="button"
+      data-no-swipe
+      data-nums-button
+      aria-pressed={on}
+      aria-label={NUMS_NAME}
+      title={tip}
+      onClick={(e) => {
+        e.stopPropagation();
+        setStrongsNums(!on);
+      }}
+      className={`adv-only relative ml-2 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-sans text-[13px] font-bold leading-none transition-colors motion-reduce:transition-none after:absolute after:-inset-y-2.5 after:left-0 after:-right-5 after:content-[''] ${
+        on ? "border-accent bg-accent-soft text-accent" : "border-line text-faint hover:border-accent hover:text-accent"
+      }`}
+    >
+      <span aria-hidden>#</span>
+    </button>
+  );
+}
+
 function VersionLabel({ version, compact = false }: { version: Version; compact?: boolean }) {
   const lang = getLanguage(version.language);
   return (
@@ -1278,11 +1315,13 @@ function ColumnView({
   cols,
   rows,
   marks,
+  bible,
   onReorder,
 }: {
   cols: Col[];
   rows: AlignedRow[];
   marks: Map<string, Marks>;
+  bible: boolean;
   onReorder: (from: number, to: number) => void;
 }) {
   const { drag, handlers } = useColumnDrag(onReorder);
@@ -1337,6 +1376,7 @@ function ColumnView({
               <VersionLabel version={c.version} />
               {c.shown === c.version && <VersionPlay id={c.version.id} label={c.version.abbr} />}
               {c.entry.status === "ok" && c.entry.data.note && <ShowNotesButton name={c.shown.name} />}
+              {bible && numsButtonFor(c.version.id) && <NumsButton />}
             </span>
             {c.entry.status === "error" && <ColumnError col={c} />}
             {c.entry.status === "ok" && c.entry.gap && <GapNote col={c} />}

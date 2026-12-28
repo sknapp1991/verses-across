@@ -8,7 +8,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { derivNums, numKind, numLabel, numsSpoken, padNum, renderings, shortGloss, unpadNum, uniqNums, verseMarks, versePieces, type Piece } from "../src/lib/strongs-marks";
+import { anyTagged, derivNums, numKind, numLabel, numsAsked, numsButtonFor, numsButtonLabel, numsShown, numsStep, NUMS_NAME, taggedPhrase, visitFromStore, withoutNums, numsSpoken, padNum, renderings, shortGloss, unpadNum, uniqNums, verseMarks, versePieces, type Piece } from "../src/lib/strongs-marks";
 import { APPROX, derivText, kjvRenderings, nextSlice, TAGGED, tapPad, type LexEntry, type Tag } from "../src/lib/strongs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -189,11 +189,125 @@ ok(/StrongsCtx\.Provider/.test(read("src/components/reader.tsx")), "the reader p
 ok(/numberTap\(p,/.test(read("src/components/reader.tsx")), "the verse tap asks for a number first");
 ok(/openWordNums/.test(sn), "a number opens the existing word card");
 ok(!/void el\.offsetWidth/.test(read("src/components/word-study.tsx")), "one reflow for the number glow, not one per number");
-ok(/uiMode === "simple"\) && state\?\.via === "num"/.test(read("src/components/word-study.tsx")), "a number's card closes in Simple mode");
+ok(/!strongsNums && state\?\.via === "num"\) closeWordStudy/.test(read("src/components/word-study.tsx")), "a number's card closes when the numbers are switched off");
 ok(/full\.slice\(/.test(read("src/components/reading-levels.tsx")), "reading levels' name rule reads the whole verse");
-for (const f of ["top-bar", "more-sheet", "settings-panel"]) ok(read(`src/components/${f}.tsx`).includes("<StrongsToggle />"), `${f}: the switch`);
+for (const f of ["top-bar", "settings-panel"]) ok(read(`src/components/${f}.tsx`).includes("<StrongsToggle />"), `${f}: the switch`);
 const ctl = read("src/components/controls.tsx");
-ok(ctl.includes("<KjvPlusRow") && /function KjvPlusRow[\s\S]{0,200}SITE_SIDE === "library" \|\| uiMode === "simple"/.test(ctl), "KJV+ row in the version picker, not in Simple or the Library");
+
+/* ---- the switch, Dec 28: "#" in a tagged column's header, the Aa Text panel, ?nums= ; the KJV+ picker row is gone ---- */
+{
+  // which headers get the "#": exactly the tagged Bibles
+  for (const v of TAGGED) ok(numsButtonFor(v), `"#" in ${v}'s header`);
+  for (const v of ["niv", "nrsv", "kjva", "web-ai", "quran-ar", "drb", "vulgate", "", "KJV"]) ok(!numsButtonFor(v), `no "#" in ${v || "(empty)"}'s header`);
+  eq(numsButtonLabel(false), "Show original-word numbers", "off: the button offers to show");
+  eq(numsButtonLabel(true), "Hide original-word numbers", "on: the button offers to hide");
+  ok(anyTagged(["niv", "kjv"]) && !anyTagged(["niv"]) && !anyTagged([]), "anyTagged");
+  // ?nums=
+  eq(numsAsked("?nums=1"), true, "?nums=1 on");
+  eq(numsAsked("?nums=0"), false, "?nums=0 off");
+  eq(numsAsked("?v=kjv,web&nums=1"), true, "with ?v= first");
+  eq(numsAsked("?nums=0&v=kjv"), false, "with ?v= after");
+  eq(numsAsked("?v=kjv"), null, "no nums: leave it");
+  eq(numsAsked(""), null, "empty query");
+  eq(numsAsked("?nums=2"), null, "junk value ignored");
+  eq(numsAsked("?nums=10"), null, "longer value ignored");
+  eq(numsAsked("?mynums=1"), null, "another parameter's name ignored");
+  eq(new URLSearchParams("?v=kjv,web&nums=1").get("v"), "kjv,web", "?v= still reads alongside nums");
+  const rd = read("src/components/reader.tsx");
+  const btn = rd.slice(rd.indexOf("function NumsButton"), rd.indexOf("function VersionLabel"));
+  ok(/\{bible && numsButtonFor\(c\.version\.id\) && <NumsButton \/>\}/.test(rd), "the header shows \"#\" only for tagged versions, in a Bible");
+  ok(/role="columnheader"[\s\S]{0,1500}<NumsButton \/>/.test(rd), "the \"#\" sits in the column header");
+  ok(/aria-pressed=\{on\}/.test(btn) && /aria-label=\{NUMS_NAME\}/.test(btn) && /title=\{tip\}/.test(btn), "\"#\": aria-pressed with one stable name, a hover tip that flips");
+  eq(NUMS_NAME, "Original-word numbers", "one name everywhere");
+  ok((sn.match(/label=\{NUMS_NAME\}/g) ?? []).length === 2 && !/label="[^"]*KJV\+/.test(sn), "both switches use the one name, no (KJV+)");
+  ok(/className=\{`adv-only /.test(btn), "\"#\": Advanced only, hidden by CSS before the first paint");
+  ok(/h-6 w-6/.test(btn) && /after:-inset-y-2\.5/.test(btn) && /after:left-0 /.test(btn) && /after:-right-5/.test(btn) && /ml-2/.test(btn), "\"#\": 24 px to see, 44×44 to tap (24+10+10 high, 24+20 wide), never over the ▶ before it");
+  ok(/after:-inset-2 /.test(rd.slice(rd.indexOf("function VersionPlay"), rd.indexOf("function NumsButton"))), "▶'s own area ends 8 px out, inside the \"#\"'s ml-2 gap");
+  ok(/setStrongsNums\(!on\)/.test(btn) && !/useState/.test(btn), "\"#\": one shared setting, no state of its own");
+  ok(/useNumsParam\(`\$\{ref\.work\}\/\$\{ref\.book\}\/\$\{ref\.chapter\}`\)/.test(rd), "the reader reads ?nums= on each chapter");
+  // ?nums= is for this visit only: it never saves or syncs the setting; a switch tap is a real choice and saves
+  const param = sn.slice(sn.indexOf("export function useNumsParam"), sn.indexOf("/** The tags of the tagged versions"));
+  ok(/numsAsked\(window\.location\.search\)[\s\S]{0,300}apply\(numsStep\(|apply\(step\)/.test(param) && !/tap:/.test(param), "?nums= goes through numsStep, as no tap");
+  ok(!/updateSettings|setStrongsNums/.test(param), "?nums= never saves the setting itself (outreach links)");
+  ok(/sessionStorage\.setItem\(VISIT_KEY/.test(sn), "this visit's choice lives in sessionStorage");
+  ok(/export function setStrongsNums[\s\S]{0,160}tap: on/.test(sn), "a switch tap is a numbsStep tap".replace("numbs", "nums"));
+  ok(/window\.history\.replaceState\(null, "", `\$\{window\.location\.pathname\}\$\{withoutNums\(window\.location\.search\)\}\$\{window\.location\.hash\}`\)/.test(sn), "nums= leaves the address the app's way (replaceState, path + rest + hash)");
+  // the address without nums=
+  eq(withoutNums("?nums=1"), "", "only nums: no query left");
+  eq(withoutNums("?v=kjv,web&nums=1"), "?v=kjv,web", "?v= kept");
+  eq(withoutNums("?nums=0&v=kjv&x=2"), "?v=kjv&x=2", "the rest kept, in order");
+  eq(withoutNums("?v=kjv"), "?v=kjv", "nothing to take");
+  eq(withoutNums(""), "", "empty");
+  // numsStep, played through like a reader would (a stand-in for sessionStorage, the saved setting and the address)
+  {
+    type World = { url: string; stored: string | null; saved: boolean };
+    const load = (w: World) => {
+      const st = numsStep({ param: numsAsked(w.url), stored: w.stored, saved: w.saved });
+      if (st.store !== undefined) w.stored = st.store;
+      if (st.save !== undefined) w.saved = st.save;
+      if (st.strip) w.url = withoutNums(w.url);
+      return st.shown;
+    };
+    const tap = (w: World, on: boolean) => {
+      const st = numsStep({ param: null, stored: w.stored, saved: w.saved, tap: on });
+      if (st.store !== undefined) w.stored = st.store;
+      if (st.save !== undefined) w.saved = st.save;
+      return st.shown;
+    };
+    const w: World = { url: "?v=kjv&nums=1", stored: null, saved: false };
+    eq(load(w), true, "?nums=1 opens with the numbers");
+    eq([w.saved, w.stored, w.url], [false, "1", "?v=kjv"], "…not saved, kept for the visit, nums= gone from the address");
+    eq(load(w), true, "reload: still showing (this visit)");
+    eq(tap(w, false), false, "a tap on # hides them");
+    eq([w.saved, w.stored], [false, null], "…a real choice: saved off, the visit's choice cleared");
+    eq(load(w), false, "reload after the tap: the tap holds (the link can't come back)");
+    // without the strip, the same reload would undo the tap: the reason nums= leaves the address
+    eq(numsStep({ param: true, stored: null, saved: false }).shown, true, "(control: an address still carrying nums=1 would show them again)");
+    const w2: World = { url: "?nums=0", stored: null, saved: true };
+    eq(load(w2), false, "?nums=0 hides them for the visit");
+    eq([w2.saved, w2.url], [true, ""], "…the saved 'on' is left alone");
+    eq(tap(w2, true), true, "a tap shows them again");
+    eq([w2.saved, w2.stored], [true, null], "…saved on, visit cleared");
+    const w3: World = { url: "", stored: null, saved: true };
+    eq(load(w3), true, "no link: the saved setting");
+    eq(numsStep({ param: null, stored: "junk", saved: false }).shown, false, "junk in storage: the saved setting");
+    eq(numsStep({ param: true, stored: "0", saved: false, tap: false }), { shown: false, store: null, save: false, strip: false }, "a tap beats everything");
+  }
+  eq([numsShown(false, null), numsShown(true, null), numsShown(false, true), numsShown(true, false)], [false, true, true, false], "shown: the visit's ?nums= wins, else the saved setting");
+  eq([visitFromStore("1"), visitFromStore("0"), visitFromStore(null), visitFromStore("x")], [true, false, null, null], "the visit's stored choice");
+  ok(/numsShownNow\(\) && numberTap\(p,/.test(rd), "a verse tap follows what is shown (visit or saved)");
+  ok(/const on = useStrongsOn\(\)/.test(btn), "\"#\" shows what is on screen (visit or saved)");
+  // the hints' Bible list comes from TAGGED
+  const phrase = taggedPhrase([
+    { abbr: "KJV", lang: "en", langName: "English" },
+    { abbr: "LSG 1910", lang: "fr", langName: "French" },
+    { abbr: "RVR 1909", lang: "es", langName: "Spanish" },
+    { abbr: "LXX + TR", lang: "el", langName: "Greek" },
+    { abbr: "WLC + SG", lang: "he", langName: "Hebrew" },
+  ]);
+  eq(phrase, "the KJV, French and Spanish Bibles and the Greek and Hebrew", "taggedPhrase");
+  eq(taggedPhrase([{ abbr: "KJV", lang: "en", langName: "English" }]), "the KJV Bible", "taggedPhrase, one");
+  eq(taggedPhrase([{ abbr: "x", lang: "el", langName: "Greek" }]), "the Greek", "taggedPhrase, originals only");
+  ok(/taggedPhrase\(\s*\[\.\.\.TAGGED\]/.test(sn) && !/Spanish, French and German/.test(sn), "the hints are built from TAGGED, not written by hand");
+  ok(/Segond 1910 \(French\)/.test(sn.slice(0, 800)), "the header comment names the French");
+  // Simple: the machine-matched note shows once per device, not on every load
+  const note = sn.slice(sn.indexOf("const NOTE_SEEN_KEY"), sn.indexOf("export function StrongsNote") + 1800);
+  ok(/localStorage\.setItem\(NOTE_SEEN_KEY, "1"\)/.test(note) && /simple && wants && !noteSeenBefore\(\)/.test(note) && /simple && !showSimple/.test(note), "Simple: the ≈ note once, then remembered");
+  ok(/an Advanced feature; in Simple the numbers are a visual extra/.test(sn), "keyboard path stated (Words mode, Advanced)");
+  ok(/sync/i.test(sn.slice(sn.indexOf("export function useStrongsOn") - 700, sn.indexOf("export function useStrongsOn"))), "the Simple-mode sync side effect is noted in the code");
+  ok(/export function setStrongsNums[\s\S]{0,400}data-sn-flash/.test(sn), "switching on lights the numbers");
+  ok(/html\[data-sn-flash\] \.sn:not\(\.sn-lit\)\s*\{\s*animation/.test(snCss) && /prefers-reduced-motion[\s\S]*html\[data-sn-flash\] \.sn:not\(\.sn-lit\) \{ animation: none; \}/.test(snCss), "the switch-on glow, and none under reduced motion");
+  ok(!/uiMode|\bsimple\b/.test(sn.slice(sn.indexOf("export function useStrongsOn"), sn.indexOf("export function setStrongsNums")).replace(/^\s*(\/\/|\/?\*).*$/gm, "")), "numbers show once on, in Simple too");
+  // the Aa Text panel: desktop menu, narrow panel and the phone sheet
+  eq((ctl.match(/<StrongsTextRow \/>/g) ?? []).length, 2, "the switch in both desktop Aa panels");
+  ok(read("src/components/more-sheet.tsx").includes("<StrongsTextRow />"), "the switch in the phone's Aa sheet");
+  const row = sn.slice(sn.indexOf("export function StrongsTextRow"));
+  ok(!/uiMode|simple/.test(row.slice(0, row.indexOf("\n}\n"))), "the Aa switch shows in both modes");
+  ok(/ref\.work !== "bible"/.test(row) && /anyTagged\(versions\)/.test(row), "the Aa switch: Bibles only, with a note when none on screen has numbers");
+  // the separate KJV+ row in the version picker is gone, and nothing points at it
+  for (const f of ["src/components/controls.tsx", "src/components/top-bar.tsx", "src/components/more-sheet.tsx", "src/components/settings-panel.tsx", "src/components/reader.tsx"])
+    ok(!/KjvPlusRow|KJV<sup/.test(read(f)), `${f}: no KJV+ row`);
+}
 /* ---- Psalm 119 with three versions: numbers go in a slice at a time, on-screen verses first ---- */
 {
   const jobs = Array.from({ length: 528 }, (_, i) => ({ v: String((i % 176) + 1) }));
@@ -229,7 +343,7 @@ eq(kjvRenderings("God, judges."), { text: "God, judges.", phrase: false }, "no m
 ok(/via === "num" \? \(\s*<>\s*\{original\(false\)\}\s*\{english\(true\)\}/.test(read("src/components/word-study.tsx")), "opened from a number: the original word first, the English dictionary after");
 
 // Safari 15.6 safety in the new files
-for (const f of ["src/lib/strongs-marks.ts", "src/lib/strongs.ts", "src/components/strongs-numbers.tsx", "src/components/word-study.tsx", "scripts/realign-strongs.ts"]) {
+for (const f of ["src/lib/strongs-marks.ts", "src/lib/strongs.ts", "src/components/strongs-numbers.tsx", "src/components/word-study.tsx", "src/components/reader.tsx", "src/components/controls.tsx", "scripts/realign-strongs.ts"]) {
   const src = read(f);
   ok(!/\.at\(|structuredClone|findLast|\(\?<[=!]|color-mix|:has\(/.test(src), `${f}: no newer web APIs`);
 }

@@ -21,6 +21,7 @@ import { CloseIcon, WordsIcon } from "./icons";
 import { SayAloud } from "./say-aloud";
 import { modeButtonClass } from "./highlight-mode";
 import { openSearch } from "./search-store";
+import { useStrongsOn } from "./strongs-numbers";
 import { DRAWER_W, useStudyDrawerShowing } from "@/lib/study-drawer";
 
 export type WordPick = { work: string; book: string; chapter: number; v: string; version: string; word: string; offset: number };
@@ -611,7 +612,8 @@ function taggedNames() {
 }
 
 export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: RefObject<HTMLDivElement | null>; rowsKey: unknown; versions: string[]; raised: boolean }) {
-  const { wordMode, strongsNums, uiMode } = useSettings();
+  const { wordMode } = useSettings();
+  const strongsNums = useStrongsOn(); // (this visit's ?nums= or the saved setting)
   const s = useWordState();
   useMatchHighlights(scroller, rowsKey);
   usePulseNumbers(scroller, rowsKey);
@@ -620,9 +622,10 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
   useEffect(() => {
     if (!wordMode && state?.via !== "num") closeWordStudy();
   }, [wordMode]);
+  // (numbers switched off: a card opened from one closes; in Simple too, where the numbers show once switched on)
   useEffect(() => {
-    if ((!strongsNums || uiMode === "simple") && state?.via === "num") closeWordStudy();
-  }, [strongsNums, uiMode]);
+    if (!strongsNums && state?.via === "num") closeWordStudy();
+  }, [strongsNums]);
   const drawer = useStudyDrawerShowing(); // (the word card sits beside the Study Lab drawer, not over it)
   // (opened from a KJV+ number, the card shows with Words mode off)
   if (!wordMode && s?.via !== "num") return null;

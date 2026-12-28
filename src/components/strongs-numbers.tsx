@@ -1,33 +1,122 @@
 "use client";
 /**
  * KJV+ ("Original-word numbers", settings.strongsNums): a small Strong's number after each word that has one, in every
- * Bible on screen whose words are tagged with them (KJV, WEB, ASV, BBE, Reina-Valera 1909, Luther
- * 1912, the Greek and the Hebrew: lib/strongs.ts TAGGED). Tap a number for the word card (word-study.tsx), with the
+ * Bible on screen whose words are tagged with them (KJV, WEB, ASV, BBE, Reina-Valera 1909, Segond 1910 (French),
+ * Luther 1912, the Greek and the Hebrew: lib/strongs.ts TAGGED). Tap a number for the word card (word-study.tsx), with the
  * same word lit across the versions for a moment; hover one on a desktop for its original word and a short meaning.
  *
  * The number is an empty span whose digits are drawn by CSS (.sn::before, globals.css), so the verse's text is
  * unchanged: copying, tap-a-word, read-along and the word highlights all see the same characters as before. Tags load
  * after the page is on screen (an effect), so the server's HTML and the first render match.
  */
-import { createContext, useContext, useEffect, useState } from "react";
-import { updateSettings, useSettings } from "@/lib/settings";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
+import { getSettings, updateSettings, useSettings } from "@/lib/settings";
 import { APPROX, lexicon, loadTags, nextSlice, TAGGED, tapPad, type Tag } from "@/lib/strongs";
-import { numKind, numLabel, shortGloss, type Mark } from "@/lib/strongs-marks";
+import { anyTagged, numKind, numLabel, numsAsked, numsStep, NUMS_NAME, shortGloss, taggedPhrase, withoutNums, type NumsStep, type Mark } from "@/lib/strongs-marks";
 import { getVersion } from "@/lib/catalog";
+import { getLanguage } from "@/lib/languages";
+import { useMode } from "@/lib/mode";
 import { SITE_SIDE } from "@/lib/site";
 import { Switch } from "./controls";
 import { CloseIcon } from "./icons";
 import { openWordNums } from "./word-study";
+import { useReaderState } from "./use-reader-state";
 
 type BookTags = Record<string, Tag[]>;
 export type StrongsMarks = { work: string; book: string; tags: Map<string, BookTags> };
 const NONE: StrongsMarks = { work: "", book: "", tags: new Map() };
 export const StrongsCtx = createContext<StrongsMarks>(NONE);
 
-/** Are the numbers showing? (On, and not in Simple mode: the original words are an Advanced feature, as Words mode is.) */
+/*
+ * This visit's ?nums= (Dec 28): kept in the tab's sessionStorage, never in the settings, so a link can show or hide the
+ * numbers without changing what the reader saved (and synced to their other devices). A tap on a switch clears it.
+ * The rules are lib/strongs-marks.ts numsStep (tested there); this part only reads and writes. (A duplicated tab
+ * copies sessionStorage, so it keeps the visit's choice: fine, it is the same visit.)
+ */
+const VISIT_KEY = "va-nums-visit";
+let stored: string | null | undefined; // the raw sessionStorage value; undefined: not read yet
+const visitSubs = new Set<() => void>();
+function readStored(): string | null {
+  if (stored === undefined) {
+    try {
+      stored = sessionStorage.getItem(VISIT_KEY);
+    } catch {
+      stored = null;
+    }
+  }
+  return stored;
+}
+/** Carry out a step: this visit's value, the saved setting, the address. */
+function apply(step: NumsStep) {
+  if (step.store !== undefined) {
+    stored = step.store;
+    try {
+      if (step.store === null) sessionStorage.removeItem(VISIT_KEY);
+      else sessionStorage.setItem(VISIT_KEY, step.store);
+    } catch {
+      /* private mode: kept in memory for this page */
+    }
+    visitSubs.forEach((f) => f());
+  }
+  if (step.save !== undefined) updateSettings({ strongsNums: step.save });
+  // (the app's way of changing the address without a navigation, as lib/mode.ts restoreVersionsInAddress: the Next
+  //  router follows the native history API; node_modules/next/dist/docs/01-app/01-getting-started/04-linking-and-navigating.md)
+  if (step.strip) window.history.replaceState(null, "", `${window.location.pathname}${withoutNums(window.location.search)}${window.location.hash}`);
+}
+const subscribeVisit = (f: () => void) => (visitSubs.add(f), () => void visitSubs.delete(f));
+
+/** Whether the numbers show now, outside React (a verse tap): this visit's ?nums=, else the saved setting. */
+export const numsShownNow = () => SITE_SIDE !== "library" && numsStep({ param: null, stored: readStored(), saved: getSettings().strongsNums }).shown;
+
+/**
+ * Are the numbers showing? This visit's ?nums= if any, else the saved setting; in both modes (Dec 28). Simple keeps
+ * them off by default and keeps the column header's "#" out of sight, but a reader who switches them on (Aa Text
+ * panel, Settings) sees them in Simple too. Side effect to know: strongsNums is synced (settings.ts SYNCED_SETTINGS),
+ * so turning them on in Advanced on a computer also shows them on that reader's phone in Simple. Every switch shows
+ * this value (server and hydration render: the saved default, off), so what it shows is what is on screen.
+ */
 export function useStrongsOn() {
-  const { strongsNums, uiMode } = useSettings();
-  return strongsNums && uiMode !== "simple" && SITE_SIDE !== "library";
+  const { strongsNums } = useSettings();
+  const raw = useSyncExternalStore(subscribeVisit, readStored, () => null);
+  return SITE_SIDE !== "library" && numsStep({ param: null, stored: raw, saved: strongsNums }).shown;
+}
+
+/**
+ * THE way to switch the numbers (the "#" in a column's header, the Aa Text panel, Settings): a real choice, so it is
+ * saved (and replaces any ?nums= for this visit). One setting for every column and every Bible (simplest: a "#" in one
+ * header turns them on in all of them, and each "#" shows it). Showing them lights the new numbers for a moment, then
+ * they fade (html[data-sn-flash], globals.css; none under reduced motion).
+ */
+export function setStrongsNums(on: boolean) {
+  apply(numsStep({ param: null, stored: readStored(), saved: getSettings().strongsNums, tap: on }));
+  if (on) flashNums();
+  else if (typeof document !== "undefined") document.documentElement.removeAttribute("data-sn-flash");
+}
+
+let flashTimer = 0;
+function flashNums() {
+  if (typeof document === "undefined") return;
+  const html = document.documentElement;
+  window.clearTimeout(flashTimer);
+  html.setAttribute("data-sn-flash", "");
+  flashTimer = window.setTimeout(() => html.removeAttribute("data-sn-flash"), 3000);
+}
+
+/**
+ * ?nums=1 shows the numbers for this visit, ?nums=0 hides them; the saved setting is left alone (see VISIT_KEY), and
+ * nums= leaves the address (?v= and the rest stay), so a reload or Back keeps a later tap's choice. Read on each
+ * chapter (`at`), so a client-side move to a ?nums= link counts too.
+ */
+export function useNumsParam(at: string) {
+  useEffect(() => {
+    if (SITE_SIDE === "library") return;
+    const param = numsAsked(window.location.search);
+    if (param === null) return;
+    const before = numsShownNow();
+    const step = numsStep({ param, stored: readStored(), saved: getSettings().strongsNums });
+    apply(step);
+    if (step.shown && !before) flashNums();
+  }, [at]);
 }
 
 /** The tags of the tagged versions on screen, for this book (only while the numbers are on; the same files Words mode loads). */
@@ -122,7 +211,8 @@ export function useVerseTags(version: string, chapter: number, v: string): Tag[]
 /**
  * One number (or a few, joined) after a word: a plain, hidden-from-screen-readers span (its digits drawn by CSS).
  * No handlers of its own: the verse's tap (reader.tsx textTap) asks numberTap() whether the tap was on a number, so a tap
- * anywhere else still does what it always did. (Keyboard and screen-reader users reach the same card through Words mode.)
+ * anywhere else still does what it always did. (Keyboard and screen-reader users reach the same card through Words mode,
+ * an Advanced feature; in Simple the numbers are a visual extra, and no hint there points to Words mode.)
  */
 export function snMark(mark: Mark, version: string, key: string) {
   return (
@@ -266,31 +356,81 @@ export function StrongsHover() {
 
 /* ---------- the switch, and the note for machine-matched versions ---------- */
 
-/** "Original-word numbers (KJV+)": in Display options, the More sheet and Settings, beside "Words of Jesus in red". */
+/** The tagged Bibles in words, from TAGGED (lib/strongs-marks.ts taggedPhrase). */
+const taggedWords = () =>
+  taggedPhrase(
+    [...TAGGED].map((id) => {
+      const v = getVersion(id);
+      return { abbr: v?.abbr ?? id, lang: v?.language ?? "", langName: getLanguage(v?.language ?? "").name };
+    }),
+  );
+const numsHint = () => `A small Strong’s number after each word: tap it for the Hebrew or Greek word behind it. In ${taggedWords()}`;
+
+/** "Original-word numbers": in Display options and Settings > Reading, beside "Words of Jesus in red" (both modes). */
 export function StrongsToggle() {
-  const { strongsNums, uiMode } = useSettings();
-  if (SITE_SIDE === "library" || uiMode === "simple") return null;
+  const on = useStrongsOn();
+  if (SITE_SIDE === "library") return null;
+  return <Switch checked={on} onChange={setStrongsNums} label={NUMS_NAME} hint={numsHint()} />;
+}
+
+/**
+ * The same switch in the reader's Aa Text panel (desktop menu, narrow panel, phone sheet), in both modes, on any Bible
+ * chapter. It stays in the same place whatever versions are showing (a switch that comes and goes is harder to find
+ * again); when none of the Bibles on screen has numbers, its note says which ones do.
+ */
+export function StrongsTextRow() {
+  const on = useStrongsOn();
+  const { ref, versions } = useReaderState();
+  if (SITE_SIDE === "library" || ref.work !== "bible") return null;
+  const none = !anyTagged(versions);
   return (
     <Switch
-      checked={strongsNums}
-      onChange={(on) => updateSettings({ strongsNums: on })}
-      label="Original-word numbers (KJV+)"
-      hint="A small Strong’s number after each word: tap it for the Hebrew or Greek word behind it. In the KJV, WEB, ASV, BBE, Spanish and German Bibles and the Greek and Hebrew"
+      checked={on}
+      onChange={setStrongsNums}
+      label={NUMS_NAME}
+      hint={none ? `None of the Bibles on screen has them. They show in ${taggedWords()}` : numsHint()}
     />
   );
 }
 
 /**
- * While the numbers are on and a version whose numbers are machine-matched is on screen: one quiet line saying so,
- * which can be put away for this visit. Sits where the reading-levels key does (not both at once).
+ * While the numbers are on and a version whose numbers are machine-matched is on screen: one quiet line saying so.
+ * Advanced: it can be put away for this visit. Simple (minimal pop-ups): it shows once on this device, and the first
+ * time it is seen is remembered (localStorage), so it doesn't come back on every load. Sits where the reading-levels
+ * key does (not both at once).
  */
+const NOTE_SEEN_KEY = "va-sn-note-seen";
 let noteHidden = false;
+let seenAtLoad: boolean | undefined; // read once per page load, so the note that marks itself seen still shows this load
+function noteSeenBefore(): boolean {
+  if (seenAtLoad === undefined) {
+    try {
+      seenAtLoad = localStorage.getItem(NOTE_SEEN_KEY) === "1";
+    } catch {
+      seenAtLoad = false;
+    }
+  }
+  return seenAtLoad;
+}
 export function StrongsNote({ versions, raised }: { versions: string[]; raised: boolean }) {
   const on = useStrongsOn();
+  const { simple } = useMode();
   const { levelMarks, wordMode } = useSettings();
   const [hidden, setHidden] = useState(noteHidden);
   const approx = versions.filter((v) => APPROX.has(v));
-  if (!on || hidden || !approx.length || levelMarks !== "off" || wordMode) return null;
+  const wants = on && !hidden && approx.length > 0 && levelMarks === "off" && !wordMode;
+  // Simple: seen on an earlier load = never again. (Only read once the note could show, which the server and the
+  // hydration render never reach: the numbers are off there.)
+  const showSimple = simple && wants && !noteSeenBefore();
+  useEffect(() => {
+    if (!showSimple) return;
+    try {
+      localStorage.setItem(NOTE_SEEN_KEY, "1"); // shown now: remembered as seen
+    } catch {
+      /* private mode: shows each visit */
+    }
+  }, [showSimple]);
+  if (!wants || (simple && !showSimple)) return null;
   const names = approx.map((v) => getVersion(v)?.abbr ?? v);
   return (
     <div

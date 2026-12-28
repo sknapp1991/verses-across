@@ -2,7 +2,7 @@
  * KJV+ ("Original-word numbers"): the pure parts. Where each tagged word's small Strong's number goes in a verse, how
  * it is written, and the little summaries the word card shows. No DOM, no fetching: scripts/test-strongs-marks.mts.
  */
-import { spans, type Tag } from "./strongs";
+import { spans, TAGGED, type Tag } from "./strongs";
 
 /** A number after a word: `at` = the character offset just after the word, `word` = the word as printed. */
 export type Mark = { at: number; nums: string[]; word: string };
@@ -141,3 +141,78 @@ export function derivNums(deriv: string | undefined, self?: string): string[] {
 /** "G26" → "G0026" (the word-family files' keys) and back. */
 export const padNum = (n: string) => n[0] + n.slice(1).padStart(4, "0");
 export const unpadNum = (n: string) => n.replace(/^([HG])0*(?=\d)/, "$1");
+
+/* ---------- the switch (Dec 28: the "#" in a column's header, the Aa Text panel, ?nums=) ---------- */
+
+/** Whether a column's header gets the "#" switch: only Bibles whose words carry numbers (lib/strongs.ts TAGGED). */
+export const numsButtonFor = (versionId: string) => TAGGED.has(versionId);
+
+/** Any of these (shown) versions carries numbers: the Aa panel's switch then says nothing more. */
+export const anyTagged = (versions: string[]) => versions.some((v) => TAGGED.has(v));
+
+/** The one name of the switch everywhere ("#" in a header, the Aa panel, Settings); aria-pressed says on or off. */
+export const NUMS_NAME = "Original-word numbers";
+/** The "#" switch's hover tip, for the state it is in now (its accessible name stays NUMS_NAME). */
+export const numsButtonLabel = (on: boolean) => (on ? "Hide original-word numbers" : "Show original-word numbers");
+
+/** "a", "a and b", "a, b and c". */
+const andList = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs.join(""));
+
+/**
+ * The tagged Bibles in words, from lib/strongs.ts TAGGED (so the hints never fall behind it): English ones by name,
+ * other languages' Bibles by language, the Greek and Hebrew originals last. "the KJV, WEB, ASV, BBE, French, Spanish
+ * and German Bibles and the Greek and Hebrew".
+ */
+export function taggedPhrase(list: { abbr: string; lang: string; langName: string }[]): string {
+  const en = list.filter((v) => v.lang === "en").map((v) => v.abbr);
+  const other = [...new Set(list.filter((v) => v.lang !== "en" && v.lang !== "el" && v.lang !== "he").map((v) => v.langName))];
+  const orig = [...new Set(list.filter((v) => v.lang === "el" || v.lang === "he").map((v) => v.langName))];
+  const bibles = andList([...en, ...other]);
+  const head = bibles ? `the ${bibles} Bible${en.length + other.length > 1 ? "s" : ""}` : "";
+  const tail = orig.length ? `the ${andList(orig)}` : "";
+  return head && tail ? `${head} and ${tail}` : head || tail;
+}
+
+/**
+ * What ?nums= in a query asks for: true (?nums=1) show the numbers, false (?nums=0) hide them, null no say. Unlike
+ * ?mood= (lib/book-mood-flag.ts, remembered on the device), it is for this visit only (the tab's sessionStorage): an
+ * outreach link must not change a reader's saved, synced setting. A tap on "#" or a switch is a real choice and saves.
+ * (A duplicated tab copies sessionStorage, so it keeps the visit's choice too: fine, it is the same visit.)
+ */
+export function numsAsked(search: string): boolean | null {
+  const m = /[?&]nums=([01])(?:&|$)/.exec(search);
+  return m ? m[1] === "1" : null;
+}
+
+/** Whether the numbers show: this visit's ?nums= when there was one, else the saved setting. */
+export const numsShown = (saved: boolean, visit: boolean | null) => (visit === null ? saved : visit);
+
+/**
+ * One step of the numbers' state: what shows, and what to do about it. In: the address's ?nums= (`param`, numsAsked),
+ * this visit's stored choice (`stored`, sessionStorage's raw value), the saved setting, and a tap on a switch if this
+ * step is one. Out: `shown`; `store` the new visit value ("1" / "0", null = clear it, undefined = leave it); `save` the
+ * setting to save (only after a tap); `strip` true = take nums= out of the address now (so a reload or Back can't
+ * apply the link again over a later tap).
+ *  - a tap: a real choice; it saves, and the visit's choice is cleared;
+ *  - else ?nums= in the address: this visit only, nothing saved, and the address loses it;
+ *  - else: this visit's choice if there is one, else the saved setting.
+ */
+export type NumsStep = { shown: boolean; store: "1" | "0" | null | undefined; save: boolean | undefined; strip: boolean };
+export function numsStep(i: { param: boolean | null; stored: string | null; saved: boolean; tap?: boolean }): NumsStep {
+  if (i.tap !== undefined) return { shown: i.tap, store: null, save: i.tap, strip: false };
+  if (i.param !== null) return { shown: i.param, store: i.param ? "1" : "0", save: undefined, strip: true };
+  return { shown: numsShown(i.saved, visitFromStore(i.stored)), store: undefined, save: undefined, strip: false };
+}
+
+/** The query without nums= (the other parameters in their order; "" when nothing is left). */
+export function withoutNums(search: string): string {
+  const q = search
+    .replace(/^\?/, "")
+    .split("&")
+    .filter((p) => p && !/^nums=/.test(p))
+    .join("&");
+  return q ? `?${q}` : "";
+}
+
+/** This visit's choice as kept in sessionStorage ("1" / "0"), anything else none. */
+export const visitFromStore = (raw: string | null): boolean | null => (raw === "1" ? true : raw === "0" ? false : null);

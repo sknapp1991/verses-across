@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { DEFAULT_VERSIONS, getVersion, versionsForWork } from "@/lib/catalog";
 import { SITE_SIDE } from "@/lib/site";
 import { getLanguage, LANGUAGES } from "@/lib/languages";
@@ -38,6 +38,7 @@ import { SpeedReadRow } from "./speed-read-row";
 import { AdvancedAsk, AdvancedTag } from "./advanced-ask";
 import { openSettings, toast } from "@/lib/ui-store";
 import { LevelMarksControl } from "./reading-levels";
+import { StrongsTextRow } from "./strongs-numbers";
 import { sideOfWork } from "@/lib/side";
 import { setMode, useMode } from "@/lib/mode";
 import { pickOneVersion } from "@/lib/mode-versions";
@@ -1096,6 +1097,8 @@ export function TextMenuButton() {
       <TypographyControls />
       <AlignControl />
       <LevelMarksControl />
+      {/* the original-word numbers, one tap from the text in both modes (Dec 28; the "#" in a column's header too) */}
+      <StrongsTextRow />
       <LanguageColors />
       <ZoomRow />
       <SpeedReadRow />
@@ -1117,6 +1120,8 @@ export function TextSettingsButton() {
       <TypographyControls />
       <AlignControl />
       <LevelMarksControl />
+      {/* the original-word numbers, one tap from the text in both modes (Dec 28; the "#" in a column's header too) */}
+      <StrongsTextRow />
       <LanguageColors />
       <ZoomRow />
       <SpeedReadRow />
@@ -1698,34 +1703,6 @@ export function RadioPills<T extends string>({
   );
 }
 
-/**
- * KJV+ (the owner's name for it): under the KJV in the version list, one tap turns on the original-word numbers
- * (settings.strongsNums, strongs-numbers.tsx) and adds the KJV if it isn't showing. Not a version of its own: the numbers
- * work in every tagged Bible (Spanish, French, German too), so it is a display option with the KJV's name on its door.
- */
-function KjvPlusRow({ onAddKjv }: { onAddKjv?: () => void }) {
-  const { strongsNums, uiMode } = useSettings();
-  if (SITE_SIDE === "library" || uiMode === "simple") return null;
-  return (
-    <button
-      type="button"
-      aria-pressed={strongsNums}
-      onClick={() => {
-        if (!strongsNums) onAddKjv?.();
-        updateSettings({ strongsNums: !strongsNums });
-      }}
-      className={`mb-1 ml-10 flex min-h-11 w-[calc(100%-2.5rem)] items-center gap-2 rounded-lg px-2 text-left text-sm hover:bg-raised ${strongsNums ? "text-accent" : "text-muted"}`}
-    >
-      <span className="font-semibold">
-        KJV<sup className="sn-ink-g text-[0.7em]">+</sup>
-      </span>
-      <span className="min-w-0 flex-1">
-        {strongsNums ? "Original-word numbers are on (tap to turn off)" : "Turn on original-word numbers: tap one for the Hebrew or Greek word"}
-      </span>
-    </button>
-  );
-}
-
 function FullVersionChooser() {
   const { ref, versions, setVersions } = useReaderState();
   const all = versionsForWork(ref.work);
@@ -1769,10 +1746,7 @@ function FullVersionChooser() {
               <div key={g.label}>
                 {g.label && <GroupLabel>{g.label}</GroupLabel>}
                 {g.items.map((v) => (
-                  <Fragment key={v.id}>
-                    <VersionRow v={v} checked={selected.has(v.id)} onChange={(c) => toggle(v.id, c)} disableUncheck={lastOne} />
-                    {v.id === "kjv" && ref.work === "bible" && <KjvPlusRow onAddKjv={selected.has("kjv") ? undefined : () => toggle("kjv", true)} />}
-                  </Fragment>
+                  <VersionRow key={v.id} v={v} checked={selected.has(v.id)} onChange={(c) => toggle(v.id, c)} disableUncheck={lastOne} />
                 ))}
               </div>
             ))}
