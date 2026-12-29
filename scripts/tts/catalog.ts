@@ -62,6 +62,10 @@ const HUMAN: Record<string, string> = {
 const PIPER: Record<string, string> = {
   rapunzelina: "Generated with Piper (GPL-3.0 tool), voice el_GR-rapunzelina trained from scratch on a CC0 dataset",
 };
+/** Kokoro voices whose training data asks for its own credit (LICENSES.md, "Recorded audio"). */
+const KOKORO_CREDIT: Record<string, string> = {
+  ff_siwis: "Generated with Kokoro-82M (Apache-2.0); voice ff_siwis trained partly on the SIWIS French Speech Synthesis Database (CC BY 4.0)",
+};
 
 /** Library Across books read by one LibriVox reader (scripts/tts/librivox-lit.json, cut by librivox-sets.py --lit):
  * version ("pg<N>") → reader and project page, so the picker names the reader and the player links the recording. */
@@ -110,7 +114,7 @@ async function main() {
         voice,
         label: one ? `Read by ${one.reader} · human reader (LibriVox)` : (VOICES[voice] ?? voice),
         engine: HUMAN[voice] ? "Human" : PIPER[voice] ? "Piper" : "Kokoro-82M",
-        license: one ? `Read by ${one.reader} for LibriVox, public domain` : (HUMAN[voice] ?? PIPER[voice] ?? "Generated with Kokoro-82M (Apache-2.0)"),
+        license: one ? `Read by ${one.reader} for LibriVox, public domain` : (HUMAN[voice] ?? PIPER[voice] ?? KOKORO_CREDIT[voice] ?? "Generated with Kokoro-82M (Apache-2.0)"),
         ...(one ? { url: one.url, reader: one.reader } : {}),
         ...(REV[voice] ? { rev: REV[voice] } : {}),
         ...(all ? {} : { chapters }),
