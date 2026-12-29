@@ -1,5 +1,5 @@
 13:1	Wer Pech angreift, der besudelt sich; und wer sich zum Hoffärtigen gesellt, der wird ihm gleich.
-13:2	Lade dir nicht eine Last auf, die dir zu schwer ist, und gesell dich nicht zu dem, der stärker und reicher ist denn du. Was soll der Topf bei dem Kessel? Dieser stößt an, und jener zerbricht.
+13:2	Lade dir nicht eine Last auf, die dir zu schwer ist, und gesell dich nicht zu dem, der stärker und reicher ist denn du. Was soll der Topf bei dem Kessel? Stößt der Topf an, so zerbricht er.
 13:3	Der Reiche tut Unrecht und trotzt noch dazu; der Arme leidet Unrecht und muß noch dazu bitten.
 13:4	Bist du ihm nütze, so braucht er dich; und wenn du nichts mehr hast, so verläßt er dich.
 13:5	Hast du etwas, so lebt er mit dir und leert dich aus, und es tut ihm nicht wehe.
@@ -62,7 +62,7 @@
 15:10	Denn in der Weisheit soll man das Lob reden, und der HERR wird's gelingen lassen.
 15:11	Sprich nicht: Der HERR ist schuld, daß ich abgefallen bin; denn was er haßt, das sollst du nicht tun.
 15:12	Sprich nicht: Er hat mich verführt; denn er bedarf keines sündigen Mannes.
-15:13	Der HERR haßt allen Greuel, und denen, die ihn fürchten, ist er auch nicht lieb.
+15:13	Der HERR haßt allen Greuel, und denen, die ihn fürchten, ist solches auch nicht lieb.
 15:14	Er hat den Menschen von Anfang geschaffen und hat ihn gelassen in der Gewalt seines eigenen Rates.
 15:15	Willst du, so hältst du die Gebote und übst Treue, wie es ihm gefällt.
 15:16	Er hat dir Feuer und Wasser vorgelegt; wonach du willst, darnach strecke deine Hand aus.
@@ -280,7 +280,7 @@
 23:10	Denn wie ein Knecht, der oft verhört wird, nicht ohne Striemen bleibt, also kann der nicht rein bleiben von Sünde, der immerdar schwört und den Namen nennt.
 23:11	Ein Mann, der viel schwört, wird voll Ungerechtigkeit, und die Plage wird von seinem Hause nicht weichen. Fehlt er, so bleibt seine Sünde auf ihm; achtet er's nicht, so sündigt er zwiefach; und schwört er vergeblich, so wird er nicht gerecht sein, denn sein Haus wird voll Unglücks werden.
 23:12	Es gibt eine Rede, die ist dem Tode gleich; die müsse im Erbe Jakobs nicht gefunden werden; denn die Gottesfürchtigen halten sich von dem allem fern und wälzen sich nicht in den Sünden.
-23:13	Gewöhne deinen Mund nicht an grobe Unzucht; denn es ist sündiges Reden darin.
+23:13	Gewöhne deinen Mund nicht an grobe Zuchtlosigkeit; denn es ist sündiges Reden darin.
 23:14	Gedenke an deinen Vater und an deine Mutter, wenn du unter den Gewaltigen sitzest, daß du dich nicht vergessest vor ihnen und durch deine Gewohnheit zum Narren werdest und wünschest, du wärest nie geboren, und verfluchest den Tag deiner Geburt.
 23:15	Ein Mensch, der sich gewöhnt hat an schmähliche Worte, wird sein Leben lang nicht gebessert.
 23:16	Zweierlei macht viel Sünde, und das dritte bringt Zorn: eine heiße Seele wie ein brennendes Feuer, die nicht erlischt, bis sie verzehrt ist; ein unkeuscher Mensch an seinem eigenen Leibe, der nicht aufhört, bis er ein Feuer angezündet hat.

@@ -1,0 +1,2255 @@
+{
+ "schema": 2,
+ "version": "luther1912-ai-deut",
+ "work": "bible",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "1ma",
+   "chapter": 2,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "καὶ οὐ μὴ ἀποθάνωμεν πάντες",
+   "chosen": "auf daß wir nicht alle sterben",
+   "earlier": "",
+   "alternatives": [
+    "und werden nicht alle sterben"
+   ],
+   "why": "It was proposed to say \"and we shall not all die\", since the Greek καὶ οὐ μὴ ἀποθάνωμεν πάντες has no word for \"so that\". The text was kept because after \"let us fight\" the Greek gives the intended outcome, which the German expresses.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 2,
+   "verse": "51",
+   "verses": [
+    "51"
+   ],
+   "source": "Μνήσθητε τῶν πατέρων ἡμῶν τὰ ἔργα",
+   "chosen": "Gedenkt an die Werke unsrer Väter",
+   "earlier": "Gedenkt an die Werke der Väter",
+   "alternatives": [],
+   "why": "The Greek Μνήσθητε τῶν πατέρων ἡμῶν τὰ ἔργα means \"remember the works of our fathers\". The word \"our\" (unsrer) had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ἔλαβε",
+   "chosen": "Und er nahm ihren Raub",
+   "earlier": "Und sie nahmen ihren Raub",
+   "alternatives": [],
+   "why": "The Greek verb ἔλαβε is singular. The German now says \"he took\" instead of \"they took\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ὑμεῖς δὲ μὴ φοβηθῆτε",
+   "chosen": "ihr aber, fürchtet euch nicht vor ihnen",
+   "earlier": "darum fürchtet euch nicht vor ihnen",
+   "alternatives": [],
+   "why": "The Greek ὑμεῖς δὲ μὴ φοβηθῆτε means \"but you, do not fear\", with no \"therefore\". The added \"darum\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "δύναμις",
+   "chosen": "taten sich zu ihnen Kriegsvolk",
+   "earlier": "",
+   "alternatives": [
+    "tat sich zu ihnen Kriegsvolk"
+   ],
+   "why": "It was proposed to make the verb singular to agree with \"Kriegsvolk\". The text was kept because the Greek verb προσετέθησαν is plural, and a plural with a group word is acceptable.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "51",
+   "verses": [
+    "51"
+   ],
+   "source": "Καὶ τὰ ἅγιά σου",
+   "chosen": "Und dein Heiligtum",
+   "earlier": "Denn dein Heiligtum",
+   "alternatives": [],
+   "why": "The Greek Καὶ τὰ ἅγιά σου has a plain \"and\", with no \"for\". The German now says \"Und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 4,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ἕως ἔτι",
+   "chosen": "solange das Kriegsvolk noch zerstreut war",
+   "earlier": "weil das Kriegsvolk noch zerstreut war",
+   "alternatives": [],
+   "why": "The Greek ἕως ἔτι means \"while still\", not \"because\". The German now expresses time rather than cause.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 4,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἀλλὰ",
+   "chosen": "sondern steht nun",
+   "earlier": "",
+   "alternatives": [
+    "aber steht nun"
+   ],
+   "why": "It was proposed to change \"sondern\" to \"aber\", on the view that \"sondern\" cannot follow a positive statement. The text was kept because \"sondern\" answers the prohibition in verse 17, \"do not desire ... but\".",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 6,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "χρυσοῦς",
+   "chosen": "goldene",
+   "earlier": "güldene",
+   "alternatives": [],
+   "why": "The Greek word is χρυσοῦς, \"golden\". The text now uses \"golden\", as the other parts of Maccabees do and as Luther 1912 usually does (187 times, against 6 for \"gülden\").",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 6,
+   "verse": "12",
+   "verses": [
+    "12",
+    "39"
+   ],
+   "source": "χρυσοῦς",
+   "chosen": "goldenen",
+   "earlier": "güldenen",
+   "alternatives": [],
+   "why": "The Greek word is χρυσοῦς, \"golden\". The text now uses \"golden\", as the other parts of Maccabees do and as Luther 1912 usually does (187 times, against 6 for \"gülden\").",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 6,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "ὅσοι εὑρίσκοντο ἀφʼ ἡμῶν ἐθανατοῦντο",
+   "chosen": "welche von uns gefunden wurden, die wurden getötet",
+   "earlier": "so viele ihrer von uns fanden, die töteten sie",
+   "alternatives": [],
+   "why": "The Greek ὅσοι εὑρίσκοντο ἀφʼ ἡμῶν ἐθανατοῦντο means that as many of us as were found were killed. The earlier German was garbled, and the passive sense is now clear.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 6,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "καταφρασσόμενοι ἐν ταῖς φάραγξιν",
+   "chosen": "und selbst in den Engen gedeckt waren",
+   "earlier": "und das Heer in den Engen deckten",
+   "alternatives": [],
+   "why": "The Greek καταφρασσόμενοι ἐν ταῖς φάραγξιν is passive: the horsemen were themselves covered in the gorges and did not cover the army. The text now says „und selbst in den Engen gedeckt waren“.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "βουλόμενος ἱερατεύειν",
+   "chosen": "wollte Hoherpriester werden",
+   "earlier": "",
+   "alternatives": [
+    "wollte Priester sein"
+   ],
+   "why": "It was proposed to say \"priest\", since the Greek βουλόμενος ἱερατεύειν does not say \"high\". The text was kept because in this context the high priesthood is meant (see 7:9 and 7:21).",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Ἀσιδαῖοι",
+   "chosen": "Asidäer",
+   "earlier": "Assidäer",
+   "alternatives": [],
+   "why": "The Greek Ἀσιδαῖοι has a single s, and 2 Maccabees 14:6 writes \"Asidäer\". The name is now spelled the same way here.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "42",
+   "verses": [
+    "42"
+   ],
+   "source": "ὅτι κακῶς ἐλάλησαν",
+   "chosen": "daß sie übel geredet haben",
+   "earlier": "daß er übel geredet hat",
+   "alternatives": [],
+   "why": "The Greek ὅτι κακῶς ἐλάλησαν is plural. The German now says \"they had spoken evil\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 9,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ἡμεῖς δὲ ὀλίγοι",
+   "chosen": "wir aber sind wenig",
+   "earlier": "denn wir sind wenig",
+   "alternatives": [],
+   "why": "The Greek ἡμεῖς δὲ ὀλίγοι has δὲ, not a word for \"for\". The added sense of \"for\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 9,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "τῆς μεγαλωσύνης αὐτῶν",
+   "chosen": "von ihrer Größe",
+   "earlier": "von seiner Größe",
+   "alternatives": [],
+   "why": "The Greek τῆς μεγαλωσύνης αὐτῶν is plural, referring to the greatness of the deeds. The German was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 9,
+   "verse": "69",
+   "verses": [
+    "69"
+   ],
+   "source": "ἀπέκτειναν",
+   "chosen": "und sie töteten viele von ihnen; und er beschloß",
+   "earlier": "und tötete viele von ihnen und beschloß",
+   "alternatives": [],
+   "why": "In the Greek, \"killed\" (ἀπέκτειναν) is plural, but \"resolved\" (ἐβουλεύσατο) is singular. The German now shows both.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "20",
+   "verses": [
+    "20",
+    "89"
+   ],
+   "source": "χρυσοῦς",
+   "chosen": "goldene",
+   "earlier": "güldene",
+   "alternatives": [],
+   "why": "The Greek word is χρυσοῦς, \"golden\". The text now uses \"golden\", as the other parts of Maccabees do and as Luther 1912 usually does (187 times, against 6 for \"gülden\").",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "82",
+   "verses": [
+    "82"
+   ],
+   "source": "φάραγγα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "φάλαγγα"
+   ],
+   "why": "The Greek text used here (Brenton’s Septuagint) has φάραγγα, “ravine”, which is evidently a slip for φάλαγγα, “phalanx”. The translation follows the sense “phalanx”.",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "οὖν",
+   "chosen": "So wollten wir",
+   "earlier": "Doch wollten wir",
+   "alternatives": [],
+   "why": "The Greek οὖν means \"therefore\", not \"yet\". The German now says \"So\" instead of \"Doch\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ἀφʼ οὗ ἔγνωμεν",
+   "chosen": "weil wir solches erfahren haben",
+   "earlier": "",
+   "alternatives": [
+    "nachdem wir solches erfahren haben"
+   ],
+   "why": "It was proposed to say \"since\" in the sense of time, after the Greek ἀφʼ οὗ ἔγνωμεν. The text was kept because \"now that\" here also carries the sense of a reason.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 13,
+   "verse": "53",
+   "verses": [
+    "53"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "Geser",
+   "earlier": "Gazara",
+   "alternatives": [],
+   "why": "The Greek Γάζαρα is Gezer. The name is now written \"Geser\", as in Luther 1912 (Joshua 10:33, 1 Kings 9:15) and elsewhere in 1 Maccabees.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "7",
+   "verses": [
+    "7",
+    "34"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "Geser",
+   "earlier": "Gazara",
+   "alternatives": [],
+   "why": "The Greek Γάζαρα is Gezer. The name is now written \"Geser\", as in Luther 1912 (Joshua 10:33, 1 Kings 9:15) and elsewhere in 1 Maccabees.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "Ἰαρίβ",
+   "chosen": "aus den Kindern Jojarib",
+   "earlier": "aus den Kindern Jarib",
+   "alternatives": [],
+   "why": "The Greek Ἰαρίβ is the same priestly family as Ἰωαρίβ in 1 Maccabees 2:1. The name is now written \"Jojarib\", as in Luther 1912 (1 Chronicles 24:7, Nehemiah 12:6).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "ἡγούμενον",
+   "chosen": "ihr Führer und Hoherpriester",
+   "earlier": "",
+   "alternatives": [
+    "ihr Fürst und Hoherpriester"
+   ],
+   "why": "It was proposed to change \"Führer\" to \"Fürst\", as in 13:42, because \"Führer\" now has a modern political sound. The text was kept because \"Führer\" correctly renders ἡγούμενος and was ordinary German before 1933, and matching 13:42 is only a matter of style.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/slant-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 15,
+   "verse": "28",
+   "verses": [
+    "28",
+    "35"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "Geser",
+   "earlier": "Gazara",
+   "alternatives": [],
+   "why": "The Greek Γάζαρα is Gezer. The name is now written \"Geser\", as in Luther 1912 (Joshua 10:33, 1 Kings 9:15) and elsewhere in 1 Maccabees.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 16,
+   "verse": "1",
+   "verses": [
+    "1",
+    "19",
+    "21"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "Geser",
+   "earlier": "Gazara",
+   "alternatives": [],
+   "why": "The Greek Γάζαρα is Gezer. The name is now written \"Geser\", as in Luther 1912 (Joshua 10:33, 1 Kings 9:15) and elsewhere in 1 Maccabees.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 2,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἐκ τῆς ὑπὸ τὸν οὐρανόν",
+   "chosen": "von überall unter dem Himmel",
+   "earlier": "von allem, was unter dem Himmel ist,",
+   "alternatives": [],
+   "why": "The Greek ἐκ τῆς ὑπὸ τὸν οὐρανόν means from every land under heaven, a place, not from all things. The German was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 5,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "εἰ δὲ μή",
+   "chosen": "Wären sie aber nicht",
+   "earlier": "Denn wären sie nicht",
+   "alternatives": [],
+   "why": "The Greek εἰ δὲ μή has a plain δέ and no \"because\". The added \"Denn\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 6,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Καὶ τὸ μὴ",
+   "chosen": "Und das ist",
+   "earlier": "Denn das ist",
+   "alternatives": [],
+   "why": "The Greek Καὶ τὸ μὴ... has a plain \"and\" and no \"because\". The German now says \"Und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "καρτέρει",
+   "chosen": "harre und sieh seine große Macht",
+   "earlier": "harre, so wirst du seine große Macht sehen",
+   "alternatives": [],
+   "why": "The Greek καρτέρει, καὶ θεώρει is two commands, \"hold on and see\", not a promise about the future. The German now gives both as commands.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "ὁ ζῶν Κύριος ἡμῶν",
+   "chosen": "Und ob unser lebendiger HERR eine kleine Weile",
+   "earlier": "Und ob der lebendige HERR, unser Herr, eine kleine Weile",
+   "alternatives": [],
+   "why": "The Greek ὁ ζῶν Κύριος ἡμῶν means \"our living Lord\", with the word for Lord only once. The earlier German doubled it.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 9,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ἄρτι δὲ αὐτοῦ καταλήξαντος",
+   "chosen": "und als er die Rede",
+   "earlier": "denn als er die Rede",
+   "alternatives": [],
+   "why": "The Greek ἄρτι δὲ αὐτοῦ καταλήξαντος has a plain δέ, with no \"for\". The added \"denn\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 10,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The place is Gazara (Γάζαρα), which is often identified with Gezer. Some suggest it is Jazer.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 11,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "πείσειν",
+   "chosen": "den König bereden und nötigen, daß",
+   "earlier": "den König bereden, daß",
+   "alternatives": [],
+   "why": "The Greek has both πείσειν, \"persuade\", and ἀναγκάζειν, \"compel\". The word \"compel\" had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 14,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "Ἀσιδαῖοι",
+   "chosen": "Asidäer",
+   "earlier": "",
+   "alternatives": [
+    "Assidäer"
+   ],
+   "why": "It was proposed to write \"Assidäer\", since 1 Maccabees 7:13 spelled the same Greek name (Ἀσιδαῖοι) that way, so that one form would be used. The text here keeps \"Asidäer\", the other option being to change the passage in 1 Maccabees instead.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 14,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "Διονύσῳ",
+   "chosen": "Bacchus",
+   "earlier": "Dionysus",
+   "alternatives": [],
+   "why": "The Greek Διονύσῳ is now rendered \"Bacchus\", as in 2 Maccabees 6:7. This matches the use of \"Jupiter\" for Zeus, after Luther's Acts 14:12.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 15,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "ἐπιφανῆναι ἄνδρα",
+   "chosen": "erschien ihm also",
+   "earlier": "",
+   "alternatives": [
+    "erschien also"
+   ],
+   "why": "It was proposed to drop \"ihm\" (to him), which is not in the Greek. The text was kept because it is implied that the man appeared to Judas in his dream.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 15,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "ἔφη κατὰ μέρος δώσειν",
+   "chosen": "er wolle sie stückweise",
+   "earlier": "man sollte sie stückweise",
+   "alternatives": [],
+   "why": "The Greek ἔφη κατὰ μέρος δώσειν means he said he would give it piece by piece, not that someone should. The German was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "Καὶ ἔστησε Κύριος",
+   "chosen": "Und der HERR hat",
+   "earlier": "Darum hat der HERR",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἔστησε Κύριος has a plain \"and\", with no \"therefore\". The German now says \"Und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ὅτι ἐνῆκας",
+   "chosen": "denn du hast deinen Grimm und deinen Zorn über uns gesandt",
+   "earlier": "sondern darum, daß du deinen Grimm und deinen Zorn über uns gesandt hast",
+   "alternatives": [],
+   "why": "The Greek ὅτι ἐνῆκας means \"for you have sent\". The German had made God's wrath the ground of the plea, and this was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "καὶ ἔστησας",
+   "chosen": "und du hast deine Worte gehalten",
+   "earlier": "darum hast du deine Worte gehalten",
+   "alternatives": [],
+   "why": "The Greek καὶ ἔστησας has a plain \"and\", with no \"therefore\". The German now says \"und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 3,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "καὶ ἐκολλήθη",
+   "chosen": "und das Unglück hängt uns an",
+   "earlier": "darum hängt uns das Unglück an",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐκολλήθη has a plain \"and\", with no \"therefore\". The German now says \"und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 4,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "ἔθρεψα γὰρ",
+   "chosen": "Denn ich habe sie mit Freuden aufgezogen",
+   "earlier": "Ich habe sie mit Freuden aufgezogen",
+   "alternatives": [],
+   "why": "The Greek ἔθρεψα γὰρ includes \"for\". This word had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 4,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "Ἐλθέτωσαν αἱ πάροικοι",
+   "chosen": "Es sollen herkommen die Nachbarinnen Zions",
+   "earlier": "Kommt her, ihr Nachbarinnen Zions",
+   "alternatives": [],
+   "why": "The Greek Ἐλθέτωσαν αἱ πάροικοι is a command in the third person, \"let the neighbours come\". The German no longer addresses them directly.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek of Brenton's Septuagint here has twelve myriads, 120,000 horsemen, while Brenton's English has 12,000, the number 2:15 gives for the mounted archers. The German follows the Greek.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 7,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "καὶ ἀνελεῖ αὐτοὺς ἡ δίψα",
+   "chosen": "so wird sie der Durst töten",
+   "earlier": "",
+   "alternatives": [
+    "und der Durst wird sie töten"
+   ],
+   "why": "It was proposed to drop \"so\", since the Greek καὶ ἀνελεῖ αὐτοὺς ἡ δίψα has a plain \"and\". The text was kept because \"so\" only makes clear the result the Greek already implies.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 7,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "συνέταξαν ποιεῖν καθὼς ἐλάλησαν",
+   "chosen": "und sie befahlen, zu tun",
+   "earlier": "und er befahl, zu tun",
+   "alternatives": [],
+   "why": "The Greek συνέταξαν ποιεῖν καθὼς ἐλάλησαν is plural, meaning Holofernes and his servants. The German now says \"they commanded\" instead of \"he commanded\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 10,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "καθότι ἐλάλησαν",
+   "chosen": "wie sie geredet hatten.",
+   "earlier": "wie sie geredet hatte.",
+   "alternatives": [],
+   "why": "The Greek καθότι ἐλάλησαν is plural, \"as they had spoken\". The German verb is now plural too.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 11,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "καὶ κατελάβετο αὐτοὺς ἁμάρτημα",
+   "chosen": "und eine Sünde hat sie ergriffen",
+   "earlier": "denn eine Sünde hat sie ergriffen",
+   "alternatives": [],
+   "why": "The Greek καὶ κατελάβετο αὐτοὺς ἁμάρτημα has a plain \"and\". \"Denn\" added a causal link and was replaced.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 14,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "Ἰούδα",
+   "chosen": "allen Hütten Juda's",
+   "earlier": "allen Hütten Judas",
+   "alternatives": [],
+   "why": "The Greek is Ἰούδα, Judah. The text now uses Luther's genitive \"Juda's\", as in Sirach 49:4.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 1,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "ὅτι οὐ προσῆλθες φόβῳ Κυρίου",
+   "chosen": "zur Furcht des HERRN gekommen bist",
+   "earlier": "in der Furcht des HERRN gewandelt hast",
+   "alternatives": [],
+   "why": "The Greek ὅτι οὐ προσῆλθες φόβῳ Κυρίου means \"you did not come to the fear of the Lord\". The earlier \"gewandelt\" (walked) changed the sense.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 4,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "ἕως οὗ ἐμπιστεύσῃ",
+   "chosen": "vertraut und ihn mit ihren Rechten versucht",
+   "earlier": "vertraut, und versucht ihn mit ihren Rechten",
+   "alternatives": [],
+   "why": "In the Greek (ἕως οὗ ἐμπιστεύσῃ ... καὶ πειράσῃ) the testing is part of the \"until\" clause. The German now shows this.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 4,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "καὶ περὶ τῆς ἀπαιδευσίας σου ἐντράπηθι",
+   "chosen": ", sondern schäme",
+   "earlier": "",
+   "alternatives": [
+    ", und schäme"
+   ],
+   "why": "It was proposed to replace \"sondern\" with \"und\", since the Greek has a plain \"and\". The text was kept because both commands say what the Greek says, and only the shade of the connecting word differs.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 5,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ἐκδικήσει σε",
+   "chosen": "wird dich gewißlich strafen",
+   "earlier": "wird es gewißlich rächen",
+   "alternatives": [],
+   "why": "The Greek ἐκδικήσει σε means \"will punish you\". The object is \"you\", not \"it\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 6,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ἀφήσεις σεαυτὸν ὡς ξύλον ξηρόν",
+   "chosen": "wirst dich lassen",
+   "earlier": "",
+   "alternatives": [
+    "wirst dich selbst übrig lassen"
+   ],
+   "why": "It was proposed to say \"you will leave yourself\", after the Greek ἀφήσεις σεαυτὸν, because the German seemed garbled. The text was kept because \"sich lassen\" in that sense is old but valid German in this style.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 6,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "Οἱ εἰρηνεύοντές σοι",
+   "chosen": "Derer, die",
+   "earlier": "",
+   "alternatives": [
+    "Die, so"
+   ],
+   "why": "It was proposed to change \"Derer\" to \"Die\", since the people at peace with you are the subject. The text was kept because \"Derer ... seien viele\" is correct old German, meaning \"of those ... let there be many\".",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 10,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ἔῤῥιψα",
+   "chosen": "Habe ich doch schon, da er lebt, sein Eingeweide hinausgeworfen.",
+   "earlier": "Wirft er doch schon, da er lebt, sein Eingeweide von sich.",
+   "alternatives": [],
+   "why": "The Greek ἔῤῥιψα is in the first person, “I cast out his entrails”, not “he casts them out of himself”. The text now says „Habe ich doch schon … hinausgeworfen“.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 11,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ἐὰν πληθυνῇς",
+   "chosen": "wenn du viel vornimmst",
+   "earlier": "denn wenn du viel vornimmst",
+   "alternatives": [],
+   "why": "The Greek has no connecting word before ἐὰν πληθυνῇς, \"if you take on much\". The added \"denn\" (for) was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 11,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "καὶ ἐν τέκνοις αὐτοῦ",
+   "chosen": "und an seinen Kindern",
+   "earlier": "denn an seinen Kindern",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐν τέκνοις αὐτοῦ has a plain \"and\", not \"for\". The German now says \"und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 13,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "αὕτη",
+   "chosen": "Stößt der Topf an, so zerbricht er",
+   "earlier": "Dieser stößt an, und jener zerbricht",
+   "alternatives": [],
+   "why": "In the Greek, both αὕτη ... καὶ αὕτη are feminine: it is the pot (χύτρα) that strikes and the same pot that is broken, not the kettle. The German was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 14,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ὁ συνάγων ἀπὸ τῆς ψυχῆς αὐτοῦ",
+   "chosen": "bricht es sich selbst ab",
+   "earlier": "",
+   "alternatives": [
+    "es sich selbst abbricht"
+   ],
+   "why": "It was proposed to reorder the words, which seemed garbled in the relative clause. The text was kept because this word order is normal Luther-style syntax and the meaning is clear.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 15,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "ἀγαπητὸν",
+   "chosen": "ist solches auch nicht lieb",
+   "earlier": "ist er auch nicht lieb",
+   "alternatives": [],
+   "why": "The Greek ἀγαπητὸν is neuter and refers to the abomination. \"Er\" could be read as saying the Lord is not dear to those who fear him.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 15,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "ἐκτενεῖς",
+   "chosen": "darnach strecke deine Hand aus",
+   "earlier": "",
+   "alternatives": [
+    "darnach magst du deine Hand ausstrecken"
+   ],
+   "why": "It was proposed to say \"you may stretch out your hand\", since the Greek ἐκτενεῖς is future. The text was kept because the future here has the same sense as the command.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 16,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "Ἔργα δικαιοσύνης",
+   "chosen": "die Werke seiner Gerechtigkeit",
+   "earlier": "",
+   "alternatives": [
+    "die Werke der Gerechtigkeit"
+   ],
+   "why": "It was proposed to drop \"seiner\" (his), since the Greek Ἔργα δικαιοσύνης has no possessive. The text was kept because the context, where the sinner doubts God's justice, shows that his righteousness is meant.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/slant-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 23,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "ἀπαιδευσίαν ἀσυρῆ",
+   "chosen": "grobe Zuchtlosigkeit",
+   "earlier": "grobe Unzucht",
+   "alternatives": [],
+   "why": "The Greek ἀπαιδευσίαν ἀσυρῆ means a coarse lack of discipline in speech, not the act of fornication. The German now says so.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 25,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "λέοντι καὶ δράκοντι",
+   "chosen": "bei Löwen und Drachen",
+   "earlier": "",
+   "alternatives": [
+    "bei einem Löwen und Drachen"
+   ],
+   "why": "It was proposed to use the singular, \"a lion and dragon\", as in the Greek λέοντι καὶ δράκοντι. The text was kept because the plural used in a general sense means the same.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 25,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "καὶ ἀκούσας ἀνεστέναξε",
+   "chosen": "seufzt er bitterlich",
+   "earlier": "",
+   "alternatives": [
+    "und wenn er's hört, so seufzt er bitterlich"
+   ],
+   "why": "It was proposed to add the missing \"when he hears it\" (καὶ ἀκούσας ἀνεστέναξε). No change was made because the German text already has \"und wenn er es hört\", and adding it would say it twice.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 26,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "ἐν κόσμῳ οἰκίας αὐτοῦ",
+   "chosen": "seines Hauses",
+   "earlier": "ihres Hauses",
+   "alternatives": [],
+   "why": "The Greek used here (ἐν κόσμῳ οἰκίας αὐτοῦ) says \"his house\". The German was changed from \"her\" to \"his\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 27,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "ἐν τοῖς λόγοις σου δώσει σκάνδαλον",
+   "chosen": "bereitet dir mit deinen Worten einen Fallstrick",
+   "earlier": "gibt deinen Worten einen Anstoß",
+   "alternatives": [],
+   "why": "The Greek ἐν τοῖς λόγοις σου δώσει σκάνδαλον means he lays a snare in your words. \"Einen Anstoß geben\" reads as giving an impetus.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 29,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "Πολλοὶ χάριν πονηρίας ἀπέστρεψαν",
+   "chosen": "Viele wenden sich ab",
+   "earlier": "Darum wenden sich viele ab",
+   "alternatives": [],
+   "why": "The Greek Πολλοὶ χάριν πονηρίας ἀπέστρεψαν contains no \"therefore\". The added \"Darum\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 32,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ἐν καιρῷ θλίψεως αὐτοῦ",
+   "chosen": "in der Zeit seiner Trübsal",
+   "earlier": "in der Zeit der Trübsal",
+   "alternatives": [],
+   "why": "The Greek ἐν καιρῷ θλίψεως αὐτοῦ means \"in the time of his trouble\". The word \"his\" had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 33,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "καὶ ἐκδιηγησάσθωσαν",
+   "chosen": ", daß man deine großen Taten verkündige",
+   "earlier": "",
+   "alternatives": [
+    ", und man verkündige deine großen Taten"
+   ],
+   "why": "It was proposed to make this a third wish, \"and let them declare your great deeds\" (καὶ ἐκδιηγησάσθωσαν). The text was kept because such a wish after two commands often carries a sense of purpose, and \"daß man ... verkündige\" keeps both the wish and its content.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 34,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ἀπαιτήσει νυσταγμόν",
+   "chosen": "nimmt den Schlummer",
+   "earlier": "fordert den Schlummer",
+   "alternatives": [],
+   "why": "The Greek ἀπαιτήσει νυσταγμόν means that care takes away slumber. The text now says „nimmt den Schlummer“.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 34,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "Στερεωθήσεται τὰ ἀγαθὰ αὐτοῦ",
+   "chosen": "Sein Gut wird bestehen",
+   "earlier": "Darum wird sein Gut bestehen",
+   "alternatives": [],
+   "why": "The Greek Στερεωθήσεται τὰ ἀγαθὰ αὐτοῦ contains no \"therefore\". The added \"Darum\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 34,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "καὶ",
+   "chosen": "und er keucht nicht",
+   "earlier": "darum keucht er nicht",
+   "alternatives": [],
+   "why": "The Greek καὶ ... οὐκ ἀσθμαίνει has a plain \"and\", not \"therefore\". The German now says \"und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 34,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "καὶ αὐτὸς ἔκτισται",
+   "chosen": "und er ist geschaffen",
+   "earlier": "denn er ist geschaffen",
+   "alternatives": [],
+   "why": "The Greek καὶ αὐτὸς ἔκτισται has a plain \"and\", not \"because\". The German now says \"und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 35,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "καὶ ἐν τῷ ποιῆσαί σε μὴ μεταμελοῦ",
+   "chosen": "und nach der Tat laß dich's nicht gereuen",
+   "earlier": "so gereut es dich nicht nach der Tat",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐν τῷ ποιῆσαί σε μὴ μεταμελοῦ is a second command, not a promised result. The German now gives it as a command.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 36,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "κατεκληρονόμησα αὐτοὺς",
+   "chosen": "habe sie zum Erbe empfangen",
+   "earlier": "habe sie beerbt",
+   "alternatives": [],
+   "why": "The Greek κατεκληρονόμησα αὐτούς means “I received them as an inheritance”. In German, „sie beerben“ means to inherit from them as their heir, so the text now says „habe sie zum Erbe empfangen“.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 37,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ἐξ ἐναντίας",
+   "chosen": "dir gegenüber",
+   "earlier": "darnach von ferne",
+   "alternatives": [],
+   "why": "The Greek ἐξ ἐναντίας means \"opposite, over against you\". The words \"darnach\" and \"von ferne\" are not in the Greek.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 37,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "ἐνίοτε",
+   "chosen": "zeigt ihm bisweilen mehr an",
+   "earlier": "zeigt ihm oft mehr an",
+   "alternatives": [],
+   "why": "The Greek ἐνίοτε means \"sometimes\", not \"often\". The German was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 37,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "Ἴχνος ἀλλοιώσεως καρδίας",
+   "chosen": "Eine Spur der Wandlung des Herzens:",
+   "earlier": "Die Spur der Wandlung ist das Herz.",
+   "alternatives": [],
+   "why": "The Greek Ἴχνος ἀλλοιώσεως καρδίας is a phrase, \"a trace of the change of heart\", that leads into verse 18. It does not say that the trace is the heart.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 37,
+   "verse": "26",
+   "verses": [
+    "26"
+   ],
+   "source": "κληρονομήσει πίστιν",
+   "chosen": "Vertrauen ererben",
+   "earlier": "Ehre ererben",
+   "alternatives": [],
+   "why": "The Greek κληρονομήσει πίστιν means he will inherit trust or confidence, not honour. The German was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 39,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ἐν προφητείαις",
+   "chosen": "mit den Weissagungen",
+   "earlier": "mit den Propheten",
+   "alternatives": [],
+   "why": "The Greek ἐν προφητείαις means \"with prophecies\", not \"with prophets\". The German was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 39,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "καὶ",
+   "chosen": "und ich bin voll",
+   "earlier": "denn ich bin voll",
+   "alternatives": [],
+   "why": "The Greek καὶ ... ἐπληρώθην has a plain \"and\", with no \"for\". The German now says \"und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 39,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "εἰς ἅλμην",
+   "chosen": "in Salz verwandelte",
+   "earlier": "",
+   "alternatives": [
+    "in Salzwasser verwandelte"
+   ],
+   "why": "It was proposed to say \"salt water\", after the Greek εἰς ἅλμην. The text was kept because ἅλμη can mean salt as well as brine.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 40,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "Ἄχει",
+   "chosen": "Das Riedgras an allen Wassern und am Ufer der Flüsse wird vor allem andern Grase ausgerauft.",
+   "earlier": "Und wenn sie gleich stehen wie das Riedgras an allen Wassern und am Ufer der Flüsse, so werden sie doch vor allem Grase ausgerauft.",
+   "alternatives": [],
+   "why": "In the Greek (Ἄχει ... ἐκτιλήσεται) the reed itself is the subject. The earlier comparison and \"even if ... yet\" wording are not in the Greek.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 41,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "καὶ συναναστρεφόμενα παροικίαις ἀσεβῶν",
+   "chosen": "und die sich halten zu den Wohnungen",
+   "earlier": "",
+   "alternatives": [
+    "und halten sich zu den Wohnungen"
+   ],
+   "why": "It was proposed to reword the clause so that it has a main verb. The text was kept because \"und die sich halten\" mirrors the Greek participle συναναστρεφόμενα as an added description.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 41,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἀπὸ σκορακισμοῦ λήψεως καὶ δόσεως",
+   "chosen": "beim Nehmen und Geben schnöde zu sein",
+   "earlier": "daß man Nehmen und Geben verschmäht",
+   "alternatives": [],
+   "why": "The Greek ἀπὸ σκορακισμοῦ λήψεως καὶ δόσεως speaks of being contemptuously rude in receiving and giving, not of refusing to take and give. The German was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 42,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "καὶ ὡς σπινθῆρός ἐστι θεωρῆσαι",
+   "chosen": "ob man gleich kaum einen Funken davon erkennen kann",
+   "earlier": "",
+   "alternatives": [
+    "und wie ein Funke anzuschauen"
+   ],
+   "why": "It was proposed to say \"and to behold as a spark\" (καὶ ὡς σπινθῆρός ἐστι θεωρῆσαι), since \"although one can hardly\" is not in the Greek. The text was kept because the line is obscure and the sense that only a spark can be seen is a reasonable reading.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "αὐξανομένη θαυμαστῶς ἐν ἀλλοιώσει",
+   "chosen": "seinen Namen nach ihm;",
+   "earlier": "",
+   "alternatives": [
+    "seinen Namen nach ihm; der Mond nimmt wunderbar zu in seinem Wechsel;"
+   ],
+   "why": "It was proposed to add the missing words about the moon growing wonderfully as it changes. No change was made because the German text already has \"er nimmt wunderbar zu in seiner Wandlung\", and adding it would say it twice.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "σφόδρα ὡραῖον",
+   "chosen": "; er ist sehr schön",
+   "earlier": "; denn er ist sehr schön",
+   "alternatives": [],
+   "why": "The Greek σφόδρα ὡραῖον has no word for \"for\". The added \"denn\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "Ἰησοῦς",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "νήσους"
+   ],
+   "why": "The Greek of Brenton's Septuagint here has Ἰησοῦς, \"Jesus\", an evident slip for νήσους, \"islands\". The translation follows \"islands\".",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "ἑωράκαμεν",
+   "chosen": "wir sehen nur wenige seiner Werke",
+   "earlier": "",
+   "alternatives": [
+    "wir haben nur wenige seiner Werke gesehen"
+   ],
+   "why": "It was proposed to say \"we have seen\", since the Greek ἑωράκαμεν is a perfect. The text was kept because \"we see\" has the same sense here.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "ἔδωκε σοφίαν",
+   "chosen": "hat er Weisheit gegeben",
+   "earlier": "gibt er Weisheit",
+   "alternatives": [],
+   "why": "The Greek ἔδωκε σοφίαν is past, \"he gave wisdom\". The German now uses the past.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 46,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ἐπήκουσεν αὐτῶν",
+   "chosen": "erhörte sie",
+   "earlier": "erhörte ihn",
+   "alternatives": [],
+   "why": "The Greek used here has ἐπήκουσεν αὐτῶν, \"heard them\", in the plural, though other editions have \"him\". The German follows the plural.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 46,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "πανοπλίαν αὐτῶν",
+   "chosen": "ihre Rüstung",
+   "earlier": "seine Rüstung",
+   "alternatives": [],
+   "why": "The Greek used here has πανοπλίαν αὐτῶν, \"their armour\", in the plural, though other editions have \"his\". The German follows the plural.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 47,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "διαθήκην βασιλέων",
+   "chosen": "den Bund der Könige",
+   "earlier": "den Bund des Königreichs",
+   "alternatives": [],
+   "why": "The Greek διαθήκην βασιλέων means \"covenant of kings\". The German now says kings instead of kingdom.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 48,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "τὸν Γώγ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "τὸ ὕδωρ"
+   ],
+   "why": "The Greek of Brenton's Septuagint here has τὸν Γώγ, \"Gog\", where other editions have τὸ ὕδωρ, \"water\". The translation follows \"water\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 48,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ἐξ οὐρανοῦ",
+   "chosen": "der Heilige im Himmel erhörte sie bald",
+   "earlier": "",
+   "alternatives": [
+    "der Heilige erhörte sie bald vom Himmel"
+   ],
+   "why": "It was proposed to say \"heard them from heaven\", after the Greek ἐξ οὐρανοῦ. The text was kept because \"im Himmel\" and \"vom Himmel\" give the same sense here.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 49,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "οἱ βασιλεῖς Ἰούδα",
+   "chosen": "die Könige Juda's",
+   "earlier": "die Könige Judas",
+   "alternatives": [],
+   "why": "This is the genitive of Judah as a land or tribe (Ἰούδα), which Luther 1912 writes \"Juda's\". \"Judas\" reads as the man Judas.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 49,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "παρεκάλεσε δὲ",
+   "chosen": "er aber hat Jakob getröstet",
+   "earlier": "denn sie haben Jakob getröstet",
+   "alternatives": [],
+   "why": "The Greek παρεκάλεσε δὲ has δέ, not a word for \"for\". The added sense of \"for\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ἠλαττώθη",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek of Brenton's Septuagint here has ἠλαττώθη, \"was made less\", which makes no sense for a cistern. The translation follows the sense \"was hewn out\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "σάλπιγξιν ἐλαταῖς",
+   "chosen": "getriebenen Drommeten",
+   "earlier": "getriebenen Trompeten",
+   "alternatives": [],
+   "why": "The Greek is σάλπιγξιν ἐλαταῖς. Luther 1912 speaks of \"Drommeten\" of beaten silver (Numbers 10:2) and never uses \"Trompete\", so the text now says \"Drommeten\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἐν πλείστῳ οἴκῳ",
+   "chosen": "im ganzen Hause",
+   "earlier": "",
+   "alternatives": [
+    "in dem großen Hause"
+   ],
+   "why": "It was proposed to say \"in the great house\", after the Greek ἐν πλείστῳ οἴκῳ. The text was kept because \"in the whole house\" is a fair rendering, and \"great\" would also lose the force of \"very great\".",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "δοῦναι εὐλογίαν Κυρίῳ",
+   "chosen": "daß er mit seinen Lippen dem HERRN Lob gäbe",
+   "earlier": "daß er den Segen des HERRN mit seinen Lippen gäbe",
+   "alternatives": [],
+   "why": "In the Greek used here (δοῦναι εὐλογίαν Κυρίῳ), the blessing is given to the Lord. The German was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "τῷ διδόντι μοι σοφίαν δώσω δόξαν",
+   "chosen": "dem, der mir Weisheit gibt, will ich die Ehre geben",
+   "earlier": "darum will ich dem, der mir Weisheit gibt, die Ehre geben",
+   "alternatives": [],
+   "why": "The Greek τῷ διδόντι μοι σοφίαν δώσω δόξαν contains no \"therefore\". The added \"darum\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "καὶ οὐ μὴ αἰσχυνθῶ",
+   "chosen": "und ich werde nicht zu Schanden werden",
+   "earlier": "so werde ich nicht zu Schanden werden",
+   "alternatives": [],
+   "why": "The Greek καὶ οὐ μὴ αἰσχυνθῶ has a plain \"and\" and states no consequence. The German now says \"und\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἐν ποιήσει λιμοῦ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek of Brenton's Septuagint here has ἐν ποιήσει λιμοῦ, \"in the doing of hunger\", while other copies have \"of the law\". The translation gives the plain sense.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "κτήσασθε",
+   "chosen": "und erwerbet viel Gold durch sie",
+   "earlier": "und ihr werdet viel Gold durch sie erwerben",
+   "alternatives": [],
+   "why": "The Greek κτήσασθε is a command, not a future. The German now gives it as a command.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "μὴ αἰσχυνθείητε",
+   "chosen": "und möget ihr euch seines Lobes nicht schämen",
+   "earlier": "und schämet euch seines Lobes nicht",
+   "alternatives": [],
+   "why": "The Greek μὴ αἰσχυνθείητε expresses a wish, like εὐφρανθείη before it, not a command. The German now words it as a wish.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 4,
+   "verse": "7h",
+   "verses": [
+    "7h"
+   ],
+   "source": "μηδενὶ ποιήσῃς",
+   "chosen": "das tue niemand.",
+   "earlier": "",
+   "alternatives": [
+    "das tue niemandem."
+   ],
+   "why": "It was proposed to change \"niemand\" to \"niemandem\", since the Greek μηδενὶ means \"to no one\". The text was kept because \"niemand\" without an ending is Luther 1912 usage here (compare Romans 13:8, \"Seid niemand nichts schuldig\"), not an error.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 7,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ὡς ὅμοιος ὁ νεανίσκος Τωβὶτ τῷ ἀνεψιῷ μου",
+   "chosen": "Wie gleich ist der Jüngling dem Tobit, meinem Vetter!",
+   "earlier": "Wie gleich ist der Jüngling Tobit, meinem Vetter!",
+   "alternatives": [],
+   "why": "The Greek says the young man is like Tobit (ὡς ὅμοιος ὁ νεανίσκος Τωβὶτ τῷ ἀνεψιῷ μου). Without \"dem\", the German made \"Tobit\" the young man's name, so \"dem\" was added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 12,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ἐνώπιον τοῦ ἁγίου",
+   "chosen": "vor den Heiligen",
+   "earlier": "",
+   "alternatives": [
+    "vor dem Heiligen"
+   ],
+   "why": "It was proposed to use \"vor dem Heiligen\", because \"vor den Heiligen\" can be read as \"before the saints\" while the Greek means the Holy One. The text was kept because with \"bringen\" this is the correct singular form for \"before the Holy One\", though a reader could misread it.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/slant-findings.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 13,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ὃς ὕψωσε",
+   "chosen": "der da erhöht hat",
+   "earlier": "",
+   "alternatives": [
+    "der sie erhöht hat"
+   ],
+   "why": "It was proposed to add \"sie\", because the German verb had no object and the city is meant. The text was kept because the Greek ὃς ὕψωσε has no object either.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ἔαρος",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Many translations, such as the King James and Brenton, read \"spring\" (ἔαρος) here. The Greek has ἀέρος, \"of the air\".",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "Ἐνεδρεύσωμεν δὲ",
+   "chosen": "So laßt uns dem Gerechten",
+   "earlier": "",
+   "alternatives": [
+    "Laßt uns aber dem Gerechten"
+   ],
+   "why": "It was proposed to drop \"So\", since the Greek Ἐνεδρεύσωμεν δὲ has only a mild δέ. The text was kept because \"So laßt uns\" is a gentle Luther-style way to give that particle and adds no cause.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "Ἴδωμεν",
+   "chosen": "So laßt uns sehen",
+   "earlier": "",
+   "alternatives": [
+    "Laßt uns sehen"
+   ],
+   "why": "It was proposed to drop \"So\", since the Greek Ἴδωμεν has no connecting word. The text was kept, treating \"So\" as a matter of style that only strengthens the call \"let us see\".",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 4,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "Κᾂν γὰρ",
+   "chosen": "Denn ob sie gleich",
+   "earlier": "Und ob sie gleich",
+   "alternatives": [],
+   "why": "The Greek Κᾂν γὰρ means \"for even if\". The reason it gives in 4:4 had been replaced by \"and\", and \"for\" was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 4,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ζῶν",
+   "chosen": "da er unter den Sündern lebte",
+   "earlier": "weil er unter den Sündern lebte",
+   "alternatives": [],
+   "why": "The Greek ζῶν simply means \"while living\" and states no cause. \"Weil\" (because) added one, so the text now says \"da\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 4,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "Κατακρινεῖ",
+   "chosen": "Es wird aber verdammen",
+   "earlier": "Es verdammt aber",
+   "alternatives": [],
+   "why": "The Greek Κατακρινεῖ is future, \"will condemn\", like the verbs in the surrounding verses. The German now uses the future.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 7,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "πανεπίσκοπον",
+   "chosen": "alles überschauend",
+   "earlier": "alles übersehend",
+   "alternatives": [],
+   "why": "The Greek πανεπίσκοπον means \"overseeing all\". The earlier \"übersehend\" reads as overlooking or ignoring.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 9,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "Θεὲ πατέρων",
+   "chosen": "Gott meiner Väter",
+   "earlier": "",
+   "alternatives": [
+    "Gott der Väter"
+   ],
+   "why": "It was proposed to drop \"my\", since the Greek Θεὲ πατέρων says only \"God of fathers\". The text was kept because \"my\" is implied by the speaker in Solomon's prayer and does not misstate anything.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 9,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "Καὶ ἔσται προσδεκτὰ τὰ ἔργα μου",
+   "chosen": "So werden meine Werke dir angenehm sein",
+   "earlier": "",
+   "alternatives": [
+    "Und meine Werke werden dir angenehm sein"
+   ],
+   "why": "It was proposed to say \"and\" instead of \"so\", after the Greek Καὶ. The text was kept because this \"and\" introduces the result of wisdom's guidance in 9:11, so \"so\" keeps the sense.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 11,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "Ἀντὶ μὲν",
+   "chosen": "Anstatt der Quelle",
+   "earlier": "Denn anstatt der Quelle",
+   "alternatives": [],
+   "why": "The Greek Ἀντὶ μὲν has no word for \"for\". The added \"Denn\", which introduced a cause, was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 12,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "δεήσεως",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "διέσεως"
+   ],
+   "why": "The Greek of Brenton's Septuagint here has δεήσεως, \"entreaty\", an evident slip for διέσεως, \"leniency\". The translation follows \"leniency\" with \"Nachsicht\".",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 12,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "δεήσεως",
+   "chosen": "solcher Nachsicht",
+   "earlier": "",
+   "alternatives": [
+    "solchem Bitten"
+   ],
+   "why": "It was proposed to follow the Greek δεήσεως, \"entreaty\", instead of \"forbearance\". The text was kept because δεήσεως is an evident slip for διέσεως, \"forbearance\", and a chapter note records this.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 12,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "μετὰ πόσης ἀκριβείας",
+   "chosen": "mit wieviel größerem Fleiß",
+   "earlier": "",
+   "alternatives": [
+    "mit wie großem Fleiß"
+   ],
+   "why": "It was proposed to say \"with how great care\", since the Greek μετὰ πόσης ἀκριβείας is not a comparative. The text was kept because \"how much greater\" follows the argument of 12:20-21, from the lesser case to the stronger.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 14,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "ἐν κτίσματι Θεοῦ",
+   "chosen": "aus der Kreatur Gottes",
+   "earlier": "",
+   "alternatives": [
+    "in der Kreatur Gottes"
+   ],
+   "why": "It was proposed to say \"in\" God's creation rather than \"out of\" it, after the Greek ἐν κτίσματι Θεοῦ. The text was kept because \"made from God's creation, they became an abomination\" is a defensible reading, close to Luther's own wording.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/luther1912-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 15,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "πάντες",
+   "chosen": "sind alle Feinde",
+   "earlier": "sind die Feinde",
+   "alternatives": [],
+   "why": "The Greek πάντες ... οἱ ἐχθροὶ means \"all the enemies\". The word \"all\" had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 15,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "οὐδεὶς γὰρ",
+   "chosen": "denn kein Mensch",
+   "earlier": "aber kein Mensch",
+   "alternatives": [],
+   "why": "The Greek οὐδεὶς γὰρ means \"for no man\". The earlier \"aber\" (but) reversed the logic.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "οὖν",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "οὐ"
+   ],
+   "why": "The Greek of Brenton's Septuagint here has οὖν, \"so\", where other editions have οὐ, \"not\". The translation follows the sense \"because they had not suffered\".",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-de.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 19,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ταῖς ἰδίαις ἐπιταγαῖς",
+   "chosen": "den ihr gegebenen Geboten",
+   "earlier": "deinen Geboten",
+   "alternatives": [],
+   "why": "The Greek ταῖς ἰδίαις ἐπιταγαῖς means its own particular commands, not \"your\" commands. The German was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 19,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "Ἐπλήγησαν δὲ καὶ",
+   "chosen": "Sie wurden aber auch",
+   "earlier": "Darum wurden sie auch",
+   "alternatives": [],
+   "why": "The Greek Ἐπλήγησαν δὲ καὶ contains no \"therefore\". The added \"Darum\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/luther1912-ai-deut/applied.tsv"
+  }
+ ]
+}

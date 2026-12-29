@@ -103,3 +103,187 @@ applied: D3 chose "Asidäer" for both places (the Greek has one sigma).
 | coord | sir-4 | 50:16 | getriebenen Trompeten | getriebenen Drommeten | term: σάλπιγξιν ἐλαταῖς; Luther 1912 has "Drommeten von getriebenem Silber" (Num 10:2) and never "Trompete" |
 | coord | (all) | | danach / Danach (40 places) | darnach / Darnach | Luther 1912 writes "darnach" (155 files; "danach" 3) |
 | coord | jdt | 14:7 | allen Hütten Judas | allen Hütten Juda's | Luther's genitive of Juda (as D2 in Sirach 49:4); Greek Ἰούδα |
+
+## Second pass, Dec 29: every remaining verse, planted errors, a non-Claude check, a slant check, a final sample
+
+Run with `npx tsx scripts/translate/run.mts luther1912-ai-deut` (the ai-translation-standard skill, "How to run it");
+the pass bar was frozen in this record (below) before any check ran.
+
+- **Full check.** Every verse outside the first sample, **3,292**, read against the Greek by 10 fresh Claude reviewers
+  (Sonnet).
+- **Planted errors.** 40 hidden first: **39 of 40 caught** (the miss: a left-out clause at Sirach 37:12). Planted
+  errors are easier than real ones.
+- **Rulings and fixes.** 96 real proposals; a second reviewer (Opus) applied **72** and kept 24 (fair Luther-style
+  renderings, readings implied by context, rows that touched plants). By kind: 28 meaning (e.g. 1 Maccabees 4:4 "weil"
+  for ἕως ἔτι, now "solange"), 23 addition (an added "denn / darum / so" for a plain καί or δέ), 9 person, 8 grammar,
+  4 omission. Where the Greek on disk reads differently from other editions, this version now follows it as the
+  Italian and Russian do (Sirach 46:5-6 plural, 49:10 "er aber hat Jakob getröstet", 50:20 blessing given to the
+  Lord). Wisdom 12:20 keeps the sense "Nachsicht" with a new chapter note (the Greek has δεήσεως, an evident slip for
+  διέσεως). Every change is in the table below.
+- **Slant check.** 260 disputed or doctrine-sensitive verses: 4 findings, **1 applied** (Judith 11:11 "denn" for a
+  plain καί, which made the sin the stated cause). Kept, with reasons: Tobit 12:12 "vor den Heiligen" (accusative
+  singular after bringen, "before the Holy One"), Sirach 16:22 "seiner Gerechtigkeit" (the usual reading in context),
+  1 Maccabees 14:41 "Führer" (ἡγούμενος; ordinary German in 1912).
+- **Cross-family check.** Every verse, **4,082**, translated back into English by a local model of a different family
+  (translategemma:12b, Google's Gemma; not Claude) without seeing the Greek, and compared by script with Brenton's
+  English. 390 verses flagged, each ruled by a Claude reviewer: 387 false alarms, **3 fixed**: Sirach 10:9 now in
+  the first person, as the Greek on disk has it (ἔῤῥιψα, "I cast out"; the French had the same slip, fixed too),
+  Sirach 36:16 "habe sie zum Erbe empfangen" (κατεκληρονόμησα: received them as an inheritance; "beerbt" said he
+  inherited from them), and 1 Maccabees 6:38, where the horsemen are themselves covered in the gorges, not
+  covering the army. One more by the coordinator after the French and Italian checks found the same slip: Sirach 34:2
+  "Die Sorge des Wachens nimmt den Schlummer" (ἀπαιτήσει: care takes slumber away; "fordert" said it demands it).
+  1 Maccabees 10:82 has a new chapter note: the Greek on disk has φάραγγα, "ravine", an evident
+  slip for φάλαγγα, "phalanx", which this version (like the others) follows.
+- **Final sample.** A new reviewer read a random **200**: 9 findings, ruled 2 fixes: **1 meaning error** (2 Maccabees
+  15:33, "man sollte" for "he said he would give") and 1 minor (Wisdom 4:4, a lost γάρ). Within the frozen bar.
+
+<!-- translate:bar luther1912-ai-deut -->
+### Second pass (Dec 29): the frozen pass bar
+
+Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.
+<!-- /translate:bar luther1912-ai-deut -->
+
+<!-- translate:report luther1912-ai-deut -->
+### Second pass (Dec 29): results (written by scripts/translate/run.mts)
+
+```json
+{
+ "version": "luther1912-ai-deut",
+ "updated": "2026-12-29",
+ "brief": "not kept",
+ "verses": 4082,
+ "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
+ "priorChecked": 790,
+ "fullCheck": {
+  "verses": 3292,
+  "batches": 10,
+  "plants": 40,
+  "caught": 39,
+  "caughtByKind": {
+   "person": "4/4",
+   "omission": "7/8",
+   "name": "8/8",
+   "negation": "12/12",
+   "number": "8/8"
+  },
+  "fixes": {
+   "person": 9,
+   "addition": 23,
+   "meaning": 28,
+   "grammar": 8,
+   "omission": 4
+  }
+ },
+ "xfam": {
+  "model": "translategemma:12b",
+  "mode": "bt",
+  "verses": 4082,
+  "flags": 390,
+  "falseAlarms": 387,
+  "fixes": {
+   "person": 1,
+   "meaning": 3
+  },
+  "status": "done"
+ },
+ "slant": {
+  "verses": 260,
+  "findings": 4,
+  "fixes": {
+   "addition": 1
+  }
+ },
+ "final": {
+  "n": 200,
+  "errors": 1,
+  "pass": true,
+  "fixes": {
+   "meaning": 2
+  }
+ },
+ "rounds": []
+}
+```
+
+| Stage | Verse | Kind | Old | New | Reason |
+|---|---|---|---|---|---|
+| check | jdt 10:9 | person | wie sie geredet hatte. | wie sie geredet hatten. | GRC καθότι ἐλάλησαν is plural ("as they had spoken"), not singular |
+| check | wis 4:10 | addition | weil er unter den Sündern lebte | da er unter den Sündern lebte | GRC ζῶν is a bare participle ("while living"); "weil" asserts a cause |
+| check | wis 4:16 | meaning | Es verdammt aber | Es wird aber verdammen | GRC Κατακρινεῖ is future, as in the surrounding verses |
+| check | wis 7:8 | grammar | sie vor den Zeptern und Thronen | sie den Zeptern und Thronen vor | GRC Προέκρινα αὐτὴν σκήπτρων καὶ θρόνων "I preferred her to"; the German reads as "pulled in front of" |
+| check | wis 7:20 | grammar | die Mancherlei der Gewächse | das Mancherlei der Gewächse | "Mancherlei" is neuter (GRC διαφορὰς φυτῶν) |
+| check | wis 7:23 | meaning | alles übersehend | alles überschauend | GRC πανεπίσκοπον "overseeing all"; "übersehend" reads as overlooking/ignoring (Luther Acts 17:30) |
+| check | wis 11:6 | addition | Denn anstatt der Quelle | Anstatt der Quelle | GRC Ἀντὶ μὲν: no γάρ, "Denn" adds a cause |
+| check | wis 15:14 | omission | sind die Feinde | sind alle Feinde | πάντες ... οἱ ἐχθροὶ = all the enemies |
+| check | wis 15:16 | meaning | aber kein Mensch | denn kein Mensch | οὐδεὶς γὰρ = for no man; "aber" reverses the logic |
+| check | wis 19:6 | meaning | deinen Geboten | den ihr gegebenen Geboten | ταῖς ἰδίαις ἐπιταγαῖς = its own (particular) commands, not "thy" |
+| check | wis 19:17 | addition | Darum wurden sie auch | Sie wurden aber auch | Ἐπλήγησαν δὲ καὶ: no "therefore" in the source |
+| check | sir-1 3:15 | grammar | wie heiteres Wetter den Reif, | wie der Reif bei heiterem Wetter, | ὡς εὐδία ἐπὶ παγετῷ: German clause is garbled (accusative with no verb) |
+| check | sir-1 4:17 | meaning | vertraut, und versucht ihn mit ihren Rechten | vertraut und ihn mit ihren Rechten versucht | ἕως οὗ ἐμπιστεύσῃ ... καὶ πειράσῃ: the testing belongs to the until-clause |
+| check | sir-1 5:3 | meaning | wird es gewißlich rächen | wird dich gewißlich strafen | ἐκδικήσει σε = will punish you; object is "you", not "it" |
+| check | sir-1 7:13 | grammar | keinerlei Lüge | irgendeine Lüge | Mὴ θέλε ψεύδεσθαι πᾶν ψεῦδος: "keine ... keinerlei" is a double negation in German |
+| check | sir-1 11:10 | addition | denn wenn du viel vornimmst | wenn du viel vornimmst | GRC has no connective before ἐὰν πληθυνῇς; "denn" is added |
+| check | sir-1 11:28 | addition | denn an seinen Kindern | und an seinen Kindern | GRC καὶ ἐν τέκνοις αὐτοῦ: plain "and", not "for" |
+| check | sir-2 13:2 | meaning | Dieser stößt an, und jener zerbricht | Stößt der Topf an, so zerbricht er | GRC αὕτη ... καὶ αὕτη: both feminine, the pot (χύτρα) strikes and the same pot is broken, not the kettle |
+| check | sir-2 15:13 | meaning | ist er auch nicht lieb | ist solches auch nicht lieb | GRC ἀγαπητὸν (neuter, the abomination); "er" reads as if the Lord were not dear to those who fear him |
+| check | sir-2 23:13 | meaning | grobe Unzucht | grobe Zuchtlosigkeit | ἀπαιδευσίαν ἀσυρῆ is coarse lack of discipline (in speech), not the act of fornication |
+| check | sir-3 26:16 | person | ihres Hauses | seines Hauses | ἐν κόσμῳ οἰκίας αὐτοῦ: the Greek on disk says his house |
+| check | sir-3 27:23 | meaning | gibt deinen Worten einen Anstoß | bereitet dir mit deinen Worten einen Fallstrick | ἐν τοῖς λόγοις σου δώσει σκάνδαλον: he lays a snare in your words; 'einen Anstoß geben' reads as giving an impetus |
+| check | sir-3 29:7 | addition | Darum wenden sich viele ab | Viele wenden sich ab | Πολλοὶ χάριν πονηρίας ἀπέστρεψαν: no 'therefore' in the source |
+| check | sir-3 32:20 | omission | in der Zeit der Trübsal | in der Zeit seiner Trübsal | ἐν καιρῷ θλίψεως αὐτοῦ: 'his' left out |
+| check | sir-3 34:11 | addition | Darum wird sein Gut bestehen | Sein Gut wird bestehen | Στερεωθήσεται τὰ ἀγαθὰ αὐτοῦ: no 'therefore' in the source |
+| check | sir-3 34:19 | addition | darum keucht er nicht | und er keucht nicht | καὶ ... οὐκ ἀσθμαίνει: plain 'and', not 'therefore' |
+| check | sir-3 34:27 | addition | denn er ist geschaffen | und er ist geschaffen | καὶ αὐτὸς ἔκτισται: plain 'and', not 'because' |
+| check | sir-3 35:19 | meaning | so gereut es dich nicht nach der Tat | und nach der Tat laß dich's nicht gereuen | καὶ ἐν τῷ ποιῆσαί σε μὴ μεταμελοῦ is a second command, not a promised result |
+| check | sir-4 37:9 | meaning | darnach von ferne | dir gegenüber | ἐξ ἐναντίας = opposite, over against you; 'darnach' and 'von ferne' are not in the Greek |
+| check | sir-4 37:14 | meaning | zeigt ihm oft mehr an | zeigt ihm bisweilen mehr an | ἐνίοτε = sometimes, not often |
+| check | sir-4 37:17 | meaning | Die Spur der Wandlung ist das Herz. | Eine Spur der Wandlung des Herzens: | Ἴχνος ἀλλοιώσεως καρδίας is a noun phrase (genitive καρδίας), leading into v.18; the Greek does not say the trace is the heart |
+| check | sir-4 37:26 | meaning | Ehre ererben | Vertrauen ererben | κληρονομήσει πίστιν = trust, confidence, not honour |
+| check | sir-4 39:1 | meaning | mit den Propheten | mit den Weissagungen | ἐν προφητείαις = with prophecies, not with prophets |
+| check | sir-4 39:12 | addition | denn ich bin voll | und ich bin voll | καὶ ... ἐπληρώθην: plain 'and', no 'for' |
+| check | sir-4 40:16 | meaning | Und wenn sie gleich stehen wie das Riedgras an allen Wassern und am Ufer der Flüsse, so werden sie doch vor allem Grase ausgerauft. | Das Riedgras an allen Wassern und am Ufer der Flüsse wird vor allem andern Grase ausgerauft. | Ἄχει ... ἐκτιλήσεται: the reed itself is the subject; the comparison and 'wenn sie gleich ... doch' are not in the Greek |
+| check | sir-4 41:19 | grammar | dem Bunde, den Ellenbogen | dem Bunde; schämet euch, den Ellenbogen | ἀπὸ ... διαθήκης, καὶ ἀπὸ πήξεως ἀγκῶνος: two separate items; as punctuated the infinitive runs into 'Bunde' |
+| check | sir-4 41:19 | meaning | daß man Nehmen und Geben verschmäht | beim Nehmen und Geben schnöde zu sein | ἀπὸ σκορακισμοῦ λήψεως καὶ δόσεως = of contemptuous rudeness in receiving and giving, not of refusing to take and give |
+| check | sir-4 43:11 | addition | ; denn er ist sehr schön | ; er ist sehr schön | σφόδρα ὡραῖον: no 'for' in the Greek |
+| check | sir-4 43:33 | meaning | gibt er Weisheit | hat er Weisheit gegeben | ἔδωκε σοφίαν is past |
+| check | sir-4 46:5 | person | erhörte ihn | erhörte sie | ἐπήκουσεν αὐτῶν: plural on the disk Greek (other editions 'him') |
+| check | sir-4 46:6 | person | seine Rüstung | ihre Rüstung | πανοπλίαν αὐτῶν: plural on the disk Greek (other editions 'his') |
+| check | sir-4 47:11 | meaning | den Bund des Königreichs | den Bund der Könige | διαθήκην βασιλέων = covenant of kings |
+| check | sir-4 49:10 | addition | denn sie haben Jakob getröstet | er aber hat Jakob getröstet | παρεκάλεσε δὲ: δέ, not 'for' |
+| check | sir-4 50:20 | meaning | daß er den Segen des HERRN mit seinen Lippen gäbe | daß er mit seinen Lippen dem HERRN Lob gäbe | δοῦναι εὐλογίαν Κυρίῳ: dative on the disk Greek, blessing given to the Lord |
+| check | sir-4 51:28 | meaning | und ihr werdet viel Gold durch sie erwerben | und erwerbet viel Gold durch sie | κτήσασθε is an imperative, not a future |
+| check | sir-4 51:29 | meaning | und schämet euch seines Lobes nicht | und möget ihr euch seines Lobes nicht schämen | μὴ αἰσχυνθείητε is an optative (wish), like εὐφρανθείη before it, not a command |
+| check | bar 2:1 | addition | Darum hat der HERR | Und der HERR hat | Καὶ ἔστησε Κύριος: plain "and", no "therefore" |
+| check | bar 2:20 | meaning | sondern darum, daß du deinen Grimm und deinen Zorn über uns gesandt hast | denn du hast deinen Grimm und deinen Zorn über uns gesandt | ὅτι ἐνῆκας = for you have sent; the German makes the wrath the ground of the plea |
+| check | bar 2:24 | addition | darum hast du deine Worte gehalten | und du hast deine Worte gehalten | καὶ ἔστησας: plain "and", no "therefore" |
+| check | bar 3:4 | addition | darum hängt uns das Unglück an | und das Unglück hängt uns an | καὶ ἐκολλήθη: plain "and", no "therefore" |
+| check | bar 4:11 | omission | Ich habe sie mit Freuden aufgezogen | Denn ich habe sie mit Freuden aufgezogen | ἔθρεψα γὰρ: "for" left out |
+| check | bar 4:14 | person | Kommt her, ihr Nachbarinnen Zions | Es sollen herkommen die Nachbarinnen Zions | Ἐλθέτωσαν αἱ πάροικοι is third person plural imperative |
+| check | bar 6:29 | grammar | Ihre Opfer rühren das Weib in ihrer Unreinigkeit und die Kindbetterin an | Das Weib in ihrer Unreinigkeit und die Kindbetterin, die rühren ihre Opfer an | ἀποκαθημένη καὶ λεχὼ ἅπτονται: the women touch the sacrifices; the German reads as if the sacrifices touch the women |
+| check | 1ma-1 3:12 | person | Und sie nahmen ihren Raub | Und er nahm ihren Raub | ἔλαβε is singular |
+| check | 1ma-1 3:22 | addition | darum fürchtet euch nicht vor ihnen | ihr aber, fürchtet euch nicht vor ihnen | ὑμεῖς δὲ μὴ φοβηθῆτε: "but you", no "therefore" |
+| check | 1ma-1 3:51 | addition | Denn dein Heiligtum | Und dein Heiligtum | Καὶ τὰ ἅγιά σου: plain "and", no "for" |
+| check | 1ma-1 4:4 | meaning | weil das Kriegsvolk noch zerstreut war | solange das Kriegsvolk noch zerstreut war | ἕως ἔτι = while, not because |
+| check | sir-4 51:17 | addition | darum will ich dem, der mir Weisheit gibt, die Ehre geben | dem, der mir Weisheit gibt, will ich die Ehre geben | τῷ διδόντι μοι σοφίαν δώσω δόξαν: no "therefore" |
+| check | sir-4 51:18 | addition | so werde ich nicht zu Schanden werden | und ich werde nicht zu Schanden werden | καὶ οὐ μὴ αἰσχυνθῶ: plain "and", no consequence |
+| check | 1ma-2 7:42 | person | daß er übel geredet hat | daß sie übel geredet haben | Greek ὅτι κακῶς ἐλάλησαν is plural |
+| check | 1ma-2 9:9 | addition | denn wir sind wenig | wir aber sind wenig | Greek ἡμεῖς δὲ ὀλίγοι: δὲ, not "for" |
+| check | 1ma-2 9:22 | person | von seiner Größe | von ihrer Größe | Greek τῆς μεγαλωσύνης αὐτῶν: plural, the greatness of the deeds |
+| check | 1ma-2 9:69 | person | und tötete viele von ihnen und beschloß | und sie töteten viele von ihnen; und er beschloß | Greek ἀπέκτειναν is plural, ἐβουλεύσατο singular |
+| check | 1ma-3 12:14 | meaning | Doch wollten wir | So wollten wir | Greek οὖν (therefore), not an adversative "yet" |
+| check | 2ma-1 2:18 | meaning | von allem, was unter dem Himmel ist, | von überall unter dem Himmel | Greek ἐκ τῆς ὑπὸ τὸν οὐρανόν: from every land under heaven (a place), not from all things |
+| check | 2ma-1 5:18 | addition | Denn wären sie nicht | Wären sie aber nicht | Greek εἰ δὲ μή: plain δέ, no because |
+| check | 2ma-1 6:13 | addition | Denn das ist | Und das ist | Greek Καὶ τὸ μὴ...: plain and, no because |
+| check | 2ma-1 7:17 | meaning | harre, so wirst du seine große Macht sehen | harre und sieh seine große Macht | καρτέρει, καὶ θεώρει: two imperatives, not a future |
+| check | 2ma-2 9:5 | addition | denn als er die Rede | und als er die Rede | ἄρτι δὲ αὐτοῦ καταλήξαντος: plain δέ, no 'denn' |
+| check | 2ma-2 11:14 | omission | den König bereden, daß | den König bereden und nötigen, daß | πείσειν ... ἀναγκάζειν: 'compel' left out |
+| check | 2ma-2 13:24 | grammar | bis an die Gerrener. | bis an die Gerrener zurück. | κατέλιπε στρατηγὸν: 'ließ ... als Hauptmann' needs 'zurück' |
+| check | 2ma-2 15:32 | grammar | ausgestreckt und sich gerühmt hatte | ausgestreckt hatte, da er sich rühmte | ἣν ἐκτείνας ... ἐμεγαλαύχησε: the relative 'die' cannot be the object of 'sich gerühmt' |
+| slant | jdt 11:11 | addition | denn eine Sünde hat sie ergriffen | und eine Sünde hat sie ergriffen | Greek 'καὶ κατελάβετο αὐτοὺς ἁμάρτημα' is a plain καί; 'denn' adds a causal link |
+| final | wis 4:4 | meaning | Und ob sie gleich | Denn ob sie gleich | Κᾂν γὰρ: 'for even if', the reason for 4:4 is replaced by 'and' |
+| final | 2ma-2 15:33 | meaning | man sollte sie stückweise | er wolle sie stückweise | ἔφη κατὰ μέρος δώσειν: he said that he would give it, not that one should |
+| xfam | sir-1 10:9 | person | Wirft er doch schon, da er lebt, sein Eingeweide von sich. | Habe ich doch schon, da er lebt, sein Eingeweide hinausgeworfen. | Greek on disk has 1st singular ἔῤῥιψα (I cast out his entrails), not "he casts from himself"; hard line, a chapter note could give the common reading |
+| xfam | sir-3 36:16 | meaning | habe sie beerbt | habe sie zum Erbe empfangen | κατεκληρονόμησα αὐτοὺς: 'I received them as inheritance'; 'sie beerben' means to inherit from them as their heir (same reading fixed in es/fr) |
+| xfam | 1ma-2 6:38 | meaning | und das Heer in den Engen deckten | und selbst in den Engen gedeckt waren | καταφρασσόμενοι ἐν ταῖς φάραγξιν is passive: the horsemen were themselves covered in the gorges; they did not cover the army |
+| xfam | sir-3 34:2 | meaning | fordert den Schlummer | nimmt den Schlummer | ἀπαιτήσει νυσταγμόν: care takes away slumber |
+<!-- /translate:report luther1912-ai-deut -->

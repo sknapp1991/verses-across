@@ -29,7 +29,7 @@
 2:7	Y lloré: y cuando se puso el sol, fuí, y cavé, y le enterré.
 2:8	Y mis vecinos se burlaban, diciendo: Ya no teme de ser muerto por esta causa: huyó, y he aquí otra vez entierra los muertos.
 2:9	Y aquella misma noche volví de enterrarle, y dormí contaminado junto á la pared del patio, y mi rostro estaba descubierto.
-2:10	Y no sabía que había gorriones en la pared; y estando mis ojos abiertos, los gorriones echaron estiércol caliente en mis ojos, y se hicieron manchas blancas en mis ojos: y fuí á los médicos, y no me aprovecharon: y Aquiacaro me sustentó hasta que se fué á Elimaida.
+2:10	Y no sabía que había gorriones en la pared; y estando mis ojos abiertos, los gorriones echaron estiércol caliente en mis ojos, y se hicieron manchas blancas en mis ojos: y fuí á los médicos, y no me aprovecharon: y Aquiacaro me sustentó hasta que me fuí á Elimaida.
 2:11	Y Ana mi mujer trabajaba á jornal en obras de mujeres, y las enviaba á sus dueños.
 2:12	Y ellos le pagaron su salario, y le dieron además un cabrito.
 2:13	Y cuando vino á mí, comenzó á dar voces; y díjele: ¿De dónde es este cabrito? ¿es por ventura hurtado? Vuélvelo á sus dueños; porque no es lícito comer cosa hurtada.
@@ -157,7 +157,7 @@
 9:5	Y fué Rafael, y posó en casa de Gabael, y dióle la cédula; y él sacó los sacos con sus sellos, y se los dió.
 9:6	Y madrugaron juntos, y vinieron á las bodas: y Tobías bendijo á su mujer.
 10:1	Y TOBIT su padre contaba cada día: y como se cumplieron los días del viaje, y él no venía,
-10:2	Dijo: ¿Por ventura han sido detenidos? ¿ó por ventura ha muerto Gabael, y no hay quien le dé el dinero?
+10:2	Dijo: ¿Por ventura ha sido avergonzado? ¿ó por ventura ha muerto Gabael, y no hay quien le dé el dinero?
 10:3	Y entristecíase en gran manera.
 10:4	Y su mujer le dijo: El mozo es muerto, por cuanto tarda. Y comenzó á llorarle, y dijo:
 10:5	Nada me importa ya, hijo, pues te dejé ir, luz de mis ojos.
@@ -185,7 +185,7 @@
 11:14	Y lloró, y dijo: Bendito eres tú, oh Dios, y bendito es tu nombre por los siglos, y benditos todos tus santos ángeles;
 11:15	Porque me azotaste, y has tenido misericordia de mí: he aquí veo á Tobías mi hijo. Y su hijo entró gozoso, y contó á su padre las grandes cosas que le habían acontecido en Media.
 11:16	Y Tobit salió á recibir á su nuera á la puerta de Nínive, gozoso y bendiciendo á Dios: y los que le veían andar se maravillaban, porque había recobrado la vista.
-11:17	Y Tobit alababa á Dios delante de ellos, porque Dios había tenido misericordia de él. Y como Tobit se acercó á Sara su nuera, bendíjola, diciendo: Seas bien venida, hija: bendito sea Dios, que te ha traído á nosotros, y tu padre y tu madre. Y hubo gozo entre todos sus hermanos que estaban en Nínive.
+11:17	Y Tobit alababa á Dios delante de él, porque Dios había tenido misericordia de ellos. Y como Tobit se acercó á Sara su nuera, bendíjola, diciendo: Seas bien venida, hija: bendito sea Dios, que te ha traído á nosotros, y tu padre y tu madre. Y hubo gozo entre todos sus hermanos que estaban en Nínive.
 11:18	Y vino Aquiacaro, y Nasbas, hijo de su hermano;
 11:19	Y las bodas de Tobías se celebraron con alegría siete días.
 12:1	Y LLAMÓ Tobit á Tobías su hijo, y díjole: Mira, hijo, el salario del hombre que fué contigo; y es menester añadirle más.
@@ -231,7 +231,7 @@
 14:1	Y ACABÓ Tobit de alabar á Dios. Y era de edad de cincuenta y ocho años
 14:2	Cuando perdió la vista, y después de ocho años la recobró: y hacía limosnas; y prosiguió en temer al Señor Dios, y le alababa.
 14:3	Y envejeció en gran manera; y llamó á su hijo, y á los hijos de su hijo, y díjole: Hijo, toma tus hijos; he aquí yo he envejecido, y estoy para partir de esta vida.
-14:4	Vete á Media, hijo, porque yo creo todo lo que habló Jonás profeta de Nínive, que será destruída; mas en Media habrá más paz por algún tiempo; y que nuestros hermanos serán esparcidos por la tierra, lejos de la buena tierra; y Jerusalem será desierta, y la casa de Dios en ella será quemada, y estará desierta por algún tiempo.
+14:4	Vete á Media, hijo, porque yo creo todo lo que habló el profeta Jonás acerca de Nínive, que será destruída; mas en Media habrá más paz por algún tiempo; y que nuestros hermanos serán esparcidos por la tierra, lejos de la buena tierra; y Jerusalem será desierta, y la casa de Dios en ella será quemada, y estará desierta por algún tiempo.
 14:5	Y otra vez tendrá Dios misericordia de ellos, y los hará volver á la tierra, y edificarán la casa, mas no como la primera, hasta que se cumplan los tiempos del siglo; y después de esto volverán de sus cautiverios, y edificarán á Jerusalem con honra, y la casa de Dios será en ella edificada gloriosamente, como de ella hablaron los profetas.
 14:6	Y todas las naciones se convertirán á temer de veras al Señor Dios, y enterrarán sus ídolos;
 14:7	Y todas las naciones bendecirán al Señor; y su pueblo alabará á Dios, y el Señor ensalzará á su pueblo; y se gozarán todos los que aman al Señor Dios en verdad y en justicia, haciendo misericordia con nuestros hermanos.

@@ -239,3 +239,66 @@ as the French); Judith 16:11 "temettero" as the Greek has it (Brenton's English 
 | coord | jdt | 13:8 | di tutta la sua forza | con la sua forza | addition: ἐν τῇ ἰσχύϊ αὐτῆς, "with her strength"; no "all" |
 | coord | tob | 3:16 | della gloria del grande Iddio | della gloria del Grande | addition: the Greek has only τοῦ μεγάλου, "of the Great One" (Ῥαφαήλ is pushed into 3:17); "Iddio" was added; as the German and French |
 | coord | sir-2 | 24:5 | ed ho camminato | e son camminata | revert of R2's change: Diodati's own construction (e.g. "son camminati"), as Baruch 4:13 here |
+
+## Dec 29: cross-family and slant checks
+
+Run with `npx tsx scripts/translate/run.mts diodati-ai-deut` (the ai-translation-standard skill). This version had
+already been read in full (above), so this pass added the two checks the standard asks for that had not been run.
+
+- **Cross-family check.** A random **1,200** of the 4,082 verses translated back into English by a local model of a
+  different family (translategemma:12b, Google's Gemma; not Claude) without seeing the Greek, and compared by script
+  with Brenton's English. 111 flagged, each ruled by a Claude reviewer: 110 false alarms, **1 fixed**: Sirach 34:2
+  "toglierà il sonnecchiare" (ἀπαιτήσει: care takes slumber away, not "requires" it; the same slip was in the French,
+  German and Russian and is fixed in all). The second half of that verse is a knot in the Greek on disk (ὕπνος in the
+  nominative); it is left as it was, with the sense of Brenton's English.
+- **Slant check.** The 260 verses with the most doctrine-sensitive words, read by one fresh reviewer, ruled by a second
+  (Opus): 2 findings, **1 applied**: Judith 5:8 "si dipartirono" (in Diodati's Italian "si sviarono" means going
+  astray, a judgment Achior does not make). Kept: Wisdom 2:13 "servitore" for παῖς (it can mean servant; the claim
+  to be God's son is spelled out at 2:16 and 2:18), a close call.
+- **Found by the other languages' checks.** 1 Maccabees 10:82 now has a chapter note (the Greek on disk has φάραγγα,
+  "ravine", an evident slip for φάλαγγα, "phalanx", which this version's "falange" follows).
+
+<!-- translate:bar diodati-ai-deut -->
+### Second pass (Dec 29): the frozen pass bar
+
+Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.
+<!-- /translate:bar diodati-ai-deut -->
+
+<!-- translate:report diodati-ai-deut -->
+### Second pass (Dec 29): results (written by scripts/translate/run.mts)
+
+```json
+{
+ "version": "diodati-ai-deut",
+ "updated": "2026-12-29",
+ "brief": "kept",
+ "verses": 4082,
+ "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+ "priorChecked": 0,
+ "xfam": {
+  "model": "translategemma:12b",
+  "mode": "bt",
+  "verses": 1200,
+  "flags": 111,
+  "falseAlarms": 110,
+  "fixes": {
+   "meaning": 1
+  },
+  "status": "done"
+ },
+ "slant": {
+  "verses": 260,
+  "findings": 2,
+  "fixes": {
+   "slant": 1
+  }
+ },
+ "rounds": []
+}
+```
+
+| Stage | Verse | Kind | Old | New | Reason |
+|---|---|---|---|---|---|
+| slant | jdt 5:8 | slant | si sviarono dalla via | si dipartirono dalla via | Greek ἐξέβησαν ἐξ ὁδοῦ = went out of / left the way of their ancestors; "sviarsi" means went astray, judging the turn to the God of heaven as a fault |
+| xfam | sir-3 34:2 | meaning | richiederà il sonnecchiare | toglierà il sonnecchiare | ἀπαιτήσει νυσταγμόν is demands back/takes away slumber (not "requires"); in ἀῤῥώστημα βαρὺ ἐκνήψει ὕπνος the nominative ὕπνος is the subject: sleep sobers one from a grave illness, not the illness breaking sleep |
+<!-- /translate:report diodati-ai-deut -->

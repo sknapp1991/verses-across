@@ -1,0 +1,1515 @@
+{
+ "schema": 2,
+ "version": "rvr1909-ai-deut",
+ "work": "bible",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "1ma",
+   "chapter": 2,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "καθίσαι ἐκεῖ",
+   "chosen": "estar allí sentado",
+   "earlier": "estar aquí sentado",
+   "alternatives": [],
+   "why": "The Greek καθίσαι ἐκεῖ means \"to sit there\". The text now says \"allí\" (there) instead of \"aquí\" (here).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "καὶ ἐπερίσσευσεν",
+   "chosen": "y había sobrepujado",
+   "earlier": "porque había sobrepujado",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐπερίσσευσεν has a plain \"and\", with no \"because\". The added \"porque\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 4,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "πεντακισχιλίους ἄνδρας",
+   "chosen": "cinco mil hombres de á pie",
+   "earlier": "",
+   "alternatives": [
+    "cinco mil hombres"
+   ],
+   "why": "It was proposed to drop \"de á pie\" (on foot) because the Greek πεντακισχιλίους ἄνδρας says only \"men\". The text keeps it because it only makes clear the contrast with the 1,000 horsemen and does not change the sense.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 6,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "ἐν ταῖς φάραγξιν",
+   "chosen": "en las quebradas",
+   "earlier": "entre los escuadrones",
+   "alternatives": [],
+   "why": "The Greek ἐν ταῖς φάραγξιν means “in the ravines”. « Entre los escuadrones » followed a different reading, φάλαγξιν, so the text now says « en las quebradas ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "42",
+   "verses": [
+    "42"
+   ],
+   "source": "κακῶς ἐλάλησαν",
+   "chosen": "que hablaron mal",
+   "earlier": "que habló mal",
+   "alternatives": [],
+   "why": "The Greek κακῶς ἐλάλησαν is plural, \"they spoke evil\". The text now has \"hablaron\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 8,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "Κιτιέων βασιλέα",
+   "chosen": "Perseo rey de Chîttim",
+   "earlier": "Perseo rey de Chittim",
+   "alternatives": [],
+   "why": "The Greek has Κιτιέων βασιλέα, \"king of the Kitians\". The name is now spelled \"Chîttim\", matching 1 Maccabees 1:1 and the usual spelling in the Reina-Valera 1909.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 9,
+   "verse": "50",
+   "verses": [
+    "50"
+   ],
+   "source": "τὴν Ἐμμαοὺμ",
+   "chosen": "y Emmaús, y",
+   "earlier": "y Emaús, y",
+   "alternatives": [],
+   "why": "The Greek has τὴν Ἐμμαοὺμ. The name is now spelled \"Emmaús\", as in 1 Maccabees 3:40, 3:57 and 4:3 and in the Reina-Valera 1909 (Luke 24:13).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "82",
+   "verses": [
+    "82"
+   ],
+   "source": "φάραγγα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "φάλαγγα"
+   ],
+   "why": "The Greek text used here (Brenton’s Septuagint) has φάραγγα, “ravine”, which is evidently a slip for φάλαγγα, “phalanx”. The translation follows the sense “phalanx”.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 3,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "οὐχ ὥσπερ ἦν διαβάλλων ὁ δυσσεβὴς Σίμων",
+   "chosen": "y que la cosa no era como el impío Simón calumniosamente había dicho",
+   "earlier": "y que no era como el impío Simón lo había calumniado",
+   "alternatives": [],
+   "why": "The Greek οὐχ ὥσπερ ἦν διαβάλλων ὁ δυσσεβὴς Σίμων means the matter was not as the ungodly Simon had slanderously reported. The earlier wording said instead that Hircanus was not as Simon had slandered him.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 4,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "οὐδὲν εὐτάκτει",
+   "chosen": "no pagaba cosa con regularidad",
+   "earlier": "no daba orden ninguna",
+   "alternatives": [],
+   "why": "The Greek οὐδὲν εὐτάκτει means he did not pay any of it regularly. The earlier \"no daba orden ninguna\" read as \"he gave no order\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 5,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "Λακεδαιμονίους",
+   "chosen": "á los Lacedemonios",
+   "earlier": "",
+   "alternatives": [
+    "á los Espartanos"
+   ],
+   "why": "It was proposed to say \"Espartanos\" (Spartans). The text keeps \"Lacedemonios\" because the Greek says Λακεδαιμονίους.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ταῖς ἀληθείαις ἐφʼ ἡμῖν παρακαλεῖται",
+   "chosen": "en verdad se consuela en nosotros",
+   "earlier": "en verdad se consolará en nosotros",
+   "alternatives": [],
+   "why": "The Greek ταῖς ἀληθείαις ἐφʼ ἡμῖν παρακαλεῖται is in the present tense: he is comforted, or has compassion, now. Only the quoted line from Moses is future (παρακληθήσεται).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 8,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "τῶν περὶ Τιμόθεον καὶ Βακχίδην συνεριζόντων",
+   "chosen": "peleando contra ellos los de Timoteo",
+   "earlier": "",
+   "alternatives": [
+    "peleando contra los de Timoteo"
+   ],
+   "why": "It was proposed to drop \"ellos\", on the view that it made Timothy's men the killers when the Jews are the ones who killed. The text was kept because the Greek τῶν περὶ Τιμόθεον καὶ Βακχίδην συνεριζόντων has Timothy's and Bacchides' men as those fighting, which is what the Spanish says, and \"mataron de ellos\" is clear.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 9,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ἄρτι δὲ αὐτοῦ καταλήξαντος",
+   "chosen": "y luego que",
+   "earlier": "porque luego que",
+   "alternatives": [],
+   "why": "The Greek ἄρτι δὲ αὐτοῦ καταλήξαντος has a plain connecting word (δέ), with no \"because\". The added \"porque\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 10,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The place named here is Gazara (Γάζαρα), which is often identified with Gezer. Some suggest it is Jazer.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 14,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "ἐκοινώνησε βίου",
+   "chosen": "participó de la vida común",
+   "earlier": "gozaba de la vida como los demás",
+   "alternatives": [],
+   "why": "The Greek ἐκοινώνησε βίου means he shared in life. The phrase \"como los demás\" (like the others) is not in the Greek and was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 15,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "τοὺς ἐκ τῆς ἄκρας",
+   "chosen": "á los de la fortaleza",
+   "earlier": "á los del alcázar",
+   "alternatives": [],
+   "why": "The Greek τοὺς ἐκ τῆς ἄκρας refers to the ἄκρα, the citadel. The text now says \"la fortaleza\", the word used for it in the other places in these books of Maccabees.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 15,
+   "verse": "35",
+   "verses": [
+    "35"
+   ],
+   "source": "ἐκ τῆς ἄκρας",
+   "chosen": "de la fortaleza",
+   "earlier": "del alcázar",
+   "alternatives": [],
+   "why": "The Greek ἐκ τῆς ἄκρας refers to the ἄκρα, the citadel. The text now says \"la fortaleza\", as everywhere else in 1 and 2 Maccabees.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 3,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "καὶ υἱῶν τῶν ἁμαρτανόντων ἐναντίον σου",
+   "chosen": "y de los hijos que pecaron delante de ti",
+   "earlier": "y de los hijos de los que pecaron delante de ti",
+   "alternatives": [],
+   "why": "The Greek καὶ υἱῶν τῶν ἁμαρτανόντων ἐναντίον σου means \"of the sons who sinned before you\". The sons are the ones who sinned, not the sons of those who sinned, and the words \"who did not listen\" (οἳ οὐκ ἤκουσαν) refer to them too.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 4,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "Αὑτὴ ἡ βίβλος",
+   "chosen": "ESTA es el libro",
+   "earlier": "",
+   "alternatives": [
+    "ESTE es el libro"
+   ],
+   "why": "It was proposed to say \"ESTE\" because \"libro\" is masculine, though the Greek has Αὑτὴ ἡ βίβλος. The text keeps \"ESTA\" because Αὕτη refers to wisdom, a feminine word, so it means \"she is the book\", and \"ESTE\" would lose that.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 6,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "ταῖς ἐπὶ τοῦ στέγους πόρναις",
+   "chosen": "á las rameras del terrado",
+   "earlier": "á las rameras de la casa",
+   "alternatives": [],
+   "why": "The Greek ταῖς ἐπὶ τοῦ στέγους πόρναις means harlots on the roof, that is, public harlots. In this letter \"la casa\" (τῆς οἰκίας, 6:13, 6:20, 6:21) means the idol's temple, so \"de la casa\" wrongly suggested temple women.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek followed here (Brenton's Septuagint) has twelve myriads of horsemen, that is 120,000, and the Spanish follows it. Brenton's English has 12,000, the figure that 2:15 gives for the mounted archers.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "πλῆθος ἵππων σὺν ἀναβάταις μυριάδων δεκαδύο",
+   "chosen": "con sus jinetes, ciento y veinte mil;",
+   "earlier": "con sus jinetes, doce mil;",
+   "alternatives": [],
+   "why": "The Greek πλῆθος ἵππων σὺν ἀναβάταις μυριάδων δεκαδύο means twelve myriads of horsemen, that is 120,000, so the text now says so instead of 12,000. The 12,000 belongs to the horse archers of 2:15 (μυρίους δισχιλίους).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 5,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "ἀναβησόμεθα",
+   "chosen": "Por tanto subiremos",
+   "earlier": "Por tanto subamos",
+   "alternatives": [],
+   "why": "The Greek ἀναβησόμεθα is a future, \"we will go up\", not a call to go up. The text now says \"subiremos\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 7,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "συνέταξαν ποιεῖν",
+   "chosen": "y mandaron que se hiciese",
+   "earlier": "y mandó que se hiciese",
+   "alternatives": [],
+   "why": "The Greek συνέταξαν ποιεῖν is plural: they ordered it to be done. The text now has the plural \"mandaron\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 8,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "Καὶ νῦν τίνες ἐστὲ ὑμεῖς",
+   "chosen": "¿Y ahora quién sois vosotros",
+   "earlier": "¿Y quién sois vosotros",
+   "alternatives": [],
+   "why": "The Greek Καὶ νῦν τίνες ἐστὲ ὑμεῖς means \"And now who are you?\" The word \"now\" (ahora) had been left out and has been restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 10,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "μύρῳ παχεῖ",
+   "chosen": "ungüento precioso",
+   "earlier": "",
+   "alternatives": [
+    "ungüento espeso"
+   ],
+   "why": "It was proposed to say \"thick ointment\" for the Greek μύρῳ παχεῖ instead of \"precious\". The text keeps \"precioso\" because παχύς, used of ointment, also means rich or costly, as Brenton's \"precious\" shows.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 10,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "καθότι ἐλάλησαν",
+   "chosen": "como habían hablado",
+   "earlier": "como ella había dicho",
+   "alternatives": [],
+   "why": "The Greek καθότι ἐλάλησαν is plural, \"as they had spoken\". The text now says that instead of \"as she had said\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 12,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "προσηνέγκατο τὴν τροφὴν αὐτῆς",
+   "chosen": "tomaba su comida",
+   "earlier": "le traían su comida",
+   "alternatives": [],
+   "why": "The Greek προσηνέγκατο τὴν τροφὴν αὐτῆς means she took her food, not that it was brought to her. The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 12,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "καὶ ἐτήρει καιρὸν",
+   "chosen": "y desde el día",
+   "earlier": "porque desde el día",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐτήρει καιρὸν begins with a plain \"and\", with no \"because\". The added \"porque\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 15,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "καὶ εὐδοκήσαι",
+   "chosen": "y complázcase Dios en ellas",
+   "earlier": "y Dios se ha complacido en ellas",
+   "alternatives": [],
+   "why": "The Greek καὶ εὐδοκήσαι expresses a wish, \"may God be pleased\", not a statement about the past. The text now words it as a wish.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 16,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ἐν μυριάσι",
+   "chosen": "con los diez millares de su ejército",
+   "earlier": "con los millares de su ejército",
+   "alternatives": [],
+   "why": "The Greek ἐν μυριάσι means in tens of thousands, not thousands. The text now says \"diez millares\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 2,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "Ἐμπεσούμεθα",
+   "chosen": "Caeremos",
+   "earlier": "Caigamos",
+   "alternatives": [],
+   "why": "The Greek Ἐμπεσούμεθα is future, \"we will fall\", not a call to fall. The text now says \"Caeremos\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 4,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "αἱ γενεαὶ αὐτοῦ",
+   "chosen": "sus generaciones",
+   "earlier": "tus generaciones",
+   "alternatives": [],
+   "why": "The Greek αἱ γενεαὶ αὐτοῦ means \"his generations\". The text now says \"sus\" instead of \"tus\" (your).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 7,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "",
+   "chosen": "El",
+   "earlier": "Él",
+   "alternatives": [],
+   "why": "The Reina-Valera 1909 writes the capitalized pronoun without an accent, so the text now has \"El\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 10,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ἔῤῥιψα τὰ ἐνδόσθια αὐτοῦ",
+   "chosen": "eché fuera sus entrañas",
+   "earlier": "echa fuera sus entrañas",
+   "alternatives": [],
+   "why": "The Greek ἔῤῥιψα τὰ ἐνδόσθια αὐτοῦ is in the first person: “I cast out his entrails”. The text now says « eché fuera sus entrañas ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 11,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "καὶ ἐν τέκνοις",
+   "chosen": "y en sus hijos",
+   "earlier": "porque en sus hijos",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐν τέκνοις begins with a plain \"and\", not \"because\". The added \"porque\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 16,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "Ἐκφαίνω",
+   "chosen": "Declaro la doctrina con peso, y anuncio",
+   "earlier": "Declararé la doctrina con peso, y anunciaré",
+   "alternatives": [],
+   "why": "The Greek Ἐκφαίνω ... ἀπαγγέλλω is in the present tense, not the future. The text now says \"I declare\" and \"I announce\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 16,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "οὔτε ἐπείνασαν",
+   "chosen": "no tuvieron hambre, ni se fatigaron, ni cesaron",
+   "earlier": "no tienen hambre, ni se fatigan, ni cesan",
+   "alternatives": [],
+   "why": "The Greek οὔτε ἐπείνασαν, οὔτε ἐκοπίασαν, καὶ οὐκ ἐξέλιπον is in a past tense: they did not hunger, grow weary or cease. The text now uses the past instead of the present.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 20,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ὑπερβήσεται καιρόν",
+   "chosen": "traspasará el tiempo",
+   "earlier": "pasará el tiempo",
+   "alternatives": [],
+   "why": "The Greek ὑπερβήσεται καιρόν means will overstep the right moment. The earlier \"pasará el tiempo\" read as \"will spend time\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 20,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "σήμερον δανειεῖ",
+   "chosen": "hoy prestará,",
+   "earlier": "hoy presta,",
+   "alternatives": [],
+   "why": "The Greek σήμερον δανειεῖ is future, \"today he will lend\". The text now says \"prestará\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 23,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "ἀναμέσον γὰρ μεγιστάνων συνεδρεύεις",
+   "chosen": "porque te sientas entre los grandes",
+   "earlier": "cuando te sentares entre los grandes",
+   "alternatives": [],
+   "why": "The Greek ἀναμέσον γὰρ μεγιστάνων συνεδρεύεις speaks of the time when you sit among great men. The text now says \"when\" instead of \"because\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 24,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "οὐκ ἐξιχνίασεν",
+   "chosen": "el postrero no la escudriñó",
+   "earlier": "el postrero no la escudriñará",
+   "alternatives": [],
+   "why": "The Greek οὐκ ἐξιχνίασεν is a past tense, \"did not search it out\", not a future. The text now says \"escudriñó\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 29,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "διώκων ἐργολαβείας",
+   "chosen": "ganancias de negocios",
+   "earlier": "ganancias de negocios ajenos",
+   "alternatives": [],
+   "why": "The Greek διώκων ἐργολαβείας means pursuing contracts for gain. Nothing says the business is other people's, so \"ajenos\" was removed.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 32,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ἐν καιρῷ θλίψεως αὐτοῦ",
+   "chosen": "tiempo de su aflicción",
+   "earlier": "tiempo de la aflicción",
+   "alternatives": [],
+   "why": "The Greek ἐν καιρῷ θλίψεως αὐτοῦ means \"in the time of his affliction\". The word \"his\" had been left out and has been restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 36,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "κατεκληρονόμησα αὐτοὺς",
+   "chosen": "y los heredé como",
+   "earlier": "y heredé con ellos como",
+   "alternatives": [],
+   "why": "The Greek κατεκληρονόμησα αὐτοὺς means \"I received them as an inheritance\", and there is no \"with\". The text was corrected to remove it.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 39,
+   "verse": "7",
+   "verses": [
+    "7",
+    "8"
+   ],
+   "source": "",
+   "chosen": "El",
+   "earlier": "Él",
+   "alternatives": [],
+   "why": "The Reina-Valera 1909 writes the capitalized pronoun without an accent, so the text now has \"El\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 42,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "περὶ κρίματος δικαιῶσαι τὸν ἀσεβῆ",
+   "chosen": "del juicio para justificar al impío",
+   "earlier": "del juicio para hacer justicia al impío",
+   "alternatives": [],
+   "why": "The Greek περὶ κρίματος δικαιῶσαι τὸν ἀσεβῆ means to justify, or acquit, the ungodly, and \"justificar\" matches its use elsewhere in this book and in the Reina-Valera (Exodus 23:7, Isaiah 5:23, Romans 4:5). The earlier \"hacer justicia al impío\" softened the Greek into an easier sense, an interpretation that belongs in a note.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 42,
+   "verse": "18",
+   "verses": [
+    "18",
+    "21"
+   ],
+   "source": "",
+   "chosen": "El",
+   "earlier": "Él",
+   "alternatives": [],
+   "why": "The Reina-Valera 1909 writes the capitalized pronoun without an accent, so the text now has \"El\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ἐν ὑψίστοις Κύριος",
+   "chosen": "en las alturas del Señor",
+   "earlier": "",
+   "alternatives": [
+    "en las alturas, el Señor"
+   ],
+   "why": "It was proposed to say \"in the heights, the Lord\", since the Greek has ἐν ὑψίστοις Κύριος. The text keeps \"of the Lord\" because Κύριος looks like a slip for Κυρίου, all versions checked have \"of the Lord\", and the proposed Spanish reads oddly.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "Ἰησοῦς",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "νήσους"
+   ],
+   "why": "The Greek followed here (Brenton's Septuagint) has Ἰησοῦς, \"Jesus\", which is an evident slip for νήσους, \"islands\". The translation follows \"islands\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "Καὶ ἐκεῖ",
+   "chosen": "Y allí hay",
+   "earlier": "Porque allí hay",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἐκεῖ means \"And there\", with no \"because\". The added \"Porque\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "El",
+   "earlier": "Él",
+   "alternatives": [],
+   "why": "The Reina-Valera 1909 writes the capitalized pronoun without an accent, so the text now has \"El\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 45,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "φάγονται",
+   "chosen": "Porque comerán",
+   "earlier": "Porque comen",
+   "alternatives": [],
+   "why": "The Greek φάγονται is future, \"they will eat\". The text now says \"comerán\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 45,
+   "verse": "26",
+   "verses": [
+    "26"
+   ],
+   "source": "",
+   "chosen": "El",
+   "earlier": "Él",
+   "alternatives": [],
+   "why": "The Reina-Valera 1909 writes the capitalized pronoun without an accent, so the text now has \"El\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 46,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ἀνεπόδισεν ὁ ἥλιος",
+   "chosen": "¿No se detuvo el sol",
+   "earlier": "",
+   "alternatives": [
+    "¿No volvió atrás el sol"
+   ],
+   "why": "It was proposed to say the sun went back rather than stood still, following the Greek ἀνεπόδισεν ὁ ἥλιος. The text keeps \"se detuvo\" because ἀναποδίζω can also mean to hold back or stop (compare Joshua 10).",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 46,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ἐπήκουσεν αὐτῶν",
+   "chosen": "el gran Señor los oyó",
+   "earlier": "el gran Señor le oyó",
+   "alternatives": [],
+   "why": "The Greek followed here has ἐπήκουσεν αὐτῶν, \"heard them\", in the plural. The text now says \"them\" instead of \"him\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 47,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ἐδόξασεν αὐτὸν",
+   "chosen": "le glorificaron por los diez millares, y le alabaron",
+   "earlier": "",
+   "alternatives": [
+    "le glorificó por los diez millares, y le alabó"
+   ],
+   "why": "It was proposed to make the verbs singular, following the Greek ἐδόξασεν αὐτὸν ... καὶ ᾔνεσεν αὐτὸν. The text keeps the plural because the singular implies a group, the people (compare 1 Samuel 18:7), and a singular with no subject would be unclear in Spanish.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 48,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "τὸν Γώγ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "τὸ ὕδωρ"
+   ],
+   "why": "The Greek followed here (Brenton's Septuagint) has τὸν Γώγ, \"Gog\", where other editions have τὸ ὕδωρ, \"water\". The translation follows \"water\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 49,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "El",
+   "earlier": "Él",
+   "alternatives": [],
+   "why": "The Reina-Valera 1909 writes the capitalized pronoun without an accent, so the text now has \"El\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ἐξομολογοῦμαι τῷ ὀνόματί σου",
+   "chosen": "alabo tu nombre",
+   "earlier": "alabaré tu nombre",
+   "alternatives": [],
+   "why": "The Greek ἐξομολογοῦμαι τῷ ὀνόματί σου is in the present tense, \"I praise your name\". The text now says \"alabo\" instead of \"alabaré\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἐν ποιήσει λιμοῦ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek followed here (Brenton's Septuagint) has ἐν ποιήσει λιμοῦ, \"in the doing of hunger\", while other copies have \"of the law\". The translation gives the plain sense.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἐν ποιήσει λιμοῦ διηκριβωσάμην",
+   "chosen": "y en mis obras fuí exacto",
+   "earlier": "",
+   "alternatives": [
+    "y en mis obras de ayuno fuí exacto"
+   ],
+   "why": "It was proposed to add \"of fasting\" because λιμοῦ (hunger, fasting) in the Greek ἐν ποιήσει λιμοῦ διηκριβωσάμην is left out. The text was kept, since the translation gives the plain sense, as the chapter note on 51:19 explains.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 2,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "εἴς τι οἴκημα",
+   "chosen": "púselo en una casa",
+   "earlier": "",
+   "alternatives": [
+    "púselo en un aposento"
+   ],
+   "why": "It was proposed to say \"into a room\" for the Greek εἴς τι οἴκημα. The text keeps \"una casa\" because οἴκημα can mean a dwelling or outbuilding as well as a room, so it does not misstate the Greek.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 2,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ἕως οὗ ἐπορεύθην",
+   "chosen": "hasta que me fuí á Elimaida",
+   "earlier": "hasta que se fué á Elimaida",
+   "alternatives": [],
+   "why": "The Greek ἕως οὗ ἐπορεύθην means \"until I went\", in the first person. The text now has \"me fuí\" instead of \"se fué\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 10,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "κατῄσχυνται",
+   "chosen": "ha sido avergonzado",
+   "earlier": "han sido detenidos",
+   "alternatives": [],
+   "why": "The Greek κατῄσχυνται means they are put to shame or disappointed, not that they have been detained. The text was corrected to say shamed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 11,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "ἐνώπιον αὐτοῦ",
+   "chosen": "delante de él",
+   "earlier": "delante de ellos",
+   "alternatives": [],
+   "why": "The Greek ἐνώπιον αὐτοῦ is singular, \"before him\". The text now has \"él\" instead of \"ellos\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 11,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "ἠλέησεν αὐτοὺς ὁ Θεός",
+   "chosen": "misericordia de ellos",
+   "earlier": "misericordia de él",
+   "alternatives": [],
+   "why": "The Greek ἠλέησεν αὐτοὺς ὁ Θεός means God had mercy on them. The text now says \"them\" instead of \"him\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 12,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ὕπαγε ὑγιαίνων",
+   "chosen": "vete con salud",
+   "earlier": "vete en paz",
+   "alternatives": [],
+   "why": "The Greek ὕπαγε ὑγιαίνων means \"go in good health\", and the text now says that instead of \"go in peace\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 12,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "τὰ ἔργα",
+   "chosen": "las obras grandes y maravillosas suyas",
+   "earlier": "las obras grandes y maravillosas de Dios",
+   "alternatives": [],
+   "why": "The Greek has τὰ ἔργα ... αὐτοῦ, \"his works\". The text now says \"his\" instead of \"of God\", which is an addition found in Brenton's English.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 14,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "Ἰωνὰς ὁ προφήτης περὶ Νινευὴ",
+   "chosen": "habló el profeta Jonás acerca de Nínive",
+   "earlier": "habló Jonás profeta de Nínive",
+   "alternatives": [],
+   "why": "The Greek Ἰωνὰς ὁ προφήτης περὶ Νινευὴ means Jonah the prophet spoke about Nineveh. The earlier wording wrongly made him \"prophet of Nineveh\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 1,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ἐλεγχθήσεται",
+   "chosen": "será redargüido",
+   "earlier": "será ahuyentado",
+   "alternatives": [],
+   "why": "The Greek ἐλεγχθήσεται means will be reproved or convicted, not driven away. The text now says \"redargüido\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "αὐτόν",
+   "chosen": "con las palabras llamaron á la muerte",
+   "earlier": "con las palabras la llamaron",
+   "alternatives": [],
+   "why": "The Greek αὐτόν here points to death (θάνατος). After verse 15, \"la\" read as if it meant justice, so the text now names death.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ἔαρος",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Many translations, such as the King James Version and Brenton, read \"spring\" (ἔαρος) here. The Greek has ἀέρος, \"of the air\".",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ἄνθος ἀέρος",
+   "chosen": "la flor del aire",
+   "earlier": "la flor del tiempo",
+   "alternatives": [],
+   "why": "The Greek says ἄνθος ἀέρος, \"flower of the air\". The text now says \"la flor del aire\" instead of \"la flor del tiempo\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "Ἐνεδρεύσωμεν δὲ",
+   "chosen": "Pongamos pues asechanzas",
+   "earlier": "",
+   "alternatives": [
+    "Pongamos asechanzas"
+   ],
+   "why": "It was proposed to drop \"pues\" because the Greek Ἐνεδρεύσωμεν δὲ has no \"therefore\". The text keeps it because \"pues\" placed after the verb is a normal light way to render δέ and does not add \"therefore\".",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 5,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ἐκ πετροβόλου θυμοῦ πλήρεις",
+   "chosen": "Y como de una ballesta serán lanzados granizos llenos de ira",
+   "earlier": "Y de la ira, como de una ballesta, serán lanzados granizos llenos",
+   "alternatives": [],
+   "why": "The Greek ἐκ πετροβόλου θυμοῦ πλήρεις ... χάλαζαι means hailstones full of wrath shot from a stone-thrower. The earlier word order left \"granizos llenos\" garbled.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 6,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "ἰσχυρὰ ἔρευνα",
+   "chosen": "rigurosa inquisición",
+   "earlier": "más fuerte inquisición",
+   "alternatives": [],
+   "why": "The Greek ἰσχυρὰ ἔρευνα means a strict inquiry and makes no comparison. The earlier \"más\" (more) followed the Latin Vulgate's fortior.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 7,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "ἀνεκλιπὴς γὰρ θησαυρός",
+   "chosen": "es tesoro que nunca falta para",
+   "earlier": "es tesoro infinito para",
+   "alternatives": [],
+   "why": "The Greek ἀνεκλιπὴς γὰρ θησαυρός means an unfailing treasure, and the text now says one that never fails. The earlier \"infinito\" followed the Latin Vulgate's infinitus, not the Greek.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 7,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "δῴη ὁ Θεὸς εἰπεῖν κατὰ γνώμην",
+   "chosen": "hablar con juicio",
+   "earlier": "hablar según su voluntad",
+   "alternatives": [],
+   "why": "The Greek δῴη ὁ Θεὸς εἰπεῖν κατὰ γνώμην means \"may God grant me to speak with judgment\", as the speaker intends. The earlier \"según su voluntad\" made it God's will.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 8,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "Διατείνει δὲ",
+   "chosen": "ALCANZA pues de un cabo",
+   "earlier": "",
+   "alternatives": [
+    "ALCANZA de un cabo"
+   ],
+   "why": "It was proposed to drop \"pues\" because the Greek Διατείνει δὲ has no \"therefore\". The text keeps it because \"pues\" placed after the verb is a normal light way to render δέ and does not add \"therefore\".",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 8,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "ἐγκρατὴς ἔσομαι",
+   "chosen": "alcanzarla, si Dios no me la diese",
+   "earlier": "ser continente, si Dios no me lo diese",
+   "alternatives": [],
+   "why": "The Greek ἐγκρατὴς ἔσομαι here means to get possession of her, Wisdom (8:17-20), unless God gave her. The earlier \"continente\" (chaste) followed the Latin Vulgate, not the Greek in its context.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 9,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "Κύριε τοῦ ἐλέους σου",
+   "chosen": "y Señor de tu misericordia",
+   "earlier": "y Señor de misericordia",
+   "alternatives": [],
+   "why": "The Greek Κύριε τοῦ ἐλέους σου means \"Lord of your mercy\". The word \"tu\" (your) had been left out and has been restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 10,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "εὗρε τὸν δίκαιον",
+   "chosen": "halló al justo",
+   "earlier": "conoció al justo",
+   "alternatives": [],
+   "why": "The Greek εὗρε τὸν δίκαιον means \"found the righteous man\". The earlier \"conoció\" (knew) followed the Latin Vulgate's scivit.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 11,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "Ἀντὶ μὲν",
+   "chosen": "En lugar de la fuente",
+   "earlier": "Porque en lugar de la fuente",
+   "alternatives": [],
+   "why": "The Greek Ἀντὶ μὲν has no \"because\". The added \"Porque\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 11,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ταραχθέντες",
+   "chosen": "turbados con sangre corrompida",
+   "earlier": "turbada con sangre corrompida",
+   "alternatives": [],
+   "why": "The Greek ταραχθέντες is masculine plural, so it is the people who are troubled, not the fountain. The text now has \"turbados\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 15,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "χρυσουργοῖς",
+   "chosen": "compite con los que labran el oro y",
+   "earlier": "compite con los plateros y",
+   "alternatives": [],
+   "why": "The Greek χρυσουργοῖς means goldsmiths. The silver-casters (ἀργυροχόοις) already come in the next phrase, so \"plateros\" (silversmiths) was wrong.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 17,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "τὴν ἀδύνατον ὄντως νύκτα",
+   "chosen": "verdaderamente impotente",
+   "earlier": "verdaderamente intolerable",
+   "alternatives": [],
+   "why": "The Greek τὴν ἀδύνατον ὄντως νύκτα means the night that was truly powerless. ἀδύνατος does not mean \"unbearable\", so the text now says \"powerless\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 17,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "ἐξ ἀδυνάτου ᾅδου μυχῶν",
+   "chosen": "del infierno impotente",
+   "earlier": "del infierno intolerable",
+   "alternatives": [],
+   "why": "The Greek ἐξ ἀδυνάτου ᾅδου μυχῶν means \"from the recesses of powerless Hades\". The text now says \"powerless\" instead of \"unbearable\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "οὖν",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "οὐ"
+   ],
+   "why": "The Greek followed here (Brenton's Septuagint) has οὖν, \"so\", where other editions have οὐ, \"not\". The translation follows the sense \"because they had not suffered\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-es.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "ἥλατο",
+   "chosen": "saltó del cielo",
+   "earlier": "descendió del cielo",
+   "alternatives": [],
+   "why": "The Greek ἥλατο means \"leapt\", so the text now says \"saltó\" instead of \"descendió\" (came down).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 19,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "Ἐπλήγησαν δὲ καὶ",
+   "chosen": "Y fueron heridos",
+   "earlier": "Por tanto fueron heridos",
+   "alternatives": [],
+   "why": "The Greek Ἐπλήγησαν δὲ καὶ has no \"therefore\". The text now begins with a simple \"Y\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/rvr1909-ai-deut/applied.tsv"
+  }
+ ]
+}

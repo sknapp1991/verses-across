@@ -1,0 +1,8 @@
+# rvr1909-ai-deut: the xfam stage's proposed changes and the rulings on them (Dec 29 2026 second pass; scripts/translate/run.mts). Columns: stage, reviewer batch, part, verse, kind, old text, proposed text, reviewer's reason, decision, ruling note.
+stage	reviewer	part	id	kind	old	new	reason	decision	note
+xfam	X01	wis	6:8	meaning	más fuerte inquisición	rigurosa inquisición	Greek ἰσχυρὰ ἔρευνα = a strict inquiry; there is no comparative ("más" follows the Vulgate fortior)	yes	the xfam ruler's decision (a Claude reviewer reading the Greek)
+xfam	X01	wis	9:17	grammar	si tú no dieres sabiduría, y enviares	si tú no hubieras dado sabiduría, y enviado	Greek ἔγνω ... ἔδωκας ... ἔπεμψας are all past; the future subjunctive clashes with "conoció"	no	already changed earlier in this pass (full check)
+xfam	X01	wis	10:5	meaning	conoció al justo	halló al justo	Greek εὗρε τὸν δίκαιον = found the righteous man ("conoció" follows the Vulgate scivit)	yes	the xfam ruler's decision (a Claude reviewer reading the Greek)
+xfam	X01	sir-3	29:19	addition	ganancias de negocios ajenos	ganancias de negocios	Greek διώκων ἐργολαβείας = pursuing contracts for gain; nothing says other people's	yes	the xfam ruler's decision (a Claude reviewer reading the Greek)
+xfam	X02	bar	3:23	grammar	Ni los hijos de Agar	Y aun los hijos de Agar	Greek "Οἵτε υἱοὶ Ἄγαρ" has no negation; "Ni" leaves a broken negative clause before "mas ... no lo conocieron"	yes	the xfam ruler's decision (a Claude reviewer reading the Greek)
+xfam	X02	1ma-2	6:38	meaning	entre los escuadrones	en las quebradas	Greek "καταφρασσόμενοι ἐν ταῖς φάραγξιν" = protected in the ravines; "squadrons" follows a φάλαγξιν reading not on disk (the source file already reads "en las quebradas")	no	already fixed earlier in this pass

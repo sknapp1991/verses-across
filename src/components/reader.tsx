@@ -62,6 +62,7 @@ import { SimilarBooks } from "./similar-books";
 import { ColoursNewsAtChapterEnd } from "./colours-news";
 import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
+import { TranslatorNoteMark } from "./translation-notes";
 import { directoryHref, traditionPageHref } from "@/lib/directory";
 import { StudyPathBar } from "./study-path-bar";
 import { bookLandingPath } from "@/lib/landing";
@@ -1336,6 +1337,8 @@ function Cell({ verse, version, chapter, box }: { verse: Verse | null; version: 
           <VerseWords t={verse.t} version={version.id} chapter={chapter} v={verse.v} />
         </span>
       )}
+      {/* Translator's notes on AI translations (translation-notes.tsx): a quiet "tn" when this verse has one */}
+      <TranslatorNoteMark version={version} chapter={chapter} v={verse.v} />
     </VerseText>
   );
 }
@@ -1422,6 +1425,7 @@ function ColumnView({
             {c.entry.status === "ok" && c.entry.gap && <GapNote col={c} />}
             {/* one line, More / Less, × hides them all (version-note.tsx; my brother, Nov 28: they took 5-9 lines) */}
             {c.entry.status === "ok" && c.entry.data.note && <VersionNote note={c.entry.data.note} name={c.shown.name} ai={c.shown.kind === "ai"} />}
+            {c.entry.status === "ok" && c.entry.data.note && <TranslatorNoteMark version={c.shown} chapter={c.entry.data.chapter} v="note" />}
           </div>
         ))}
       </div>
@@ -1528,6 +1532,7 @@ function StackedView({ cols, rows, marks }: { cols: Col[]; rows: AlignedRow[]; m
               <ShowNotesButton name={c.shown.name} />
             </span>
             <VersionNote note={c.entry.data.note} name={c.shown.name} ai={c.shown.kind === "ai"} boxed />
+            <TranslatorNoteMark version={c.shown} chapter={c.entry.data.chapter} v="note" />
           </div>
         ) : null,
       )}

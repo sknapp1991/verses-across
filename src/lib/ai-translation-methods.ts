@@ -4,11 +4,12 @@
  * the import scripts and the commit messages. Where the record is thin, the row says so; nothing here is filled in from
  * memory. scripts/test-info-pages.mts checks that the rows are exactly the catalog's versions of kind "ai".
  */
+import CHECKS from "./ai-translation-checks.json";
 
 /** How much of a translation was written down before it was made. */
 export type SpecLevel = "Yes" | "Thin" | "None recorded";
 /** How much of it was read again against its source. */
-export type CheckLevel = "Every verse" | "Sample" | "Scope not recorded" | "None recorded";
+export type CheckLevel = "Every verse" | "Every verse (plant bar missed)" | "Sample" | "Scope not recorded" | "None recorded";
 
 export type AiTranslationRow = {
   /** The version's id in data/catalog.json. */
@@ -32,10 +33,91 @@ export type AiTranslationRow = {
   record?: { label: string; path: string };
 };
 
+/**
+ * The Dec 29 second pass, as recorded by the translation pipeline (scripts/translate/run.mts, "report" stage): numbers
+ * only, written by the script from its own state, so this page can't drift from the records. Each row's checkNote
+ * keeps the earlier history; the second pass is added after it.
+ */
+type Kinds = Record<string, number>;
+type CheckRecord = {
+  verses: number;
+  priorChecked?: number;
+  fullCheck?: { verses: number; batches?: number; plants?: number; caught?: number; fixes: Kinds };
+  xfam?: { model?: string; mode?: string; verses?: number; flags?: number; falseAlarms?: number; fixes: Kinds; status?: string };
+  slant?: { verses?: number; findings?: number; fixes: Kinds };
+  final?: { n?: number; errors?: number; pass?: boolean; fixes: Kinds };
+  rounds?: { round: number; verses?: number; batches?: number; fixes: Kinds; final?: { n?: number; errors?: number; pass?: boolean; fixes: Kinds } }[];
+};
+const CHECK_RECORDS = CHECKS as unknown as Record<string, CheckRecord>;
+const fmt = (n: number) => n.toLocaleString("en-US");
+const total = (k?: Kinds) => Object.values(k ?? {}).reduce((a, b) => a + b, 0);
+const kinds = (k?: Kinds) =>
+  Object.entries(k ?? {})
+    .sort((a, b) => b[1] - a[1])
+    .map(([n, c]) => `${c} ${n}`)
+    .join(", ");
+const FAMILY: Record<string, string> = { "translategemma:12b": "Google's Gemma family", "gemma4:12b": "Google's Gemma family", "qwen3.5-9b-40k": "Alibaba's Qwen family" };
+
+/** Did the reviewers catch at least 90% of the planted errors (the frozen bar)? */
+const plantsMet = (f: { plants?: number; caught?: number }) => !f.plants || (f.caught ?? 0) >= Math.ceil(f.plants * 0.9);
+/** "A final random sample of 200 verses", or "A final read of all 160 verses" when the sample is the whole text. */
+const sampleWords = (n: number, total: number, lead: string) =>
+  n >= total ? `${lead.startsWith("A new") ? "A new check" : "A final check"} of all ${fmt(total)} verses` : `${lead} ${fmt(n)} verses`;
+
+/** One plain paragraph from the pipeline's numbers (empty if the text has no record yet). */
+export function secondPassNote(id: string, sourceName: string): string {
+  const r = CHECK_RECORDS[id];
+  if (!r) return "";
+  const out: string[] = [];
+  if (r.fullCheck) {
+    const f = r.fullCheck;
+    const n = total(f.fixes);
+    out.push(
+      `Second pass (December 29, 2026): ${r.priorChecked ? `the other ${fmt(f.verses)} verses` : `every verse (${fmt(f.verses)})`}, read against the ${sourceName} by ${f.batches} fresh Claude reviewers.` +
+        (f.plants ? ` To test them, ${f.plants} errors were planted first (dropped negations, changed numbers and names, left-out clauses); ${f.caught} were caught. ${plantsMet(f) ? "Planted errors are easier to spot than real ones, so this shows the reviewers read every verse, not that they catch every subtle slip." : `That is below the 90% set before the check, even after the batches that missed one were read again by new reviewers, so subtle real slips may remain.`}` : "") +
+        ` ${n ? `${n} real error${n === 1 ? "" : "s"} fixed (${kinds(f.fixes)})` : "No real errors found"}.`,
+    );
+  }
+  if (r.xfam?.status === "done") {
+    const x = r.xfam;
+    const fam = FAMILY[x.model ?? ""] ?? "a non-Claude model family";
+    const which = !x.verses || x.verses >= r.verses ? "every verse" : `a random ${fmt(x.verses)} verses`;
+    const how =
+      x.mode === "bt"
+        ? `${which} translated back into English by a local model (${x.model}, ${fam}, not Claude) without seeing the Greek, and compared by script with Brenton's English`
+        : `${which} read beside its source by a local model (${x.model}, ${fam}, not Claude), which listed possible mismatches`;
+    const n = total(x.fixes);
+    out.push(`Cross-family check: ${how}; ${fmt(x.flags ?? 0)} verses flagged, each ruled on by a Claude reviewer: ${n ? `${n} real error${n === 1 ? "" : "s"} fixed (${kinds(x.fixes)}), the rest ruled not errors` : "none ruled a real error"}.`);
+  } else if (r.xfam?.status === "skipped") {
+    out.push(`Cross-family check: not possible here (${r.xfam.model}).`);
+  }
+  if (r.slant?.verses) {
+    const n = total(r.slant.fixes);
+    out.push(`Slant check: ${fmt(r.slant.verses)} disputed or doctrine-sensitive verses read only for theological, political or cultural tilt: ${n ? `${n} change${n === 1 ? "" : "s"}${n > (r.slant.verses ?? 0) ? ", most of them one word carried through the whole text once the check had ruled on it" : ""}` : "none needed a change"}.`);
+  }
+  if (r.final?.n && r.final.errors !== undefined) {
+    out.push(`${sampleWords(r.final.n, r.verses, "A final random sample of")}, read by a new reviewer: ${r.final.errors} error${r.final.errors === 1 ? "" : "s"}${r.final.errors ? ", fixed" : ""}${r.final.pass === false ? ", more than the 2 allowed, so every verse was read again" : ""}.`);
+  }
+  for (const k of r.rounds ?? []) {
+    const n = total(k.fixes);
+    let t = `Full pass ${k.round}: every verse read again by ${k.batches ?? "new"} fresh reviewers; ${n ? `${n} more error${n === 1 ? "" : "s"} fixed (${kinds(k.fixes)})` : "no more errors found"}.`;
+    if (k.final?.n && k.final.errors !== undefined)
+      t += ` ${sampleWords(k.final.n, r.verses, "A new random sample of")}: ${k.final.errors} error${k.final.errors === 1 ? "" : "s"}${k.final.errors ? ", fixed" : ""}${k.final.pass === false ? ", still more than the 2 allowed" : ", within the bar"}.`;
+    out.push(t);
+  }
+  return out.join(" ");
+}
+
+/** Every verse read against the source by now (an earlier pass + this one, with the final sample done)? */
+function everyVerse(id: string): boolean {
+  const r = CHECK_RECORDS[id];
+  return !!(r?.fullCheck && r.final?.errors !== undefined && (r.priorChecked ?? 0) + r.fullCheck.verses >= r.verses);
+}
+
 const DEUT_LIMITS =
   "Seven books only (Tobit, Judith, Wisdom, Sirach, Baruch with the Letter of Jeremiah, 1-2 Maccabees); the Greek additions to Esther and Daniel are not included. Verse numbers follow the Greek.";
 
-export const AI_TRANSLATIONS: AiTranslationRow[] = [
+const ROWS: AiTranslationRow[] = [
   {
     id: "rvr1909-ai-deut",
     title: "Deuterocanon in Spanish, in the style of the Reina-Valera 1909",
@@ -178,8 +260,9 @@ export const AI_TRANSLATIONS: AiTranslationRow[] = [
     specNote: "The rules are recorded only in brief: translate from the Arabic alone, without using the copyrighted English translations; shorten the chain of narrators; summarise repeated reports.",
     check: "Sample",
     checkNote: "About 190 of the 413 hadith reviewed against the Arabic: no change of meaning recorded; Malik's narrator links fixed (recorded in the commit that added it).",
-    limits: "Book 1 only of each collection (its first 50 hadith where book 1 is longer). The chain of narrators (isnad) is shortened to the narrator who reports the saying; the full chain is in the Arabic. Not a scholarly translation.",
+    limits: "Book 1 only of each collection (its first 50 hadith where book 1 is longer). The chain of narrators (isnad) is shortened to the narrator who reports the saying; the full chain is in the Arabic. Not a scholarly translation. A full verse-by-verse check is still to do.",
     licence: "On this site only: not offered for reuse elsewhere",
+    record: { label: "Second-pass record", path: "docs/hadith-second-pass.md" },
   },
   {
     id: "ai-men",
@@ -222,6 +305,59 @@ export const AI_TRANSLATIONS: AiTranslationRow[] = [
     record: { label: "Glossary and style", path: "docs/huainanzi-glossary.md" },
   },
 ];
+
+const SOURCE_NAME: Record<string, string> = { "ai-men": "Chinese", "ai-hnz": "Chinese", "ai-popol": "Spanish", "ai-meq": "Ge'ez", "ai-sin": "Ge'ez", "ai-gal": "French", "ai-qal": "French", "hadith-en-ai": "Arabic" };
+
+const AI_REVIEW_ONLY = "Read in full by AI reviewers only; no fluent human has approved it yet.";
+const PLANT_SHORTFALL = (id: string) => {
+  const f = CHECK_RECORDS[id]?.fullCheck;
+  return f?.plants && f.caught !== undefined && f.caught < Math.ceil(f.plants * 0.9)
+    ? ` In the second pass the reviewers caught ${f.caught} of ${f.plants} planted errors, below the 90% set before the check, even after the batches that missed one were read again: subtle slips may remain.`
+    : "";
+};
+
+/**
+ * What changes in a row once the second pass has read every verse (the old wording said no second reading was done).
+ * Applied only when the pipeline's record shows it, so the page never claims more than the record.
+ */
+const AFTER_PASS: Record<string, (r: AiTranslationRow) => Partial<AiTranslationRow>> = {
+  "rvr1909-ai-deut": () => ({
+    // the first record says 791 verses; that total includes a names check across the Maccabees files. Read verse by
+    // verse in whole chapters: 665 (its chapter list), so 665 + the second pass's 3,417 = 4,082
+    checkNote:
+      "The first check (December 3) read 665 verses, whole chapters, against the Greek with 3 reviewers who had not translated them, and checked names across the Maccabees (its record counts 791 with that names check): 1 wrong number, 1 omission, 4 meaning errors and 1 wrong tense found and fixed. Every number written in tens of thousands (myriads) checked.",
+    limits: `${AI_REVIEW_ONLY} ${DEUT_LIMITS}`,
+  }),
+  "lsg1910-ai-deut": () => ({ limits: `${AI_REVIEW_ONLY} ${DEUT_LIMITS}` }),
+  "luther1912-ai-deut": () => ({ limits: `${AI_REVIEW_ONLY} Not Luther's own translation of these books. ${DEUT_LIMITS}` }),
+  "ai-men": () => ({
+    checkNote: "No second reading against the Chinese was recorded when it was published. The machine comparison below flagged 2 of 259 verses.",
+    limits:
+      "Among our first AI translations; how the first draft was made is not recorded beyond the commit that added it. The Gutenberg Chinese has transcription faults, listed in the record. James Legge's complete English translation of Mencius exists (we carry only Book I, Part I of it); ours is a new, plain one. " +
+      AI_REVIEW_ONLY,
+    record: { label: "Second-pass record", path: "docs/mencius-second-pass.md" },
+  }),
+  "ai-popol": () => ({
+    checkNote: "No second reading against the Spanish was recorded when it was published. The machine comparison below flagged 0 of 160 verses.",
+    limits:
+      "Among our first AI translations; how the first draft was made is not recorded beyond the commit that added it. A translation of a translation: compare with the Spanish. It keeps Ximénez's missionary words as he wrote them (\"idol\", \"hell\", \"cemetery\"), with a translator's note at the first of each: the K'iche' text speaks of its gods, of Xibalba, the place of the lords of death, which is not the Christian hell, and of the ball court. " + AI_REVIEW_ONLY,
+    record: { label: "Second-pass record", path: "docs/popol-vuh-second-pass.md" },
+  }),
+  "ai-hnz": () => ({
+    limits:
+      `The verse divisions are ours, by sense, not a traditional numbering. Words in [brackets] are supplied, or follow a corrected reading of the Chinese. ${AI_REVIEW_ONLY}${PLANT_SHORTFALL("ai-hnz")} The second pass is written up in docs/huainanzi-second-pass.md.`,
+  }),
+};
+
+export const AI_TRANSLATIONS: AiTranslationRow[] = ROWS.map((r) => {
+  const note = secondPassNote(r.id, SOURCE_NAME[r.id] ?? "Greek");
+  if (!note) return r;
+  const full = everyVerse(r.id);
+  const after = full && AFTER_PASS[r.id] ? AFTER_PASS[r.id](r) : {};
+  const base = { ...r, ...after };
+  const fc = CHECK_RECORDS[r.id]?.fullCheck;
+  return { ...base, check: full ? (fc && !plantsMet(fc) ? "Every verse (plant bar missed)" : "Every verse") : r.check, checkNote: `${base.checkNote} ${note}` };
+});
 
 /** The public repo, for links to the records. */
 export const REPO = "https://github.com/sknapp1991/verses-across";

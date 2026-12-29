@@ -2,7 +2,7 @@
 1:2	Porque se deja hallar de los que no le tientan, y se manifiesta á los que no desconfían de él.
 1:3	Porque los pensamientos perversos apartan de Dios; y su poder, cuando es probado, redarguye á los insensatos.
 1:4	Porque en el alma maliciosa no entrará la sabiduría, ni morará en el cuerpo sujeto al pecado.
-1:5	Porque el santo espíritu de la disciplina huirá del engaño, y se apartará de los pensamientos sin entendimiento, y será ahuyentado cuando sobreviniere la iniquidad.
+1:5	Porque el santo espíritu de la disciplina huirá del engaño, y se apartará de los pensamientos sin entendimiento, y será redargüido cuando sobreviniere la iniquidad.
 1:6	Porque la sabiduría es espíritu amador de los hombres, y no dará por libre al blasfemo por sus labios: porque Dios es testigo de sus riñones, y verdadero veedor de su corazón, y oidor de su lengua.
 1:7	Porque el espíritu del Señor ha henchido la redondez de la tierra; y el que contiene todas las cosas tiene conocimiento de toda voz.
 1:8	Por tanto el que habla cosas injustas no podrá esconderse, ni pasará de él la justicia cuando redarguyere.
@@ -13,7 +13,7 @@
 1:13	Porque Dios no hizo la muerte, ni se huelga en la perdición de los vivientes.
 1:14	Porque él crió todas las cosas para que fuesen; y saludables son las generaciones del mundo, y no hay en ellas veneno de perdición, ni reino del infierno sobre la tierra.
 1:15	Porque la justicia es inmortal:
-1:16	Mas los impíos con las manos y con las palabras la llamaron; y teniéndola por amiga, se consumieron, é hicieron concierto con ella, porque son dignos de ser de su parte.
+1:16	Mas los impíos con las manos y con las palabras llamaron á la muerte; y teniéndola por amiga, se consumieron, é hicieron concierto con ella, porque son dignos de ser de su parte.
 2:1	PORQUE dijeron entre sí, discurriendo no rectamente: Corta y triste es nuestra vida, y no hay remedio en la muerte del hombre, ni se ha conocido quien haya vuelto del infierno.
 2:2	Porque á la ventura fuimos nacidos, y después de esto seremos como si nunca hubiéramos sido: porque humo es el aliento en nuestras narices, y la razón una centella en el movimiento de nuestro corazón;
 2:3	La cual apagada, el cuerpo se volverá ceniza, y el espíritu se desvanecerá como aire liviano.
@@ -98,7 +98,7 @@
 5:19	Tomará por escudo invencible la santidad,
 5:20	Y aguzará su ira severa por espada, y el mundo peleará con él contra los insensatos.
 5:21	Irán derechos los tiros de los relámpagos, y como de arco bien encorvado de las nubes saltarán al blanco.
-5:22	Y de la ira, como de una ballesta, serán lanzados granizos llenos; el agua del mar se embravecerá contra ellos, y los ríos los anegarán sin piedad.
+5:22	Y como de una ballesta serán lanzados granizos llenos de ira; el agua del mar se embravecerá contra ellos, y los ríos los anegarán sin piedad.
 5:23	Se levantará contra ellos el espíritu de poder, y como torbellino los aventará: y la iniquidad asolará toda la tierra, y la maldad trastornará los tronos de los poderosos.
 6:1	OID pues, reyes, y entended; aprended, jueces de los términos de la tierra.
 6:2	Escuchad, los que señoreáis las muchedumbres, y os gloriáis en las multitudes de las naciones.
@@ -107,7 +107,7 @@
 6:5	Espantosa y prestamente vendrá sobre vosotros: porque juicio severo se hace en los que están en alto.
 6:6	Porque el pequeño es digno de perdón por misericordia; mas los poderosos serán poderosamente atormentados:
 6:7	Porque el Señor de todos no hará acepción de persona, ni temerá la grandeza: porque él hizo al pequeño y al grande, é igualmente tiene cuidado de todos.
-6:8	Mas á los fuertes amenaza más fuerte inquisición.
+6:8	Mas á los fuertes amenaza rigurosa inquisición.
 6:9	Á vosotros pues, oh tiranos, son mis palabras, para que aprendáis sabiduría, y no caigáis.
 6:10	Porque los que santamente guardaren las cosas santas, serán santificados; y los que las hubieren aprendido, hallarán qué responder.
 6:11	Codiciad pues mis palabras; deseadlas, y seréis enseñados.
@@ -175,8 +175,8 @@
 8:18	Y en su amistad buen deleite, y en los trabajos de sus manos riquezas que nunca faltan, y en el ejercicio de su conversación prudencia, y en la comunicación de sus palabras buena fama, andaba alrededor buscando cómo la tomaría para mí.
 8:19	Y yo era mancebo de buen ingenio, y me cupo en suerte un alma buena;
 8:20	Ó más bien, siendo bueno, vine á un cuerpo sin mancilla.
-8:21	Mas como supe que no podría ser continente, si Dios no me lo diese, y esto mismo era de prudencia, saber de quién era este don, acudí al Señor, y le rogué, y dije de todo mi corazón:
-9:1	DIOS de los padres, y Señor de misericordia, que hiciste todas las cosas con tu palabra,
+8:21	Mas como supe que no podría alcanzarla, si Dios no me la diese, y esto mismo era de prudencia, saber de quién era este don, acudí al Señor, y le rogué, y dije de todo mi corazón:
+9:1	DIOS de los padres, y Señor de tu misericordia, que hiciste todas las cosas con tu palabra,
 9:2	Y con tu sabiduría formaste al hombre, para que señorease las criaturas que por ti fueron hechas,
 9:3	Y gobernase el mundo en santidad y justicia, y juzgase con rectitud de alma:
 9:4	Dame la sabiduría que asiste á tus tronos, y no me deseches de entre tus siervos.
@@ -192,13 +192,13 @@
 9:14	Porque los pensamientos de los mortales son tímidos, é inciertas nuestras providencias.
 9:15	Porque el cuerpo corruptible apesga al alma, y la morada terrestre oprime al entendimiento que piensa muchas cosas.
 9:16	Y con dificultad conjeturamos las cosas que están en la tierra, y con trabajo hallamos las que están entre las manos: ¿y quién escudriñó las que están en los cielos?
-9:17	¿Y quién conoció tu consejo, si tú no dieres sabiduría, y enviares de lo alto tu santo espíritu?
+9:17	¿Y quién conoció tu consejo, si tú no diste sabiduría, y enviaste de lo alto tu santo espíritu?
 9:18	Y así fueron enderezadas las sendas de los que están en la tierra, y los hombres aprendieron las cosas que te agradan, y fueron salvos por la sabiduría.
 10:1	ÉSTA guardó al primero que fué formado, padre del mundo, cuando él solo fué criado, y le sacó de su propio pecado,
 10:2	Y le dió fuerza para señorear todas las cosas.
 10:3	Mas cuando el injusto se apartó de ella en su ira, pereció en el furor con que mató á su hermano.
 10:4	Por cuya causa, anegándose la tierra, otra vez la sabiduría la salvó, gobernando al justo en un madero de poco precio.
-10:5	Ésta también, cuando las naciones fueron confundidas en la conspiración de su maldad, conoció al justo, y le conservó sin reprensión delante de Dios, y le guardó fuerte contra la ternura que tenía por su hijo.
+10:5	Ésta también, cuando las naciones fueron confundidas en la conspiración de su maldad, halló al justo, y le conservó sin reprensión delante de Dios, y le guardó fuerte contra la ternura que tenía por su hijo.
 10:6	Ésta, pereciendo los impíos, libró al justo, que huyó del fuego que descendió sobre las cinco ciudades de Pentápolis:
 10:7	De cuya maldad aún queda por testimonio una tierra desierta que humea, y plantas que llevan fruto que nunca madura; y en memoria del alma incrédula está en pie una columna de sal.
 10:8	Porque los que pasaron de largo la sabiduría, no solamente recibieron daño en no conocer las cosas buenas, mas aun dejaron á la vida memoria de su locura, para que no pudiesen esconderse en las cosas en que erraron.
@@ -220,7 +220,7 @@
 11:3	Hicieron frente á los que les hacían guerra, y se defendieron de sus enemigos.
 11:4	Tuvieron sed, é invocáronte, y les fué dada agua de la peña áspera, y remedio de su sed de la piedra dura.
 11:5	Porque por las mismas cosas con que fueron castigados sus enemigos, por ellas ellos, estando en necesidad, recibieron bien.
-11:6	Porque en lugar de la fuente del río perenne, turbada con sangre corrompida,
+11:6	En lugar de la fuente del río perenne, turbados con sangre corrompida,
 11:7	En reprensión del mandamiento que mataba los niños, les diste á ellos agua abundante, cuando no la esperaban:
 11:8	Mostrando por la sed de entonces cómo habías castigado á sus contrarios.
 11:9	Porque cuando fueron probados, aunque castigados con misericordia, conocieron cómo eran atormentados los impíos, juzgados con ira.
@@ -326,7 +326,7 @@
 15:6	Amadores de males, y dignos de tales esperanzas, son así los que los hacen, como los que los desean, y los que los adoran.
 15:7	Porque el alfarero, amasando la tierra blanda, forma con trabajo cada vaso para nuestro servicio: mas del mismo barro hace así los vasos que sirven para usos limpios, como los contrarios, todos de la misma manera; y cuál sea el uso de cada uno de ellos, el alfarero es el juez.
 15:8	Y con mal trabajo forma del mismo barro un dios vano, aquel que poco antes fué hecho de la tierra, y de aquí á poco vuelve á aquella de donde fué tomado, cuando le fuere demandada la deuda de su alma.
-15:9	Mas no tiene cuidado de que ha de enfermar, ni de que tiene la vida corta; sino que compite con los plateros y con los que funden la plata, é imita á los que labran el bronce, y tiene por gloria hacer cosas falsas.
+15:9	Mas no tiene cuidado de que ha de enfermar, ni de que tiene la vida corta; sino que compite con los que labran el oro y con los que funden la plata, é imita á los que labran el bronce, y tiene por gloria hacer cosas falsas.
 15:10	Su corazón es ceniza, y su esperanza más vil que la tierra, y su vida más despreciable que el lodo:
 15:11	Porque no conoció á aquel que le formó, y que le inspiró el alma que obra, y le infundió el espíritu de vida.
 15:12	Antes tuvieron nuestra vida por juego, y nuestro vivir por feria de ganancia: porque dice que es menester ganar de dondequiera, aunque sea de lo malo.
@@ -379,7 +379,7 @@
 17:11	Porque la maldad es cosa medrosa, y condenada por su propio testimonio; y apretada de la conciencia, siempre se figura las cosas más graves.
 17:12	Porque el temor no es otra cosa sino el desamparo de los socorros que vienen de la razón.
 17:13	Y la esperanza de dentro, siendo menor, tiene por mayor la ignorancia de la causa que trae el tormento.
-17:14	Mas ellos, durmiendo el mismo sueño aquella noche verdaderamente intolerable, y que les vino de los rincones del infierno intolerable,
+17:14	Mas ellos, durmiendo el mismo sueño aquella noche verdaderamente impotente, y que les vino de los rincones del infierno impotente,
 17:15	Unas veces eran perseguidos de los prodigios de las fantasmas, y otras desfallecían por la flaqueza del alma: porque les sobrevino temor repentino y no esperado.
 17:16	Y así cualquiera que allí caía era guardado, encerrado en una cárcel sin hierros.
 17:17	Porque ora fuese labrador, ó pastor, ó obrero de los trabajos del desierto, siendo tomado de improviso, sufría la necesidad de que no se podía escapar: porque todos estaban atados con una misma cadena de tinieblas.
@@ -401,7 +401,7 @@
 18:12	Y todos juntamente tenían muertos sin número, muertos de una misma suerte de muerte; y los vivos no bastaban para enterrarlos: porque en un momento fué destruída la más preciosa generación de ellos.
 18:13	Porque los que no habían creído ninguna cosa á causa de los encantamientos, en la destrucción de los primogénitos confesaron que este pueblo era hijo de Dios.
 18:14	Porque cuando un sosegado silencio lo cubría todo, y la noche en su curso llegaba á la mitad de su camino,
-18:15	Tu palabra omnipotente descendió del cielo, de los tronos reales, como guerrero fiero, en medio de la tierra destinada á destrucción, trayendo por espada aguda tu mandamiento sin fingimiento,
+18:15	Tu palabra omnipotente saltó del cielo, de los tronos reales, como guerrero fiero, en medio de la tierra destinada á destrucción, trayendo por espada aguda tu mandamiento sin fingimiento,
 18:16	Y parándose, llenó todas las cosas de muerte; y tocaba el cielo, y estaba sobre la tierra.
 18:17	Entonces luego visiones de sueños los turbaron terriblemente, y les sobrevinieron temores no esperados.
 18:18	Y echado el uno aquí, y el otro allá, medio muerto, declaraba la causa por la cual moría.
@@ -428,7 +428,7 @@
 19:14	Porque aquéllos no recibieron á los desconocidos cuando vinieron; mas éstos hacían esclavos á los extranjeros que les habían hecho bien.
 19:15	Y no sólo esto, mas habrá visitación de ellos, porque recibían con aborrecimiento á los extraños:
 19:16	Mas éstos, habiendo recibido con fiestas á los que ya habían participado de sus mismos derechos, los afligieron con terribles trabajos.
-19:17	Por tanto fueron heridos también de ceguedad, como aquéllos á las puertas del justo, cuando cercados de anchas tinieblas, cada uno buscaba la entrada de sus puertas.
+19:17	Y fueron heridos también de ceguedad, como aquéllos á las puertas del justo, cuando cercados de anchas tinieblas, cada uno buscaba la entrada de sus puertas.
 19:18	Porque los elementos se mudaban entre sí, como en el salterio las notas mudan el nombre del ritmo, quedando siempre el mismo sonido; lo cual se puede conjeturar exactamente de la vista de las cosas que acontecieron.
 19:19	Porque las cosas de la tierra se volvían en cosas del agua, y las que nadan pasaban á la tierra.
 19:20	El fuego tenía en el agua su propia fuerza, y el agua se olvidaba de su virtud de apagar.

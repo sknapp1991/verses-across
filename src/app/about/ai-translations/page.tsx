@@ -138,14 +138,20 @@ export default function AiTranslationsPage() {
             written in tens of thousands (myriads, 28 places) was checked against the Greek.
           </li>
           <li>
-            <strong className="text-ink">Test the reviewers.</strong> For the Russian Deuterocanon only: the first two
-            reviews came back fast with few changes, so 77 errors were planted at random across all its parts and those two
-            parts were reviewed again by new reviewers. All 77 plants were caught.
+            <strong className="text-ink">Test the reviewers.</strong> For the Russian Deuterocanon (December 28): the first
+            two reviews came back fast with few changes, so 77 errors were planted at random across all its parts and those
+            two parts were reviewed again by new reviewers. All 77 plants were caught. In the December 29 second pass, about
+            40 errors were planted before each full check of the Spanish, French and German Deuterocanon, the Mencius, the
+            Popol Vuh and the Huainanzi; the table gives each result. The Huainanzi&rsquo;s reviewers caught 33 of 40, below
+            the 90% set beforehand.
           </li>
           <li>
-            <strong className="text-ink">A final random sample.</strong> For the Italian and Russian Deuterocanon only: after
-            all fixes, a new reviewer read 200 random verses against the Greek and found 0 errors. That puts the remaining
-            error rate at about 1.5% or less (95% confidence); it does not show there are none.
+            <strong className="text-ink">A final random sample.</strong> For the Italian and Russian Deuterocanon
+            (December 28): after all fixes, a new reviewer read 200 random verses against the Greek and found 0 errors. That
+            puts the remaining error rate at about 1.5% or less (95% confidence); it does not show there are none. In the
+            December 29 second pass: 200 random verses each for the Spanish, French and German Deuterocanon, the Mencius
+            and the Huainanzi, and all 160 paragraphs of the Popol Vuh (which passed on the third round); the table gives
+            each result.
           </li>
         </ul>
       </InfoSection>
@@ -155,7 +161,8 @@ export default function AiTranslationsPage() {
           <strong className="text-ink">Written brief:</strong> &ldquo;Yes&rdquo; means a brief or style guide was written
           before translating and its rules are on record; &ldquo;Thin&rdquo; means only a short policy is on record.{" "}
           <strong className="text-ink">Checked:</strong> &ldquo;Every verse&rdquo; means every verse was read again
-          against the source by a reviewer who had not translated it; &ldquo;Sample&rdquo; means only part was. Our
+          against the source by a reviewer who had not translated it; &ldquo;(plant bar missed)&rdquo; means the reviewers
+          caught fewer of the planted test errors than the 90% set beforehand; &ldquo;Sample&rdquo; means only part was. Our
           records name the translator as Claude; the work log adds which Claude model only for the Italian and Russian
           Deuterocanon (an Opus helper ran each) and the Huainanzi.
         </p>
@@ -218,7 +225,7 @@ export default function AiTranslationsPage() {
           <li>
             The 30 flags that a local model called mistranslations (from these and the hadith) were then judged by Claude:
             none was a real error. Two slightly loose renderings were noted: the Spanish of Sirach 25:4, and Bukhari 1:47
-            in the hadith.
+            in the hadith (since trimmed).
           </li>
           <li>
             Hadith: 23 of its 24 flags were verses whose chain of narrators is shortened. The version&rsquo;s note now says
@@ -229,6 +236,10 @@ export default function AiTranslationsPage() {
             rely on the full second pass described above.
           </li>
         </ul>
+        <p>
+          That comparison came before the December 29 checks. Those added a cross-family check by a local model of
+          another family (not Claude), with every flag ruled by a Claude reviewer; each row of the table says how it went.
+        </p>
         <p>
           The script is{" "}
           <a href={repoFile("scripts/audit/ai-translation-check.py")} {...ext}>

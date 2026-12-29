@@ -250,6 +250,8 @@ def write_en(n):
     dest = ROOT / "data" / "texts" / "popol-vuh-full" / "ai-popol" / "popol-vuh-full"
     dest.mkdir(parents=True, exist_ok=True)
     head = {"work": "popol-vuh-full", "version": "ai-popol", "book": "popol-vuh-full", "chapter": n, "title": chap[n - 1]["en"]}
+    if chap[n - 1].get("note_en"):  # a translator's note for the chapter (e.g. where Ximénez's word is a missionary's word)
+        head["note"] = chap[n - 1]["note_en"]
     lines = [json.dumps(head, ensure_ascii=False, separators=(",", ":"))[:-1] + ',"verses":[']
     lines.append(",\n".join(json.dumps({"v": str(k), "t": t}, ensure_ascii=False, separators=(",", ":")) for k, t in enumerate(verses, 1)))
     lines.append("]}")

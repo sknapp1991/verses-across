@@ -1,0 +1,1539 @@
+{
+ "schema": 2,
+ "version": "ai-meq",
+ "work": "meqabyan",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "1mq",
+   "chapter": 2,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "አንስተ ዕቢራተ",
+   "chosen": "…and the rich, and widows and orphans, and they…",
+   "earlier": "…and the rich, and pregnant women and orphans, and they…",
+   "alternatives": [],
+   "why": "The Ge'ez አንስተ ዕቢራተ means \"widows\" (ዕቤር), not \"pregnant women\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 3,
+   "verse": "26",
+   "verses": [
+    "26"
+   ],
+   "source": "ወ፭",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Ge'ez reads ወ፭, \"and five persons\". The bare \"and\" suggests that a number before it, such as a tens figure, was lost in printing or digitisation.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 4,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ወኢተክህሎ ያውዒ",
+   "chosen": "…to the wind; but he could not burn the…",
+   "earlier": "…to the wind; but the fire could not burn the…",
+   "alternatives": [],
+   "why": "The Ge'ez ወኢተክህሎ ያውዒ means it was not possible for him, the king, to burn. \"The fire\" is not in the Ge'ez.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 4,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ወመከረ ወኃጥአ ዘይገብር",
+   "chosen": "And he took counsel and found nothing [more] to do; and then he…",
+   "earlier": "And the sinner took counsel what he should do; and then he…",
+   "alternatives": [],
+   "why": "The Ge'ez ወመከረ ወኃጥአ ዘይገብር means he took counsel and failed to find what to do. The word ኃጥአ is a verb here, not ኃጥእ, \"sinner\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 4,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ሰፈ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "ኢይቀትሉ"
+   ],
+   "why": "The Ge'ez reads \"they [ሰፈ] kill\" with no \"not\". ሰፈ is probably a misprint for the negative (ኢይቀትሉ, \"they do not kill\"), which would match the series of negatives that follows.",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 4,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ሰፈ ይቀትሉ",
+   "chosen": "For they kill and do not…",
+   "earlier": "For they do not kill and do not…",
+   "alternatives": [],
+   "why": "The Ge'ez has ሰፈ ይቀትሉ with no \"not\" on \"kill\", so the text keeps it as written. A suggested correction is given in a note.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 4,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "አላ እለ ከማሁ አሰሐተ ብዙኃነ",
+   "chosen": "…who went astray, but he led astray many who were like him, until they stopped following…",
+   "earlier": "…who went astray, but those like him led many astray, until they stopped following…",
+   "alternatives": [],
+   "why": "In the Ge'ez አላ እለ ከማሁ አሰሐተ ብዙኃነ, the verb አሰሐተ is singular: \"he led astray many like him\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 5,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ረዓይት",
+   "chosen": "giant",
+   "earlier": "Ra'aytawi",
+   "alternatives": [],
+   "why": "The Ge'ez ረዓይት means \"giants\", as in Ethiopic Enoch and as also found in chapters 15 and 18. The text now says \"giant\" instead of treating it as a name.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 5,
+   "verse": "26",
+   "verses": [
+    "26"
+   ],
+   "source": "በከመ አፍቀርከ ወተአመንከ",
+   "chosen": "…the Lord your God, as you have loved [him] and been entrusted with all his…",
+   "earlier": "…the Lord your God, since you have been loved and entrusted with all his…",
+   "alternatives": [],
+   "why": "The Ge'ez በከመ አፍቀርከ ወተአመንከ means \"as you loved and were entrusted\". It does not say \"have been loved\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 6,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ሕዝቅኤል",
+   "chosen": "…David and Solomon and Ezekiel are, and all the good kings whose dwelling is bright, because they did the will of the Lord; and it is not a palace like those on earth, but a palace in heaven, exceedingly awe-inspiring, and its floor is…",
+   "earlier": "…David and Solomon and Hezekiah are, and all the good kings whose dwelling is bright, because they did the will of the Lord; and it is not a palace like those on earth, but a palace in heaven, exceedingly bright, and its floor is…",
+   "alternatives": [],
+   "why": "The Ge'ez has ሕዝቅኤል, Ezekiel (as in 8:11), not ሕዝቅያስ, Hezekiah. ፍሩህ ፈድፋደ means \"exceedingly awe-inspiring\", not \"bright\" (ብሩህ).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 6,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "ዘኢይዝዝ",
+   "chosen": "who does not command all",
+   "earlier": "who commands all",
+   "alternatives": [],
+   "why": "The Ge'ez has the negative ዘኢይዝዝ, and the text follows it: \"who does not command all\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 7,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "እንዘ ትዜከር",
+   "chosen": "…over all his people, while you remember the name of your God who created you and gave you [authority] to judge the people…",
+   "earlier": "…over all his people, so that you would remember the name of your God who created you and gave you the power to judge the people…",
+   "alternatives": [],
+   "why": "The Ge'ez እንዘ ትዜከር means \"while you remember\", not \"so that you would\". In \"gave you to judge\" (ወሀበከ ከመ ትኰንን) the noun for \"power\" is supplied, so it is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 7,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "ዕለት ኊልቈሙ",
+   "chosen": "…the day of their reckoning is near.\"",
+   "earlier": "…the day of their destruction is near.\"",
+   "alternatives": [],
+   "why": "The Ge'ez ዕለት ኊልቈሙ means \"the day of their number\", that is, their reckoning, not their destruction.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 9,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ወየሐልዩ ሎሙ",
+   "chosen": "…in their idols and sing to them and delight in…",
+   "earlier": "…in their idols and think of them and delight in…",
+   "alternatives": [],
+   "why": "The Ge'ez ወየሐልዩ ሎሙ, beside drum, lyre and harp, means they sing to them (ሐለየ, \"to sing\"), not that they think of them.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 10,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "he returned him to being",
+   "earlier": "he will return him to being",
+   "alternatives": [],
+   "why": "The earlier \"he will return him to being\" was an error. The text now reads \"he returned him to being\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 11,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ፍግዕ",
+   "chosen": "…Lord, but walked in self-indulgence and in the killing…",
+   "earlier": "…Lord, but walked in plunder and in the killing…",
+   "alternatives": [],
+   "why": "The Ge'ez ፍግዕ (from ተፈግዐ, \"delight\", as in 12:4) means pleasure or self-indulgence, not \"plunder\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 12,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "ወአምጽአት ስምየ",
+   "chosen": "And she brought [disgrace on] my name, which is…",
+   "earlier": "And she brought disgrace on my name, which is…",
+   "alternatives": [],
+   "why": "The Ge'ez ወአምጽአት ስምየ says \"she brought my name\". \"Disgrace\" is not in the Ge'ez, so it is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 12,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "በፍግዓሆሙ",
+   "chosen": "…be there in their self-indulgence; for they provoked me,…",
+   "earlier": "…be there in their plundering; for they provoked me,…",
+   "alternatives": [],
+   "why": "The Ge'ez በፍግዓሆሙ means \"in their pleasure\", or self-indulgence (ፍግዕ), not \"plundering\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 12,
+   "verse": "35",
+   "verses": [
+    "35"
+   ],
+   "source": "ኢትቤቀልኪ",
+   "chosen": "and I will not take vengeance on you",
+   "earlier": "and I will take vengeance on you",
+   "alternatives": [],
+   "why": "The Ge'ez has the negative ኢትቤቀልኪ, and the text follows it: \"I will not take vengeance on you\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 12,
+   "verse": "39",
+   "verses": [
+    "39"
+   ],
+   "source": "ምስሌኪ",
+   "chosen": "will be judged together with you, in the pasture",
+   "earlier": "will be judged together with them, in the pasture",
+   "alternatives": [],
+   "why": "The Ge'ez ምስሌኪ means \"with you\", so the text now reads that way.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 13,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ዘኵሎ ይመልክ",
+   "chosen": "who rules over all",
+   "earlier": "who rules all",
+   "alternatives": [],
+   "why": "The Ge'ez title ዘኵሎ ይመልክ is translated “who rules over all” in other places, such as 29:6, 30:7 and 32:1. The text now uses the same wording for this divine title.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-meq/applied.tsv"
+  },
+  {
+   "book": "1mq",
+   "chapter": 13,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ወኢትእዘዝዎ",
+   "chosen": "…whose hearts Sebelyanos has covered; and do not obey that proud one.",
+   "earlier": "…whose hearts Sebelyanos has covered, and they obeyed that proud one.",
+   "alternatives": [],
+   "why": "The Ge'ez ወኢትእዘዝዎ is negative, a command \"do not obey him\". An earlier draft had dropped the \"not\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 13,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "the Lord who rules over all.",
+   "earlier": "the Lord who rules all.",
+   "alternatives": [],
+   "why": "This is the same divine title as in 13:2, 24:5, 25:1 and 29:6. The text now says “the Lord who rules over all” to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-meq/applied.tsv"
+  },
+  {
+   "book": "1mq",
+   "chapter": 13,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Ge'ez numeral here reads ፬, \"four years\", for the manna. The biblical forty years (፵) is likely meant, but the verse keeps \"four\" as printed.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 14,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ጊጋዮሙ",
+   "chosen": "…the filth of the error of the children of Cain.",
+   "earlier": "…the filth of the giants, the children of Cain.",
+   "alternatives": [],
+   "why": "The Ge'ez ጊጋዮሙ (the same as ጌጋዮሙ) means \"their error\" or fault, not \"giants\" (ረዓይት).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 14,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Ge'ez reads ፬, \"four souls\", as the survivors of the flood. Genesis has eight (፰), which may be meant, but the verse keeps \"four\" as printed.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 15,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "ለረአታይ",
+   "chosen": "…prepared to fight the giant.",
+   "earlier": "…prepared to fight the Ra'aytawi.",
+   "alternatives": [],
+   "why": "The Ge'ez ለረአታይ / ረአይታዊ comes from ረዓይት, \"giants\", and means \"the giant\". It describes the king and is not a proper name.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 15,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ለረአይታዊ",
+   "chosen": "…and Mebkyus speared the giant and wounded him in…",
+   "earlier": "…and Mebkyus speared the Ra'aytawi and wounded him in…",
+   "alternatives": [],
+   "why": "The Ge'ez ለረአይታዊ means \"the giant\", from ረዓይት. It is not a proper name.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 15,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "ወለሊሆሙ ተሰብሩ",
+   "chosen": "…were smashed, and they themselves were broken.",
+   "earlier": "…were smashed, and they broke one another.",
+   "alternatives": [],
+   "why": "The Ge'ez ወለሊሆሙ ተሰብሩ means \"and they themselves were broken\", not \"they broke one another\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 16,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ቀነዮሙ",
+   "chosen": "made them his own",
+   "earlier": "",
+   "alternatives": [
+    "made them serve him"
+   ],
+   "why": "It was proposed to say “made them serve him”, since ቀነዮሙ can mean to subject or make serve. The verb ቀነየ covers both enslaving and taking possession, so “made them his own” does not misstate the Ge'ez and was kept as a choice of wording.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-meq/slant-findings.tsv"
+  },
+  {
+   "book": "1mq",
+   "chapter": 17,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ወአምዕዖ እኁ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "ወአፍቅሮ"
+   ],
+   "why": "The Ge'ez reads ወአምዕዖ እኁ, literally \"and angering a brother\", which cannot belong in this list of virtues. It is likely a corruption of a word like ወአፍቅሮ, \"loving\", so the verse renders it as [love of] a brother.",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 17,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ውእቱሰ ለእግዚአብሔር",
+   "chosen": "But [the way] of the Lord is humility and gentleness and love of a neighbor and [love of] a brother, and mutual…",
+   "earlier": "But the way of the Lord is humility and gentleness and love of a neighbor and of a brother, and mutual…",
+   "alternatives": [],
+   "why": "The Ge'ez ውእቱሰ ለእግዚአብሔር has no word for \"way\", so it is now in brackets as supplied. Before \"brother\" the Ge'ez has ወአምዕዖ, which is discussed in a note.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 18,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ረዓይት",
+   "chosen": "…the children of the giants, evil and proud, and…",
+   "earlier": "…the children of the watchers, evil and proud, and…",
+   "alternatives": [],
+   "why": "The Ge'ez ረዓይት means \"giants\", as in Ethiopic Enoch, not \"watchers\" (ትጉሃን). Their fathers are the angels of verse 3.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 18,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ገብኡ",
+   "chosen": "As for the first days of man, while [they were] […], they returned to […] and two years; for…",
+   "earlier": "The first days of man, when [...], they came to [...] and two years; for…",
+   "alternatives": [],
+   "why": "The gap for a lost numeral is now marked \"[…]\", as in the Ge'ez. ገብኡ means \"they returned\", and እንዘ means \"while\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 18,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "መንፈስየ",
+   "chosen": "My spirit",
+   "earlier": "",
+   "alternatives": [
+    "My Spirit"
+   ],
+   "why": "It was proposed to write “My Spirit” with a capital, as for the Lord's own Spirit. Ge'ez has no capital letters, this verse echoes Genesis 6:3, and the book already uses lower case for God's spirit or breath; capitals are used where the text says “the Spirit of the Lord”. So “My spirit” was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-meq/slant-findings.tsv"
+  },
+  {
+   "book": "1mq",
+   "chapter": 21,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "እለ ይትዓደዉ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Ge'ez reads እለ ይትዓደዉ, “who transgress”, with no “not”. The sense, which concerns the righteous fathers, suggests reading እለ ኢይትዓደዉ, “who did not transgress”.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 21,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "ይትዓደዉ እምትእዛዙ",
+   "chosen": "transgress his commandment and",
+   "earlier": "turn aside from his commandment and from",
+   "alternatives": [],
+   "why": "The Ge'ez ይትዓደዉ እምትእዛዙ means “transgress his commandment”, as translated in 21:19, 21:23 and 36:20-21. “Turn aside” softened the same verb where it speaks of the fathers, so the text now says “transgress”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-meq/applied.tsv"
+  },
+  {
+   "book": "1mq",
+   "chapter": 22,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ቀናዒ እግዚአብሔር አነ",
+   "chosen": "…word, for I am a jealous Lord, who takes vengeance on…",
+   "earlier": "…word, for I am the Lord, a jealous God, who takes vengeance on…",
+   "alternatives": [],
+   "why": "The Ge'ez ቀናዒ እግዚአብሔር አነ means \"I am a jealous Lord\". There is no word for \"God\", so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 24,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ዘኵሎ ይመልክ",
+   "chosen": "who rules over all",
+   "earlier": "who rules all",
+   "alternatives": [],
+   "why": "The Ge'ez title ዘኵሎ ይመልክ is translated “who rules over all” in other places, such as 29:6, 30:7 and 32:1. The text now uses the same wording for this divine title.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-meq/applied.tsv"
+  },
+  {
+   "book": "1mq",
+   "chapter": 24,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ዘገብረ ለክሙ",
+   "chosen": "…of the Lord who has done [this] for you,\" as his prophets…",
+   "earlier": "…of the Lord who made you,\" as his prophets…",
+   "alternatives": [],
+   "why": "The Ge'ez ዘገብረ ለክሙ means \"who did this for you\" (compare 24:4, \"all this I did for you\"), not \"who made you\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 24,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "ኢይኩኑ",
+   "chosen": "let kings not be arrogant; rather let them rescue the stranger and the oppressed.",
+   "earlier": "they will not be established kings, for they wrong",
+   "alternatives": [],
+   "why": "The Ge'ez ኢይኩኑ is a command form (\"let ... not\"), and ይባልህዎሙ means \"rescue\". The text was corrected to say that kings should not be arrogant but should rescue the stranger and the oppressed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 24,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ተሐየዮሙ",
+   "chosen": "disregards them",
+   "earlier": "repays them",
+   "alternatives": [],
+   "why": "The Ge'ez word is ተሐየዮሙ. The text now reads \"disregards them\" instead of \"repays them\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 25,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ዘኵሎ ይመልክ",
+   "chosen": "who rules over all",
+   "earlier": "who rules all",
+   "alternatives": [],
+   "why": "The Ge'ez title ዘኵሎ ይመልክ is translated “who rules over all” in other places, such as 29:6, 30:7 and 32:1. The text now uses the same wording for this divine title.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-meq/applied.tsv"
+  },
+  {
+   "book": "1mq",
+   "chapter": 25,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "ዘወሀቦሙ እግዚአብሔር ከመ የሀቡ",
+   "chosen": "…that the Lord gave them so that they would give to the stranger…",
+   "earlier": "…that the Lord gave them, but give to the stranger…",
+   "alternatives": [],
+   "why": "The Ge'ez ዘወሀቦሙ እግዚአብሔር ከመ የሀቡ means \"which the Lord gave them so that they would give\". There is no \"but\", and the purpose goes with \"gave\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 26,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ወዘያጸድቆ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Ge'ez reads ወዘያጸድቆ, \"and the one who justifies [the sinner]\", with no \"not\". The context suggests ወኢያጸድቆ, \"and he does not justify the sinner without repentance\".",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 26,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ወዘያጸድቆ ለኃጥዕ",
+   "chosen": "And the one who justifies the sinner without repentance, because of the evil deeds he has done — for the Lord is…",
+   "earlier": "Nor does he justify the sinner without repentance, because of the evil deeds he has done; for the Lord is…",
+   "alternatives": [],
+   "why": "The Ge'ez ወዘያጸድቆ ለኃጥዕ means \"and the one who justifies the sinner\", with no \"not\". \"Nor does he\" had added one; the suggested correction now goes in a note.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 27,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ለታህታይ ማይ",
+   "chosen": "…and he lifted the lower water above the sky.",
+   "earlier": "…and he lifted the upper water above the sky.",
+   "alternatives": [],
+   "why": "The Ge'ez ለታህታይ ማይ means \"the lower water\", the water below, not the upper water.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 27,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ሰማያት",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "ማያት"
+   ],
+   "why": "The Ge'ez has ሰማያት, \"heavens\". It is translated \"waters\" as a slip for ማያት, which the verse requires.",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 32,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "አዕረገ",
+   "chosen": "And I brought them up onto the heights of the…",
+   "earlier": "And I made them ride upon the heights of the…",
+   "alternatives": [],
+   "why": "The Ge'ez አዕረገ means \"brought up\" (as in the Ge'ez and Greek Deuteronomy 32:13). \"Made them ride\" brought in the sense of the Hebrew.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 36,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "",
+   "chosen": "And they too, as their father had done, did not transgress his commandment; the seed of Abraham,…",
+   "earlier": "And they too did not transgress his commandment, as their father had done; the seed of Abraham,…",
+   "alternatives": [],
+   "why": "The Ge'ez says they did not transgress, just as their father did not. The earlier word order read as if Abraham had transgressed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "1mq",
+   "chapter": 36,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "ወአዕረጎሙ",
+   "chosen": "…of the fields, and brought them up onto the heights of the…",
+   "earlier": "…of the fields, and made them ride upon the heights of the…",
+   "alternatives": [],
+   "why": "The Ge'ez ወአዕረጎሙ means \"and he brought them up\", not \"made them ride\", the same phrase as in 32:2.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ወውዑ",
+   "chosen": "…enemies of the Lord raised a cry against his holy city…",
+   "earlier": "…enemies of the Lord went out against his holy city…",
+   "alternatives": [],
+   "why": "The Ge'ez ወውዑ (from ወውዐ) means \"they cried out\" or shouted, not \"went out\" (ወፅኡ).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ተዓየኑ",
+   "chosen": "And they encamped in the lowlands of…",
+   "earlier": "And they gathered together in the lowlands of…",
+   "alternatives": [],
+   "why": "The Ge'ez ተዓየኑ means \"they encamped\", not \"gathered together\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 1,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ከመ ልገተ ዓቃቤ ቀምሕ",
+   "chosen": "…they made Jerusalem like the hut of a keeper of fruit, and he…",
+   "earlier": "…they made Jerusalem like a watchman's hut in a garden of fruit, and he…",
+   "alternatives": [],
+   "why": "The Ge'ez ከመ ልገተ ዓቃቤ ቀምሕ means \"like the hut of a fruit-keeper\". \"Garden\" is not in the Ge'ez.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 2,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ዘኢትቤቀለከ",
+   "chosen": "…with a shaft of iron,' that I will not take vengeance on you? says the Lord, the Holy One of Israel. No, I will bring an…",
+   "earlier": "…with a shaft of iron'? I will surely take vengeance on you, says the Lord, the Holy One of Israel; I will bring an…",
+   "alternatives": [],
+   "why": "The Ge'ez ዘኢትቤቀለከ is negative (\"that I will not take vengeance on you\") and is followed by አላ, \"but\" or \"rather\". An earlier draft had turned it into \"I will surely take vengeance\" and dropped አላ.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ወተኃጥእ ዘይረድአከ",
+   "chosen": "…heart, and you will lack one to help you and will not find [one], for you have stirred…",
+   "earlier": "…heart, and you will look for one to help you and will not find one, for you have stirred…",
+   "alternatives": [],
+   "why": "The Ge'ez ወተኃጥእ ዘይረድአከ means \"you will lack one who helps you\", not that you will look for one.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 3,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "እምዕዓተኒ",
+   "chosen": "For it had angered me with…",
+   "earlier": "For they had angered me with…",
+   "alternatives": [],
+   "why": "The Ge'ez እምዕዓተኒ is singular, \"it had angered me\", meaning the city and matching \"its\". It is not \"they\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 3,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ዘአግዘፍከ",
+   "chosen": "…was not for your sake that you stiffened your neck and said, \"I trampled the city…",
+   "earlier": "…was not for your sake, that you should stiffen your neck and say, \"I trampled the city…",
+   "alternatives": [],
+   "why": "The Ge'ez ዘአግዘፍከ ... ወትቤ states what he did, \"you stiffened ... and said\". It does not express a purpose, \"that you should\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 3,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ስቡሐኒሆሙ",
+   "chosen": "…and their sacrifices: of their fatlings, of the calves…",
+   "earlier": "…and their sacrifices: of his fatlings, of the calves…",
+   "alternatives": [],
+   "why": "The Ge'ez ስቡሐኒሆሙ means \"their fatlings\", not \"his\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 4,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "ወይኔጽሩ",
+   "chosen": "…walked in a straight way; and they looked to [his] justice and did his will, and they held the…",
+   "earlier": "…walked in a straight way, and looked to justice and did his will; and they held the…",
+   "alternatives": [],
+   "why": "The Ge'ez ወይኔጽሩ ... ወይገብሩ is plural: it was the people who looked to justice and did his will, not the ruler.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 5,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "በተፅናሶሙ",
+   "chosen": "in their need",
+   "earlier": "consoling them",
+   "alternatives": [],
+   "why": "The Ge'ez word here is በተፅናሶሙ. The text now reads \"in their need\" instead of \"consoling them\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 5,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ወኢይበልዑ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Ge'ez has ወኢይበልዑ, \"they do not eat\". The list of Chaldean impurities and verse 10 may suggest \"they eat\".",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 5,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ወኢይበልዑ",
+   "chosen": "And they do not eat all carrion",
+   "earlier": "And they eat all carrion",
+   "alternatives": [],
+   "why": "The Ge'ez has ወኢይበልዑ, \"and they do not eat\", so the text says that. The context may suggest \"they eat\", which is mentioned in a note.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 7,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ኃለፉ",
+   "chosen": "And having said this, they went away and vanished from him.",
+   "earlier": "And having said this, they passed away and vanished from him.",
+   "alternatives": [],
+   "why": "The Ge'ez ኃለፉ here means they departed or passed on. \"Passed away\" reads as \"died\" in modern English, which would mislead.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 9,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "",
+   "chosen": "…not. And if you make your way good on the earth, the Lord will make your ways good, and all that you put your hand to he will make good and bless for you, and all your adversaries and your enemies he will subdue for you.",
+   "earlier": "…not. And if you had made your way good on the earth, the Lord would have made your ways good, and all that you put your hand to he would have made good and blessed for you, and all your adversaries and your enemies he would have subdued for you.",
+   "alternatives": [],
+   "why": "The Ge'ez (wa-'emmasa with its verb forms) states a real condition, \"if you make your way good\", parallel to \"if you refuse\" in verse 11. It is not about something that might have been.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 9,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "",
+   "chosen": "And you will rejoice in your going out and in your coming in, in the fruit of your womb, in your storehouses and in your flocks; and wherever you point with your fingers and whatever you think in your heart, everything will obey you, for it has been granted to you…",
+   "earlier": "And you would have rejoiced in your going out and in your coming in, in the fruit of your womb, in your storehouses and in your flocks; and wherever you pointed with your fingers and whatever you thought in your heart, everything would have obeyed you, for it would have been granted to you…",
+   "alternatives": [],
+   "why": "These Ge'ez verbs continue the real condition of verse 9, and tabawḥa means \"it has been granted\". The Ge'ez does not speak of what \"would have\" happened.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 10,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "",
+   "chosen": "…For when the Lord wills to be angry with his people,…",
+   "earlier": "…For when the Lord is angry with his people,…",
+   "alternatives": [],
+   "why": "The Ge'ez soba faqada egzi'abḥer tamʿa means \"when the Lord wills to be angry\". The word faqada, \"wills\", had been dropped.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 10,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "And for this reason, when the Lord had been…",
+   "earlier": "And for this reason, though the Lord had been…",
+   "alternatives": [],
+   "why": "The Ge'ez soba means \"when\". \"Though\" added a contrast that the Ge'ez does not have.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 10,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "",
+   "chosen": "…and your name good, [be] like the good kings…",
+   "earlier": "…and your name good, be like the good kings…",
+   "alternatives": [],
+   "why": "The Ge'ez has no verb here, only \"as the good kings\" (ba-kama 'ella), so the supplied \"be\" is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 11,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ወኢትትሐይ",
+   "chosen": "and do not disregard them",
+   "earlier": "and be patient",
+   "alternatives": [],
+   "why": "The Ge'ez ወኢትትሐይ is negative, and the text keeps the \"not\": \"and do not disregard them\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 11,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "…and made him like the Lord among them, for he…",
+   "earlier": "…and made him like a god among them, for he…",
+   "alternatives": [],
+   "why": "The Ge'ez astamāsalo kama egzi'abḥer is \"like the Lord\", the wording used for this elsewhere in the translation, not \"like a god\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 12,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "…and did not do [my] will, but only the…",
+   "earlier": "…and did not do my will, but only the…",
+   "alternatives": [],
+   "why": "The Ge'ez has only faqada, \"will\", with no \"my\", so the supplied word is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 12,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "…and I will not neglect you on the day…",
+   "earlier": "…and I will not hold back from you on the day…",
+   "alternatives": [],
+   "why": "The Ge'ez 'i-yetḥēyayakkemu means \"I will not neglect you\" (tahayaya, \"neglect, forsake\"), not \"hold back from you\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 14,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "…the dead.\" And they have no resurrection of the…",
+   "earlier": "…the dead.\" And they hold no resurrection of the…",
+   "alternatives": [],
+   "why": "The Ge'ez wa-'albomu tenśā'ē mutān means \"they have no resurrection of the dead\". \"Hold\" had turned it into a statement about what they believe.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 14,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "",
+   "chosen": "…blind Jew, do you think [it] too great for the Lord, who brought…",
+   "earlier": "…blind Jew, do you exalt yourself against the Lord, who brought…",
+   "alternatives": [],
+   "why": "The Ge'ez tāstaʿabbeyennu means \"do you think it too great for the Lord\", matching the next question, \"is it too hard for him\". \"Exalt yourself\" would be a different form, taʿabaya.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 14,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "",
+   "chosen": "And you will know that you will…",
+   "earlier": "And know that you will…",
+   "alternatives": [],
+   "why": "The Ge'ez wa-taʾamra is a slip for wa-tāʾammer, \"and you will know\", continuing \"you will see\" in verse 35. A command would be aʾmer.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 17,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ዘያሠቅያ ወያረውያ ለምድር",
+   "chosen": "…water is what waters and soaks the earth.",
+   "earlier": "…water is what waters it and soaks the earth.",
+   "alternatives": [],
+   "why": "In the Ge'ez ዘያሠቅያ ወያረውያ ለምድር, both verbs act on the earth. The wheat (\"it\") is not what is watered.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 18,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "የዓብዱ",
+   "chosen": "…of this their companions act foolishly, for there is no…",
+   "earlier": "…of this their companions go astray, for there is no…",
+   "alternatives": [],
+   "why": "The Ge'ez የዓብዱ (from ዐብደ) means they become mad or act foolishly, not \"go astray\" (compare ዓብዳን, \"fools\", in 21:7).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "2mq",
+   "chapter": 21,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "እንዘ ኢይመስሉ ዘኢይመውቱ",
+   "chosen": "…neighbors may not boast, though they are not like those who do not die, because they…",
+   "earlier": "…neighbors may not boast, while they think of themselves as people who will not die, because they…",
+   "alternatives": [],
+   "why": "The Ge'ez እንዘ ኢይመስሉ ዘኢይመውቱ means \"while they are not like those who do not die\". The \"not\" had been dropped, and \"think of themselves\" is not in the text.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 1,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ወኢሬኢ ቀላያተ",
+   "chosen": "…the heights, and I do not see the deeps, and I…",
+   "earlier": "…the heights, and I look upon the deeps, and I…",
+   "alternatives": [],
+   "why": "The Ge'ez ወኢሬኢ ቀላያተ is negative, \"and I do not see the deeps\", so the text keeps the \"not\". A suggested correction is given in a note.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ዘይከልዓኒ",
+   "chosen": "…no one who can withhold [them] from me, from my hand; for I do not prevail over those who live on…",
+   "earlier": "…no one who can keep them from my hand, for I give no rest to those who live on…",
+   "alternatives": [],
+   "why": "The Ge'ez ዘይከልዓኒ means \"who withholds from me\", and ኢትኄየሎሙ means \"I do not prevail over them\", not \"I give no rest\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "እትማልዖሙ ውስተ ኃጕል",
+   "chosen": "And I too will drag all his children who walk in my commandment into destruction; and I…",
+   "earlier": "And I too will draw all his children who walk in my commandment down with me into destruction; and I…",
+   "alternatives": [],
+   "why": "The Ge'ez has no \"with me\" (ምስሌየ) in the first clause, so those added words were removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 1,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ወኢስሕቱ ብየ ዘከመ አስሐትክዎሙ",
+   "chosen": "…I led them astray, and were not led astray by me as I led them astray, let them belong to…",
+   "earlier": "…I led them astray, let them belong to…",
+   "alternatives": [],
+   "why": "The Ge'ez repeats ወኢስሕቱ ብየ ዘከመ አስሐትክዎሙ twice, and the English follows it.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 1,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ይኩኑከ",
+   "chosen": "…do not want my works, let them be yours, according to…",
+   "earlier": "…do not want my works will be yours, according to…",
+   "alternatives": [],
+   "why": "The Ge'ez ይኩኑከ is a wish or command, \"let them be yours\", not a future \"will be\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 2,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ስዕንከ",
+   "chosen": "…whom you could not [lead astray], like my servant Job,…",
+   "earlier": "…whom you could not lead astray, like my servant Job,…",
+   "alternatives": [],
+   "why": "The first clause has only ስዕንከ, \"you were unable\". \"Lead astray\" is supplied there, so it is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 2,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ወሶበ",
+   "chosen": "And when you, a spiritual being, grew proud in your words against God, who created you from a flame of fire and wind,",
+   "earlier": "For you, a spiritual being, grew proud in your words against God, who created you from a flame of fire and wind.",
+   "alternatives": [],
+   "why": "The Ge'ez opens with ወሶበ, \"and when\", not \"for\", and the clause leads into verse 11.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 2,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ወአዳምኒ ምስለ ደቂቁ",
+   "chosen": "And [he created] Adam too, with his children, to praise the name…",
+   "earlier": "And he created Adam with his children to praise the name…",
+   "alternatives": [],
+   "why": "The Ge'ez ወአዳምኒ ምስለ ደቂቁ has no verb, so the supplied \"he created\" is now in brackets. The ending -ኒ means \"too\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 4,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "ከመ ይምላዕ ውስተ ንትጋ ዚአከ ስብሐቲሁ",
+   "chosen": "…his hands, so that his praise might be made full in your lack; and the praise of…",
+   "earlier": "…his hands, so that he might fill up, in your place, the vigil of his praise; and the praise of…",
+   "alternatives": [],
+   "why": "In ከመ ይምላዕ ውስተ ንትጋ ዚአከ ስብሐቲሁ, the subject is \"his praise\", and ንትጋ means lack or deficiency (compare ኢይንትግ in verse 8), not \"vigil\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 4,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ኢአንተ ወኢአለ ከማከ ህልው ውስተ ሕሊና እግዚአብሔር ወአዳም ገብሩ",
+   "chosen": "…nor those like you [existed]; [you were] present in the mind of the Lord, and Adam his servant.",
+   "earlier": "…nor those like you existed; but you were in the mind of the Lord, and so was Adam his servant.",
+   "alternatives": [],
+   "why": "The Ge'ez here has no full verbs and no \"but\". The supplied words are now in brackets, and the smoothing \"so was\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 4,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "ዘይዔብስ ወይትጋነይ",
+   "chosen": "…for whoever sins and humbles himself makes his pride worse…",
+   "earlier": "…for whoever sins and is proud makes his pride worse…",
+   "alternatives": [],
+   "why": "The Ge'ez has ዘይዔብስ ወይትጋነይ, \"sins and humbles himself\", in the first clause too. The text translates it as printed, with a suggested correction in a note.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 5,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "ፈታዕብዩ",
+   "chosen": "…if your riches increase, [do not] lift up your heart;…",
+   "earlier": "…if your riches increase, do not lift up your heart;…",
+   "alternatives": [],
+   "why": "The printed ፈታዕብዩ has no \"not\". \"Do not\" rests on reading it as ኢታዕብዩ, so it is put in brackets and noted.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 6,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ያስተፌሥሖሙ",
+   "chosen": "…of the angels, for it makes them rejoice greatly because…",
+   "earlier": "…of the angels, for they make them rejoice greatly because…",
+   "alternatives": [],
+   "why": "The Ge'ez ያስተፌሥሖሙ is singular, \"it makes them rejoice\", not plural.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 9,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "በዘይትአኰቱ",
+   "chosen": "…from iniquity and sin, by which they would be praised before the Lord and…",
+   "earlier": "…from iniquity and sin, for which they would give thanks before the Lord and…",
+   "alternatives": [],
+   "why": "The Ge'ez በዘይትአኰቱ is passive, \"by which they would be praised\", not \"give thanks\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 9,
+   "verse": "34",
+   "verses": [
+    "34"
+   ],
+   "source": "አብያት",
+   "chosen": "…darkness. And when the houses are opened, the bodies…",
+   "earlier": "…darkness. And when the tombs are opened, the bodies…",
+   "alternatives": [],
+   "why": "The Ge'ez አብያት means \"houses\", picking up the \"houses of light\" in verse 33. \"Tombs\" was an added interpretation.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "3mq",
+   "chapter": 10,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "",
+   "chosen": "Before you arrive there, hurry to do repentance here",
+   "earlier": "Before it comes upon you, hurry to repent here",
+   "alternatives": [],
+   "why": "The earlier \"Before it comes upon you, hurry to repent here\" was an error. The text now reads \"Before you arrive there, hurry to do repentance here\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  }
+ ]
+}

@@ -84,3 +84,177 @@ Wisdom 18:1 (the Greek has οὖν where other editions have οὐ; the Spanish 
 Gezer; some suggest Jazer"); Sirach 50:3 needs none, as the Spanish keeps the Greek's "fué menoscabado". Place names
 follow the RVR 1909's own form where it has the place: Βαιθσούρα is now "Beth-sur" (the RVR's form for Beth-zur), 15
 places that had "Betsura".
+
+## Second pass, Dec 29: every remaining verse, planted errors, a non-Claude check, a slant check, a final sample
+
+Run with the new pipeline (`npx tsx scripts/translate/run.mts rvr1909-ai-deut`; how it works: the ai-translation-standard
+skill, "How to run it"). The pass bar was frozen in this record (below) before any check ran.
+
+- **Full check.** The first pass read whole chapters, 665 verses by its chapter list (the table above totals 791
+  because reviewer S3 also checked names across the Maccabees files; those verses were not read in full). This pass
+  read every other verse, **3,417** (665 + 3,417 = 4,082), against the Greek: 10 fresh Claude reviewers (Sonnet), about 340 verses each.
+- **Planted errors.** Before the review, a script hid **40 errors** in the copy the reviewers read (12 dropped
+  negations, 8 changed numbers, 8 swapped names, 8 left-out clauses, 4 person swaps); the answer key was kept outside
+  the repo. **39 of 40 were caught** (the miss: a left-out clause at Wisdom 14:1). That is above the frozen bar of 90%.
+  Planted errors are easier to see than real ones, so this shows the reviewers read every verse, not that they catch
+  every subtle slip.
+- **Rulings.** The reviewers proposed 61 real changes; a second reviewer (Opus) ruled on each against the Greek: **50
+  applied, 11 not** (fair renderings, a recorded decision at Sirach 51:19, and Sirach 43:9 and Baruch 4:1, where the
+  current text was right).
+- **Real errors fixed in the full check: 50** (about 1.5% of the 3,417): 27 meaning (most often a tense or mood, e.g. a
+  Greek future made a "let us", Sirach 2:18; a present made a future; "hacer justicia" for δικαιῶσαι), 9 person, 8
+  addition (a "porque / por tanto / pues" for a plain καί or δέ), 3 grammar, 2 omission, 1 number (Judith 16:4,
+  "millares" for myriads). No real lost negation turned up: every dropped "no" the reviewers fixed was a plant. Where
+  the Greek on disk reads differently from other editions, this version now follows it as the Italian and Russian do
+  (Sirach 10:9 "eché", 46:5 "los oyó", 1 Maccabees 6:38 "en las quebradas").
+- **Cross-family check (not Claude).** Every verse (4,082) was translated back into English by a local
+  **translategemma:12b** model (Google's Gemma family) without seeing the Greek; a script compared each with Brenton's
+  English and flagged 355 verses (204 for a different count of negatives, 84 for low meaning similarity by bge-m3, 67
+  for numbers). Claude reviewers ruled on every flag against the Greek: 349 false alarms, 6 real slips, 4 of them new
+  (Wisdom 6:8, 10:5, Sirach 29:19, Baruch 3:23) and fixed; the other 2 had already been fixed in the full check.
+- **Found later, by the French and German checks.** The Greek on disk has φάραγγα, "ravine", at 1 Maccabees 10:82,
+  an evident slip for φάλαγγα, "phalanx"; this version's "escuadrón" follows the sense, and a chapter note now says
+  so (all five languages carry it). At 6:38 the same word, φάραγξιν, is rendered as written ("quebradas").
+- **Slant check.** One reviewer (Opus) read 260 disputed or doctrine-sensitive verses (the almsgiving and
+  prayer-for-the-dead verses, Wisdom 2, Sirach 24, Baruch 3:37, 2 Maccabees 7 and 12, divine names) for theological,
+  political or cultural tilt: **one change**, Sirach 42:2 "justificar al impío" (δικαιῶσαι, as Sirach 10:29), where
+  "hacer justicia" had smoothed a disputed line. Divine names are consistent: κύριος "el Señor", θεός "Dios", ὕψιστος
+  "el Altísimo", παντοκράτωρ "Todopoderoso".
+- **Final sample.** A new reviewer read a random **200** verses of the corrected text: **1 error** (Wisdom 8:21,
+  "continente", which follows the Vulgate, for "alcanzarla"), fixed. Within the frozen bar (at most 2). One error in
+  200 puts the remaining rate at roughly 2.5% or less (95% confidence); it does not show there are none.
+
+Every change, with its reason, is in `docs/translation-logs/rvr1909-ai-deut/` and in the table the pipeline writes
+below; the verses where a real choice was made carry a translator's note (`data/translation-notes/rvr1909-ai-deut.json`).
+
+<!-- translate:bar rvr1909-ai-deut -->
+### Second pass (Dec 29): the frozen pass bar
+
+Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.
+<!-- /translate:bar rvr1909-ai-deut -->
+
+<!-- translate:report rvr1909-ai-deut -->
+### Second pass (Dec 29): results (written by scripts/translate/run.mts)
+
+```json
+{
+ "version": "rvr1909-ai-deut",
+ "updated": "2026-12-29",
+ "brief": "not kept",
+ "verses": 4082,
+ "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
+ "priorChecked": 665,
+ "fullCheck": {
+  "verses": 3417,
+  "batches": 10,
+  "plants": 40,
+  "caught": 39,
+  "caughtByKind": {
+   "name": "8/8",
+   "omission": "7/8",
+   "negation": "12/12",
+   "person": "4/4",
+   "number": "8/8"
+  },
+  "fixes": {
+   "person": 9,
+   "meaning": 27,
+   "addition": 8,
+   "number": 1,
+   "omission": 2,
+   "grammar": 3
+  }
+ },
+ "xfam": {
+  "model": "translategemma:12b",
+  "mode": "bt",
+  "verses": 4082,
+  "flags": 355,
+  "falseAlarms": 349,
+  "fixes": {
+   "meaning": 2,
+   "addition": 1,
+   "grammar": 1
+  },
+  "status": "done"
+ },
+ "slant": {
+  "verses": 260,
+  "findings": 1,
+  "fixes": {
+   "slant": 1
+  }
+ },
+ "final": {
+  "n": 200,
+  "errors": 1,
+  "pass": true,
+  "fixes": {
+   "meaning": 1,
+   "grammar": 1
+  }
+ },
+ "rounds": []
+}
+```
+
+| Stage | Verse | Kind | Old | New | Reason |
+|---|---|---|---|---|---|
+| check | tob 2:10 | person | hasta que se fué á Elimaida | hasta que me fuí á Elimaida | GRC ἕως οὗ ἐπορεύθην = until I went (1st person) |
+| check | tob 10:2 | meaning | han sido detenidos | ha sido avergonzado | GRC κατῄσχυνται = are put to shame/disappointed, not detained |
+| check | tob 11:17 | person | delante de ellos | delante de él | GRC ἐνώπιον αὐτοῦ (singular) |
+| check | tob 11:17 | person | misericordia de él | misericordia de ellos | GRC ἠλέησεν αὐτοὺς ὁ Θεός (them) |
+| check | tob 14:4 | meaning | habló Jonás profeta de Nínive | habló el profeta Jonás acerca de Nínive | GRC Ἰωνὰς ὁ προφήτης περὶ Νινευὴ = Jonah spoke about Nineveh; not 'prophet of Nineveh' |
+| check | jdt 5:24 | meaning | Por tanto subamos | Por tanto subiremos | GRC ἀναβησόμεθα is future, not exhortation |
+| check | jdt 7:16 | person | y mandó que se hiciese | y mandaron que se hiciese | GRC συνέταξαν ποιεῖν (plural) |
+| check | jdt 10:9 | person | como ella había dicho | como habían hablado | GRC καθότι ἐλάλησαν (plural) |
+| check | jdt 12:9 | meaning | le traían su comida | tomaba su comida | Greek "προσηνέγκατο τὴν τροφὴν αὐτῆς" (middle, sg.) = she took her food, not that it was brought to her |
+| check | jdt 12:16 | addition | porque desde el día | y desde el día | Greek "καὶ ἐτήρει καιρὸν": plain "and", no "because" |
+| check | jdt 15:10 | meaning | y Dios se ha complacido en ellas | y complázcase Dios en ellas | Greek "καὶ εὐδοκήσαι" is an optative wish (may God be pleased), not a past statement |
+| check | jdt 16:4 | number | con los millares de su ejército | con los diez millares de su ejército | Greek "ἐν μυριάσι" = tens of thousands, not thousands |
+| check | wis 1:5 | meaning | será ahuyentado | será redargüido | Greek "ἐλεγχθήσεται" = will be reproved/convicted, not driven away |
+| check | wis 1:16 | meaning | con las palabras la llamaron | con las palabras llamaron á la muerte | Greek "αὐτόν" is death (θάνατος); after 1:15 "la" reads as justice |
+| check | wis 5:22 | meaning | Y de la ira, como de una ballesta, serán lanzados granizos llenos | Y como de una ballesta serán lanzados granizos llenos de ira | Greek "ἐκ πετροβόλου θυμοῦ πλήρεις ... χάλαζαι": hailstones full of wrath from a stone-thrower; "granizos llenos" is garbled |
+| check | wis 9:1 | omission | y Señor de misericordia | y Señor de tu misericordia | Greek "Κύριε τοῦ ἐλέους σου": "tu" left out |
+| check | wis 9:17 | grammar | si tú no dieres sabiduría, y enviares | si tú no diste sabiduría, y enviaste | Greek aorists "ἔδωκας ... ἔπεμψας" after "ἔγνω"; future subjunctive does not agree with "conoció" |
+| check | wis 11:6 | addition | Porque en lugar de la fuente | En lugar de la fuente | Greek "Ἀντὶ μὲν": no "because" |
+| check | wis 11:6 | meaning | turbada con sangre corrompida | turbados con sangre corrompida | Greek "ταραχθέντες" (masc. pl.) refers to the people troubled, not to the fountain |
+| check | wis 15:9 | meaning | compite con los plateros y | compite con los que labran el oro y | Greek χρυσουργοῖς = goldsmiths (ἀργυροχόοις, silver-casters, is already the next phrase) |
+| check | wis 17:14 | meaning | verdaderamente intolerable | verdaderamente impotente | Greek τὴν ἀδύνατον ὄντως νύκτα = the night that was truly powerless; ἀδύνατος does not mean intolerable |
+| check | wis 17:14 | meaning | del infierno intolerable | del infierno impotente | Greek ἐξ ἀδυνάτου ᾅδου μυχῶν = from the recesses of powerless Hades |
+| check | wis 18:15 | meaning | descendió del cielo | saltó del cielo | Greek ἥλατο = leapt |
+| check | wis 19:17 | addition | Por tanto fueron heridos | Y fueron heridos | Greek Ἐπλήγησαν δὲ καὶ: no "therefore" |
+| check | sir-1 2:18 | meaning | Caigamos | Caeremos | Greek Ἐμπεσούμεθα is future (we will fall), not an exhortation |
+| check | sir-1 4:16 | person | tus generaciones | sus generaciones | Greek αἱ γενεαὶ αὐτοῦ (his generations) |
+| check | sir-1 11:28 | addition | porque en sus hijos | y en sus hijos | Greek "καὶ ἐν τέκνοις" is a plain "and", not "because" |
+| check | sir-2 16:25 | meaning | Declararé la doctrina con peso, y anunciaré | Declaro la doctrina con peso, y anuncio | tense: Greek presents "Ἐκφαίνω ... ἀπαγγέλλω", not futures |
+| check | sir-2 16:27 | meaning | no tienen hambre, ni se fatigan, ni cesan | no tuvieron hambre, ni se fatigaron, ni cesaron | tense: Greek aorists "οὔτε ἐπείνασαν, οὔτε ἐκοπίασαν, καὶ οὐκ ἐξέλιπον" |
+| check | sir-1 8:19 | meaning | porque no te lo agradecerá | y no te devuelva él favor | Greek "καὶ μὴ ἀναφερέτω σοι χάριν": plain "and" + third-person imperative, not "because" + future |
+| check | sir-1 10:9 | person | echa fuera sus entrañas | eché fuera sus entrañas | Greek on disk "ἔῤῥιψα τὰ ἐνδόσθια αὐτοῦ" is first person aorist ("I cast out his entrails") |
+| check | sir-2 20:7 | meaning | pasará el tiempo | traspasará el tiempo | Greek "ὑπερβήσεται καιρόν" = will overstep the right moment; "pasará el tiempo" reads as "will spend time" |
+| check | sir-2 20:15 | meaning | hoy presta, | hoy prestará, | tense: Greek future "σήμερον δανειεῖ" |
+| check | sir-2 23:14 | meaning | cuando te sentares entre los grandes | porque te sientas entre los grandes | Greek 'ἀναμέσον γὰρ μεγιστάνων συνεδρεύεις' = for thou sittest among great men |
+| check | sir-3 32:20 | omission | tiempo de la aflicción | tiempo de su aflicción | Greek 'ἐν καιρῷ θλίψεως αὐτοῦ' (his affliction) |
+| check | sir-2 24:28 | meaning | el postrero no la escudriñará | el postrero no la escudriñó | tense: Greek aorist 'οὐκ ἐξιχνίασεν', not future |
+| check | sir-3 36:16 | meaning | y heredé con ellos como | y los heredé como | Greek 'κατεκληρονόμησα αὐτοὺς' = I received them as inheritance; there is no 'with' |
+| check | sir-4 43:8 | grammar | según su nombre, la cual | según el nombre de ella, la cual | "la cual" has no antecedent after "El mes"; Greek "κατὰ τὸ ὄνομα αὐτῆς ... αὐξανομένη" (her, the moon) |
+| check | sir-4 43:25 | addition | Porque allí hay | Y allí hay | Greek "Καὶ ἐκεῖ" (and there), no "because" |
+| check | sir-4 45:21 | meaning | Porque comen | Porque comerán | tense: Greek future "φάγονται" |
+| check | sir-4 46:5 | person | el gran Señor le oyó | el gran Señor los oyó | Greek on disk "ἐπήκουσεν αὐτῶν" (heard them), plural |
+| check | sir-4 51:1 | meaning | alabaré tu nombre | alabo tu nombre | tense: Greek present "ἐξομολογοῦμαι τῷ ὀνόματί σου" |
+| check | 1ma-1 3:30 | addition | porque había sobrepujado | y había sobrepujado | Greek "καὶ ἐπερίσσευσεν": plain "and", no "because" |
+| check | 1ma-2 6:38 | meaning | entre los escuadrones | en las quebradas | Greek ἐν ταῖς φάραγξιν = in the ravines; 'escuadrones' follows a reading φάλαγξιν (Brenton's English) not the Greek on disk |
+| check | 1ma-2 6:56 | grammar | Había vuelto | había vuelto | continues the sentence of 6:55 ('oyó Lisias que Filipo ... reinase,'); no capital mid-sentence |
+| check | 1ma-2 7:42 | person | que habló mal | que hablaron mal | Greek κακῶς ἐλάλησαν (plural, they spoke evil) |
+| check | 2ma-1 3:11 | meaning | y que no era como el impío Simón lo había calumniado | y que la cosa no era como el impío Simón calumniosamente había dicho | Greek "οὐχ ὥσπερ ἦν διαβάλλων ὁ δυσσεβὴς Σίμων": the matter was not as Simon had slanderously reported; the TR says Hircanus was not as Simon had slandered him |
+| check | 2ma-1 4:27 | meaning | no daba orden ninguna | no pagaba cosa con regularidad | Greek 'οὐδὲν εὐτάκτει' = he paid none of it regularly; 'no daba orden' reads as 'gave no order' |
+| check | 2ma-2 9:5 | addition | porque luego que | y luego que | Greek 'ἄρτι δὲ αὐτοῦ καταλήξαντος' has plain δέ, no 'because' |
+| check | 2ma-2 14:25 | addition | gozaba de la vida como los demás | participó de la vida común | Greek 'ἐκοινώνησε βίου' = shared in life; 'como los demás' is not there |
+| slant | sir-4 42:2 | slant | del juicio para hacer justicia al impío | del juicio para justificar al impío | Greek "περὶ κρίματος δικαιῶσαι τὸν ἀσεβῆ" = to justify (acquit) the ungodly; the same verb is "justificar" elsewhere in this Sirach (10:29 δικαιώσει, "justificará"; the Spanish has "justificar" in 1:22, 9:12, 13:22, 18:2, 18:22, 23:11, 26:29, 34:5 too) and RVR has "justificar al impío" (Exod 23:7, Isa 5:23, Rom 4:5); "hacer justicia al impío" softens the Greek to an easier sense, an interpretation that belongs in a note |
+| final | wis 8:21 | meaning | ser continente, si Dios no me lo diese | alcanzarla, si Dios no me la diese | Greek ἐγκρατὴς ἔσομαι here = get possession of her (Wisdom, 8:17-20), "unless God gave" her; "continente" (chaste) follows the Vulgate, not the Greek in context |
+| xfam | wis 6:8 | meaning | más fuerte inquisición | rigurosa inquisición | Greek ἰσχυρὰ ἔρευνα = a strict inquiry; there is no comparative ("más" follows the Vulgate fortior) |
+| xfam | wis 10:5 | meaning | conoció al justo | halló al justo | Greek εὗρε τὸν δίκαιον = found the righteous man ("conoció" follows the Vulgate scivit) |
+| xfam | sir-3 29:19 | addition | ganancias de negocios ajenos | ganancias de negocios | Greek διώκων ἐργολαβείας = pursuing contracts for gain; nothing says other people's |
+| xfam | bar 3:23 | grammar | Ni los hijos de Agar | Y aun los hijos de Agar | Greek "Οἵτε υἱοὶ Ἄγαρ" has no negation; "Ni" leaves a broken negative clause before "mas ... no lo conocieron" |
+| final | sir-1 8:19 | grammar | y no te devuelva él favor | y no te devuelva el favor | a typo in the earlier fix: the article "el", not the pronoun "él" |
+<!-- /translate:report rvr1909-ai-deut -->

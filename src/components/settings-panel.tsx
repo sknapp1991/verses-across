@@ -41,6 +41,7 @@ import {
 } from "./controls";
 import { RedLetterToggle } from "./red-letter";
 import { StrongsToggle } from "./strongs-numbers";
+import { TranslatorNotesToggle } from "./translation-notes";
 import { BookMoodToggle } from "./book-mood";
 import { LevelMarksControl } from "./reading-levels";
 import { OfflineDownloadsButton } from "./downloads-dialog";
@@ -238,6 +239,8 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <TextSpacingControls />
         <RedLetterToggle />
         <StrongsToggle />
+        {/* Translator's notes on AI translations (translation-notes.tsx): never chosen, on in Advanced and off in Simple */}
+        <TranslatorNotesToggle />
         <ChapterSwipeControl />
         {/* Phones, Verses Across: the tab bar at the bottom (bottom-tabs.tsx); on by default */}
         {SITE_SIDE === "scriptures" && (

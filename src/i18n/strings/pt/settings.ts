@@ -44,6 +44,9 @@ export const pt: Partial<Record<keyof typeof en, string>> = {
   "set.streak.hidden.hint": "Nenhuma sequência em lugar nenhum, nem nos grupos (uma versão mais antiga do app em outro aparelho ainda pode compartilhá-la até ser atualizada). Progresso mostra em vez disso os dias em que você leu.",
   "set.restDays": "Dias de descanso por semana",
   "set.restDays.hint": "Um dia sem leitura é pulado sem quebrar sua sequência, até essa quantidade em qualquer semana. Ler um artigo ou passar um tempo no Laboratório de estudo também conta como um dia.",
+  // Translator's notes on AI translations (translation-notes.tsx)
+  "set.tn": "Notas do tradutor nas traduções por IA",
+  "set.tn.hint": "Um pequeno “tn” depois de um versículo em que a IA fez uma escolha real (outra leitura, uma correção, uma palavra-chave). Toque nele para ver o que escrevemos, outras formas de dizer e por quê.",
   "set.simpleOneShelf": "No Simples, abrir uma estante no menu fecha as outras.",
   "set.simpleOneTradition": "No Simples, abrir uma tradição no menu fecha as outras.",
   "set.oneShelf": "Manter só uma estante aberta",

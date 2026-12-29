@@ -1,0 +1,596 @@
+{
+ "ai-gal": {
+  "version": "ai-gal",
+  "updated": "2026-12-29",
+  "brief": "not kept",
+  "verses": 16,
+  "bar": "Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "xfam": {
+   "model": "gemma4:12b",
+   "mode": "check",
+   "verses": 16,
+   "flags": 0,
+   "falseAlarms": 0,
+   "fixes": {},
+   "status": "done"
+  },
+  "slant": {
+   "verses": 13,
+   "findings": 1,
+   "fixes": {
+    "slant": 1
+   }
+  },
+  "rounds": []
+ },
+ "ai-hnz": {
+  "version": "ai-hnz",
+  "updated": "2026-12-29",
+  "brief": "kept",
+  "verses": 819,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "fullCheck": {
+   "verses": 819,
+   "batches": 17,
+   "plants": 40,
+   "caught": 33,
+   "caughtByKind": {
+    "person": "2/4",
+    "omission": "6/8",
+    "negation": "9/12",
+    "number": "8/8",
+    "name": "8/8"
+   },
+   "fixes": {
+    "meaning": 21,
+    "grammar": 7,
+    "omission": 2,
+    "name": 6,
+    "addition": 5,
+    "style": 2
+   }
+  },
+  "xfam": {
+   "model": "qwen3.5-9b-40k",
+   "mode": "check",
+   "verses": 300,
+   "flags": 147,
+   "falseAlarms": 144,
+   "fixes": {
+    "addition": 1,
+    "number": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 51,
+   "findings": 4,
+   "fixes": {
+    "meaning": 1,
+    "slant": 1
+   }
+  },
+  "final": {
+   "n": 200,
+   "errors": 2,
+   "pass": true,
+   "fixes": {
+    "grammar": 3,
+    "person": 1,
+    "meaning": 2,
+    "addition": 1
+   }
+  },
+  "rounds": []
+ },
+ "ai-men": {
+  "version": "ai-men",
+  "updated": "2026-12-29",
+  "brief": "none recorded",
+  "verses": 259,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "fullCheck": {
+   "verses": 259,
+   "batches": 4,
+   "plants": 40,
+   "caught": 39,
+   "caughtByKind": {
+    "omission": "8/8",
+    "negation": "12/12",
+    "name": "8/8",
+    "number": "8/8",
+    "person": "3/4"
+   },
+   "fixes": {
+    "grammar": 2,
+    "meaning": 3,
+    "addition": 1,
+    "omission": 1,
+    "number": 1
+   }
+  },
+  "xfam": {
+   "model": "qwen3.5-9b-40k",
+   "mode": "check",
+   "verses": 259,
+   "flags": 73,
+   "falseAlarms": 72,
+   "fixes": {
+    "meaning": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 37,
+   "findings": 18,
+   "fixes": {
+    "slant": 4,
+    "meaning": 3,
+    "name": 3,
+    "addition": 3,
+    "omission": 2,
+    "key-term": 20
+   }
+  },
+  "final": {
+   "n": 200,
+   "errors": 2,
+   "pass": true,
+   "fixes": {
+    "name": 1,
+    "meaning": 1,
+    "grammar": 1
+   }
+  },
+  "rounds": []
+ },
+ "ai-meq": {
+  "version": "ai-meq",
+  "updated": "2026-12-29",
+  "brief": "not kept",
+  "verses": 1385,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "xfam": {
+   "model": "no local model on this PC reads Ge'ez reliably (tested Dec 29: qwen3.5-9b misread a 1 Meqabyan verse; Ge'ez is not among translategemma's languages)",
+   "fixes": {},
+   "status": "skipped"
+  },
+  "slant": {
+   "verses": 260,
+   "findings": 6,
+   "fixes": {
+    "name": 4,
+    "slant": 1
+   }
+  },
+  "rounds": []
+ },
+ "ai-popol": {
+  "version": "ai-popol",
+  "updated": "2026-12-29",
+  "brief": "none recorded",
+  "verses": 160,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "fullCheck": {
+   "verses": 160,
+   "batches": 5,
+   "plants": 40,
+   "caught": 39,
+   "caughtByKind": {
+    "omission": "7/8",
+    "negation": "12/12",
+    "number": "8/8",
+    "person": "4/4",
+    "name": "8/8"
+   },
+   "fixes": {
+    "meaning": 74,
+    "name": 7,
+    "addition": 5,
+    "omission": 6,
+    "person": 4,
+    "grammar": 2
+   }
+  },
+  "xfam": {
+   "model": "gemma4:12b",
+   "mode": "check",
+   "verses": 160,
+   "flags": 54,
+   "falseAlarms": 52,
+   "fixes": {
+    "name": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 59,
+   "findings": 150,
+   "fixes": {
+    "meaning": 3,
+    "slant": 148,
+    "addition": 1
+   }
+  },
+  "final": {
+   "n": 160,
+   "errors": 8,
+   "pass": false,
+   "fixes": {
+    "person": 5,
+    "meaning": 12,
+    "addition": 8,
+    "grammar": 1
+   }
+  },
+  "rounds": [
+   {
+    "round": 2,
+    "verses": 160,
+    "batches": 9,
+    "fixes": {
+     "meaning": 42,
+     "addition": 12,
+     "grammar": 3,
+     "omission": 3
+    },
+    "final": {
+     "n": 160,
+     "errors": 8,
+     "pass": false,
+     "fixes": {
+      "person": 2,
+      "meaning": 8,
+      "grammar": 1
+     }
+    }
+   },
+   {
+    "round": 3,
+    "verses": 160,
+    "batches": 9,
+    "fixes": {
+     "meaning": 6,
+     "person": 1,
+     "number": 1,
+     "omission": 1,
+     "addition": 2,
+     "grammar": 1
+    },
+    "final": {
+     "n": 160,
+     "errors": 1,
+     "pass": true,
+     "fixes": {
+      "addition": 4,
+      "meaning": 2,
+      "grammar": 1
+     }
+    }
+   }
+  ]
+ },
+ "ai-qal": {
+  "version": "ai-qal",
+  "updated": "2026-12-29",
+  "brief": "not kept",
+  "verses": 552,
+  "bar": "Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "xfam": {
+   "model": "gemma4:12b",
+   "mode": "check",
+   "verses": 552,
+   "flags": 27,
+   "falseAlarms": 24,
+   "fixes": {
+    "grammar": 2,
+    "name": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 101,
+   "findings": 7,
+   "fixes": {
+    "slant": 4,
+    "meaning": 1
+   }
+  },
+  "rounds": []
+ },
+ "ai-sin": {
+  "version": "ai-sin",
+  "updated": "2026-12-29",
+  "brief": "not kept",
+  "verses": 212,
+  "bar": "Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "xfam": {
+   "model": "no local model on this PC reads Ge'ez reliably (tested Dec 29: qwen3.5-9b misread a 1 Meqabyan verse; Ge'ez is not among translategemma's languages)",
+   "fixes": {},
+   "status": "skipped"
+  },
+  "slant": {
+   "verses": 112,
+   "findings": 21,
+   "fixes": {
+    "slant": 17,
+    "meaning": 3,
+    "name": 6
+   }
+  },
+  "rounds": []
+ },
+ "diodati-ai-deut": {
+  "version": "diodati-ai-deut",
+  "updated": "2026-12-29",
+  "brief": "kept",
+  "verses": 4082,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "xfam": {
+   "model": "translategemma:12b",
+   "mode": "bt",
+   "verses": 1200,
+   "flags": 111,
+   "falseAlarms": 110,
+   "fixes": {
+    "meaning": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 260,
+   "findings": 2,
+   "fixes": {
+    "slant": 1
+   }
+  },
+  "rounds": []
+ },
+ "hadith-en-ai": {
+  "version": "hadith-en-ai",
+  "updated": "2026-12-29",
+  "brief": "thin",
+  "verses": 413,
+  "bar": "Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only; read against the source before this pass: about 190 of the 413 reports, a sample) [wording corrected Dec 29: it first said \"on a text already read in full\", which was wrong; the criteria below are unchanged]: every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "xfam": {
+   "model": "gemma4:12b",
+   "mode": "check",
+   "verses": 413,
+   "flags": 102,
+   "falseAlarms": 100,
+   "fixes": {
+    "meaning": 1,
+    "addition": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 91,
+   "findings": 12,
+   "fixes": {
+    "meaning": 3,
+    "grammar": 2,
+    "addition": 4,
+    "name": 1,
+    "slant": 4,
+    "style": 3
+   }
+  },
+  "rounds": []
+ },
+ "lsg1910-ai-deut": {
+  "version": "lsg1910-ai-deut",
+  "updated": "2026-12-29",
+  "brief": "not kept",
+  "verses": 4082,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
+  "priorChecked": 791,
+  "fullCheck": {
+   "verses": 3291,
+   "batches": 10,
+   "plants": 40,
+   "caught": 40,
+   "caughtByKind": {
+    "omission": "8/8",
+    "name": "8/8",
+    "negation": "12/12",
+    "person": "4/4",
+    "number": "8/8"
+   },
+   "fixes": {
+    "addition": 22,
+    "omission": 6,
+    "grammar": 4,
+    "meaning": 19,
+    "person": 5
+   }
+  },
+  "xfam": {
+   "model": "translategemma:12b",
+   "mode": "bt",
+   "verses": 4082,
+   "flags": 375,
+   "falseAlarms": 370,
+   "fixes": {
+    "addition": 1,
+    "omission": 3,
+    "meaning": 1,
+    "person": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 260,
+   "findings": 8,
+   "fixes": {
+    "addition": 1,
+    "slant": 1,
+    "style": 5
+   }
+  },
+  "final": {
+   "n": 200,
+   "errors": 2,
+   "pass": true,
+   "fixes": {
+    "omission": 1,
+    "meaning": 1,
+    "grammar": 1
+   }
+  },
+  "rounds": []
+ },
+ "luther1912-ai-deut": {
+  "version": "luther1912-ai-deut",
+  "updated": "2026-12-29",
+  "brief": "not kept",
+  "verses": 4082,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
+  "priorChecked": 790,
+  "fullCheck": {
+   "verses": 3292,
+   "batches": 10,
+   "plants": 40,
+   "caught": 39,
+   "caughtByKind": {
+    "person": "4/4",
+    "omission": "7/8",
+    "name": "8/8",
+    "negation": "12/12",
+    "number": "8/8"
+   },
+   "fixes": {
+    "person": 9,
+    "addition": 23,
+    "meaning": 28,
+    "grammar": 8,
+    "omission": 4
+   }
+  },
+  "xfam": {
+   "model": "translategemma:12b",
+   "mode": "bt",
+   "verses": 4082,
+   "flags": 390,
+   "falseAlarms": 387,
+   "fixes": {
+    "person": 1,
+    "meaning": 3
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 260,
+   "findings": 4,
+   "fixes": {
+    "addition": 1
+   }
+  },
+  "final": {
+   "n": 200,
+   "errors": 1,
+   "pass": true,
+   "fixes": {
+    "meaning": 2
+   }
+  },
+  "rounds": []
+ },
+ "rvr1909-ai-deut": {
+  "version": "rvr1909-ai-deut",
+  "updated": "2026-12-29",
+  "brief": "not kept",
+  "verses": 4082,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
+  "priorChecked": 665,
+  "fullCheck": {
+   "verses": 3417,
+   "batches": 10,
+   "plants": 40,
+   "caught": 39,
+   "caughtByKind": {
+    "name": "8/8",
+    "omission": "7/8",
+    "negation": "12/12",
+    "person": "4/4",
+    "number": "8/8"
+   },
+   "fixes": {
+    "person": 9,
+    "meaning": 27,
+    "addition": 8,
+    "number": 1,
+    "omission": 2,
+    "grammar": 3
+   }
+  },
+  "xfam": {
+   "model": "translategemma:12b",
+   "mode": "bt",
+   "verses": 4082,
+   "flags": 355,
+   "falseAlarms": 349,
+   "fixes": {
+    "meaning": 2,
+    "addition": 1,
+    "grammar": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 260,
+   "findings": 1,
+   "fixes": {
+    "slant": 1
+   }
+  },
+  "final": {
+   "n": 200,
+   "errors": 1,
+   "pass": true,
+   "fixes": {
+    "meaning": 1,
+    "grammar": 1
+   }
+  },
+  "rounds": []
+ },
+ "synodal-ai-deut": {
+  "version": "synodal-ai-deut",
+  "updated": "2026-12-29",
+  "brief": "kept",
+  "verses": 4082,
+  "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+  "priorChecked": 0,
+  "xfam": {
+   "model": "translategemma:12b",
+   "mode": "bt",
+   "verses": 1200,
+   "flags": 103,
+   "falseAlarms": 102,
+   "fixes": {
+    "grammar": 1,
+    "meaning": 1
+   },
+   "status": "done"
+  },
+  "slant": {
+   "verses": 260,
+   "findings": 2,
+   "fixes": {
+    "grammar": 1,
+    "meaning": 1
+   }
+  },
+  "rounds": []
+ }
+}

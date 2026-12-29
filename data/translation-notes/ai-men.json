@@ -1,0 +1,965 @@
+{
+ "schema": 2,
+ "version": "ai-men",
+ "work": "mencius",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "mencius",
+   "chapter": 1,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "…profit? There is only benevolence and righteousness. If the king says, 'How can I profit my state?', the great officers say, 'How can I profit my family?', and the scholars and common people say, 'How can I profit myself?', then high and low will be grasping for profit from one another, and the state will be in danger. In a state of ten thousand chariots, the one who murders its ruler will surely be [the head of] a family of a thousand chariots; in a state of a thousand chariots, the one who murders its ruler will surely be [the head of] a family of a hundred chariots. A thousand out of ten thousand, or a hundred out of a thousand, is no small share. But if righteousness is put last and profit first, they will not be satisfied until they have seized everything. There has never been a benevolent man who abandoned his parents, nor a righteous man who put his ruler last. Let Your Majesty speak only of benevolence and righteousness. Why must…",
+   "earlier": "…profit? There is only humaneness and righteousness. If the king says, 'How can I profit my state?', the great officers say, 'How can I profit my family?', and the scholars and common people say, 'How can I profit myself?', then high and low will be grasping for profit from one another, and the state will be in danger. In a state of ten thousand chariots, the one who murders its ruler will surely be [the head of] a family of a thousand chariots; in a state of a thousand chariots, the one who murders its ruler will surely be [the head of] a family of a hundred chariots. A thousand out of ten thousand, or a hundred out of a thousand, is no small share. But if righteousness is put last and profit first, they will not be satisfied until they have seized everything. There has never been a humane man who abandoned his parents, nor a righteous man who put his ruler last. Let Your Majesty speak only of humaneness and righteousness. Why must…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 1,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "…If Your Majesty practises benevolent government toward the people, is sparing with punishments, lightens taxes and levies, so that the fields are plowed deep and weeded well, and the able-bodied men use their spare days to cultivate filial devotion, brotherly respect, loyalty and good faith, serving their fathers and elder brothers at home and their elders and superiors abroad, then you could have them take up mere sticks and beat back the strong armor and sharp weapons of Qin and Chu. Those rulers rob their people of their time, so that they cannot plow and weed to support their parents. Their parents freeze and starve; brothers, wives and children are parted and scattered. Those rulers have plunged their people into pits and drowned them. If Your Majesty goes and punishes them, who will oppose you? Hence it is said, 'The benevolent man has no enemy.'…",
+   "earlier": "…If Your Majesty practises humane government toward the people, is sparing with punishments, lightens taxes and levies, so that the fields are plowed deep and weeded well, and the able-bodied men use their spare days to cultivate filial devotion, brotherly respect, loyalty and good faith, serving their fathers and elder brothers at home and their elders and superiors abroad, then you could have them take up mere sticks and beat back the strong armor and sharp weapons of Qin and Chu. Those rulers rob their people of their time, so that they cannot plow and weed to support their parents. Their parents freeze and starve; brothers, wives and children are parted and scattered. Those rulers have plunged their people into pits and drowned them. If Your Majesty goes and punishes them, who will oppose you? Hence it is said, 'The humane man has no enemy.'…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "…precisely the working of benevolence: you had seen the ox but not the sheep. The gentleman's attitude toward animals is this: having seen them alive, he cannot bear to see them die; having heard their cries, he cannot bear to eat their flesh. That is why the gentleman keeps his distance from the kitchen.\" The king said, \"The Book of Odes says: 'Others have their thoughts; I can fathom them.' That describes you, Master. I was the one who did it, yet when I turned and looked for my reason, I could not find my own heart. When you spoke of it, Master, my heart was deeply stirred. But how is it that this heart accords with true kingship?\" Mencius said, \"Suppose someone reported to Your Majesty, 'My strength is enough to lift a hundred jun, but not enough to lift a single feather; my sight is sharp enough to see the tip of an autumn hair, but I cannot see a cartload of firewood.' Would Your Majesty accept that?\" \"No.\" \"Now your kindness is enough to reach the animals, yet its benefits do not reach the people. Why is that alone so? The feather is not lifted because strength is not used; the cartload of firewood is not seen because sight is not used; the people are not protected because kindness is not used. So Your Majesty's not becoming a true king comes from not doing it, not from being unable.\" \"How do the forms of not doing and of being unable differ?\" \"If a man is told to tuck Mount Tai under his arm and leap over the North Sea, and he tells people, 'I cannot,' that is truly being unable. If he is told to bend a branch for an elder, and he tells people, 'I cannot,' that is not doing it, not being unable. So Your Majesty's not becoming a true king is not like tucking Mount Tai under one's arm and leaping over the North Sea; it is like bending a branch. Treat your own aged as the aged should be treated, and extend this to the aged of others; treat your own young as the young should be treated, and extend this to the young of others; then the world can be turned in the palm of your hand. The Book of Odes says: 'He set an example for his wife, extended it to his brothers, and so governed his clan and his state.' That is to say, he simply took this heart and applied it to others. So if one extends one's kindness, it is enough to protect all within the four seas; if one does not extend it, one cannot protect even one's wife and children. The reason the ancients far surpassed other men was nothing else than this: they were good at extending what they did. Now your kindness is enough to reach the animals, yet its benefits do not reach the people. Why is that alone so? Weigh a thing, and then you know whether it is light or heavy; measure it, and then you know whether it is long or short. All things are so, and the heart most of all. I beg Your Majesty to measure it. Or is it that only when Your Majesty raises armies, puts your officers and ministers in danger, and stirs up enmity among the feudal lords, does your heart feel satisfied?\" The king said, \"No. How could I take satisfaction in that? I do it in order to seek what I greatly desire.\" \"May I hear what it is that Your Majesty greatly desires?\" The king smiled and did not speak. Mencius said, \"Is it that you do not have enough rich and sweet food for your mouth? Or light and warm clothing for your body? Or is it that you do not have enough bright colors for your eyes to look at, or music for your ears to hear, or favorites to wait on you and take your orders? Your Majesty's ministers can supply all of these. Surely Your Majesty is not doing it for these?\" \"No, I am not doing it for these.\" \"Then what Your Majesty greatly desires can be known. You wish to enlarge your territory, to have Qin and Chu come to your court, to rule over the Central States and to pacify the barbarians on all four sides. But to seek what you desire by such means is like climbing a tree to look for fish.\" The king said, \"Is it as bad as that?\" \"It is probably worse. If you climb a tree to look for fish, you get no fish, but no disaster follows. If you seek what you desire by such means, and pour all your heart and strength into it, disaster is sure to follow.\" \"May I hear why?\" \"If the people of Zou fought the people of Chu, who does Your Majesty think would win?\" \"The people of Chu would win.\" \"So the small certainly cannot match the large, the few certainly cannot match the many, and the weak certainly cannot match the strong. Within the seas there are nine territories of a thousand li square, and Qi, all its lands put together, has one of them. For one to try to subdue the other eight, how is that different from Zou taking on Chu? Why not go back to the root? If Your Majesty now institutes a government that practises benevolence, then all in the world who hold office will wish to stand in Your Majesty's court, all who plow will wish to plow in Your Majesty's fields, all merchants will wish to store their goods in Your Majesty's markets, all travelers will wish to go by Your Majesty's roads, and all in the world who resent their own rulers will wish to come and lay their complaints before Your Majesty. If it is like that, who can stop you?\" The king said, \"I am dull and cannot advance to this. I hope, Master, that you will help me toward my aim and teach me plainly. Though I am not quick, let me try.\" Mencius said, \"Only a scholar can keep a constant heart without a constant livelihood. As for the common people, if they have no constant livelihood, they will consequently have no constant heart. And if they have no constant heart, there is nothing they will not do in the way of license, depravity, wickedness and extravagance. Then when they have fallen into crime, to go after them and punish them is to set a trap for the people. How can a benevolent man in high position…",
+   "earlier": "…precisely the working of humaneness: you had seen the ox but not the sheep. The gentleman's attitude toward animals is this: having seen them alive, he cannot bear to see them die; having heard their cries, he cannot bear to eat their flesh. That is why the gentleman keeps his distance from the kitchen.\" The king said, \"The Book of Odes says: 'Others have their thoughts; I can fathom them.' That describes you, Master. I was the one who did it, yet when I turned and looked for my reason, I could not find my own heart. When you spoke of it, Master, my heart was deeply stirred. But how is it that this heart accords with true kingship?\" Mencius said, \"Suppose someone reported to Your Majesty, 'My strength is enough to lift a hundred jun, but not enough to lift a single feather; my sight is sharp enough to see the tip of an autumn hair, but I cannot see a cartload of firewood.' Would Your Majesty accept that?\" \"No.\" \"Now your kindness is enough to reach the animals, yet its benefits do not reach the people. Why is that alone so? The feather is not lifted because strength is not used; the cartload of firewood is not seen because sight is not used; the people are not protected because kindness is not used. So Your Majesty's not becoming a true king comes from not doing it, not from being unable.\" \"How do the forms of not doing and of being unable differ?\" \"If a man is told to tuck Mount Tai under his arm and leap over the North Sea, and he tells people, 'I cannot,' that is truly being unable. If he is told to bend a branch for an elder, and he tells people, 'I cannot,' that is not doing it, not being unable. So Your Majesty's not becoming a true king is not like tucking Mount Tai under one's arm and leaping over the North Sea; it is like bending a branch. Treat your own aged as the aged should be treated, and extend this to the aged of others; treat your own young as the young should be treated, and extend this to the young of others; then the world can be turned in the palm of your hand. The Book of Odes says: 'He set an example for his wife, extended it to his brothers, and so governed his clan and his state.' That is to say, he simply took this heart and applied it to others. So if one extends one's kindness, it is enough to protect all within the four seas; if one does not extend it, one cannot protect even one's wife and children. The reason the ancients far surpassed other men was nothing else than this: they were good at extending what they did. Now your kindness is enough to reach the animals, yet its benefits do not reach the people. Why is that alone so? Weigh a thing, and then you know whether it is light or heavy; measure it, and then you know whether it is long or short. All things are so, and the heart most of all. I beg Your Majesty to measure it. Or is it that only when Your Majesty raises armies, puts your officers and ministers in danger, and stirs up enmity among the feudal lords, does your heart feel satisfied?\" The king said, \"No. How could I take satisfaction in that? I do it in order to seek what I greatly desire.\" \"May I hear what it is that Your Majesty greatly desires?\" The king smiled and did not speak. Mencius said, \"Is it that you do not have enough rich and sweet food for your mouth? Or light and warm clothing for your body? Or is it that you do not have enough bright colors for your eyes to look at, or music for your ears to hear, or favorites to wait on you and take your orders? Your Majesty's ministers can supply all of these. Surely Your Majesty is not doing it for these?\" \"No, I am not doing it for these.\" \"Then what Your Majesty greatly desires can be known. You wish to enlarge your territory, to have Qin and Chu come to your court, to rule over the Central States and to pacify the barbarians on all four sides. But to seek what you desire by such means is like climbing a tree to look for fish.\" The king said, \"Is it as bad as that?\" \"It is probably worse. If you climb a tree to look for fish, you get no fish, but no disaster follows. If you seek what you desire by such means, and pour all your heart and strength into it, disaster is sure to follow.\" \"May I hear why?\" \"If the people of Zou fought the people of Chu, who does Your Majesty think would win?\" \"The people of Chu would win.\" \"So the small certainly cannot match the large, the few certainly cannot match the many, and the weak certainly cannot match the strong. Within the seas there are nine territories of a thousand li square, and Qi, all its lands put together, has one of them. For one to try to subdue the other eight, how is that different from Zou taking on Chu? Why not go back to the root? If Your Majesty now institutes a government that practises humaneness, then all in the world who hold office will wish to stand in Your Majesty's court, all who plow will wish to plow in Your Majesty's fields, all merchants will wish to store their goods in Your Majesty's markets, all travelers will wish to go by Your Majesty's roads, and all in the world who resent their own rulers will wish to come and lay their complaints before Your Majesty. If it is like that, who can stop you?\" The king said, \"I am dull and cannot advance to this. I hope, Master, that you will help me toward my aim and teach me plainly. Though I am not quick, let me try.\" Mencius said, \"Only a scholar can keep a constant heart without a constant livelihood. As for the common people, if they have no constant livelihood, they will consequently have no constant heart. And if they have no constant heart, there is nothing they will not do in the way of license, depravity, wickedness and extravagance. Then when they have fallen into crime, to go after them and punish them is to set a trap for the people. How can a humane man in high position…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "…\"There is. Only the benevolent ruler can serve a…",
+   "earlier": "…\"There is. Only the humane ruler can serve a…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "春省耕而補不足",
+   "chosen": "supplied those who lacked seed",
+   "earlier": "",
+   "alternatives": [
+    "made up what was lacking"
+   ],
+   "why": "It was proposed to drop the mention of seed, since 春省耕而補不足 says only to make up what is insufficient. It was kept because commentary traditionally reads this spring ploughing inspection as making up shortages of seed or means for farming (James Legge has a similar reading).",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/final-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "…his government and practised benevolence, he always put these…",
+   "earlier": "…his government and practised humaneness, he always put these…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "誅一夫紂",
+   "chosen": "I have heard of the execution of the mere fellow Zhou",
+   "earlier": "I have heard of the punishing of the mere fellow Zhou",
+   "alternatives": [],
+   "why": "In 誅一夫紂, the word 誅 means Zhou's execution, since he died, and \"punishing\" softened Mencius's justification of killing a tyrant. The text now says \"execution\", in line with 6:9 and 10:4, where 誅 is \"put to death\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "武王伐紂",
+   "chosen": "King Wu attacked Zhou",
+   "earlier": "King Wu struck down Zhou",
+   "alternatives": [],
+   "why": "In 武王伐紂, the word 伐 means a military attack or campaign. \"Struck down\" got ahead to the killing that the next lines debate, so the text now says King Wu attacked Zhou.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "…said, \"One who robs benevolence is called a robber;…",
+   "earlier": "…said, \"One who robs humaneness is called a robber;…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "",
+   "chosen": "…your territory without practising benevolent government, and this is…",
+   "earlier": "…your territory without practising humane government, and this is…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "誅其君而弔其民",
+   "chosen": "He punished their rulers",
+   "earlier": "",
+   "alternatives": [
+    "He put their rulers to death"
+   ],
+   "why": "It was proposed that 誅 in 誅其君而弔其民 should be \"put to death\", as for Zhou in 6:9, because \"punished\" softens it. \"Punished\" was kept as the standard reading (so D. C. Lau) for a campaign of punishment, since the Chinese does not say each ruler was killed.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/slant-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "",
+   "chosen": "…lord. If you practise benevolent government, the people will…",
+   "earlier": "…lord. If you practise humane government, the people will…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "鑿斯池也",
+   "chosen": "dig your moats deeper, build your walls higher",
+   "earlier": "",
+   "alternatives": [
+    "dig these moats, build these walls"
+   ],
+   "why": "It was proposed to translate 鑿斯池也，築斯城也 as \"these moats, these walls\", without \"deeper\" or \"higher\". The text was kept because the moats and walls already exist, which implies deepening and raising them (James Legge does the same), and the advice is unchanged.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/final-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "",
+   "chosen": "…said, 'He is a benevolent man; we must not…",
+   "earlier": "…said, 'He is a humane man; we must not…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 2,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "後喪踰前喪",
+   "chosen": "Mencius's later funeral [for his mother] surpassed his earlier one [for his father]",
+   "earlier": "Mencius's funeral for his mother surpassed his funeral for his father",
+   "alternatives": [],
+   "why": "The Chinese 後喪踰前喪 says only that the later funeral surpassed the earlier one, and the duke repeats 後喪踰前. That these were for his mother and father comes from commentary, so those words are now marked as additions.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "Zhou [the last Shang king]",
+   "earlier": "Zhou [the tyrant]",
+   "alternatives": [],
+   "why": "The Chinese has only the name 紂, and \"the tyrant\" added a moral label the sentence does not have. The text now explains him neutrally as the last Shang king, as in 6:9.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "…gathered. If it practises benevolent government and becomes a true king, no one will be able to stop it. Moreover, never has a true king been longer in arising than now; never have the people suffered more under tyrannical government than now. It is easy to feed the hungry and easy to give drink to the thirsty. Confucius said, 'Virtue spreads faster than a royal order carried by relay stations.' At the present time, if a state of ten thousand chariots practises benevolent government, the people will…",
+   "earlier": "…gathered. If it practises humane government and becomes a true king, no one will be able to stop it. Moreover, never has a true king been longer in arising than now; never have the people suffered more under tyrannical government than now. It is easy to feed the hungry and easy to give drink to the thirsty. Confucius said, 'Virtue spreads faster than a royal order carried by relay stations.' At the present time, if a state of ten thousand chariots practises humane government, the people will…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "…teach without wearying is benevolence. Benevolent and wise: Master, you…",
+   "earlier": "…teach without wearying is humaneness. Humane and wise: Master, you…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "…borrowing the name of benevolence becomes a leading lord, and a leading lord must have a large state. One who practises benevolence through virtue becomes a…",
+   "earlier": "…borrowing the name of humaneness becomes a leading lord, and a leading lord must have a large state. One who practises humaneness through virtue becomes a…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "",
+   "chosen": "Mencius said, \"Benevolence brings honor; lack of benevolence brings disgrace. To hate disgrace and yet remain without benevolence is like hating damp…",
+   "earlier": "Mencius said, \"Humaneness brings honor; lack of humaneness brings disgrace. To hate disgrace and yet remain without humaneness is like hating damp…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "廛無夫里之布",
+   "chosen": "If there are no levies on dwellings in place of labor service or cloth",
+   "earlier": "",
+   "alternatives": [
+    "If there is no head-tax or cloth levy on dwellings"
+   ],
+   "why": "It was proposed that 廛無夫里之布 means no per-man charge and no cloth levy, not levies taken in place of them. The phrase is disputed, and the text was kept because it follows D. C. Lau's defensible reading, levies in place of labor service, and the proposal is not clearly more accurate.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/check-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "無羞惡之心",
+   "chosen": "whoever lacks a heart of shame and dislike is not human",
+   "earlier": "whoever lacks a heart of shame is not human",
+   "alternatives": [],
+   "why": "In 無羞惡之心, the words 羞惡 cover both shame at oneself and dislike of wrong in others. \"Dislike\" had been left out, and the text now says \"shame and dislike\", as in 11:6.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "羞惡之心",
+   "chosen": "the heart of shame and dislike is the sprout of righteousness",
+   "earlier": "the heart of shame is the sprout of righteousness",
+   "alternatives": [],
+   "why": "In 羞惡之心，義之端也, the words 羞惡 cover both shame and dislike. \"Dislike\" had been left out, and it is now included, matching 11:6.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "…is the sprout of benevolence; the heart of shame…",
+   "earlier": "…is the sprout of humaneness; the heart of shame…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "非惡其聲而然也",
+   "chosen": "nor because they dislike the sound of [the child's] crying",
+   "earlier": "",
+   "alternatives": [
+    "nor because they would hate to be known [as unfeeling]"
+   ],
+   "why": "It was proposed that 聲 in 非惡其聲而然也 means one's reputation, as Zhao Qi and Zhu Xi read it, not the child's crying. Both readings are recognised (Lau and Van Norden take it as the cry), so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/check-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 3,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "…\"Is the arrow-maker less benevolent than the armor-maker? The arrow-maker's only fear is that his arrows will not wound people; the armor-maker's only fear is that people will be wounded. It is the same with the healer-priest and the coffin-maker. So one must be careful in choosing one's trade. Confucius said, 'It is benevolence that makes a neighborhood beautiful. If one chooses not to dwell in benevolence, how can one be called wise?' Benevolence is the most honorable rank conferred by Heaven and the peaceful home of humankind. To be without benevolence when no one is stopping you is to be unwise. One who is without benevolence, without wisdom, without ritual propriety and without righteousness is a servant of others. To be a servant and be ashamed of serving is like a bow-maker being ashamed of making bows, or an arrow-maker being ashamed of making arrows. If one is ashamed of it, nothing is better than to practise benevolence. Benevolence is like archery: the…",
+   "earlier": "…\"Is the arrow-maker less humane than the armor-maker? The arrow-maker's only fear is that his arrows will not wound people; the armor-maker's only fear is that people will be wounded. It is the same with the healer-priest and the coffin-maker. So one must be careful in choosing one's trade. Confucius said, 'It is humaneness that makes a neighborhood beautiful. If one chooses not to dwell in humaneness, how can one be called wise?' Humaneness is the most honorable rank conferred by Heaven and the peaceful home of humankind. To be without humaneness when no one is stopping you is to be unwise. One who is without humaneness, without wisdom, without ritual propriety and without righteousness is a servant of others. To be a servant and be ashamed of serving is like a bow-maker being ashamed of making bows, or an arrow-maker being ashamed of making arrows. If one is ashamed of it, nothing is better than to practise humaneness. Humaneness is like archery: the…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 4,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "…to the king about benevolence and righteousness. Is it because they think benevolence and righteousness are not fine things? It is because in their hearts they say, 'How is he worth speaking to about benevolence and righteousness?' There is no greater disrespect than that. I do not dare to set anything before the king except the Way of Yao and Shun. So no one in Qi shows the king as much respect as I do.\" Jingzi said, \"No, that is not what I meant. The Rites say: 'When your father calls you, do not answer with a slow \"yes\"; when your ruler's command summons you, do not wait for the horses to be harnessed.' You were certainly going to court, but when you heard the king's command you did not go after all. That seems not to accord with the Rites.\" Mencius said, \"Is that what you mean? Zengzi said, 'The wealth of Jin and Chu cannot be matched. But they have their wealth, and I have my benevolence; they have their rank,…",
+   "earlier": "…to the king about humaneness and righteousness. Is it because they think humaneness and righteousness are not fine things? It is because in their hearts they say, 'How is he worth speaking to about humaneness and righteousness?' There is no greater disrespect than that. I do not dare to set anything before the king except the Way of Yao and Shun. So no one in Qi shows the king as much respect as I do.\" Jingzi said, \"No, that is not what I meant. The Rites say: 'When your father calls you, do not answer with a slow \"yes\"; when your ruler's command summons you, do not wait for the horses to be harnessed.' You were certainly going to court, but when you heard the king's command you did not go after all. That seems not to accord with the Rites.\" Mencius said, \"Is that what you mean? Zengzi said, 'The wealth of Jin and Chu cannot be matched. But they have their wealth, and I have my humaneness; they have their rank,…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 4,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "不幸而有疾",
+   "chosen": "Unfortunately I too am ill",
+   "earlier": "",
+   "alternatives": [
+    "Unfortunately I am ill"
+   ],
+   "why": "It was proposed to drop \"too\", since 不幸而有疾 has no such word. It was kept because the king has just pleaded a chill, and \"too\" only makes the point of the reply plain.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/check-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 4,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "不幸而有疾",
+   "chosen": "Unfortunately I too am ill",
+   "earlier": "",
+   "alternatives": [
+    "Unfortunately I am ill"
+   ],
+   "why": "It was proposed to drop \"too\", since 不幸而有疾 has no 亦 (\"too\"). It was kept because it brings out the pointed parallel with the illness the king claimed, without changing what is said.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/final-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 4,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "彼然而伐之也",
+   "chosen": "He took this as approval and attacked it.",
+   "earlier": "",
+   "alternatives": [
+    "They took that as approval and went and attacked it."
+   ],
+   "why": "It was proposed that 彼 in 彼然而伐之也 means \"they\", the ones who attacked (Qi), since Shen Tong did not attack Yan. \"He\" was kept because the same 彼 clearly means Shen Tong in the next sentence, where he stands for Qi's action.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/final-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 4,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "",
+   "chosen": "…you think was more benevolent and wise, yourself or the Duke of Zhou?\" The king said, \"Oh! What kind of thing is that to say?\" Chen Jia said, \"The Duke of Zhou appointed Guanshu to oversee [the people of] Yin, and Guanshu led Yin in rebellion. If he knew [this would happen] and appointed him anyway, he was not benevolent; if he did not know, he was not wise. Even the Duke of Zhou was not perfect in benevolence and wisdom; how much…",
+   "earlier": "…you think was more humane and wise, yourself or the Duke of Zhou?\" The king said, \"Oh! What kind of thing is that to say?\" Chen Jia said, \"The Duke of Zhou appointed Guanshu to oversee [the people of] Yin, and Guanshu led Yin in rebellion. If he knew [this would happen] and appointed him anyway, he was not humane; if he did not know, he was not wise. Even the Duke of Zhou was not perfect in humaneness and wisdom; how much…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 5,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "…people. How can a benevolent man in a position of authority set traps for the people? Therefore a worthy ruler is always respectful and frugal, courteous to those below, and takes from the people only within fixed limits. Yang Hu said, 'One who seeks to be rich will not be benevolent; one who seeks to be benevolent will not be rich.' The Xia rulers gave each family fifty mu and used the tribute system; the people of Yin gave seventy mu and used the assistance system; the people of Zhou gave a hundred mu and used the share system. In reality all of these took one-tenth. 'Share' means sharing; 'assistance' means relying [on the people's labor]. Longzi said, 'For managing land there is no better system than assistance and none worse than tribute. Under the tribute system, a fixed amount is set by comparing the average of several years. In good years, when grain lies scattered everywhere and much could be taken without cruelty, little is taken; in bad years, when the harvest is not even enough to pay for manuring the fields, the full amount is exacted. If one who is father and mother to the people makes them look on in bitterness, toiling all year long and still unable to support their parents, so that they must borrow to make up the amount, until the old and young are tossed into the ditches and gullies, where is his being father and mother to the people?' As for hereditary salaries, Teng already has them. The Book of Odes says: 'May it rain on our public field, and then on our private fields.' Only under the assistance system is there a public field. From this we can see that even the Zhou used the assistance system. Set up xiang, xu, xue and xiao to teach the people. Xiang means nurturing; xiao means teaching; xu means archery. The Xia called them xiao, the Yin called them xu, the Zhou called them xiang; xue was the name shared by all three dynasties. All of them served to make clear the human relationships. When the human relationships are made clear by those above, the common people below will be affectionate toward one another. If a true king arises, he will surely come to take you as his model; thus you will be the teacher of a true king. The Book of Odes says, 'Though Zhou was an old state, its mandate was new.' This refers to King Wen. If you put this into practice with all your strength, you too will renew your state.\" The duke sent Bi Zhan to ask about the well-field system. Mencius said, \"Your ruler is about to practise benevolent government, and he has chosen you and sent you. You must do your best! Benevolent government must begin with…",
+   "earlier": "…people. How can a humane man in a position of authority set traps for the people? Therefore a worthy ruler is always respectful and frugal, courteous to those below, and takes from the people only within fixed limits. Yang Hu said, 'One who seeks to be rich will not be humane; one who seeks to be humane will not be rich.' The Xia rulers gave each family fifty mu and used the tribute system; the people of Yin gave seventy mu and used the assistance system; the people of Zhou gave a hundred mu and used the share system. In reality all of these took one-tenth. 'Share' means sharing; 'assistance' means relying [on the people's labor]. Longzi said, 'For managing land there is no better system than assistance and none worse than tribute. Under the tribute system, a fixed amount is set by comparing the average of several years. In good years, when grain lies scattered everywhere and much could be taken without cruelty, little is taken; in bad years, when the harvest is not even enough to pay for manuring the fields, the full amount is exacted. If one who is father and mother to the people makes them look on in bitterness, toiling all year long and still unable to support their parents, so that they must borrow to make up the amount, until the old and young are tossed into the ditches and gullies, where is his being father and mother to the people?' As for hereditary salaries, Teng already has them. The Book of Odes says: 'May it rain on our public field, and then on our private fields.' Only under the assistance system is there a public field. From this we can see that even the Zhou used the assistance system. Set up xiang, xu, xue and xiao to teach the people. Xiang means nurturing; xiao means teaching; xu means archery. The Xia called them xiao, the Yin called them xu, the Zhou called them xiang; xue was the name shared by all three dynasties. All of them served to make clear the human relationships. When the human relationships are made clear by those above, the common people below will be affectionate toward one another. If a true king arises, he will surely come to take you as his model; thus you will be the teacher of a true king. The Book of Odes says, 'Though Zhou was an old state, its mandate was new.' This refers to King Wen. If you put this into practice with all your strength, you too will renew your state.\" The duke sent Bi Zhan to ask about the well-field system. Mencius said, \"Your ruler is about to practise humane government, and he has chosen you and sent you. You must do your best! Humane government must begin with…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 5,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "使自得之",
+   "chosen": "so that they find it for themselves",
+   "earlier": "so that they find [their own nature] for themselves",
+   "alternatives": [],
+   "why": "The Chinese 使自得之 says only that they \"get it themselves\". \"Their own nature\" came from the Neo-Confucian commentator Zhu Xi (自得其性), so it has been taken out of the text.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 5,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "",
+   "chosen": "…heard that you practise benevolent government. I would like to be given a dwelling and become one of your people.\" Duke Wen gave him a place to live. His followers, some tens of them, all wore coarse hemp and made their living by weaving sandals and mats. Chen Xiang, a follower of Chen Liang, together with his younger brother Xin, came from Song to Teng carrying their plows on their backs and said, \"We have heard that you practise the government of the sages, so you too are a sage. We would like to become the people of a sage.\" Chen Xiang met Xu Xing and was delighted with him. He threw away everything he had learned and studied under him instead. Chen Xiang went to see Mencius and repeated Xu Xing's words: \"The ruler of Teng is truly a worthy ruler. Even so, he has not yet heard the Way. A worthy ruler plows side by side with the people and eats [what he grows]; he cooks his own meals while governing. Now Teng has granaries and treasuries, which means the ruler oppresses the people in order to support himself. How can he be called worthy?\" Mencius said, \"Does Master Xu always sow grain himself before he eats?\" \"Yes.\" \"Does Master Xu always weave cloth himself before he wears clothes?\" \"No. Master Xu wears coarse hemp.\" \"Does Master Xu wear a cap?\" \"He does.\" \"What kind of cap?\" \"A cap of plain silk.\" \"Does he weave it himself?\" \"No. He trades grain for it.\" \"Why does Master Xu not weave it himself?\" \"It would interfere with his plowing.\" \"Does Master Xu cook with pots and steamers, and plow with iron implements?\" \"Yes.\" \"Does he make them himself?\" \"No. He trades grain for them.\" \"Then trading grain for tools and utensils does not oppress the potter and the smith; and when the potter and the smith trade their tools and utensils for grain, how does that oppress the farmer? And why does Master Xu not work as a potter and smith himself, so that he has everything he uses from within his own house? Why does he go to all the bother of trading with the hundred artisans? Why does Master Xu not mind the trouble?\" \"The work of the hundred artisans certainly cannot be done alongside plowing.\" \"Then can governing the world alone be done alongside plowing? There is the work of great men and the work of small men. Moreover, a single person needs the products of all the hundred crafts. If everyone had to make everything himself before using it, the whole world would be kept running to and fro on the roads. So it is said: some labor with their minds, and some labor with their strength. Those who labor with their minds govern others; those who labor with their strength are governed by others. Those who are governed feed others; those who govern are fed by others. This is a principle accepted throughout the world. In the time of Yao the world had not yet been brought to order. The flood waters flowed out of their courses and inundated the world. Grasses and trees grew thick and luxuriant; birds and beasts multiplied; the five grains did not ripen; birds and beasts pressed upon people, and the tracks of hoof and claw crisscrossed the Central States. Yao alone was troubled by this. He raised up Shun and put him in charge of setting things in order. Shun appointed Yi to take charge of fire. Yi set the mountains and marshes ablaze and burned them, and the birds and beasts fled and hid. Yu dredged the Nine Rivers, cleared the Ji and the Ta, and led them into the sea; he opened up the Ru and the Han, drained the Huai and the Si, and led them into the Yangzi. Only then could the people of the Central States obtain food. At that time Yu spent eight years away from home, and three times he passed his own door without entering. Even if he had wanted to plow, could he have done so? Hou Ji taught the people to sow and reap and to cultivate the five grains. When the five grains ripened, the people were nourished. But human beings have a way of their own: if they are well fed, warmly clothed and comfortably housed but without instruction, they come close to being birds and beasts. The sage [Shun] was troubled by this too, and appointed Xie as Minister of Education to teach them the human relationships: affection between father and son, righteousness between ruler and minister, distinction between husband and wife, precedence between old and young, and trust between friends. Fangxun [Yao] said, 'Encourage them, bring them in, correct them, straighten them, help them, give them wings, so that they find it for themselves; and then follow up by stirring them to virtue.' When the sages were so concerned for the people, did they have leisure to plow? Yao's worry was not finding Shun; Shun's worry was not finding Yu and Gao Yao. One whose worry is that his hundred mu are not tilled is a farmer. To share one's wealth with others is called generosity; to teach others goodness is called loyalty; to find the right man for the world is called benevolence. That is why it…",
+   "earlier": "…heard that you practise humane government. I would like to be given a dwelling and become one of your people.\" Duke Wen gave him a place to live. His followers, some tens of them, all wore coarse hemp and made their living by weaving sandals and mats. Chen Xiang, a follower of Chen Liang, together with his younger brother Xin, came from Song to Teng carrying their plows on their backs and said, \"We have heard that you practise the government of the sages, so you too are a sage. We would like to become the people of a sage.\" Chen Xiang met Xu Xing and was delighted with him. He threw away everything he had learned and studied under him instead. Chen Xiang went to see Mencius and repeated Xu Xing's words: \"The ruler of Teng is truly a worthy ruler. Even so, he has not yet heard the Way. A worthy ruler plows side by side with the people and eats [what he grows]; he cooks his own meals while governing. Now Teng has granaries and treasuries, which means the ruler oppresses the people in order to support himself. How can he be called worthy?\" Mencius said, \"Does Master Xu always sow grain himself before he eats?\" \"Yes.\" \"Does Master Xu always weave cloth himself before he wears clothes?\" \"No. Master Xu wears coarse hemp.\" \"Does Master Xu wear a cap?\" \"He does.\" \"What kind of cap?\" \"A cap of plain silk.\" \"Does he weave it himself?\" \"No. He trades grain for it.\" \"Why does Master Xu not weave it himself?\" \"It would interfere with his plowing.\" \"Does Master Xu cook with pots and steamers, and plow with iron implements?\" \"Yes.\" \"Does he make them himself?\" \"No. He trades grain for them.\" \"Then trading grain for tools and utensils does not oppress the potter and the smith; and when the potter and the smith trade their tools and utensils for grain, how does that oppress the farmer? And why does Master Xu not work as a potter and smith himself, so that he has everything he uses from within his own house? Why does he go to all the bother of trading with the hundred artisans? Why does Master Xu not mind the trouble?\" \"The work of the hundred artisans certainly cannot be done alongside plowing.\" \"Then can governing the world alone be done alongside plowing? There is the work of great men and the work of small men. Moreover, a single person needs the products of all the hundred crafts. If everyone had to make everything himself before using it, the whole world would be kept running to and fro on the roads. So it is said: some labor with their minds, and some labor with their strength. Those who labor with their minds govern others; those who labor with their strength are governed by others. Those who are governed feed others; those who govern are fed by others. This is a principle accepted throughout the world. In the time of Yao the world had not yet been brought to order. The flood waters flowed out of their courses and inundated the world. Grasses and trees grew thick and luxuriant; birds and beasts multiplied; the five grains did not ripen; birds and beasts pressed upon people, and the tracks of hoof and claw crisscrossed the Central States. Yao alone was troubled by this. He raised up Shun and put him in charge of setting things in order. Shun appointed Yi to take charge of fire. Yi set the mountains and marshes ablaze and burned them, and the birds and beasts fled and hid. Yu dredged the Nine Rivers, cleared the Ji and the Ta, and led them into the sea; he opened up the Ru and the Han, drained the Huai and the Si, and led them into the Yangzi. Only then could the people of the Central States obtain food. At that time Yu spent eight years away from home, and three times he passed his own door without entering. Even if he had wanted to plow, could he have done so? Hou Ji taught the people to sow and reap and to cultivate the five grains. When the five grains ripened, the people were nourished. But human beings have a way of their own: if they are well fed, warmly clothed and comfortably housed but without instruction, they come close to being birds and beasts. The sage [Shun] was troubled by this too, and appointed Xie as Minister of Education to teach them the human relationships: affection between father and son, righteousness between ruler and minister, distinction between husband and wife, precedence between old and young, and trust between friends. Fangxun [Yao] said, 'Encourage them, bring them in, correct them, straighten them, help them, give them wings, so that they find it for themselves; and then follow up by stirring them to virtue.' When the sages were so concerned for the people, did they have leisure to plow? Yao's worry was not finding Shun; Shun's worry was not finding Yu and Gao Yao. One whose worry is that his hundred mu are not tilled is a farmer. To share one's wealth with others is called generosity; to teach others goodness is called loyalty; to find the right man for the world is called humaneness. That is why it…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 5,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "…then filial sons and benevolent men, in covering their…",
+   "earlier": "…then filial sons and humane men, in covering their…",
+   "alternatives": [],
+   "why": "The Chinese word 仁 (ren) had been translated as \"humaneness\" and \"humane\" in chapters 1–5 but \"benevolence\" and \"benevolent\" in chapters 6–14. The text now uses \"benevolence\" and \"benevolent\" throughout, the wording found in most of the book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 6,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "殺伐用張",
+   "chosen": "killing and smiting are spread abroad",
+   "earlier": "our punishments are carried out",
+   "alternatives": [],
+   "why": "In 殺伐用張, the words mean plainly that killing (殺) and smiting or attack (伐) are displayed and spread (用張). \"Punishments\" had turned plain slaughter into the language of the law courts.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 6,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "誅其君",
+   "chosen": "He punished the rulers",
+   "earlier": "",
+   "alternatives": [
+    "He put the rulers to death"
+   ],
+   "why": "It was proposed that 誅 in 誅其君，弔其民 means \"put to death\", as in 6:9 and 10:4, and that \"punished\" softens it. \"Punished the rulers\" was kept as a fair rendering of 誅其君 where the subject is a punishing military campaign.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/slant-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 6,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "使禹治之",
+   "chosen": "Yu was set to bring it under control.",
+   "earlier": "Yao had Yu bring it under control.",
+   "alternatives": [],
+   "why": "The Chinese 使禹治之 does not name who sent Yu, and tradition, as well as 5:4, has Shun employ him. Naming Yao was wrong, so the text now says only that Yu was set to bring it under control.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 6,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "氾濫於中國",
+   "chosen": "flooded the Central States",
+   "earlier": "flooded the Middle Kingdom",
+   "alternatives": [],
+   "why": "中國 in 氾濫於中國 is translated \"the Central States\" elsewhere in this book, as in 1:7 and 5:4. \"Middle Kingdom\" brought in the name of the later unified empire.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 7,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "身弒國亡",
+   "chosen": "will himself be murdered",
+   "earlier": "will himself be killed",
+   "alternatives": [],
+   "why": "The word 弒 in 身弒國亡 means a ruler being killed by his own subject, translated \"murder\" elsewhere, as in 1:1, 2:8 and 6:9. \"Killed\" lost that meaning, so the text now says \"murdered\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 7,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "上帝既命",
+   "chosen": "but when the Lord on High had given the mandate",
+   "earlier": "but when God had given the mandate",
+   "alternatives": [],
+   "why": "上帝 is translated \"the Lord on High\" in 2:3. A bare \"God\" here read in the idea of a single God as in monotheism and was inconsistent, so the text now says \"the Lord on High\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 7,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "祼將于京",
+   "chosen": "in our capital",
+   "earlier": "",
+   "alternatives": [
+    "in the capital"
+   ],
+   "why": "It was proposed to say \"the capital\", since 祼將于京 has no \"our\". \"Our capital\" was kept because the Ode speaks in the voice of the Zhou, and 京 is the Zhou capital.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/final-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 8,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "而後可以有為",
+   "chosen": "is he able to do great things",
+   "earlier": "",
+   "alternatives": [
+    "is he able to accomplish things"
+   ],
+   "why": "It was proposed to drop \"great\", which is not in 而後可以有為. It was kept because 有為 in Mencius carries the sense of real achievement (compare 4:2), so \"do great things\" heightens it slightly but does not misstate the saying.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/final-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 8,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "被髮纓冠",
+   "chosen": "even with your hair still loose and your cap tied on over it",
+   "earlier": "even with your hair loose and your cap-strings untied",
+   "alternatives": [],
+   "why": "The Chinese 被髮纓冠 describes hair left unbound and cap strings tied on in haste. The strings are not untied, so the text now says the cap is tied on over the loose hair.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 8,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "被髮纓冠而往救之",
+   "chosen": "…them with your hair still loose and your cap tied on over it",
+   "earlier": "…them with your hair loose and your cap-strings untied",
+   "alternatives": [],
+   "why": "The Chinese 被髮纓冠而往救之 means going to the rescue with cap strings tied on over loose hair. The strings are not untied, and the text now says so.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 9,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "莫之致而至者",
+   "chosen": "what comes though no one brings it is fate",
+   "earlier": "",
+   "alternatives": [
+    "what comes though no one brings it is destiny"
+   ],
+   "why": "It was proposed to use \"destiny\" for 命, since \"fate\" suggests an impersonal fatalism. \"Fate\" was kept because it is a standard rendering and not wrong; 9:8 also uses it, so changing one verse would not make the book consistent.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/slant-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 10,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "當紂之時",
+   "chosen": "Zhou [the last Shang king]",
+   "earlier": "Zhou [the tyrant]",
+   "alternatives": [],
+   "why": "The Chinese 當紂之時 has only the name 紂. The text now explains him neutrally as the last Shang king, to match 6:9, instead of calling him the tyrant.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 10,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "斯孔子受之矣",
+   "chosen": "then even Confucius would have accepted it",
+   "earlier": "",
+   "alternatives": [
+    "then Confucius would have accepted it"
+   ],
+   "why": "It was proposed to drop \"even\", since 斯孔子受之矣 has no such word. It was kept because the sense is implied here, with Confucius as the strict standard, and D. C. Lau also has \"even\".",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/check-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 10,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "又不能養也",
+   "chosen": "nor support them properly",
+   "earlier": "",
+   "alternatives": [
+    "nor support them"
+   ],
+   "why": "It was proposed to drop \"properly\", since 又不能養也 has no word for it. It was kept because Duke Mu did send food but in an improper way, which is the point of the story, and the next line asks about proper support.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/check-findings.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 10,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "勇士",
+   "chosen": "the brave man",
+   "earlier": "the brave scholar",
+   "alternatives": [],
+   "why": "勇士 means a brave man or warrior, not a scholar; the scholar-like figure in the saying is the other one, the 志士. The text now says \"the brave man\", as this same saying reads in chapter 6, verse 1.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 11,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "瞽瞍",
+   "chosen": "with Gusou as father",
+   "earlier": "with the Blind Man as father",
+   "alternatives": [],
+   "why": "The name 瞽瞍 is written \"Gusou\" in 9:4 and elsewhere. The text now uses that one form here too, instead of \"the Blind Man\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 12,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "其知者",
+   "chosen": "those who understood him thought",
+   "earlier": "those who understood a little thought",
+   "alternatives": [],
+   "why": "The Chinese 其知者 does not say \"a little\". Those words had been added, and the text now speaks of those who understood him.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 12,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "以微罪行",
+   "chosen": "on account of a slight fault",
+   "earlier": "on account of a slight fault [of the ruler's]",
+   "alternatives": [],
+   "why": "In 以微罪行, Confucius left over a slight offence of his own, so as not to expose the ruler's fault, as the commentators Zhao Qi and Zhu Xi read it. The added words \"of the ruler's\" reversed this and have been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 12,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "The state of Yu did not employ Baili Xi",
+   "earlier": "Yu did not employ Baili Xi",
+   "alternatives": [],
+   "why": "Here 虞 is the state of Yu, not the sage Yu (禹) named elsewhere. The text now says \"the state of Yu\" so it is not read as the sage.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 13,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "不恥不若人",
+   "chosen": "of not measuring up to other people, in what way will one ever measure up to them?",
+   "earlier": "of being unlike other people, in what way will one ever be like them?",
+   "alternatives": [],
+   "why": "In 不恥不若人, the words 不若 mean \"not as good as\", not \"unlike\". The text now speaks of not measuring up to other people.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 13,
+   "verse": "42",
+   "verses": [
+    "42"
+   ],
+   "source": "以道殉身",
+   "chosen": "the Way goes wherever one's person goes",
+   "earlier": "one's person follows the Way wherever it goes",
+   "alternatives": [],
+   "why": "In 以道殉身, the Way is made to follow the person, the reverse of 以身殉道 in the next clause. The earlier English had the direction backwards.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 14,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "梓匠輪輿",
+   "chosen": "A joiner, carpenter, wheelwright, or carriage maker",
+   "earlier": "A carpenter or a wheelwright",
+   "alternatives": [],
+   "why": "The Chinese 梓匠輪輿 names four crafts, not two. The text now lists the joiner, carpenter, wheelwright and carriage maker.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  },
+  {
+   "book": "mencius",
+   "chapter": 14,
+   "verse": "34",
+   "verses": [
+    "34"
+   ],
+   "source": "堂高數仞",
+   "chosen": "Halls several ren high",
+   "earlier": "Halls many ren high",
+   "alternatives": [],
+   "why": "In 堂高數仞, the number is \"several\" ren, not \"many\". The text now says the halls are several ren high.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-men/applied.tsv"
+  }
+ ]
+}

@@ -154,3 +154,68 @@ part of the translation).
 | coord | 2ma-1 | 1:1 | в Египте, радоваться | в Египте, - радоваться | style: the Synodal's " - радоваться" (Jas 1:1), as every other greeting here |
 | coord | all | (44 places) | Итак, | Итак | style: no comma after Итак, as the Synodal most often (195 against 117) |
 | coord | bar | 6:7 | ангел Мой | Ангел Мой | style: capitalised, as the Synodal and the rest of these books (Fable) |
+
+## Dec 29: cross-family and slant checks
+
+Run with `npx tsx scripts/translate/run.mts synodal-ai-deut` (the ai-translation-standard skill). This version had
+already been read in full (above), so this pass added the two checks the standard asks for that had not been run.
+
+- **Cross-family check.** A random **1,200** of the 4,082 verses translated back into English by a local model of a
+  different family (translategemma:12b, Google's Gemma; not Claude) without seeing the Greek, and compared by script
+  with Brenton's English. 103 flagged, each ruled by a Claude reviewer: 102 false alarms, **1 fixed**: Wisdom 15:5
+  "и безумный вожделеет" (the subject is the fool, not "he"). One more by the coordinator after the French and Italian
+  checks found the same slip: Sirach 34:2 "отнимет дремоту" (ἀπαιτήσει: care takes slumber away, not "demands" it).
+- **Slant check.** The 260 verses with the most doctrine-sensitive words, read by one fresh reviewer, ruled by a second
+  (Opus): no doctrinal tilt found; divine names and key terms consistent. 2 findings, **both applied**: Sirach 45:23
+  "совершил умилостивление" (the verb needs its object) and 48:10 "записан" (καταγραφείς: written down).
+- **Found by the other languages' checks.** 1 Maccabees 10:82 now has a chapter note (the Greek on disk has φάραγγα,
+  "ravine", an evident slip for φάλαγγα, "phalanx", which this version's "фалангою" follows).
+
+<!-- translate:bar synodal-ai-deut -->
+### Second pass (Dec 29): the frozen pass bar
+
+Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.
+<!-- /translate:bar synodal-ai-deut -->
+
+<!-- translate:report synodal-ai-deut -->
+### Second pass (Dec 29): results (written by scripts/translate/run.mts)
+
+```json
+{
+ "version": "synodal-ai-deut",
+ "updated": "2026-12-29",
+ "brief": "kept",
+ "verses": 4082,
+ "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+ "priorChecked": 0,
+ "xfam": {
+  "model": "translategemma:12b",
+  "mode": "bt",
+  "verses": 1200,
+  "flags": 103,
+  "falseAlarms": 102,
+  "fixes": {
+   "grammar": 1,
+   "meaning": 1
+  },
+  "status": "done"
+ },
+ "slant": {
+  "verses": 260,
+  "findings": 2,
+  "fixes": {
+   "grammar": 1,
+   "meaning": 1
+  }
+ },
+ "rounds": []
+}
+```
+
+| Stage | Verse | Kind | Old | New | Reason |
+|---|---|---|---|---|---|
+| slant | sir-4 45:23 | grammar | и умилостивил за Израиля | и совершил умилостивление за Израиля | ἐξιλάσατο περὶ τοῦ Ἰσραήλ = made atonement for Israel; "умилостивил за" has no object and is ungrammatical |
+| slant | sir-4 48:10 | meaning | ты предназначен в обличениях | ты записан в обличениях | ὁ καταγραφεὶς = written down, recorded; "предназначен" reads an appointment or predestination into it |
+| xfam | wis 15:5 | grammar | и он вожделеет | и безумный вожделеет | ποθεῖ is singular and generic (the fool), but TR has only plural "безумным" before "он", so the pronoun reads as "вид" (the sight) doing the longing |
+| xfam | sir-3 34:2 | meaning | потребует дремоты | отнимет дремоту | ἀπαιτήσει νυσταγμόν: care takes away slumber |
+<!-- /translate:report synodal-ai-deut -->

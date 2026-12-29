@@ -1,0 +1,867 @@
+{
+ "schema": 2,
+ "version": "synodal-ai-deut",
+ "work": "bible",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "1ma",
+   "chapter": 2,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "καθίσαι ἐκεῖ",
+   "chosen": "сидеть там",
+   "earlier": "сидеть здесь",
+   "alternatives": [],
+   "why": "The Greek καθίσαι ἐκεῖ means to sit \"there\", not \"here\". The text was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 2,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "ἐπὶ τὸν βωμόν",
+   "chosen": "заколол его на идольском жертвеннике",
+   "earlier": "заколол его на жертвеннике",
+   "alternatives": [],
+   "why": "The Greek word here is βωμός, an idol altar (as in 2:23), not θυσιαστήριον. The text now says it was an idol altar.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 2,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "τὸν βωμὸν καθεῖλε",
+   "chosen": "и идольский жертвенник разрушил",
+   "earlier": "и жертвенник разрушил",
+   "alternatives": [],
+   "why": "The Greek τὸν βωμὸν καθεῖλε uses βωμός, an idol altar. The text now says it was the idol altar that he pulled down.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "Καὶ ἔλαβε τὰ σκῦλα",
+   "chosen": "И взял он добычу их",
+   "earlier": "И взяли добычу их",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἔλαβε τὰ σκῦλα is singular: Judas took the spoils. The text now uses the singular.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 4,
+   "verse": "58",
+   "verses": [
+    "58"
+   ],
+   "source": "ἀπεστράφη ὄνειδος ἐθνῶν",
+   "chosen": "отвращено поношение язычников",
+   "earlier": "отвращено поношение от язычников",
+   "alternatives": [],
+   "why": "The Greek ἀπεστράφη ὄνειδος ἐθνῶν means the reproach of the Gentiles was removed. The earlier \"от язычников\" read as if it were turned away from the Gentiles.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "82",
+   "verses": [
+    "82"
+   ],
+   "source": "φάραγγα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "φάλαγγα"
+   ],
+   "why": "The Greek text used here (Brenton's Septuagint) reads φάραγγα, “ravine”, which is evidently a slip for φάλαγγα, “phalanx”. The translation follows the sense “phalanx”.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "αὶ ἡμεῖς οὖν",
+   "chosen": "Итак и мы, хотя",
+   "earlier": "И мы, хотя",
+   "alternatives": [],
+   "why": "The Greek Kαὶ ἡμεῖς οὖν includes οὖν, \"so\" or \"therefore\". It had not been translated and is now included.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "40",
+   "verses": [
+    "40"
+   ],
+   "source": "μήποτε οὐκ ἐάσῃ αὐτόν",
+   "chosen": "что Ионафан не допустит его",
+   "earlier": "как бы Ионафан не допустил его",
+   "alternatives": [],
+   "why": "The Greek μήποτε οὐκ ἐάσῃ αὐτόν means he feared Jonathan would not let him. The earlier Russian meant he feared Jonathan would let him.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "ἐμίαινον κύκλῳ τῶν ἁγίων",
+   "chosen": "оскверняли вокруг",
+   "earlier": "оскверняли все вокруг",
+   "alternatives": [],
+   "why": "The Greek ἐμίαινον κύκλῳ τῶν ἁγίων has no word for \"everything\". The added \"все\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 6,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Καὶ τὸ μὴ πολὺν χρόνον",
+   "chosen": "И то",
+   "earlier": "Ибо и то",
+   "alternatives": [],
+   "why": "The Greek Καὶ τὸ μὴ πολὺν χρόνον has a plain \"and\", with no word for \"for\". The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 6,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "πλανηθῶσι διʼ ἐμέ",
+   "chosen": "впали в заблуждение чрез меня, и я навлек бы",
+   "earlier": "не впали в заблуждение чрез меня, а я навлек бы",
+   "alternatives": [],
+   "why": "The Greek has no \"not\": it states what pretending would cause, that the young would be led astray and he would get shame (following from 6:24). The added \"не\" reversed this and \"а\" broke the pairing, so both were corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "πάλιν ἀναστήσεσθαι ὑπʼ αὐτοῦ",
+   "chosen": "что Он опять воскресит их;",
+   "earlier": "что Он опять воскресит;",
+   "alternatives": [],
+   "why": "The Greek πάλιν ἀναστήσεσθαι ὑπʼ αὐτοῦ, \"to be raised again by Him\", is said of those who are dying. The Russian verb \"воскресит\" needs an object, so the word for \"them\" was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "καρτέρει",
+   "chosen": "и смотри на великую",
+   "earlier": "и увидишь великую",
+   "alternatives": [],
+   "why": "The Greek καρτέρει, καὶ θεώρει has two commands, \"wait, and behold\". The earlier \"увидишь\" turned the second into a future.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 10,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "συνεγγίζοντος αὐτοῦ",
+   "chosen": "когда тот приближался",
+   "earlier": "когда он приближался",
+   "alternatives": [],
+   "why": "The one approaching in the Greek συνεγγίζοντος αὐτοῦ is Timothy (10:24). \"Он\" just after \"с Маккавеем\" read as Maccabeus, so the wording was changed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 10,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The place name is Gazara (Γάζαρα), often identified with Gezer; some suggest it is Jazer.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 11,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "πολιορκοῦντα αὐτόν",
+   "chosen": "что тот осаждает",
+   "earlier": "что он осаждает",
+   "alternatives": [],
+   "why": "The Greek πολιορκοῦντα αὐτόν means that Lysias was besieging. \"Он\" just after \"бывшие с Маккавеем\" read as Maccabeus, so the wording was changed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 11,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "προηγούμενος αὐτῶν",
+   "chosen": "явился впереди них всадник",
+   "earlier": "явился пред ними всадник",
+   "alternatives": [],
+   "why": "The Greek προηγούμενος αὐτῶν means going before them, leading them. The earlier \"пред ними\", in front of their eyes, lost that sense.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ἐπὶ ἄνθρωπον Ἰσραὴλ καὶ Ἰούδα",
+   "chosen": "о муже",
+   "earlier": "о всяком муже",
+   "alternatives": [],
+   "why": "The Greek ἐπὶ ἄνθρωπον Ἰσραὴλ καὶ Ἰούδα has no word for \"every\". The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 3,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "Ὅτι οἱ τὸ ἀργύριον τεκταίνοντες",
+   "chosen": "Ибо обделывающие",
+   "earlier": "Ибо и обделывающие",
+   "alternatives": [],
+   "why": "The Greek Ὅτι οἱ τὸ ἀργύριον τεκταίνοντες has no καί, \"also\". The extra word was removed, a small fix.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 3,
+   "verse": "37",
+   "verses": [
+    "37"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek gives no subject for \"appeared on earth and lived among men\". The passage (3:9-4:1) is about wisdom, so the translation reads \"she\" (она), while traditional renderings read \"He\" (Он), meaning God.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 3,
+   "verse": "37",
+   "verses": [
+    "37"
+   ],
+   "source": "ὤφθη",
+   "chosen": "она явилась на земле и обращалась",
+   "earlier": "Он явился на земле и обращался",
+   "alternatives": [],
+   "why": "The Greek ὤφθη gives no subject. The passage (3:9-4:1) is about wisdom, and 4:1 goes on \"Αὕτη ἡ βίβλος\", so the text now reads \"she\", as the Italian and other versions do.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here (Brenton's Septuagint) has twelve myriads, 120,000, horsemen, while Brenton's English has 12,000, as 2:15 has for the mounted archers. The Russian follows the Greek.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 7,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "συνέταξαν",
+   "chosen": "и они повелели",
+   "earlier": "и он повелел",
+   "alternatives": [],
+   "why": "The Greek used here has the plural συνέταξαν, \"they ordered\". The text now uses the plural.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 8,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "τοῦ δεσμεύοντος τὸ δρᾶγμα",
+   "chosen": "над вязавшим снопы",
+   "earlier": "над вязавшими снопы",
+   "alternatives": [],
+   "why": "The Greek τοῦ δεσμεύοντος τὸ δρᾶγμα is singular, the one man binding sheaves. The text now uses the singular.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 8,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "Ὑμεῖς στήσεσθε",
+   "chosen": "Вы станете у ворот",
+   "earlier": "Вы станьте у ворот",
+   "alternatives": [],
+   "why": "The Greek Ὑμεῖς στήσεσθε is a statement about the future, not a command. The text now says \"you will stand\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 10,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "οἳ ἀφεθέντες δυνήσονται",
+   "chosen": "которые, будучи оставлены, смогут",
+   "earlier": "потому что оставленные смогут",
+   "alternatives": [],
+   "why": "The Greek has a relative clause, οἳ ἀφεθέντες δυνήσονται, \"who, if left, will be able\", with no word for \"because\". The added \"because\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 11,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "καὶ κατελάβετο αὐτοὺς ἁμάρτημα",
+   "chosen": "и овладел ими грех",
+   "earlier": "ибо овладел ими грех",
+   "alternatives": [],
+   "why": "The Greek καὶ κατελάβετο αὐτοὺς ἁμάρτημα has a plain \"and\". The added \"for\" was replaced.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 11,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "ὅτι ἐὰν ποιήσῃς",
+   "chosen": "ибо если сделаешь",
+   "earlier": "и если сделаешь",
+   "alternatives": [],
+   "why": "The Greek ὅτι ἐὰν ποιήσῃς begins with ὅτι, \"for\". That word had been dropped and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 12,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "ὡς ἀνέβη",
+   "chosen": "И, когда выходила из воды, молилась",
+   "earlier": "И, выходя, молилась",
+   "alternatives": [],
+   "why": "The Greek ὡς ἀνέβη means when she came up from bathing at the spring (12:7), not when she was going out. The text now says so.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "παραβολὴ ἐπιστήμης",
+   "chosen": "притча ведения",
+   "earlier": "притчи ведения",
+   "alternatives": [],
+   "why": "The Greek has the singular παραβολὴ ἐπιστήμης, \"a proverb of knowledge\". The plural is not in the text, so the singular is now used.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 16,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "μὴ ἔπεχε ἐπὶ τὸν τόπον αὐτῶν",
+   "chosen": "не надейся на место их",
+   "earlier": "не надейся на число их",
+   "alternatives": [],
+   "why": "The Greek used here, μὴ ἔπεχε ἐπὶ τὸν τόπον αὐτῶν, speaks of their place, or standing, not their number. Brenton's English \"multitude\" follows another reading.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 16,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "οἳ ἀπέστησαν τῇ ἰσχύϊ αὐτῶν",
+   "chosen": "отпали в силе своей",
+   "earlier": "отпали, надеясь на силу свою",
+   "alternatives": [],
+   "why": "The Greek οἳ ἀπέστησαν τῇ ἰσχύϊ αὐτῶν says they fell away \"in\" or \"by\" their strength. The added word for \"trusting\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 20,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "χάριτες δὲ μωρῶν ἐκχυθήσονται",
+   "chosen": "прольются",
+   "earlier": "прольются впустую",
+   "alternatives": [],
+   "why": "The Greek χάριτες δὲ μωρῶν ἐκχυθήσονται means the favours of fools \"shall be poured out\". The added \"in vain\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 22,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "ἵνα μὴ πέσω ἀπʼ αὐτῆς",
+   "chosen": "не пасть от нее",
+   "earlier": "не пасть от них",
+   "alternatives": [],
+   "why": "The Greek ἵνα μὴ πέσω ἀπʼ αὐτῆς refers to one thing, the guard or seal. The text now uses the singular, not the plural.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 27,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "γεώργιον ξύλου ἐκφαίνει ὁ καρπὸς αὐτοῦ",
+   "chosen": "Плод показывает возделывание дерева",
+   "earlier": "Возделывание дерева показывает плод его",
+   "alternatives": [],
+   "why": "In the Greek γεώργιον ξύλου ἐκφαίνει ὁ καρπὸς αὐτοῦ, the fruit is the subject: the fruit shows how the tree was tended. The earlier Russian had the tending showing the fruit.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 27,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "ἐν τοῖς λόγοις σου δώσει σκάνδαλον",
+   "chosen": "положит соблазн",
+   "earlier": "найдет повод к соблазну",
+   "alternatives": [],
+   "why": "The Greek ἐν τοῖς λόγοις σου δώσει σκάνδαλον means he will set a stumbling block, such as slander, in your words. It does not mean he will \"find an occasion\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 34,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ἀῤῥώστημα βαρὺ ἐκνήψει ὕπνος",
+   "chosen": "сон отрезвит от тяжкой болезни",
+   "earlier": "тяжкая болезнь прогонит сон",
+   "alternatives": [],
+   "why": "The Greek used here, ἀῤῥώστημα βαρὺ ἐκνήψει ὕπνος, makes sleep the subject: sleep sobers from a heavy sickness. The earlier Russian followed the other reading, that a sore disease breaks sleep, as in Brenton and the KJV.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 34,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ἀπαιτήσει νυσταγμόν",
+   "chosen": "отнимет дремоту",
+   "earlier": "потребует дремоты",
+   "alternatives": [],
+   "why": "The Greek ἀπαιτήσει νυσταγμόν means that care takes away slumber. The text now says « отнимет дремоту ».",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/synodal-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 35,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Καὶ ἐπὶ τούτοις",
+   "chosen": "И за это",
+   "earlier": "И за все это",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἐπὶ τούτοις means \"and for these things\", with no word for \"all\". The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 38,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "καὶ ἐν ἐκκλησίᾳ",
+   "chosen": "и в собрании",
+   "earlier": "но в собрании",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐν ἐκκλησίᾳ has a plain \"and\", not \"but\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "Κάμινον φυσῶν",
+   "chosen": "Раздувающий горн - в работах зноя",
+   "earlier": "Раздувают горн в работах зноя",
+   "alternatives": [],
+   "why": "The Greek Κάμινον φυσῶν speaks of one person blowing a furnace, not \"they blow\". The text now uses the singular.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "Ἰησοῦς",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "νήσους"
+   ],
+   "why": "The Greek here (Brenton's Septuagint) reads Ἰησοῦς, \"Jesus\", which is an evident slip for νήσους, \"islands\". The translation follows \"islands\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 48,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ὁ καταγραφεὶς",
+   "chosen": "ты записан в обличениях",
+   "earlier": "ты предназначен в обличениях",
+   "alternatives": [],
+   "why": "The Greek ὁ καταγραφεὶς means written down or recorded. « Предназначен » read an appointment or predestination into it, so the text now says « записан ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/synodal-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 48,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "τὸν Γώγ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "τὸ ὕδωρ"
+   ],
+   "why": "The Greek here (Brenton's Septuagint) reads τὸν Γώγ, \"Gog\", where other editions have τὸ ὕδωρ, \"water\". The translation follows \"water\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ἠλαττώθη",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here (Brenton's Septuagint) reads ἠλαττώθη, \"was made less\", which makes no sense of a cistern. The translation follows the sense \"was hewn out\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἐν ποιήσει λιμοῦ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here (Brenton's Septuagint) reads ἐν ποιήσει λιμοῦ, \"in the doing of hunger\", while other copies have \"of the law\". The translation gives the plain sense.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 2,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "ἀπέδρα",
+   "chosen": "и бежал, и вот",
+   "earlier": "и бегал, и вот",
+   "alternatives": [],
+   "why": "The Greek ἀπέδρα means he ran away, or fled (compare 1:19), not that he ran about. The text now says he ran away.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 3,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "μετʼ ὀδύνης",
+   "chosen": "с болезнью",
+   "earlier": "с болезнью сердца",
+   "alternatives": [],
+   "why": "The Greek μετʼ ὀδύνης means \"with grief\" and has no word for \"heart\" (καρδίας). The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 3,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "μηκέτι",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here (Brenton's Septuagint) puts μηκέτι, \"no more\", before \"to have pity on me\" (\"and no more to pity me, and to hear reproach\"). The translation follows the sense \"have pity on me, and let me hear no more reproach\", as Brenton's English does.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ἔαρος",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Many translations, such as the KJV and Brenton, read \"spring\" (ἔαρος) here, but the Greek has ἀέρος, \"of the air\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 12,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "μυσταθείας σου",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "μύστας θιάσου"
+   ],
+   "why": "The Greek here (Brenton's Septuagint) reads μυσταθείας σου, \"of thy ...\", an evident slip, where other editions read μύστας θιάσου, \"initiates of a band\". The translation follows that sense, \"the initiates in blood from the midst of their band\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 15,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "Καὶ γὰρ κεραμεύς",
+   "chosen": "Ибо и горшечник, с трудом",
+   "earlier": "И горшечник, с трудом",
+   "alternatives": [],
+   "why": "The Greek Καὶ γὰρ κεραμεύς includes γάρ, \"for\", which had been left out. It is now restored, as in 12:3 of this book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-ru.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "οὖν",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "οὐ"
+   ],
+   "why": "The Greek here (Brenton's Septuagint) reads οὖν, \"so\", where other editions have οὐ, \"not\". The translation follows the sense \"because they had not suffered\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-ru.md"
+  }
+ ]
+}

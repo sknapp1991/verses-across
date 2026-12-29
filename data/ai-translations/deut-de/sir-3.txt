@@ -38,7 +38,7 @@
 26:13	Die Anmut eines Weibes erfreut ihren Mann, und ihre Verständigkeit macht seine Gebeine fett.
 26:14	Ein schweigsames Weib ist eine Gabe des HERRN, und nichts ist zu vergleichen einer wohlgezogenen Seele.
 26:15	Ein schamhaftes Weib ist Gnade über Gnade, und keine Wage wiegt eine züchtige Seele auf.
-26:16	Wie die Sonne, wenn sie aufgeht in der Höhe des HERRN, so ist die Schönheit eines guten Weibes in der Zierde ihres Hauses.
+26:16	Wie die Sonne, wenn sie aufgeht in der Höhe des HERRN, so ist die Schönheit eines guten Weibes in der Zierde seines Hauses.
 26:17	Wie die Lampe, die da leuchtet auf dem heiligen Leuchter, so ist die Schönheit des Angesichts an einem gesetzten Alter.
 26:18	Wie die goldenen Säulen auf silbernen Füßen, so sind schöne Beine an einer festen Brust.
 26:28	Über zwei Stücke betrübt sich mein Herz, und über das dritte kommt mich Zorn an: wenn ein Kriegsmann Not leidet aus Armut, und wenn verständige Männer verachtet werden wie Kot; und wenn einer von der Gerechtigkeit zur Sünde zurückfällt, den wird der HERR zum Schwert bereiten.
@@ -65,7 +65,7 @@
 27:20	Jage ihm nicht nach, denn er ist zu weit davon; er ist entronnen wie ein Reh aus dem Strick.
 27:21	Denn eine Wunde kann man verbinden, und eine Schmähung kann man versöhnen; wer aber Heimlichkeiten offenbart, der ist ohne Hoffnung.
 27:22	Wer mit den Augen winkt, der hat Böses im Sinn, und niemand wird ihn davon abbringen.
-27:23	Vor deinen Augen ist sein Mund süß, und er bewundert deine Worte; aber hernach verkehrt er seinen Mund und gibt deinen Worten einen Anstoß.
+27:23	Vor deinen Augen ist sein Mund süß, und er bewundert deine Worte; aber hernach verkehrt er seinen Mund und bereitet dir mit deinen Worten einen Fallstrick.
 27:24	Vieles habe ich gehaßt, aber nichts, das ihm gleich wäre; und der HERR wird ihn auch hassen.
 27:25	Wer einen Stein in die Höhe wirft, der wirft ihn auf seinen eigenen Kopf; und ein heimtückischer Schlag teilt Wunden aus.
 27:26	Wer eine Grube gräbt, der fällt selbst hinein; und wer einen Strick legt, der wird selbst darin gefangen.
@@ -105,7 +105,7 @@
 29:4	Viele achten das Geliehene, als hätten sie es gefunden, und machen denen Mühe, die ihnen geholfen haben.
 29:5	Bis er's empfängt, küßt er dem andern die Hand und demütigt seine Stimme um des Nächsten Gutes willen; aber wenn er's wiedergeben soll, so zieht er's hin und gibt verdrossene Worte und gibt der Zeit die Schuld.
 29:6	Vermag er's, so bekommt jener kaum die Hälfte wieder und muß es achten, als hätte er's gefunden; wo nicht, so hat er ihn um sein Geld gebracht und hat an ihm umsonst einen Feind gewonnen; der bezahlt ihn mit Fluchen und Schelten und gibt ihm Schmach für Ehre.
-29:7	Darum wenden sich viele ab um solcher Bosheit willen; sie scheuen sich, daß sie umsonst ums Ihre gebracht werden.
+29:7	Viele wenden sich ab um solcher Bosheit willen; sie scheuen sich, daß sie umsonst ums Ihre gebracht werden.
 29:8	Doch habe Geduld mit dem Elenden und laß ihn nicht lange auf deine Wohltat warten.
 29:9	Um des Gebotes willen nimm dich des Armen an, und laß ihn in seiner Not nicht leer von dir.
 29:10	Verliere lieber dein Geld um deines Bruders und Freundes willen, und laß es nicht unter einem Stein verrosten und verderben.
@@ -214,7 +214,7 @@
 32:17	Das Gebet des Elenden dringt durch die Wolken, und es läßt sich nicht trösten, bis es hinzukommt, und weicht nicht, bis der Höchste darein sieht; und er wird recht richten und Gericht halten.
 32:18	Und der HERR wird nicht säumen noch lange zusehen über ihnen, bis er den Unbarmherzigen die Lenden zerschmettere und den Heiden Rache vergelte; bis er die Menge der Frevler wegnehme und die Zepter der Ungerechten zerbreche;
 32:19	bis er einem jeglichen vergelte nach seinen Taten und der Menschen Werke nach ihren Gedanken; bis er seinem Volk Recht schaffe und sie erfreue mit seiner Barmherzigkeit.
-32:20	Lieblich ist die Barmherzigkeit in der Zeit der Trübsal, wie die Regenwolken in der Zeit der Dürre.
+32:20	Lieblich ist die Barmherzigkeit in der Zeit seiner Trübsal, wie die Regenwolken in der Zeit der Dürre.
 33:1	Erbarme dich unser, du Herr, Gott aller Dinge, und siehe darein;
 33:2	und laß deine Furcht über alle Heiden kommen.
 33:3	Hebe deine Hand auf über die fremden Heiden, daß sie deine Macht sehen.
@@ -228,7 +228,7 @@
 33:11	Sammle alle Stämme Jakobs.
 33:12	Ein fröhliches und gutes Herz nimmt sich seiner Speisen und Gerichte an.
 34:1	Das Wachen um den Reichtum verzehrt den Leib, und die Sorge darum vertreibt den Schlaf.
-34:2	Die Sorge des Wachens fordert den Schlummer, wie eine schwere Krankheit den Schlaf vertreibt.
+34:2	Die Sorge des Wachens nimmt den Schlummer, wie eine schwere Krankheit den Schlaf vertreibt.
 34:3	Der Reiche arbeitet und sammelt Gut, und wenn er ruht, so wird er seiner Wollust satt;
 34:4	der Arme arbeitet bei seiner geringen Nahrung, und wenn er ruht, so leidet er Mangel.
 34:5	Wer das Gold lieb hat, der bleibt nicht gerecht; und wer dem Verderben nachjagt, der wird desselben voll werden.
@@ -237,7 +237,7 @@
 34:8	Wohl dem Reichen, der unsträflich erfunden wird, und der nicht dem Golde nachgeht!
 34:9	Wer ist der? so wollen wir ihn selig preisen; denn er hat Wunder getan unter seinem Volk.
 34:10	Wer ist darin bewährt und vollkommen erfunden? der mag sich des rühmen. Wer konnte übertreten, und hat nicht übertreten? und Böses tun, und hat's nicht getan?
-34:11	Darum wird sein Gut bestehen, und die Gemeinde wird seine Almosen preisen.
+34:11	Sein Gut wird bestehen, und die Gemeinde wird seine Almosen preisen.
 34:12	Sitzest du an einem großen Tisch, so sperre deinen Rachen nicht auf und sprich nicht: Es ist viel darauf!
 34:13	Gedenke, daß ein neidisches Auge ein böses Ding ist. Was ist geschaffen, das ärger wäre denn das Auge? darum weint es über alles, was ihm vorkommt.
 34:14	Wohin jener sieht, da strecke deine Hand nicht aus, und dränge dich nicht mit ihm in die Schüssel.
@@ -245,7 +245,7 @@
 34:16	Iß wie ein Mensch, was dir vorgesetzt ist, und schlinge nicht, auf daß man dich nicht hasse.
 34:17	Höre um der Zucht willen zuerst auf, und sei nicht unersättlich, daß du nicht anstoßest.
 34:18	Und sitzest du unter vielen, so strecke deine Hand nicht vor ihnen aus.
-34:19	Wie gar ist einem wohlgezogenen Menschen das Wenige genug! darum keucht er nicht auf seinem Bette.
+34:19	Wie gar ist einem wohlgezogenen Menschen das Wenige genug! und er keucht nicht auf seinem Bette.
 34:20	Gesunder Schlaf kommt von mäßigem Essen; er steht frühe auf und ist frisch bei sich selbst. Aber Pein des Wachens und Brechen und Bauchgrimmen hat der unersättliche Mann.
 34:21	Und hast du dich mit Speisen übernommen, so stehe mitten davon auf, so wirst du Ruhe haben.
 34:22	Höre mir zu, mein Kind, und verachte mich nicht; zuletzt wirst du meine Worte wahr finden. In allen deinen Werken sei hurtig, so wird dir keine Krankheit widerfahren.
@@ -253,7 +253,7 @@
 34:24	Über den, der karg ist mit seinem Brot, murrt die Stadt, und das Zeugnis von seiner Kargheit ist gewiß.
 34:25	Sei nicht ein Held beim Wein; denn der Wein hat viele verderbt.
 34:26	Wie der Ofen den Stahl bewährt, wenn er gehärtet wird, also bewährt der Wein die Herzen, wenn die Hoffärtigen hadern.
-34:27	Der Wein ist dem Menschen wie das Leben, so man ihn mäßig trinkt. Was ist's für ein Leben dem, der des Weines mangelt? denn er ist geschaffen, daß er die Menschen fröhlich mache.
+34:27	Der Wein ist dem Menschen wie das Leben, so man ihn mäßig trinkt. Was ist's für ein Leben dem, der des Weines mangelt? und er ist geschaffen, daß er die Menschen fröhlich mache.
 34:28	Der Wein, zu rechter Zeit und genugsam getrunken, ist Wonne des Herzens und Freude der Seele;
 34:29	aber Bitterkeit der Seele ist der Wein, so man sein zuviel trinkt, mit Reizen und Fallen.
 34:30	Die Trunkenheit macht den Narren noch zorniger, daß er anläuft; sie mindert die Kraft und schlägt Wunden dazu.
@@ -276,7 +276,7 @@
 35:16	Die den HERRN fürchten, finden das Recht und lassen ihre Gerechtigkeit leuchten wie ein Licht.
 35:17	Ein sündiger Mensch weicht der Strafe aus und findet eine Auslegung nach seinem Willen.
 35:18	Ein Mann des Rats verachtet keinen Gedanken; aber ein Fremder und Hoffärtiger scheut sich vor nichts, auch wenn er's ohne Rat getan hat.
-35:19	Tue nichts ohne Rat, so gereut es dich nicht nach der Tat.
+35:19	Tue nichts ohne Rat, und nach der Tat laß dich's nicht gereuen.
 35:20	Gehe nicht den Weg, da du fallen mußt, und stoße dich nicht an den Steinen.
 35:21	Verlaß dich auch nicht auf einen ebenen Weg,
 35:22	und hüte dich vor deinen eigenen Kindern.
@@ -297,7 +297,7 @@
 36:13	Wie der Ton in des Töpfers Hand ist, und alle seine Wege nach seinem Gefallen, also sind die Menschen in der Hand dessen, der sie gemacht hat, daß er ihnen vergelte nach seinem Urteil.
 36:14	Gegen das Böse ist das Gute gesetzt, und gegen den Tod das Leben; also auch gegen den Gottesfürchtigen der Sünder.
 36:15	Und also siehe an alle Werke des Höchsten: je zwei und zwei, eins gegen das andere.
-36:16	Und ich habe zuletzt gewacht und habe sie beerbt wie im Anfang.
+36:16	Und ich habe zuletzt gewacht und habe sie zum Erbe empfangen wie im Anfang.
 36:17	Erbarme dich, HERR, über das Volk, das nach deinem Namen genannt ist, und über Israel, den du einem Erstgeborenen gleich gemacht hast.
 36:18	Erbarme dich über die Stadt deines Heiligtums, Jerusalem, die Stadt deiner Ruhe.
 36:19	Erfülle Zion, daß sie deine Worte erhebe, und dein Volk mit deiner Herrlichkeit.

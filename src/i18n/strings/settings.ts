@@ -43,6 +43,9 @@ export const en = {
   "set.streak.hidden.hint": "No streak anywhere, groups included (an older version of the app on another device may still share it until it updates). Progress shows the days you've read instead.",
   "set.restDays": "Rest days a week",
   "set.restDays.hint": "A missed day is skipped over without breaking your streak, up to this many in any week. Reading an article or time in the Study lab counts as a day too.",
+  // Translator's notes on AI translations (translation-notes.tsx)
+  "set.tn": "Translator's notes on AI translations",
+  "set.tn.hint": "A small “tn” after a verse where the AI made a real choice (another reading, a correction, a key word). Tap it to see what we wrote, other ways to put it, and why.",
   "set.simpleOneShelf": "In Simple, opening a shelf in the menu closes the others.",
   "set.simpleOneTradition": "In Simple, opening a tradition in the menu closes the others.",
   "set.oneShelf": "Keep one shelf open",
@@ -150,6 +153,9 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "set.streak.hidden.hint": "Ninguna racha en ningún lugar, ni en los grupos (una versión anterior de la aplicación en otro dispositivo podría compartirla hasta que se actualice). Progreso muestra en su lugar los días que has leído.",
   "set.restDays": "Días de descanso por semana",
   "set.restDays.hint": "Un día sin leer se salta sin romper tu racha, hasta esta cantidad en cualquier semana. Leer un artículo o pasar tiempo en el Laboratorio de estudio también cuenta como un día.",
+  // Translator's notes on AI translations (translation-notes.tsx)
+  "set.tn": "Notas del traductor en las traducciones con IA",
+  "set.tn.hint": "Una pequeña «tn» tras un versículo donde la IA tomó una decisión real (otra lectura, una corrección, una palabra clave). Tócala para ver qué escribimos, otras formas de decirlo y por qué.",
   "set.simpleOneShelf": "En Sencillo, al abrir un estante en el menú se cierran los demás.",
   "set.simpleOneTradition": "En Sencillo, al abrir una tradición en el menú se cierran las demás.",
   "set.oneShelf": "Mantener un solo estante abierto",

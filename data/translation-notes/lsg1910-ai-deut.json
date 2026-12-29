@@ -1,0 +1,2207 @@
+{
+ "schema": 2,
+ "version": "lsg1910-ai-deut",
+ "work": "bible",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ἔλαβε",
+   "chosen": "Il prit leurs dépouilles",
+   "earlier": "Ils prirent leurs dépouilles",
+   "alternatives": [],
+   "why": "The Greek verb ἔλαβε is singular, “he took”. The text now says « Il prit ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "ἤγγισαν",
+   "chosen": "Ils s’approchèrent",
+   "earlier": "Il s’approcha",
+   "alternatives": [],
+   "why": "The Greek verb ἤγγισαν is plural, “they approached”. The text now says « Ils s’approchèrent ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ὑμεῖς δὲ",
+   "chosen": "et vous, ne les craignez pas",
+   "earlier": "vous donc, ne les craignez pas",
+   "alternatives": [],
+   "why": "The Greek ὑμεῖς δὲ does not say “therefore”. The added « donc » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "οἱ φορολόγοι τῆς χώρας ὀλίγοι",
+   "chosen": "les percepteurs des tributs du pays étaient peu nombreux",
+   "earlier": "les tributs du pays étaient faibles",
+   "alternatives": [],
+   "why": "The Greek οἱ φορολόγοι τῆς χώρας ὀλίγοι says that the tribute collectors of the land were few, not that the tribute was small. The text now says so.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "56",
+   "verses": [
+    "56"
+   ],
+   "source": "εἶπον",
+   "chosen": "Ils dirent à ceux",
+   "earlier": "Il dit à ceux",
+   "alternatives": [],
+   "why": "The Greek εἶπον is plural, “they said”, unlike the singular εἶπεν in verse 58. The text now says « Ils dirent ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 4,
+   "verse": "29",
+   "verses": [
+    "29",
+    "61"
+   ],
+   "source": "Βαιθσούρα",
+   "chosen": "Beth-Tsur",
+   "earlier": "Bethsur",
+   "alternatives": [],
+   "why": "The Greek Βαιθσούρα is the town Segond calls « Beth-Tsur » (Joshua 15:58, Nehemiah 3:16). The text now uses that one form throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 4,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "Σύγκλεισον τὴν παρεμβολὴν ταύτην",
+   "chosen": "Enferme cette armée",
+   "earlier": "Enferme de même cette armée",
+   "alternatives": [],
+   "why": "The Greek Σύγκλεισον τὴν παρεμβολὴν ταύτην has no word for “likewise”. The added « de même » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 6,
+   "verse": "7",
+   "verses": [
+    "7",
+    "26",
+    "31",
+    "49",
+    "50"
+   ],
+   "source": "Βαιθσούρα",
+   "chosen": "Beth-Tsur",
+   "earlier": "Bethsur",
+   "alternatives": [],
+   "why": "The Greek Βαιθσούρα is the town Segond calls « Beth-Tsur » (Joshua 15:58, Nehemiah 3:16). The text now uses that one form throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 6,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "φάραγξιν",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "φάλαγξιν"
+   ],
+   "why": "The Greek text used here (Brenton’s Septuagint) has φάραγξιν, “ravines”, which the translation takes as an evident slip for φάλαγξιν, “phalanxes”, as in 6:35 and 6:45.",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Ἀσιδαῖοι",
+   "chosen": "Assidéens",
+   "earlier": "Asidéens",
+   "alternatives": [],
+   "why": "The Greek is Ἀσιδαῖοι. The text now writes « Assidéens », the same form used at 2 Maccabees 14:6.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "ἱερεύς",
+   "chosen": "Un homme qui est sacrificateur, de la race",
+   "earlier": "Un homme qui est prêtre, de la race",
+   "alternatives": [],
+   "why": "The Greek means Israel's priests here, and Segond calls Israel's priests « sacrificateurs » and keeps « prêtres » for pagan ones.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἀπὸ τῶν ἀπʼ αὐτοῦ αὐτομολησάντων",
+   "chosen": "qui avaient déserté d’auprès de lui",
+   "earlier": "qui avaient déserté de son côté",
+   "alternatives": [],
+   "why": "The Greek means men who had deserted from him. « De son côté » was unclear and could suggest they deserted to his side, so the text now says « d’auprès de lui ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "ἱερεῖς",
+   "chosen": "quelques-uns des sacrificateurs sortirent",
+   "earlier": "quelques-uns des prêtres sortirent",
+   "alternatives": [],
+   "why": "The Greek means Israel's priests here, and Segond calls Israel's priests « sacrificateurs » and keeps « prêtres » for pagan ones.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "ἱερεῖς",
+   "chosen": "Les sacrificateurs entrèrent",
+   "earlier": "Les prêtres entrèrent",
+   "alternatives": [],
+   "why": "The Greek means Israel's priests here, and Segond calls Israel's priests « sacrificateurs » and keeps « prêtres » for pagan ones.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 9,
+   "verse": "52",
+   "verses": [
+    "52"
+   ],
+   "source": "Βαιθσούρα",
+   "chosen": "Beth-Tsur",
+   "earlier": "Bethsur",
+   "alternatives": [],
+   "why": "The Greek Βαιθσούρα is the town Segond calls « Beth-Tsur » (Joshua 15:58, Nehemiah 3:16). The text now uses that one form throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "Βαιθσούρα",
+   "chosen": "Beth-Tsur",
+   "earlier": "Bethsur",
+   "alternatives": [],
+   "why": "The Greek Βαιθσούρα is the town Segond calls « Beth-Tsur » (Joshua 15:58, Nehemiah 3:16). The text now uses that one form throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ἀρχιερεύς",
+   "chosen": "souverain sacrificateur de ta nation",
+   "earlier": "grand prêtre de ta nation",
+   "alternatives": [],
+   "why": "The Greek means the high priest. The text now uses Segond's term « souverain sacrificateur », since Segond never writes « grand prêtre ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "ἀρχιερεύς",
+   "chosen": "au souverain sacrificateur",
+   "earlier": "au grand prêtre",
+   "alternatives": [],
+   "why": "The Greek means the high priest. The text now uses Segond's term « souverain sacrificateur », since Segond never writes « grand prêtre ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "ἀρχιερεύς",
+   "chosen": "du souverain sacrificateur",
+   "earlier": "du grand prêtre",
+   "alternatives": [],
+   "why": "The Greek means the high priest. The text now uses Segond's term « souverain sacrificateur », since Segond never writes « grand prêtre ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "70",
+   "verses": [
+    "70"
+   ],
+   "source": "ἀρχιερεύς",
+   "chosen": "le souverain sacrificateur:",
+   "earlier": "le grand prêtre:",
+   "alternatives": [],
+   "why": "The Greek means the high priest. The text now uses Segond's term « souverain sacrificateur », since Segond never writes « grand prêtre ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "82",
+   "verses": [
+    "82"
+   ],
+   "source": "φάραγγα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "φάλαγγα"
+   ],
+   "why": "The Greek text used here (Brenton's Septuagint) reads φάραγγα, “ravine”, which is evidently a slip for φάλαγγα, “phalanx”. The translation follows the sense “phalanx”.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 11,
+   "verse": "27",
+   "verses": [
+    "27",
+    "57"
+   ],
+   "source": "ἀρχιερωσύνη",
+   "chosen": "dans le souverain sacerdoce",
+   "earlier": "dans la souveraine sacrificature",
+   "alternatives": [],
+   "why": "The Greek ἀρχιερωσύνη means the high priesthood. The text now says « le souverain sacerdoce »: « sacerdoce » is Segond's word, while « sacrificature » does not occur in Segond.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 11,
+   "verse": "53",
+   "verses": [
+    "53"
+   ],
+   "source": "ἐψεύσατο πάντα ὅσα εἶπε",
+   "chosen": "il mentit à tout ce qu’il avait promis",
+   "earlier": "",
+   "alternatives": [
+    "il démentit tout ce qu’il avait promis"
+   ],
+   "why": "« Démentit » was proposed because « mentir à tout ce que » sounded unidiomatic. « Mentir à sa promesse » is attested classic French for breaking one's word and matches the Greek, so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 11,
+   "verse": "65",
+   "verses": [
+    "65"
+   ],
+   "source": "Βαιθσούρα",
+   "chosen": "Beth-Tsur",
+   "earlier": "Bethsur",
+   "alternatives": [],
+   "why": "The Greek Βαιθσούρα is the town Segond calls « Beth-Tsur » (Joshua 15:58, Nehemiah 3:16). The text now uses that one form throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ἀρχιερεύς",
+   "chosen": "Onias, souverain sacrificateur",
+   "earlier": "Onias, grand prêtre",
+   "alternatives": [],
+   "why": "The Greek means the high priest. The text now uses Segond's term « souverain sacrificateur », since Segond never writes « grand prêtre ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "37",
+   "verses": [
+    "37"
+   ],
+   "source": "καὶ ἤγγισε τοῦ τείχους τοῦ χειμάῤῥου",
+   "chosen": "et il s’approcha de la muraille du torrent, vers l’orient",
+   "earlier": "une partie de la muraille, du côté du torrent, vers l’orient, était tombée",
+   "alternatives": [],
+   "why": "The Greek followed here says he came near the wall of the brook and says nothing about it falling, though other editions read “fell”. Since “came near” makes sense, the text now follows it.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "40",
+   "verses": [
+    "40"
+   ],
+   "source": "καὶ ἐζήτει",
+   "chosen": "et il cherchait un moyen",
+   "earlier": "il cherchait donc un moyen",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐζήτει has a simple “and”, with no “therefore”. The added « donc » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 13,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "καὶ πέμπει",
+   "chosen": "et il envoya",
+   "earlier": "il envoya néanmoins",
+   "alternatives": [],
+   "why": "The Greek καὶ πέμπει has a simple “and”, with no “nevertheless”. The added « néanmoins » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 13,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "Καὶ ἀπέστειλε",
+   "chosen": "Et il envoya",
+   "earlier": "Il envoya donc",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἀπέστειλε has a simple “and”. The added « donc » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 13,
+   "verse": "53",
+   "verses": [
+    "53"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "Guézer",
+   "earlier": "Gazara",
+   "alternatives": [],
+   "why": "The Greek Γάζαρα is the town Gezer. The text now uses Segond's form « Guézer », to keep the name consistent with other passages of this book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "7",
+   "verses": [
+    "7",
+    "34"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "Guézer",
+   "earlier": "Gazara",
+   "alternatives": [],
+   "why": "The Greek Γάζαρα is the town Gezer. The text now uses Segond's form « Guézer », to keep the name consistent with other passages of this book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "7",
+   "verses": [
+    "7",
+    "33"
+   ],
+   "source": "Βαιθσούρα",
+   "chosen": "Beth-Tsur",
+   "earlier": "Bethsur",
+   "alternatives": [],
+   "why": "The Greek Βαιθσούρα is the town Segond calls « Beth-Tsur » (Joshua 15:58, Nehemiah 3:16). The text now uses that one form throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "qui s’y trouvent",
+   "earlier": "",
+   "alternatives": [
+    "qui s’y trouvaient"
+   ],
+   "why": "A past tense was proposed to agree with the verbs before it. The Greek implies a present (τῶν ἐν αὐτῇ) and the French present is good for a lasting fact, so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ἀρχιερεύς",
+   "chosen": "Simon, souverain sacrificateur",
+   "earlier": "Simon, grand prêtre",
+   "alternatives": [],
+   "why": "The Greek means the high priest. The text now uses Segond's term « souverain sacrificateur », since Segond never writes « grand prêtre ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "Καὶ κατέγραψαν",
+   "chosen": "Et ils gravèrent",
+   "earlier": "Ils gravèrent donc",
+   "alternatives": [],
+   "why": "The Greek Καὶ κατέγραψαν has a simple “and”. The added « donc » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "τοὺς ἄνδρας τῆς δυνάμεως τοῦ ἔθνους",
+   "chosen": "les hommes vaillants de sa nation",
+   "earlier": "",
+   "alternatives": [
+    "les hommes de l’armée de sa nation"
+   ],
+   "why": "It was proposed to say “the men of the nation's army”. The Greek phrase ἄνδρες δυνάμεως is how the Septuagint says men of valour, so « les hommes vaillants » was kept as a fair rendering.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "35",
+   "verses": [
+    "35"
+   ],
+   "source": "πάντα ταῦτα",
+   "chosen": "toutes ces choses, et à cause de la justice",
+   "earlier": "toutes ces choses, à cause de la justice",
+   "alternatives": [],
+   "why": "The Greek πάντα ταῦτα, καὶ τὴν δικαιοσύνην gives justice as a second reason, not as the motive for doing these things. The text now keeps the « et ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "ἀρχιερωσύνη",
+   "chosen": "dans le souverain sacerdoce",
+   "earlier": "dans la souveraine sacrificature",
+   "alternatives": [],
+   "why": "The Greek ἀρχιερωσύνη means the high priesthood. The text now says « le souverain sacerdoce »: « sacerdoce » is Segond's word, while « sacrificature » does not occur in Segond.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "47",
+   "verses": [
+    "47"
+   ],
+   "source": "ἀρχιερωσύνη",
+   "chosen": "exercer le souverain sacerdoce",
+   "earlier": "exercer la souveraine sacrificature",
+   "alternatives": [],
+   "why": "The Greek ἀρχιερωσύνη means the high priesthood. The text now says « le souverain sacerdoce »: « sacerdoce » is Segond's word, while « sacrificature » does not occur in Segond.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 15,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ἀρχιερεύς",
+   "chosen": "Simon, souverain sacrificateur",
+   "earlier": "Simon, grand prêtre",
+   "alternatives": [],
+   "why": "The Greek means the high priest. The text now uses Segond's term « souverain sacrificateur », since Segond never writes « grand prêtre ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 15,
+   "verse": "28",
+   "verses": [
+    "28",
+    "35"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "Guézer",
+   "earlier": "Gazara",
+   "alternatives": [],
+   "why": "The Greek Γάζαρα is the town Gezer. The text now uses Segond's form « Guézer », to keep the name consistent with other passages of this book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 16,
+   "verse": "1",
+   "verses": [
+    "1",
+    "19",
+    "21"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "Guézer",
+   "earlier": "Gazara",
+   "alternatives": [],
+   "why": "The Greek Γάζαρα is the town Gezer. The text now uses Segond's form « Guézer », to keep the name consistent with other passages of this book.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 16,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ἡ δὲ ἵππος",
+   "chosen": "or la cavalerie",
+   "earlier": "car la cavalerie",
+   "alternatives": [],
+   "why": "The Greek ἡ δὲ ἵππος uses a simple connecting word (δέ), not “because”. The text now says « or ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 16,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "Καὶ ἐποίησεν",
+   "chosen": "Et il commit une",
+   "earlier": "Il commit ainsi une",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἐποίησεν has a simple “and”, with no “thus”. The added « ainsi » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "1ma",
+   "chapter": 16,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "ἀρχιερωσύνη",
+   "chosen": "de son souverain sacerdoce",
+   "earlier": "de sa souveraine sacrificature",
+   "alternatives": [],
+   "why": "The Greek ἀρχιερωσύνη means the high priesthood. The text now says « le souverain sacerdoce »: « sacerdoce » is Segond's word, while « sacrificature » does not occur in Segond.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 2,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἐλπίζομεν γὰρ ἐπὶ τῷ Θεῷ",
+   "chosen": "car nous espérons en Dieu",
+   "earlier": "nous espérons en Dieu",
+   "alternatives": [],
+   "why": "The Greek includes γάρ, “for”, which had been left out. The text now has « car ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 2,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "τοῖς προειρημένοις τοσοῦτον ἐπιζεύξαντες",
+   "chosen": "après avoir seulement ajouté ceci à ce qui a été dit",
+   "earlier": "sans ajouter rien de plus à ce qui a été dit",
+   "alternatives": [],
+   "why": "The Greek τοῖς προειρημένοις τοσοῦτον ἐπιζεύξαντες means “having added just this much to what was said”. The earlier wording said nothing more was added, so it was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 6,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Καὶ τὸ μὴ πολὺν χρόνον",
+   "chosen": "Et ne pas laisser",
+   "earlier": "Car ne pas laisser",
+   "alternatives": [],
+   "why": "The Greek Καὶ τὸ μὴ πολὺν χρόνον has a simple “and”, not “because”. The text now says « Et ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "καὶ θεώρει",
+   "chosen": "vois sa grande puissance",
+   "earlier": "tu verras sa grande puissance",
+   "alternatives": [],
+   "why": "The Greek καὶ θεώρει is a command, “look at his great power”, not a future. The text now says « vois ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 8,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "παραγνοὺς",
+   "chosen": "il y joignit Éléazar; puis, ayant lu le livre saint et donné",
+   "earlier": "il chargea Éléazar de lire le livre saint; et, ayant donné",
+   "alternatives": [],
+   "why": "In the Greek, the one who reads the holy book (παραγνοὺς) is Judas, who also gives the watchword. Eleazar is simply added to the brothers and is not told to do the reading.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 8,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "τῷ διασώσαντι αὐτοὺς εἰς τὴν ἡμέραν ταύτην",
+   "chosen": "qui les avait sauvés en ce jour",
+   "earlier": "",
+   "alternatives": [
+    "qui les avait préservés jusqu’à ce jour"
+   ],
+   "why": "It was proposed to say God had kept them safe up to this day. The Greek εἰς τὴν ἡμέραν ταύτην can also mean “for this day”, so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 9,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ἐκ τοῦ σώματος σκώληκας ἀναζεῖν",
+   "chosen": "des vers sortaient en foule du corps",
+   "earlier": "des vers fourmillaient dans le corps",
+   "alternatives": [],
+   "why": "The Greek says worms swarmed out of the body (ἐκ τοῦ σώματος), not merely inside it. The text now says they came out.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 10,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek name is Gazara (Γάζαρα), often identified with Gezer. Some suggest it is Jazer.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 11,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "Βαιθσούρα",
+   "chosen": "Beth-Tsur",
+   "earlier": "Bethsur",
+   "alternatives": [],
+   "why": "The Greek Βαιθσούρα is the town Segond calls « Beth-Tsur » (Joshua 15:58, Nehemiah 3:16). The text now uses that one form throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 11,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "τὸν ἀπ’ οὐρανοῦ σύμμαχον ἔχοντες",
+   "chosen": "en ordre de bataille,",
+   "earlier": "",
+   "alternatives": [
+    "en ordre de bataille, ayant pour eux l’allié venu du ciel,"
+   ],
+   "why": "It was proposed to add the words about an ally from heaven, which seemed to be missing. The text already has « ayant un allié venu du ciel », so adding them would have repeated it.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 12,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "ἐν τοῖς λοιποῖς ὠφελήσειν αὐτούς",
+   "chosen": "de les aider en tout le reste",
+   "earlier": "de l’aider en toutes choses",
+   "alternatives": [],
+   "why": "The Greek ὠφελήσειν αὐτούς means to help them, plural, in other matters. The text now says « les aider en tout le reste ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 12,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "γονεῖς",
+   "chosen": "les parents de plusieurs",
+   "earlier": "les pères de plusieurs",
+   "alternatives": [],
+   "why": "The Greek γονεῖς means parents, fathers and mothers, not only fathers. The text now says « parents ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 12,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "διὰ πλειόνων",
+   "chosen": "par beaucoup de paroles",
+   "earlier": "par beaucoup de serments",
+   "alternatives": [],
+   "why": "The Greek διὰ πλειόνων means with many words and mentions no oaths. The text now says « paroles ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "2ma",
+   "chapter": 13,
+   "verse": "19",
+   "verses": [
+    "19",
+    "22"
+   ],
+   "source": "Βαιθσούρα",
+   "chosen": "Beth-Tsur",
+   "earlier": "Bethsur",
+   "alternatives": [],
+   "why": "The Greek Βαιθσούρα is the town Segond calls « Beth-Tsur » (Joshua 15:58, Nehemiah 3:16). The text now uses that one form throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 14,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "καὶ προῆλθε",
+   "chosen": "le jour arriva",
+   "earlier": "Nicanor s’avança",
+   "alternatives": [],
+   "why": "The Greek καὶ προῆλθε names no one, so « Nicanor » had been added. The text now says the day arrived, which is how Brenton's translation and the King James read it: the appointed day came.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 14,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "τῷ Διονύσῳ",
+   "chosen": "à Bacchus",
+   "earlier": "à Dionysos",
+   "alternatives": [],
+   "why": "The Greek names the god Dionysus, the same god known as Bacchus. The text now says « Bacchus », as at 2 Maccabees 6:7, so the book uses one name.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "τὸν ἱερέα καὶ πρὸς τοὺς ἱερεῖς",
+   "chosen": "fils de Schallum, le sacrificateur, aux sacrificateurs, et",
+   "earlier": "fils de Schallum, le prêtre, aux prêtres, et",
+   "alternatives": [],
+   "why": "The Greek τὸν ἱερέα καὶ πρὸς τοὺς ἱερεῖς means “the priest” and “the priests” of Israel. Segond calls Israel's priests « sacrificateurs » and keeps « prêtres » for pagan ones.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "τοῖς ἱερεῦσιν ἡμῶν",
+   "chosen": "à nos sacrificateurs, à nos prophètes",
+   "earlier": "à nos prêtres, à nos prophètes",
+   "alternatives": [],
+   "why": "The Greek τοῖς ἱερεῦσιν ἡμῶν means “our priests”. The text now uses « sacrificateurs », Segond's word for Israel's priests.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "καθίσατε",
+   "chosen": "et demeurez",
+   "earlier": "et vous demeurerez",
+   "alternatives": [],
+   "why": "The Greek καθίσατε is a command, like the other verbs beside it, not a future. The text now says « demeurez ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "Καὶ ἐποίησας",
+   "chosen": "Et tu as agi",
+   "earlier": "Cependant tu as agi",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἐποίησας has a simple “and”, with no “however”. The text now says « Et tu as agi ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "bar",
+   "chapter": 4,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "Ὥσπερ γὰρ",
+   "chosen": "Car, comme votre pensée",
+   "earlier": "Comme votre pensée",
+   "alternatives": [],
+   "why": "The Greek Ὥσπερ γὰρ includes “for”, which had been left out. The text now has « Car ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek text followed here counts 120,000 horsemen, while Brenton's English translation has 12,000, the number 2:15 gives for the mounted archers. The French follows the Greek.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 2,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "Ἀσκάλωνι",
+   "chosen": "d’Askalon",
+   "earlier": "d’Ascalon",
+   "alternatives": [],
+   "why": "The Greek is Ἀσκάλωνι. The text now writes « Askalon », as Segond 1910 does and as 1 Maccabees does in this translation.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 4,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ὁ ἱερεὺς ὁ μέγας",
+   "chosen": "Joakim, le souverain sacrificateur, qui",
+   "earlier": "Joakim, le grand prêtre, qui",
+   "alternatives": [],
+   "why": "The Greek ὁ ἱερεὺς ὁ μέγας means the high priest. The text now says « souverain sacrificateur », Segond's words for the same Greek in Haggai 1:1.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 4,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "Joakim, le souverain sacrificateur, et",
+   "earlier": "Joakim, le grand prêtre, et",
+   "alternatives": [],
+   "why": "The Greek means the high priest, and the text now uses Segond's term « souverain sacrificateur ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 4,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "οἱ ἱερεῖς",
+   "chosen": "Joakim, le souverain sacrificateur, et tous ceux qui se tenaient devant le Seigneur, les sacrificateurs et",
+   "earlier": "Joakim, le grand prêtre, et tous ceux qui se tenaient devant le Seigneur, les prêtres et",
+   "alternatives": [],
+   "why": "The text now uses Segond's terms: « souverain sacrificateur » for the high priest and « sacrificateurs » for the priests (οἱ ἱερεῖς).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 9,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "Ἰδοὺ γὰρ",
+   "chosen": "Car voici, les Assyriens",
+   "earlier": "Voici, les Assyriens",
+   "alternatives": [],
+   "why": "The Greek Ἰδοὺ γὰρ includes “for”, which had been left out. The text now has « Car ».",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 10,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "ὁ Θεὸς ὁ Θεὸς τῶν πατέρων ἡμῶν",
+   "chosen": "Que Dieu, le Dieu de nos pères,",
+   "earlier": "Que le Dieu de nos pères",
+   "alternatives": [],
+   "why": "The Greek says “God” twice: “God, the God of our fathers”. The first one had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 11,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "καὶ ἐπιπεσεῖται θάνατος",
+   "chosen": "la mort va tomber sur eux; car un péché",
+   "earlier": "",
+   "alternatives": [
+    "la mort va tomber sur eux, et un péché"
+   ],
+   "why": "A plain « et » was proposed, since the Greek has καί, “and”. That word can carry a link of cause, and the context shows the sin is why death falls (verses 12-15), so « car » was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/slant-findings.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 11,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "τοῖς ἱερεῦσι",
+   "chosen": "réservées pour les sacrificateurs qui",
+   "earlier": "réservées pour les prêtres qui",
+   "alternatives": [],
+   "why": "The Greek means Israel's priests here, and Segond calls Israel's priests « sacrificateurs » and keeps « prêtres » for pagan ones.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 15,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "Joakim, le souverain sacrificateur, et",
+   "earlier": "Joakim, le grand prêtre, et",
+   "alternatives": [],
+   "why": "The Greek means the high priest, and the text now uses Segond's term « souverain sacrificateur ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 2,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἐμπεσούμεθα",
+   "chosen": "Nous tomberons entre les mains du Seigneur",
+   "earlier": "Tombons entre les mains du Seigneur",
+   "alternatives": [],
+   "why": "The Greek ἐμπεσούμεθα is a future, “we will fall”, so the earlier exhortation was replaced. It might also be read as “let us fall”, but that is less certain.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 3,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "ὑπὸ ἀνθρώπου δεκτοῦ",
+   "chosen": "de l’homme agréé",
+   "earlier": "de l’homme agréé de Dieu",
+   "alternatives": [],
+   "why": "The Greek ὑπὸ ἀνθρώπου δεκτοῦ speaks of an accepted man and does not mention God. « De Dieu » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 7,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "τοὺς ἱερεῖς αὐτοῦ",
+   "chosen": "Et révère ses sacrificateurs.",
+   "earlier": "Et révère ses prêtres.",
+   "alternatives": [],
+   "why": "The Greek means Israel's priests here, and Segond calls Israel's priests « sacrificateurs » and keeps « prêtres » for pagan ones.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 7,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "ἱερέα",
+   "chosen": "Crains le Seigneur, et honore le sacrificateur;",
+   "earlier": "Crains le Seigneur, et honore le prêtre;",
+   "alternatives": [],
+   "why": "The Greek means Israel's priests here, and Segond calls Israel's priests « sacrificateurs » and keeps « prêtres » for pagan ones.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 8,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "καὶ μὴ ἀναφερέτω σοι χάριν",
+   "chosen": "De peur qu’il ne t’en paie mal.",
+   "earlier": "",
+   "alternatives": [
+    "Et qu’il ne te rende pas de faveur."
+   ],
+   "why": "A more literal wording, “and let him not return you a favour”, was proposed. The Greek is obscure and that wording is no clearer, so the text keeps the accepted sense, also found in Brenton's English and in Italian.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 9,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "Ἐν χειρὶ τεχνιτῶν ἔργον ἐπαινεθήσεται",
+   "chosen": "L’ouvrage est loué à cause de la main des artisans",
+   "earlier": "L’ouvrage est loué par la main des artisans",
+   "alternatives": [],
+   "why": "The Greek means a work is praised because of the craftsman's hand. « Loué par » would make the artisans the ones doing the praising, so the text now says « loué à cause de ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 10,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ὅτι ἐν ζωῇ ἔῤῥιψα τὰ ἐνδόσθια αὐτοῦ",
+   "chosen": "Car pendant sa vie même j’ai rejeté ses entrailles.",
+   "earlier": "Car pendant sa vie même l’homme rejette ses entrailles.",
+   "alternatives": [],
+   "why": "The Greek ὅτι ἐν ζωῇ ἔῤῥιψα τὰ ἐνδόσθια αὐτοῦ is in the first person, “I cast out”. The text now says « j’ai rejeté ses entrailles ».",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 11,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "καὶ ἐν τέκνοις",
+   "chosen": "Et c’est dans ses enfants",
+   "earlier": "Car c’est dans ses enfants",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐν τέκνοις has a simple “and”, not “because”. The text now says « Et ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 11,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "Τὰ γὰρ ἀγαθὰ εἰς κακὰ μεταστρέφων ἐνεδρεύει",
+   "chosen": "Car il tend des embûches",
+   "earlier": "Il tend des embûches",
+   "alternatives": [],
+   "why": "The Greek includes γὰρ, “for”, which had been left out. The text now has « Car ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 13,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "αὕτη προσκρούσει",
+   "chosen": "Le pot la heurtera, et c’est lui qui sera brisé.",
+   "earlier": "Celle-ci le heurtera, et il sera brisé.",
+   "alternatives": [],
+   "why": "In the Greek (αὕτη προσκρούσει, καὶ αὕτη συντριβήσεται) the same one, the pot, strikes and is broken. « Celle-ci » sounded as if the cauldron did the striking.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 16,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "Ἔργα δικαιοσύνης",
+   "chosen": "les œuvres de justice",
+   "earlier": "les œuvres de sa justice",
+   "alternatives": [],
+   "why": "The Greek says “works of justice” with no “his”. « Sa » made them God's works, which the Greek leaves open, since a sinner is speaking.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 22,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "ἐν καιρῷ",
+   "chosen": "au moment voulu",
+   "earlier": "",
+   "alternatives": [
+    "le moment venu"
+   ],
+   "why": "« Le moment venu » was proposed for ἐν καιρῷ. That Greek means “at the due time”, and « au moment voulu » expresses it fairly, so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 22,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἐκφαίνει",
+   "chosen": "y fait paraître le sentiment",
+   "earlier": "y fait naître le sentiment",
+   "alternatives": [],
+   "why": "The Greek ἐκφαίνει means “brings to light” or “reveals”, not “creates”. The text now says « fait paraître ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 23,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "ἀναμέσον γὰρ μεγιστάνων συνεδρεύεις",
+   "chosen": "Car tu sièges",
+   "earlier": "Quand tu sièges",
+   "alternatives": [],
+   "why": "The Greek says “for you sit among the great”. The word “for” had been turned into “when” and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 27,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ἁμαρτίαι",
+   "chosen": "le péché guette ceux",
+   "earlier": "",
+   "alternatives": [
+    "les péchés guettent ceux"
+   ],
+   "why": "A plural was proposed because the Greek ἁμαρτίαι means “sins”. « Le péché » used as a collective does not misstate it, so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 27,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "ἐγκρατὴς ἔσται αὐτῶν",
+   "chosen": "les possède",
+   "earlier": "",
+   "alternatives": [
+    "les possédera"
+   ],
+   "why": "A future, « possédera », was proposed to match the Greek ἐγκρατὴς ἔσται. The present here states a general truth without changing the sense, so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 29,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἄνδρας δυνατοὺς ἀπῴκισε",
+   "chosen": "Et ils ont erré",
+   "earlier": "",
+   "alternatives": [
+    "Il a exilé des hommes puissants, Et ils ont erré"
+   ],
+   "why": "It was proposed to add the clause about exiling powerful men, which seemed to be missing. The text already has « Il a fait émigrer des hommes puissants », so adding it would have repeated it.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 29,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "ἔξελθε ἀπὸ προσώπου δόξης",
+   "chosen": "étranger, de devant un homme honorable",
+   "earlier": "étranger, devant un homme honorable",
+   "alternatives": [],
+   "why": "The Greek means “go out from the presence of the honoured one”, not “go out before” him. The text now says « de devant ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 30,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "ἵνα μὴ ἐν τῇ ἀσχημοσύνῃ σου προσκόψῃ",
+   "chosen": "De peur qu’il ne trébuche à ta honte",
+   "earlier": "De peur qu’il ne te blesse par sa conduite honteuse",
+   "alternatives": [],
+   "why": "The Greek ἵνα μὴ ἐν τῇ ἀσχημοσύνῃ σου προσκόψῃ means “so that he does not stumble, to your shame”. The text now says this.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 32,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ἐν καιρῷ θλίψεως αὐτοῦ",
+   "chosen": "au temps de son affliction",
+   "earlier": "au temps de l’affliction",
+   "alternatives": [],
+   "why": "The Greek says “in the time of his affliction”. The word “his” (αὐτοῦ) had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 34,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "ravit l’assoupissement, Et",
+   "earlier": "réclame l’assoupissement, Mais",
+   "alternatives": [],
+   "why": "The Greek (apaitesei nustagmon) means that care demands back or takes away sleep, like the illness in the second line, and the two lines are joined by “and” (kai). The earlier « réclame … Mais » read as though worry were calling for sleep, so the text now says « ravit l’assoupissement, Et ».",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 36,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "κατεκληρονόμησα αὐτοὺς καθὼς ἀπʼ ἀρχῆς",
+   "chosen": "je les ai reçus en héritage, comme dès le commencement",
+   "earlier": "j’ai recueilli leur héritage comme ceux du commencement",
+   "alternatives": [],
+   "why": "The Greek καθὼς ἀπʼ ἀρχῆς means “as from the beginning”, not “like those of the beginning”. The text now follows that.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 36,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "τῶν ἱκετῶν σου",
+   "chosen": "de ceux qui t’implorent",
+   "earlier": "de tes serviteurs qui t’implorent",
+   "alternatives": [],
+   "why": "The Greek τῶν ἱκετῶν σου means those who implore you and does not mention servants. « Tes serviteurs » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 38,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "καὶ οὐ μὴ συντελέσῃ ἔργα αὐτοῦ",
+   "chosen": "Et ses œuvres n’ont point de fin",
+   "earlier": "Et les œuvres du Seigneur n’ont point de fin",
+   "alternatives": [],
+   "why": "The Greek says “his works”, and it is not clear whose. « Du Seigneur » was an added interpretation and has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 39,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ἐν τοῖς ἀποκρύφοις αὐτοῦ",
+   "chosen": "ses secrets",
+   "earlier": "les secrets du Seigneur",
+   "alternatives": [],
+   "why": "The Greek says “his secrets”. « Du Seigneur » was an added interpretation and has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 40,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "ἐν τῷ ἀνοῖξαι αὐτὸν χεῖρας",
+   "chosen": "Quand il ouvre",
+   "earlier": "Quand l’homme injuste ouvre",
+   "alternatives": [],
+   "why": "The Greek does not name who opens his hands. « L’homme injuste » had been added and has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 40,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "καὶ ῥίζαι ἀκάθαρτοι ἐπʼ ἀκροτόμου πέτρας",
+   "chosen": "Et les racines impures sont",
+   "earlier": "Ce sont des racines impures",
+   "alternatives": [],
+   "why": "The Greek καὶ ῥίζαι ἀκάθαρτοι ἐπʼ ἀκροτόμου πέτρας is a second statement, beginning with “and”. It does not say that the shoots are the roots, and the text now reflects that.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 42,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "κρίματος δικαιῶσαι τὸν ἀσεβῆ",
+   "chosen": "du jugement pour justifier l’impie",
+   "earlier": "du jugement qui rend justice à l’impie",
+   "alternatives": [],
+   "why": "The Greek verb δικαιόω is rendered « justifier » elsewhere, as at 10:29. « Rend justice à » had smoothed a disputed verse into one reading, so the text now keeps « justifier ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 42,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "καὶ ἕως ἐστὶ πρὸ τοῦ αἰῶνος",
+   "chosen": "Et il est avant",
+   "earlier": "Car il est avant",
+   "alternatives": [],
+   "why": "The Greek has a simple “and”, not “because”. The text now says « Et ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "Ἰησοῦς",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "νήσους"
+   ],
+   "why": "The Greek here has Ἰησοῦς, “Jesus”, which is evidently a slip for νήσους, “islands”. The translation follows “islands”.",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 44,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "μέγας πατὴρ",
+   "chosen": "fut le grand père",
+   "earlier": "",
+   "alternatives": [
+    "fut le père illustre"
+   ],
+   "why": "It was proposed to say « le père illustre », since « grand père » can look like “grandfather”. Written without a hyphen, « grand père » is correct French and a literal rendering of μέγας πατήρ, so it was kept, though some readers might still misread it.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 44,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "καὶ ἔδωκεν αὐτῷ ἐν κληρονομίᾳ",
+   "chosen": "donna un héritage",
+   "earlier": "donna le pays en héritage",
+   "alternatives": [],
+   "why": "The Greek says God gave him an inheritance and does not name any land. « Le pays » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 47,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "γενέσθαι δίχα τυραννίδα",
+   "chosen": "De sorte que la souveraineté",
+   "earlier": "Car la souveraineté",
+   "alternatives": [],
+   "why": "The Greek expresses a result: so that the rule was divided. « Car » (“because”) reversed the logic, so the text now says « De sorte que ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 48,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "τὸν Γώγ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "τὸ ὕδωρ"
+   ],
+   "why": "The Greek here has τὸν Γώγ, “Gog”, where other editions have τὸ ὕδωρ, “water”. The translation follows “water”.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 49,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "Ἔδωκαν γὰρ",
+   "chosen": "Car ils livrèrent leur corne",
+   "earlier": "Ils livrèrent leur corne",
+   "alternatives": [],
+   "why": "The Greek Ἔδωκαν γὰρ includes “for”, which had been left out. The text now has « Car ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 49,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "παρεκάλεσε δὲ τὸν Ἰακὼβ",
+   "chosen": "Mais il consola Jacob, Et il les délivra",
+   "earlier": "Et ils consolèrent Jacob, Et ils le délivrèrent",
+   "alternatives": [],
+   "why": "The Greek has one person comforting Jacob and delivering “them” (αὐτοὺς), and begins with δέ. The text now says « Mais il consola Jacob, Et il les délivra ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ἱερεὺς ὁ μέγας",
+   "chosen": "Simon, fils d’Onias, le souverain sacrificateur,",
+   "earlier": "Simon, fils d’Onias, le grand prêtre,",
+   "alternatives": [],
+   "why": "The Greek means the high priest, and the text now uses Segond's term « souverain sacrificateur ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ἠλαττώθη",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here has ἠλαττώθη, “was made less”, which makes no sense for a cistern. The translation follows the sense “was dug out”.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ἐκ χειρῶν ἱερέων",
+   "chosen": "des mains des sacrificateurs,",
+   "earlier": "des mains des prêtres,",
+   "alternatives": [],
+   "why": "The Greek means Israel's priests here, and Segond calls Israel's priests « sacrificateurs » and keeps « prêtres » for pagan ones.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "Κύριον πατέρα Κυρίου μου",
+   "chosen": "le père de mon Seigneur",
+   "earlier": "",
+   "alternatives": [
+    "le père de mon seigneur"
+   ],
+   "why": "A lower-case « seigneur » was proposed, since the Greek can be understood in more than one way. The Greek edition followed capitalises the word, as the Spanish, Italian and Russian versions read it, so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/slant-findings.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἐν ποιήσει λιμοῦ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here has ἐν ποιήσει λιμοῦ, “in the doing of hunger”, while other copies have “of the law”. The translation gives the plain sense.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "μετʼ αὐτῶν",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek says μετʼ αὐτῶν, “with them”, but nothing plural comes before it. The translation follows the sense, “with her”, meaning wisdom.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "μετʼ αὐτῶν",
+   "chosen": "avec elle l’intelligence",
+   "earlier": "",
+   "alternatives": [
+    "avec eux l’intelligence"
+   ],
+   "why": "« Avec eux » was proposed because the Greek μετʼ αὐτῶν is plural. Nothing plural comes before it, so this is an evident slip, and the text keeps « avec elle », meaning wisdom.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 2,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "Ἐλυμαΐδα",
+   "chosen": "en Élymaïs",
+   "earlier": "en Élymaïde",
+   "alternatives": [],
+   "why": "The Greek name is Ἐλυμαΐς (here Ἐλυμαΐδα). The text now writes « Élymaïs », the same form used at 1 Maccabees 6:1.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 5,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "καὶ οὐ γινώσκω αὐτόν",
+   "chosen": "l’argent, alors que je ne connais pas",
+   "earlier": "l’argent, puisque je ne connais pas",
+   "alternatives": [],
+   "why": "The Greek καὶ οὐ γινώσκω αὐτόν has a simple “and”, not “since”. The text no longer adds that link.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 11,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "εἶπε τῷ πατρὶ αὐτοῦ",
+   "chosen": "et dit au père de Tobie:",
+   "earlier": "et dit à son père:",
+   "alternatives": [],
+   "why": "The Greek says he spoke to his (the son's) father, that is, Tobit. Since Anne is the subject in French, « à son père » would read as her own father, so the text now says « au père de Tobie ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 12,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "καὶ μὴ ὀκνεῖτε",
+   "chosen": "et ne tardez pas",
+   "earlier": "ne tardez donc pas",
+   "alternatives": [],
+   "why": "The Greek καὶ μὴ ὀκνεῖτε has a simple “and”, with no “therefore”. The added « donc » has been removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 12,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "τοὺς λόγους τῶν ἔργων τοῦ Θεοῦ",
+   "chosen": "les œuvres de Dieu",
+   "earlier": "",
+   "alternatives": [
+    "le récit des œuvres de Dieu"
+   ],
+   "why": "It was proposed to say “the account of the works of God”, since the Greek has τοὺς λόγους, “the words”. « Publier les œuvres de Dieu » keeps that sense, so the text was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/final-findings.tsv"
+  },
+  {
+   "book": "tob",
+   "chapter": 14,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "Καὶ ἐπαύσατο",
+   "chosen": "Et Tobit acheva",
+   "earlier": "Ainsi Tobit acheva",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἐπαύσατο begins with a plain “and”. “Ainsi” added a sense of consequence, so the text now begins with « Et ».",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ἔαρος",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Many translations, such as the King James and Brenton's, read “spring” (ἔαρος) here. The Greek followed has ἀέρος, “of the air”.",
+   "kind": "source-note",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 4,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "καὶ ἔσονται μετὰ τοῦτο εἰς πτῶμα ἄτιμον",
+   "chosen": "et un objet d’opprobre",
+   "earlier": "",
+   "alternatives": [
+    "après cela ils deviendront un cadavre sans honneur et un objet d’opprobre"
+   ],
+   "why": "It was proposed to add the words about becoming a dishonoured corpse, which seemed to be missing. The text already has them, so adding them again would have repeated them.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/check-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 6,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "Τὸ γὰρ ἐνθυμηθῆναι",
+   "chosen": "Car penser à elle est",
+   "earlier": "Penser à elle est",
+   "alternatives": [],
+   "why": "The Greek Τὸ γὰρ ἐνθυμηθῆναι includes “for”, which had been left out. The text now has « Car ».",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 10,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "εὗρε τὸν δίκαιον",
+   "chosen": "trouva le juste",
+   "earlier": "reconnut le juste",
+   "alternatives": [],
+   "why": "The Greek εὗρε τὸν δίκαιον means “found the righteous man”, not “recognized” him. The text now says « trouva ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 11,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "Τὸν γὰρ ἐν ἐκθέσει",
+   "chosen": "Car celui qu’ils avaient autrefois",
+   "earlier": "Celui qu’ils avaient autrefois",
+   "alternatives": [],
+   "why": "The Greek Τὸν γὰρ ἐν ἐκθέσει includes “for”, which had been left out. The text now has « Car ».",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 13,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ἐκ μεγέθους καλλονῆς κτισμάτων",
+   "chosen": "la grandeur de la beauté des créatures fait connaître",
+   "earlier": "la grandeur et la beauté des créatures font connaître",
+   "alternatives": [],
+   "why": "The Greek ἐκ μεγέθους καλλονῆς κτισμάτων means “from the greatness of the beauty of created things”. It has no “and” between greatness and beauty, so the text now says « la grandeur de la beauté ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 14,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "νῦν σέβασμα ἐλογίσαντο",
+   "chosen": "regarda maintenant comme un objet d’adoration",
+   "earlier": "regarda comme un objet d’adoration",
+   "alternatives": [],
+   "why": "The Greek includes νῦν, “now”, which had been left out. The text now has « maintenant ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 17,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "αὐτομάτη πυρὰ",
+   "chosen": "qu’un feu allumé de lui-même, plein de terreur",
+   "earlier": "qu’un feu soudain, plein de terreur",
+   "alternatives": [],
+   "why": "The Greek αὐτομάτη πυρὰ means a fire kindled of itself, not a sudden fire. The text now says so.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/lsg1910-ai-deut/applied.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "οὖν",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "οὐ"
+   ],
+   "why": "The Greek here has οὖν, “so”, where other editions have οὐ, “not”. The translation follows the sense “because they had not suffered”.",
+   "kind": "variant",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-fr.md"
+  }
+ ]
+}

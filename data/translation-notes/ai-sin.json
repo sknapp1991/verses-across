@@ -1,0 +1,566 @@
+{
+ "schema": 2,
+ "version": "ai-sin",
+ "work": "sinodos",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "sin-56",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ፋሲካ",
+   "chosen": "they should keep the Pascha",
+   "earlier": "they should keep Easter",
+   "alternatives": [],
+   "why": "The Ge'ez word is ፋሲካ, translated “Pascha” or “Passover” elsewhere. “Easter” is a later English church term, so the text now says “Pascha”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-56",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ቅድስተ ፋሲካ",
+   "chosen": "keeps the holy Pascha",
+   "earlier": "keeps holy Easter",
+   "alternatives": [],
+   "why": "The Ge'ez ቅድስተ ፋሲካ means “the holy Pascha”. “Easter” is a later English church term, so the text now says “Pascha”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-56",
+   "chapter": 1,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ይሰደድ እንተ አፍአሁ ነዋኀ መዋዕለ",
+   "chosen": "…outside, let him be excommunicated outside for a long time, because he lied…",
+   "earlier": "…outside, let him be kept outside for a longer time, because he lied…",
+   "alternatives": [],
+   "why": "The Ge'ez ይሰደድ እንተ አፍአሁ ነዋኀ መዋዕለ means \"let him be excommunicated outside for long days\". There is no comparison, so \"longer\" was corrected to \"long\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-56",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "እንተ ተሐዘብዋ",
+   "chosen": "a woman who has been suspected",
+   "earlier": "a woman who has been scorned",
+   "alternatives": [],
+   "why": "The Ge'ez እንተ ተሐዘብዋ means “one whom they suspected”. The text now says “suspected” instead of “scorned”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-56",
+   "chapter": 1,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "ክፍል ለመሀይምናን",
+   "chosen": "…Satan, and what part do the believers have with the unbeliever?",
+   "earlier": "…Satan, and what part has the believers with the unbeliever?",
+   "alternatives": [],
+   "why": "The Ge'ez ክፍል ለመሀይምናን has \"believers\" in the plural. The English verb did not agree with it and was fixed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-56",
+   "chapter": 1,
+   "verse": "49",
+   "verses": [
+    "49"
+   ],
+   "source": "ለእመ አስተርአዩ ሕዳጠ መዋዕለ",
+   "chosen": "…Silver vessels and garments, if they have been seen [in use only] a few days, let…",
+   "earlier": "…Silver vessels and garments, even if they have been seen [in use] only a few days, let…",
+   "alternatives": [],
+   "why": "The Ge'ez ለእመ አስተርአዩ ሕዳጠ መዋዕለ means \"if they have appeared a few days\". ለእመ is \"if\", not \"even if\", and the word \"only\" is supplied by the translation.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-56",
+   "chapter": 1,
+   "verse": "51",
+   "verses": [
+    "51"
+   ],
+   "source": "ወኢየሀብ ንዋየ እግዚአብሔር",
+   "chosen": "…that they inherit the episcopate; and let him not give the Lord's property…",
+   "earlier": "…that they inherit the episcopate, nor that he give the Lord's property…",
+   "alternatives": [],
+   "why": "The Ge'ez ወኢየሀብ ንዋየ እግዚአብሔር is a separate command, \"and let him not give the Lord's property\". It is not part of the \"it is not right that\" clause.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-56",
+   "chapter": 1,
+   "verse": "52",
+   "verses": [
+    "52"
+   ],
+   "source": "አላ ይኩን ዝንቱ በጸጋ እግዚአብሔር",
+   "chosen": "…teacher of other people, but let this be by the grace of the Lord. And it is not fitting for a bishop to sit and gather wealth, but let him acquire it for the work of the church. And if he does not do [the work of] the episcopate, no one can serve…",
+   "earlier": "…teacher of other people, unless this happens by the grace of the Lord. And it is not fitting for a bishop to sit and gather wealth, but let him acquire it for the work of the church. And if he does not do [the work of] the episcopate, [let him know that] no one can serve…",
+   "alternatives": [],
+   "why": "The Ge'ez አላ ይኩን ዝንቱ በጸጋ እግዚአብሔር means \"but let this be by the grace of the Lord\", not \"unless\". The words \"[let him know that]\" had no basis in the Ge'ez and were removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "ወይነግር",
+   "chosen": "…in that place, and it commands the people by the counsel of…",
+   "earlier": "…in that place, and he gives the people commands by the counsel of…",
+   "alternatives": [],
+   "why": "The Ge'ez ወይነግር ... ወየአዝዞሙ keeps the same subject as before, the canon (\"it\"). \"He\" wrongly brought in a new person.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "3",
+   "verses": [
+    "3",
+    "5",
+    "7",
+    "8",
+    "16",
+    "18",
+    "21",
+    "24",
+    "26",
+    "27",
+    "28",
+    "41"
+   ],
+   "source": "ቀሲስ",
+   "chosen": "bishop or presbyter or deacon",
+   "earlier": "bishop or priest or deacon",
+   "alternatives": [],
+   "why": "The Ge'ez word here is ቀሲስ, translated “presbyter” elsewhere in the Sinodos. The text now says “presbyter”, because “priest” blurs it with ካህን.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ለቀሳውስት",
+   "chosen": "among the presbyters according",
+   "earlier": "among the priests according",
+   "alternatives": [],
+   "why": "The Ge'ez ለቀሳውስት means “presbyters”, as translated in abt 38 and 40. The text now says “presbyters”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "ለቀሳውስትኒ",
+   "chosen": "the presbyters too",
+   "earlier": "the priests too",
+   "alternatives": [],
+   "why": "The Ge'ez ለቀሳውስትኒ refers to the presbyters. The text now says “presbyters” instead of “priests”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "ውስተ ትሕዝብት",
+   "chosen": "as though he were under suspicion",
+   "earlier": "as though he were in disgrace",
+   "alternatives": [],
+   "why": "The Ge'ez ውስተ ትሕዝብት means “in suspicion”. The text now says “under suspicion” instead of “in disgrace”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "ለመፍቅዱ",
+   "chosen": "…stay with them for his need, or for what would be of benefit to the people of his city in which he has been planted, and they entreat him, [he may stay] until his need is fulfilled.",
+   "earlier": "…stay with them for their need, or for what would be of benefit to the people of the city in which he has been planted, and they entreat him, [he may stay] until their need is fulfilled.",
+   "alternatives": [],
+   "why": "The Ge'ez has \"his need\" (መፍቅዱ, with a singular ending), not \"their need\". ሀገሩ means \"his city\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "ብእሲተ ማዕሰበ",
+   "chosen": "…as his wife a widow, one whom they put away for fornication and abomination, as we have said,…",
+   "earlier": "…as his wife a woman whom [her husband] divorced for fornication or marriage, as we have said,…",
+   "alternatives": [],
+   "why": "The Ge'ez ብእሲተ ማዕሰበ, \"a widow\", had been left out, and በዝሙት ወበምርዓት means \"for fornication and abomination\", not \"marriage\" (ምርዓት is abomination, as in canons 56-57). ደሐርዋ is plural, \"they put away\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "ወኢምንተኒ በዘ ርእየ ጳጳሶሙ",
+   "chosen": "…forced away from justice, nor anything [decided] by what their metropolitan or their…",
+   "earlier": "…forced away from justice, and anything that their metropolitan or their…",
+   "alternatives": [],
+   "why": "The Ge'ez ወኢምንተኒ በዘ ርእየ ጳጳሶሙ means \"nor anything by what their metropolitan has seen\", and the \"not\" had been dropped. The likely sense is \"nothing by the metropolitan's view alone\", held with moderate confidence.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "52",
+   "verses": [
+    "52"
+   ],
+   "source": "መፃጕዕ",
+   "chosen": "…lame, or sick, or paralyzed, or crippled, let him…",
+   "earlier": "…lame, or sick, or leprous, or crippled, let him…",
+   "alternatives": [],
+   "why": "The Ge'ez መፃጕዕ means a paralyzed person (the word used in the Ge'ez New Testament for the paralyzed man), not a leprous one. Nothing in the list means leper.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "60",
+   "verses": [
+    "60"
+   ],
+   "source": "ፋሲካ",
+   "chosen": "which is Pascha",
+   "earlier": "which is Easter",
+   "alternatives": [],
+   "why": "The Ge'ez word is ፋሲካ, “Pascha”, translated that way elsewhere in the Sinodos. The text now says “Pascha” instead of “Easter”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "70",
+   "verses": [
+    "70"
+   ],
+   "source": "ወተአምነ ኀጢኣቱ",
+   "chosen": "…comes to them and confesses his sin, let them rebuke him…",
+   "earlier": "…comes to them and his sin is confessed, let them rebuke him…",
+   "alternatives": [],
+   "why": "The Ge'ez ወተአምነ ኀጢኣቱ means \"and he confessed his sin\", with the bishop as the one acting. The earlier passive \"his sin is confessed\" was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "82",
+   "verses": [
+    "82"
+   ],
+   "source": "በመልዕልተ ጽዮን",
+   "chosen": "on the height of Zion",
+   "earlier": "in the upper room of Zion",
+   "alternatives": [],
+   "why": "The Ge'ez በመልዕልተ ጽዮን is translated “on the height of Zion” in asc 53. “Upper room” read the book of Acts into it, so the text now says “on the height of Zion”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-abt",
+   "chapter": 1,
+   "verse": "82",
+   "verses": [
+    "82"
+   ],
+   "source": "ወወልድ ነባቢ ወፈጣሪ",
+   "chosen": "the Son, who speaks and creates",
+   "earlier": "the Son, the Word and Creator",
+   "alternatives": [],
+   "why": "The Ge'ez ወወልድ ነባቢ ወፈጣሪ calls the Son one who speaks and creates. ነባቢ means “speaking”, not “Word” (ቃል), and the text now says so.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ዕልዋን",
+   "chosen": "overcame the heretics",
+   "earlier": "overcame the apostates",
+   "alternatives": [],
+   "why": "The Ge'ez word ዕልዋን is translated “heretics” everywhere else. The text now says “heretics” instead of “apostates”, both where they are overcome and where they are put to shame.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ዕልዋን",
+   "chosen": "put the heretics to shame",
+   "earlier": "put the apostates to shame",
+   "alternatives": [],
+   "why": "The Ge'ez word ዕልዋን is translated “heretics” everywhere else. The text now says “heretics” instead of “apostates”, both where they are overcome and where they are put to shame.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ፍሥሐ",
+   "chosen": "…where they had eaten with him [in] joy, and they stayed in…",
+   "earlier": "…where they had eaten the Passover with him, and they stayed in…",
+   "alternatives": [],
+   "why": "The Ge'ez has ፍሥሐ, \"joy\", not ፋሲካ, \"Passover\". A possible emendation is given in a note.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ወለአለብዎቶሙ ዘይደልዎሙ ይግበሩ ወከመ ይምሀሩ",
+   "chosen": "…into the faith, and to make them understand what they ought to do, and so that they might teach people prayer and…",
+   "earlier": "…into the faith, and [they were given] understanding of what they should do, and how to teach people prayer and…",
+   "alternatives": [],
+   "why": "The Ge'ez ወለአለብዎቶሙ ዘይደልዎሙ ይግበሩ ወከመ ይምሀሩ means \"and for making them understand what they ought to do, and so that they teach\". \"[They were given]\" added content.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "አቅርቦ ቍርባን",
+   "chosen": "the presenting of the offering",
+   "earlier": "the offering of the Eucharist",
+   "alternatives": [],
+   "why": "The Ge'ez አቅርቦ ቍርባን means presenting the offering; ቍርባን is “offering” elsewhere, and the source has no word “Eucharist”. The text now says “the presenting of the offering”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "26",
+   "verses": [
+    "26"
+   ],
+   "source": "ወተጠየቀ ውእቱ",
+   "chosen": "…pass on Friday. And it was made certain when the earth shook…",
+   "earlier": "…pass on Friday. And he was mocked when the earth shook…",
+   "alternatives": [],
+   "why": "The Ge'ez ወተጠየቀ ውእቱ means \"and it was confirmed\", or made certain. It does not mean \"he was mocked\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "44",
+   "verses": [
+    "44"
+   ],
+   "source": "ወያመሥጡ",
+   "chosen": "…come upon them, and they will escape from temptation.",
+   "earlier": "…come upon them, and let them escape from temptation.",
+   "alternatives": [],
+   "why": "The Ge'ez ወያመሥጡ states a result, \"and they escape\". It is not a wish or command, \"let them escape\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "45",
+   "verses": [
+    "45"
+   ],
+   "source": "ወይዕርቁ ሕዝበ",
+   "chosen": "and reconcile the people",
+   "earlier": "and dismiss the people",
+   "alternatives": [],
+   "why": "The Ge'ez ወይዕርቁ ሕዝበ means to reconcile the people. “Dismiss” read in a dismissal from the liturgy, so the text now says “reconcile”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "45",
+   "verses": [
+    "45"
+   ],
+   "source": "እለ ይነግሩ በእንተ ጸሎት",
+   "chosen": "who give the call to prayer",
+   "earlier": "",
+   "alternatives": [
+    "who speak concerning prayer"
+   ],
+   "why": "It was proposed to say “who speak concerning prayer” for እለ ይነግሩ በእንተ ጸሎት. ይነግሩ means to tell or announce, and “who give the call to prayer” fairly renders announcing about prayer, as the deacon's calls in the liturgy do, so it was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-sin/slant-findings.tsv"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "56",
+   "verses": [
+    "56"
+   ],
+   "source": "ዓዲሆሙ ኢተጋብኡ",
+   "chosen": "And they had not yet gathered, and they made this…",
+   "earlier": "And still they did not gather, and they made this…",
+   "alternatives": [],
+   "why": "The Ge'ez ዓዲሆሙ ኢተጋብኡ means \"they had not yet gathered\", not \"still they did not gather\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "59",
+   "verses": [
+    "59"
+   ],
+   "source": "ወታኀልቁ ሕይወተክሙ",
+   "chosen": "…and do not fear them. And you are spending your lives in error and in vain. Rather you ought to fear the Lord, from whom nothing is hidden, and not die in between, and be called to account with your fathers for the blood of our Lord Christ, which your fathers dared [to shed]. But if you have believed in Christ, you ought to take courage openly and believe in the faith which the apostles proclaimed, and receive all that we call people to.\"",
+   "earlier": "…and do not fear them; [else] you will spend your lives in error and in vain. Rather you ought to fear the Lord, from whom nothing is hidden, and not die in between, and be called to account with your fathers for the blood of our Lord Christ, which your fathers dared [to shed]. But if you have believed in Christ, you ought to take courage openly and believe in the faith which the apostles proclaimed, and receive all whom we call to him.\"",
+   "alternatives": [],
+   "why": "The Ge'ez ወታኀልቁ ሕይወተክሙ simply says \"and you are spending your lives\", so \"[else]\" added a condition. In ኵሎ ዘንጼውዕ ሰብአ ኀቤሁ, the sense is \"all that we call people to\", since it is the people who are called.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "63",
+   "verses": [
+    "63"
+   ],
+   "source": "ወአዘዙ",
+   "chosen": "…And before their death they gave commands to their…",
+   "earlier": "…And before their death [the apostles] gave commands to their…",
+   "alternatives": [],
+   "why": "The Ge'ez ወአዘዙ names no new subject and continues with \"these\", the leaders. Adding \"[the apostles]\" changed who was meant.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "sin-asc",
+   "chapter": 1,
+   "verse": "67",
+   "verses": [
+    "67"
+   ],
+   "source": "መሰግላን",
+   "chosen": "contended with the diviners",
+   "earlier": "contended with the pagans",
+   "alternatives": [],
+   "why": "The Ge'ez መሰግላን means “diviners”, as in asc 40. The text now says “diviners” instead of “pagans”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-sin/applied.tsv"
+  }
+ ]
+}

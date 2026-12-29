@@ -31,7 +31,7 @@ export const CHAPTER_NOTES: Record<string, string[]> = {
     "17:6: the Ge'ez reads ወአምዕዖ እኁ, literally 'and angering a brother', which cannot belong in this list of virtues; a corruption of a word like ወአፍቅሮ ('loving') is likely, and the verse renders it as [love of] a brother."
   ],
   "1mq-21": [
-    "21:30: the Ge'ez reads እለ ይትዓደዉ, 'who turn aside', with no negative; the sense (the righteous fathers) suggests reading እለ ኢይትዓደዉ, 'who did not turn aside'."
+    "21:30: the Ge'ez reads እለ ይትዓደዉ, 'who transgress', with no negative; the sense (the righteous fathers) suggests reading እለ ኢይትዓደዉ, 'who did not transgress'."
   ],
   "1mq-26": [
     "26:5: the Ge'ez reads ወዘያጸድቆ, 'and the one who justifies [the sinner]', with no negative; the context suggests ወኢያጸድቆ, 'and he does not justify the sinner without repentance'."

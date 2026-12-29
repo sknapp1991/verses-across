@@ -1,0 +1,1133 @@
+{
+ "schema": 2,
+ "version": "ai-qal",
+ "work": "qalementos",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "qal-1",
+   "chapter": 5,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "gold — about a hundred didrachms — myrrh",
+   "earlier": "gold (about a hundred didrachms), myrrh",
+   "alternatives": [],
+   "why": "The French sets \"environ cent didrachmes\" (about a hundred didrachms) off with dashes, not parentheses. Parentheses are kept for words Grébaut supplied, so dashes are used.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 6,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Here Seth marries Loud, who in verses 1-3 is Cain's twin sister (verse 6 has Cain sent away \"with his wife\", unnamed), and Adam lives 950 years, where Genesis 5:5 has 930. Both are in the source.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 7,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "command your son Enosh — then let Enosh (command) Kenan; then let Kenan (command) Mahalalel — that",
+   "earlier": "command your son Enosh (then let Enosh (command) Kenan; then let Kenan (command) Mahalalel) that",
+   "alternatives": [],
+   "why": "The French sets this passage off with dashes. The added parentheses looked like words supplied by Grébaut, so dashes are used instead.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 7,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "(posterity)",
+   "earlier": "(their posterity)",
+   "alternatives": [],
+   "why": "The French has \"(la postérité)\". The word \"their\" had been added inside Grébaut's parentheses and was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 8,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Here Adam dies at 950 years, while Genesis 5:5 has 930. This is in the source.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 8,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "incense",
+   "earlier": "frankincense",
+   "alternatives": [],
+   "why": "The same French word, \"encens\", is translated \"incense\" everywhere else. The text now says \"incense\" here too.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 9,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "Behold, (indeed,) I will",
+   "earlier": "For behold, (indeed,) I will",
+   "alternatives": [],
+   "why": "The French reads \"Voici, (en effet), que je t'enseignerai\". \"For\" repeated Grébaut's \"(en effet)\" (indeed) and was an addition not marked by brackets, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 9,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The meaning given for Seth's name, \"We have acquired him through the Lord,\" echoes Eve's words at Cain's birth (Genesis 4:1). Genesis 4:25 links Seth's name to God \"appointing\" another child.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 9,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Here Seth lives 911 years, while Genesis 5:8 has 912. Both numbers are in their sources.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 12,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "the myrrh and the incense, and let him",
+   "earlier": "the myrrh and the frankincense, and let him",
+   "alternatives": [],
+   "why": "The same offering, \"l'or, la myrrhe et l'encens\", is rendered with \"incense\" elsewhere in this book. The wording here now matches.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 15,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Psalm 82:7 reads \"and fall like one of the princes\", as this book quotes it in 1.11:4, but here the text has \"angels\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 16,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Genesis 7:2 has seven pairs of every clean animal but only one pair, a male and its female, of the unclean. This text says two pairs.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 16,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Genesis 8:13 puts the drying of the earth in Noah's 601st year, not his 700th.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 17,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "In Genesis 9:24-27 Noah himself learns what Ham did, and the curse on Canaan is only servitude to his brothers. The wife's report, the list of peoples and the line about dark skin are this book's own tradition, not Genesis.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 17,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "For it was following the deed of Canaan",
+   "earlier": "For it was through the deed of Canaan",
+   "alternatives": [],
+   "why": "The French \"c'est d'après l'action de Canaan\" means after, or following, what Canaan did, not \"through\" it. \"Through\" asserted a cause the French does not state.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 18,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Here Noah lives 750 years after leaving the ark, yet verse 5 gives his whole life as 950 years; Genesis 9:28-29 has 350 years after the flood and 950 in all. The 750 is in the source.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 21,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "without having (either) a master, or a lawgiver, or a leader",
+   "earlier": "without having a master, (or) a lawgiver, or a leader",
+   "alternatives": [],
+   "why": "In the French \"sans avoir (ni) maître, ni législateur, ni chef\", Grébaut's parentheses are on the first \"ni\", not on the second. The English was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 21,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "",
+   "chosen": "went to an (other) prince",
+   "earlier": "went to visit an (other) prince",
+   "alternatives": [],
+   "why": "The French reads \"alla chez un (autre) prince\". \"Visit\" was an addition not marked by brackets and was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 21,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "",
+   "chosen": "(He), seeing Nimrod",
+   "earlier": "(Bonitor), seeing Nimrod",
+   "alternatives": [],
+   "why": "The French reads \"(Celui-ci), voyant Nâmroud\". The English had put a name inside Grébaut's parentheses, so it now says \"(He)\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 22,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Here Isaac is 170 when Eliezer goes to find Rebekah, but in 23:1 Rebekah conceives when Isaac is sixty, and Genesis 25:20 has Isaac aged 40 at the marriage. The 170 is in the source.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 23,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Ethiopic text has 2,000 here, and Grébaut reads 200, taking it as a copyist's error. Even so it clashes with verse 18, where Jacob dies at 140 (Genesis 35:28 has Isaac die at 180, and Genesis 47:28 has Jacob die at 147).",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 23,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Genesis 38:3-5 gives Judah three sons by his Canaanite wife, but this text says he had none.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 24,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "In the Bible Aaron marries Elisheba, Amminadab's daughter (Exodus 6:23). Here it is the reverse, and the priesthood is traced to Amminadab.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 24,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "1 Kings 11:3 gives Solomon 700 wives and 300 concubines. The text has 80 here (the scanned text confirms \"80\"), though verse 13 speaks of a thousand wives.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 24,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "In Exodus 2:21 Moses marries a daughter of Reuel (Zipporah), not his sister; Te'mrân is probably Amram, and Sâfir is the source's name for Pharaoh's daughter. In 24:6-8 Kuesâ is probably Cushan-rishathaim (Judges 3:8) and Lâbon probably Abdon (Judges 12:13), and Judges 3:11 gives Othniel 40 years, not 50.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-1",
+   "chapter": 24,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Hiram of Solomon's time could not have been killed by Nebuchadnezzar, who lived about four centuries later. The boast \"I dwell in the heart of the seas\" is from the oracle against the ruler of Tyre in Ezekiel 28:2.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "when our Lord Jesus Christ wanted to go up to heaven",
+   "earlier": "when our Lord Jesus Christ was about to go up to heaven",
+   "alternatives": [],
+   "why": "The French \"a voulu monter au ciel\" means he wanted to go up to heaven, not that he \"was about to\". The text now says \"wanted\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 1,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "",
+   "chosen": "Then (Jesus) said to me — blessed be his name! —: 'I am",
+   "earlier": "Then (Jesus) said to me (blessed be his name!): 'I am",
+   "alternatives": [],
+   "why": "The French sets \"que son nom soit béni !\" (blessed be his name!) off with dashes. Parentheses in the English mark words Grébaut supplied, so dashes are used.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 1,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "",
+   "chosen": "for we are above types",
+   "earlier": "for we are above all types",
+   "alternatives": [],
+   "why": "The French \"car nous sommes au-dessus des types\" has no \"all\". The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 2,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The text first speaks of three heavens made from the clear waters and then of \"the seven heavens\". Both are in the source.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "what is not conceived in the heart of man",
+   "earlier": "what has not been conceived in the heart of man",
+   "alternatives": [],
+   "why": "The French \"ce qui n'est pas conçu dans le cœur de l'homme\" is in the present. The text now says \"is not conceived\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 2,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "Raphael",
+   "earlier": "Roufâêl",
+   "alternatives": [],
+   "why": "This uses the usual English form of the biblical name, Raphael (Grébaut writes Raphaël in 2.5).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 2,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "",
+   "chosen": "and (these) destroy many cities",
+   "earlier": "and (these winds) destroy many cities",
+   "alternatives": [],
+   "why": "Grébaut's parentheses contain only \"ceux-ci\" (these). \"Winds\" had been added inside them, so it was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 7,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The source lists \"two wings\" twice among the angel forms (Grébaut's printed text has it so) and gives the Seraphim seven wings, while Isaiah 6:2 gives them six.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 8,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "",
+   "chosen": "what is not conceived in the heart",
+   "earlier": "what has not been conceived in the heart",
+   "alternatives": [],
+   "why": "The French \"ce qui n'est pas conçu dans le cœur de l'homme\" is in the present. The text now says \"is not conceived\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 9,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The list of sects breaks off at the 33rd in verse 7 and resumes here at the 35th, and no 34th survives. Grébaut notes an abrupt break after verse 7, with the rest of the heresies displaced to this point.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 9,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The James killed by the first king is called both \"my disciple\" and \"my brother\". The text merges James son of Zebedee, killed by Herod (Acts 12:1-2), with James the Lord's brother (Galatians 1:19).",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 9,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Grébaut identifies the \"other rule (of faith)\" that appears under Heraclius as Monothelitism.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-2",
+   "chapter": 9,
+   "verse": "37",
+   "verses": [
+    "37"
+   ],
+   "source": "",
+   "chosen": "he will punish it forty times",
+   "earlier": "he will punish it forty times over",
+   "alternatives": [],
+   "why": "The French \"qu'il le punira quarante fois\" has no \"over\". The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 1,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "he himself will remind you and will teach you (all things);",
+   "earlier": "he himself will bring (all things) back to your memory and will teach you;",
+   "alternatives": [],
+   "why": "In the French \"lui-même vous remémorera et vous enseignera (toutes choses)\", Grébaut's parentheses follow \"enseignera\" (will teach). The text now puts \"(all things)\" there.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Where the text says \"behind you\", Grébaut notes that the Ethiopic actually reads \"behind them\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "through penitence",
+   "earlier": "",
+   "alternatives": [
+    "through penance"
+   ],
+   "why": "It was proposed to say “through penance” for « par la pénitence », since the word is “penance” elsewhere. “Penitence” is correct here, where the fallen are raised to righteousness, and 3.8:17 also has it, so it was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-qal/slant-findings.tsv"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 3,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "with the cords of his bolts",
+   "earlier": "with the cords of his own bolts",
+   "alternatives": [],
+   "why": "The French \"avec les cordes de ses verrous\" has no \"own\". The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 4,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Where the text says \"a chaste man\", Grébaut notes that the Ethiopic word is literally \"virgin\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 5,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The text calls the man who kept back half the price \"Simon\", but in Acts 5:1-11 the couple who did this are Ananias and Sapphira; the text merges them with Simon the magician of Acts 8:18-24, who tried to buy the Spirit with money (Grébaut's section heading names \"Simon le magicien\"). Grébaut also thinks \"trafficked with\" should probably read \"sold\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 5,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "(that he) signed with",
+   "earlier": "(that he) sealed with",
+   "alternatives": [],
+   "why": "The French « signée » means marked with the sign, and it is translated “signed” in 2.1:4. “Sealed” brought in an idea of sealing, so the text now says “signed”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-qal/applied.tsv"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 6,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "In Numbers 16:1 Dathan and Abiram are sons of Eliab, not of Korah, though they rebelled together with Korah. The \"other fire\" in the same verse recalls Nadab and Abihu (Leviticus 10:1-2).",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 6,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "Do not bring quarreling into the Church either,",
+   "earlier": "Neither should you bring quarreling into the Church,",
+   "alternatives": [],
+   "why": "The French \"Vous non plus, n'apportez pas de querelle dans l'Église\" is a command. The text now gives it as a command.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 7,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The words given here to John are Paul's (1 Corinthians 6:15-16), as Grébaut notes.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 7,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "from our Lord",
+   "earlier": "on behalf of our Lord",
+   "alternatives": [],
+   "why": "The French « de la part de Notre-Seigneur » means “from our Lord”, as in 1.1:4, not “on behalf of our Lord”. The text now says “from our Lord”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-qal/applied.tsv"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 7,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "",
+   "chosen": "saying: \"O Lord, have mercy on us; O Lord, be gracious to us.\"",
+   "earlier": "saying: “O Lord, have mercy on us; O Lord, be gracious to us.”",
+   "alternatives": [],
+   "why": "These were the only curly quotation marks in the English text. Straight quotes are used everywhere else, for the French « », so these now match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 7,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "",
+   "chosen": "it sets free from sin",
+   "earlier": "",
+   "alternatives": [
+    "he sets free from sin"
+   ],
+   "why": "It was proposed to say “he sets free from sin” for « il affranchit », since the Spirit is called “he” elsewhere. The French « il » reflects grammatical gender, and 3.7:9 just before uses “it” in the same construction, so “it” was kept; a rule on pronouns for the Spirit would need to cover both.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-qal/slant-findings.tsv"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 8,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "the Virtues",
+   "earlier": "the Powers",
+   "alternatives": [],
+   "why": "The French « les Vertus » names the angelic order of the Virtues. The Powers (Puissances) are a different order, so the text now says “the Virtues”.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-qal/applied.tsv"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 8,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The seventh day is missing from the list in the manuscript, which goes from the sixth day to the eighth, as Grébaut notes.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 8,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The lips that moved without being heard belong to Hannah in 1 Samuel 1:13. The text joins her to the prophetess Anna, daughter of Phanuel (Luke 2:36-37).",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 8,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "",
+   "chosen": "he signed by the wood",
+   "earlier": "he sealed by the wood",
+   "alternatives": [],
+   "why": "The French « qu'il a signée par le bois de sa croix » speaks of signing by the wood of his cross. The text now says “signed”, as in 2.1:4.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-qal/applied.tsv"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 8,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "",
+   "chosen": "Indeed, the […] brings man down",
+   "earlier": "Indeed, […] brings man down",
+   "alternatives": [],
+   "why": "In the French \"En effet, la […] fait descendre l'homme\", an article stands before the gap. The word \"the\" had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 9,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "as the prophets preached (it).",
+   "earlier": "as the prophets preached.",
+   "alternatives": [],
+   "why": "The French reads \"comme (l')ont prêché les prophètes\". Grébaut's parenthesis, \"(it)\", had been dropped and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 9,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Grébaut's footnote explains \"the first of the days\" as the sabbath, so the source calls the day God rested the first of the days.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 9,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "the one who would have (him) seized for them",
+   "earlier": "the one who would have him seized for them",
+   "alternatives": [],
+   "why": "The French reads \"à celui qui (le) leur ferait appréhender\". Grébaut's parentheses around \"him\" had been dropped and are now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 9,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "give penance to",
+   "earlier": "give penitence to",
+   "alternatives": [],
+   "why": "The French is « donnez la pénitence ». The text now says “penance”, matching “Give (to sinners) penance” in 3.5:10.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-qal/applied.tsv"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 9,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "",
+   "chosen": "He signed it by",
+   "earlier": "He sealed it by",
+   "alternatives": [],
+   "why": "The French « Il l'a signée par le bois de sa croix » says he signed it by the wood of his cross. The text now says “signed”, as in 2.1:4.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-qal/applied.tsv"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 10,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "celibates",
+   "earlier": "unmarried [women]",
+   "alternatives": [],
+   "why": "The French \"vierges, célibataires, veuves\" does not give a gender for \"célibataires\". The bracketed \"[women]\" added one, so the text now says \"celibates\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 10,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "",
+   "chosen": "all the trials that will come upon him",
+   "earlier": "all the trials that come upon him",
+   "alternatives": [],
+   "why": "The French \"toutes les épreuves qui viendront sur lui\" is in the future. The text now says \"will come\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 10,
+   "verse": "35",
+   "verses": [
+    "35"
+   ],
+   "source": "",
+   "chosen": "Therefore admonish them",
+   "earlier": "That is why you must admonish them",
+   "alternatives": [],
+   "why": "The French \"C'est pourquoi admoneste-les\" is a plain command. The text now says \"Therefore admonish them\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 10,
+   "verse": "37",
+   "verses": [
+    "37"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "\"At the ninth hour\" translates Grébaut's \"à neuf heures\" (literally \"at nine o'clock\"). Hours are counted from sunrise, as in the Bible, so the ninth hour is mid-afternoon, often the hour at which a day's fast ended.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 10,
+   "verse": "39",
+   "verses": [
+    "39"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The story that Isaiah failed to rebuke King Uzziah and that the Lord hid his face from him for a year is not in the Bible. 2 Chronicles 26:16-21 tells of Uzziah's pride and leprosy, and Isaiah 6:1-2 of the vision \"in the year that King Uzziah died.\"",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 10,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "\"Inspectors\" translates the Ethiopic form of the Greek word episkopos (\"overseer,\" later \"bishop\"). Grébaut notes that it has its original sense here.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 10,
+   "verse": "53",
+   "verses": [
+    "53"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "In Acts 5:1-10 Ananias sold \"a possession\" (a piece of land), not a vineyard, and no angel strikes him. He and Sapphira fall dead at Peter's words.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  },
+  {
+   "book": "qal-3",
+   "chapter": 10,
+   "verse": "57",
+   "verses": [
+    "57"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The words given to David are from Psalm 50:13 and 50:12, a psalm the Bible heads \"of Asaph,\" where God is the speaker, and \"I am sated with the blood\" echoes Isaiah 1:11. Here the last instalment in the volumes we have (Revue de l'Orient Chrétien 26, 1927-1928, Grébaut with Alcide Roman) ends at fol. 104 v° b, marked \"(À suivre)\" (to be continued); per Grébaut's introduction (1911) the manuscript (d'Abbadie 78) has 206 written folios in seven books, with book 3 running to fol. 121 r° a, so the rest of book 3 and books 4-7 (the second revelation of Peter to Clement, the order of the Church, the staff of Moses, the third vision of Peter) are not here.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/ethiopian-clement-second-pass.md"
+  }
+ ]
+}

@@ -1,0 +1,2133 @@
+{
+ "schema": 2,
+ "version": "diodati-ai-deut",
+ "work": "bible",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "1ma",
+   "chapter": 2,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "καὶ οὐ μὴ ἀποθάνωμεν",
+   "chosen": "e non morremo tutti",
+   "earlier": "e non muoiamo tutti",
+   "alternatives": [],
+   "why": "The Greek καὶ οὐ μὴ ἀποθάνωμεν is a strong future, \"and we shall not all die\", the result of fighting. The earlier \"non muoiamo\" read as an urging, \"let us not die\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 2,
+   "verse": "51",
+   "verses": [
+    "51"
+   ],
+   "source": "δέξασθε",
+   "chosen": "e ricevete",
+   "earlier": "e voi riceverete",
+   "alternatives": [],
+   "why": "The Greek δέξασθε is a command, \"receive\", not a future. The text now gives it as a command.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "ἀπέστρεψεν ὀργὴν ἀπὸ Ἰσραήλ",
+   "chosen": "stornò l'ira da Israele",
+   "earlier": "stornò l'ira d'Israele",
+   "alternatives": [],
+   "why": "The Greek ἀπέστρεψεν ὀργὴν ἀπὸ Ἰσραήλ means he turned wrath away from Israel. \"D'Israele\" read as Israel's own wrath.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ἔλαβε",
+   "chosen": "E prese le loro spoglie",
+   "earlier": "E presero le loro spoglie",
+   "alternatives": [],
+   "why": "The Greek ἔλαβε is singular, \"he took\", not \"they took\". The text now uses the singular.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ὑμεῖς δὲ",
+   "chosen": "ma voi non temiate",
+   "earlier": "voi dunque non temiate",
+   "alternatives": [],
+   "why": "The Greek ὑμεῖς δὲ has a plain δέ, with no \"therefore\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 3,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "καὶ ἐπερίσσευσεν",
+   "chosen": "ed egli avea avanzato",
+   "earlier": "perciocchè egli avea avanzato",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐπερίσσευσεν has a plain \"and\", not \"because\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 6,
+   "verse": "62",
+   "verses": [
+    "62"
+   ],
+   "source": "τὸ ὀχύρωμα τοῦ τόπου",
+   "chosen": "vide la fortificazione del luogo",
+   "earlier": "vide la fortezza del luogo",
+   "alternatives": [],
+   "why": "The Greek τὸ ὀχύρωμα τοῦ τόπου is the fortification of Mount Sion, not the citadel (ἄκρα). \"La fortezza\" is the term for the citadel in 1 Maccabees, so it was misleading here.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "τῶν ἀπ' αὐτοῦ αὐτομολησάντων",
+   "chosen": "che s'erano partiti da lui",
+   "earlier": "che s'erano rifuggiti a lui",
+   "alternatives": [],
+   "why": "The Greek τῶν ἀπ' αὐτοῦ αὐτομολησάντων means those who had deserted from him. The earlier \"rifuggiti a lui\" said they had fled to him.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 7,
+   "verse": "42",
+   "verses": [
+    "42"
+   ],
+   "source": "ἐλάλησαν",
+   "chosen": "ch'essi hanno parlato male",
+   "earlier": "ch'egli ha parlato male",
+   "alternatives": [],
+   "why": "The Greek used here has the plural ἐλάλησαν, \"they spoke evil\", while the earlier Italian had made it singular, as Brenton's English \"he\" does. The following \"judge him\" stays singular.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 9,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ἐπιστρέψωμεν",
+   "chosen": "e ritorniamo co' nostri fratelli, e combattiamo contro a loro",
+   "earlier": "e poi ritorneremo co' nostri fratelli, e combatteremo contro a loro",
+   "alternatives": [],
+   "why": "The Greek verbs here are urgings, \"let us return, let us fight\", like the one for \"let us save\", not futures. \"Poi\" (then) is not in the Greek and was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 9,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ἡμεῖς δὲ ὀλίγοι",
+   "chosen": "ma noi siamo pochi",
+   "earlier": "ma ora noi siamo pochi",
+   "alternatives": [],
+   "why": "The Greek ἡμεῖς δὲ ὀλίγοι has no \"now\" in this clause; the Greek \"now\" belongs to the call to save, already translated \"ora\". The extra \"ora\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 9,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "πολλὰ γὰρ ἦν σφόδρα",
+   "chosen": "erano in grandissimo numero",
+   "earlier": "erano molto grandi",
+   "alternatives": [],
+   "why": "The Greek πολλὰ γὰρ ἦν σφόδρα means they were very many, not very great. The text now speaks of their number.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "μὴ εὑρήσομεν",
+   "chosen": "Troveremo noi",
+   "earlier": "Troveremmo noi",
+   "alternatives": [],
+   "why": "The Greek μὴ εὑρήσομεν is a future, \"shall we find\", not a conditional \"would we find\". The text now uses the future.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "καὶ νῦν ποιήσομεν",
+   "chosen": "ora dunque noi lo faremo nostro amico",
+   "earlier": "ora dunque facciamolo nostro amico",
+   "alternatives": [],
+   "why": "The Greek καὶ νῦν ποιήσομεν is a future, \"now we will make him\", not an urging. The text now uses the future.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "πάντες ἀφιέτωσαν τοὺς φόρους",
+   "chosen": "e tutti rimettano i tributi, eziandio delle lor bestie",
+   "earlier": "e tutti sieno franchi da' tributi, eziandio delle lor bestie",
+   "alternatives": [],
+   "why": "The Greek πάντες ἀφιέτωσαν τοὺς φόρους means \"let all remit the tributes\", that is, give them up. The earlier Italian had made \"all\" the ones who were exempted.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "53",
+   "verses": [
+    "53"
+   ],
+   "source": "καὶ συνῆψα",
+   "chosen": "ed io mi sono affrontato con lui in battaglia, ed egli e il suo campo sono stati rotti",
+   "earlier": "conciossiachè io mi sia affrontato con lui in battaglia, ed egli e il suo campo sieno stati rotti",
+   "alternatives": [],
+   "why": "The Greek opens with a plain \"and\", continuing the \"since\" clause of 10:52. The earlier \"conciossiachè\" added a \"because\" the Greek does not have.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 10,
+   "verse": "82",
+   "verses": [
+    "82"
+   ],
+   "source": "φάραγγα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "φάλαγγα"
+   ],
+   "why": "The Greek text used here (Brenton's Septuagint) reads φάραγγα, “ravine”, which is evidently a slip for φάλαγγα, “phalanx”. The translation follows the sense “phalanx”.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 11,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἐν τοῖς ὀχυρώμασιν",
+   "chosen": "ne' luoghi forti furono distrutti da quelli ch'erano ne' luoghi forti",
+   "earlier": "nelle fortezze furono distrutti da quelli ch'erano nelle fortezze",
+   "alternatives": [],
+   "why": "The Greek ὀχύρωμα is translated \"luogo forte\" throughout 1 Maccabees, while \"fortezza\" is kept for ἄκρα, the citadel. The text now says \"luoghi forti\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 11,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "καὶ ἤχθραναν",
+   "chosen": "e tutte le schiere",
+   "earlier": "laonde tutte le schiere",
+   "alternatives": [],
+   "why": "The Greek has a plain \"and\", καὶ ἤχθραναν, \"and all the forces became hostile\". The earlier \"laonde\" (therefore) added a causal link.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "περὶ τῆς ἀνανεώσεως καὶ τῆς ἀδελφότητος ἡμῶν",
+   "chosen": "intorno al rinnovamento, ed alla nostra fratellanza",
+   "earlier": "intorno al rinnovamento della nostra fratellanza",
+   "alternatives": [],
+   "why": "The Greek has two nouns, περὶ τῆς ἀνανεώσεως καὶ τῆς ἀδελφότητος ἡμῶν, \"about the renewal and our brotherhood\". The earlier Italian had merged them into one.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "τῶν πλησίων ὀχυρωμάτων",
+   "chosen": "a' luoghi forti vicini",
+   "earlier": "alle fortezze vicine",
+   "alternatives": [],
+   "why": "The Greek τῶν πλησίων ὀχυρωμάτων means the nearby strongholds. The word ὀχύρωμα is rendered \"luogo forte\" in 1 Maccabees, so the text now does that.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "34",
+   "verses": [
+    "34"
+   ],
+   "source": "τὸ ὀχύρωμα",
+   "chosen": "dare il luogo forte a quelli",
+   "earlier": "dare la fortezza a quelli",
+   "alternatives": [],
+   "why": "The Greek τὸ ὀχύρωμα here is the stronghold of Joppa. It now reads \"luogo forte\", the term used for this word in 1 Maccabees.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 12,
+   "verse": "45",
+   "verses": [
+    "45"
+   ],
+   "source": "τὰ λοιπὰ ὀχυρώματα",
+   "chosen": "con gli altri luoghi forti",
+   "earlier": "con l'altre fortezze",
+   "alternatives": [],
+   "why": "The Greek τὰ λοιπὰ ὀχυρώματα means the other strongholds. The word ὀχύρωμα is rendered \"luogo forte\" in 1 Maccabees, so the text now does that.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 13,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ὅτι οὐκ ἀπέστειλα",
+   "chosen": "Perciocchè io non gli mandai",
+   "earlier": "Perciocchè egli non gli mandò",
+   "alternatives": [],
+   "why": "The Greek ὅτι οὐκ ἀπέστειλα is in the first person, \"because I did not send him\". The text now says \"I\" instead of \"he\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 13,
+   "verse": "37",
+   "verses": [
+    "37"
+   ],
+   "source": "εἰρήνην μεγάλην",
+   "chosen": "una gran pace",
+   "earlier": "una ferma pace",
+   "alternatives": [],
+   "why": "The Greek εἰρήνην μεγάλην means great peace, not firm peace. The text now says \"una gran pace\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "44",
+   "verses": [
+    "44"
+   ],
+   "source": "οὐκ ἐξέσται",
+   "chosen": "E non sarà lecito a niuno del popolo, nè de' sacerdoti,",
+   "earlier": "E che a niuno del popolo, nè de' sacerdoti, fosse lecito",
+   "alternatives": [],
+   "why": "The Greek οὐκ ἐξέσται is a direct decree, \"it shall not be lawful\", matching \"sarà colpevole\" in 14:45. It was corrected from a dependent clause in the past.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "44",
+   "verses": [
+    "44"
+   ],
+   "source": "τοῖς ὑπʼ αὐτοῦ ῥηθησομένοις",
+   "chosen": "ciò ch'egli dirà",
+   "earlier": "ciò ch'egli direbbe",
+   "alternatives": [],
+   "why": "The Greek τοῖς ὑπʼ αὐτοῦ ῥηθησομένοις is future, \"what shall be spoken by him\", in line with the decree now worded in the future.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 14,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "εὐδόκησε πᾶς ὁ λαὸς θέσθαι Σίμωνι",
+   "chosen": "di stabilire queste cose per Simone, e di fare secondo queste parole",
+   "earlier": "di concedere a Simone di fare secondo queste parole",
+   "alternatives": [],
+   "why": "The Greek says the people agreed to ordain this for Simon and also to act on these words themselves. The earlier Italian merged the two and made Simon the one acting.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "1ma",
+   "chapter": 16,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "εἰς τὸ ὀχύρωμα",
+   "chosen": "fuggirono nel luogo forte",
+   "earlier": "fuggirono nella fortezza",
+   "alternatives": [],
+   "why": "The Greek εἰς τὸ ὀχύρωμα is \"luogo forte\" in 1 Maccabees, where \"la fortezza\" means the citadel (ἄκρα) of Jerusalem. The text now uses \"luogo forte\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 1,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "τοὺς παραταξαμένους ἐν τῇ ἁγίᾳ πόλει",
+   "chosen": "nella città santa",
+   "earlier": "contro alla città santa",
+   "alternatives": [],
+   "why": "The Greek τοὺς παραταξαμένους ἐν τῇ ἁγίᾳ πόλει means those who fought in the holy city (ἐν, \"in\"), not against it.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 2,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "φιλοτίμως",
+   "chosen": "con generoso zelo si portarono da prodi",
+   "earlier": "valorosamente si portarono da prodi",
+   "alternatives": [],
+   "why": "The Greek φιλοτίμως means zealously, with ambition for honour, not \"valiantly\". \"Si portarono da prodi\" already gives the bravery, so the earlier \"valorosamente\" repeated it and lost the sense of φιλοτίμως.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 2,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "Τὸ μὲν ἐμβατεύειν",
+   "chosen": "L'entrar addentro",
+   "earlier": "Perciocchè l'entrar addentro",
+   "alternatives": [],
+   "why": "The Greek opens with Τὸ μὲν, answered by τὸ δέ in 2:31, and has no word for \"for\". The added \"perciocchè\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 4,
+   "verse": "34",
+   "verses": [
+    "34"
+   ],
+   "source": "καίπερ ἐν ὑποψίᾳ κείμενος",
+   "chosen": "benchè egli fosse in sospetto",
+   "earlier": "benchè colui fosse in sospetto",
+   "alternatives": [],
+   "why": "In the Greek καίπερ ἐν ὑποψίᾳ κείμενος, the one under suspicion is Andronicus, the subject of the sentence. \"Colui\" had shifted the suspicion to Onias.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 5,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Ἐγίνοντο δὲ",
+   "chosen": "E si facevano",
+   "earlier": "Così si facevano",
+   "alternatives": [],
+   "why": "The Greek Ἐγίνοντο δὲ has a plain δέ, with no \"so\" or \"thus\". The added \"Così\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 6,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Καὶ τὸ μὴ πολὺν χρόνον ἐᾶσθαι",
+   "chosen": "E il non lasciar",
+   "earlier": "Perciocchè il non lasciar",
+   "alternatives": [],
+   "why": "The Greek Καὶ τὸ μὴ πολὺν χρόνον ἐᾶσθαι has a plain \"and\", with no word for \"for\". The added \"Perciocchè\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 6,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἀναχανὼν",
+   "chosen": "era costretto ad aprir la bocca, e a mangiar",
+   "earlier": "era costretto, aprendogli per forza la bocca, a mangiar",
+   "alternatives": [],
+   "why": "The Greek says that Eleazar, opening his own mouth, was compelled to eat. Nobody else pries his mouth open, so the wording was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 6,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "Οὐ γὰρ τῆς ἡμετέρας ἡλικίας ἄξιόν ἐστιν",
+   "chosen": "Perciocchè non",
+   "earlier": "Perciocchè, disse egli, non",
+   "alternatives": [],
+   "why": "The Greek Οὐ γὰρ τῆς ἡμετέρας ἡλικίας ἄξιόν ἐστιν has no verb of saying. The added \"disse egli\" (said he) was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "τῶν λοιπῶν ἀδελφῶν καὶ τῆς μητρὸς συνορώντων",
+   "chosen": "mentre gli altri fratelli e la madre riguardavano",
+   "earlier": "riguardando gli altri fratelli e la madre",
+   "alternatives": [],
+   "why": "The Greek τῶν λοιπῶν ἀδελφῶν καὶ τῆς μητρὸς συνορώντων means that the other brothers and the mother were looking on. The earlier bare \"riguardando\" read as if the king were looking at them.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "σοὶ μὲν γὰρ ἀνάστασις",
+   "chosen": "perciocchè quant'è a te",
+   "earlier": "ma quant'è a te",
+   "alternatives": [],
+   "why": "The Greek σοὶ μὲν γὰρ ἀνάστασις has γάρ, \"for\", not a \"but\". The text now says \"perciocchè\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "καρτέρει",
+   "chosen": "e riguarda la sua gran potenza",
+   "earlier": "e vedrai la sua gran potenza",
+   "alternatives": [],
+   "why": "The Greek καρτέρει, καὶ θεώρει has two commands, \"wait, and behold\". The earlier \"vedrai\" had made the second one a future.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 7,
+   "verse": "26",
+   "verses": [
+    "26"
+   ],
+   "source": "ἐπεδέξατο πείσειν",
+   "chosen": "ella promise di persuadere il figliuolo",
+   "earlier": "ella prese a persuadere il figliuolo",
+   "alternatives": [],
+   "why": "The Greek ἐπεδέξατο πείσειν means she undertook, or promised, to persuade her son. \"Prese a persuadere\" said she began doing it, though in 7:27 she in fact urges the opposite.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 8,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "τῶν πρώτων φίλων",
+   "chosen": "primi amici",
+   "earlier": "primi amici del re",
+   "alternatives": [],
+   "why": "The Greek τῶν πρώτων φίλων means one of the chief friends. \"Del re\" (of the king) is not in the Greek and was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 8,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "ὀχυρωμάτων ὑψηλῶν εὖ μάλα ἐγκρατεῖς ἐγένοντο",
+   "chosen": "e s'impadronirono molto bene di alte fortezze",
+   "earlier": "e s'impadronirono di alte fortezze",
+   "alternatives": [],
+   "why": "The Greek includes εὖ μάλα, \"very well\", about gaining the high strongholds. It had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 8,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "οἵ τινες",
+   "chosen": "e questi ricevettero",
+   "earlier": "e così ricevettero",
+   "alternatives": [],
+   "why": "The Greek οἵ τινες ... ἐκομίσαντο is simply \"who received\". The added \"così\" (so) was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 9,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "Ἐπαρθεὶς δὲ",
+   "chosen": "E levatosi in ira",
+   "earlier": "Laonde, levatosi in ira",
+   "alternatives": [],
+   "why": "The Greek Ἐπαρθεὶς δὲ has a plain δέ, not \"therefore\"; the real \"therefore\" (διό) comes later in the verse. The text was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 9,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "ἄρτι δὲ αὐτοῦ καταλήξαντος",
+   "chosen": "invisibile; ed appena",
+   "earlier": "invisibile; perciocchè, appena",
+   "alternatives": [],
+   "why": "The Greek ἄρτι δὲ αὐτοῦ καταλήξαντος has a plain δέ, not \"because\". The added \"perciocchè\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 10,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "Γάζαρα",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The place name is Gazara (Γάζαρα), often identified with Gezer; some suggest it is Jazer.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 11,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "προσαποστείλας ἔπεισε",
+   "chosen": "mandò loro, e li persuase di far pace",
+   "earlier": "mandò loro a persuaderli di far pace",
+   "alternatives": [],
+   "why": "The Greek προσαποστείλας ἔπεισε means \"he sent and persuaded them\", something that happened, not a purpose. The text was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 12,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "ὠφελήσειν αὐτούς",
+   "chosen": "di dar del bestiame, e di giovar loro eziandio",
+   "earlier": "di dargli del bestiame, e di giovargli eziandio",
+   "alternatives": [],
+   "why": "The Greek ὠφελήσειν αὐτούς means to help them, plural, Judas's men, and the verb \"give\" has no \"to him\". The text now says \"them\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 12,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Ἐπέβαλε",
+   "chosen": "Egli prese eziandio a far ponte verso una città forte,",
+   "earlier": "Egli assalì eziandio una città forte, nella quale si entrava per ponti,",
+   "alternatives": [],
+   "why": "The Greek Ἐπέβαλε ... ἐπί τινα πόλιν γεφυροῦν means he set about making a bridge, or way, to a city. It does not describe a city that was entered by bridges.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 12,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "ἐκλελυκότα",
+   "chosen": "in que' luoghi, essendosene egli partito",
+   "earlier": "in que' luoghi; perciocchè egli se n'era partito",
+   "alternatives": [],
+   "why": "The Greek has participles and no word for \"for\". The earlier \"perciocchè\" added a reason that the Greek does not give.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 14,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "μετὰ πλήθους ἰσχυροῦ καὶ στόλου",
+   "chosen": "entrato per lo porto",
+   "earlier": "entrato con la sua armata per lo porto",
+   "alternatives": [],
+   "why": "The Greek mentions the fleet (στόλος) only once, and it is already given by \"con navi\". \"Con la sua armata\" said it twice, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 14,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "τῶν νομιζομένων θαλλῶν τοῦ ἱεροῦ",
+   "chosen": "che si usavano nel tempio",
+   "earlier": "che pareano essere del tempio",
+   "alternatives": [],
+   "why": "The Greek τῶν νομιζομένων θαλλῶν τοῦ ἱεροῦ means the customary boughs of the temple, not boughs that \"seemed to be\" the temple's.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "2ma",
+   "chapter": 14,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "Ἕκαστα δὲ",
+   "chosen": "Or tu, o re",
+   "earlier": "Tu adunque, o re",
+   "alternatives": [],
+   "why": "The Greek Ἕκαστα δὲ ... σὺ βασιλεῦ has a plain δέ, with no \"therefore\". The added \"adunque\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 1,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "καὶ ἀγοράσατε",
+   "chosen": "e comperate",
+   "earlier": "comperate adunque",
+   "alternatives": [],
+   "why": "The Greek καὶ ἀγοράσατε has a plain \"and\", with no \"therefore\". The added \"adunque\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "Καὶ ἐκολλήθη",
+   "chosen": "E ci son",
+   "earlier": "Laonde ci son",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἐκολλήθη begins with a plain \"and\", not \"therefore\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "Καὶ ἐγενήθησαν",
+   "chosen": "E sono stati",
+   "earlier": "Così sono stati",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἐγενήθησαν begins with a plain \"and\", not \"so\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "Καὶ ἐγρηγόρησε",
+   "chosen": "E il Signore ha vegliato",
+   "earlier": "Laonde il Signore ha vegliato",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἐγρηγόρησε begins with a plain \"and\", not \"therefore\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "τῶν προφητῶν",
+   "chosen": "profeti:",
+   "earlier": "profeti, dicendo:",
+   "alternatives": [],
+   "why": "The Greek of 2:20 ends with τῶν προφητῶν, \"of the prophets\", with no λέγων, \"saying\"; 2:21 opens straight away with \"Thus says the Lord\". The added \"dicendo\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 2,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "καὶ ἔστησας",
+   "chosen": "e tu hai",
+   "earlier": "perciò tu hai",
+   "alternatives": [],
+   "why": "The Greek καὶ ἔστησας has a plain \"and\", not \"therefore\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 3,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "καὶ ἐκολλήθη ἡμῖν τὰ κακά",
+   "chosen": "e ci son",
+   "earlier": "laonde ci son",
+   "alternatives": [],
+   "why": "The Greek καὶ ἐκολλήθη ἡμῖν τὰ κακά has a plain \"and\", not \"therefore\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 3,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "Καὶ ἀπώλοντο",
+   "chosen": "e perirono",
+   "earlier": "laonde perirono",
+   "alternatives": [],
+   "why": "The Greek Καὶ ἀπώλοντο has a plain \"and\", not \"therefore\". The text was corrected to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 6,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "Ἐκμάσσονται τὸ πρόσωπον",
+   "chosen": "Si netta loro la faccia",
+   "earlier": "Bisogna nettar loro la faccia",
+   "alternatives": [],
+   "why": "The Greek Ἐκμάσσονται τὸ πρόσωπον means their faces are wiped, with no idea of \"it is necessary\". The text now says their faces are cleaned.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "bar",
+   "chapter": 6,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "οὐ μὴ στίλψωσιν",
+   "chosen": "la ruggine, essi non risplenderanno",
+   "earlier": "la ruggine, non risplenderà",
+   "alternatives": [],
+   "why": "The Greek οὐ μὴ στίλψωσιν is plural: they, the idols, will not shine, not the gold. The text now uses the plural.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "καὶ πεδίῳ Εἰριὼχ ὁ βασιλεὺς Ἐλυμαίων",
+   "chosen": "ed Arioc, re degli Elimei, nella pianura; e molte genti si raunarono alla battaglia de' figliuoli di Cheleul",
+   "earlier": "e nella pianura Arioc, re degli Elimei; e molte genti si raunarono in battaglia contro a' figliuoli di Cheleul",
+   "alternatives": [],
+   "why": "In the Greek, Arioch is one of those who met him, not someone attached to the plain as its name. The Greek εἰς παράταξιν υἱῶν Χελεούλ means to the battle array of the sons of Cheleoul, with no \"against\", so \"contro a\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 1,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "εἰς ὄνειδος αὐτῆς",
+   "chosen": "in vituperio di essa.",
+   "earlier": "in vituperio.",
+   "alternatives": [],
+   "why": "The Greek εἰς ὄνειδος αὐτῆς means \"to her shame\", the city's shame. The word \"her\" had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 2,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here (Brenton's Septuagint) has twelve myriads, 120,000, horsemen, while Brenton's English has 12,000, as 2:15 has for the mounted archers. The Italian follows the Greek.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 2,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "ἐπεστρατοπέδευσεν",
+   "chosen": "si accampò",
+   "earlier": "si accamparono",
+   "alternatives": [],
+   "why": "The Greek ἐπεστρατοπέδευσεν is singular: he, Holofernes, encamped, as with the verb in 2:22. The text now uses the singular.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 3,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "καὶ ἦν δεδογμένον αὐτῷ",
+   "chosen": "ed egli avea deliberato",
+   "earlier": "perciocchè egli avea deliberato",
+   "alternatives": [],
+   "why": "The Greek has a plain \"and\", καὶ ἦν δεδογμένον αὐτῷ, not a word meaning \"because\". The text now reflects this.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 3,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "Ἐσδρηλών",
+   "chosen": "ad Esdrelom",
+   "earlier": "ad Esdrelon",
+   "alternatives": [],
+   "why": "This is the same plain as in 1:8 and 7:3, so one spelling, Esdrelom, is now used for the Greek Ἐσδρηλών / Ἐσδρηλώμ.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 4,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "Ἐσδρηλών",
+   "chosen": "ad Esdrelom",
+   "earlier": "ad Esdrelon",
+   "alternatives": [],
+   "why": "This is the same plain as in 1:8 and 7:3, so one spelling, Esdrelom, is now used for the Greek Ἐσδρηλών / Ἐσδρηλώμ.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 5,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "ἐξέβησαν ἐξ ὁδοῦ",
+   "chosen": "si dipartirono dalla via",
+   "earlier": "si sviarono dalla via",
+   "alternatives": [],
+   "why": "The Greek ἐξέβησαν ἐξ ὁδοῦ means they left the way of their ancestors. « Sviarsi » means to go astray, which judged their turning to the God of heaven as a fault, so the text now says « si dipartirono dalla via ».",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/diodati-ai-deut/applied.tsv"
+  },
+  {
+   "book": "jdt",
+   "chapter": 5,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "κατεσοφίσαντο",
+   "chosen": "ed essi li aggirarono con astuzia",
+   "earlier": "e li aggirò con astuzia",
+   "alternatives": [],
+   "why": "The Greek κατεσοφίσαντο is plural (they, the Egyptians dealt craftily), like the verbs that follow. The text now uses the plural, not the singular.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 5,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "οὐ γὰρ φοβηθησόμεθα",
+   "chosen": "Perciocchè noi",
+   "earlier": "Perciocchè, dicevano, noi",
+   "alternatives": [],
+   "why": "\"Dicevano\" (they said) is not in the Greek, which itself passes from reported speech in 5:22 into direct speech. The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 5,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "ἀναβησόμεθα",
+   "chosen": "Noi saliremo adunque",
+   "earlier": "Saliamo adunque",
+   "alternatives": [],
+   "why": "The Greek ἀναβησόμεθα is a statement about the future, \"we will go up\", matching ἔσονται, not an urging. The text now says \"Noi saliremo\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 8,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "οὕτως καθήσεται πᾶσα ἡ Ἰουδαία",
+   "chosen": "così giacerà tutta la Giudea",
+   "earlier": "così sarà presa tutta la Giudea",
+   "alternatives": [],
+   "why": "The Greek οὕτως καθήσεται πᾶσα ἡ Ἰουδαία means so all Judea shall sit, that is, lie desolate. The earlier \"sarà presa\" repeated the idea of being taken and was not what the Greek says.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 8,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "ὅτι οὐ καθὼς ἐκείνους ἐπύρωσεν",
+   "chosen": "egli non ha passati noi per lo fuoco come coloro, per esaminare il cuor loro, e non ha fatta vendetta…",
+   "earlier": "come egli ha passati coloro per lo fuoco, per esaminare il cuor loro, così egli non ha fatta vendetta…",
+   "alternatives": [],
+   "why": "The Greek says he has not tried us by fire as he did them, and he has not taken vengeance on us. The earlier Italian lost the first \"not\" and turned \"and\" into \"so\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 10,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "καθότι ἐλάλησαν",
+   "chosen": "come aveano detto",
+   "earlier": "come ella avea detto",
+   "alternatives": [],
+   "why": "The Greek used here has the plural ἐλάλησαν, \"as they had spoken\". Brenton's English \"as she had spoken\" follows another reading.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 10,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "παρέζευξαν αὐτῇ",
+   "chosen": "e li diedero per compagnia a lei",
+   "earlier": "e li accompagnarono con lei",
+   "alternatives": [],
+   "why": "The Greek παρέζευξαν αὐτῇ means they joined the hundred men to her as an escort. The earlier wording said they accompanied the men, so it was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 11,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ὅτι",
+   "chosen": "cioè, che gli uomini di Betulia",
+   "earlier": "perciocchè gli uomini di Betulia",
+   "alternatives": [],
+   "why": "Here the Greek ὅτι gives the content of what was heard, that the men of Bethulia saved him, not a reason. The text now says \"cioè, che\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 11,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "καὶ κατελάβετο αὐτοὺς ἁμάρτημα",
+   "chosen": "e il peccato li ha sorpresi",
+   "earlier": "perciocchè il peccato li ha sorpresi",
+   "alternatives": [],
+   "why": "The Greek has a plain \"and\", καὶ κατελάβετο αὐτοὺς ἁμάρτημα, not a word meaning \"because\". The text now reads \"e il peccato li ha sorpresi\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 12,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "προσηνέγκατο",
+   "chosen": "finchè prendeva il suo cibo",
+   "earlier": "finchè le si portava il suo cibo",
+   "alternatives": [],
+   "why": "The Greek προσηνέγκατο, with Judith as its subject, means she took her food, not that it was brought to her. The text now says so.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 13,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "ἐν τῇ ἰσχύϊ αὐτῆς",
+   "chosen": "con la sua forza",
+   "earlier": "di tutta la sua forza",
+   "alternatives": [],
+   "why": "The Greek ἐν τῇ ἰσχύϊ αὐτῆς means \"with her strength\", with no \"all\". The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "jdt",
+   "chapter": 15,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "εὐδοκήσαι",
+   "chosen": "e Iddio se ne compiaccia",
+   "earlier": "e Iddio se ne è compiaciuto",
+   "alternatives": [],
+   "why": "The Greek εὐδοκήσαι expresses a wish, \"may God be pleased\", like the blessing beside it. The text now reads as a wish, not as something that already happened.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 5,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ἐκδικῶν ἐκδικήσει σε",
+   "chosen": "senza fallo farà vendetta di te",
+   "earlier": "senza fallo ne farà la vendetta",
+   "alternatives": [],
+   "why": "The Greek ἐκδικῶν ἐκδικήσει σε means he will surely take vengeance on you. The earlier \"ne\" lost \"you\" and made it vengeance for something else.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 5,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "οὐδὲν γὰρ ὠφελήσεις",
+   "chosen": "tu non ne profitterai nulla",
+   "earlier": "esse non ti gioveranno nulla",
+   "alternatives": [],
+   "why": "The Greek οὐδὲν γὰρ ὠφελήσεις says \"you shall profit nothing\", addressed to one person. The earlier Italian had made the riches the subject.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 6,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "οἱ δὲ σύμβουλοί σου",
+   "chosen": "ma i tuoi consiglieri sieno uno di mille",
+   "earlier": "ma il tuo consigliere sia uno di mille",
+   "alternatives": [],
+   "why": "The Greek οἱ δὲ σύμβουλοί σου is plural, \"your counsellors\", with a plural verb. The text now uses the plural.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 6,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἀνάμενε",
+   "chosen": "ed aspettane i buoni frutti",
+   "earlier": "ed aspetta i suoi buoni frutti",
+   "alternatives": [],
+   "why": "The Greek ἀνάμενε is a command to the reader, \"and wait for her good fruits\". The earlier \"ed aspetta\" read as part of the comparison with one who ploughs and sows.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 8,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "ὅτι παρʼ αὐτῶν μαθήσῃ",
+   "chosen": "; perciocchè da loro imparerai",
+   "earlier": "; e da loro imparerai",
+   "alternatives": [],
+   "why": "The Greek ὅτι παρʼ αὐτῶν μαθήσῃ means \"for from them you shall learn\", with the same ὅτι rendered \"perciocchè\" in 8:8. That \"for\" had been lost and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 9,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "ἐπὶ ἐπάλξεων πόλεων",
+   "chosen": "i merli delle città",
+   "earlier": "i merli della città",
+   "alternatives": [],
+   "why": "In the Greek ἐπὶ ἐπάλξεων πόλεων, \"cities\" is plural. The text now says \"città\" in the plural.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 11,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "καί",
+   "chosen": "; e l'uomo sarà conosciuto",
+   "earlier": "; perciocchè l'uomo sarà conosciuto",
+   "alternatives": [],
+   "why": "The Greek has a plain \"and\" (καὶ ἐν τέκνοις αὐτοῦ γνωσθήσεται ἀνήρ), not a word meaning \"because\". The added causal link was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 12,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ἐπιγνώσῃ",
+   "chosen": "e alla fine tu riconoscerai le mie parole, e sarai trafitto de' miei detti",
+   "earlier": "e che alla fine tu non riconosca le mie parole, e non sii trafitto de' miei detti",
+   "alternatives": [],
+   "why": "The Greek ἐπιγνώσῃ and κατανυγήσῃ are futures, \"you shall at last acknowledge my words and be pricked by them\", beginning a new main clause. The earlier Italian read as two negative purpose clauses.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 20,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "χάριτες δὲ μωρῶν ἐκχυθήσονται",
+   "chosen": "saranno sparse",
+   "earlier": "saranno sparse in vano",
+   "alternatives": [],
+   "why": "The Greek χάριτες δὲ μωρῶν ἐκχυθήσονται means the favours of fools \"shall be poured out\". \"In vano\" is not in the Greek and was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 23,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "ἀναμέσον γὰρ μεγιστάνων συνεδρεύεις",
+   "chosen": "perciocchè tu siedi",
+   "earlier": "quando tu siedi",
+   "alternatives": [],
+   "why": "The Greek γάρ in \"for you sit among great men\" gives a reason, not a time. The text now says \"perciocchè\", not \"quando\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 24,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "e son camminata",
+   "earlier": "ed ho camminato",
+   "alternatives": [],
+   "why": "An earlier change was undone to restore Diodati's own way of building this verb (as in \"son camminati\"), as also used in Baruch 4:13 here.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 26,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ἔναντι βέλους",
+   "chosen": "contro alla saetta",
+   "earlier": "contro ad ogni saetta",
+   "alternatives": [],
+   "why": "The Greek ἔναντι βέλους means against an arrow; the word for \"every\" belongs only to the peg, not to the arrow. The added \"ogni\" was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 28,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "καταρᾶσθαι",
+   "chosen": "Maledici il susurrone",
+   "earlier": "Maledite il susurrone",
+   "alternatives": [],
+   "why": "The Greek καταρᾶσθαι is an infinitive used as a command, and in this section Sirach is speaking to one hearer (as in 28:6-8). The text now uses the singular \"Maledici\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 32,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "ἐν καιρῷ θλίψεως αὐτοῦ",
+   "chosen": "nel tempo della sua afflizione",
+   "earlier": "nel tempo dell'afflizione",
+   "alternatives": [],
+   "why": "The Greek ἐν καιρῷ θλίψεως αὐτοῦ means \"in the time of his affliction\". The word \"his\" had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 34,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "ἀπαιτήσει νυσταγμόν",
+   "chosen": "toglierà il sonnecchiare",
+   "earlier": "richiederà il sonnecchiare",
+   "alternatives": [],
+   "why": "The Greek ἀπαιτήσει νυσταγμόν means demanding back or taking away sleep, not “requiring” it, so the text now says « toglierà il sonnecchiare ». In ἀῤῥώστημα βαρὺ ἐκνήψει ὕπνος it is sleep (ὕπνος) that sobers one from a grave illness, not the illness that breaks sleep.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/diodati-ai-deut/applied.tsv"
+  },
+  {
+   "book": "sir",
+   "chapter": 37,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "περὶ παντὸς ἔργου",
+   "chosen": "intorno ad ogni opera",
+   "earlier": "intorno ad alcuna opera",
+   "alternatives": [],
+   "why": "The Greek περὶ παντὸς ἔργου means about every work. The earlier \"alcuna\", in a positive sentence, meant \"some\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 37,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "οὐ πάντα πᾶσι συμφέρει",
+   "chosen": "Perciocchè non ogni cosa giova a tutti, e non ogni anima si compiace",
+   "earlier": "Perciocchè ogni cosa non giova a tutti, ed ogni anima non si compiace",
+   "alternatives": [],
+   "why": "The Greek says that not everything suits everyone, and not every soul is pleased. The earlier \"ogni cosa non giova\" read as a total denial, that nothing helps.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 39,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "καὶ ὡς διχομηνία ἐπληρώθην",
+   "chosen": "ed io son ripieno",
+   "earlier": "perciocchè io son ripieno",
+   "alternatives": [],
+   "why": "The Greek joins this with a plain καί (\"and I am filled like the full moon\"). The earlier \"perciocchè\" added a \"because\" that the Greek does not have.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 40,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "εἰς συντέλειαν ἐκλείψουσιν",
+   "chosen": "verranno meno del tutto",
+   "earlier": "verranno meno in perpetuo",
+   "alternatives": [],
+   "why": "The Greek εἰς συντέλειαν ἐκλείψουσιν means they will fail utterly, or come to an end. The earlier \"in perpetuo\" (for ever) meant something different.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 41,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "οὐ πάντα πᾶσιν ἐν πίστει εὐδοκιμεῖται",
+   "chosen": "e non ogni cosa è approvata",
+   "earlier": "ed ogni cosa non è approvata",
+   "alternatives": [],
+   "why": "The Greek οὐ πάντα πᾶσιν ἐν πίστει εὐδοκιμεῖται means not everything is approved by all. The earlier \"ogni cosa non è approvata\" read as \"nothing is approved\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 43,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "Ἰησοῦς",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "νήσους"
+   ],
+   "why": "The Greek here (Brenton's Septuagint) reads Ἰησοῦς, \"Jesus\", which is an evident slip for νήσους, \"islands\". The translation follows \"islands\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 45,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "φάγονται",
+   "chosen": "essi mangeranno",
+   "earlier": "essi mangiano",
+   "alternatives": [],
+   "why": "The Greek φάγονται is future, \"they shall eat\". The text now uses the future.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 45,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "",
+   "chosen": "figliuolo d'Eleazaro",
+   "earlier": "figliuolo d'Eleazar",
+   "alternatives": [],
+   "why": "This uses the Italian form of the name of Aaron's son that Diodati has (Numbers 25:7, \"Finees, figliuolo d'Eleazaro\"), as everywhere else in these books.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 48,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "προφήτας διαδόχους μετʼ αὐτόν",
+   "chosen": "per successori dopo lui",
+   "earlier": "per successori dopo te",
+   "alternatives": [],
+   "why": "The Greek προφήτας διαδόχους μετʼ αὐτόν says successors \"after him\", not \"after you\". The text was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 48,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "τὸν Γώγ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "τὸ ὕδωρ"
+   ],
+   "why": "The Greek here (Brenton's Septuagint) reads τὸν Γώγ, \"Gog\", where other editions have τὸ ὕδωρ, \"water\". The translation follows \"water\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 49,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "παρεκάλεσε δέ",
+   "chosen": "ma egli consolò",
+   "earlier": "perciocchè egli consolò",
+   "alternatives": [],
+   "why": "The Greek παρεκάλεσε δέ has a plain δέ, not a word meaning \"because\". The earlier \"perciocchè\" added a reason the Greek does not give.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 50,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "ἠλαττώθη",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here (Brenton's Septuagint) reads ἠλαττώθη, \"was made less\", which makes no sense of a cistern. The translation follows the sense \"was dug out\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "ἐν ποιήσει λιμοῦ",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here (Brenton's Septuagint) reads ἐν ποιήσει λιμοῦ, \"in the doing of hunger\", while other copies have \"of the law\". The translation gives the plain sense.",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "sir",
+   "chapter": 51,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "κτήσασθε",
+   "chosen": "acquistate",
+   "earlier": "acquisterete",
+   "alternatives": [],
+   "why": "The Greek κτήσασθε is a command (\"get much gold by her\"), matching the command Μετάσχετε beside it. The earlier Italian had turned it into a promise about the future.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 2,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "ἕως οὗ ἐπορεύθην",
+   "chosen": "finchè io andai in Elimaide",
+   "earlier": "finchè egli andò in Elimaide",
+   "alternatives": [],
+   "why": "The Greek ἕως οὗ ἐπορεύθην is in the first person, \"until I went into Elymais\", as in Brenton. The earlier Italian made Achiacharus the one who went.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 3,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "μηκέτι",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "The Greek here (Brenton's Septuagint) puts μηκέτι, \"no more\", before \"to have pity on me\" (\"and no more to pity me, and to hear reproach\"). The translation follows the sense \"have pity on me, and let me hear no more reproach\", as Brenton's English does.",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 3,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "τοῦ μεγάλου",
+   "chosen": "della gloria del Grande",
+   "earlier": "della gloria del grande Iddio",
+   "alternatives": [],
+   "why": "The Greek has only τοῦ μεγάλου, \"of the Great One\"; the name Raphael moves into 3:17. \"Iddio\" (God) had been added and was removed, as in the German and French.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 5,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "καὶ εὐοδωθείητε",
+   "chosen": "e siate prosperati nel viaggio",
+   "earlier": "e Iddio vi dia buon viaggio",
+   "alternatives": [],
+   "why": "The Greek καὶ εὐοδωθείητε is a wish with no subject named, \"and may you prosper\". \"Iddio\" is not in the Greek at this point (God is named only later in the verse), so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "tob",
+   "chapter": 6,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "ἢ ὀφειλήσει θάνατον",
+   "chosen": "altrimenti egli sarebbe reo di morte",
+   "earlier": "che altrimenti egli non sia reo di morte",
+   "alternatives": [],
+   "why": "The Greek ἢ ὀφειλήσει θάνατον means \"or else he will be liable to death\". The earlier wording \"che altrimenti egli non sia reo\" read as saying he would not be guilty, so it was corrected.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "ἔαρος",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [],
+   "why": "Many translations, such as the KJV and Brenton, read \"spring\" (ἔαρος) here, but the Greek has ἀέρος, \"of the air\".",
+   "kind": "source-note",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 2,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "παῖδα Κυρίου",
+   "chosen": "servitore del Signore",
+   "earlier": "",
+   "alternatives": [
+    "figliuolo del Signore"
+   ],
+   "why": "It was proposed to say « figliuolo del Signore » for παῖδα Κυρίου, since the passage claims sonship (2:16, 2:18). The Greek word means both servant and child, and the sonship claim stays clear in 2:16 and 2:18, so « servitore » was kept.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/diodati-ai-deut/slant-findings.tsv"
+  },
+  {
+   "book": "wis",
+   "chapter": 5,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "ἐκ πετροβόλου θυμοῦ πλήρεις ῥιφήσονται χάλαζαι",
+   "chosen": "E grandini piene d'ira saranno gittate come da una macchina da lanciar pietre;",
+   "earlier": "E dalla sua ira, come da una macchina da lanciar pietre, saranno gittate grandini piene;",
+   "alternatives": [],
+   "why": "In the Greek, θυμοῦ, \"of wrath\", goes with \"full\": hailstones full of wrath are thrown as from a stone-thrower. The earlier Italian made wrath the engine, left \"piene\" (full) incomplete and added \"sua\" (his).",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 5,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "καὶ ἐρημώσει",
+   "chosen": "; e l'iniquità",
+   "earlier": "; così l'iniquità",
+   "alternatives": [],
+   "why": "The Greek has a plain \"and\" before \"iniquity will lay waste\". The earlier \"così\" added a consequence the Greek does not state.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 12,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "μυσταθείας σου",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "μύστας θιάσου"
+   ],
+   "why": "The Greek here (Brenton's Septuagint) reads μυσταθείας σου, \"of thy ...\", an evident slip, where other editions read μύστας θιάσου, \"initiates of a band\". The translation follows that sense, \"the initiates in blood from the midst of their band\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 14,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "τελετάς",
+   "chosen": "misteri e cerimonie",
+   "earlier": "misteri e sacrificii",
+   "alternatives": [],
+   "why": "The Greek τελετάς means rites or initiations, not sacrifices. The text now reads \"misteri e cerimonie\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 15,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "εἰς ὄνειδος ἔρχεται",
+   "chosen": "la cui vista torna in vituperio agli stolti, ed essi desiderano",
+   "earlier": "la cui vista muove gli stolti a concupiscenza, onde desiderano",
+   "alternatives": [],
+   "why": "The Greek used here has εἰς ὄνειδος ἔρχεται, \"comes to reproach\", not εἰς ὄρεξιν, \"to desire\", the other reading that Brenton's English follows. ποθεῖ τε means \"and one desires\", and the text now follows this.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 16,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "ἵνα μὴ",
+   "chosen": "acciocchè non cadessero in una profonda dimenticanza, e non fossero distolti",
+   "earlier": "acciocchè, cadendo in una profonda dimenticanza, non fossero distolti",
+   "alternatives": [],
+   "why": "In the Greek ἵνα μὴ ... ἐμπεσόντες λήθην ... γένωνται, the \"not\" covers the falling into forgetfulness too (\"lest, falling into deep forgetfulness, they...\"). The earlier Italian said that they did fall.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "οὖν",
+   "chosen": "",
+   "earlier": "",
+   "alternatives": [
+    "οὐ"
+   ],
+   "why": "The Greek here (Brenton's Septuagint) reads οὖν, \"so\", where other editions have οὐ, \"not\". The translation follows the sense \"because they had not suffered\".",
+   "kind": "variant",
+   "stage": "draft",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "Προσεδέχθη δέ",
+   "chosen": "E fu aspettata",
+   "earlier": "Così fu aspettata",
+   "alternatives": [],
+   "why": "The Greek Προσεδέχθη δέ uses only a plain connecting word. The earlier \"Così\" added an inference, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "πατέρων ἤδη προαναμελπόντων αἴνους",
+   "chosen": "mentre i padri cantavano già innanzi le lodi",
+   "earlier": "cantando già innanzi le lodi de' padri",
+   "alternatives": [],
+   "why": "The Greek πατέρων ἤδη προαναμελπόντων αἴνους means the fathers were already singing the praises. The earlier Italian had the children singing praises of the fathers.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "Ὁμοθυμαδὸν δὲ πάντες",
+   "chosen": "E tutti insieme",
+   "earlier": "Così tutti insieme",
+   "alternatives": [],
+   "why": "The Greek Ὁμοθυμαδὸν δὲ πάντες has only the plain δέ. The earlier \"Così\" added an inference, so it was replaced.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 18,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "ἐφοβήθησαν",
+   "chosen": "e le temettero",
+   "earlier": "e le temette",
+   "alternatives": [],
+   "why": "The Greek used here has ἐφοβήθησαν, \"they feared\", in the plural. The earlier singular followed the other reading, ἐφοβήθη.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  },
+  {
+   "book": "wis",
+   "chapter": 19,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "Ἐπλήγησαν δὲ καί",
+   "chosen": "E furono",
+   "earlier": "Perciò furono",
+   "alternatives": [],
+   "why": "The Greek Ἐπλήγησαν δὲ καί has a plain δέ, which does not mean \"therefore\". The text now reads \"E furono\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/gap-fill-deut-it.md"
+  }
+ ]
+}

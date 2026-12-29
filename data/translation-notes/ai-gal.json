@@ -1,0 +1,41 @@
+{
+ "schema": 2,
+ "version": "ai-gal",
+ "work": "galilee",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "gal",
+   "chapter": 4,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "…the thief, when you were doing […] with the fornicator,…",
+   "earlier": "…the thief, when you […] with the fornicator,…",
+   "alternatives": [],
+   "why": "The French reads \"alors que tu faisais […] avec le fornicateur\", and the verb \"faisais\" (were doing) had been dropped before the gap. It is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/ethiopian-b2-second-pass.md"
+  },
+  {
+   "book": "gal",
+   "chapter": 6,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "",
+   "chosen": "This is what distinguishes him:",
+   "earlier": "This is his mark:",
+   "alternatives": [],
+   "why": "The French « Voici sa caractéristique » means a distinguishing trait, and a physical description follows. “Mark” suggested the mark of the beast (Revelation 13:16-17), which the French does not say, so the text now reads “This is what distinguishes him”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-gal/applied.tsv"
+  }
+ ]
+}

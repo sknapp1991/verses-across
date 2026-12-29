@@ -1,0 +1,4 @@
+# rvr1909-ai-deut: the final stage's proposed changes and the rulings on them (Dec 29 2026 second pass; scripts/translate/run.mts). Columns: stage, reviewer batch, part, verse, kind, old text, proposed text, reviewer's reason, decision, ruling note.
+stage	reviewer	part	id	kind	old	new	reason	decision	note
+final	F01	wis	8:21	meaning	ser continente, si Dios no me lo diese	alcanzarla, si Dios no me la diese	Greek ἐγκρατὴς ἔσομαι here = get possession of her (Wisdom, 8:17-20), "unless God gave" her; "continente" (chaste) follows the Vulgate, not the Greek in context	yes	coordinator: ἐγκρατής here = get possession of (wisdom), as Brenton 'obtain her'; 'continente' follows the Vulgate
+final	coord	sir-1	8:19	grammar	y no te devuelva él favor	y no te devuelva el favor	a typo in the earlier fix: the article "el", not the pronoun "él"	yes	MINOR: coordinator, from the Fable review (a typo introduced by the full-check fix)

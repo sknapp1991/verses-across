@@ -1,0 +1,5 @@
+# ai-qal: the xfam stage's proposed changes and the rulings on them (Dec 29 2026 second pass; scripts/translate/run.mts). Columns: stage, reviewer batch, part, verse, kind, old text, proposed text, reviewer's reason, decision, ruling note.
+stage	reviewer	part	id	kind	old	new	reason	decision	note
+xfam	X01	qal-2/2	1	grammar	The intelligence of men, nor that of angels, cannot know us	Neither the intelligence of men nor that of angels can know us	French 'L'intelligence des hommes, ni celle des anges ne peuvent pas nous connaître'; the English lacks 'Neither' and is ungrammatical	yes	coord: confirmed by the cross-family ruler
+xfam	X01	qal-3/8	7	name	the Powers	the Virtues	French 'les Vertus', the angelic order of the Virtues; 'Powers' is a different order (Puissances)	yes	coord: confirmed by the cross-family ruler; Vertus is 'Virtues' in 1.2:3, 2.7:3 and 2.9:10
+xfam	X01	qal-3/10	20	grammar	Sinners, either, will not stand in the council of the righteous.	Nor will sinners stand in the council of the righteous.	French 'Les pécheurs, non plus, ne se tiendront pas'; 'Sinners, either, will not' is not English	yes	coord: confirmed by the cross-family ruler

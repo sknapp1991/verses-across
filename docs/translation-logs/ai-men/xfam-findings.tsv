@@ -1,0 +1,3 @@
+# ai-men: the xfam stage's proposed changes and the rulings on them (Dec 29 2026 second pass; scripts/translate/run.mts). Columns: stage, reviewer batch, part, verse, kind, old text, proposed text, reviewer's reason, decision, ruling note.
+stage	reviewer	part	id	kind	old	new	reason	decision	note
+xfam	X02	mencius/10	7	meaning	the brave scholar	the brave man	勇士 is a brave man or warrior, not a scholar (志士 is the other figure); mencius/6 1 renders the same saying "a brave man"	yes	the xfam ruler's decision (a Claude reviewer reading the Chinese)

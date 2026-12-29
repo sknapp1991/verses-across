@@ -1,0 +1,251 @@
+{
+ "schema": 2,
+ "version": "hadith-en-ai",
+ "work": "hadith",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "",
+   "chosen": "for anything great",
+   "earlier": "for something hard to avoid",
+   "alternatives": [],
+   "why": "The Arabic fi kabir means “in a great or major matter”. “Something hard to avoid” read a commentary's explanation into the words, so the text now says “for anything great”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "",
+   "chosen": "he spat [on him] from",
+   "earlier": "he spat [playfully on him] from",
+   "alternatives": [],
+   "why": "The Arabic (majjatan majjaha min dalwin) states neither playfulness nor a target; “playfully” is the commentators' reading, so it was removed. “[on him]” stays in brackets as an addition, supported by a parallel narration (Bukhari, book 1, no. 47), so that it is clear what happened.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "",
+   "chosen": "after the sun had risen high",
+   "earlier": "after the day had grown bright",
+   "alternatives": [],
+   "why": "The Arabic ba'da ma shtadda al-nahar means after the day had advanced and grown hot, not merely bright. The text now says “after the sun had risen high”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "",
+   "chosen": "the black men",
+   "earlier": "the Sudanese",
+   "alternatives": [],
+   "why": "The Arabic al-Sudan here means black people (the Abyssinians, Banu Arfida, of Bukhari, book 1, no. 15), not the modern nationality. The text now says “the black men”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "",
+   "chosen": "two came to me",
+   "earlier": "two men came to me",
+   "alternatives": [],
+   "why": "The Arabic ithnayn atayani says that “two” came, without saying they were men. The text now says “two came to me”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "47",
+   "verses": [
+    "47"
+   ],
+   "source": "",
+   "chosen": "spat into his face",
+   "earlier": "spat [playfully] into his face",
+   "alternatives": [],
+   "why": "The Arabic has no word for “playfully”, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "",
+   "chosen": "while he thinks that it is a lie",
+   "earlier": "while he is aware that it is a lie",
+   "alternatives": [],
+   "why": "The Arabic wa-huwa yura annahu kadhib means that he thinks or suspects it is a lie. “Is aware” turned suspicion into knowledge and narrowed the warning, so the text now says “while he thinks that it is a lie”.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "about the decree",
+   "earlier": "about predestination",
+   "alternatives": [],
+   "why": "The Arabic word qadar means “the decree”, so the text now says that instead of “predestination”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "",
+   "chosen": "mentioned the decree",
+   "earlier": "mentioned predestination",
+   "alternatives": [],
+   "why": "The Arabic word qadar means “the decree”, so the text now says that instead of “predestination”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "",
+   "chosen": "believe in the decree, all of it",
+   "earlier": "believe in predestination, all of it",
+   "alternatives": [],
+   "why": "The Arabic al-qadar kullih means “the decree, all of it”, and the same term is “the decree” in Muslim, book 1, no. 16. “Predestination” brought in a theological school's term, so the text now says “the decree”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "39",
+   "verses": [
+    "39"
+   ],
+   "source": "",
+   "chosen": "nabidh [a steeped drink] made in earthenware jars",
+   "earlier": "date wine made in earthenware jars",
+   "alternatives": [],
+   "why": "The Arabic nabidh al-jarr means a steeped drink; it does not say it was made of dates or that it was wine (intoxicating), which is the legal question. The text now says “nabidh [a steeped drink]”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "",
+   "chosen": "So to whom did he make a bequest?",
+   "earlier": "So when did he make a bequest, and to whom?",
+   "alternatives": [],
+   "why": "The Arabic has only fa-ila man awsa, “So to whom did he make a bequest?”. There is no “when” in it, so that was removed.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "",
+   "chosen": "None of you believes",
+   "earlier": "None of you truly believes",
+   "alternatives": [],
+   "why": "The Arabic has no word for “truly”, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "",
+   "chosen": "Be mindful of Allah",
+   "earlier": "",
+   "alternatives": [
+    "Fear Allah"
+   ],
+   "why": "It was proposed to say “Fear Allah” for ittaqi llah. “Be mindful of Allah” is a recognised rendering and Nawawi's Forty uses “mindful” consistently, so it was kept; any change to how this is translated should cover all nine collections.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/slant-findings.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "",
+   "chosen": "None of you believes",
+   "earlier": "None of you truly believes",
+   "alternatives": [],
+   "why": "The Arabic la yu'minu ahadukum means “none of you believes”. “Truly” read in the commentators' view that only complete faith is denied, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  }
+ ]
+}

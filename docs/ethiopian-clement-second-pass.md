@@ -132,3 +132,72 @@ between the languages because Grébaut's "(ne) ... (pas)" or "tous (deux)" becam
 | 3.10:37 | "at the ninth hour" kept, with a chapter note | Grébaut's "à neuf heures"; the note gives the literal "nine o'clock" and the sense |
 | 3.10 (end note) | reworded | says exactly what we know: the last instalment we have (ROC 26, 1927-1928) ends "(À suivre)" at fol. 104 v° b; the 206 folios, the seven books and the titles of books 4-7 are from Grébaut's 1911 introduction |
 | 1.1, 2.1 (notes), catalog, about page, LICENSES.md | "books 1-3 of 7 (book 3 stops at chapter 10)" | completeness stated the same way everywhere |
+
+## Dec 29: cross-family and slant checks
+
+Run with `npx tsx scripts/translate/run.mts ai-qal` (the ai-translation-standard skill). The text had already been read
+in full (above), so this pass added the two checks the standard asks for that had not been run.
+
+- **Cross-family check.** All 552 verses read beside Grébaut's French by a local model of a different family
+  (gemma4:12b, Google's Gemma; not Claude), which listed possible mismatches: 27 flagged, each ruled by a Claude
+  reviewer: 24 false alarms, **3 fixed**: two sentences that were not English (2.2:1 "Neither the intelligence of
+  men nor that of angels can know us"; 3.10:20 "Nor will sinners stand in the council of the righteous") and 3.8:7
+  "the Virtues" for "les Vertus" (the angelic order, as 1.2:3, 2.7:3 and 2.9:10 have it; "Powers" is "Puissances").
+- **Slant check.** The 101 verses with the most doctrine-sensitive words, read by one fresh reviewer, ruled by a
+  second (Opus): 7 findings, **5 applied**: "signed" for "signée" three times (the same verb as "me signa du signe
+  de la croix"; "sealed" is kept for "sceller"), "from" for "de la part de" as everywhere else, and "give penance"
+  for the construction at 3.5:10. Kept: the pronoun for the Spirit ("it", as in the verse before; a decision for the
+  whole text, not one verse) and "penitence" at 3.1:7.
+
+<!-- translate:bar ai-qal -->
+### Second pass (Dec 29): the frozen pass bar
+
+Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.
+<!-- /translate:bar ai-qal -->
+
+<!-- translate:report ai-qal -->
+### Second pass (Dec 29): results (written by scripts/translate/run.mts)
+
+```json
+{
+ "version": "ai-qal",
+ "updated": "2026-12-29",
+ "brief": "not kept",
+ "verses": 552,
+ "bar": "Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+ "priorChecked": 0,
+ "xfam": {
+  "model": "gemma4:12b",
+  "mode": "check",
+  "verses": 552,
+  "flags": 27,
+  "falseAlarms": 24,
+  "fixes": {
+   "grammar": 2,
+   "name": 1
+  },
+  "status": "done"
+ },
+ "slant": {
+  "verses": 101,
+  "findings": 7,
+  "fixes": {
+   "slant": 4,
+   "meaning": 1
+  }
+ },
+ "rounds": []
+}
+```
+
+| Stage | Verse | Kind | Old | New | Reason |
+|---|---|---|---|---|---|
+| slant | qal-3/5 7 | slant | (that he) sealed with | (that he) signed with | French "signée" (marked with the sign), "signed" in 2.1:4; "sealed" brings in a seal theology |
+| slant | qal-3/7 8 | meaning | on behalf of our Lord | from our Lord | French "de la part de Notre-Seigneur" = from our Lord (as in 1.1:4), not on his behalf |
+| slant | qal-3/8 15 | slant | he sealed by the wood | he signed by the wood | French "qu'il a signée par le bois de sa croix"; "signed" as in 2.1:4 |
+| slant | qal-3/9 8 | slant | give penitence to | give penance to | French "donnez la pénitence"; "Give (to sinners) penance" in 3.5:10 |
+| slant | qal-3/9 10 | slant | He sealed it by | He signed it by | French "Il l'a signée par le bois de sa croix"; "signed" as in 2.1:4 |
+| xfam | qal-2/2 1 | grammar | The intelligence of men, nor that of angels, cannot know us | Neither the intelligence of men nor that of angels can know us | French 'L'intelligence des hommes, ni celle des anges ne peuvent pas nous connaître'; the English lacks 'Neither' and is ungrammatical |
+| xfam | qal-3/8 7 | name | the Powers | the Virtues | French 'les Vertus', the angelic order of the Virtues; 'Powers' is a different order (Puissances) |
+| xfam | qal-3/10 20 | grammar | Sinners, either, will not stand in the council of the righteous. | Nor will sinners stand in the council of the righteous. | French 'Les pécheurs, non plus, ne se tiendront pas'; 'Sinners, either, will not' is not English |
+<!-- /translate:report ai-qal -->

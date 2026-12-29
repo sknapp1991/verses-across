@@ -1,0 +1,1041 @@
+{
+ "schema": 2,
+ "version": "ai-hnz",
+ "work": "huainanzi",
+ "generated": "2026-12-29",
+ "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
+ "notes": [
+  {
+   "book": "huainanzi",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "鬼出電入",
+   "chosen": "came forth like ghosts",
+   "earlier": "came forth like spirits",
+   "alternatives": [],
+   "why": "In 鬼出電入, the word 鬼 means ghost, while this translation keeps \"spirit\" for 神. The two are kept apart, so the text now says \"like ghosts\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 1,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "是以處上",
+   "chosen": "So [those who have reached the Way] can be placed above…",
+   "earlier": "So they can be placed above…",
+   "alternatives": [],
+   "why": "是以處上、居前、天下歸之、其無爭 speaks of the person who has reached the Way. \"They\" seemed to point to the ten thousand things just named, so the text now says who is meant.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "曠日",
+   "chosen": "for days on end",
+   "earlier": "for a whole day",
+   "alternatives": [],
+   "why": "The Chinese 曠日 means over many days, not a single day. The text now says \"for days on end\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "水可循",
+   "chosen": "water can be felt",
+   "earlier": "water can be followed",
+   "alternatives": [],
+   "why": "In 水可循, the word 循 means to stroke or feel with the hand, as it does again in verse 17, not to follow. The text now says water \"can be felt\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 1,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "肅然應感",
+   "chosen": "Reverently respond when moved, and deeply return to the root, and you will sink into the formless.",
+   "earlier": "",
+   "alternatives": [
+    "Reverently responding when moved and deeply returning to the root, one sinks into the formless."
+   ],
+   "why": "It was proposed that 肅然應感，殷然反本，則淪於無形 be worded as a statement rather than a command. The text was kept because the word 則 allows a command with a condition, \"do this and you will\", and the choice is one of style.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "求之近者",
+   "chosen": "Seek it close by; go out and you come back to it.",
+   "earlier": "",
+   "alternatives": [
+    "Those who seek it close by go out and come back to it."
+   ],
+   "why": "It was proposed to make 求之近者，往而復反 a statement about the person who seeks. The text was kept because reading it as advice with a condition is also defensible, and the choice is one of style.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 1,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "齊靡曼之色",
+   "chosen": "the delicate beauties of Qi",
+   "earlier": "beauties with their delicate faces",
+   "alternatives": [],
+   "why": "The Chinese 齊靡曼之色 names Qi, a state paired here with Zhaoge, and the earlier wording had left it out. The text now includes \"Qi\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 1,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "心志",
+   "chosen": "in the heart and will",
+   "earlier": "in the mind and will",
+   "alternatives": [],
+   "why": "In 心志, the word 心 is translated \"heart\" throughout this translation. The text now says \"in the heart and will\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 2,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "逢蒙",
+   "chosen": "be Pang Meng",
+   "earlier": "be Feng Meng",
+   "alternatives": [],
+   "why": "逢蒙 is the same archer as 逢蒙子 in chapter 1, verse 6, who is called Pang Mengzi there. The name is now Pang Meng to match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 2,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "性不動和",
+   "chosen": "nature does not disturb harmony",
+   "earlier": "nature does not stir up harmony",
+   "alternatives": [],
+   "why": "性不動和 means that human nature does not unsettle harmony. The earlier \"stir up harmony\" said the reverse, so the text now reads \"disturb harmony\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 2,
+   "verse": "26",
+   "verses": [
+    "26"
+   ],
+   "source": "嶢山崩",
+   "chosen": "the lofty mountains collapsed",
+   "earlier": "",
+   "alternatives": [
+    "Mount Yao collapsed"
+   ],
+   "why": "It was proposed to read 嶢山 in 嶢山崩 as the name Mount Yao, parallel to the Three Rivers. \"The lofty mountains\" was kept because it is a deliberate choice recorded in this chapter's notes and is not clearly wrong.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 3,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "夏寒雨霜",
+   "chosen": "frost falls",
+   "earlier": "frost falls with the rain",
+   "alternatives": [],
+   "why": "In 夏寒雨霜, the word 雨 is a verb meaning that frost falls, and no rain is mentioned. The words \"with the rain\" were removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "省囹圄",
+   "chosen": "thin out the prisons",
+   "earlier": "empty the prisons",
+   "alternatives": [],
+   "why": "省囹圄 means to reduce the number held in the prisons, not to empty them. The text now says \"thin out the prisons\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "四鄰入保",
+   "chosen": "the neighbors on all four sides will retreat",
+   "earlier": "the people of the four borders will retreat",
+   "alternatives": [],
+   "why": "四鄰入保 speaks of the neighbors on the four sides, not 四鄙, the borders, which this source has in the sixth and twelfth months. The text now says \"neighbors\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "百螣時起",
+   "chosen": "will rise from time to time",
+   "earlier": "will rise in their season",
+   "alternatives": [],
+   "why": "In 百螣時起, the word 時 means \"at times\" or repeatedly, as in the similar phrase 風災數起, not \"in their season\". The text now says \"from time to time\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "鷹乃學習",
+   "chosen": "hawks learn to fly",
+   "earlier": "young hawks learn to fly",
+   "alternatives": [],
+   "why": "The Chinese 鷹乃學習 says only \"hawks\". \"Young\" is not in the source and was not marked as added, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "昏斗中",
+   "chosen": "At dusk Southern Dipper is at mid-heaven; at dawn Net is at mid-heaven.",
+   "earlier": "",
+   "alternatives": [
+    "At dusk the Southern Dipper is at mid-heaven; at dawn the Net is at mid-heaven."
+   ],
+   "why": "It was proposed to add \"the\" before Southern Dipper and Net. The text was kept because this chapter names these star groups (lunar lodges) without \"the\" throughout, and changing only this spot would break that pattern.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/final-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "昏牽牛中",
+   "chosen": "At dusk Ox Leader is at mid-heaven; at dawn Turtle Beak is at…",
+   "earlier": "",
+   "alternatives": [
+    "At dusk the Ox Leader is at mid-heaven; at dawn the Turtle Beak is at…"
+   ],
+   "why": "It was proposed to add \"the\" before Ox Leader and Turtle Beak. The text was kept because this chapter gives the names of these star groups (lunar lodges) without \"the\" by convention.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/final-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "天宗",
+   "chosen": "to the Honored Ones of Heaven",
+   "earlier": "to the Heavenly Lineage",
+   "alternatives": [],
+   "why": "天宗 means the honored powers of heaven (sun, moon and stars) that receive sacrifice, not a family line. The text now says \"the Honored Ones of Heaven\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "芻豢",
+   "chosen": "the grass-fed and grain-fed animals",
+   "earlier": "the grain-fed animals",
+   "alternatives": [],
+   "why": "芻豢 covers both grass-fed animals (芻) and grain-fed animals (豢). The grass-fed ones had been left out and are now included.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 5,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "蟄蟲冬出其鄉",
+   "chosen": "will come out of their dwellings in the winter",
+   "earlier": "will come out in that region in the winter",
+   "alternatives": [],
+   "why": "In 蟄蟲冬出其鄉, the word 鄉 means the hibernating creatures' own places, not a region. The text now says they come out of their dwellings.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 6,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "嶢山崩",
+   "chosen": "when the lofty mountain collapsed",
+   "earlier": "",
+   "alternatives": [
+    "when Mount Yao collapsed"
+   ],
+   "why": "It was proposed to read 嶢山 as the name of a mountain, Mount Yao. \"The lofty mountain\" was kept because it is a deliberate choice recorded in this chapter's notes.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 6,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "嶢山",
+   "chosen": "when the lofty mountain collapsed",
+   "earlier": "",
+   "alternatives": [
+    "when Mount Yao collapsed"
+   ],
+   "why": "It was proposed to read 嶢山 as the name Mount Yao rather than \"the lofty mountain\". The text was kept because \"lofty mountain\" is a deliberate, recorded choice.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 6,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "狡蟲死",
+   "chosen": "the fierce creatures died",
+   "earlier": "the cunning creatures died",
+   "alternatives": [],
+   "why": "When 狡 in 狡蟲死 is used of beasts, it means fierce and harmful, like the beasts of prey at the opening of the passage, not cunning. The text now says \"fierce\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 6,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "朝帝於靈門",
+   "chosen": "paid court to the High God at the Numinous Gate",
+   "earlier": "paid court to the Lord at the Numinous Gate",
+   "alternatives": [],
+   "why": "朝帝於靈門 has the bare word 帝, the sky god or high sovereign. \"The Lord\" reads as a Christian title, and this translation uses \"Lord on High\" only for 上帝, so the text now says \"the High God\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 7,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "非能貪富貴之位",
+   "chosen": "it was not that he was able to [stop] craving",
+   "earlier": "it was not that he was able to stop craving",
+   "alternatives": [],
+   "why": "The Chinese 非能貪富貴之位 has no word for \"stop\" or \"not\". The translation follows a correction that adds a negative (非能不貪), so \"stop\" is now in square brackets.",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 8,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "掉羽",
+   "chosen": "the plume-waving and Wuxiang dances",
+   "earlier": "the Diaoyu and Wuxiang dances",
+   "alternatives": [],
+   "why": "掉羽 is a dance of waving feathers (掉, to wave; 羽, plumes), not a proper name \"Diaoyu\". 武象 is the dance that does have a name, Wuxiang.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 9,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "燥濕",
+   "chosen": "avoid dryness and damp",
+   "earlier": "avoid drought and damp",
+   "alternatives": [],
+   "why": "燥濕 means dryness and damp, the things one takes shelter from indoors, not drought. The text now says \"dryness\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 9,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "富貴者之于勞也",
+   "chosen": "Toil for the rich and noble, close scrutiny for one with wide affairs, deference for the proud and self-willed: these are beyond the reach of the ruler's position.",
+   "earlier": "",
+   "alternatives": [
+    "In toil among the rich and noble, in close scrutiny among those versed in affairs, in deference among the proud and self-willed, none has a position that comes up to the ruler's."
+   ],
+   "why": "It was proposed to say that none of these matches the ruler's position, with 達事 meaning versed in affairs. The text was kept because the verse is obscure and translated by its sense, it conveys the reading of the early commentator Gao You, and the proposal was no clearer.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 9,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "昭事上帝",
+   "chosen": "served the Lord on High with clear devotion",
+   "earlier": "",
+   "alternatives": [
+    "served the Lord on High in a clear and shining way"
+   ],
+   "why": "It was proposed that 昭 in 昭事上帝 means clearly or gloriously, and that \"devotion\" adds a pious attitude the old Ode does not state. \"Clear devotion\" was kept because it holds the senses of 昭 (clear) and 事 (serve), the passage already speaks of reverence, and the proposed wording was clumsier.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/slant-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 10,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "必不得其所懷也",
+   "chosen": "from him, for they surely cannot",
+   "earlier": "",
+   "alternatives": [
+    "from him; they surely cannot"
+   ],
+   "why": "It was proposed to drop \"for\", since 必不得其所懷也 has no word meaning \"because\". The word was kept because it states a link the sentence implies, and the choice is one of style.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 10,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "重而閉之",
+   "chosen": "for weighing and closing up",
+   "earlier": "",
+   "alternatives": [
+    "for sealing and closing up"
+   ],
+   "why": "It was proposed that 重 in 重而閉之 means doubling or sealing, parallel to 閉, closing, and that nothing is being weighed. \"Weighing\", in the sense of weighing one's words, was kept as a defensible reading and not a clear error.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 10,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "重而閉之",
+   "chosen": "for weighing and closing up",
+   "earlier": "",
+   "alternatives": [
+    "for shutting up fast"
+   ],
+   "why": "It was proposed that 重 in 重而閉之 means doubly or fast shut, not weighing. The text was kept because 重 can also be read as weighty, weighing one's words before shutting them in, so \"weighing and closing up\" is defensible.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/final-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 11,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "黿鼉",
+   "chosen": "great softshell turtles and alligators",
+   "earlier": "sea turtles and alligators",
+   "alternatives": [],
+   "why": "In 黿鼉, the word 黿 is the great freshwater softshell turtle of rivers and springs, not a sea turtle. The text now names the softshell turtle.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 13,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "尋常",
+   "chosen": "a fathom or two",
+   "earlier": "a span or two",
+   "alternatives": [],
+   "why": "尋常 is a length of eight to sixteen chi (Chinese feet), not a span of the hand. The text now says \"a fathom or two\".",
+   "kind": "correction",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 13,
+   "verse": "37",
+   "verses": [
+    "37"
+   ],
+   "source": "終不盜刀鉤",
+   "chosen": "steal a knife or a hook",
+   "earlier": "steal a knife buckle",
+   "alternatives": [],
+   "why": "終不盜刀鉤 names two small items, a knife and a hook, not a knife buckle. The text now says \"a knife or a hook\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 13,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "然而立秋之後",
+   "chosen": "And yet after the beginning of autumn",
+   "earlier": "So after the beginning of autumn",
+   "alternatives": [],
+   "why": "The phrase 然而 in 然而立秋之後 means \"yet\", not \"so\". The text now says \"And yet\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 14,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "故中心常恬漠",
+   "chosen": "So keep your heart always calm and quiet and keep piling up your Virtue; then when the dogs bark you are not startled, trusting your own true condition.",
+   "earlier": "",
+   "alternatives": [
+    "So one's heart is always calm and quiet, and one keeps piling up one's Virtue; when the dogs bark one is not startled, trusting one's own true condition."
+   ],
+   "why": "It was proposed that 故中心常恬漠，累積其德，狗吠而不驚，自信其情 describes such a person and is not a command. The text was kept because wording a description as a command is a choice of style.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 15,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "與鬼神通",
+   "chosen": "for it is in communion with ghosts and spirits",
+   "earlier": "",
+   "alternatives": [
+    "for it is in touch with ghosts and spirits"
+   ],
+   "why": "It was proposed that 通 in 與鬼神通 means to reach through or connect, and that \"communion\" sounds like a Christian sacrament. \"Communion\" was kept because it is ordinary English for reaching through to or communing with spirits, and the change would be one of style.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/slant-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 15,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "暴骸盈場",
+   "chosen": "exposed corpses fill the field",
+   "earlier": "bleached bones fill the field",
+   "alternatives": [],
+   "why": "暴骸盈場 means remains left lying exposed. \"Bleached\" is not in the Chinese and does not fit a battle just fought, so the text now says \"exposed corpses\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 15,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "至汜而水",
+   "chosen": "when he reached the Si there was a flood",
+   "earlier": "when he reached the Fan there was a flood",
+   "alternatives": [],
+   "why": "The character in 至汜而水 is 汜, the river Si, not 氾, the Fan. \"Fan\" rested on a change to the Chinese that was neither bracketed nor noted, so the text now follows the source and says \"Si\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 15,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "腐荷之矰",
+   "chosen": "a [shield] of rotten lotus leaves",
+   "earlier": "a canopy of rotten lotus leaves",
+   "alternatives": [],
+   "why": "\"Canopy\" is not a meaning of 矰, a corded arrow. The translation follows the usual corrected reading, 櫓, \"shield\", and puts that word in square brackets because it changes the Chinese.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 16,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "舂至旦",
+   "chosen": "she pounded grain until dawn, and if she fell short of her quota he still scolded her. When it was looked into, it was his own mother.",
+   "earlier": "",
+   "alternatives": [
+    "that person had grain pounded until dawn, and if the one pounding fell short of the quota, still punished her. When it was looked into, it was that person's own mother."
+   ],
+   "why": "It was proposed, from 舂至旦，不中員呈，猶謫之。察之，乃其母也, that the person praised is a taskmaster punishing a woman who turns out to be that person's own mother. The text was kept because its reading, in which the man praising scolds the woman and she is his mother, makes sense, while the proposal is another interpretation and clumsier.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 16,
+   "verse": "56",
+   "verses": [
+    "56"
+   ],
+   "source": "文王污膺",
+   "chosen": "King Wen lay with his chest to the ground and Bao Shen bent over his back, and so",
+   "earlier": "",
+   "alternatives": [
+    "King Wen had a hollow chest and Bao Shen a hunched back, [yet] through them"
+   ],
+   "why": "It was proposed that 文王污膺，鮑申傴背 describes a hollow chest and a hunched back, since no lying down or bending is stated. The text was kept because the line alludes to the story in the Lüshi chunqiu of King Wen of Chu lying face down while his tutor Bao Shen caned his back; this rests on knowledge of the story, not on a checked commentary.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/xfam-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 17,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "夏后氏之璜",
+   "chosen": "the Xia sovereigns",
+   "earlier": "",
+   "alternatives": [
+    "the Xiahou clan"
+   ],
+   "why": "It was proposed to use \"the Xiahou clan\" for 夏后氏, as in chapter 13. \"The Xia sovereigns\" was kept because 夏后氏 is the ruling house of Xia and this matches how the same jade is described elsewhere.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/final-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 17,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "逢蒙",
+   "chosen": "Yi or Pang Meng",
+   "earlier": "Yi or Feng Meng",
+   "alternatives": [],
+   "why": "逢蒙 is the same archer named in chapter 1, verse 6 and chapter 2, verse 12, where he is Pang Meng or Pang Mengzi. One form of the name is now used throughout.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 17,
+   "verse": "81",
+   "verses": [
+    "81"
+   ],
+   "source": "蹠巨",
+   "chosen": "one with big feet has far-reaching aims",
+   "earlier": "one who takes long strides has far-reaching aims",
+   "alternatives": [],
+   "why": "蹠巨 means having large feet, matching 體大, a large body, beside it. It does not mean taking long strides, so the text now says \"big feet\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 18,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "功臣二世而爵祿",
+   "chosen": "[were taken back] after two generations",
+   "earlier": "were taken back after two generations",
+   "alternatives": [],
+   "why": "The Chinese in 功臣二世而爵祿 has no word for \"taken back\". Because those words are supplied by the translation, they are now in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 18,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "不害於事",
+   "chosen": "but [do not work] in practice",
+   "earlier": "but do not work in practice",
+   "alternatives": [],
+   "why": "The Chinese here reads 不害於事, \"do no harm to affairs\", but the translation follows a corrected reading. The words that depend on that correction are now in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 18,
+   "verse": "48",
+   "verses": [
+    "48"
+   ],
+   "source": "申菽",
+   "chosen": "Shen [pepper]",
+   "earlier": "Shen beans",
+   "alternatives": [],
+   "why": "申菽 is a fragrant plant worn together with another, 杜茞, and is read as 申椒, a kind of pepper. It is not beans, which nobody wears.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 18,
+   "verse": "51",
+   "verses": [
+    "51"
+   ],
+   "source": "小好",
+   "chosen": "into a small excellence",
+   "earlier": "into small likes",
+   "alternatives": [],
+   "why": "小好 means a small merit or good point, the single principle a person clings to, not small \"likes\". The text now says \"a small excellence\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 18,
+   "verse": "58",
+   "verses": [
+    "58"
+   ],
+   "source": "今朝於吳而不利",
+   "chosen": "bring him no benefit",
+   "earlier": "bring him only harm",
+   "alternatives": [],
+   "why": "不利 in 今朝於吳而不利 means to gain no benefit. The word \"only\" had been added, and the text now says simply that it brings no benefit.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 18,
+   "verse": "59",
+   "verses": [
+    "59"
+   ],
+   "source": "得無害於子乎",
+   "chosen": "bring harm to your sons",
+   "earlier": "",
+   "alternatives": [
+    "do harm to [your duty as] a son"
+   ],
+   "why": "It was proposed that 子 in 得無害於子乎 means the duty of being a son toward the two former lords, his ancestors, not the duke's sons. \"Your sons\" was kept as a deliberate choice recorded in this chapter's notes, since both readings are possible.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 18,
+   "verse": "59",
+   "verses": [
+    "59"
+   ],
+   "source": "得無害於子乎",
+   "chosen": "will that not bring harm to your sons?",
+   "earlier": "",
+   "alternatives": [
+    "will that not do injury to your conduct as a son?"
+   ],
+   "why": "It was proposed that 子 in 得無害於子乎 means conduct as a son toward the two former lords whose temples are overshadowed, not the duke's sons. \"Your sons\" was kept as a deliberate, recorded choice.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 19,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "多不暇日之故",
+   "chosen": "and mostly plead that they have no time",
+   "earlier": "and always say they have no time",
+   "alternatives": [],
+   "why": "In 多不暇日之故, the word 多 means \"mostly\", not \"always\". The text now says they mostly plead that they have no time.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 19,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "秋藥",
+   "chosen": "like autumn herbs in the wind",
+   "earlier": "like autumn flowers in the wind",
+   "alternatives": [],
+   "why": "秋藥 is an autumn herb, angelica, not a flower. The text now says \"autumn herbs\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 20,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "趨行蹐馳",
+   "chosen": "of all those walking, hurrying and running, those who do not arrive at goodness are not gentlemen",
+   "earlier": "",
+   "alternatives": [
+    "however courses of conduct run every which way, those that do not arrive at goodness do not make a gentleman"
+   ],
+   "why": "It was proposed that 趨行蹐馳 refers to conduct running in contrary ways, not to people walking and running. The text was kept because walking, hurrying and running is the literal picture, matching the rivers beside it, and is not an error.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/ai-hnz/check-findings.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 20,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "",
+   "chosen": "[King Zhou's army]",
+   "earlier": "[Zhou's army]",
+   "alternatives": [],
+   "why": "The army here is that of 紂, King Zhou. \"Zhou's army\" could be read as the army of the Zhou dynasty, which is King Wu's side, so \"King\" was added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 20,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "豈直一說之快哉",
+   "chosen": "a single delight",
+   "earlier": "one small delight",
+   "alternatives": [],
+   "why": "The Chinese 豈直一說之快哉 has nothing meaning \"small\". The added word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 20,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "位高而道大者從",
+   "chosen": "is great prospers",
+   "earlier": "is great is followed",
+   "alternatives": [],
+   "why": "In 位高而道大者從, the word 從 means that things go smoothly, the opposite of 凶, misfortune. It does not mean \"is followed\", so the text now says \"prospers\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 21,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "擘畫人事之終始",
+   "chosen": "laying out the ends and beginnings of human affairs",
+   "earlier": "laying out human affairs from end to beginning",
+   "alternatives": [],
+   "why": "擘畫人事之終始 means laying out the endings and beginnings of human affairs. It does not describe an order running from end to beginning.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  },
+  {
+   "book": "huainanzi",
+   "chapter": 21,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "蔡叔",
+   "chosen": "Cai Shu and Guan Shu",
+   "earlier": "Uncle Cai and Uncle Guan",
+   "alternatives": [],
+   "why": "蔡叔 and 管叔 are the same people called Cai Shu and Guan Shu in chapter 20, verses 12 and 21. The names now match.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/ai-hnz/applied.tsv"
+  }
+ ]
+}

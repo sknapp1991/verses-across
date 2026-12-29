@@ -177,3 +177,181 @@ The translations themselves (the source of truth the imports read) are in `data/
 | sin-asc | 59 | And the apostles received them and rejoiced over them, and said to them, "It is not right for you to act this way. Do not be ashamed before people, and do not fear them; [else] you will spend your lives in error and in vain. Rather you ought to fear the Lord, from whom nothing is hidden, and not die in between, and be called to account with your fathers for the blood of our Lord Christ, which your fathers dared [to shed]. But if you have believed in Christ, you ought to take courage openly and believe in the faith which the apostles proclaimed, and receive all whom we call to him." | And the apostles received them and rejoiced over them, and said to them, "It is not right for you to act this way. Do not be ashamed before people, and do not fear them. And you are spending your lives in error and in vain. Rather you ought to fear the Lord, from whom nothing is hidden, and not die in between, and be called to account with your fathers for the blood of our Lord Christ, which your fathers dared [to shed]. But if you have believed in Christ, you ought to take courage openly and believe in the faith which the apostles proclaimed, and receive all that we call people to." | ወታኀልቁ ሕይወተክሙ is a plain imperfect ('and you are spending'), '[else]' adds a condition; ኵሎ ዘንጼውዕ ሰብአ ኀቤሁ = 'all that we call people to' (ሰብአ is the object). |
 | sin-asc | 63 | And after the apostles went out into the world, [these] became leaders for the holy Church, and they commanded and taught people all that they had received from the apostles. And before their death [the apostles] gave commands to their disciples who came after them. | And after the apostles went out into the world, [these] became leaders for the holy Church, and they commanded and taught people all that they had received from the apostles. And before their death they gave commands to their disciples who came after them. | ወአዘዙ has no new subject; it continues 'these' (the leaders), so supplying '[the apostles]' changes who is meant. |
 | 1mq-12 | 39 | …will be judged together with them, in the pasture… | …will be judged together with you, in the pasture… | ምስሌኪ is "with you" (coordinator, after the review note) |
+
+## Dec 29: slant check and the cross-family question (1-3 Meqabyan, Sinodos)
+
+Run with `npx tsx scripts/translate/run.mts <version>` (the ai-translation-standard skill). These texts had already
+been read in full (above), so this pass added only the checks the standard asks for that had not been run.
+
+- **Cross-family check: not possible.** No local model on this PC reads Ge'ez reliably (qwen3.5-9b misread a 1
+  Meqabyan verse in a test; Ge'ez is not among translategemma's languages). Said so on the methods page.
+- **1-3 Meqabyan, slant check.** The 260 verses with the most doctrine-sensitive words (God, Christ, spirit, holy,
+  sin, Sheol, idols, faith...) read by one fresh Claude reviewer (Sonnet), ruled by a second (Opus): 6 findings,
+  **4 applied** and one more by the coordinator: "who rules over all" for the divine title at 13:2, 13:8, 24:5 and
+  25:1, as 29:6 and the rest have it; and 21:30 "transgress", as 21:19, 21:23 and 36:20-21 render the same verb (the
+  chapter note at 21:30, on the missing negative, now quotes the new wording). Kept: 16:4 "made them his own" (ቀነየ
+  covers both) and 18:8 "My spirit" (as Gen 6:3, which it echoes).
+- **Sinodos, slant check.** 112 verses, 21 findings, **20 applied**, and 6 more by the coordinator where the ruler
+  noted the same word elsewhere, each checked in the Ge'ez: ቀሲስ is "presbyter" (not "priest") throughout the
+  canons, ፋሲካ "Pascha" (not "Easter"), ዕልዋን "heretics", ቍርባን "the offering" (not "the Eucharist"); ሐዘበ
+  "suspected", ዐረቀ "reconcile", መሰግላን "diviners", and ነባቢ "who speaks" (not "the Word"). Kept: asc 45 "who
+  give the call to prayer" (a fair rendering of ይነግሩ, "announce"). Abṭǝlis canon 37's "priests" and canon 60's
+  "priest" stay, because the Ge'ez there is not ቀሲስ.
+- **Testament in Galilee.** Cross-family check: all 16 passages read beside Guerrier's French by a local model of
+  a different family (gemma4:12b, Google's Gemma; not Claude): no mismatches flagged (each output checked to be a
+  real answer, not an empty one). Slant check: the 13 passages with doctrine-sensitive words, 1 finding, **applied**:
+  "This is his mark" is now "This is what distinguishes him" (French "caractéristique"; "mark" calls up Revelation
+  13 in a passage about the Antichrist).
+- **How these were applied.** The importers for these two texts need the Ge'ez XML, which is git-ignored and not on
+  this PC, so each fix was made in both the source of truth (data/ai-translations/ethiopian-b2) and the built text
+  (data/texts), and the two were checked to match verse for verse (1,597 verses, 0 differences).
+
+<!-- translate:bar ai-meq -->
+### Second pass (Dec 29): the frozen pass bar
+
+Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.
+<!-- /translate:bar ai-meq -->
+
+<!-- translate:bar ai-sin -->
+### Second pass (Dec 29): the frozen pass bar
+
+Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.
+<!-- /translate:bar ai-sin -->
+
+<!-- translate:bar ai-gal -->
+### Second pass (Dec 29): the frozen pass bar
+
+Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.
+<!-- /translate:bar ai-gal -->
+
+<!-- translate:report ai-meq -->
+### Second pass (Dec 29): results (written by scripts/translate/run.mts)
+
+```json
+{
+ "version": "ai-meq",
+ "updated": "2026-12-29",
+ "brief": "not kept",
+ "verses": 1385,
+ "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+ "priorChecked": 0,
+ "xfam": {
+  "model": "no local model on this PC reads Ge'ez reliably (tested Dec 29: qwen3.5-9b misread a 1 Meqabyan verse; Ge'ez is not among translategemma's languages)",
+  "fixes": {},
+  "status": "skipped"
+ },
+ "slant": {
+  "verses": 260,
+  "findings": 6,
+  "fixes": {
+   "name": 4,
+   "slant": 1
+  }
+ },
+ "rounds": []
+}
+```
+
+| Stage | Verse | Kind | Old | New | Reason |
+|---|---|---|---|---|---|
+| slant | 1mq/13 2 | name | who rules all | who rules over all | Same divine title ዘኵሎ ይመልክ is "who rules over all" in 29:6, 30:7, 32:1 and elsewhere |
+| slant | 1mq/21 30 | slant | turn aside from his commandment and from | transgress his commandment and | ይትዓደዉ እምትእዛዙ is "transgress his commandment" (21:19, 36:20-21); "turn aside" softens it for the fathers. The chapter note on 21:30 quotes "who turn aside" and would need the same wording |
+| slant | 1mq/24 5 | name | who rules all | who rules over all | Same divine title ዘኵሎ ይመልክ is "who rules over all" in 29:6, 30:7, 32:1 and elsewhere |
+| slant | 1mq/25 1 | name | who rules all | who rules over all | Same divine title ዘኵሎ ይመልክ is "who rules over all" in 29:6, 30:7, 32:1 and elsewhere |
+| slant | 1mq/13 8 | name | the Lord who rules all. | the Lord who rules over all. | same title as 13:2, 24:5, 25:1 and 29:6 (the slant ruler noted 13:8 was not proposed) |
+<!-- /translate:report ai-meq -->
+
+<!-- translate:report ai-sin -->
+### Second pass (Dec 29): results (written by scripts/translate/run.mts)
+
+```json
+{
+ "version": "ai-sin",
+ "updated": "2026-12-29",
+ "brief": "not kept",
+ "verses": 212,
+ "bar": "Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+ "priorChecked": 0,
+ "xfam": {
+  "model": "no local model on this PC reads Ge'ez reliably (tested Dec 29: qwen3.5-9b misread a 1 Meqabyan verse; Ge'ez is not among translategemma's languages)",
+  "fixes": {},
+  "status": "skipped"
+ },
+ "slant": {
+  "verses": 112,
+  "findings": 21,
+  "fixes": {
+   "slant": 17,
+   "meaning": 3,
+   "name": 6
+  }
+ },
+ "rounds": []
+}
+```
+
+| Stage | Verse | Kind | Old | New | Reason |
+|---|---|---|---|---|---|
+| slant | sin-56/1 4 | slant | they should keep Easter | they should keep the Pascha | ፋሲካ; "Pascha/Passover" elsewhere (56:48, abt 7, asc 32); "Easter" is a later English church term |
+| slant | sin-56/1 4 | slant | keeps holy Easter | keeps the holy Pascha | ቅድስተ ፋሲካ; same term as above |
+| slant | sin-56/1 13 | meaning | a woman who has been scorned | a woman who has been suspected | እንተ ተሐዘብዋ = one whom they suspected |
+| slant | sin-abt/1 3 | slant | bishop or priest or deacon | bishop or presbyter or deacon | ቀሲስ, rendered "presbyter" elsewhere (56 Canons, abt 30-31, 47, 54); "priest" blurs it with ካህን |
+| slant | sin-abt/1 7 | slant | bishop or priest or deacon | bishop or presbyter or deacon | ቀሲስ, rendered "presbyter" elsewhere (56 Canons, abt 30-31, 47, 54); "priest" blurs it with ካህን |
+| slant | sin-abt/1 8 | slant | bishop or priest or deacon | bishop or presbyter or deacon | ቀሲስ, rendered "presbyter" elsewhere (56 Canons, abt 30-31, 47, 54); "priest" blurs it with ካህን |
+| slant | sin-abt/1 8 | meaning | as though he were in disgrace | as though he were under suspicion | ውስተ ትሕዝብት = in suspicion |
+| slant | sin-abt/1 21 | slant | bishop or priest or deacon | bishop or presbyter or deacon | ቀሲስ, rendered "presbyter" elsewhere (56 Canons, abt 30-31, 47, 54); "priest" blurs it with ካህን |
+| slant | sin-abt/1 24 | slant | bishop or priest or deacon | bishop or presbyter or deacon | ቀሲስ, rendered "presbyter" elsewhere (56 Canons, abt 30-31, 47, 54); "priest" blurs it with ካህን |
+| slant | sin-abt/1 28 | slant | bishop or priest or deacon | bishop or presbyter or deacon | ቀሲስ, rendered "presbyter" elsewhere (56 Canons, abt 30-31, 47, 54); "priest" blurs it with ካህን |
+| slant | sin-abt/1 41 | slant | bishop or priest or deacon | bishop or presbyter or deacon | ቀሲስ, rendered "presbyter" elsewhere (56 Canons, abt 30-31, 47, 54); "priest" blurs it with ካህን |
+| slant | sin-abt/1 4 | slant | among the priests according | among the presbyters according | ለቀሳውስት = presbyters, as in abt 38, 40 |
+| slant | sin-abt/1 4 | slant | the priests too | the presbyters too | ለቀሳውስትኒ = presbyters |
+| slant | sin-abt/1 82 | slant | in the upper room of Zion | on the height of Zion | በመልዕልተ ጽዮን, rendered "on the height of Zion" in asc 53; "upper room" reads Acts into it |
+| slant | sin-abt/1 82 | slant | the Son, the Word and Creator | the Son, who speaks and creates | ወወልድ ነባቢ ወፈጣሪ: ነባቢ is "speaking", not ቃል "Word" |
+| slant | sin-asc/1 2 | slant | overcame the apostates | overcame the heretics | ዕልዋን, "heretics" everywhere else |
+| slant | sin-asc/1 2 | slant | put the apostates to shame | put the heretics to shame | ዕልዋን, "heretics" everywhere else |
+| slant | sin-asc/1 24 | slant | the offering of the Eucharist | the presenting of the offering | አቅርቦ ቍርባን; ቍርባን is "offering" elsewhere, the source has no word "Eucharist" |
+| slant | sin-asc/1 45 | slant | and dismiss the people | and reconcile the people | ወይዕርቁ ሕዝበ = reconcile (cf. abt 36 ወዕርቅዎሙ); "dismiss" reads in a liturgical dismissal |
+| slant | sin-asc/1 67 | meaning | contended with the pagans | contended with the diviners | መሰግላን = diviners, as in asc 40 |
+| slant | sin-abt/1 5 | name | bishop or priest or deacon | bishop or presbyter or deacon | the Ge'ez has ቀሲስ, presbyter, as ruled elsewhere in the Sinodos |
+| slant | sin-abt/1 16 | name | bishop or priest or deacon | bishop or presbyter or deacon | the Ge'ez has ቀሲስ, presbyter, as ruled elsewhere in the Sinodos |
+| slant | sin-abt/1 18 | name | bishop or priest or deacon | bishop or presbyter or deacon | the Ge'ez has ቀሲስ, presbyter, as ruled elsewhere in the Sinodos |
+| slant | sin-abt/1 26 | name | bishop or priest or deacon | bishop or presbyter or deacon | the Ge'ez has ቀሲስ, presbyter, as ruled elsewhere in the Sinodos |
+| slant | sin-abt/1 27 | name | bishop or priest or deacon | bishop or presbyter or deacon | the Ge'ez has ቀሲስ, presbyter, as ruled elsewhere in the Sinodos |
+| slant | sin-abt/1 60 | name | which is Easter | which is Pascha | the Ge'ez has ፋሲካ, Pascha, as ruled elsewhere in the Sinodos |
+<!-- /translate:report ai-sin -->
+
+<!-- translate:report ai-gal -->
+### Second pass (Dec 29): results (written by scripts/translate/run.mts)
+
+```json
+{
+ "version": "ai-gal",
+ "updated": "2026-12-29",
+ "brief": "not kept",
+ "verses": 16,
+ "bar": "Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+ "priorChecked": 0,
+ "xfam": {
+  "model": "gemma4:12b",
+  "mode": "check",
+  "verses": 16,
+  "flags": 0,
+  "falseAlarms": 0,
+  "fixes": {},
+  "status": "done"
+ },
+ "slant": {
+  "verses": 13,
+  "findings": 1,
+  "fixes": {
+   "slant": 1
+  }
+ },
+ "rounds": []
+}
+```
+
+| Stage | Verse | Kind | Old | New | Reason |
+|---|---|---|---|---|---|
+| slant | gal/6 1 | slant | This is his mark: | This is what distinguishes him: | FR "Voici sa caractéristique" (his distinguishing trait, followed by a physical description); "mark" reads in Revelation's mark of the beast (Rev 13:16-17), which the French does not say |
+<!-- /translate:report ai-gal -->

@@ -34,6 +34,8 @@ function deutNotes(language: "Spanish" | "French" | "German" | "Italian" | "Russ
     "sir-48": "48:17: the Greek here (Brenton's Septuagint) has τὸν Γώγ, 'Gog', where other editions have 'water' (τὸ ὕδωρ); the translation follows 'water'.",
     "sir-51": "51:19: the Greek here (Brenton's Septuagint) has ἐν ποιήσει λιμοῦ, 'in the doing of hunger'; other copies have 'of the law'. The translation gives the plain sense.",
     "2ma-10": "10:32: Gazara (Γάζαρα), often identified with Gezer; some suggest Jazer.",
+    // second pass (Dec 29): found by the French cross-family check; every language follows the sense "phalanx" here
+    "1ma-10": "10:82: the Greek here (Brenton's Septuagint) has φάραγγα, 'ravine', an evident slip for φάλαγγα, 'phalanx'; the translation follows that sense.",
     ...extra,
   };
 }
@@ -52,6 +54,11 @@ export const GAP_SETS = [
     books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
     notes: deutNotes("French", {
       "sir-50": "50:3: the Greek here (Brenton's Septuagint) has ἠλαττώθη, 'was made less', which makes no sense of a cistern; the translation follows the sense 'was dug out'.",
+      // second pass (Dec 29, docs/gap-fill-deut-fr.md): only the French reads "phalanges" at 1 Macc 6:38 (the other
+      // languages render the Greek on disk, "ravines"), so this note is the French version's alone
+      "1ma-6": "6:38: the Greek here (Brenton's Septuagint) has φάραγξιν, 'ravines', which the translation takes as an evident slip for φάλαγξιν, 'phalanxes' (as 6:35 and 6:45).",
+      // second pass (Dec 29, docs/gap-fill-deut-fr.md): the ruler kept the sense at 51:20
+      "sir-51": "51:19: the Greek here (Brenton's Septuagint) has ἐν ποιήσει λιμοῦ, 'in the doing of hunger'; other copies have 'of the law'. The translation gives the plain sense. 51:20: the Greek has μετʼ αὐτῶν, 'with them', with nothing plural before it; the translation follows the sense, 'with her' (wisdom).",
     }),
   },
   {
@@ -62,6 +69,8 @@ export const GAP_SETS = [
     books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
     notes: deutNotes("German", {
       "sir-50": "50:3: the Greek here (Brenton's Septuagint) has ἠλαττώθη, 'was made less', which makes no sense of a cistern; the translation follows the sense 'was hewn out'.",
+      // second pass (Dec 29, docs/gap-fill-deut-de.md): the ruler kept the sense at Wisdom 12:20
+      "wis-12": "12:20: the Greek here (Brenton's Septuagint) has δεήσεως, 'entreaty', an evident slip for διέσεως, 'leniency'; the translation follows that sense, 'Nachsicht'.",
     }),
   },
   {

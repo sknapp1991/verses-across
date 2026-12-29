@@ -3,7 +3,7 @@
  * third-party texts. It builds and checks; it publishes nothing.
  *
  *   npx tsx scripts/build-data-release.mts   → data/raw/release/ (git-ignored):
- *     strongs-tags.zip, versification.zip, ai-translations.zip, SHA256SUMS, RELEASE_NOTES.md
+ *     strongs-tags.zip, versification.zip, ai-translations.zip, translation-notes.zip, SHA256SUMS, RELEASE_NOTES.md
  *
  * Each zip has a README.md (licences) and FILES.tsv (one line per file). The run fails on a file without a licence,
  * an NC / ND licence, personal details, or a zip of 2 GiB or more. Licences follow LICENSES.md and
@@ -11,9 +11,11 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { unzipSync, zipSync, type Zippable } from "fflate";
+import { compactNotes, fileProblems, type Note } from "../src/lib/translation-notes";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "data", "raw", "release");
@@ -335,20 +337,94 @@ Report errors at ${ISSUES}`;
   return { ...(await zip("ai-translations.zip", readme, rows, entries)), list };
 }
 
+// ------------------------------------------------------------------ translator's notes
+
+/**
+ * The translator's notes on the AI translations above (data/translation-notes, src/lib/translation-notes.ts): the
+ * real choices made while drafting and reviewing. Licence follows the translation (the notes quote it): CC0 where the
+ * translation is CC0, CC BY-SA 4.0 where it is. Notes that fail the schema or point at no verse are left out, as on
+ * the site.
+ */
+async function translationNotes() {
+  const dir = path.join(ROOT, "data", "translation-notes");
+  const entries: Entries = new Map();
+  const groups: Record<"CC0" | "BY-SA", string[]> = { CC0: [], "BY-SA": [] };
+  const list: { id: string; name: string; license: string; notes: number }[] = [];
+  for (const [id, key] of Object.entries(AI)) {
+    const raw = await readFile(path.join(dir, `${id}.json`), "utf8").catch(() => null);
+    if (raw === null) continue; // no notes for this translation yet
+    const data = JSON.parse(raw) as { notes: unknown[] } & Record<string, unknown>;
+    const head = fileProblems({ ...data, notes: [] }, id);
+    if (head.length || !Array.isArray(data.notes)) throw new Error(`translation-notes/${id}.json: ${head.join("; ") || "notes is not a list"}`);
+    const v = version(id);
+    const textDir = path.join(ROOT, "data", "texts", v.work, id);
+    const { skipped } = compactNotes(data.notes, (book, ch, verse) => {
+      let c: { note?: string; verses: { v: string }[] };
+      try {
+        c = JSON.parse(readFileSync(path.join(textDir, book, `${ch}.json`), "utf8"));
+      } catch {
+        return false;
+      }
+      return verse === "note" ? !!c.note : c.verses.some((x) => x.v === verse);
+    }, data.schema as number);
+    const out = new Set(skipped.map((s) => s.i));
+    if (out.size) console.log(`translation-notes: ${id}: ${out.size} note(s) left out (schema or reference)`);
+    const notes = data.notes.filter((_, i) => !out.has(i)) as Note[];
+    if (!notes.length) continue; // nothing to share yet
+    const license = key === "CC0" ? CC0 : BY_SA;
+    entries.set(`${id}.json`, `${JSON.stringify({ ...data, name: v.name, label: "Translator's notes made by AI, not checked by a human translator", license, notes }, null, 1)}\n`);
+    groups[key].push(id);
+    list.push({ id, name: v.name, license: key === "CC0" ? "CC0 1.0" : "CC BY-SA 4.0", notes: notes.length });
+  }
+  if (!list.length) throw new Error("translation-notes: no notes files");
+  const rows: Row[] = (["CC0", "BY-SA"] as const)
+    .filter((k) => groups[k].length)
+    .map((k) => ({
+      files: groups[k].map((id) => `\`${id}.json\``).join(", "),
+      match: new RegExp(`^(${groups[k].join("|")})\\.json$`),
+      license: k === "CC0" ? CC0 : `${BY_SA} (the notes quote a CC BY-SA translation)`,
+      source:
+        k === "CC0"
+          ? "Our work (Verses Across): notes on our CC0 AI translations."
+          : "Our work (Verses Across), on AI translations made from share-alike sources: credit and share alike.",
+    }));
+  const readme = `# Translator's notes on our AI translations, ${TAG}
+
+The real choices made while our AI translations were drafted and reviewed: another reading of the source, a correction,
+a ruling, a key term, a note on the source. One JSON file per translation (the translations are in ai-translations.zip):
+
+    { "schema": 1, "version", "work", "generated", "about", "name", "label", "license", "notes": [
+      { "book", "chapter", "verse" ("note" = the chapter's note), "source" (the source words), "chosen" (what we wrote),
+        "alternatives" (other ways to render it; "" = leave it out), "why", "kind" (variant | correction | ruling |
+        key-term | source-note; in schema 1 a correction's "alternatives" are its earlier drafts), "stage" (draft | review | ruling | xfam), "from" (the log in our repository it came from); schema 2 adds "verses" (every verse the note
+        covers, "verse" being the first), "earlier" (the earlier draft's words, "" unless a correction) and may name the
+        "model"; "chosen" and "earlier" are spans with "…" where cut } ] }
+
+**Made by AI while drafting and reviewing (Claude, unless a note or file names another model); no human translator has checked them.** How the translations were
+made and checked: ${AI_PAGE}
+
+Notes on a CC0 translation are CC0 1.0. Notes on a CC BY-SA 4.0 translation quote it, so they are CC BY-SA 4.0 too.
+${SCOPE}.
+
+Report errors at ${ISSUES}`;
+  return { ...(await zip("translation-notes.zip", readme, rows, entries)), list };
+}
+
 // ------------------------------------------------------------------ run
 
 await mkdir(OUT, { recursive: true });
-for (const f of ["strongs-tags.zip", "versification.zip", "ai-translations.zip", "SHA256SUMS", "RELEASE_NOTES.md"])
+for (const f of ["strongs-tags.zip", "versification.zip", "ai-translations.zip", "translation-notes.zip", "SHA256SUMS", "RELEASE_NOTES.md"])
   await rm(path.join(OUT, f), { force: true });
 
 const tags = await strongs();
 const maps = await versification();
 const ai = await aiTranslations();
-const assets = [tags, maps, ai];
+const tn = await translationNotes();
+const assets = [tags, maps, ai, tn];
 
 const notes = `# Open data, ${TAG}
 
-The first data release from Verses Across (https://versesacross.com). Three zips, each with a README giving the licence
+The first data release from Verses Across (https://versesacross.com). Four zips, each with a README giving the licence
 of every file, and SHA256SUMS to check the downloads.
 
 ## strongs-tags.zip
@@ -387,6 +463,16 @@ ${ai.list.map((a) => `| ${a.name} | ${a.verses.toLocaleString("en-US")} | ${a.li
 
 Where the source is not divided into verses, the count is of numbered paragraphs or canons (the Galilee discourse's 16 are
 paragraphs).
+
+## translation-notes.zip
+
+Translator's notes on ${tn.list.length} of those translations: the real choices made while drafting and reviewing (another reading, a
+correction, a ruling, a key term), as JSON, one file per translation. **Made by AI, not checked by a human
+translator.** Licence follows the translation: CC0 1.0, or CC BY-SA 4.0 where the translation is.
+
+| Translation | Notes | Licence |
+|---|---|---|
+${tn.list.map((a) => `| ${a.name} | ${a.notes.toLocaleString("en-US")} | ${a.license} |`).join("\n")}
 
 ## Licences
 

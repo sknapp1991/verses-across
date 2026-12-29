@@ -153,6 +153,11 @@ export type Settings = {
    */
   streakView: StreakView | null;
   /**
+   * Translator's notes on AI translations (Dec 29, translation-notes.ts notesOn): a small "tn" after a verse with a note.
+   * Null (never chosen) follows the mode: on in Advanced, off in Simple. Per device.
+   */
+  translatorNotes: boolean | null;
+  /**
    * Rest days (Dec 22, Skylar: "a day grace period" for people who like streaks): how many missed days in any 7 a streak
    * skips over without breaking, used automatically. 0, 1 (default) or 2. Synced. See activity.ts streaks().
    */
@@ -319,6 +324,7 @@ const DEFAULTS: Settings = {
   bottomTabs: true, // on by default on Verses Across phones (owner, Dec 15); an explicit false stays off
   showProgress: true,
   streakView: null,
+  translatorNotes: null,
   restDays: 1,
   privateMode: false,
   textAlign: "start",
@@ -444,6 +450,7 @@ function read(): Settings {
       bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs !== false,
       showProgress: (p as { showProgress?: unknown }).showProgress !== false,
       streakView: isStreakView((p as { streakView?: unknown }).streakView) ? (p as { streakView: StreakView }).streakView : null,
+      translatorNotes: typeof (p as { translatorNotes?: unknown }).translatorNotes === "boolean" ? (p as { translatorNotes: boolean }).translatorNotes : null,
       restDays: cleanRestDays((p as { restDays?: unknown }).restDays),
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",

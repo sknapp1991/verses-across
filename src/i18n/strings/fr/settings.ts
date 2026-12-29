@@ -44,6 +44,9 @@ export const fr: Partial<Record<keyof typeof en, string>> = {
   "set.streak.hidden.hint": "Aucune série nulle part, groupes compris (une ancienne version de l’application sur un autre appareil peut encore la partager jusqu’à sa mise à jour). Progrès affiche plutôt les jours où vous avez lu.",
   "set.restDays": "Jours de repos par semaine",
   "set.restDays.hint": "Un jour manqué est sauté sans interrompre votre série, jusqu’à ce nombre par semaine. Lire un article ou passer du temps dans le Laboratoire d’étude compte aussi comme un jour.",
+  // Translator's notes on AI translations (translation-notes.tsx)
+  "set.tn": "Notes du traducteur sur les traductions par IA",
+  "set.tn.hint": "Un petit «\u00a0tn\u00a0» après un verset où l’IA a fait un vrai choix (une autre leçon, une correction, un mot clé). Touchez-le pour voir ce que nous avons écrit, d’autres façons de le dire, et pourquoi.",
   "set.simpleOneShelf": "En mode Simple, ouvrir un rayon dans le menu ferme les autres.",
   "set.simpleOneTradition": "En mode Simple, ouvrir une tradition dans le menu ferme les autres.",
   "set.oneShelf": "Garder un seul rayon ouvert",
