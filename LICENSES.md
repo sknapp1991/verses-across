@@ -827,6 +827,55 @@ Each text was then checked by an independent whole-verse sample against the page
   "laughto" (p. 78) is given as "laugh to" (a missing space).
 - Spot check: ten pages picked at random before reading (pp. 32, 65, 91, 168, 182, 189, 216, 227, 364, 372), about
   six lines each, read against the images: no differences.
+## W. R. S. Ralston, The Songs of the Russian People (added Dec 28 2026, `scripts/import-ralston.ts`)
+
+- The Songs of the Russian People, as Illustrative of Slavonic Mythology and Russian Social Life, by W. R. S. Ralston
+  (1828-1889), second edition (London: Ellis & Green, 1872). Public domain (published 1872; the author died 1889). A
+  study of Russian folk song with many songs translated in it. The songs were taken down in the nineteenth century
+  from a Christian people; no pagan Slavic scripture survives, and Ralston's mythological readings are of his time.
+  The licence note and the shelf note say so.
+- Taken: the Preface and Chapters I-VI with the Conclusion (book ids `ralston-preface`, `ralston-1` ... `ralston-6`),
+  whole. Chapter = a topic from Ralston's contents pages, with his wording; verse = paragraph, or one song with its
+  lines kept (248 songs and stanzas; about 107,000 words). The notes in square brackets are Ralston's own, set in his
+  text (with one reference he left there, "[P. V. S. iii. 722]"), not footnotes. Left out: the footnotes, the list of Russian authorities in
+  the Preface, the appendices (authorities; metres) and the index. The print's stress accents on Russian words are
+  not kept: the OCR drops most of them and reads some as other letters ("zagddka", "zaryd"), and those found were put
+  back to the plain letter. A wrong letter of this kind that no reading showed up may remain.
+- Text: archive.org's OCR (djvu.xml) of the University of Toronto's scan, `songsofrussianpe00ralsuoft`, the base,
+  with a word-by-word vote against three more scans: `cu31924026606446` (Cornell) and `songsofrussianpe00rals`
+  (National Library of Scotland), both the first edition, and `songsrussianpeo00ralsgoog` (Google's scan of the 1970
+  Haskell House facsimile of the second). Where the vote's dictionary rules went against the readings, the readings
+  are kept (37 words). 612 readings settled on the page images are rows in `scripts/data/ralston/read.txt` (speakers'
+  names and titles the OCR lost, a price table, footnote lines, lines lost at a page's top, stops and quotation
+  marks, note figures read as letters or apostrophes), and 20 stops are in `scripts/data/ralston/stops.txt`.
+- A second, independent reading of the page images (Windows' own OCR over 2000-pixel images, on the PC) was set
+  against the text. It showed song commas all the archive scans had read as full stops, two lines lost at the top of a
+  page, printer's signature marks in the text and many misplaced quotation marks.
+- Quotation marks: which side of a gap a mark stands on is taken from the scans' own words, and doubtful places were
+  read on the images. The print opens a speech again at some new lines and paragraphs and not at others, and leaves a
+  few unclosed or nested; these are left as printed.
+- The printer's slips seen are kept as printed: "witchraft", "sytem", "procsesion", "decidely", "brides's"; also
+  "Ivan Muromets" (usually Ilya), "Tereschenko" once
+  (elsewhere Tereshchenko), "threshing-season, The day", as Ralston has them.
+- Hard checks before writing: OCR marks, figures stuck to words or left behind, spacing, marks standing alone,
+  brackets balanced, quotation marks paired (with the print's own exceptions listed), short words the book does not
+  have, words split at an apostrophe, doubled punctuation, letter runs no word has, words left broken at a line's end,
+  dashes read as hyphens, a comma before a capital where a stop belongs, a closing mark or paragraph with no stop,
+  one-word song lines, unspaced equals signs (`scripts/test-ralston.mts`, with planted mistakes).
+- Spot check 1: ten pages drawn at random (leaves 36, 49, 60, 89, 177, 199, 214, 286, 345, 432) were compared with the
+  page images. Found and mended: one lost word ("birchwoods"), stops lost or misread in songs, a misplaced quotation
+  mark, a lost apostrophe and a split possessive; a footnote number that took its full stop with it was mended
+  wherever the checks or a reading showed it. Two later reviews found OCR damage well beyond what this sample showed,
+  mended as above; more may remain.
+- Spot check 2, after those repairs: ten new pages (leaves 70, 221, 238, 240, 275, 278, 285, 294, 347, 362). One error
+  found (a note figure read as an apostrophe, "Ovsen'"), mended with the others of its kind.
+- Earlier, every place (about 1,200) where another scan reads a stop differently was gone through. About 750 had two
+  other scans agreeing with the base and were kept then; the other 440 were each read on the page image, including
+  some 230 where two other scans agreed against the base: those were nearly all the print's commas read as full
+  stops, so a majority was not followed by itself. Errors remain possible where every reading is wrong in the same way.
+- Looked for and not added: Latvian or Lithuanian folk songs in a clean public-domain English translation.
+  U. Katzenelenbogen's "Dainos" (1930) is in Yiddish; "Old Lithuanian Songs" (Kaunas, 1939) has unclear US rights.
+
 ## The Zohar's Lekh Lekha (Nurho de Manhar) and Tomer Devorah (added Dec 28 2026, `scripts/import-zohar-demanhar.ts`, `scripts/import-tomer-devorah.ts`)
 
 - The Lekh Lekha portion of the Zohar (Genesis 12-17), in "The Sepher ha-Zohar, or Book of Light" by Nurho de Manhar
@@ -1891,6 +1940,27 @@ the output with the Internet Archive page images. All published before 1931 (pub
 - **Devi Bhagavatam** (C2) and **Gill's Exposition** (C9): Sacred Texts only, one a day via Chrome; not part of this
   batch. **C12** (Chinese texts): OCR too poor, skipped.
 
+## Persian and Japanese originals (added Dec 28 2026, `scripts/import-persian.ts`, `scripts/import-japanese.ts`)
+
+All the works are centuries old and public domain. The typed transcriptions are Wikisource's, shared under
+**CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/); the text in `data/texts/` taken from them is
+shared under the same licence. Changed: split into chapters and verses, footnotes and wiki markup removed.
+
+- **Persian Wikisource** (https://fa.wikisource.org):
+  - `qazvini-hafez`: Divan of Hafez, ed. M. Qazvini and Q. Ghani (1941), the 495 ghazals.
+  - `forughi-khayyam`: Rubaiyat of Khayyam, ed. M. A. Foroughi and Q. Ghani (1942), 178 quatrains.
+  - `forughi-bustan`, `forughi-gulistan`: Saadi's Kolliyat, ed. M. A. Foroughi. Two typing slips in the Gulistan
+    mended against the page images.
+  - `nicholson-fa`: Masnavi Book I, ed. R. A. Nicholson (1925). Set beside Redhouse couplet for couplet by computer
+    (a sample of about 150 pairs showed one probably a place off). The wiki's pages 155-205 of the scan are not yet
+    proofread. Couplet numbers shown are Nicholson's, only where the printed fives make them certain.
+- **Chinese Wikisource** (https://zh.wikisource.org), pages marked public domain:
+  - `kojiki-kanbun`: 古事記 (712), from the Shinpukuji manuscript line; the wiki rates the text quality 75%. Cut into
+    Chamberlain's 180 sections; the preface is left out.
+- **Used for checking only, not published:** Ganjoor (https://ganjoor.net) for the Persian (about 99 in 100 sampled
+  lines or more found, differences small); Kikuchi Shinichi's J-TEXT files (http://www.kikuchi2.com) for the Kojiki
+  (校定古事記, 1911, and the 国史大系 text; 98% of characters matched in samples).
+
 ## Recorded audio (audio v2)
 
 - **King James Version, human reading**: read by Michael Armenta for LibriVox (2001), public domain
@@ -1925,27 +1995,6 @@ the output with the Internet Archive page images. All published before 1931 (pub
   texts, ebooks, and translation tables. This notice replaces any copyright notices on those files." Changed
   (`scripts/build-bsb-strongs.ts`): the tables' marks taken off; lone articles, the object marker (H853) and function
   words Strong's does not list for that number left untagged; 7 tags left out that the reader would place on the
-## Persian and Japanese originals (added Dec 28 2026, `scripts/import-persian.ts`, `scripts/import-japanese.ts`)
-
-All the works are centuries old and public domain. The typed transcriptions are Wikisource's, shared under
-**CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/); the text in `data/texts/` taken from them is
-shared under the same licence. Changed: split into chapters and verses, footnotes and wiki markup removed.
-
-- **Persian Wikisource** (https://fa.wikisource.org):
-  - `qazvini-hafez`: Divan of Hafez, ed. M. Qazvini and Q. Ghani (1941), the 495 ghazals.
-  - `forughi-khayyam`: Rubaiyat of Khayyam, ed. M. A. Foroughi and Q. Ghani (1942), 178 quatrains.
-  - `forughi-bustan`, `forughi-gulistan`: Saadi's Kolliyat, ed. M. A. Foroughi. Two typing slips in the Gulistan
-    mended against the page images.
-  - `nicholson-fa`: Masnavi Book I, ed. R. A. Nicholson (1925). Set beside Redhouse couplet for couplet by computer
-    (a sample of about 150 pairs showed one probably a place off). The wiki's pages 155-205 of the scan are not yet
-    proofread. Couplet numbers shown are Nicholson's, only where the printed fives make them certain.
-- **Chinese Wikisource** (https://zh.wikisource.org), pages marked public domain:
-  - `kojiki-kanbun`: 古事記 (712), from the Shinpukuji manuscript line; the wiki rates the text quality 75%. Cut into
-    Chamberlain's 180 sections; the preface is left out.
-- **Used for checking only, not published:** Ganjoor (https://ganjoor.net) for the Persian (about 99 in 100 sampled
-  lines or more found, differences small); Kikuchi Shinichi's J-TEXT files (http://www.kikuchi2.com) for the Kojiki
-  (校定古事記, 1911, and the 国史大系 text; 98% of characters matched in samples).
-
   wrong copy of their word.
 - **Hebrew Old Testament tags** — original work of the Open Scriptures Hebrew Bible, available at
   https://github.com/openscriptures/morphhb, used under CC BY 4.0

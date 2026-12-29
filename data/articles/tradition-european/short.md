@@ -27,7 +27,7 @@ The Finnish [Kalevala](/read/kalevala/kalevala/1) was arranged by Elias Lönnrot
 
 From Ireland the library also has two early tales, [The Voyage of Bran](/read/voyage-of-bran/voyage-of-bran/1) and [The Second Battle of Moytura](/read/cath-maige-tuired/cath-maige-tuired/1), and from Scotland the [Carmina Gadelica](/read/carmina-gadelica/invocations/1), Gaelic Christian prayers and blessings with some older folk elements. From Scandinavia come two histories that tell the old gods as men: Snorri's [Ynglinga saga](/read/ynglinga-saga/ynglinga-saga/1) and the first nine books of Saxo Grammaticus's [Danish History](/read/saxo/saxo-1/1).
 
-Our library does not yet hold texts for Slavic, Baltic or Anglo-Saxon religion.
+For the Slavs there is W. R. S. Ralston's [The Songs of the Russian People](/read/russian-songs/ralston-1/1), a study with folk songs recorded in the nineteenth century; its readings of them as remains of old myths are those of his time. Our library does not yet hold texts for Baltic or Anglo-Saxon religion.
 
 ## Reading with care
 

@@ -145,7 +145,7 @@ Other figures fill the poem. Lemminkainen is a reckless adventurer whose mother 
 
 ## What we cannot yet show
 
-Slavic peoples had gods such as Perun, of thunder, and Veles, of cattle and the underworld, and Baltic peoples had their own, including the thunder god Perkūnas. Little was written by those who honoured them. Our library does not yet hold a text we could quote for either, so we only name them here. The same is true of the Anglo-Saxon and continental Germanic material.
+Slavic peoples had gods such as Perun, of thunder, and Veles, of cattle and the underworld, and Baltic peoples had their own, including the thunder god Perkūnas. Little was written by those who honoured them. For the Slavs the library has W. R. S. Ralston's [The Songs of the Russian People](/read/russian-songs/ralston-1/1) (1872), a study with many folk songs recorded in the nineteenth century among Christian villagers. It holds no text yet that we could quote for Baltic religion, or for the Anglo-Saxon and continental Germanic material, so we only name them here.
 
 ## Common threads, cautiously
 
@@ -163,7 +163,7 @@ These stories have had a long second life in music, painting and modern fiction,
 
 ## Books in our library
 
-[Poetic Edda](/read/edda/poetic-edda/1), in Bellows's translation. [Prose Edda](/read/prose-edda/prologue/1), in Rasmus Anderson's. Snorri's prologue begins with the biblical creation and explains the old gods as remarkable human beings, which shows how a Christian writer made room for them ([Prologue](/read/prose-edda/prologue/1#v1)). The [Mabinogion](/read/mabinogion/mabinogion/1) in Guest's version, and the [Kalevala](/read/kalevala/kalevala/1) in Kirby's. From Ireland, [The Voyage of Bran](/read/voyage-of-bran/voyage-of-bran/1) and [The Second Battle of Moytura](/read/cath-maige-tuired/cath-maige-tuired/1); from Scotland, the [Carmina Gadelica](/read/carmina-gadelica/invocations/1). From Scandinavia, Snorri's [Ynglinga saga](/read/ynglinga-saga/ynglinga-saga/1) and Saxo's [Danish History](/read/saxo/saxo-1/1).
+[Poetic Edda](/read/edda/poetic-edda/1), in Bellows's translation. [Prose Edda](/read/prose-edda/prologue/1), in Rasmus Anderson's. Snorri's prologue begins with the biblical creation and explains the old gods as remarkable human beings, which shows how a Christian writer made room for them ([Prologue](/read/prose-edda/prologue/1#v1)). The [Mabinogion](/read/mabinogion/mabinogion/1) in Guest's version, and the [Kalevala](/read/kalevala/kalevala/1) in Kirby's. From Ireland, [The Voyage of Bran](/read/voyage-of-bran/voyage-of-bran/1) and [The Second Battle of Moytura](/read/cath-maige-tuired/cath-maige-tuired/1); from Scotland, the [Carmina Gadelica](/read/carmina-gadelica/invocations/1). From Scandinavia, Snorri's [Ynglinga saga](/read/ynglinga-saga/ynglinga-saga/1) and Saxo's [Danish History](/read/saxo/saxo-1/1). From Russia, Ralston's [Songs of the Russian People](/read/russian-songs/ralston-1/1).
 
 ## How to start reading
 

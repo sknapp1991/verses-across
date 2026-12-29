@@ -1,0 +1,625 @@
+# W. R. S. Ralston, The Songs of the Russian People (2nd ed., 1872): readings from the page images of the base scan.
+# book:paragraph|as the vote left it|as printed
+# centred speaker labels the layout pass drops with the headings (pages 28-29)
+1:84|Fain would I|The Wife.\nFain would I
+1:84| Choeus.|
+1:85|Thumping, scolding, thumping, scolding,\nNever lets his daughter sleep. Fathee-in-Law.|Chorus.\nThumping, scolding, thumping, scolding,\nNever lets his daughter sleep.
+1:86|Up, up, up, thou sloven there!|Father-in-Law.\nUp, up, up, thou sloven there!
+1:86| The Wife.|
+1:87|Fain would I|The Wife.\nFain would I
+1:87| Choeus.|
+1:88|Thumping, scolding, thumping, scolding,\nNever lets|Chorus.\nThumping, scolding, thumping, scolding,\nNever lets
+1:89|Up, up, up! thou sloven there!|Mother-in-Law.\nUp, up, up! thou sloven there!
+1:89| The Wife.|
+1:90|Fain would I|The Wife.\nFain would I
+1:90| The Lover.|
+1:91|Sleep, sleep, sleep, my darling|The Lover.\nSleep, sleep, sleep, my darling
+# preface and chapter I
+0:8|sad Literature which|sad nature, which
+0:8|[Ilya or blind|Kaliki, or blind
+0:8|luilinas|builinas
+0:8|Yilas|Vilas
+0:8|[Utterances of modern|Neraides of modern
+0:8|Baba Forms of|Baba Yagas of
+1:96|poswyef|posidyet'
+1:104|plyasdt,|plyasat',
+1:106|PosidyelM|Posidyelki
+1:110|protyagdt to prolong|protyagat'= to prolong
+1:110|Obryddnuiya, or Ritual|Obryadnuiya, or Ritual
+1:110|Obrydd [feast|Obryad [feast
+1:110|Obryddnuiya Pyesni|Obryadnuiya Pyesni
+1:110|Svddebnuiya|Svadebnuiya
+1:110|Zapldchki|Zaplachki
+1:135|Boydrin|Boyarin
+1:135|StryeVtsui, the Russian Prgetorians|Stryel'tsui, the Russian Prætorians
+1:184|Euibnikof|Ruibnikof
+1:197|Sukhman-Biver|Sukhman-River
+1:199|KaMU|Kaliki
+1:203|Bdrin|Barin
+1:204|¦of countenance|of countenance
+1:213|traldir|traktir
+1:213|Elustaf ef|Elustaf'ef
+1:214|3 361bs.|36 lbs.
+1:216|bah'i starinui|bab'i starinui
+1:218|twelve Builinui|twelve Builinas
+1:220|KaliM|Kaliki
+1:221|KaliM|Kaliki
+1:222|visited Euibnikof|visited Ruibnikof
+1:223|andPudoj|and Pudoj
+1:223|SkazUeli|Skaziteli
+1:160|forinstance|for instance
+1:160|Dahl,Kostomarof|Dahl, Kostomarof
+1:178|Svyatogorbreathed|Svyatogor breathed
+1:223|Kalild|Kaliki
+2:4|[Drevo—a tree]|[Drevo= a tree]
+2:11|Tag~\9 so|Tag], so
+2:11|They pray to Ogon,|They pray to Ogon',
+2:11|That Ogon, Fire,|That Ogon', Fire,
+2:11|paid to Ogon,|paid to Ogon',
+2:13|Grseco-|Græco-
+2:15|Perlcons|Perkons
+2:15|PerJcunos|Perkunos
+2:15|Piomn|Piorun
+2:16|PerJmnas|Perkunas
+2:16|parit'}.|parit'.
+2:17|PerMns|Perkuns
+2:24|lightning strike thee! '|lightning strike thee!"
+2:44|Morgavha [morgat=|Morgavka [morgat'=
+2:44|MprgavJco/|Morgavko!
+2:48|byel or bit]|byel or bil]
+2:48|Baldag|Bäldäg
+2:50|also Idad|also klad
+2:51|KarliJd|Karliki
+2:51|vozduJcli|vozdukh
+2:53|Boditeli|Roditeli
+2:56|and PeMo.|and Peklo.
+2:56|PeMo for Hell|Peklo for Hell
+2:57|Pech\ [as|Pech', [as
+2:62|StiJchi|Stikhi
+2:63|dushiehka|dushichka
+2:70|Yiatka|Viatka
+2:71|a Bannilc;|a Bannik;
+2:71|Bannih does|Bannik does
+2:72|IsJcrzycki|Iskrzycki
+2:72|TsmoJc|Tsmok
+2:74|vozW,|vozit',
+2:83|Gauche-mare|Cauche-mare
+2:88|pechurJca|pechurka
+2:88|as rosd,|as rosa,
+2:92|MavJci|Mavki
+2:97|PetrushJca|Petrushka
+2:97|duslika"|dushka,"
+2:98|children,and|children, and
+2:100|white Yila|white Vila
+2:103|dcemon|dæmon
+2:103|Poludnovat\|Poludnovat',
+2:103|poludnoet"|poludnoet,"
+2:107|a Yodyanv.|a Vodyany.
+2:109|ChumaM|Chumaki
+2:116|[Zuiblca=|[Zuibka=
+2:119|Lisunlci|Lisunki
+2:119|Hohweibchen|Holzweibchen
+2:119|a Lisunlca|a Lisunka
+2:122|Skazlci|Skazki
+2:122|izbushJca|izbushka
+2:128|word Kost\|word Kost',
+2:129|Norse Tale%|Norse Tale,
+2:131|vyedat\|vyedat',
+2:139|RaJcshasa|Rakshasa
+2:141|Yolkh Yseslav'evich|Volkh Vseslav'evich
+2:142|pecJi|pech
+2:146|from lcatit\|from katit',
+2:148|[Yudo—Judas|[Yudo= Judas
+2:154|Yassilissa|Vassilissa
+2:159|[MaVchik, from mahj,|[Mal'chik, from maly,
+2:159|dim. paVchik']|dim. pal'chik]
+2:159|Trvyfwy|πυγμή
+# (a footnote line the layout pass left inside the text)
+2:160| As in that of "Katie Wooden-cloak," in Dasent's Norse Tales,|
+3:1|Kolyddhi|Kolyadki
+3:1|Kolydda,|Kolyada,
+3:1|Kalendce|Kalendæ
+3:1|KolyadJci|Kolyadki
+3:6|KolyadJca|Kolyadka
+3:10|KotyadM|Kolyadki
+3:12|Kotyadki|Kolyadki
+3:14|Briiderchen|Brüderchen
+3:14|Hausmdrchen|Hausmärchen
+3:15|KolyadJci|Kolyadki
+3:22|Songs'.|Songs.
+3:22|Sldva|Slava
+3:30|Kolyada '/|Kolyada!
+3:47|Tausen'!|Tausen!
+3:54|SvyatJci|Svyatki
+3:57|Mdslyanitsa|Maslyanitsa
+3:57|[Mdslo=|[Maslo=
+3:63|to Vesnd,|to Vesna,
+3:73|(jiz7i)|(jizn)
+3:75|golubusliki|golubushki
+3:76|godmothersbip|godmothership
+3:94|lamprd]|lampra]
+3:99|Rddwwtisa|Radunitsa
+3:105|Maigrafin|Maigräfin
+3:106|Gorl-a|Gorka
+3:106|SJchodbishcJie|Skhodbishche
+3:108|Pleten\|Pleten',
+3:125|PfingstJconig|Pfingstkönig
+3:126|from doW=|from doit'=
+3:127|Yegdry's|Yegory's
+3:127|Yegorief Pyesni|Yegoriefskiya Pyesni
+3:134|Yurie/Den|Yurief Den
+3:135|pagan foe. King|pagan foe, King
+3:154|lo, lo, Semik|Io, Io, Semik
+3:158|Icupdtf|kupat'
+3:158|Mpa=|kupa=
+3:158|compares Jcupa|compares kupa
+3:158|Jcaupas|kaupas
+3:165|[P.Y. S.|[P. V. S.
+3:171|OiLado!|Oi Lado!
+3:178|Imyaninnih,|Imyaninnik,
+3:181|DojinoJc|Dojinok
+3:184|Wode into that of Wold orW61,|Wôde into that of Wôld or Wôl,
+3:184|ySeXtos, d/k'Xios= 17X105.|βελιος, ἀβέλιος = ἥλιος.
+3:185|St. Ylas's|St. Vlas's
+3:185|saying "Ylas's|saying "Vlas's
+3:186|St. Ylas is|St. Vlas is
+3:189|called Bobbin Moroz|called Bab'in Moroz
+3:202|[ssuipaf=.|[ssuipat'=
+3:204|Eoditeli|Roditeli
+4:1|Obryddnuiya|Obryadnuiya
+4:4|Knyazhnd,|Knyazhna,
+4:4|Druzhlri [drug—|Druzhki [drug=
+4:5|The Baydre [Lords]|The Boyare [Lords]
+4:5|Boydruini|Boyaruini
+4:5|TIcLeVoplenitsa [Waller], e.|The Voplenitsa [Wailer], i. e.
+4:7|paroclilca,|parochka,
+4:7|Svdtanie|Svatanie
+4:8|prosim>|prosim,
+4:8|Krdsnaya|Krasnaya
+4:8|[ruled, a|[ruka, a
+4:10|Svdtanie|Svatanie
+4:10|Svaklia|Svakha
+4:14|zapldchki|zaplachki
+4:15|Tuisyatshj|Tuisyatsky
+4:15|VopUnitsa|Voplenitsa
+4:16|[per or pred=|[pered or pred=
+4:16|[Pristdvit=|[Pristavit=
+4:16|etc.'\|etc.]
+4:70|For entertainments, etc..... 8 to 10 roubles\nFor 1 or 2 vedros of spirits.... 16„\n(The vedro being about 2¦ gallons).\nTo bridegroom's father, 3 shirts and 3 towels. 5„\nTo bridegroom's mother, 6 shifts and 10 towels 4„ 7„\nTo bridegroom's parents, a counterpane each. i„\nFor presents to Tuisyatsky.... 1„\nTo the bryudgi, a shift each.... 6„\nTo others, towels and shirts.... 2„ 27i|For entertainments, etc. … 8 to 10 roubles\nFor 1 or 2 vedros of spirits …. 8 „ 16 „\n(The vedro being about 2½ gallons).\nTo bridegroom's father, 3 shirts and 3 towels … 2 „ 5 „\nTo bridegroom's mother, 6 shifts and 10 towels 4 „ 7 „\nTo bridegroom's parents, a counterpane each … ½ „ 1 „\nFor presents to Tuisyatsky …. 1 „ 1½ „\nTo the bryudgi, a shift each …. 2 „ 6 „\nTo others, towels and shirts …. 2 „ 6 „\n27½ „ 52½ „
+4:71|about [l. 8. to 81. 6s.|about 4l. 8s. to 8l. 6s.
+4:16|pripyevdtf=|pripyevat'=
+4:17|Princess lyubd|Princess lyuba
+4:17|Lyubd, Lyubd|Lyuba, Lyuba
+4:18|Ai-damolodets|Ai-da molodets
+4:26|{rukd)|(ruka)
+4:31|DyevwJmik|Dyevichnik
+4:31|Khlyeb-sol,|Khlyeb-sol',
+4:32|the Jcosd|the kosa
+4:40|the Jcosd|the kosa
+4:41|JcosniJc 9!|kosnik!
+4:44|kosd, but|kosa, but
+4:44|her kosd,|her kosa,
+4:54|krdsota|krasota
+4:63|a grush or|a grosh or
+4:63|word Suddruinya|word Sudaruinya
+4:63|of Gosuddruinya|of Gosudaruinya
+4:64|Matuslika!|Matushka!
+4:67|Knyazhnd but|Knyazhna but
+4:67|Knyazhenetshy|Knyazhenetsky
+4:67|KlyetniJc|Klyetnik
+4:68|TuisyatsJcy|Tuisyatsky
+4:93|Jcosd,|kosa,
+4:105|and SvaJchi|and Svakhi
+4:105|the SvaJchi|the Svakhi
+4:107|the KiJca|the Kika
+4:124|[KoVtse,|[Kol'tse,
+4:135|lovematclies|love-matches
+4:135|Avddtya|Avdotya
+4:136|maiden, Avddtyushka.|maiden, Avdotyushka.
+4:136|Avddtyushka has chosen|Avdotyushka has chosen
+4:137|PrisJcazka|Priskazka
+4:137|$kazlca|Skazka
+# (the song's first line was run into the paragraph before it)
+4:142|Our young Boyaruinya has strolled through the|
+4:143|rooms,\nIn her hands|Our young Boyaruinya has strolled through the rooms,\nIn her hands
+5:1|Feom the gaiety|From the gaiety
+5:1|Bddunitsa|Radunitsa
+5:1|name of Rddunitsa|name of Radunitsa
+5:1|rddovat'sya=|radovat'sya=
+5:2|PaniJcMda|Panikhida
+5:3|Kkristosat'sya|Khristosat'sya
+5:4|necessary. t|necessary.
+5:5|Kotlyarevskyin|Kotlyarevsky in
+5:5|mucli-frequented|much-frequented
+5:6|flyaway|fly away
+5:9|Sdvan|Savan
+5:11|PlaJcal shchitsa|Plakal'shchitsa
+5:11|Waller,|Wailer,
+5:12|graban,~\|graban,]
+5:23|the Idsel|the kisel
+5:25|[f a.d. 602]|[† A.D. 602]
+5:25|[a.p. 1018]|[A.D. 1018]
+5:27|two reli-/ religious|two religious
+5:35|Goluhets|Golubets
+5:39|Rddunitsa|Radunitsa
+5:40|pldchld, zapldehM, etc. [plaltat\|plachki, zaplachki, etc. [plakat',
+5:40|[j)richitdt'=|[prichitat'=
+5:40|zapldchhl|zaplachki
+5:42|za/pldchhi|zaplachki
+5:51|from Petersburg'?|from Petersburg?
+5:58|the PlaJcal' shchitsa, or Voplenitsa [vopW=|the Plakal'shchitsa, or Voplenitsa [vopit'=
+5:58|PlalcaV shcMtsa|Plakal'shchitsa
+5:58|sings zapldchki|sings zaplachki
+5:58|PlaJcal' 'shchitsa|Plakal'shchitsa
+5:58|zapl&chki|zaplachki
+5:59|PlakdU shcMtsa|Plakal'shchitsa
+5:59|Priehitame|Prichitanie
+6:2|SvyatJci|Svyatki
+6:2|[gaddt=|[gadat'=
+6:2|many of the zagddhi|many of the zagadki
+6:2|Max Miiller|Max Müller
+6:2|(Edipus|Œdipus
+6:2|zagddlci|zagadki
+# (spell titles in small capitals, which the layout pass took for headings or ran into the paragraph)
+6:76|Here is—A ZAGOVOR TO GIVE A GOOD YOUTH A LONGING FOE A I, the servant of God,|Here is—\nA Zagovor to give a good Youth a longing for a fair Maiden.\nI, the servant of God ——,
+6:92|following ZAGOVOR AGAINST THE GRIEF OF A MOTHER ON PARTING I have|following\nZagovor against the Grief of a Mother on parting with a beloved Child.\nI have
+6:92|longing-and and|longing and
+4:4|The Knyaz [Prince]|Dramatis Persons.\nThe Knyaz [Prince]
+6:24|ulchvat|ukhvat
+6:32|[kost bone]|[kost'= bone]
+6:33|[slornilc]|[sbornik]
+6:41|zagddlca|zagadka
+6:44|maiden, shalt the merchant's|maiden, shalt thou be the merchant's
+6:47|schworen beschworen|schwören beschwören
+6:47|govorit\|govorit',
+6:47|[molvif=|[molvit'=
+6:47|(zaJdinayut)|(zaklinayut)
+6:47|zaJdindniya or zagovorui\|zaklinaniya or zagovorui.
+6:51|zagovSrui|zagovorui
+6:52|manyof|many of
+6:53|my klyef,|my klyet',
+6:56|[suWiota—|[sukhota=
+6:59|Erabani|Hrabani
+6:69|zagovdrs,|zagovors,
+6:76|comes toslcd,|comes toska,
+6:78|an izhd [cottage|an izba [cottage
+6:78|of the izhd lies|of the izba lies
+6:85|[duJch-vikhor,|[dukh-vikhor'],
+6:104|designation hip [kipyef=.|designation kip [kipyet'=
+6:105|Greek elektron|Greek êlektron
+6:107|Vyedfma|Vyed'ma
+6:108|a zndkharka,|a znakharka,
+6:108|a zndkhar, who|a znakhar', who
+6:111|of Kolydda and of Kupdla,|of Kolyada and of Kupala,
+6:112|witch! 3!|witch!
+6:116|kochergd|kocherga
+6:116|the Mdslyanitsa|the Maslyanitsa
+6:117|in nduzui,|in nauzui,
+6:117|[uzui= ties; {i::d= a knot; uzit=|[uzui= ties; uzel= a knot; uzit'=
+6:117|Nduwik|Nauznik
+6:117|[Iddon]|[ladon]
+6:117|of IddonJci.|of ladonki.
+6:120|vydzlo|vyazlo
+6:120|[vyazdf=|[vyazat'=
+6:120|a simi« lar|a similar
+6:123|SvyatJci|Svyatki
+6:124|KJwdojta|Khodojta
+6:124|[doif =to|[doit'= to
+6:125|[zakrutit=|[zakrutit'=
+6:134|Opakkuvatiie|Opakhivanie
+6:134|[pakhdtf=.|[pakhat'=
+6:147|Alphito (aXLTO)|Alphitô (ἀλφιτώ,
+6:147|Alphas (aX<£os)|Alphos (ἀλφός)
+6:148|[oborotif=|[oborotit'=
+6:148|volkodlaJci|volkodlaki
+6:148|olcrutniJciir maskers|okrutniki, or maskers
+6:148|SvyatJd|Svyatki
+6:153|VolJcodlaJc|Volkodlak
+6:154|White-Eussians|White-Russians
+6:158|vlJcodlaJc|vlkodlak
+6:158|or upiry|or upir,
+6:167|sJcazJci|skazki
+6:171|koldtin|koldun
+6:172|Vyeshchaya Zhend,|Vyeshchaya Zhena,
+6:181|Metropolitan loann|Metropolitan Ioann
+6:181|dated 1 282,|dated 1282,
+6:183|MiJcusM|klikushi
+6:183|UikusJii,|klikushi,
+6:188|ollcikoprogonniki|oblakoprogonniki
+6:188|[6blalco= cloud, gonydt=|[oblako= cloud, gonyat'=
+6:189|of metld, pomelo, and vyeniti), the poker (Jcochergd),|of metla, pomelo, and vyenik), the poker (kocherga),
+6:189|(ukhvdt=|(ukhvat=
+6:189|(lopdta), and the rake (grdbli).|(lopata), and the rake (grabli).
+6:193|cloud]\|cloud].
+6:198|AsJcepot|Askepot
+1:107|expenses. if we|expenses. If we
+3:74|{orchis latifolia)|(orchis latifolia)
+4:8|~bit\|bit'
+5:36|sterner But|sternere]. But
+6:59|MerseburgMS.|Merseburg MS.
+6:172|cows—e. they|cows—i.e. they
+1:218|Nikifor Prokhorof name, who|Nikifor Prokhorof by name, who
+1:178|So bent down|So Ilya bent down
+2:158|\_Medvy is|[Medvyed] is
+2:141|\_Zmy is|[Zmyei] is
+4:141|about ours\.|about ours.
+6:75|cease flow.!|cease to flow!
+6:138|from them\.|from them.
+6:183|possession (JdikusJiestvo)|possession" (klikushestvo)
+# from the ten pages spot-checked against their images
+3:19|the black earth.|the black earth,
+3:19|the blue heavens.|the blue heavens,
+4:11|To the woods bright.|To the birchwoods bright.
+4:11|nightingale pleased.|nightingale pleased,
+5:29|term nav for|term nav' for
+0:5|Europe'. 1. Of the Vlll PREFACE. Russian|Europe. Of the Russian
+0:6|Russian language! by|Russian language" by
+# the italic k the OCR reads as "Jc" or "ld", and other letters seen while the stops were read
+5:62|sorrow V"|sorrow."
+6:172|festivals 4;|festivals;
+1:112|t (zapldchka) o|t (zaplachka) o
+1:112| a zapldchka im| a zaplachka im
+1:112|er zapldchka im|er zaplachka im
+3:24|Gosudar, the term|Gosudar', the term
+4:31|Jcosd|kosa
+4:37|Jcosd|kosa
+4:41|Jcosd|kosa
+4:42|Jcosd|kosa
+5:47|zapldchka|zaplachka
+6:47|becomes zagovorit,|becomes zagovorit',
+6:47|incantare, etc."|incantare, etc.,"
+4:41|my ruddy kosa\nO thou|my ruddy kosa!\nO thou
+# third pass: a Windows OCR reading of larger page images, each difference seen on the image
+1:11|cygnets.|cygnets,
+1:11|bush.|bush,
+1:22|youth|youth,
+1:23|wifie.|wifie,
+1:48|dance.|dance,
+1:48|woman.|woman,
+1:53|maiden.|maiden,
+1:55|slept.|slept,
+1:55|other.|other,
+1:55|dovelet.|dovelet,
+1:59|mates.|mates,
+1:63|m winds.\nW|m winds,\nW
+1:63|winds.|winds,
+1:95|e orphan.\nU|e orphan,\nU
+1:100|wander.|wander,
+1:100|nights.|nights,
+1:102|nest.|nest,
+1:115|commotion.|commotion,
+1:129|highwaymen.|highwaymen,
+1:133|bow.|bow,
+1:138|chamber.|chamber,
+1:140|she.|she,
+1:140|years.|years,
+1:140|prisoner.|prisoner,
+1:142|husband.|husband,
+1:151|thieves-bloodsuckers.|thieves-bloodsuckers,
+1:151|restore.|restore,
+1:154|bitterly|bitterly,
+1:157|shine.|shine,
+1:157|hour.|hour,
+1:157|choir.|choir,
+1:167|rock.|rock,
+1:171|t pocket.\nA|t pocket,\nA
+1:171|key.|key,
+1:171|horse.|horse,
+2:20|doorway.|doorway,
+2:22|alone.|alone,
+2:96|fair.|fair,
+3:11|copper.|copper,
+3:23|mill.|mill,
+3:25|hammers.|hammers,
+3:25|betrothed.|betrothed,
+3:32|father.|father,
+3:34|plain.|plain,
+3:34|it.|it,
+3:37|moss.|moss,
+3:41|there.|there,
+3:55|white.|white,
+3:64|roots.|roots,
+3:77|golubushka.|golubushka,
+3:85|dear.|dear,
+3:107|thee.|thee,
+3:128|field.|field,
+3:142|not.|not,
+3:145|turf.|turf,
+3:171|nest.|nest,
+3:171|woven.|woven,
+3:197|dance.|dance,
+3:198|threshing-season.|threshing-season,
+4:9|dear.|dear,
+4:35|journey.|journey,
+4:60|own.|own,
+4:60|follies.|follies,
+4:62|kin.|kin,
+4:75|begins.|begins,
+4:94|land.|land,
+4:94|father.|father,
+4:116|bird.|bird,
+4:116|d nightingale.\nT|d nightingale,\nT
+4:116|child.|child,
+4:117|n field.\nT|n field,\nT
+4:121|life.|life,
+4:125|love.|love,
+4:129|sank.|sank,
+4:138|unwisely.|unwisely,
+4:138|wail.|wail,
+4:140|folk.|folk,
+5:41|thunder.|thunder,
+5:41|hands.|hands,
+5:43|farewell.|farewell,
+5:45|vane.|vane,
+5:45|time.|time,
+5:46|kin.|kin,
+5:53|state.|state,
+5:53|cripple.|cripple,
+5:54|feet.|feet,
+5:56|heaven.|heaven,
+5:56|head.|head,
+5:56|wise.|wise,
+5:56|thee.|thee,
+6:112|extracted.|extracted,
+6:128|youth.|youth,
+6:128|keen.|keen,
+6:130|mountains.|mountains,
+6:137|taper.|taper,
+6:137|uddered.|uddered,
+4:42|as.|as,
+1:78|l Death I|l Death! I
+1:78|corpse|corpse!
+2:75|conies out|comes out
+2:83|that lie left his home|that he left his home
+2:108|e Yodyany g|e Vodyany g
+2:108|e Yodyany w|e Vodyany w
+2:108|Yodyany|Vodyany
+2:110|Yodyany|Vodyany
+3:74|d 'I set crossways,|d set crossways,
+3:79|"-brothers,"|"adopted-brothers,"
+3:132|expulsion of Deaths Winter|expulsion of Death= Winter
+3:158|the root Imp conveys|the root kup conveys
+3:177|the young com,|the young corn,
+4:4|Dramatis Persons.|Dramatis Personae.
+4:31|[n. 126|[II. 126
+5:3|Khristosat'sya. -married|Khristosat'sya. Newly-married
+6:129|precautions o a heathenish|precautions of a heathenish
+6:141|I couldn manage|I couldn't manage
+6:152|the homed cattle|the horned cattle
+6:153|the homed cattle|the horned cattle
+6:183|St. Titus's dance|St. Vitus's dance
+6:147|ἀλφιτώ,,|ἀλφιτώ,
+6:198|needy and oppressed|needy and the oppressed
+3:196|cottage,,|cottage,
+6:199|s may rf 2 perhaps |s may perhaps 
+6:89|whether lib 2 by|whether by
+6:69|so long a list, or which These were|so long a list, or which used to be claimed as the effect of the songs of Odin. These were
+1:4|of their the villagers|of their commentators to reveal itself; so in the songs of the villagers
+1:78|Death! I|Death!
+1:78|corpse! I|corpse!
+4:55|\n1 will give|\nI will give
+6:44|Bootless is,|Rootless is,
+4:117|Ef imovna|Efimovna
+# quotation marks, set from the page images
+1:53|withering!\nOne dear friend|withering!"\n"One dear friend
+1:53|The young one, alone!|The young one, alone!"
+1:55|art thou so joyless? "How|art thou so joyless?"\n"How
+1:56|the good youth." The girl's|the "good youth." The girl's
+1:163|gorakh, among the Holy|gorakh, "among the Holy
+1:203|national dress." But|national dress. "But
+1:213|by way of remembrance.|by way of remembrance.'"
+2:35|This, says the Veda, is Indra|'This,' says the Veda, 'is Indra
+2:35|at the demon Vritra.|at the demon Vritra.'"
+2:39|I have been asleep! M|I have been asleep!"
+2:42|is arisen are sung|is arisen!" are sung
+2:48|are "white which|are "white" which
+2:67|"ancestors" '"is|"ancestors" is
+2:71|and said," Good|and said, "Good
+2:71|this house!" ""What|this house!" "What
+2:73|All the house was in a blaze!|All the house was in a blaze!"
+2:125|"Living Water that water|"Living Water"—that water
+2:127|The" wild," "iron"|The "wild," "iron"
+2:131|vyedat'," to know." In|vyedat', "to know." In
+2:160|the "Witch, and|the Witch, and
+3:124|from the clouds!|from the clouds!"
+3:138|although" the wearing of the green "has|although "the wearing of the green" has
+3:173|uttering of" bad language "addressed|uttering of "bad language" addressed
+3:173|also the" messing "of|also the "messing" of
+3:190|of mourning". An|of mourning. An
+4:67|is over". The|is over. The
+4:107|the" White Kika" threatens|the "White Kika" threatens
+4:127|to me is drought.|to me is drought."
+4:137|girls "shovels and" brooms," and|girls "shovels" and "brooms," and
+4:141|Come, come, sister,|"Come, come, sister,
+4:145|Our children, children dear.|Our children, children dear."
+5:1|their "rejoicing most|their "rejoicing" most
+5:32|that a rite of suttee|that "a rite of suttee
+5:39|in"—" to which|in"—to which
+5:66|words of kindness 3? "247.|words of kindness?"
+6:2|for instance,—There is|for instance,—"There is
+6:10|saying," to set|saying, "to set
+6:32|meaning" made of bone"|meaning "made of bone"
+6:50|and me good health!|and me good health!"
+6:53|religion." O ye|religion. "O ye
+6:56|of the midnight! "Here|of the midnight!" Here
+6:73|"In the first spell|In the first spell
+6:129|taken. "When a|taken. When a
+6:131|"The Elders comply|The Elders comply
+6:135|perish, black disease! When|perish, black disease!" When
+6:135|repeating" Perish, disappear, black disease! "The|repeating "Perish, disappear, black disease!" The
+6:162|Stop! take me|"Stop! take me
+6:181|abstain from" listening|abstain from "listening
+6:183|the" possessed woman "to|the "possessed woman" to
+2:11|Slavonians," They|Slavonians, "They
+2:11|and Bug. |and Bug." 
+3:125|that the corn may grow well! J:|that the corn may grow well!"
+3:138|the "Whitsuntide puppet|the Whitsuntide puppet
+3:173|Thy blessing! |Thy blessing!" 
+4:67|the "wedding-breakfast of|the "wedding-breakfast" of
+4:107|the "beauty with|the "beauty" with
+6:44|\nWell then, maiden|\n"Well then, maiden
+6:53|O Sky? "cries|O Sky?" cries
+6:56|to the winds." In the ocean|to the winds. "In the ocean
+6:72|harder than stone!|harder than stone!"
+6:121|hear us?"\n"I hear not."\nGod|hear us?"\n"I hear not."\n"God
+6:130|under the heavens!|under the heavens!"
+4:140|In our garden there?\n|In our garden there?"\n
+6:56|nor pass an hour!|nor pass an hour!"
+# closing marks and small slips found on the second review
+1:97|or they sing such|or they sing such songs as—
+1:98|songs as—\n|
+1:111|Soldier Songs, or" Historical Songs in|Soldier Songs," or "Historical Songs" in
+2:23|priest:—Perkons!|priest:—"Perkons!
+2:23|may thrive!|may thrive!"
+2:29|follows:—-|follows:—
+3:185|butter! I"|butter!"
+6:82|for me l I In some|for me! In some
+4:125|Should' st|Should'st
+6:58|not 1 who|not I who
+6:59|centuries'.|centuries.
+6:47|zagovorui..|zagovorui.
+3:184|Wôl,and|Wôl, and
+0:9|Hilferding most|Hilferding's most
+1:208|Commune give to eat and to drink?|Commune give to eat and to drink,
+2:82|forsooth! J 'And|forsooth!' And
+3:39|their boughs'. 9.|their boughs.
+3:63|Vesnyanki, p Vesenniya|Vesnyanki, Vesenniya
+3:198|German Of en|German Ofen
+3:198|[w£m]|[utin]
+6:193|[or disperses the cloud]..|[or disperses the cloud].
+3:40|name of Ovsen'.|name of Ovsen.
+4:89|on debauchery'.|on debauchery.
+6:120|firm word' 'of|firm word" of
+6:128|to mourn'.|to mourn.
+6:132|human race'.|human race.
+6:135|round the village'.|round the village.
+6:143|Cow Death there'.|Cow Death there.
+6:169|motionless corpse'.|motionless corpse.
+6:110|into the darkness'.|into the darkness.
+1:136|strong shoulders r.|strong shoulders.
+# third review: lost stops, dashes at a line's end, turned-over lines, words broken at a line's end
+4:84|the bride, Numbers|the bride. Numbers
+4:85|free-dom|freedom
+4:89|free-dom|freedom
+6:126|mur-rains|murrains
+1:65|one little hour-|one little hour—
+1:196|open field-|open field—
+3:175|white Wheat-|white Wheat—
+4:22|describing how-|describing how—
+1:190|is Mother\nDnieper|is Mother Dnieper
+2:140|"Witch-Snake"|"Witch-Snake."
+1:138|my mother!\nOn the second|my mother!"\nOn the second
+6:141|doctoring?" "Why|doctoring?"\n"Why
+6:141|at Istomina's, but|at Istomina's; but
+6:131|put to death.|put to death. Then,—
+1:65|together died"|together died."
+1:177|with heroic breath"|with heroic breath."
+1:158|taken place in Russia|taken place in Russia.
+6:163|the lad were both dead|the lad were both dead.
+6:60|sig til\n|sig til hede, etc.,\n
+6:140|a late hour.\nTowards|a late hour. Towards
+4:145|children who\nare ours|children who are ours
+3:132|grass grew—\nthe green|grass grew—the green
+3:132|day before\nGood|day before Good
+6:26|came to us—\nis come|came to us—is come
+1:55|"How\ncan I|"How can I

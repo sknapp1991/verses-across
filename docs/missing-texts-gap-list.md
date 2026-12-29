@@ -434,7 +434,7 @@ Just behind these: the **Dasam Granth** and **Bhai Gurdas** (Sikh; AI, source li
 | Germanic: Nibelungenlied | Shumway / Armour | PG #1151, #3636 (seen) | PD | ~120k | MHG | L | Library Across maybe. |
 | Estonian: *Kalevipoeg* | W. F. Kirby, *Hero of Esthonia*, 1895 (retelling) | IA `heroofesthoniaot02kirbuoft` (seen) | PD | ~80k | Estonian 1857-61 PD | L | AI from the Estonian for a real translation. |
 | Finnish: *Kanteletar* | none PD English | - | | ~50k | Finnish PD | L | |
-| Slavic: Russian ritual songs and mythology | W. R. S. Ralston, *Songs of the Russian People*, 1872 | IA `songsofrussianpe00ralsuoft` (seen) | PD | ~150k | Russian | M | No Slavic scripture survives. This and the Primary Chronicle are the best primary sources. |
+| Slavic: Russian ritual songs and mythology | W. R. S. Ralston, *Songs of the Russian People*, 1872 | IA `songsofrussianpe00ralsuoft` (seen) | PD | ~107k (done) | Russian | M | **Done** (on the site, `russian-songs`; Preface and Chapters I-VI). No Slavic scripture survives. This and the Primary Chronicle are the best primary sources. |
 | Slavic: *Russian Primary Chronicle* | S. H. Cross, 1930 (Harvard Studies 12) | IA `doncarlosthemeha0000fred` (the 1930 Harvard Studies volume, seen) | PD (1930) | ~70k | Old East Slavic PD | M | The baptism of Rus and the old gods (Perun, Veles). |
 | Baltic: Latvian dainas | none PD English | - | | ~huge | Latvian: K. Barons, *Latvju dainas* 1894-1915 (PD) | M | AI selections. Lithuanian dainos too (Rhesa 1825 German). |
 | Book of Veles | - | - | | | | - | Modern forgery: do not add as scripture. |

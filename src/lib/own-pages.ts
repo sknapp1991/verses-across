@@ -111,6 +111,7 @@ export const BOOK_NAMES: readonly { work: string; book: string; names: readonly 
   { work: "mabinogion", book: "mabinogion", names: ["Mabinogion"] },
   { work: "voyage-of-bran", book: "voyage-of-bran", names: ["Voyage of Bran", "Imram Brain"] },
   { work: "saxo", book: "saxo-1", names: ["Gesta Danorum"] },
+  { work: "russian-songs", book: "ralston-1", names: ["The Songs of the Russian People"] },
   { work: "cath-maige-tuired", book: "cath-maige-tuired", names: ["Cath Maige Tuired", "Second Battle of Moytura", "Second Battle of Mag Tuired"] },
   { work: "popol-vuh-full", book: "popol-vuh-full", names: ["Popol Vuh"] },
   { work: "iliad", book: "iliad", names: ["Iliad"] },

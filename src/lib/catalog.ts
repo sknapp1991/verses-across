@@ -214,6 +214,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   mabinogion: ["guest"],
   "voyage-of-bran": ["meyer-bran"],
   saxo: ["elton"],
+  "russian-songs": ["ralston"],
   "cath-maige-tuired": ["stokes-moytura"],
   bustan: ["edwards"],
   josephus: ["whiston"],

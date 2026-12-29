@@ -1,0 +1,21 @@
+# stops and marks settled on the page images (scripts/import-ralston.ts): word number|as the vote left it|as printed
+8750|home.|home,
+13166|[Myesyats]|[Myesyats]!
+15111|coffer.|coffer,
+16446|will/|will."
+16514|me!:|me!"
+16546|uselessly!':|uselessly!"
+18232|drink,|drink?
+21572|Bug|Bug.
+22450|5:|"
+23181|Vritra|Vritra.
+25901|5:|"
+50197|Glory|Glory!
+56518|one!...|one!
+63357|butter|butter!
+63428|Den\|Den',
+66201|hand...|hand....
+73693|drought|drought.
+82523|Wash,|Wash
+94488|witch|witch!
+98053|covering:|covering;

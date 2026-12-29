@@ -1,7 +1,7 @@
 {
   "id": "european",
   "name": "European Mythology",
-  "tagline": "Myths of the Norse, the Finns, the Welsh and the Irish: gods, giants, heroes and otherworlds from Europe's pre-Christian past.",
+  "tagline": "Norse, Finnish, Welsh, Irish and Russian Slavic tradition: gods, heroes, songs and otherworlds with roots before Christianity.",
   "glance": [
     {
       "label": "Began",
@@ -9,15 +9,15 @@
     },
     {
       "label": "Peoples on our shelf",
-      "value": "The Norse (Scandinavians and Icelanders), the Finns and Karelians, the Welsh, the Irish and the Gaels of Scotland"
+      "value": "The Norse (Scandinavians and Icelanders), the Finns and Karelians, the Welsh, the Irish, the Gaels of Scotland and, in songs recorded in the nineteenth century, the Russians"
     },
     {
       "label": "Texts",
-      "value": "No scripture; the Poetic Edda and Prose Edda (13th-century Iceland), the Kalevala (1835 and 1849) the Mabinogion (medieval Welsh tales), two early Irish tales and the Carmina Gadelica (Scottish Gaelic prayers), the Ynglinga saga and Saxo Grammaticus's Danish History, Books 1-9"
+      "value": "No scripture; the Poetic Edda and Prose Edda (13th-century Iceland), the Kalevala (1835 and 1849), the Mabinogion (medieval Welsh tales), two early Irish tales and the Carmina Gadelica (Scottish Gaelic prayers), the Ynglinga saga, Saxo Grammaticus's Danish History, Books 1-9, and W. R. S. Ralston's The Songs of the Russian People (1872)"
     },
     {
       "label": "Original languages",
-      "value": "Old Norse, Finnish and Karelian, Middle Welsh, Old and Middle Irish, and Scottish Gaelic"
+      "value": "Old Norse, Finnish and Karelian, Middle Welsh, Old and Middle Irish, Scottish Gaelic and Russian"
     },
     {
       "label": "Followers today",
@@ -25,10 +25,10 @@
     },
     {
       "label": "Main regions",
-      "value": "Scandinavia and Iceland, Finland and Karelia, Wales, Ireland and the Scottish Highlands"
+      "value": "Scandinavia and Iceland, Finland and Karelia, Wales, Ireland, the Scottish Highlands and Russia"
     }
   ],
-  "intro": "This shelf gathers the myths of several different European peoples. They are not one religion. The Norse, the Finns, the Welsh and the Irish spoke unrelated or distantly related languages, worshipped different gods and had their own customs. What they share is that their old religions were largely replaced by Christianity, and that their myths survive mainly in texts written down later, often by Christians.\n\nThe Norse honored gods such as Odin, Thor, Frey and Freyja, and told of a world tree, Yggdrasil, joining nine worlds, and of Ragnarok, a final battle in which the world is destroyed and then rises again. Finnish and Karelian folk poetry, gathered into the Kalevala, sings of the creation of the world from an egg and of the deeds of the sage Väinämöinen and the smith Ilmarinen. The Welsh tales of the Mabinogion tell of kings and enchanters and of Annwn, the otherworld. Early Irish tales tell of islands of the Otherworld across the sea and of the Tuatha Dé Danann, the gods of Irish tradition.\n\nThis page describes these traditions historically, as the religions of their peoples. Scholars debate how much of the written myths reflects pre-Christian belief and how much was shaped by the medieval and modern writers who preserved them.",
+  "intro": "This shelf gathers the myths of several different European peoples. They are not one religion. The Norse, the Finns, the Welsh, the Irish and the Slavs spoke unrelated or distantly related languages, worshipped different gods and had their own customs. What they share is that their old religions were largely replaced by Christianity, and that their myths survive mainly in texts written down later, often by Christians.\n\nThe Norse honored gods such as Odin, Thor, Frey and Freyja, and told of a world tree, Yggdrasil, joining nine worlds, and of Ragnarok, a final battle in which the world is destroyed and then rises again. Finnish and Karelian folk poetry, gathered into the Kalevala, sings of the creation of the world from an egg and of the deeds of the sage Väinämöinen and the smith Ilmarinen. The Welsh tales of the Mabinogion tell of kings and enchanters and of Annwn, the otherworld. Early Irish tales tell of islands of the Otherworld across the sea and of the Tuatha Dé Danann, the gods of Irish tradition. Russian folk songs, taken down in the nineteenth century from a Christian people, keep older seasonal customs and figures such as the house spirit and the water spirit.\n\nThis page describes these traditions historically, as the religions of their peoples. Scholars debate how much of the written myths reflects pre-Christian belief and how much was shaped by the medieval and modern writers who preserved them.",
   "sections": [
     {
       "id": "beliefs",
@@ -110,7 +110,7 @@
     {
       "id": "canon",
       "title": "Texts",
-      "body": "None of these traditions had a scripture. The Poetic Edda is a collection of Old Norse poems about gods and heroes, preserved mainly in an Icelandic manuscript of about 1270, the Codex Regius. It opens with the Völuspá, a seeress's vision of the world from creation to Ragnarok and rebirth, followed by the Hávamál, wisdom sayings credited to Odin. The Prose Edda, written by Snorri Sturluson around 1220, retells the myths in prose. Snorri's Ynglinga saga (around 1230), the opening of his Heimskringla, a history of the kings of Norway, tells of Odin and the Æsir as human chiefs who came from Asia and were worshipped as gods after their deaths, and of the Swedish kings descended from Freyr. The Kalevala is Elias Lönnrot's arrangement of Finnish and Karelian folk poems, first published in 1835 and expanded to 50 poems in 1849. The Mabinogion is a modern name for eleven medieval Welsh tales, including the Four Branches of the Mabinogi.\n\nOur texts are public-domain translations: the Poetic Edda by Henry Adams Bellows (1923), the Prose Edda by Rasmus B. Anderson, the Ynglinga saga by Samuel Laing (1844), the Kalevala by W. F. Kirby (1907) and the Mabinogion by Lady Charlotte Guest (in parts from 1838 to 1845; in three volumes in 1849). Guest also included the tale of Taliesin, and her order of the tales differs from many later editions; on our pages the Four Branches are chapters 6 to 9. Verse numbers in the Poetic Edda follow Bellows's stanzas.\n\nFrom Ireland we have The Voyage of Bran, translated by Kuno Meyer (1895), and The Second Battle of Moytura (Cath Maige Tuired), translated by Whitley Stokes (1891), both written down by Christian monks and scribes. From Scotland we have Alexander Carmichael's Carmina Gadelica (volumes 1 and 2, 1900): Gaelic Christian prayers, blessings and charms, collected in the 19th century, which keep some older folk elements.\n\nFrom Denmark we have the first nine books of Saxo Grammaticus's Danish History (Gesta Danorum), written in Latin around 1200 and translated by Oliver Elton (1894). Saxo, a Christian clerk, tells the legendary age before the Danes became Christian: Odin and Thor appear as mortal sorcerers whom people worshipped as gods, Balder as a demigod, and Books 3 and 4 hold the story of Amleth, the source of Shakespeare's Hamlet.",
+      "body": "None of these traditions had a scripture. The Poetic Edda is a collection of Old Norse poems about gods and heroes, preserved mainly in an Icelandic manuscript of about 1270, the Codex Regius. It opens with the Völuspá, a seeress's vision of the world from creation to Ragnarok and rebirth, followed by the Hávamál, wisdom sayings credited to Odin. The Prose Edda, written by Snorri Sturluson around 1220, retells the myths in prose. Snorri's Ynglinga saga (around 1230), the opening of his Heimskringla, a history of the kings of Norway, tells of Odin and the Æsir as human chiefs who came from Asia and were worshipped as gods after their deaths, and of the Swedish kings descended from Freyr. The Kalevala is Elias Lönnrot's arrangement of Finnish and Karelian folk poems, first published in 1835 and expanded to 50 poems in 1849. The Mabinogion is a modern name for eleven medieval Welsh tales, including the Four Branches of the Mabinogi.\n\nOur texts are public-domain translations: the Poetic Edda by Henry Adams Bellows (1923), the Prose Edda by Rasmus B. Anderson, the Ynglinga saga by Samuel Laing (1844), the Kalevala by W. F. Kirby (1907) and the Mabinogion by Lady Charlotte Guest (in parts from 1838 to 1845; in three volumes in 1849). Guest also included the tale of Taliesin, and her order of the tales differs from many later editions; on our pages the Four Branches are chapters 6 to 9. Verse numbers in the Poetic Edda follow Bellows's stanzas.\n\nFrom Ireland we have The Voyage of Bran, translated by Kuno Meyer (1895), and The Second Battle of Moytura (Cath Maige Tuired), translated by Whitley Stokes (1891), both written down by Christian monks and scribes. For the Slavs we have W. R. S. Ralston's The Songs of the Russian People (1872), a study with many translated folk songs recorded in the nineteenth century; its readings of them as remains of old myths are those of his time. From Scotland we have Alexander Carmichael's Carmina Gadelica (volumes 1 and 2, 1900): Gaelic Christian prayers, blessings and charms, collected in the 19th century, which keep some older folk elements.\n\nFrom Denmark we have the first nine books of Saxo Grammaticus's Danish History (Gesta Danorum), written in Latin around 1200 and translated by Oliver Elton (1894). Saxo, a Christian clerk, tells the legendary age before the Danes became Christian: Odin and Thor appear as mortal sorcerers whom people worshipped as gods, Balder as a demigod, and Books 3 and 4 hold the story of Amleth, the source of Shakespeare's Hamlet.",
       "shelves": [
         "norse",
         "finnish",

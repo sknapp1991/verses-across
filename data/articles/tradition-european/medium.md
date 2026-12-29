@@ -111,7 +111,7 @@ Other figures fill the poem. Lemminkainen is a reckless adventurer whose mother 
 
 ## What we cannot yet show
 
-Slavic peoples had gods such as Perun, of thunder, and Veles, of cattle and the underworld, and Baltic peoples had their own, including the thunder god Perkūnas. Little was written by those who honoured them. Our library does not yet hold a text we could quote for either, so we only name them here. The same is true of the Anglo-Saxon and continental Germanic material.
+Slavic peoples had gods such as Perun, of thunder, and Veles, of cattle and the underworld, and Baltic peoples had their own, including the thunder god Perkūnas. Little was written by those who honoured them. For the Slavs the library has W. R. S. Ralston's [The Songs of the Russian People](/read/russian-songs/ralston-1/1) (1872), a study with many folk songs recorded in the nineteenth century among Christian villagers. It holds no text yet that we could quote for Baltic religion, or for the Anglo-Saxon and continental Germanic material, so we only name them here.
 
 ## Reading with care
 
