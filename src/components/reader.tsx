@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { createContext, Fragment, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { alignVerses, rangeLabel, type AlignedRow } from "@/lib/align";
 import { GoDeeper } from "./go-deeper";
-import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, isLiteratureWork, booksOfWork, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
+import { adjacentChapters, catalog, chapterTitle, DEFAULT_VERSIONS, findBook, gapFillFor, gapFillPlanned, getVersion, isLiteratureWork, booksOfWork, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
 import { chapterKey, loadChapter, setGapFill, useChapters, type ChapterEntry } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
 import { joinAbbrs, seoChapterName } from "@/lib/seo-shared";
@@ -34,7 +34,7 @@ import { LevelLegend, useLevelMarks } from "./reading-levels";
 import { RedLetterCtx, useRedLetter, VerseWords } from "./red-letter";
 import { numberTap, numsShownNow, setStrongsNums, StrongsCtx, StrongsHover, StrongsNote, useNumsParam, useStrongsMarks, useStrongsOn } from "./strongs-numbers";
 import { NUMS_NAME, numsButtonFor, numsButtonLabel } from "@/lib/strongs-marks";
-import { DiffMark } from "./diff-mark";
+import { DiffMark, OmittedMark, useOmitted } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
 import { ChapterReflection } from "./chapter-reflection";
 import { PlanNextButton, PlanWalkBar } from "./plan-walk-bar";
@@ -42,6 +42,7 @@ import { FloatingNav } from "./floating-nav";
 import { TapModesButton } from "./tap-modes";
 import { BackChip } from "./back-chip";
 import { useMode } from "@/lib/mode";
+import { pickOneVersion } from "@/lib/mode-versions";
 import { showXref, XrefPanel } from "./xref-panel";
 import { PhoneSheets } from "./phone-sheets";
 import { StudyDrawer, StudyDrawerButton } from "./study-drawer";
@@ -1342,6 +1343,16 @@ function ColumnView({
   const loading = rows.length === 0 && cols.some((c) => c.entry.status === "loading");
   const chapter = cols.find((c) => c.entry.status === "ok")?.entry;
   const chNum = chapter?.status === "ok" ? chapter.data.chapter : 0;
+  const omitted = useOmitted(rows, cols.every((c) => c.entry.status !== "loading"));
+  const stuck = cols.every((c) => c.entry.status === "error");
+  const gapRow = (after: string) =>
+    omitted.get(after) && (
+      <div role="row" className="contents">
+        <div role="cell" style={{ gridColumn: "1 / -1" }} className="border-b border-line/60 px-3 md:px-4">
+          <OmittedMark {...omitted.get(after)!} />
+        </div>
+      </div>
+    );
   return (
     <div
       role="table"
@@ -1378,7 +1389,7 @@ function ColumnView({
               {c.entry.status === "ok" && c.entry.data.note && <ShowNotesButton name={c.shown.name} />}
               {bible && numsButtonFor(c.version.id) && <NumsButton />}
             </span>
-            {c.entry.status === "error" && <ColumnError col={c} />}
+            {c.entry.status === "error" && <ColumnError col={c} stuck={stuck && i === 0} />}
             {c.entry.status === "ok" && c.entry.gap && <GapNote col={c} />}
             {/* one line, More / Less, × hides them all (version-note.tsx; my brother, Nov 28: they took 5-9 lines) */}
             {c.entry.status === "ok" && c.entry.data.note && <VersionNote note={c.entry.data.note} name={c.shown.name} ai={c.shown.kind === "ai"} />}
@@ -1408,7 +1419,17 @@ function ColumnView({
               <Skeleton />
             </div>
           ))
-        : rows.map((row) => <ColumnRow key={row.v} row={row} cols={cols} m={marks.get(row.v)} chNum={chNum} />)}
+        : (
+          <>
+            {gapRow("")}
+            {rows.map((row) => (
+              <Fragment key={row.v}>
+                <ColumnRow row={row} cols={cols} m={marks.get(row.v)} chNum={chNum} />
+                {gapRow(row.v)}
+              </Fragment>
+            ))}
+          </>
+        )}
     </div>
   );
 }
@@ -1448,6 +1469,14 @@ function StackedView({ cols, rows, marks }: { cols: Col[]; rows: AlignedRow[]; m
   const first = cols.find((c) => c.entry.status === "ok")?.entry;
   const chNum = first?.status === "ok" ? first.data.chapter : 0;
   const firstOk = Math.max(0, cols.findIndex((c) => c.entry.status !== "error"));
+  const omitted = useOmitted(rows, cols.every((c) => c.entry.status !== "loading"));
+  const stuck = errors.length === cols.length;
+  const gapItem = (after: string) =>
+    omitted.get(after) && (
+      <li className="px-1">
+        <OmittedMark {...omitted.get(after)!} />
+      </li>
+    );
   return (
     <div className="mx-auto max-w-[var(--stackw)] px-3 md:px-6">
       {cols.map((c) =>
@@ -1457,9 +1486,9 @@ function StackedView({ cols, rows, marks }: { cols: Col[]; rows: AlignedRow[]; m
           </div>
         ) : null,
       )}
-      {errors.map((c) => (
+      {errors.map((c, i) => (
         <div key={c.version.id} className="mb-3 rounded-lg border border-line bg-raised px-3 py-2 text-sm">
-          <VersionLabel version={c.version} compact /> <ColumnError col={c} inline />
+          <VersionLabel version={c.version} compact /> <ColumnError col={c} inline stuck={stuck && i === 0} />
         </div>
       ))}
       {cols.map((c) =>
@@ -1492,8 +1521,12 @@ function StackedView({ cols, rows, marks }: { cols: Col[]; rows: AlignedRow[]; m
         <Skeleton />
       ) : (
         <ol className="divide-y divide-line/70">
+          {gapItem("")}
           {rows.map((row) => (
-            <StackedRow key={row.v} row={row} cols={cols} m={marks.get(row.v)} chNum={chNum} firstOk={firstOk} multi={multi} />
+            <Fragment key={row.v}>
+              <StackedRow row={row} cols={cols} m={marks.get(row.v)} chNum={chNum} firstOk={firstOk} multi={multi} />
+              {gapItem(row.v)}
+            </Fragment>
           ))}
         </ol>
       )}
@@ -1578,7 +1611,39 @@ function useSameMarks(fresh: Map<string, Marks>): Map<string, Marks> {
   return out;
 }
 
-function ColumnError({ col, inline = false }: { col: Col; inline?: boolean }) {
+/**
+ * A book no column has (Leviticus in Luzzatto, shown alone): a way forward, "Read it in JPS 1917". The first of the
+ * work's default versions that really has the chapter (each is tried in turn). Simple switches to it; Advanced adds it
+ * as the first column.
+ */
+function ReadInstead({ book, candidates }: { book: string; candidates: string[] }) {
+  const { ref, versions, allVersions, setVersions } = useReaderState();
+  const { simple } = useMode();
+  const [id, ...rest] = candidates;
+  const [entry] = useChapters(id ? [chapterKey(ref.work, id, book, ref.chapter)] : []);
+  if (!id || !entry) return null;
+  if (entry.status === "error") return <ReadInstead book={book} candidates={rest} />;
+  const version = getVersion(id);
+  if (entry.status !== "ok" || !version) return null;
+  return (
+    <button
+      type="button"
+      data-no-swipe
+      onClick={(e) => {
+        e.stopPropagation();
+        // (Simple never shortens the saved list: the pick moves to its front, as the version chooser does)
+        if (simple) setVersions(pickOneVersion(allVersions, id));
+        else setVersions([id, ...versions], { keepSaved: true });
+      }}
+      className="my-1 flex min-h-11 items-center rounded-lg bg-accent px-4 font-sans text-sm font-semibold normal-case tracking-normal text-accent-ink"
+    >
+      Read it in {version.abbr}
+    </button>
+  );
+}
+
+function ColumnError({ col, inline = false, stuck = false }: { col: Col; inline?: boolean; stuck?: boolean }) {
+  const { ref, versions } = useReaderState();
   if (col.entry.status !== "error") return null;
   // Not an error: this version simply doesn't contain the book (e.g. Tobit in a Protestant Bible).
   if (/not available in this version/i.test(col.entry.message)) {
@@ -1598,6 +1663,7 @@ function ColumnError({ col, inline = false }: { col: Col; inline?: boolean }) {
         )}
         {/* Never shown since Dec 28 2026 (GAP_PLANNED in catalog.ts is empty); kept for a future planned language. */}
         {planned && <> · an AI translation into {planned} is coming</>}
+        {stuck && <ReadInstead book={col.book} candidates={(DEFAULT_VERSIONS[ref.work] ?? []).filter((v) => !versions.includes(v))} />}
       </span>
     );
   }

@@ -66,6 +66,15 @@ eq(normalizeWord("אֱלֹהִים"), "אלהים", "Hebrew niqqud");
 eq(normalizeWord("בְּרֵאשִׁ֖ית"), "בראשית", "Hebrew niqqud + cantillation (tipcha)");
 eq(normalizeWord("dhammapadaṃ"), "dhammapadam", "Pali in Latin letters still folds");
 
+/* ---------- Yiddish: the ligatures in the texts = the two letters keyboards type ---------- */
+eq(normalizeWord("\u05F0\u05F1\u05F2"), "\u05D5\u05D5\u05D5\u05D9\u05D9\u05D9", "\u05F0 \u05F1 \u05F2 fold to two letters each");
+eq(normalizeWord("\uFB1F"), "\u05D9\u05D9", "yod yod patah folds too");
+{
+  const gen = JSON.parse(readFileSync(path.join(ROOT, "data/texts/tanakh/yehoyesh/gen/1.json"), "utf8")) as { verses: { t: string }[] };
+  const typed = normalizeWord("\u05D0\u05E0\u05D4\u05D9\u05D9\u05D1"); // אנהייב, typed with two yods
+  ok(gen.verses.some((v) => words(v.t).includes(typed)), "Yehoyesh Genesis 1: אנהייב is found");
+}
+
 /* ---------- Arabic ---------- */
 eq(normalizeWord("إبراهيم"), normalizeWord("ابراهيم"), "إ → ا");
 eq(normalizeWord("محبة"), normalizeWord("محبه"), "ة = ه (Egyptian typing)");

@@ -16,6 +16,7 @@
  *   Where modern spelling drops the dagger alif instead ("هَٰذَا" = "هذا", "ٱلرَّحْمَٰنِ" = "الرحمن") the
  *   index also holds that form: see wordForms / indexWords. Accepted false merges: the note above normalizeWord.
  * - the Devanagari nukta is folded (ज़ = ज); every other Indic mark is kept.
+ * - the Yiddish ligatures װ ױ ײ are read as וו וי יי (the texts use the ligatures, keyboards type two letters).
  * - words split on anything that is not a letter or digit (apostrophes, the Hebrew maqaf, etc.)
  *
  * Safari 15.6: Unicode property escapes (\p{…}, Safari 11.1+) with the u flag only; no lookbehind, no v flag.
@@ -66,6 +67,9 @@ function fold(prepped: string, mask: number): string {
   }
   return s
     .replace(/[\u06E6\u06E7]/g, "\u064A") // Uthmani small yeh / small high yeh = a yeh modern spelling writes (إِبْرَٰهِـۧمَ, ٱلنَّبِيِّـۧنَ)
+    .replace(/\u05F0/g, "\u05D5\u05D5") // Yiddish ligatures װ ױ ײ (in the texts) = the two letters keyboards type
+    .replace(/\u05F1/g, "\u05D5\u05D9")
+    .replace(/\u05F2/g, "\u05D9\u05D9")
     .replace(/\u093C/g, "") // Devanagari nukta: ज़ = ज, फ़ = फ (Hindi spells loanwords both ways); the one Indic mark folded
     .replace(MARK, (m) => (KEEP_MARK.test(m) ? m : ""))
     .replace(/[\u06E5\u0640]/g, "") // Uthmani small waw (modern spelling leaves it out: إِنَّهُۥ = إنه), tatweel

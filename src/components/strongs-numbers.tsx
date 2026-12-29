@@ -19,6 +19,7 @@ import { useMode } from "@/lib/mode";
 import { SITE_SIDE } from "@/lib/site";
 import { Switch } from "./controls";
 import { CloseIcon } from "./icons";
+import { PILL_DESK_Y, PILL_H, PILL_PHONE_GAP } from "./floating-nav";
 import { openWordNums } from "./word-study";
 import { useReaderState } from "./use-reader-state";
 
@@ -397,7 +398,8 @@ export function StrongsTextRow() {
  * While the numbers are on and a version whose numbers are machine-matched is on screen: one quiet line saying so.
  * Advanced: it can be put away for this visit. Simple (minimal pop-ups): it shows once on this device, and the first
  * time it is seen is remembered (localStorage), so it doesn't come back on every load. Sits where the reading-levels
- * key does (not both at once).
+ * key does (not both at once), but above the floating ‹ › pill's default spot (floating-nav.tsx: 18px off the bottom on
+ * a phone, centred at 94% of the height on a computer; 48px tall).
  */
 const NOTE_SEEN_KEY = "va-sn-note-seen";
 let noteHidden = false;
@@ -412,6 +414,8 @@ function noteSeenBefore(): boolean {
   }
   return seenAtLoad;
 }
+/** Above the floating ‹ › pill's default spot, whichever is higher: the phone's corner or a computer's low centre. */
+const ABOVE_PILL = `max(calc(${PILL_H + PILL_PHONE_GAP + 10}px + max(env(safe-area-inset-bottom), var(--tabbar-h, 0px))), calc(${Math.round((1 - PILL_DESK_Y) * 100)}vh + ${PILL_H / 2 + 12}px))`;
 export function StrongsNote({ versions, raised }: { versions: string[]; raised: boolean }) {
   const on = useStrongsOn();
   const { simple } = useMode();
@@ -437,8 +441,9 @@ export function StrongsNote({ versions, raised }: { versions: string[]; raised: 
       role="note"
       data-no-swipe
       className={`absolute left-1/2 z-20 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-panel py-1 pl-4 pr-1 text-xs text-muted shadow-lg ${
-        raised ? "bottom-[calc(6rem+var(--tabbar-h,0px))]" : "bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--tabbar-h,0px)))]"
+        raised ? "bottom-[calc(6rem+var(--tabbar-h,0px))]" : ""
       }`}
+      style={raised ? undefined : { bottom: ABOVE_PILL }}
     >
       <span>
         <span aria-hidden className="sn-ink-g font-semibold">≈</span> {names.join(", ")}: numbers matched by machine, can be off by a word
@@ -450,7 +455,7 @@ export function StrongsNote({ versions, raised }: { versions: string[]; raised: 
           setHidden(true);
         }}
         aria-label="Hide this note"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted hover:text-ink"
+        className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted after:absolute after:-inset-1.5 after:content-[''] hover:text-ink"
       >
         <CloseIcon width={12} height={12} />
       </button>
