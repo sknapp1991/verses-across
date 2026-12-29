@@ -71,7 +71,7 @@ for (const [name, data] of Object.entries(unzipSync(new Uint8Array(await readFil
   for (const l of lines) {
     if (/^\\c\s/.test(l)) started = true;
     if (!started) continue; // the book's introduction and titles
-    if (/^\\(s\d?|ms\d?|mr|r|sr|sp|qa|cl|d0|rem|sts|toc\d?|h|mt\d?|mte\d?|ip|is\d?|imt\d?|io\d?|iot|ili\d?|ie|iex|restore|periph|cd)(\s|$)/.test(l)) continue;
+    if (/^\\(s\d?|ms\d?|mr|r|sr|sp|qa|cl|d0|rem|sts|toc\d?|h|mt\d?|mte\d?|ip|is\d?|imt\d?|io\d?|iot|ili\d?|ie|iex|lit|restore|periph|cd)(\s|$)/.test(l)) continue;
     kept.push(l);
   }
   const body = kept.join("\n");

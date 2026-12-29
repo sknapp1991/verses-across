@@ -82,6 +82,64 @@ the source has it.
 10. **Quotation marks typed as "<<", ">>", "<", ">"** and never converted: asg, mbu, eka, yer, lga, aab.
 11. **ada, lga, msc, sav, aab.** No source problems found by these checks.
 
+## Underserved languages, wave 2 (20 texts imported 2026-12-29; 17 shown, 3 held)
+
+Found by the full compare, the leftover scans and a search for typed numbers. "Left out" means Verses Across removes it;
+"USFM only" means the plain-text file (which Verses Across reads) does not have it, so nothing was removed by us.
+Everything else is published as the source has it.
+
+1. **dif (Dieri).** The USFM has 169 church-day notes marked `\lit`; the plain-text file leaves out 166 and types three into the words: ROM 10:8
+   "(Dakani jaura Andreas ditjini.)", JHN 16:23 "(Ngantjani‐jaura Rogate ditjini.)", 1JN 4:16 "(Dakani jaura G. D. 1
+   Trinitatis.)" (left out).
+2. **dne (Ndendeule).** MAT 18:6: after the `\fig` the picture's caption is typed twice with "jpgcol" and "18:6
+   Millstone." (left out). MRK 15:12 starts with a typed "14" (left out).
+3. **mwe (Mwera).** JHN 2:14 starts "v 14"; LUK 5:18 ends "5:18" after its `\fig` (both left out).
+4. **poy (Pogolo).** JHN 2:14 ends "14" before its `\fig`; MRK 8:34 ends with a typed cross-reference "Luka 14.27.";
+   REV 22:21 starts "7" (all left out). USFM only: "Mtuwa Teufili," before `\v 1` of Acts 1 repeats the greeting.
+5. **goj (Gowlan), held: not shown until the source is fixed.** Cross-references typed into the words without `\x`: HEB 2:7 "भजन 8.6", HEB 12:27 "हाग्गै 2.6",
+   JHN 18:37 "1 यूह. 4:6" (left out).
+6. **juy (Juray).** Acts 8:1a (Saul's consent) is typed before `\v 1` of chapter 8, so the plain-text file has it nowhere
+   (restored at the start of 8:1).
+7. **hlb (Halbi).** USFM only: a second rendering of Acts 8:1a stands before `\v 1` of chapter 8 ("साऊल ओके अधिन म
+   सहमत हतो।"); 8:1 already has the sentence.
+8. **sby (Soli).** USFM only: an older draft of HEB 4:1 stands before `\v 1` of chapter 4, and one of REV 2:1 (with a
+   heading and a typed "1") before `\v 1` of chapter 2.
+9. **utr (Etulo).** The plain-text file loses the "[" that opens JHN 8:1 (the USFM has it before `\v 1`) and the poetry
+   lines of REV 4:8 (both restored). Quotation marks are typed as "<<", ">>", "<", ">" and never converted.
+10. **lyn (Luyana).** ACT 19:19 writes the number as "(50; 000)"; left as it is.
+11. **bdv, gaq, juy, kff.** translations.csv gives the script as Latin; the texts are in Odia script.
+12. **bdv, kff, mgv, mpa, nlx, nww, xnj, yao.** No source problems found by these checks (beyond item 11).
+13. **poy (Pogolo): explanations inside verses.** 1CO 1:12 ("Kwa litawu lya Shigiriki wamshema Kefa"), MRK 8:30 (what
+   "Kristu" means in Greek, and "Masiya" in Hebrew) and MRK 16:2 (what Sunday is called in Greek) explain words inside the
+   verse. Published as the source has them. A scan of the other 19 wave 2 texts for mentions of Greek, Hebrew, Aramaic
+   and Latin found no similar asides.
+14. **gaq (Gata'), held: not shown until the source is fixed. Verses overwritten by other verses.** 1PE 3:4, 7, 8, 13, 17 repeat 2PE 3 (same verse numbers); 1PE 4:1,
+   4, 7, 9, 10, 12 repeat 1PE 5; 2PE 1:5, 6, 12, 13, 15 and 2PE 2:2, 3, 10, 12, 13, 14, 17 repeat 2PE 3. There may be
+   more. The verses' own words are not in the download. In USFM and plain text.
+15. **goj (Gowlan), held: not shown until the source is fixed. Verses overwritten by other verses.** LUK 12:25-34 repeats LUK 13:25-34, and most of MRK 13:6-37
+   repeats MRK 14 (same verse numbers).
+16. **thr (Rana Tharu), held: not shown until the source is fixed.** LUK 17:1 holds three renderings of the verse one
+   after another; MAT 16:15 gives the words of 16:17 (16:17 has them too); LUK 6:49 ends with a copy of 6:44's words;
+   MAT 13:16 also carries what 13:17 says.
+17. **dne (Ndendeule).** MAT 15:7 holds the whole quotation from Isaiah, which 15:8 then gives again. Published as is,
+   and said in the catalog.
+
+## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
+
+`scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit
+382eaf623. These faults are in the publisher's files too. The versions are live and have not been changed. Only repeats
+within a few verses of each other, and runs, were read; repeats between distant passages are mostly parallels and have
+not all been read.
+
+- **mya-judson (Burmese): Isaiah 43 is a word-for-word copy of Isaiah 44** (all 28 verses), in eBible's plain-text and
+  USFM files. Isaiah 43's own text is not there. The most serious hit.
+- **mya-judson**: DEU 2:2 also carries 2:3's words.
+- **dhn (Dhanki)**: COL 2:21 repeats 2:22 instead of "do not handle, taste, touch"; JON 1:11 gives the sailors' question
+  from 1:8 instead of 1:11's.
+- **hoy (Holiya)**: EXO 4:4 also carries 4:5; EZK 26:12 also carries 26:13; EZK 36:28 and 36:29 repeat each other.
+- **eka (Ekajuk)**: 1KI 1:30 also carries 1:31.
+- **bsp (Baga Sitemu)**: EXO 27:4 also carries 27:5's words.
+
 ## translations.csv against the copyright pages
 
 eBible.org's translations.csv (https://ebible.org/Scriptures/translations.csv, 1,568 rows, fetched 2026-12-29) was

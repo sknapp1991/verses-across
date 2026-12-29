@@ -91,6 +91,23 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Leb-Thur | Thur | 2024 | SIL Uganda and Wycliffe Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [lth](https://ebible.org/Scriptures/details.php?id=lth) |
 | Mbembe Okohm | Mbe | 2025 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [mfo](https://ebible.org/Scriptures/details.php?id=mfo) |
 | Arum New Testament (Alumu-Tesu) | Alumu-Tesu | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [aab](https://ebible.org/Scriptures/details.php?id=aab) |
+| ସଃର୍ଗାର୍‌ ବାଟ୍‌ ନଃଉଁଆ ନିଅମ୍‌ (Bodo Parja) | Bodo Parja | 2020 | The Word for the World International | **CC BY 4.0**: credit (see below) | [bdv](https://ebible.org/Scriptures/details.php?id=bdv) |
+| TESTAMENTA MARRA (Dieri) | Dieri | 1897 | J. G. Reuther and C. Strehlow | Public domain | [dif](https://ebible.org/Scriptures/details.php?id=dif) |
+| Ndendeule | Ndendeule | 2020 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [dne](https://ebible.org/Scriptures/details.php?id=dne) |
+| परमेस्वर को सच्चो वचन ख जाननू (Halbi) | Halbi | 2023 | The Word for the World International and Mehra Bhasha Samiti, Betul, (M.P.) | **CC BY-SA 4.0**: credit + share-alike (see below) | [hlb](https://ebible.org/Scriptures/details.php?id=hlb) |
+| ଆଜାଡ଼ି ତଙରନ୍‌ (Juray) | Juray | 2020 | The Word for the World International | **CC BY 4.0**: credit (see below) | [juy](https://ebible.org/Scriptures/details.php?id=juy) |
+| ପୁନାଦ୍ ଆର୍ର୍ (Koya) | Koya | 2020 | The Word for the World International and Koya Translation Samithi, Malkangiri, Odisha | **CC BY-SA 4.0**: credit + share-alike (see below) | [kff](https://ebible.org/Scriptures/details.php?id=kff) |
+| Luyana Bible Translation | Luyana | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [lyn](https://ebible.org/Scriptures/details.php?id=lyn) |
+| Amatengu (Matengo) | Matengo | 2020 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [mgv](https://ebible.org/Scriptures/details.php?id=mgv) |
+| Chimpoto (Mpoto) | Mpoto | 2020 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [mpa](https://ebible.org/Scriptures/details.php?id=mpa) |
+| Malagano ga Ambi (Mwera) | Mwera | 2020 | Pioneer Bible Translators and The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [mwe](https://ebible.org/Scriptures/details.php?id=mwe) |
+| खेरलो वचन (Nahali) | Nahali | 2020 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [nlx](https://ebible.org/Scriptures/details.php?id=nlx) |
+| Ndwewe Bible Version | Ndwewe | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [nww](https://ebible.org/Scriptures/details.php?id=nww) |
+| Lipatanu Lya Syayi Kwa Wantu Woseri (Pogolo) | Pogolo | 2014 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [poy](https://ebible.org/Scriptures/details.php?id=poy) |
+| Soli New Testament | Soli | 2018 | The Word for the World International | **CC BY 4.0**: credit (see below) | [sby](https://ebible.org/Scriptures/details.php?id=sby) |
+| Etulo NT | Etulo | 2024 | Initiative for the Translation and Development of African Languages | **CC BY-SA 4.0**: credit + share-alike (see below) | [utr](https://ebible.org/Scriptures/details.php?id=utr) |
+| Ngoni Bible Version Translation Project | Ngoni | 2020 | The Word for the World International | **CC BY 4.0**: credit (see below) | [xnj](https://ebible.org/Scriptures/details.php?id=xnj) |
+| Lilangano lya Sambano (Yao) | Yao | 2018 | The Word for the World International | **CC BY 4.0**: credit (see below) | [yao](https://ebible.org/Scriptures/details.php?id=yao) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -150,6 +167,27 @@ Jeremiah 8:2); two stray slashes (Ekajuk, 1 Samuel 25:1 and 30:13); a verse rang
 [brackets] in the Wolio text are the publisher's and are of two kinds: the translators' added explanations or words, and
 marks round passages missing from old manuscripts (Matthew 6:13, Mark 16:9-20, John 5:4, John 7:53-8:11, Acts 8:37,
 15:34, 24:6-8 and 28:29, among others).
+
+The Bodo Parja, Dieri, Ndendeule, Halbi, Juray, Koya, Luyana, Matengo, Mpoto, Mwera, Nahali, Ndwewe, Pogolo, Soli, Etulo,
+Ngoni and Yao rows were added on 2026-12-29 (wave 2 of the same push), all New Testaments. Each licence was read that day
+on the version's eBible.org copyright page and in the copr.htm inside its USFM download: Dieri is public domain (printed
+1897); Bodo Parja, Juray, Soli, Ngoni and Yao state Creative Commons Attribution 4.0; the other eleven state Creative
+Commons Attribution Share-Alike 4.0. None calls itself a draft. Siyin Chin, next in the survey's order, was passed over
+because its page says its copyright applies only in Myanmar. Gata', Gowlan and Rana Tharu were imported and are held, not
+shown: their sources have verses that carry another verse's words. **CC BY 4.0 and CC BY-SA 4.0:** shared with credit
+(each with its copyright line as eBible.org gives it), changes stated, never gap-filled; the share-alike ones adapted
+only under the same licence; the licensors do not endorse these changes. Whatever footnotes, cross-references, section
+headings and book introductions a source has are left out; where a source numbers 3 John 15 and Revelation 12:18 apart,
+those words are shown with 3 John 14 and Revelation 13:1. Also left out: three church-day notes typed into verses (Dieri,
+Romans 10:8, John 16:23, 1 John 4:16); a doubled picture caption and a typed verse number (Ndendeule, Matthew 18:6, Mark
+15:12); a typed verse number and reference (Mwera, John 2:14, Luke 5:18); two typed numbers and a cross-reference
+(Pogolo, John 2:14, Mark 8:34, Revelation 22:21). Restored where the plain-text file loses them: the first sentence of
+Acts 8:1 (Juray), and the "[" opening John 8:1 and the end of Revelation 4:8 (Etulo). All are listed in
+docs/errata/ebible.md. The [brackets] in the Luyana and Etulo texts are the publisher's, round passages missing from some
+old manuscripts; Etulo's quotations are marked << >> and < >, as the source types them; the (parentheses) in several of
+these texts are the source's own. So are the explanations of words inside some Pogolo verses (what a name or title is in
+Greek or Hebrew, as at Mark 8:30 and 16:2). The year of the Dieri New Testament is from the title page given in the front
+matter of its USFM download: "Gedruckt für die „ev. Luth. Immanuel-Synode in Australien“ von G. Unricht, Tanunda. 1897."
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

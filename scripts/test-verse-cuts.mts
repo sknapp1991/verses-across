@@ -75,6 +75,8 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
     ["deu", 27, 15, "“Tte kwẹ ode mando!”"],
     ["deu", 27, 26, "“Tte kwẹ ode mando!”"],
   ],
+  // Wave 2: the poetry inside Revelation 4:8.
+  "utr-itdal": [["rev", 4, 8, "ɛ nghataa gyegwu ba.>>"]],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
   // so a switch back to it fails here.
   bsb: [
@@ -130,9 +132,14 @@ const LEAKS: Record<string, RegExp> = {
   "yer-list": /\*/,
   "ena-pbt": /\*/,
   "wlo-wbt": /35:22-29/,
+  // Wave 2: church-day notes (Dieri), a picture caption and typed numbers and references.
+  "dif-reuther": /\([^()]*ditjini\.\)|Dakani jaura G/,
+  "dne-twftw": /jpgcol|^14 Pilatu/,
+  "mwe-pbt": /^v 14 | 5:18$/,
+  "poy-pbt": /zawu\. 14|Luka 14\.27|^7 Manemu/,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
-for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw".split(" "))
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw".split(" "))
   LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];

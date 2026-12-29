@@ -1,0 +1,8 @@
+{
+  "$comment": "Maps dif-reuther verse slots onto the canonical \"eng\" grid used by kjv. verses the source divides differently at the end of 3 John and Revelation 12 go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

@@ -69,6 +69,38 @@ const FIXES: Record<string, [string, string, string][]> = {
     ["1SA 30:13", "/ ", ""],
   ],
   "bsp-pbt": [["MAT 21:41", " ***", ""]],
+  // Underserved languages, wave 2.
+  // Juray: the publisher's USFM puts the first sentence of Acts 8:1 (Saul's consent) before the verse number, where the
+  // VPL loses it.
+  "juy-twftw": [["ACT 8:1", "ତିଆଡିଡ୍‌", "ତିପାନନ୍‌ ଆରନବ୍ବୁ ଆସନ୍‌ ସାଓଲନ୍‌ ନିୟ୍‌ ଅଡ଼େଏନ୍‌ । ତିଆଡିଡ୍‌"]],
+  // Etulo: the VPL loses the "[" that opens John 8:1-11 (its "]" at 8:11 stays).
+  "utr-itdal": [["JOH 8:1", "Ta iYesu", "[Ta iYesu"]],
+  // Dieri: three notes naming the church day a passage is read on, typed into the words. The USFM marks
+  // them as \lit, like its 166 others, which the VPL leaves out.
+  "dif-reuther": [
+    ["ROM 10:8", " (Dakani jaura Andreas ditjini.)", ""],
+    ["JOH 16:23", " (Ngantjani‐jaura Rogate ditjini.)", ""],
+    ["1JO 4:16", " (Dakani jaura G. D. 1 Trinitatis.)", ""],
+  ],
+  // Picture captions, verse numbers and cross-references typed into the words.
+  "dne-twftw": [
+    ["MAT 18:6", " Millstonejpgcol Bhando bhabhele bhiyagha kwa lwalwa 18:6 Millstone. jpgcol Bhando bhabhele bhiyagha kwa lwalwa", ""],
+    ["MAR 15:12", "14 Pilatu", "Pilatu"],
+  ],
+  "mwe-pbt": [
+    ["JOH 2:14", "v 14 Bhai", "Bhai"],
+    ["LUK 5:18", " 5:18", ""],
+  ],
+  "poy-pbt": [
+    ["JOH 2:14", " 14", ""],
+    ["MAR 8:34", " Luka 14.27.", ""],
+    ["REV 22:21", "7 Manemu", "Manemu"],
+  ],
+  "goj-twftw": [
+    ["HEB 2:7", " भजन 8.6", ""],
+    ["HEB 12:27", " हाग्गै 2.6", ""],
+    ["JOH 18:37", " 1 यूह. 4:6", ""],
+  ],
   "tgl-ulb": [
     ["2CH 3:16", " *", ""], // a stray asterisk
     // Headings of the five books of Psalms that the source types into the verse beside them.
