@@ -88,10 +88,20 @@ export const en = {
   "menu.shortcuts": "Shortcuts",
   "menu.goTo": "Go to",
   "menu.level": "level {n}",
-  "menu.new": "{n} new",
+  "menu.new.one": "{n} new",
+  "menu.new.other": "{n} new",
   "menu.groupCode": "Have a group code?",
   // The list's heading (my-scriptures.tsx ShowingLine)
   "side.shown": "Scriptures shown: ",
+  // Listen (audio-player.tsx: the top bar's and the chapter's buttons)
+  "listen.open": "Listen: open the read-aloud player",
+  "listen.hide": "Listen: hide the player",
+  "listen.openTitle": "Listen (choose versions, voices and speed, then press play)",
+  "listen.hideTitle": "Hide the player",
+  "listen.short": "Listen",
+  "listen.stop": "Stop listening",
+  "listen.chapter": "Listen to this chapter",
+  "listen.chapterTitle": "Listen (read aloud)",
 } as const satisfies Record<string, string>;
 
 export const es: Partial<Record<keyof typeof en, string>> = {
@@ -108,7 +118,7 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "bar.myStudy": "Mi estudio",
   "bar.myStudyTitle": "Mi estudio: favoritos, notas, resaltados",
   "bar.articles": "Artículos",
-  "bar.articlesTitle": "Artículos: ensayos entre las tradiciones, hasta en tres niveles",
+  "bar.articlesTitle": "Artículos: ensayos sobre las distintas tradiciones, hasta en tres niveles",
   "bar.groupPlans": "Progreso, planes, metas y lectura en grupo",
   "bar.guided": "Lectura guiada",
   "bar.guidedTitle": "Lectura guiada: planes, rutas de estudio, temas y metas diarias",
@@ -183,8 +193,18 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "menu.shortcuts": "Accesos directos",
   "menu.goTo": "Ir a",
   "menu.level": "nivel {n}",
-  "menu.new": "{n} nuevos",
+  "menu.new.one": "{n} nuevo",
+  "menu.new.other": "{n} nuevos",
   "menu.groupCode": "¿Tienes un código de grupo?",
   // The list's heading (my-scriptures.tsx ShowingLine)
   "side.shown": "Escrituras que se muestran: ",
+  // Listen (audio-player.tsx: the top bar's and the chapter's buttons)
+  "listen.open": "Escuchar: abrir el reproductor de lectura en voz alta",
+  "listen.hide": "Escuchar: ocultar el reproductor",
+  "listen.openTitle": "Escuchar (elige versiones, voces y velocidad, y luego dale a reproducir)",
+  "listen.hideTitle": "Ocultar el reproductor",
+  "listen.short": "Escuchar",
+  "listen.stop": "Dejar de escuchar",
+  "listen.chapter": "Escuchar este capítulo",
+  "listen.chapterTitle": "Escuchar (lectura en voz alta)",
 };

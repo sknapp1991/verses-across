@@ -37,6 +37,7 @@ import { AUTHENTICITY_LABEL, workAuthenticity } from "@/lib/authenticity";
 import { bookByline, editionNames } from "@/lib/book-match";
 import { BookMatches } from "./book-matches";
 import { useBookLabel, useT } from "@/i18n/use-t";
+import { plural } from "@/i18n";
 
 /** Who wrote (or translated) each work, for the finder: "dante" finds the Divine Comedy, "alcott" Little Women. */
 const AUTHORS = new Map<string, { names: string[]; text: string }>();
@@ -590,7 +591,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               <label className="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted hover:bg-raised">
                 <input type="checkbox" checked={bothSides} onChange={(e) => setBothSides(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
                 {t("side.include", { side: SITE_NAMES[other] })}
-                {elsewhere > 0 && <span className="text-faint">{t(elsewhere === 1 ? "side.matchThere.one" : "side.matchThere.other", { n: elsewhere })}</span>}
+                {elsewhere > 0 && <span className="text-faint">{plural(t, "side.matchThere", elsewhere)}</span>}
               </label>
             </li>
           </ul>
@@ -1029,7 +1030,7 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
             )}
             {/* something new in a group's chat (the dot the top bar's Groups button had) */}
             {id === "group" && unread > 0 && (
-              <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink" aria-label={t("menu.new", { n: unread })}>
+              <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink" aria-label={plural(t, "menu.new", unread)}>
                 {unread > 9 ? "9+" : unread}
               </span>
             )}

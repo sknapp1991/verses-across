@@ -1719,7 +1719,7 @@ html[data-resume] .root-static {
 html[data-root-js] .root-links {
   visibility: hidden;
 }
-/* A non-English interface (i18n/ui-lang-flag.ts, a preview only for now): the page waits, hidden, until the app has put
+/* A non-English interface (i18n/ui-lang-flag.ts, chosen in Settings): the page waits, hidden, until the app has put
    its words in (i18n/use-t.tsx UiLangSync), so the server's English never flashes first; the pre-paint script lets it
    show after 2.5 s whatever happens. Never set for English. */
 html[data-ui-wait] body {

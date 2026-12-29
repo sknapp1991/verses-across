@@ -40,7 +40,7 @@ import { readToday, useGroups, useLastGroupView, type MyGroup } from "@/lib/grou
 import { useMode } from "@/lib/mode";
 import { ModeSwitch, SimpleHeadsUp, TodayCard } from "./today-card";
 import { useBookLabel, useT } from "@/i18n/use-t";
-import type { MsgKey } from "@/i18n";
+import { plural, type MsgKey } from "@/i18n";
 import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { openGroupChat, openJoinWithCode } from "./groups-section";
 import { useGroupsUnread } from "@/lib/group-unread";
@@ -116,7 +116,7 @@ function GroupsTile() {
               <span className="min-w-0 truncate">{g.name}</span>
               <span className="shrink-0">· {t("home.chat")} →</span>
               {(unread[g.code] ?? 0) > 0 && (
-                <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink">{t("menu.new", { n: unread[g.code] ?? 0 })}</span>
+                <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink">{plural(t, "menu.new", unread[g.code] ?? 0)}</span>
               )}
             </button>
           </li>
@@ -162,7 +162,7 @@ function GroupRow({ g }: { g: MyGroup }) {
     <li>
       <button type="button" onClick={() => openGroupChat(g.code)} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 text-left hover:bg-raised">
         <span className="min-w-0 flex-1 truncate font-medium text-ink">{g.name}</span>
-        <span className="shrink-0 text-sm text-accent">{n > 0 ? t("home.readToday", { n }) : t("home.openGroup")}</span>
+        <span className="shrink-0 text-sm text-accent">{n > 0 ? plural(t, "home.readToday", n) : t("home.openGroup")}</span>
       </button>
     </li>
   );

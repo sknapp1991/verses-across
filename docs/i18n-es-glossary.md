@@ -1,7 +1,8 @@
 # Spanish interface: glossary and style (Dec 28, 2026)
 
-The Spanish interface (`src/i18n/strings/*.ts`, the `es` tables) is a preview, shipped dark: only a device that opens
-any page with `?ui=es` sees it (`?ui=en` turns it off). This page keeps the words consistent. Scripture text is never
+The Spanish interface (`src/i18n/strings/*.ts`, the `es` tables) is on for everyone since Dec 28 (it shipped dark
+first): Settings > Reading > "Interface language", English by default; `?ui=es` / `?ui=en` choose from a link. This page
+keeps the words consistent. Scripture text is never
 touched: each version keeps its own language.
 
 ## Tone
@@ -15,14 +16,15 @@ touched: each version keeps its own language.
 - Numbers and placeholders stay as written: `{n}`, `{name}`. Plurals use the same one/other split as English
   (`key.one`, `key.other`).
 
-## Bible book names (Reina-Valera 1909)
+## Bible book names (modern Spanish, mostly as in the Reina-Valera)
 
 Chrome only (menu, titles, "Ir a Juan 3:16"): `src/i18n/books-es.ts`. Génesis, Éxodo, Levítico, Números, Deuteronomio,
 Josué, Jueces, Rut, 1-2 Samuel, 1-2 Reyes, 1-2 Crónicas, Esdras, Nehemías, Ester, Job, Salmos (chapter: "Salmo 23"),
 Proverbios, Eclesiastés, Cantares, Isaías, Jeremías, Lamentaciones, Ezequiel, Daniel, Oseas, Joel, Amós, Abdías, Jonás,
 Miqueas, Nahúm, Habacuc, Sofonías, Hageo, Zacarías, Malaquías; Mateo, Marcos, Lucas, Juan, Hechos, Romanos,
 1-2 Corintios, Gálatas, Efesios, Filipenses, Colosenses, 1-2 Tesalonicenses, 1-2 Timoteo, Tito, Filemón, Hebreos,
-Santiago, 1-2 Pedro, 1-3 Juan, Judas, Apocalipsis. The Deuterocanon (not in the RVR 1909) takes the usual Spanish
+Santiago, 1-2 Pedro, 1-3 Juan, Judas, Apocalipsis. Where the 1909 printing spells a name the older way (Ruth, Esther, Haggeo, Nahum), the modern form is used, as later
+Reina-Valera revisions do. The Deuterocanon (not in the RVR 1909) takes the usual Spanish
 Catholic names: Tobías, Judit, Sabiduría, Eclesiástico, Baruc, 1-2 Macabeos. Antiguo Testamento, Nuevo Testamento.
 Other works keep their catalog (English) names for now.
 
@@ -87,6 +89,9 @@ Other works keep their catalog (English) names for now.
 | Offline | Sin conexión | |
 | Download | Descargar, descarga | |
 | Install (the app) | Instalar | |
+| Add | Agregar | not "añadir" (Latin American usage) |
+| Off (a switch, a setting) | Desactivado | not "apagado" |
+| Across (the traditions, the books) | en todas las tradiciones, en distintos libros | not a word-for-word "entre"; say it naturally per sentence |
 | Notification | Notificación | |
 | Verse of the day | Versículo del día | |
 | Coming soon | Muy pronto | |
@@ -104,7 +109,10 @@ Other works keep their catalog (English) names for now.
 
 Extracted (both tables): the top bar, the menu and library list, the reader's toolbar and quick controls
 (controls.tsx), the verse menu, the version picker, Settings, the front door, Home's main cards, search, the phone's
-bottom tabs and More sheet, panel headers, the most common empty states and toasts. aria-labels and titles too.
+bottom tabs and More sheet, panel headers, the Listen buttons, the original-word numbers (Strong's) switch and its
+hints, the AI gap-fill note and offer (the note's own text stays English), the most common empty states and toasts.
+aria-labels and titles too. The front door's "Read the Bible" still opens John 1 in English (the WEB), and its Spanish
+line says so.
 
 Not extracted (stay English): articles and their reader, About / info / help pages, the Study lab and its views, the
 catalog's texts (tradition and shelf names other than the Bible's, "about" notes), doorway pages, study paths,

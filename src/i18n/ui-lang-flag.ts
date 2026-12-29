@@ -2,12 +2,12 @@
  * The interface language (Dec 28, docs/multilingual-plan.md section 5): which language the app's menus, buttons and
  * labels are in. Scripture text is never translated by this; each version keeps its own language.
  *
- * Shipped DARK: nobody sees a change until they opt in.
- *  - UI_LANG_DEFAULT_ON = false: Settings doesn't offer "Interface language", and everyone gets English.
- *  - ?ui=es on any page turns the preview on for this device (localStorage UI_PREVIEW_KEY) and picks Español;
- *    ?ui=en turns the preview off again (English, and the switch hidden). ui= then leaves the address.
- *  - With the preview on (or the default on, later), Settings > Reading shows "Interface language" (English / Español),
- *    saved as settings.uiLang (per device, not synced).
+ * On for everyone since Dec 28 (it shipped dark first; Fable GO, the owner's yes for it to go public):
+ *  - UI_LANG_DEFAULT_ON = true: Settings > Reading offers "Interface language" (English / Español), saved as
+ *    settings.uiLang (per device, not synced). English stays the default: nobody gets Spanish without choosing it.
+ *  - ?ui=es on any page picks Español on this device, ?ui=en English (both saved, so they stick); ui= then leaves the
+ *    address. (While the flag was off, ?ui=es also turned on a per-device preview, UI_PREVIEW_KEY; setting the flag back
+ *    to false brings that back as it was.)
  * No URL changes (no /es/ paths yet) and nothing for search engines: the server always renders English.
  *
  * No React and no DOM of its own, so scripts/test-ui-lang.mts checks the rule, and the pre-paint script (theme-script.ts)
@@ -15,7 +15,7 @@
  */
 
 /** THE switch: true offers the interface language to everyone (each reader still picks it in Settings). */
-export const UI_LANG_DEFAULT_ON = false;
+export const UI_LANG_DEFAULT_ON = true;
 /** This device's preview flag (localStorage "1"). */
 export const UI_PREVIEW_KEY = "va-ui-preview";
 
@@ -64,6 +64,15 @@ export function uiPreviewStored(): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * What a ?ui= does on this device: es turns the preview on and saves Español; en turns the preview off and saves
+ * English (so, with the flag on for everyone, ?ui=en sticks on the next visit too). `save` is null when the saved
+ * setting already says so (nothing written: a first visit with ?ui=en saves no settings at all).
+ */
+export function uiParamStep(asked: UiLang, saved: UiLang): { preview: boolean; save: UiLang | null } {
+  return { preview: asked === "es", save: saved === asked ? null : asked };
 }
 
 /** A query string without ui= (the rest kept, in order); "" when nothing is left. */

@@ -33,7 +33,7 @@ import { pickWord, WordStudy } from "./word-study";
 import { LevelLegend, useLevelMarks } from "./reading-levels";
 import { RedLetterCtx, useRedLetter, VerseWords } from "./red-letter";
 import { numberTap, numsShownNow, setStrongsNums, StrongsCtx, StrongsHover, StrongsNote, useNumsParam, useStrongsMarks, useStrongsOn } from "./strongs-numbers";
-import { NUMS_NAME, numsButtonFor, numsButtonLabel } from "@/lib/strongs-marks";
+import { numsButtonFor, numsButtonLabel, numsName } from "@/lib/strongs-marks";
 import { DiffMark } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
 import { ChapterReflection } from "./chapter-reflection";
@@ -67,8 +67,8 @@ import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
 import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood, useMoodKeep } from "./book-mood";
-import { useT } from "@/i18n/use-t";
-import type { MsgKey } from "@/i18n";
+import { useT, useUiLang } from "@/i18n/use-t";
+import { languageLabel, type MsgKey } from "@/i18n";
 /** useLayoutEffect in the browser, useEffect on the server (no warning there). */
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -1216,15 +1216,16 @@ function VersionPlay({ id, verse, label }: { id: string; verse?: string; label: 
  */
 function NumsButton() {
   const on = useStrongsOn(); // (this visit's ?nums= or the saved setting: what is on screen)
+  const t = useT();
   if (SITE_SIDE === "library") return null;
-  const tip = numsButtonLabel(on);
+  const tip = numsButtonLabel(on, t);
   return (
     <button
       type="button"
       data-no-swipe
       data-nums-button
       aria-pressed={on}
-      aria-label={NUMS_NAME}
+      aria-label={numsName(t)}
       title={tip}
       onClick={(e) => {
         e.stopPropagation();
@@ -1587,6 +1588,8 @@ function useSameMarks(fresh: Map<string, Marks>): Map<string, Marks> {
 }
 
 function ColumnError({ col, inline = false }: { col: Col; inline?: boolean }) {
+  const t = useT();
+  const ui = useUiLang();
   if (col.entry.status !== "error") return null;
   // Not an error: this version simply doesn't contain the book (e.g. Tobit in a Protestant Bible).
   if (/not available in this version/i.test(col.entry.message)) {
@@ -1595,12 +1598,12 @@ function ColumnError({ col, inline = false }: { col: Col; inline?: boolean }) {
     const planned = gap ? undefined : gapFillPlanned(col.version.id, col.book);
     return (
       <span className={`${inline ? "" : "mt-1 block"} text-xs font-normal normal-case tracking-normal text-faint`}>
-        This version doesn{"’"}t include this book
+        {t("gap.notIncluded")}
         {gap?.fillsGap && (
           <>
             {" "}
             <button type="button" onClick={() => setGapFill(col.version.id, true)} className="min-h-8 font-semibold text-accent underline underline-offset-2">
-              {gap.fillsGap.offer}
+              {ui === "en" ? gap.fillsGap.offer : t("gap.offer", { lang: languageLabel(ui, gap.language, getLanguage(gap.language).name) })}
             </button>
           </>
         )}
@@ -1624,13 +1627,14 @@ function ColumnError({ col, inline = false }: { col: Col; inline?: boolean }) {
  * version's own text, saying it is not part of that version (roadmap row AX). "Hide" goes back to the version's text.
  */
 function GapNote({ col, inline = false }: { col: Col; inline?: boolean }) {
+  const t = useT();
   if (col.entry.status !== "ok" || !col.entry.gap) return null;
   const gap = getVersion(col.entry.gap);
   return (
     <span className={`${inline ? "" : "mt-1 block"} text-xs font-normal normal-case tracking-normal text-muted`} role="note">
-      <strong className="font-semibold">Not part of the {col.version.name}.</strong> {gap?.fillsGap?.note ?? gap?.name}{" "}
+      <strong className="font-semibold">{t("gap.notPart", { name: col.version.name })}</strong> {gap?.fillsGap?.note ?? gap?.name}{" "}
       <button type="button" onClick={() => setGapFill(col.version.id, false)} className="min-h-8 underline underline-offset-2">
-        Hide
+        {t("gap.hide")}
       </button>
     </span>
   );

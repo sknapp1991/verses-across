@@ -6,6 +6,7 @@ import { formatStamp, itemId, studyAgain, timesStudied, toggle, undoStudyAgain, 
 import { toast } from "@/lib/ui-store";
 import { CheckIcon, RepeatIcon } from "./icons";
 import { useT } from "@/i18n/use-t";
+import { plural } from "@/i18n";
 
 export function StudiedBox({ bookRef, title }: { bookRef: BookRef; title: string }) {
   // From the hook's snapshot (empty while the server-rendered page is taken over), so it hydrates cleanly.
@@ -65,7 +66,7 @@ export function StudiedBox({ bookRef, title }: { bookRef: BookRef; title: string
               type="button"
               onClick={() => {
                 const n = undoStudyAgain(bookRef);
-                toast(t(n === 1 ? "studied.tookBack.one" : "studied.tookBack.other", { title, n }));
+                toast(plural(t, "studied.tookBack", n, { title }));
               }}
               title={t("studied.undoTitle")}
               className="flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-line px-4 text-sm text-muted hover:border-faint hover:text-ink"

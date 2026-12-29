@@ -36,7 +36,7 @@ const TARGETS: Record<HighlightTarget, string[]> = {
   menu: MENU,
   home: ['header[data-top-bar] a[data-hk="home"]', 'header[data-top-bar] a[aria-label="Home"]', 'header[data-top-bar] a[aria-label$=" home"]'],
   search: ['header[data-top-bar] [data-hk="search"]', 'header[data-top-bar] [aria-label="Search the text"]'],
-  listen: ['header[data-top-bar] [aria-label^="Listen:"]'],
+  listen: ['header[data-top-bar] [data-hk="listen"]', 'header[data-top-bar] [aria-label^="Listen:"]'],
   ask: ["header[data-top-bar] [data-helper-button]"],
   "my-study": ['header[data-top-bar] [data-hk="my-study"]', 'header[data-top-bar] [aria-label="My Study"]', ...MENU],
   plans: ['header[data-top-bar] [data-hk="plans"]', 'header[data-top-bar] [aria-label="Guided reading"]', ...MENU],

@@ -8,7 +8,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { anyTagged, derivNums, numKind, numLabel, numsAsked, numsButtonFor, numsButtonLabel, numsShown, numsStep, NUMS_NAME, taggedPhrase, visitFromStore, withoutNums, numsSpoken, padNum, renderings, shortGloss, unpadNum, uniqNums, verseMarks, versePieces, type Piece } from "../src/lib/strongs-marks";
+import { anyTagged, derivNums, numKind, numLabel, numsAsked, numsButtonFor, numsButtonLabel, numsName, numsShown, numsStep, NUMS_NAME, taggedPhrase, visitFromStore, withoutNums, numsSpoken, padNum, renderings, shortGloss, unpadNum, uniqNums, verseMarks, versePieces, type Piece } from "../src/lib/strongs-marks";
 import { APPROX, derivText, kjvRenderings, nextSlice, TAGGED, tapPad, type LexEntry, type Tag } from "../src/lib/strongs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -223,9 +223,10 @@ const ctl = read("src/components/controls.tsx");
   const btn = rd.slice(rd.indexOf("function NumsButton"), rd.indexOf("function VersionLabel"));
   ok(/\{bible && numsButtonFor\(c\.version\.id\) && <NumsButton \/>\}/.test(rd), "the header shows \"#\" only for tagged versions, in a Bible");
   ok(/role="columnheader"[\s\S]{0,1500}<NumsButton \/>/.test(rd), "the \"#\" sits in the column header");
-  ok(/aria-pressed=\{on\}/.test(btn) && /aria-label=\{NUMS_NAME\}/.test(btn) && /title=\{tip\}/.test(btn), "\"#\": aria-pressed with one stable name, a hover tip that flips");
+  ok(/aria-pressed=\{on\}/.test(btn) && /aria-label=\{numsName\(t\)\}/.test(btn) && /title=\{tip\}/.test(btn), "\"#\": aria-pressed with one stable name, a hover tip that flips");
   eq(NUMS_NAME, "Original-word numbers", "one name everywhere");
-  ok((sn.match(/label=\{NUMS_NAME\}/g) ?? []).length === 2 && !/label="[^"]*KJV\+/.test(sn), "both switches use the one name, no (KJV+)");
+  eq(numsName(), NUMS_NAME, "the interface's English name is NUMS_NAME (i18n nums.name)");
+  ok((sn.match(/label=\{numsName\(t\)\}/g) ?? []).length === 2 && !/label="[^"]*KJV\+/.test(sn), "both switches use the one name, no (KJV+)");
   ok(/className=\{`adv-only /.test(btn), "\"#\": Advanced only, hidden by CSS before the first paint");
   ok(/h-6 w-6/.test(btn) && /after:-inset-y-2\.5/.test(btn) && /after:left-0 /.test(btn) && /after:-right-5/.test(btn) && /ml-2/.test(btn), "\"#\": 24 px to see, 44×44 to tap (24+10+10 high, 24+20 wide), never over the ▶ before it");
   ok(/after:-inset-2 /.test(rd.slice(rd.indexOf("function VersionPlay"), rd.indexOf("function NumsButton"))), "▶'s own area ends 8 px out, inside the \"#\"'s ml-2 gap");

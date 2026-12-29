@@ -1,6 +1,8 @@
 /**
- * Bible book names for the Spanish interface, as the Reina-Valera 1909 names them (docs/i18n-es-glossary.md), keyed by
- * the catalog's book ids. The Deuterocanon follows the usual Spanish Catholic names (the RVR 1909 has no such books).
+ * Bible book names for the Spanish interface: modern Spanish names, mostly as in the Reina-Valera (docs/i18n-es-glossary.md),
+ * keyed by the catalog's book ids. Where the 1909 printing spells a name the older way (Ruth, Esther, Haggeo, Nahum) the
+ * modern form is used (Rut, Ester, Hageo, Nahúm), as later Reina-Valera revisions do. The Deuterocanon follows the usual
+ * Spanish Catholic names (the RVR 1909 has no such books).
  * Chrome only (menu, titles): the text of a Spanish version keeps its own headings.
  */
 const BOOKS: Record<string, string> = {
@@ -93,6 +95,26 @@ export const bookNameEs = (id: string, fallback: string): string => BOOKS[id] ??
 export const chapterNameEs = (id: string): string | undefined => (id === "psa" ? "Salmo" : undefined);
 /** Every book id with a Spanish name (tests). */
 export const BOOK_IDS_ES = Object.keys(BOOKS);
+
+/** Language names in Spanish (lowercase, as Spanish writes them): [the language, a Bible in it ("la Biblia francesa")]. */
+const LANGS: Record<string, [string, string]> = {
+  en: ["inglés", "inglesa"],
+  es: ["español", "española"],
+  fr: ["francés", "francesa"],
+  it: ["italiano", "italiana"],
+  pt: ["portugués", "portuguesa"],
+  de: ["alemán", "alemana"],
+  ru: ["ruso", "rusa"],
+  fi: ["finés", "finesa"],
+  la: ["latín", "latina"],
+  el: ["griego", "griega"],
+  he: ["hebreo", "hebrea"],
+  ar: ["árabe", "árabe"],
+};
+/** A language's Spanish name ("francés"), or `fallback`. */
+export const languageNameEs = (code: string, fallback: string): string => LANGS[code]?.[0] ?? fallback;
+/** A Bible's language as a Spanish adjective ("francesa"), or `fallback`. */
+export const bibleLanguageEs = (code: string, fallback: string): string => LANGS[code]?.[1] ?? fallback;
 
 const SECTIONS: Record<string, string> = {
   ot: "Antiguo Testamento",

@@ -35,7 +35,7 @@ export const STORAGE_KEY = "gs:settings:v1";
  * - marks book mood, html[data-mood="on"] (book-mood-flag.ts: the Settings switch, the default and this device's ?mood=1
  *   preview), so a chapter's painting has its room from the first paint and a #verse link lands on its verse. Its own
  *   step, after the rest: a failure above (or unreadable settings) can't stop it.
- * - the interface language (i18n/ui-lang-flag.ts uiLangInitJs, Dec 28; shipped dark): applies a ?ui=es / ?ui=en preview
+ * - the interface language (i18n/ui-lang-flag.ts uiLangInitJs, Dec 28; English unless the reader chose Español): applies a ?ui=es / ?ui=en
  *   and, for a non-English interface only, sets <html lang> and data-ui and hides the page until the app's words are in.
  *   English (everyone who hasn't opted in) changes nothing. Its own step too.
  */

@@ -3,6 +3,7 @@
  * it is written, and the little summaries the word card shows. No DOM, no fetching: scripts/test-strongs-marks.mts.
  */
 import { spans, TAGGED, type Tag } from "./strongs";
+import { t as tEn, type Translate } from "@/i18n";
 
 /** A number after a word: `at` = the character offset just after the word, `word` = the word as printed. */
 export type Mark = { at: number; nums: string[]; word: string };
@@ -152,25 +153,29 @@ export const anyTagged = (versions: string[]) => versions.some((v) => TAGGED.has
 
 /** The one name of the switch everywhere ("#" in a header, the Aa panel, Settings); aria-pressed says on or off. */
 export const NUMS_NAME = "Original-word numbers";
+/** NUMS_NAME in the interface language (i18n: nums.name; English is NUMS_NAME). */
+export const numsName = (t: Translate = tEn) => t("nums.name");
 /** The "#" switch's hover tip, for the state it is in now (its accessible name stays NUMS_NAME). */
-export const numsButtonLabel = (on: boolean) => (on ? "Hide original-word numbers" : "Show original-word numbers");
+export const numsButtonLabel = (on: boolean, t: Translate = tEn) => t(on ? "nums.hide" : "nums.show");
 
-/** "a", "a and b", "a, b and c". */
-const andList = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs.join(""));
+/** "a", "a and b", "a, b and c" (the "and" in the interface language). */
+const andList = (xs: string[], t: Translate = tEn) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")}${t("nums.and")}${xs[xs.length - 1]}` : xs.join(""));
 
 /**
  * The tagged Bibles in words, from lib/strongs.ts TAGGED (so the hints never fall behind it): English ones by name,
  * other languages' Bibles by language, the Greek and Hebrew originals last. "the KJV, WEB, ASV, BBE, French, Spanish
  * and German Bibles and the Greek and Hebrew".
  */
-export function taggedPhrase(list: { abbr: string; lang: string; langName: string }[]): string {
+export function taggedPhrase(list: { abbr: string; lang: string; langName: string; origName?: string }[], t: Translate = tEn): string {
+  // (`langName`: the name for a Bible in that language, `origName` for the Greek and Hebrew themselves: in English both
+  // are the language's name; another interface language can need two forms, "la Biblia francesa", "en griego")
   const en = list.filter((v) => v.lang === "en").map((v) => v.abbr);
   const other = [...new Set(list.filter((v) => v.lang !== "en" && v.lang !== "el" && v.lang !== "he").map((v) => v.langName))];
-  const orig = [...new Set(list.filter((v) => v.lang === "el" || v.lang === "he").map((v) => v.langName))];
-  const bibles = andList([...en, ...other]);
-  const head = bibles ? `the ${bibles} Bible${en.length + other.length > 1 ? "s" : ""}` : "";
-  const tail = orig.length ? `the ${andList(orig)}` : "";
-  return head && tail ? `${head} and ${tail}` : head || tail;
+  const orig = [...new Set(list.filter((v) => v.lang === "el" || v.lang === "he").map((v) => v.origName ?? v.langName))];
+  const bibles = andList([...en, ...other], t);
+  const head = bibles ? t(en.length + other.length > 1 ? "nums.bibles.other" : "nums.bibles.one", { list: bibles }) : "";
+  const tail = orig.length ? t("nums.orig", { list: andList(orig, t) }) : "";
+  return head && tail ? t("nums.both", { head, tail }) : head || tail;
 }
 
 /**

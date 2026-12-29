@@ -1,8 +1,11 @@
 /**
- * The interface language switch, shipped dark (Dec 28; src/i18n/ui-lang-flag.ts, use-t.tsx, settings.ts uiLang).
+ * The interface language switch (Dec 28; src/i18n/ui-lang-flag.ts, use-t.tsx, settings.ts uiLang): on for everyone,
+ * English the default.
  *   npx tsx scripts/test-ui-lang.mts
  *
- *  - THE flag is off: nobody gets Spanish, and Settings doesn't offer the switch, unless this device opted in (?ui=es)
+ *  - THE flag is on: Settings offers the switch to everyone, English stays the default, nobody gets Spanish without
+ *    choosing it; ?ui=en sticks (saved) once the flag is on; with the flag off (as it shipped first) only a ?ui=es
+ *    preview device gets it
  *  - the rule (effectiveUiLang) and the pre-paint script's copy of it (run in a stand-in page) agree for every case of
  *    saved setting x stored preview x address; ?ui=es turns the preview on, ?ui=en off; for English the script touches
  *    nothing at all (no attribute, no hidden page), and blocked storage is English with no error
@@ -43,13 +46,28 @@ const F = await import("../src/i18n/ui-lang-flag");
 const { STORAGE_KEY, THEME_INIT_SCRIPT } = await import("../src/lib/theme-script");
 
 /* ---------- 1. the flag is off ---------- */
-check("THE flag: off (shipped dark)", F.UI_LANG_DEFAULT_ON, false);
-check("without the preview: the switch is not offered", F.uiLangAvailable(false), false);
-check("with this device's preview: offered", F.uiLangAvailable(true), true);
-check("a saved Español without the preview: English", F.effectiveUiLang("es", false, null), "en");
-check("a saved Español with the preview: Español", F.effectiveUiLang("es", true, null), "es");
-check("the flag on later: a saved Español shows for anyone", F.effectiveUiLang("es", false, null, true), "es");
-check("nothing saved, flag on later: still English", F.effectiveUiLang(undefined, false, null, true), "en");
+check("THE flag: on (the owner's yes, Dec 28)", F.UI_LANG_DEFAULT_ON, true);
+check("flag on: the switch is offered to everyone", F.uiLangAvailable(false), true);
+check("flag on: nothing saved is English (the default)", F.effectiveUiLang(undefined, false, null), "en");
+check("flag on: an older save without uiLang is English", F.effectiveUiLang(undefined, false, null), "en");
+check("flag on: a saved Español shows", F.effectiveUiLang("es", false, null), "es");
+check("flag on: junk is English", F.effectiveUiLang("klingon", false, null), "en");
+// the flag off (as it shipped first): only a preview device
+check("flag off: not offered without the preview", F.uiLangAvailable(false, false), false);
+check("flag off: offered with this device's preview", F.uiLangAvailable(true, false), true);
+check("flag off: a saved Español without the preview is English", F.effectiveUiLang("es", false, null, false), "en");
+check("flag off: a saved Español with the preview", F.effectiveUiLang("es", true, null, false), "es");
+// ?ui= saves the choice, so it sticks on the next visit (the flag on: the saved setting decides)
+check("?ui=es: preview on, Español saved", F.uiParamStep("es", "en"), { preview: true, save: "es" });
+check("?ui=en: preview off, English saved", F.uiParamStep("en", "es"), { preview: false, save: "en" });
+check("?ui=en with English saved: nothing written", F.uiParamStep("en", "en"), { preview: false, save: null });
+check("?ui=es with Español saved: nothing written", F.uiParamStep("es", "es"), { preview: true, save: null });
+{
+  const saved = F.uiParamStep("en", "es").save ?? "es";
+  check("flag on: ?ui=en sticks on the next visit (no ?ui=)", F.effectiveUiLang(saved, false, null, true), "en");
+  const saved2 = F.uiParamStep("es", "en").save ?? "en";
+  check("flag on: ?ui=es sticks on the next visit", F.effectiveUiLang(saved2, false, null, true), "es");
+}
 
 /* ---------- 2. ?ui= ---------- */
 check("?ui=es", F.uiAsked("?ui=es"), "es");
@@ -107,7 +125,7 @@ check("the pre-paint script carries the rule", THEME_INIT_SCRIPT.includes(F.uiLa
   } catch {
     threw = true;
   }
-  check("storage blocked: no error, English", [threw, attrs.lang ?? "en"], [false, "en"]);
+  check("storage blocked: no error, the saved Español (flag on)", [threw, attrs.lang ?? "en"], [false, F.UI_LANG_DEFAULT_ON ? "es" : "en"]);
   // ?ui=es works even when storage is blocked (for this page)
   const attrs2: Record<string, string> = {};
   new Function("s", "document", "localStorage", "location", "setTimeout", F.uiLangInitJs("s"))({}, { documentElement: { setAttribute: (k: string, v: string) => (attrs2[k] = v) } }, blocked, { search: "?ui=es" }, () => 0);
@@ -151,10 +169,11 @@ check("the pre-paint script carries the rule", THEME_INIT_SCRIPT.includes(F.uiLa
   const css = read("src/app/globals.css");
   check("globals.css: the page waits only under html[data-ui-wait]", /html\[data-ui-wait\] body \{\s*visibility: hidden;\s*\}/.test(css), true);
   const panel = read("src/components/settings-panel.tsx");
-  check("Settings: the switch only where it is available", /\{uiLangOffered && <InterfaceLanguage \/>\}/.test(panel) && /const uiLangOffered = useUiLangAvailable\(\);/.test(panel), true);
+  check("Settings: the switch where it is available (everyone, flag on)", /\{uiLangOffered && <InterfaceLanguage \/>\}/.test(panel) && /const uiLangOffered = useUiLangAvailable\(\);/.test(panel), true);
   check("Settings: each choice 44px, named in its own language", /role="radio"\s*lang=\{l\.id\}/.test(panel) && /h-11 min-w-11/.test(panel.slice(panel.indexOf("function InterfaceLanguage"))), true);
   const sync = read("src/i18n/use-t.tsx");
   check("UiLangSync: takes ui= out of the address with the rest kept", /replaceState\(window\.history\.state, "", `\$\{pathname\}\$\{withoutUi\(search\)\}\$\{hash\}`\)/.test(sync), true);
+  check("UiLangSync: ?ui= saved through uiParamStep (so ?ui=en sticks)", /const step = uiParamStep\(asked, getSettings\(\)\.uiLang\);/.test(sync) && /if \(step\.save\) updateSettings\(\{ uiLang: step\.save \}\);/.test(sync), true);
   check("UiLangSync: the page shows only once the reader's language is drawn", /if \(lang !== getUiLang\(\)\) return;/.test(sync) && /removeAttribute\("data-ui-wait"\)/.test(sync), true);
   for (const f of ["src/i18n/ui-lang-flag.ts", "src/i18n/use-t.tsx", "src/i18n/index.ts"]) {
     const src = read(f);

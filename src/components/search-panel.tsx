@@ -29,6 +29,7 @@ import { closeSearch, setUi, useSearchUi } from "./search-store";
 import { BookMatches } from "./book-matches";
 import { bookByline } from "@/lib/book-match";
 import { tNow, useBookLabel, useT } from "@/i18n/use-t";
+import { plural } from "@/i18n";
 export { openSearch, useSearchUi } from "./search-store";
 
 /* ---------- open/close + state that survives closing the panel: search-store.ts ---------- */
@@ -495,7 +496,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
             )}
             {state.exclude.length > 0 && (
               <button type="button" onClick={() => setUi({ exclude: [] })} className="mx-2 mb-2 text-xs text-accent hover:underline">
-                {tr(state.exclude.length === 1 ? "search.restore.one" : "search.restore.other", { n: state.exclude.length })}
+                {plural(tr, "search.restore", state.exclude.length)}
               </button>
             )}
             {total === 0 && (
@@ -568,7 +569,7 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
         {r.books.length ? (
           <>
             {tr("search.libIn")} <span className="font-semibold tabular-nums text-ink">{r.books.length.toLocaleString()}</span> {tr(r.books.length === 1 ? "search.book" : "search.books")} (
-            {tr(r.chapters === 1 ? "search.chapters.one" : "search.chapters.other", { n: r.chapters.toLocaleString() })})
+            {plural(tr, "search.chapters", r.chapters, { n: r.chapters.toLocaleString() })})
           </>
         ) : (
           tr("search.libNone")

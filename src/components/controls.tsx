@@ -48,7 +48,7 @@ import { openCustomColours } from "./custom-colours";
 import { ACCENT_SWATCH, MAIN_PALETTES, PALETTE_PREVIEW, paletteForcesDark, UI_ACCENTS, type UiAccent, type UiPalette } from "@/lib/palette";
 import { disableDailyPush } from "@/lib/push";
 import { tNow, useT } from "@/i18n/use-t";
-import type { MsgKey } from "@/i18n";
+import { plural, type MsgKey } from "@/i18n";
 
 /** An on/off switch (a sliding pill), used for the yes/no settings. */
 export function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (on: boolean) => void; label: React.ReactNode; hint?: React.ReactNode }) {
@@ -1819,7 +1819,7 @@ function FullVersionChooser() {
         return (
           <details className="px-2 text-xs text-faint">
             <summary className="cursor-pointer select-none py-1 hover:text-muted">
-              {t(soon.length === 1 ? "ctl.notYet.one" : "ctl.notYet.other", { n: soon.length })}
+              {plural(t, "ctl.notYet", soon.length)}
             </summary>
             <p className="pt-1 leading-relaxed">{soon.map((l) => l.name).join(" · ")}</p>
           </details>

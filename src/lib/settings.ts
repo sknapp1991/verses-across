@@ -241,8 +241,8 @@ export type Settings = {
   bibleCanon: Canon;
   /**
    * Interface language (Dec 28, i18n/ui-lang-flag.ts): the menus' and buttons' language, English (the default) or
-   * Español. Used only where the switch is available (this device's ?ui=es preview until the owner turns it on for
-   * everyone); scripture text is never affected. Per device (not synced). Read before the first paint too.
+   * Español, where the switch is available (everyone since Dec 28: i18n/ui-lang-flag.ts UI_LANG_DEFAULT_ON); scripture
+   * text is never affected. Per device (not synced). Read before the first paint too.
    */
   uiLang: UiLang;
 };

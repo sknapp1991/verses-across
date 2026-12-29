@@ -12,7 +12,7 @@
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { getSettings, updateSettings, useSettings } from "@/lib/settings";
 import { APPROX, lexicon, loadTags, nextSlice, TAGGED, tapPad, type Tag } from "@/lib/strongs";
-import { anyTagged, numKind, numLabel, numsAsked, numsStep, NUMS_NAME, shortGloss, taggedPhrase, withoutNums, type NumsStep, type Mark } from "@/lib/strongs-marks";
+import { anyTagged, numKind, numLabel, numsAsked, numsName, numsStep, shortGloss, taggedPhrase, withoutNums, type NumsStep, type Mark } from "@/lib/strongs-marks";
 import { getVersion } from "@/lib/catalog";
 import { getLanguage } from "@/lib/languages";
 import { useMode } from "@/lib/mode";
@@ -21,6 +21,8 @@ import { Switch } from "./controls";
 import { CloseIcon } from "./icons";
 import { openWordNums } from "./word-study";
 import { useReaderState } from "./use-reader-state";
+import { useT, useUiLang } from "@/i18n/use-t";
+import { bibleLanguageLabel, languageLabel, type Translate, type UiLang } from "@/i18n";
 
 type BookTags = Record<string, Tag[]>;
 export type StrongsMarks = { work: string; book: string; tags: Map<string, BookTags> };
@@ -357,20 +359,25 @@ export function StrongsHover() {
 /* ---------- the switch, and the note for machine-matched versions ---------- */
 
 /** The tagged Bibles in words, from TAGGED (lib/strongs-marks.ts taggedPhrase). */
-const taggedWords = () =>
+const taggedWords = (t: Translate, ui: UiLang) =>
   taggedPhrase(
     [...TAGGED].map((id) => {
       const v = getVersion(id);
-      return { abbr: v?.abbr ?? id, lang: v?.language ?? "", langName: getLanguage(v?.language ?? "").name };
+      const code = v?.language ?? "";
+      const name = getLanguage(code).name;
+      return { abbr: v?.abbr ?? id, lang: code, langName: bibleLanguageLabel(ui, code, name), origName: languageLabel(ui, code, name) };
     }),
+    t,
   );
-const numsHint = () => `A small Strong’s number after each word: tap it for the Hebrew or Greek word behind it. In ${taggedWords()}`;
+const numsHint = (t: Translate, ui: UiLang) => t("nums.hint", { list: taggedWords(t, ui) });
 
 /** "Original-word numbers": in Display options and Settings > Reading, beside "Words of Jesus in red" (both modes). */
 export function StrongsToggle() {
   const on = useStrongsOn();
+  const t = useT();
+  const ui = useUiLang();
   if (SITE_SIDE === "library") return null;
-  return <Switch checked={on} onChange={setStrongsNums} label={NUMS_NAME} hint={numsHint()} />;
+  return <Switch checked={on} onChange={setStrongsNums} label={numsName(t)} hint={numsHint(t, ui)} />;
 }
 
 /**
@@ -381,14 +388,16 @@ export function StrongsToggle() {
 export function StrongsTextRow() {
   const on = useStrongsOn();
   const { ref, versions } = useReaderState();
+  const t = useT();
+  const ui = useUiLang();
   if (SITE_SIDE === "library" || ref.work !== "bible") return null;
   const none = !anyTagged(versions);
   return (
     <Switch
       checked={on}
       onChange={setStrongsNums}
-      label={NUMS_NAME}
-      hint={none ? `None of the Bibles on screen has them. They show in ${taggedWords()}` : numsHint()}
+      label={numsName(t)}
+      hint={none ? t("nums.none", { list: taggedWords(t, ui) }) : numsHint(t, ui)}
     />
   );
 }

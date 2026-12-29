@@ -8,13 +8,13 @@
  * In a client component: `const t = useT();` then `t("bar.menu")` (i18n/use-t.tsx; it follows the reader's
  * Interface language). In a server component: `<T k="bar.menu" />` from use-t.tsx (the words switch once the page is
  * in the browser), or `t()` from here for English-only places (metadata, server-only pages).
- * Placeholders are {name}: t("menu.level", { n: 3 }). Plurals: two keys, picked at the call
- * (`t(n === 1 ? "x.one" : "x.other", { n })`); Spanish uses the same one/other split as English.
+ * Placeholders are {name}: t("menu.level", { n: 3 }). Plurals: two keys, "x.one" and "x.other", picked by
+ * `plural(t, "menu.new", n)` (English and Spanish both use one for 1 and other for everything else, 0 included).
  */
 import { en, type MsgKey } from "./en";
 import { es } from "./es";
 import type { UiLang } from "./ui-lang-flag";
-import { bookNameEs, chapterNameEs, sectionNameEs } from "./books-es";
+import { bibleLanguageEs, bookNameEs, chapterNameEs, languageNameEs, sectionNameEs } from "./books-es";
 
 export type { MsgKey } from "./en";
 export type { UiLang } from "./ui-lang-flag";
@@ -22,6 +22,15 @@ export type Vars = Record<string, string | number>;
 export type Translate = (key: MsgKey, vars?: Vars) => string;
 
 const TABLES: Record<UiLang, Partial<Record<MsgKey, string>>> = { en, es };
+
+/** A plural's base key: "menu.new" for the pair "menu.new.one" / "menu.new.other". */
+export type PluralBase = { [K in MsgKey]: K extends `${infer B}.one` ? (`${B}.other` extends MsgKey ? B : never) : never }[MsgKey];
+/** The plural form for a count: "one" for 1, "other" for the rest (the rule English and Spanish share). */
+export const pluralForm = (n: number): "one" | "other" => (n === 1 ? "one" : "other");
+/** A counted phrase in the right form: plural(t, "menu.new", 3) is "3 new"; `n` is passed as {n} with the other vars. */
+export function plural(tr: Translate, base: PluralBase, n: number, vars?: Vars): string {
+  return tr(`${base}.${pluralForm(n)}` as MsgKey, { n, ...vars });
+}
 
 /** {name} placeholders filled from `vars` (one missing stays as written, so it shows up in testing). */
 export function fill(s: string, vars?: Vars): string {
@@ -49,7 +58,7 @@ export function translator(lang: UiLang): Translate {
 }
 
 /**
- * A Bible book's name in the interface language (Reina-Valera 1909 names for Spanish: books-es.ts), for chrome only
+ * A Bible book's name in the interface language (for Spanish, modern names mostly as in the Reina-Valera: books-es.ts), for chrome only
  * (the menu, titles); any other work keeps its catalog name. `work`/`id` as in the catalog ("bible", "jhn").
  */
 export function bookLabel(lang: UiLang, work: string | undefined, id: string | undefined, name: string): string {
@@ -64,6 +73,15 @@ export function bookLabel(lang: UiLang, work: string | undefined, id: string | u
 export function bookItem<T extends { work?: string; id: string; name: string; chapterName?: string }>(lang: UiLang, item: T): T {
   if (lang !== "es" || item.work !== "bible") return item;
   return { ...item, name: bookNameEs(item.id, item.name), chapterName: chapterNameEs(item.id) ?? (item.chapterName ? bookNameEs(item.id, item.chapterName) : undefined) };
+}
+
+/** A language's name in the interface language (`name`: its English name, kept in English). */
+export function languageLabel(lang: UiLang, code: string, name: string): string {
+  return lang === "es" ? languageNameEs(code, name) : name;
+}
+/** A Bible's language as the interface language says it beside "Bible" (English: the name itself). */
+export function bibleLanguageLabel(lang: UiLang, code: string, name: string): string {
+  return lang === "es" ? bibleLanguageEs(code, name) : name;
 }
 
 /** A menu section's name (Old Testament...) in the interface language; others keep the catalog's. */

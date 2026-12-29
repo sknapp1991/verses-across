@@ -45,6 +45,7 @@ import { RAW_WORD } from "@/lib/search-text";
 import { audioUrl, getRecordings, hasChapter, timingUrl, useRecordings, type Recording } from "@/lib/recordings";
 import { adjacentChapters } from "@/lib/catalog";
 import { CloseIcon, GearIcon, HeadphonesIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon } from "./icons";
+import { useT } from "@/i18n/use-t";
 
 type Col = { version: Version; entry: ChapterEntry };
 
@@ -751,6 +752,7 @@ export function ListenTopButton() {
   const speech = useSpeech();
   const bar = useBarUi();
   const supported = useSpeechSupported();
+  const t = useT();
   if (!on || !supported) return null;
   const playing = speech.status === "playing";
   const showing = speech.open && !bar.tucked;
@@ -758,9 +760,10 @@ export function ListenTopButton() {
     <button
       type="button"
       onClick={() => togglePlayer(listen.current)}
-      aria-label={showing ? "Listen: hide the player" : "Listen: open the read-aloud player"}
+      aria-label={t(showing ? "listen.hide" : "listen.open")}
+      data-hk="listen"
       aria-pressed={showing}
-      title={showing ? "Hide the player" : "Listen (choose versions, voices and speed, then press play)"}
+      title={t(showing ? "listen.hideTitle" : "listen.openTitle")}
       className={`relative flex h-12 w-12 flex-col items-center justify-center gap-0.5 rounded-lg hover:bg-raised hover:text-ink desk:h-11 desk:w-11 desk:border desk:border-line ${
         showing ? "bg-accent-soft text-accent" : speech.open ? "text-accent desk:bg-raised" : "text-muted desk:bg-raised"
       }`}
@@ -768,7 +771,7 @@ export function ListenTopButton() {
       <HeadphonesIcon />
       {/* (phone: a short label under the icon, top-bar.tsx BarLabel) */}
       <span aria-hidden className="text-[10px] font-medium leading-none desk:hidden">
-        Listen
+        {t("listen.short")}
       </span>
       {playing && <span className="absolute right-1.5 top-1.5 h-2 w-2 animate-pulse rounded-full bg-accent" aria-hidden />}
     </button>
@@ -777,6 +780,7 @@ export function ListenTopButton() {
 
 /** Headphones button in the chapter header. */
 export function ListenButton({ ra }: { ra: ReadAlong }) {
+  const t = useT();
   if (!ra.supported) return null;
   const on = ra.speech.open;
   return (
@@ -784,8 +788,8 @@ export function ListenButton({ ra }: { ra: ReadAlong }) {
       type="button"
       onClick={() => togglePlayer(ra)}
       aria-pressed={on}
-      aria-label={on ? "Stop listening" : "Listen to this chapter"}
-      title={on ? "Stop listening" : "Listen (read aloud)"}
+      aria-label={t(on ? "listen.stop" : "listen.chapter")}
+      title={t(on ? "listen.stop" : "listen.chapterTitle")}
       className={`flex h-11 w-11 items-center justify-center rounded-lg border border-line ${
         on ? "bg-accent-soft text-accent" : "bg-raised text-muted hover:text-ink"
       }`}

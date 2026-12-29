@@ -10,14 +10,14 @@
  *  - a Spanish line is empty, or is the English line unchanged where that can't be right (more than one word);
  *  - the English table drifts from the English it replaced in a lib that tests read (the front door's answers, Home's
  *    line, Go deeper's cards);
- *  - a Bible book in the catalog has no Spanish (Reina-Valera 1909) name, or a known name is wrong.
+ *  - a Bible book in the catalog has no Spanish name (modern, mostly as in the Reina-Valera), or a known name is wrong.
  * Reports (never fails): the Spanish coverage, overall and per area, and English keys no code uses.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { en, AREAS, type MsgKey } from "../src/i18n/en";
 import { es } from "../src/i18n/es";
-import { translate, fill, bookItem } from "../src/i18n";
+import { translate, fill, bookItem, plural, t } from "../src/i18n";
 import { BOOK_IDS_ES, bookNameEs } from "../src/i18n/books-es";
 import { DOOR_CHOICES, bibleHint } from "../src/lib/front-door";
 import { homeLine } from "../src/lib/simple-home";
@@ -59,6 +59,14 @@ let callSites = 0;
 for (const f of files) {
   const src = readFileSync(f, "utf8");
   if (!/@\/i18n|\.\.\/i18n|from "\.\/index"|from "\.\/en"/.test(src) && !f.replace(/\\/g, "/").startsWith("src/i18n/")) continue;
+  // plural(t, "menu.new", n): a base with its .one and .other
+  for (const m of src.matchAll(/\bplural\(\s*\w+,\s*"([^"]+)"/g)) {
+    callSites++;
+    for (const f2 of ["one", "other"]) {
+      used.add(`${m[1]}.${f2}`);
+      if (!(`${m[1]}.${f2}` in EN)) missing.push(`${f}: ${m[1]}.${f2}`);
+    }
+  }
   // calls with a plain key
   for (const m of src.matchAll(/\b(?:t|tr|tNow|translate\([^,]+,)\(\s*"([^"]+)"/g)) {
     callSites++;
@@ -75,7 +83,7 @@ for (const f of files) {
   for (const m of src.matchAll(/`([a-z][\w-]*\.[^`\s]*\$\{[^`\s]*)`/g)) if (PREFIXES.includes(m[1].split(".")[0])) templates.push({ file: f, tpl: m[1] });
   // key strings kept in lists or ternaries (["ctl.columns", ...], t(cond ? "a.b" : "c.d")): any quoted string shaped like a key
   for (const m of src.matchAll(/"([a-z][\w-]*\.[\w.-]+)"/g))
-    if (keyLike.test(m[1]) && !/\.(tsx?|json|webp|png|svg|com|org|css|mts)$/.test(m[1])) {
+    if (keyLike.test(m[1]) && !/\.(tsx?|json|webp|png|svg|com|org|css|mts)$/.test(m[1]) && !(`${m[1]}.one` in EN && `${m[1]}.other` in EN)) {
       used.add(m[1]);
       if (!(m[1] in EN)) missing.push(`${f}: ${m[1]}`);
     }
@@ -116,6 +124,11 @@ for (const k of Object.keys(ES)) {
   if (v === EN[k] && EN[k].replace(/\{\w+\}/g, "").split(/[^A-Za-z]+/).filter((w) => w.length > 2).length > 1) ok(false, `es: ${k} is still the English sentence`);
 }
 for (const k of keys) ok(EN[k].trim().length > 0, `en: ${k} is not empty`);
+// plurals: every .one has its .other, and the helper picks by count (one for 1 only, in English and Spanish)
+for (const k of keys) if (k.endsWith(".one")) ok(k.replace(/\.one$/, ".other") in EN, `${k}: has its .other`);
+ok(plural((k, v) => translate("es", k, v), "menu.new", 1) === "1 nuevo" && plural((k, v) => translate("es", k, v), "menu.new", 3) === "3 nuevos", "plural: 1 nuevo, 3 nuevos");
+ok(plural((k, v) => translate("es", k, v), "home.readToday", 1) === "1 leyó hoy →" && plural((k, v) => translate("es", k, v), "home.readToday", 0) === "0 leyeron hoy →", "plural: 1 leyó, 0 leyeron");
+ok(plural(t, "menu.new", 1) === "1 new" && plural(t, "menu.new", 2) === "2 new", "plural: English unchanged");
 ok(fill("Day {n} of {total}", { n: 2, total: 7 }) === "Day 2 of 7", "fill: placeholders");
 ok(fill("{n} new", {}) === "{n} new", "fill: a missing value stays visible (so it shows in testing)");
 ok(translate("es", "bar.menu") === "Menú" && translate("en", "bar.menu") === "Menu", "translate: Spanish and English");
@@ -132,6 +145,12 @@ ok(EN["home.line.library"] === homeLine(true, true) && EN["home.line.simple"] ==
   for (const m of src.matchAll(/\{ href: "[^"]+", title: "([^"]+)", line: "([^"]+)",[^}]*k: "(\w+)" \}/g))
     ok(EN[`home.deep.${m[3]}.title`] === m[1] && EN[`home.deep.${m[3]}.line`] === m[2], `Go deeper ${m[3]}: same English as GO_DEEPER`);
 }
+// the AI gap-fill offers (catalog.json fillsGap.offer) read as the interface's English line does
+for (const v of catalog.versions as { language: string; fillsGap?: { offer: string } }[])
+  if (v.fillsGap) {
+    const { getLanguage } = await import("../src/lib/languages");
+    ok(translate("en", "gap.offer", { lang: getLanguage(v.language).name }) === v.fillsGap.offer, `gap offer (${v.language}): same English as the catalog`);
+  }
 // the looks, accents, spacing steps and streak choices (their English lives in the libs too)
 for (const [id, p] of Object.entries(PALETTE_PREVIEW)) ok(EN[`ctl.pal.${id}`] === p.name && EN[`ctl.pal.${id}Hint`] === p.hint, `look ${id}: same English as palette.ts`);
 for (const [id, name] of Object.entries(ACCENT_NAMES)) ok(EN[id === "auto" ? "ctl.auto" : `ctl.acc.${id}`] === name, `accent ${id}: same English as palette.ts`);
@@ -150,7 +169,7 @@ for (const simple of [true, false])
       ok(h.steps[0].startsWith(touch ? "Tap " : "Click ") && s.steps.every((x) => !/^(Tap|Click) /.test(x)), `the Bible hint in English and Spanish (${simple}, ${desk}, ${touch})`);
     }
 
-/* ---------- 4. Bible book names (Reina-Valera 1909) ---------- */
+/* ---------- 4. Bible book names (modern Spanish, mostly as in the Reina-Valera) ---------- */
 {
   const bible = new Set<string>();
   for (const r of catalog.religions) for (const c of r.collections) for (const it of c.items) if (it.work === "bible") bible.add(it.id);

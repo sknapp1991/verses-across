@@ -254,7 +254,7 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "ctl.swipeTwoHint": "Desliza con dos dedos de lado a lado por casi toda la pantalla y suelta. En la vista de columnas, desliza más allá de la primera o la última columna.",
   "ctl.continuousLibrary": "Desplazamiento continuo en la Biblioteca",
   "ctl.continuous": "Desplazamiento continuo",
-  "ctl.continuousLibraryHint": "Un libro se lee como un solo rollo largo: el capítulo siguiente sigue abajo",
+  "ctl.continuousLibraryHint": "Un libro se lee de corrido, sin cortes: el capítulo siguiente aparece justo debajo",
   "ctl.continuousHint": "El capítulo siguiente sigue abajo mientras lees",
   "ctl.autoStudied": "Marcar los capítulos como estudiados al seguir bajando",
   "ctl.autoStudiedHint": "Al pasar al capítulo siguiente se marca el que terminaste",

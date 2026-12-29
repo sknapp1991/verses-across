@@ -9,7 +9,7 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { getSettings, subscribeSettings, updateSettings } from "@/lib/settings";
-import { effectiveUiLang, uiAsked, uiLangAvailable, UI_LANG_DEFAULT_ON, UI_PREVIEW_KEY, uiPreviewStored, withoutUi, type UiLang } from "./ui-lang-flag";
+import { effectiveUiLang, uiAsked, uiParamStep, uiLangAvailable, UI_LANG_DEFAULT_ON, UI_PREVIEW_KEY, uiPreviewStored, withoutUi, type UiLang } from "./ui-lang-flag";
 import { bookItem, bookLabel, sectionLabel, translator, type MsgKey, type Translate, type Vars } from "./index";
 
 // this device's preview flag, cached (read once; written by UiLangSync on ?ui=)
@@ -54,7 +54,7 @@ export function useT(): Translate {
 /** A translate function for now, outside React (toasts, confirm boxes). */
 export const tNow: Translate = (key, vars) => translator(getUiLang())(key, vars);
 
-/** Book and section names in the interface language (Bible books in Spanish, Reina-Valera 1909). */
+/** Book and section names in the interface language (Bible books in Spanish: modern names, mostly as in the Reina-Valera). */
 export function useBookLabel() {
   const lang = useUiLang();
   return {
@@ -65,7 +65,7 @@ export function useBookLabel() {
   };
 }
 
-/** Whether Settings offers "Interface language" on this device (the preview, or later the default). */
+/** Whether Settings offers "Interface language" on this device (UI_LANG_DEFAULT_ON: everyone; else the preview). */
 export function useUiLangAvailable(): boolean {
   const p = useSyncExternalStore(subscribe, readPreview, () => false);
   return uiLangAvailable(p, UI_LANG_DEFAULT_ON);
@@ -82,7 +82,8 @@ export function setUiLang(lang: UiLang) {
 }
 
 /**
- * Mounted once in the root layout. Applies ?ui= (es: preview on and Español saved; en: preview off) and takes ui= out
+ * Mounted once in the root layout. Applies ?ui= (es: Español saved, and the preview on; en: English saved, the preview
+ * off: ui-lang-flag.ts uiParamStep) and takes ui= out
  * of the address (the rest kept; the Next router follows the native history API, as strongs-numbers.tsx does for
  * ?nums=), and keeps <html lang> and html[data-ui] in step with the language; then lets the page show (data-ui-wait).
  */
@@ -91,8 +92,9 @@ export function UiLangSync() {
   useEffect(() => {
     const asked = uiAsked(window.location.search);
     if (!asked) return;
-    setPreview(asked === "es");
-    if (asked === "es" && getSettings().uiLang !== "es") updateSettings({ uiLang: "es" });
+    const step = uiParamStep(asked, getSettings().uiLang);
+    setPreview(step.preview);
+    if (step.save) updateSettings({ uiLang: step.save });
     const { pathname, search, hash } = window.location;
     window.history.replaceState(window.history.state, "", `${pathname}${withoutUi(search)}${hash}`);
   }, []);
