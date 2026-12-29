@@ -14,9 +14,16 @@
  * = H3068, the LORD, in Ps 23:1; content words 94.8%) and came back once realign-strongs.ts tagged the French text
  * afresh (grammar words never tagged; word habits learned from the whole Bible and through the KJV's hand tagging):
  * 97.7% of 914 tagged content words on a hand key of Gen 1, Ps 23, John 1, Rom 8 (99.0% on the held-back half).
+ * The Berean Standard Bible (bsb) came the same day from its publisher's own translation tables (public domain;
+ * scripts/build-bsb-strongs.ts), so it is tagged by the translators, not machine-matched, and is not in APPROX:
+ * 97.4% (1,016 of 1,043 scored words) on its key for the same four chapters as first frozen, before any key entry was
+ * changed (that is the figure to quote). After reading the misses, two key entries were removed and three changed where
+ * the key had followed the KJV's Greek text, which the BSB does not translate: 97.9% (1,018 of 1,040) on today's tags.
+ * The key's non-copied answers were written by an AI helper from the Hebrew/Greek, not reviewed by a person
+ * (scripts/test-strongs-key.mts).
  * Drop a version from here, not its files, if its numbers are ever found wrong again.
  */
-export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "lsg1910", "rvr1909", "luther1912", "greek", "hebrew"]);
+export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "bsb", "lsg1910", "rvr1909", "luther1912", "greek", "hebrew"]);
 /** Machine-aligned tags: often right, sometimes off by a word. */
 export const APPROX = new Set(["web", "asv", "bbe", "lsg1910"]);
 

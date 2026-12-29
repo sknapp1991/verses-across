@@ -1917,13 +1917,25 @@ the output with the Internet Archive page images. All published before 1931 (pub
 - **Strong's number tags** (Words mode: the same Hebrew / Greek word across versions) — from the eBible.org
   USFM editions of the same public-domain texts (KJV, WEB, ASV, BBE, Reina-Valera 1909, Louis Segond,
   Luther 1912, Greek TR). The WEB, ASV, BBE and Louis Segond tags are machine alignments and can be off by a word.
+- **Berean Standard Bible tags** — the publisher's own translation tables, https://bereanbible.com/bsb_tables.tsv
+  (3rd printing, fetched Dec 28 2026), not a machine alignment. Public domain: the terms page
+  (https://berean.bible/terms.htm), "Clarification 12-1-26": "All files offered for download via BereanBible.com,
+  OpenBible.com, LiteralBible.com, InterlinearBible.com, ReadersBible.com, AnnotatedBible.com, and MajorityBible.com
+  are dedicated to the public domain. This includes (but is not limited to) audio files, outlines, study resources,
+  texts, ebooks, and translation tables. This notice replaces any copyright notices on those files." Changed
+  (`scripts/build-bsb-strongs.ts`): the tables' marks taken off; lone articles, the object marker (H853) and function
+  words Strong's does not list for that number left untagged; 7 tags left out that the reader would place on the
+  wrong copy of their word.
 - **Hebrew Old Testament tags** — original work of the Open Scriptures Hebrew Bible, available at
   https://github.com/openscriptures/morphhb, used under CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Changed: slashes removed, qere omitted, verses re-keyed
   to our versification.
 - **Strong's Hebrew and Greek dictionaries** — James Strong (1890/1894), public domain; XML editions by
   Ulrik Petersen and David Troidl, via github.com/openscriptures/strongs.
-- **Red-letter words of Jesus** — the \wj markup in eBible.org's USFM editions of the KJV, WEB and Louis Segond.
+- **Red-letter words of Jesus** — the \wj markup in eBible.org's USFM editions of the KJV, WEB and Louis Segond,
+  and in the Berean Standard Bible's own USFM, https://bereanbible.com/bsb_usfm.zip (3rd printing, fetched Dec 28
+  2026; public domain under the same "Clarification 12-1-26" quoted above: "All files offered for download via
+  BereanBible.com [...] are dedicated to the public domain").
 
 ## Word lookup and reading levels
 

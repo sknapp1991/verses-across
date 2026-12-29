@@ -19,6 +19,22 @@
  * words that are only half of a phrase ("rendu" in "rendu témoignage") are left out. Frozen before the French
  * tagger was rewritten; tuned on Gen 1 + John 1 only, Ps 23 + Rom 8 held back as an unseen check.
  *
+ * Berean Standard Bible (bsb, Dec 28): the same four chapters, every content word of the BSB verse (same exclusions
+ * as above, plus all/every/one/each/there/then/also and the like). Where the same word occurs the same number of times
+ * in that verse's WEB, ASV or BBE entries with one answer, that answer was copied (835 words). The rest (211, marked
+ * "h") were answered from the verse's Hebrew/Greek and the lexicon by an AI helper (Claude) before it looked at the
+ * BSB's tags; no person has reviewed them. Alternates are only those the WEB/ASV/BBE entries accept for the same word
+ * ("said" G3004|G2036, "Behold"/"Look" G1492|G3708|G2396), nothing wider. Words the BSB supplies with no original word
+ * ("according to its kind": the l- prefix; "John replied" where the Greek has only ἔφη) are left out.
+ *   FIRST PASS (frozen, the headline): 1,043 entries (1,041 keyed words + 2 "-"), all tagged: 1,016 right, 27 wrong =
+ *   97.4% (BSB_FIRST_PASS below; the tags have changed since, so it is recorded, not recomputed).
+ *   AFTER reading those misses, the key was changed: two entries REMOVED (John 1:29 "John" and 1:43 "Jesus": not in the
+ *   critical Greek text the BSB translates, so supplied words) and three changed (John 1:18 "Son" = μονογενής G3439,
+ *   1:41 "first" = πρῶτον G4412, both the critical text's words where the key had followed the KJV's Greek, the TR; Rom
+ *   8:22 "groaning together" = G4959, where the copied WEB answer did not fit the BSB's wording). Now 1,041 entries
+ *   (1,039 keyed). Known left as it is: John 1:38 "means" is keyed G2059 (TR) where the critical text has G3177.
+ * The BSB is publisher-tagged, so it is not in APPROX.
+ *
  * Entries marked "h" were answered by hand (not copied from the KJV); their accuracy is printed on its own, since the
  * English realignment learns from the KJV too and the copied part of the key is not independent of it.
  * Measured: accuracy = right / (right + wrong) over keyed words that carry a tag; coverage = tagged / keyed.
@@ -70,6 +86,9 @@ export function score(version: string, base = dir) {
   return { keyed, tagged, right, wrong, hand: handRight / (handRight + handWrong || 1), handN: handRight + handWrong, accuracy: right / (right + wrong || 1), coverage: tagged / (keyed || 1), misses };
 }
 
+/** The BSB's score on its key as first frozen (Dec 28), before any key entry was changed: see the header. */
+export const BSB_FIRST_PASS = { right: 1016, wrong: 27 };
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   let fails = 0;
@@ -79,6 +98,8 @@ if (isMain) {
     const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
     console.log(`${v.padEnd(5)} accuracy ${pct(r.accuracy)} (${r.right} right, ${r.wrong} wrong)  coverage ${pct(r.coverage)} (${r.tagged} of ${r.keyed} keyed words tagged)  hand-answered words only ${pct(r.hand)} of ${r.handN}  ${TAGGED.has(v) ? "shown" : "hidden"}`);
     if (process.argv.includes("--misses")) for (const m of r.misses) console.log(`   ${m}`);
+    if (v === "bsb")
+      console.log(`      bsb first pass (frozen, the headline): accuracy ${pct(BSB_FIRST_PASS.right / (BSB_FIRST_PASS.right + BSB_FIRST_PASS.wrong))} (${BSB_FIRST_PASS.right} right, ${BSB_FIRST_PASS.wrong} wrong of ${BSB_FIRST_PASS.right + BSB_FIRST_PASS.wrong}); the line above is the corrected key on today's tags`);
     // every version we show must pass; a hidden one is only measured
     if (TAGGED.has(v) && r.accuracy < 0.95) {
       fails++;

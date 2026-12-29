@@ -120,6 +120,12 @@ eq(verseMarks("the beginning in it", [["in", "G1722"]]), [{ at: 16, nums: ["G172
 eq(verseMarks("beginning", [["in", "G1722"]]), [], "only inside a word: left out");
 ok(["web", "asv", "bbe", "lsg1910"].every((v) => APPROX.has(v)), "machine-matched versions still marked approximate");
 ok(!APPROX.has("kjv") && !APPROX.has("rvr1909") && !APPROX.has("luther1912"), "KJV, RVR, Luther are not approximate");
+// the Berean Standard Bible: its publisher's own tagging (scripts/build-bsb-strongs.ts), shown and not approximate
+ok(TAGGED.has("bsb") && !APPROX.has("bsb") && numsButtonFor("bsb"), "BSB tagged, not approximate, has the # switch");
+{
+  const g11 = verseMarks("In the beginning God created the heavens and the earth.", json<Record<string, Tag[]>>("public/strongs/bsb/gen.json")["1:1"]);
+  eq(g11.map((x) => `${x.word}=${x.nums.join("/")}`), ["In the beginning=H7225", "God=H430", "created=H1254", "heavens=H8064", "earth=H776"], "BSB Gen 1:1 numbers (no number on a lone “the” or “and”)");
+}
 
 /* ---- the card: renderings in a book ---- */
 {
