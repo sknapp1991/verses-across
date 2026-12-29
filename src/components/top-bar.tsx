@@ -21,10 +21,13 @@ import { StrongsToggle } from "./strongs-numbers";
 import { MoreSheet } from "./more-sheet";
 import { setPageWork } from "@/lib/side";
 import { noteVisit } from "@/lib/reading-position";
+import { useBookLabel, useT } from "@/i18n/use-t";
 
 export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: () => void; menuOnDesk?: boolean }) {
   const { ref, entry: chapterEntry, versions, home } = useReaderState();
   const entry = home ? undefined : chapterEntry; // the home page: the site name, not a chapter
+  const t = useT();
+  const names = useBookLabel();
   // the side (Scriptures / Library) follows the work on screen
   useEffect(() => setPageWork(ref.work), [ref.work]);
   // remembered as the last chapter opened (the Library list's "Last read")
@@ -45,25 +48,27 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       <button
         type="button"
         onClick={onOpenLibrary}
-        aria-label="Menu"
-        title="Menu: Home, My Study, Plans, Settings and the library"
+        aria-label={t("bar.menu")}
+        title={t("bar.menuTitle")}
+        data-hk="menu"
         className={`bt-drop flex h-12 w-12 flex-col items-center justify-center gap-0.5 rounded-lg text-muted hover:bg-raised hover:text-ink desk:h-11 desk:w-11 ${menuOnDesk ? "" : "desk:hidden"}`}
       >
         <MenuIcon />
-        <BarLabel>Menu</BarLabel>
+        <BarLabel>{t("bar.menu")}</BarLabel>
       </button>
       {/* Phone: the home page, one tap away (the logo is desktop only). Ticket 72cd7cf4. */}
       <Link
         href="/read"
-        aria-label="Home"
+        aria-label={t("bar.home")}
+        data-hk="home"
         aria-current={home ? "page" : undefined}
         className={`bt-drop flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg hover:bg-raised hover:text-ink desk:hidden ${home ? "text-accent" : "text-muted"}`}
       >
         <HomeIcon />
-        <BarLabel>Home</BarLabel>
+        <BarLabel>{t("bar.home")}</BarLabel>
       </Link>
 
-      <Link href="/read" className="hidden items-center gap-2 pr-2 desk:flex" aria-label={`${SITE_NAME} home`}>
+      <Link href="/read" className="hidden items-center gap-2 pr-2 desk:flex" aria-label={t("bar.siteHome", { site: SITE_NAME })} data-hk="home">
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG logo */}
         <img src="/icon.svg" alt="" width={28} height={28} className="rounded-md" />
         <span className="hidden font-serif text-lg font-semibold tracking-tight xl:inline">
@@ -81,46 +86,46 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         className="min-w-0 flex-1 px-1 text-left font-serif text-[17px] font-semibold leading-tight desk:hidden"
       >
         {/* (its name starts with what it shows, WCAG label-in-name; "open library" said after) */}
-        <TitleKeepsNumber text={entry ? chapterTitle(entry, ref.chapter) : SITE_NAME} />
-        <span className="sr-only">, open library</span>
+        <TitleKeepsNumber text={entry ? chapterTitle(names.item(entry), ref.chapter) : SITE_NAME} />
+        <span className="sr-only">{t("bar.openLibrary")}</span>
       </button>
 
       {/* (the Scriptures | Library switch is at the top of the Library list: on a computer the left panel, on a phone the menu) */}
       <div className="hidden flex-1 desk:block" />
 
       {/* Buttons in groups of related ones (a thin line between groups on a wide screen). */}
-      <Group label="Search and study panels">
-        <PanelButton id="search" label="Search the text" title="Search (/)" icon={<SearchIcon />} onOpen={() => openSearch()} short="Search" className="bt-drop flex" />
+      <Group label={t("bar.groupPanels")}>
+        <PanelButton id="search" label={t("bar.search")} title={t("bar.searchTitle")} icon={<SearchIcon />} onOpen={() => openSearch()} short={t("bar.searchShort")} className="bt-drop flex" />
         {/* (on a phone, My Study is a row in the menu; in Advanced on a computer, a tile in the left menu: hub 652ff0a9) */}
-        <PanelButton id="study" label="My Study" title="My Study: favorites, notes, highlights" icon={<LibraryIcon />} className={`hidden desk:flex ${SIMPLE}`} />
+        <PanelButton id="study" label={t("bar.myStudy")} title={t("bar.myStudyTitle")} icon={<LibraryIcon />} className={`hidden desk:flex ${SIMPLE}`} />
         {/* Articles (my brother, hub 0ce4b4a3, Nov 23): a page of its own, so a link; on a phone it is in the More sheet.
             Verses Across only: on Library Across /articles leaves the site. */}
         {SITE_SIDE === "scriptures" && (
           <Link
             href="/articles"
-            title="Articles: essays across the traditions, in up to three depths"
+            title={t("bar.articlesTitle")}
             className={`${SIMPLE} hidden h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 text-sm text-muted hover:text-ink desk:flex`}
           >
             <ArticlesIcon width={18} height={18} />
-            <span className="sr-only xl:not-sr-only">Articles</span>
+            <span className="sr-only xl:not-sr-only">{t("bar.articles")}</span>
           </Link>
         )}
         {/* (Articles in Advanced, and the Study lab: tiles in the left menu's grid since hub 652ff0a9 B) */}
       </Group>
       <Divider />
-      <Group label="Progress, plans, goals and reading together">
+      <Group label={t("bar.groupPlans")}>
         {/* (Progress, with the level: a tile in the left menu's grid since hub 652ff0a9 A) */}
-        <PanelButton id="plans" label="Guided reading" title="Guided reading: plans, study paths, themes and daily goals" icon={<CalendarIcon />} className={`hidden desk:flex ${SIMPLE}`} />
+        <PanelButton id="plans" label={t("bar.guided")} title={t("bar.guidedTitle")} icon={<CalendarIcon />} className={`hidden desk:flex ${SIMPLE}`} />
         {/* (Study groups: a tile in the left menu, with the chat's new-message count; it was a button here, Advanced only, until hub 652ff0a9) */}
         {/* (both modes since Dec 23: Skylar wanted an easy way to share a book; it was Advanced only) */}
         <span className="hidden desk:flex">
-          <TopPopover label="Read together: share this page" title="Read together: send a link to this exact spot" icon={<ShareIcon />}>
+          <TopPopover label={t("bar.readTogether")} title={t("bar.readTogetherTitle")} icon={<ShareIcon />}>
             <ReadTogether />
           </TopPopover>
         </span>
       </Group>
       <Divider />
-      <Group label="Listen and ask">
+      <Group label={t("bar.groupListen")}>
         <ListenTopButton />
         {/* The helper's Ask button (Skylar, Dec 2): in both modes, on phones too (globals.css narrows the phone bar's
             buttons to 40px at 360px and less and 36px at 330px and less, so Menu, Home, Search, Listen and Ask fit beside the chapter name) */}
@@ -130,27 +135,27 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       {/* Desktop controls (the text settings and the tap-a-verse modes are above the text). */}
       <Divider />
       <div className="hidden items-center gap-1 desk:flex">
-        <Group label="Versions">
+        <Group label={t("bar.versions")}>
           <VersionsPopover count={versions.length} />
         </Group>
         <Divider />
-        <Group label="More">
+        <Group label={t("bar.more")}>
           {/* (light / dark: now in Display options → Colours, hub e3012803) */}
-          <TopPopover label="Display options" title={SITE_SIDE === "library" ? "Colours, zoom, swiping, offline and more" : "Colours, zoom, words of Jesus in red, swiping, offline and more"} icon={<SlidersIcon />}>
+          <TopPopover hk="display-options" label={t("bar.display")} title={t(SITE_SIDE === "library" ? "bar.displayTitleLibrary" : "bar.displayTitle")} icon={<SlidersIcon />}>
             {(close) => (
             <>
             <ModeControl />
             {/* three headings, so the pop-up reads in parts (my brother, hub 652ff0a9 C) */}
-            <PopHeading>Look</PopHeading>
+            <PopHeading>{t("bar.look")}</PopHeading>
             <ColoursControl />
             {/* the whole app's zoom (hub c3ae6ef4) */}
             <ZoomRow />
             <SavedSetups />
-            <PopHeading>Reading</PopHeading>
+            <PopHeading>{t("bar.reading")}</PopHeading>
             <RedLetterToggle />
             <StrongsToggle />
             <ChapterSwipeControl />
-            <PopHeading>This device</PopHeading>
+            <PopHeading>{t("bar.thisDevice")}</PopHeading>
             <PrivacyControl heading />
             <OfflineDownloadsButton />
             <InstallAppButton />
@@ -164,7 +169,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
               }}
               className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-accent-soft px-3 text-sm font-medium text-ink hover:opacity-90"
             >
-              All settings
+              {t("bar.allSettings")}
             </button>
             </>
             )}
@@ -180,7 +185,8 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
 }
 
 function SetupsHint() {
-  return useMode().simple || !SETUPS_ON ? null : <p className="px-2 text-xs text-faint">Saved setups (your favourite sets of versions) are in Display options.</p>;
+  const t = useT();
+  return useMode().simple || !SETUPS_ON ? null : <p className="px-2 text-xs text-faint">{t("bar.setupsHint")}</p>;
 }
 
 /**
@@ -221,11 +227,13 @@ function PanelButton({ id, label, title, icon, onOpen, className = "flex", short
   const u = useUi();
   const { xrefMode } = useSettings();
   const showing = isShowing(u, xrefMode, id);
+  // (data-hk: a fixed name for the helper's "show me" pointer, lib/helper-actions.ts, whatever the interface language)
   return (
     <button
       type="button"
       onClick={() => (!showing && onOpen ? onOpen() : togglePanel(id))}
       aria-label={label}
+      data-hk={id === "study" ? "my-study" : id}
       aria-pressed={showing}
       title={title}
       className={`${className} ${short ? "h-12 w-12 flex-col gap-0.5 desk:h-11 desk:w-11" : "h-11 w-11"} items-center justify-center rounded-lg hover:bg-raised hover:text-ink desk:border desk:border-line ${
@@ -239,6 +247,7 @@ function PanelButton({ id, label, title, icon, onOpen, className = "flex", short
 }
 
 function VersionsPopover({ count }: { count: number }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
 
@@ -267,13 +276,14 @@ function VersionsPopover({ count }: { count: number }) {
       >
         <LanguagesIcon width={18} height={18} className="text-accent" />
         {/* (the word stays for screen readers when the screen is narrow and only the icon shows) */}
-        <span className="sr-only xl:not-sr-only xl:inline">Versions</span>
+        <span className="sr-only xl:not-sr-only xl:inline">{t("bar.versions")}</span>
         <span className="adv-only rounded-full bg-accent-soft px-1.5 text-xs font-semibold tabular-nums text-accent">{count}</span>
       </button>
       {open && (
         <div
           role="dialog"
-          aria-label="Versions and languages"
+          aria-label={t("bar.versionsDialog")}
+          data-hk="versions"
           className="absolute right-0 top-full z-30 mt-2 flex max-h-[calc(var(--app-h,100dvh)-5rem)] w-96 flex-col overflow-hidden rounded-xl border border-line bg-panel shadow-xl"
         >
           <div className="min-h-0 space-y-4 overflow-y-auto overscroll-contain px-3 py-4">
@@ -292,7 +302,7 @@ function VersionsPopover({ count }: { count: number }) {
  * A top-bar button with a pop-up under it: the button opens and closes it (like My Study), so does
  * Escape or a click outside. The pop-up never runs off the screen: it scrolls inside.
  */
-function TopPopover({ label, title, icon, children }: { label: string; title: string; icon: React.ReactNode; children: React.ReactNode | ((close: () => void) => React.ReactNode) }) {
+function TopPopover({ label, title, icon, children, hk }: { label: string; title: string; icon: React.ReactNode; hk?: string; children: React.ReactNode | ((close: () => void) => React.ReactNode) }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -314,6 +324,7 @@ function TopPopover({ label, title, icon, children }: { label: string; title: st
         type="button"
         aria-expanded={open}
         aria-label={label}
+        data-hk={hk}
         title={title}
         onClick={() => setOpen((o) => !o)}
         className={`flex h-11 w-11 items-center justify-center rounded-lg border border-line ${open ? "bg-accent-soft text-accent" : "bg-raised text-muted hover:text-ink"}`}

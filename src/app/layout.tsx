@@ -12,6 +12,7 @@ import { FeedbackHost } from "@/components/feedback-dialog";
 import { CustomColoursHost } from "@/components/custom-colours";
 import { NavSteps } from "@/components/nav-steps";
 import { VisitCount } from "@/components/visit-count";
+import { UiLangSync } from "@/i18n/use-t";
 import "./globals.css";
 
 // The two fonts of the first paint. `subsets` only chooses which files are PRELOADED (sent as `Link: rel=preload`
@@ -108,6 +109,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="overflow-hidden">
+        {/* the interface language (i18n/use-t.tsx; English unless this device opted in with ?ui=es) */}
+        <UiLangSync />
         <LinkHydration />
         <DomainMove />
         <OfflineSupport />

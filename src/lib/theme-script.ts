@@ -5,6 +5,7 @@ import { customTokensJs } from "./custom-palette";
 import { themeColorJs } from "./theme-color";
 import { readingVarsJs } from "./text-spacing";
 import { moodInitJs } from "./book-mood-flag";
+import { uiLangInitJs } from "@/i18n/ui-lang-flag";
 
 /** Shared by the server layout (inline <head> script) and the client settings store. */
 export const STORAGE_KEY = "gs:settings:v1";
@@ -34,6 +35,9 @@ export const STORAGE_KEY = "gs:settings:v1";
  * - marks book mood, html[data-mood="on"] (book-mood-flag.ts: the Settings switch, the default and this device's ?mood=1
  *   preview), so a chapter's painting has its room from the first paint and a #verse link lands on its verse. Its own
  *   step, after the rest: a failure above (or unreadable settings) can't stop it.
+ * - the interface language (i18n/ui-lang-flag.ts uiLangInitJs, Dec 28; shipped dark): applies a ?ui=es / ?ui=en preview
+ *   and, for a non-English interface only, sets <html lang> and data-ui and hides the page until the app's words are in.
+ *   English (everyone who hasn't opted in) changes nothing. Its own step too.
  */
 const OLD_HOSTS = SITE_SIDE === "library" ? String.raw`/^www\.libraryacross\.com$/` : String.raw`/^(www\.)?snoopwiggy\.com$|^www\.versesacross\.com$/`;
 export const THEME_INIT_SCRIPT = `(function(){try{var h=location.hostname;if(${OLD_HOSTS}.test(h)&&(localStorage.getItem("gs:moved:v1")==="1"||!localStorage.getItem(${JSON.stringify(
@@ -42,4 +46,4 @@ export const THEME_INIT_SCRIPT = `(function(){try{var h=location.hostname;if(${O
   STORAGE_KEY,
 )}),s=JSON.parse(r||"{}");var t=s.theme,p=${startPaletteJs("r", "s")};var d=p==="night"||t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.setAttribute("data-palette",p);${themeColorJs("p", "d", "s")}if(p==="custom"){${customTokensJs("s", "d")}}var a=p==="custom"?"":${startAccentJs("s")};if(a)document.documentElement.setAttribute("data-accent",a);if(${startModeJs("r", "s")})document.documentElement.setAttribute("data-mode","simple");if(localStorage.getItem("va-version-notes:v1")==="hidden")document.documentElement.setAttribute("data-notes","hidden");${SITE_SIDE === "scriptures" ? 'if(s.bottomTabs!==false)document.documentElement.setAttribute("data-btabs","1");' : ""}var z=s.appZoom;if(typeof z==="number"&&z!==100&&z>=70&&z<=150)document.documentElement.style.setProperty("--zoom",String(z/100));${readingVarsJs("s")}}catch(e){}})();(function(){var s={};try{s=JSON.parse(localStorage.getItem(${JSON.stringify(
   STORAGE_KEY,
-)})||"{}")||{}}catch(e){}try{${moodInitJs("s")}}catch(e){}try{if(document.referrer.indexOf("android-app://")===0)sessionStorage.setItem("va-twa","1")}catch(e){}})();`;
+)})||"{}")||{}}catch(e){}try{${moodInitJs("s")}}catch(e){}try{${uiLangInitJs("s")}}catch(e){}try{if(document.referrer.indexOf("android-app://")===0)sessionStorage.setItem("va-twa","1")}catch(e){}})();`;

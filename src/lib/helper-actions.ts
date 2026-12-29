@@ -26,18 +26,23 @@ function go(href: string) {
   else window.location.assign(href);
 }
 
-/** Which buttons a highlight can point at, most specific first; the first one visible on this screen is used. */
+/**
+ * Which buttons a highlight can point at, most specific first; the first one visible on this screen is used.
+ * data-hk names (top-bar.tsx, Dec 28) come first: they stay the same whatever the interface language (i18n), the
+ * English aria-labels after them are the fallback.
+ */
+const MENU = ['header[data-top-bar] button[data-hk="menu"]', 'header[data-top-bar] button[aria-label="Menu"]'];
 const TARGETS: Record<HighlightTarget, string[]> = {
-  menu: ['header[data-top-bar] button[aria-label="Menu"]'],
-  home: ['header[data-top-bar] a[aria-label="Home"]', 'header[data-top-bar] a[aria-label$=" home"]'],
-  search: ['header[data-top-bar] [aria-label="Search the text"]'],
+  menu: MENU,
+  home: ['header[data-top-bar] a[data-hk="home"]', 'header[data-top-bar] a[aria-label="Home"]', 'header[data-top-bar] a[aria-label$=" home"]'],
+  search: ['header[data-top-bar] [data-hk="search"]', 'header[data-top-bar] [aria-label="Search the text"]'],
   listen: ['header[data-top-bar] [aria-label^="Listen:"]'],
   ask: ["header[data-top-bar] [data-helper-button]"],
-  "my-study": ['header[data-top-bar] [aria-label="My Study"]', 'header[data-top-bar] button[aria-label="Menu"]'],
-  plans: ['header[data-top-bar] [aria-label="Guided reading"]', 'header[data-top-bar] button[aria-label="Menu"]'],
-  versions: ['header[data-top-bar] [aria-label="Versions and languages"]', '[aria-label^="Versions"]'],
-  "display-options": ['header[data-top-bar] [aria-label="Display options"]', 'header[data-top-bar] button[aria-label="Menu"]'],
-  settings: ['header[data-top-bar] [aria-label="Display options"]', 'header[data-top-bar] button[aria-label="Menu"]'],
+  "my-study": ['header[data-top-bar] [data-hk="my-study"]', 'header[data-top-bar] [aria-label="My Study"]', ...MENU],
+  plans: ['header[data-top-bar] [data-hk="plans"]', 'header[data-top-bar] [aria-label="Guided reading"]', ...MENU],
+  versions: ['header[data-top-bar] [data-hk="versions"]', 'header[data-top-bar] [aria-label="Versions and languages"]', '[aria-label^="Versions"]'],
+  "display-options": ['header[data-top-bar] [data-hk="display-options"]', 'header[data-top-bar] [aria-label="Display options"]', ...MENU],
+  settings: ['header[data-top-bar] [data-hk="display-options"]', 'header[data-top-bar] [aria-label="Display options"]', ...MENU],
 };
 const visible = (el: Element) => el instanceof HTMLElement && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
 

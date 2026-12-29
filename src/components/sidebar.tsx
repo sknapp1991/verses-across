@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { openFeedback } from "@/lib/feedback";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_NAMES, SITE_SIDE } from "@/lib/site";
-import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
+import { chooseSide, LIBRARY_SHELVES, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
 import { getSettings, useSettings } from "@/lib/settings";
 import { traditionTag } from "@/lib/palette";
@@ -36,6 +36,7 @@ import { christianityShelves, isBetween } from "@/lib/between";
 import { AUTHENTICITY_LABEL, workAuthenticity } from "@/lib/authenticity";
 import { bookByline, editionNames } from "@/lib/book-match";
 import { BookMatches } from "./book-matches";
+import { useBookLabel, useT } from "@/i18n/use-t";
 
 /** Who wrote (or translated) each work, for the finder: "dante" finds the Divine Comedy, "alcott" Little Women. */
 const AUTHORS = new Map<string, { names: string[]; text: string }>();
@@ -125,6 +126,8 @@ function whereIs(ref: BookRef, view: (r: Religion) => MenuView) {
 }
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useT();
+  const names = useBookLabel();
   const { ref: readerRef, versions, home } = useReaderState();
   // The home page: no chapter is open, so nothing is "here" and no shelf opens by itself.
   const ref = home ? NO_CHAPTER : readerRef;
@@ -322,7 +325,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       <li key={c.id} className="pl-3">
         <InfoRow note={aboutOf(c)} name={c.name}>
           <TreeButton level={1} open={isOpen(cid)} onClick={() => toggle(cid)}>
-            <span className={`font-medium ${currentPath.has(cid) ? "text-accent" : ""}`}>{c.name}</span>
+            <span className={`font-medium ${currentPath.has(cid) ? "text-accent" : ""}`}>{names.section(c.id, c.name)}</span>
             {soon && <Soon />}
             <Progress {...progressOf(c.items)} />
           </TreeButton>
@@ -455,27 +458,27 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     // Phone, and a computer screen under 900px tall: the rows, the search and the list scroll as one (fixed rows would
     // squeeze the list); a taller computer screen keeps the rows fixed above a list that scrolls (globals.css desktall).
-    <nav aria-label="Menu and library" className="flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain desktall:overflow-hidden">
+    <nav aria-label={t("side.nav")} className="flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain desktall:overflow-hidden">
       <MenuRows home={home} onNavigate={onNavigate} />
       <div className="border-b border-line p-3">
         <label className="flex h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 focus-within:ring-2 focus-within:ring-accent/50">
           <SearchIcon className="shrink-0 text-faint" width={18} height={18} />
-          <span className="sr-only">Search the library</span>
+          <span className="sr-only">{t("side.searchLabel")}</span>
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={enterGo}
             enterKeyHint={jump ? "go" : "search"}
-            placeholder={side === "library" ? "Search books or authors" : "Search books, or “John 3:16”"}
+            placeholder={t(side === "library" ? "side.searchLibrary" : "side.searchScriptures")}
             className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-faint md:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              aria-label="Clear the search"
-              title="Clear"
+              aria-label={t("side.clear")}
+              title={t("side.clearShort")}
               className="-mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted hover:bg-panel hover:text-ink"
             >
               <CloseIcon width={16} height={16} />
@@ -497,10 +500,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href={readHref(cont.ref, cont.ref.work === ref.work ? versions : (DEFAULT_VERSIONS[cont.ref.work] ?? []))}
           onClick={onNavigate}
-          title={`The chapter you had open before this one on ${SIDE_NAME[side]}`}
+          title={t("side.lastReadTitle", { side: t(side === "library" ? "side.library" : "side.scriptures") })}
           className="flex min-h-11 w-full items-center gap-1.5 border-b border-line px-4 text-left text-sm hover:bg-raised"
         >
-          <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-faint">Last read</span>
+          <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-faint">{t("side.lastRead")}</span>
           <span className="min-w-0 truncate font-medium">{cont.title}</span>
         </Link>
       )}
@@ -511,12 +514,12 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             if (sideOfWork(ref.work) !== side) chooseSide(sideOfWork(ref.work), "/", true);
             showHere();
           }}
-          title="Show where I am in the list"
+          title={t("side.showHere")}
           className="flex min-h-9 w-full items-center gap-1.5 border-b border-line px-4 text-left text-xs font-medium text-accent hover:bg-raised"
         >
           <PinIcon width={14} height={14} className="shrink-0" />
           <span className="min-w-0 truncate">
-            {[sideOfWork(ref.work) === "library" ? "Library" : "Scriptures", here.religion, here.layer, here.section, here.collection, here.chapter].filter(Boolean).join(" › ")}
+            {[t(sideOfWork(ref.work) === "library" ? "side.library" : "side.scriptures"), here.religion, here.layer, here.section, here.collection, here.chapter].filter(Boolean).join(" › ")}
           </span>
         </button>
       )}
@@ -527,19 +530,19 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             onClick={() => setAll(true)}
             className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-muted hover:bg-raised hover:text-ink"
           >
-            <ExpandIcon width={16} height={16} /> Expand all
+            <ExpandIcon width={16} height={16} /> {t("side.expandAll")}
           </button>
           <button
             type="button"
             onClick={() => setAll(false)}
             className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg text-xs font-medium text-muted hover:bg-raised hover:text-ink"
           >
-            <CollapseIcon width={16} height={16} /> Collapse all
+            <CollapseIcon width={16} height={16} /> {t("side.collapseAll")}
           </button>
         </div>
       )}
       {/* The list's heading with its filter on the same line, right above the list it filters. */}
-      {!q && <ShowingLine heading={side === "library" ? "Shelves" : "Scriptures"} filter={side === "scriptures"} />}
+      {!q && <ShowingLine heading={t(side === "library" ? "side.shelves" : "side.scriptures")} filter={side === "scriptures"} />}
       <div ref={treeRef} className="shrink-0 touch-pan-y px-2 py-2 desktall:min-h-0 desktall:flex-1 desktall:shrink desktall:overflow-y-auto desktall:overscroll-contain">
         {q ? (
           <ul className="space-y-0.5">
@@ -550,17 +553,16 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   className="flex min-h-11 items-center rounded-lg bg-accent-soft px-3 font-medium text-accent"
                 >
-                  Go to {chapterTitle(jump.hit.item, jump.chapter)}
-                  {jump.verse ? `:${jump.verse}` : ""}
+                  {t("side.goTo", { place: `${chapterTitle(names.item(jump.hit.item), jump.chapter)}${jump.verse ? `:${jump.verse}` : ""}` })}
                 </Link>
               </li>
             )}
             {hits.length === 0 && !jump && (
               <li className="px-3 pb-2 pt-6 text-center text-sm text-faint">
-                No matches{side === "library" ? " in the Library" : " in the Scriptures"}
+                {t(side === "library" ? "side.noMatchesLibrary" : "side.noMatchesScriptures")}
                 {/* (opens the helper with their words in the box; not shown in Private mode or without a helper) */}
                 <AskHelperButton prefill={findPrompt(query)} before={onNavigate} className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-medium text-accent hover:bg-raised">
-                  Can&rsquo;t find it? Ask the helper
+                  {t("side.askHelper")}
                 </AskHelperButton>
               </li>
             )}
@@ -581,14 +583,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             {/* the other site's books by title or author, right here ("plato" on the Library: The Republic on Verses Across; user test Dec 23, H4) */}
             {!bothSides && elsewhere > 0 && (
               <li className="px-1 pt-3">
-                <BookMatches query={query} side={side} only="other" limit={5} heading={`On ${SITE_NAMES[other]}`} onNavigate={onNavigate} />
+                <BookMatches query={query} side={side} only="other" limit={5} heading={t("side.onSite", { site: SITE_NAMES[other] })} onNavigate={onNavigate} />
               </li>
             )}
             <li className="px-1 pt-2">
               <label className="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted hover:bg-raised">
                 <input type="checkbox" checked={bothSides} onChange={(e) => setBothSides(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
-                Include {SIDE_NAME[other]}
-                {elsewhere > 0 && <span className="text-faint">({elsewhere} {elsewhere === 1 ? "match" : "matches"} there)</span>}
+                {t("side.include", { side: t(other === "library" ? "side.theLibrary" : "side.theScriptures") })}
+                {elsewhere > 0 && <span className="text-faint">{t(elsewhere === 1 ? "side.matchThere.one" : "side.matchThere.other", { n: elsewhere })}</span>}
               </label>
             </li>
           </ul>
@@ -626,7 +628,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={() => setShowAll((v) => !v)}
                   className="flex min-h-11 w-full items-center gap-1.5 rounded-lg px-2 pl-[1.65rem] text-left text-sm text-muted hover:bg-raised hover:text-ink"
                 >
-                  {showAll ? "Show only my scriptures" : moreCount > 0 ? `Show all scriptures (${moreCount} more)` : "Show all scriptures"}
+                  {showAll ? t("side.showMine") : moreCount > 0 ? t("side.showAllMore", { n: moreCount }) : t("side.showAll")}
                 </button>
               </li>
             )}
@@ -642,11 +644,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             </Link>
             {" · "}
             <Link href="/themes" onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
-              Themes
+              {t("side.themes")}
             </Link>
             {" · "}
             <Link href="/whats-new" onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
-              What&rsquo;s new
+              {t("side.whatsNew")}
             </Link>
             {" · "}
             {/* The Study lab (my brother, Nov 28; its pages stay noindex): Verses Across only, Advanced mode only. The top
@@ -654,21 +656,21 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             {SITE_SIDE === "scriptures" && (
               <span className="adv-only">
                 <Link href="/study-lab" onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
-                  Study lab
+                  {t("side.studyLab")}
                 </Link>
                 {" · "}
               </span>
             )}
             <Link href="/about" onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
-              About, terms &amp; privacy
+              {t("side.about")}
             </Link>
             {" · "}
             <button type="button" onClick={() => openFeedback()} className="underline underline-offset-2 hover:text-muted">
-              Send feedback
+              {t("side.feedback")}
             </button>
             {" · "}
             <button type="button" onClick={() => openTour()} className="underline underline-offset-2 hover:text-muted">
-              Take the tour
+              {t("side.tour")}
             </button>
             <br />
             {/* The sister site (one day a list of every "…Across" site), last in the list (my brother, Nov 28).
@@ -684,9 +686,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function Soon() {
+  const t = useT();
   return (
     <span className="ml-auto shrink-0 rounded-full border border-line px-2 py-0.5 text-[11px] font-medium text-faint">
-      Coming soon
+      {t("side.soon")}
     </span>
   );
 }
@@ -696,16 +699,17 @@ function Soon() {
  * with the exact count on hover.
  */
 function Progress({ done, total }: { done: number; total: number }) {
+  const t = useT();
   if (!done || !total) return null;
   const pct = (done / total) * 100;
   const all = done >= total;
   return (
-    <span className="ml-auto flex shrink-0 items-center gap-1.5 pl-2" title={`${done} of ${total} chapters studied (${pct < 1 ? "<1" : Math.round(pct)}%)`}>
+    <span className="ml-auto flex shrink-0 items-center gap-1.5 pl-2" title={t("side.studiedPct", { done, total, pct: pct < 1 ? "<1" : Math.round(pct) })}>
       <span className="h-1 w-8 shrink-0 overflow-hidden rounded-full bg-line" aria-hidden>
         <span className={`block h-full rounded-full ${all ? "bg-green-600" : "bg-accent"}`} style={{ width: `${Math.max(4, pct)}%` }} />
       </span>
       <span className={`w-16 shrink-0 whitespace-nowrap text-right text-[11px] tabular-nums ${all ? "font-semibold text-green-700 dark:text-green-400" : "text-faint"}`}>
-        {all ? "All" : `${done.toLocaleString()}/${total.toLocaleString()}`}
+        {all ? t("side.all") : `${done.toLocaleString()}/${total.toLocaleString()}`}
       </span>
     </span>
   );
@@ -754,13 +758,14 @@ function TreeButton({
  * fills on hover (globals.css .trad-page-btn), opening the page in the main area.
  */
 function TraditionPageButton({ id, name, onNavigate }: { id: string; name: string; onNavigate?: () => void }) {
+  const t = useT();
   return (
     <Link
       href={traditionHref(id)}
       onClick={onNavigate}
       data-trad={id}
-      aria-label={`Tradition home: ${name}, an overview`}
-      title={`Tradition home: about ${name}`}
+      aria-label={t("side.tradHome", { name })}
+      title={t("side.tradHomeTitle", { name })}
       className="trad-page-btn flex h-11 w-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden className="trad-page-ring">
@@ -775,6 +780,7 @@ function TraditionPageButton({ id, name, onNavigate }: { id: string; name: strin
 const aboutOf = (c: { about?: string; note?: string }) => [c.about, c.note].filter(Boolean).join(" ") || undefined;
 
 function InfoRow({ note, name, children, slot }: { note?: string; name: string; children: React.ReactNode; slot?: React.ReactNode }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   // No note: the same row with an empty slot where (i) would be, so progress bars and counts line up down the menu
   // (my brother, Dec 6, hub d11fc53d: "making the progress bars align evenly"). `slot` fills it (a tradition's page).
@@ -792,7 +798,7 @@ function InfoRow({ note, name, children, slot }: { note?: string; name: string; 
         <button
           type="button"
           aria-expanded={open}
-          aria-label={`About ${name}`}
+          aria-label={t("side.aboutName", { name })}
           title={note}
           onClick={() => setOpen(!open)}
           className="flex h-11 w-8 shrink-0 items-center justify-center rounded-lg text-faint outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent"
@@ -865,6 +871,8 @@ function BookRow({
   isCurrentBook: boolean;
 }) {
   const { items } = useStudy();
+  const t = useT();
+  const shownName = useBookLabel().book(item.work, item.id, item.name);
   // Studied chapters of this book: chapter → time studied.
   const studied = new Map<number, number>();
   const prefix = `studied:${item.work}/${item.id}/`;
@@ -890,10 +898,10 @@ function BookRow({
           <ChevronRight width={16} height={16} className="shrink-0 text-faint" />
         )}
         <span className="min-w-0 flex-1 py-1.5 leading-snug [overflow-wrap:anywhere]">
-          {item.name}
+          {shownName}
           {disputed && (
             <span className="ml-1.5 whitespace-nowrap text-[11px] font-normal text-faint" title={AUTHENTICITY_LABEL}>
-              · disputed
+              · {t("side.disputed")}
             </span>
           )}
         </span>
@@ -902,15 +910,15 @@ function BookRow({
             className={`shrink-0 rounded-full px-1.5 text-[11px] font-medium tabular-nums ${
               studied.size >= chapters ? "bg-[rgba(22,163,74,0.15)] font-semibold text-green-700 dark:text-green-400" : "bg-accent-soft text-accent"
             }`}
-            title={`${studied.size} of ${chapters} chapters studied`}
+            title={t("side.studiedOf", { done: studied.size, total: chapters })}
           >
-            {studied.size >= chapters ? "All" : `${studied.size}/${chapters}`}
+            {studied.size >= chapters ? t("side.all") : `${studied.size}/${chapters}`}
           </span>
         )}
       </button>
       </InfoRow>
       {open && (
-        <div className="grid grid-cols-6 gap-1 py-1 pl-7 pr-1" role="list" aria-label={`${item.name} chapters`}>
+        <div className="grid grid-cols-6 gap-1 py-1 pl-7 pr-1" role="list" aria-label={t("side.chapters", { name: shownName })}>
           {Array.from({ length: chapters }, (_, i) => i + 1).map((n) => {
             const active = isCurrentBook && current.chapter === n;
             const done = studied.get(n);
@@ -922,8 +930,8 @@ function BookRow({
                 href={href({ work: item.work!, book: item.id, chapter: n })}
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
-                aria-label={done ? `${n} (studied ${formatStamp(done)})` : undefined}
-                title={done ? `Studied ${formatStamp(done)}` : undefined}
+                aria-label={done ? t("side.chapterStudied", { n, when: formatStamp(done) }) : undefined}
+                title={done ? t("side.studiedWhen", { when: formatStamp(done) }) : undefined}
                 className={`relative flex h-11 items-center justify-center rounded-md text-sm tabular-nums ${
                   active ? "bg-accent font-semibold text-accent-ink" : done ? "text-accent hover:bg-raised" : "hover:bg-raised"
                 }`}
@@ -951,6 +959,7 @@ function BookRow({
  */
 function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void }) {
   const groups = useGroups();
+  const t = useT();
   const unread = totalUnread(useGroupsUnread());
   // A computer in Advanced (my brother, hub 652ff0a9): an even grid, with Groups (also for joining one), Progress
   // (with the level), Articles and the Study lab here instead of in the top bar: 4 x 2 on Verses Across, 3 x 2 on
@@ -974,22 +983,22 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
   const row = "flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-ink hover:bg-raised desk:min-h-9 desk:gap-1.5 desk:rounded-lg desk:px-1.5 desk:text-sm";
   const icon = "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent desk:h-6 desk:w-6 desk:rounded-md";
   const ROW: Record<MenuRow | "progress" | "articles" | "lab" | "themes", { label: string; icon: React.ReactNode; act?: () => void; href?: string; cls?: string }> = {
-    home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },
-    study: { label: "My Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
-    plans: { label: "Guided", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
+    home: { label: t("menu.home"), icon: <HomeIcon width={18} height={18} /> },
+    study: { label: t("menu.study"), icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
+    plans: { label: t("menu.guided"), icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
     group: {
-      label: groups.length === 1 ? "Group" : "Groups",
+      label: t(groups.length === 1 ? "menu.group" : "menu.groups"),
       icon: <UsersIcon width={18} height={18} />,
       act: () => openPanel("groups"),
       // in no group: only on a computer in Advanced (to find or start one)
       cls: groups.length ? undefined : DESK_ADV,
     },
-    progress: { label: "Progress", icon: <ProgressGlyph size={18} />, act: () => openPanel("progress"), cls: DESK_ADV },
-    articles: { label: "Articles", icon: <ArticlesIcon width={18} height={18} />, href: "/articles", cls: DESK_ADV },
-    lab: { label: "Study lab", icon: <FlaskIcon width={18} height={18} />, href: "/study-lab", cls: DESK_ADV },
-    themes: { label: "Themes", icon: <StarIcon width={18} height={18} />, href: "/themes", cls: DESK_ADV },
-    settings: { label: "Settings", icon: <GearIcon width={18} height={18} />, act: () => openSettings(), cls: SITE_SIDE === "scriptures" ? "menu-wide-adv" : undefined },
-    more: { label: "More", icon: <MoreIcon width={18} height={18} />, act: () => openSheet(), cls: "desk:hidden" },
+    progress: { label: t("menu.progress"), icon: <ProgressGlyph size={18} />, act: () => openPanel("progress"), cls: DESK_ADV },
+    articles: { label: t("menu.articles"), icon: <ArticlesIcon width={18} height={18} />, href: "/articles", cls: DESK_ADV },
+    lab: { label: t("menu.lab"), icon: <FlaskIcon width={18} height={18} />, href: "/study-lab", cls: DESK_ADV },
+    themes: { label: t("menu.themes"), icon: <StarIcon width={18} height={18} />, href: "/themes", cls: DESK_ADV },
+    settings: { label: t("menu.settings"), icon: <GearIcon width={18} height={18} />, act: () => openSettings(), cls: SITE_SIDE === "scriptures" ? "menu-wide-adv" : undefined },
+    more: { label: t("menu.more"), icon: <MoreIcon width={18} height={18} />, act: () => openSheet(), cls: "desk:hidden" },
   };
   return (
     <div className="border-b border-line">
@@ -1000,10 +1009,10 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
       aria-expanded={!folded}
       className={`${ADV} hidden w-full items-center justify-between px-4 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-faint hover:text-muted desk:flex`}
     >
-      Shortcuts
+      {t("menu.shortcuts")}
       <span aria-hidden className={`transition ${folded ? "" : "rotate-90"}`}>›</span>
     </button>
-    <ul aria-label="Go to" className={`grid grid-cols-2 gap-1 p-2 ${folded ? "desk:hidden" : ""}`}>
+    <ul aria-label={t("menu.goTo")} className={`grid grid-cols-2 gap-1 p-2 ${folded ? "desk:hidden" : ""}`}>
       {rows.map((id) => {
         const r = ROW[id];
         const inner = (
@@ -1014,13 +1023,13 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
             <span className="min-w-0 flex-1 truncate">{r.label}</span>
             {/* the level (it was the top bar's Progress button's corner badge: hub 652ff0a9 A) */}
             {id === "progress" && showProgress && level > 0 && (
-              <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-bold tabular-nums text-accent-ink" aria-label={`level ${level}`}>
+              <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-bold tabular-nums text-accent-ink" aria-label={t("menu.level", { n: level })}>
                 {level}
               </span>
             )}
             {/* something new in a group's chat (the dot the top bar's Groups button had) */}
             {id === "group" && unread > 0 && (
-              <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink" aria-label={`${unread} new`}>
+              <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink" aria-label={t("menu.new", { n: unread })}>
                 {unread > 9 ? "9+" : unread}
               </span>
             )}
@@ -1077,6 +1086,7 @@ function useGridFolded() {
 /** Simple, a reader in no group: "Have a group code?" in the menu's footer (the join card, groups-section.tsx). */
 function NoGroupJoin({ onNavigate }: { onNavigate?: () => void }) {
   const groups = useGroups();
+  const t = useT();
   if (groups.length) return null;
   return (
     <>
@@ -1088,7 +1098,7 @@ function NoGroupJoin({ onNavigate }: { onNavigate?: () => void }) {
         }}
         className="underline underline-offset-2 hover:text-muted"
       >
-        Have a group code?
+        {t("menu.groupCode")}
       </button>
       {" · "}
     </>

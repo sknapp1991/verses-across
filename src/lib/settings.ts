@@ -15,6 +15,7 @@ import { cleanChoice, cleanOff, cleanOn, migrateOff, scripturesCardDue, scopeOn 
 import { isCanon, type Canon } from "./library-layers";
 import { cleanLetterSpacing, cleanWordSpacing } from "./text-spacing";
 import { cleanCustomPalette, cleanCustomTokens, CUSTOM_TOKENS_V, deriveAll, type CustomPalette, type CustomTokens } from "./custom-palette";
+import { isUiLang, type UiLang } from "@/i18n/ui-lang-flag";
 
 export type ViewMode = "column" | "stacked";
 export type Theme = "light" | "dark" | "system";
@@ -238,6 +239,12 @@ export type Settings = {
    * "any" (the default) is the menu as the catalog places it. Synced (SYNCED_SETTINGS). Verses Across only.
    */
   bibleCanon: Canon;
+  /**
+   * Interface language (Dec 28, i18n/ui-lang-flag.ts): the menus' and buttons' language, English (the default) or
+   * Español. Used only where the switch is available (this device's ?ui=es preview until the owner turns it on for
+   * everyone); scripture text is never affected. Per device (not synced). Read before the first paint too.
+   */
+  uiLang: UiLang;
 };
 export type { OpenOn, UiMode, UiPalette };
 
@@ -338,6 +345,7 @@ const DEFAULTS: Settings = {
   libraryAccordion: false,
   libraryLayersOpen: false,
   bibleCanon: "any",
+  uiLang: "en",
 };
 
 const num = (v: unknown, lo: number, hi: number) =>
@@ -462,6 +470,7 @@ function read(): Settings {
       libraryAccordion: (p as { libraryAccordion?: unknown }).libraryAccordion === true,
       libraryLayersOpen: (p as { libraryLayersOpen?: unknown }).libraryLayersOpen === true,
       bibleCanon: cleanCanon((p as { bibleCanon?: unknown }).bibleCanon),
+      uiLang: isUiLang((p as { uiLang?: unknown }).uiLang) ? (p as { uiLang: UiLang }).uiLang : "en",
     };
   } catch {
     // (storage unreadable or broken: the pre-paint script sets no palette either, which shows Classic)
@@ -561,6 +570,11 @@ export function setScriptureScope(myScriptures: string[], addonsOff: string[]) {
   const trads = cleanChoice(myScriptures);
   const off = cleanOff(addonsOff);
   updateSettings({ myScriptures: trads, addonsOff: off, addonsOn: scopeOn(trads, off, getSettings().addonsOn), scripturesAsked: true });
+}
+
+/** Calls `l` on any settings change (this tab or another): for a store that derives one value from the settings (i18n/use-t.tsx). */
+export function subscribeSettings(l: () => void) {
+  return subscribe(l);
 }
 
 function subscribe(l: () => void) {
