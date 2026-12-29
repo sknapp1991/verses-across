@@ -449,7 +449,7 @@ for (const side of ["scriptures", "library"] as Side[]) {
     check(`${f}: hub links found, all prefetch={false}`, links.length > 0 && links.every((l) => l.includes("prefetch={false}")), true);
   }
   // the app's Home shows the hubs (under Explore)
-  check("app Home links the hubs", /hubPath\(t\.trad\)/.test(readFileSync("src/components/home-page.tsx", "utf8")), true);
+  check("app Home links the hubs", /hubPath\((?:t|x)\.trad\)/.test(readFileSync("src/components/home-page.tsx", "utf8")), true);
   // "/": the plain Home is never hidden for good when the app fails to start
   check("layout: 5 s fallback un-hides the plain Home", /setTimeout\(function\(\)\{if\(!D\.hasAttribute\("data-root-up"\)\)\{D\.removeAttribute\("data-root-js"\);D\.removeAttribute\("data-resume"\)\}\},5000\)/.test(readFileSync("src/app/layout.tsx", "utf8")), true);
   check("root-home marks the app as up", /setAttribute\("data-root-up", ""\)/.test(readFileSync("src/components/root-home.tsx", "utf8")), true);

@@ -500,7 +500,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href={readHref(cont.ref, cont.ref.work === ref.work ? versions : (DEFAULT_VERSIONS[cont.ref.work] ?? []))}
           onClick={onNavigate}
-          title={t("side.lastReadTitle", { side: t(side === "library" ? "side.library" : "side.scriptures") })}
+          title={t("side.lastReadTitle", { side: SITE_NAMES[side] })}
           className="flex min-h-11 w-full items-center gap-1.5 border-b border-line px-4 text-left text-sm hover:bg-raised"
         >
           <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-faint">{t("side.lastRead")}</span>
@@ -589,7 +589,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             <li className="px-1 pt-2">
               <label className="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted hover:bg-raised">
                 <input type="checkbox" checked={bothSides} onChange={(e) => setBothSides(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
-                {t("side.include", { side: t(other === "library" ? "side.theLibrary" : "side.theScriptures") })}
+                {t("side.include", { side: SITE_NAMES[other] })}
                 {elsewhere > 0 && <span className="text-faint">{t(elsewhere === 1 ? "side.matchThere.one" : "side.matchThere.other", { n: elsewhere })}</span>}
               </label>
             </li>

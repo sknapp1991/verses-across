@@ -8,7 +8,7 @@
  * In a client component: `const t = useT();` then `t("bar.menu")` (i18n/use-t.tsx; it follows the reader's
  * Interface language). In a server component: `<T k="bar.menu" />` from use-t.tsx (the words switch once the page is
  * in the browser), or `t()` from here for English-only places (metadata, server-only pages).
- * Placeholders are {name}: t("verse.n", { n: 3 }). Plurals: two keys, picked at the call
+ * Placeholders are {name}: t("menu.level", { n: 3 }). Plurals: two keys, picked at the call
  * (`t(n === 1 ? "x.one" : "x.other", { n })`); Spanish uses the same one/other split as English.
  */
 import { en, type MsgKey } from "./en";

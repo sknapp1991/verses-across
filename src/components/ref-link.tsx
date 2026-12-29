@@ -535,7 +535,8 @@ function SaveButtons({ r }: { r: FoundRef }) {
     const on = !all(kind);
     for (const x of refs) if (!!getItem(kind, x) !== on) toggle(kind, x);
     if (kind === "later" && !on && inGuide) toggleSaved({ ...saved[GUIDE_VERSE_ID(r)] }, false);
-    toast(tNow(`toast.${on ? "saved" : "removed"}.${kind === "favorite" ? "fav" : "later"}`, { what: r.label }));
+    const fav = kind === "favorite";
+    toast(tNow(on ? (fav ? "toast.saved.fav" : "toast.saved.later") : fav ? "toast.removed.fav" : "toast.removed.later", { what: r.label }));
   };
   const btn = (on: boolean) =>
     `inline-flex min-h-9 items-center gap-1 rounded-lg border px-2.5 text-xs ${on ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink"}`;

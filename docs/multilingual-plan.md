@@ -206,6 +206,14 @@ authorized translation; AI-translate text whose source licence is ND, or SA text
 
 ## 5. The interface (UI) itself
 
+**Dec 28 update (the owner's yes): the foundation is built, shipped dark.** `src/i18n/` has `t()` / `useT()` / `<T>`,
+one string file per area (`src/i18n/strings/*.ts`, English + Spanish), Reina-Valera 1909 book names for the chrome
+(`books-es.ts`), and the setting "Interface language" (`settings.ts uiLang`) behind a hidden flag
+(`ui-lang-flag.ts UI_LANG_DEFAULT_ON = false`): `?ui=es` turns it on for one device, `?ui=en` off. No `/es/` paths
+yet; the server still renders English. What is and isn't extracted: `docs/i18n-es-glossary.md`. Tests:
+`scripts/test-i18n.mts` (missing keys, coverage), `scripts/test-ui-lang.mts` (the flag). The paragraphs below are the
+Dec 22 research, kept as written.
+
 **Today:** English only. No i18n library (`next-intl`, `i18next`, `react-intl`: none), no string tables;
 `<html lang="en">` is hard-coded in `src/app/layout.tsx`. Text is inline across 489 source files (~136k lines):
 ~1,250 JSX text nodes, ~920 `title=`/`aria-label=`/`placeholder=`/`label=` strings, plus thousands of string
