@@ -12,6 +12,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { cleanVerse } from "./lib/italics";
 import { booksOfWork, catalog, chapterTitle, defaultVersionIds, DEFAULT_VERSIONS, findBook } from "../src/lib/catalog";
 import { litLabels } from "../src/lib/lit-labels";
 import { chapterRange, passageRef } from "../src/lib/passage-ref";
@@ -239,6 +240,24 @@ for (const f of ["src/components/ref-link.tsx", "src/lib/themes.ts", "src/lib/sp
   check("AN 4.334: og:url the same", (stub.openGraph as { url?: string } | undefined)?.url, "/read/tipitaka/an4/334");
   const real = await chapterMetadata("tipitaka", "an4", "304");
   check("AN 4.304: indexable, self-canonical", [real.robots, real.alternates?.canonical], [undefined, "/read/tipitaka/an4/304"]);
+}
+
+/* 7. Gutenberg's _italics_ marks: gone from every Library chapter; drawings, blanks and subscripts keep theirs */
+{
+  check("italics: a mark standing alone leaves one space", cleanVerse("cold meats.” _ The end", 0), "cold meats.” The end");
+  check("italics: diagrams, ruled tables, blanks, subscripts stay", ["| \\ || - _\n| <--- >||", "|____|_|_|_|", "a ____ of H_O"].map((t) => cleanVerse(t, 0)), ["| \\ || - _\n| <--- >||", "|____|_|_|_|", "a ____ of H_O"]);
+  check("italics: stray runs after a word, only in the books that have them", [cleanVerse("_must___ love", 30486), cleanVerse("don’t you see t__ w__", 0)], ["must love", "don’t you see t__ w__"]);
+  const marked: string[] = [];
+  const texts = path.join(ROOT, "data", "texts");
+  for (const work of readdirSync(texts).filter((d) => d.startsWith("lit-")))
+    for (const f of readdirSync(path.join(texts, work), { recursive: true }) as string[]) {
+      if (!f.endsWith(".json")) continue;
+      const raw = readFileSync(path.join(texts, work, f), "utf8");
+      if (!raw.includes("_")) continue;
+      const gid = Number(f.split(/[\\/]/)[0].slice(2));
+      if ((JSON.parse(raw) as { verses: { t: string }[] }).verses.some((v) => cleanVerse(v.t, gid) !== v.t)) marked.push(`${work}/${f}`);
+    }
+  check("italics: no Library chapter has marks left to strip", marked.slice(0, 5), []);
 }
 
 console.log(`${passed} passed, ${failed} failed`);

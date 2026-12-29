@@ -18,7 +18,7 @@
 import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { cached, gutenbergBody, resetVersion, ROOT, roman, writeChapter, type Verse } from "./lib/world";
-import { stripItalicMarks } from "./lib/italics";
+import { stripItalicMarks, stripStrayRuns } from "./lib/italics";
 
 const MIRROR = (id: number) => `https://gutenberg.pglaf.org/cache/epub/${id}/pg${id}.txt`;
 /** The older layout on the same mirror (some books have no generated pg<n>.txt): /3/3/2/8/33283/33283-0.txt */
@@ -187,6 +187,8 @@ async function catalogRows() {
 let longNoteMarks = false;
 /** Set per book: the volunteer's sentence numbers "(12)", "(17:83)" in the Spinoza files are removed. */
 let sentenceNumbers = false;
+/** Set per book: its Gutenberg number (some need their stray underscore runs removed). */
+let currentGid = 0;
 /** Set per book: numbered headings must stand alone (see the headings scan). */
 let strictNumbered = false;
 /** The shelf being imported (the Freethought shelf, added after the rest were checked, uses the stricter rules). */
@@ -235,6 +237,7 @@ function cleanBlock(b: string) {
   if (/^\S+\.(jpg|jpeg|png|gif)\b/i.test(t)) return "";
   if (/^\[?\s*(Full Size|Enlarge|Larger image)\s*\]?$/i.test(t)) return ""; // a picture link's leftover text
   if (sentenceNumbers) b = b.replace(/^\s*\[\d{1,3}:\d{1,3}\]\s*/gm, "").replace(/\s?\((\d{1,3}:)?\d{1,3}\)\s?/g, " ").replace(/ {2,}/g, " ");
+  b = stripStrayRuns(b, currentGid);
   return stripItalicMarks(b)
     .replace(/\[Illustration[\s\S]*?\]\s*\]?/gi, "")
     .replace(/\[_?(Copyright|Picture)[^\]]*\]\]?/gi, "")
@@ -844,6 +847,7 @@ async function main() {
     let mainTitles: string[] = [];
     for (const [ei, ed] of editions.entries()) {
       const version = `pg${ed.gid}`;
+      currentGid = ed.gid;
       longNoteMarks = [51793, 52160].includes(ed.gid);
       strictNumbered = shelfNow === "freethought";
       sentenceNumbers = [989, 990, 991, 992].includes(ed.gid);
