@@ -49,6 +49,8 @@ async function exists(p: string) {
 const FIXES: Record<string, [string, string, string][]> = {
   luther1912: [["JDG 11:25", "gerechtet 518heeft oder", "gerechtet oder"]], // stray digits and a Dutch word
   leeser: [["PSA 5:3", "1ook up", "look up"]],
+  // Judson's file types a gloss on "Hallelujah" (a footnote: the word = "great is God's glory") after the psalm.
+  "mya-judson": [["PSA 113:9", " ဟာလေလုယ=ဘုရားသခင် ဘုန်းကြီး ပါပေ ၏", ""]],
   "tgl-ulb": [
     ["2CH 3:16", " *", ""], // a stray asterisk
     // Headings of the five books of Psalms that the source types into the verse beside them.
@@ -58,6 +60,32 @@ const FIXES: Record<string, [string, string, string][]> = {
     ["PSA 106:48", " Ikalimang Aklat", ""],
   ],
 };
+
+/**
+ * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
+ * is split there and the rest of its chapter renumbered, before anything else reads the lines.
+ */
+const SPLITS: Record<string, [string, string, string][]> = {
+  // eBible's Kralice file runs Exodus 2:11-12 and Acts 19:40-41 together (the printed Bible has 25 and 41 verses there,
+  // as does the copy at getbible.net, translation "bkr", compared on 2026-12-28).
+  "ces-kr": [
+    ["EXO", "2:11", "A sem i tam"],
+    ["ACT", "19:40", "A to pověděv"],
+  ],
+};
+
+function resplit(lines: string[], splits: [string, string, string][]) {
+  for (const [code, ref, opens] of splits) {
+    const [ch, v] = ref.split(":").map(Number);
+    const i = lines.findIndex((l) => l.startsWith(`${code} ${ref} `));
+    const at = i < 0 ? -1 : lines[i].indexOf(opens);
+    if (at < 0) throw new Error(`split ${code} ${ref}: "${opens}" not found`);
+    const head = `${code} ${ch}:`;
+    for (let j = i + 1; j < lines.length && lines[j].startsWith(head); j++)
+      lines[j] = lines[j].replace(/^(\S+ \d+:)(\d+)/, (_, a, n) => `${a}${Number(n) + 1}`);
+    lines.splice(i, 1, lines[i].slice(0, at).trimEnd(), `${head}${v + 1} ${lines[i].slice(at)}`);
+  }
+}
 
 /**
  * Source apparatus that is not Scripture text, removed BEFORE cleanText (each version's licenceNote says so):
@@ -82,6 +110,22 @@ const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]
   "swh-onen": [[/\s*\/\/\s*/g, " "]],
   // Tagalog ULB prints a lone "-" where it gave a verse's words together with its neighbour (see its versification map).
   "tgl-ulb": [[/^\s*-\s*$/, ""]],
+  // The Dutch 1917 file prints the other numbering beside a verse where they differ: "(5:24) Toen zeide de HEERE…".
+  "nld-sv": [[/\(\d{1,3}:\d{1,3}\)\s*/g, ""]],
+  // The Kralice file has a stray "#" before three words.
+  "ces-kr": [[/#/g, ""]],
+  // The Danish New Testament types its footnotes into the verse, "{ [*…] }", and marks their places with * or +.
+  "dan-1907": [
+    [/\{\s*\[Dansk31: \d+\]([^{}]*)\}/g, "$1"], // not a note: the 1931 verse numbering marked, with the verse's words
+    [/\s*\{[^{}]*\}/g, ""],
+    [/\[Dansk31: \d+\]\s*/g, ""], // the other numbering's verse numbers, left in front of a verse
+    [/[*+]+/g, ""],
+  ],
+  // The Norwegian Living New Testament has leftovers of a footnote conversion: "dedup$1", "$1" and a few backticks.
+  "nob-levende": [[/(dedup)?\$1|`/g, ""]],
+  // Judson's text types some verse numbers, in Western digits, into the words ("…ကြ၏။8တဖန်"); Burmese has its own digits,
+  // so no Western digit is the translation's.
+  "mya-judson": [[/\d+/g, ""]],
 };
 
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */
@@ -240,6 +284,8 @@ async function main() {
     }
   }
 
+  resplit(lines, SPLITS[version.id] ?? []);
+
   // 2b. Verses the VPL cuts short (see VPL_CUTS_VERSES)
   let usfm = new Map<string, string>();
   if (VPL_CUTS_VERSES.has(version.id)) {
@@ -296,6 +342,9 @@ async function main() {
         restored++;
       } else if (bare(whole).length > bare(src).length) unmatched.push(`${code} ${chS}:${v}`);
     }
+    // The Nepali VPL types the Song of Songs' speaker labels (a heading, not Scripture) into the verses; the USFM
+    // marks them apart, so that book is read from it.
+    if (version.id === "npi-samakalin" && code === "SOL" && whole !== undefined) src = whole;
     for (const [re, to] of SOURCE_CLEAN[version.id] ?? []) src = typeof to === "string" ? src.replace(re, to) : src.replace(re, to);
     let t = cleanText(src, !!version.import.stripBrackets);
     for (const [ref, from, to] of FIXES[version.id] ?? [])

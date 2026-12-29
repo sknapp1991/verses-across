@@ -31,6 +31,25 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
     ["gen", 35, 22, "یعقوب کے بَارہ بیٹے تھے:"],
     ["gen", 22, 23, "بھایٔی ناحوؔر سے پیدا ہویٔے۔"],
   ],
+  // Verse breaks eBible's file has lost, restored by the importer.
+  "ces-kr": [
+    ["exo", 2, 11, "jednoho z bratří jeho."],
+    ["exo", 2, 12, "a zahrabal jej v písku."],
+    ["exo", 2, 25, "a poznal Bůh."],
+    ["act", 19, 41, "rozpustil lid."],
+  ],
+  "nob-levende": [["rev", 4, 8, "og alltid kommer til å bli.”"]],
+  "pol-slowo": [["rev", 4, 8, "On był, jest i nadchodzi!”."]],
+  "hun-nyitott": [["rev", 4, 8, "és aki van, és aki eljövendő!“"]],
+  "ory-irv": [["rev", 4, 8, "ଈଶ୍ବର ପବିତ୍ର, ପବିତ୍ର, ପବିତ୍ର।”"]],
+  "tur-temel": [
+    ["rom", 1, 7, "lütuf ve esenlik diliyorum."],
+    ["2co", 1, 1, "bütün kutsal halkına selam!"],
+  ],
+  "npi-samakalin": [
+    ["gen", 22, 23, "नाहोरका निम्ति जन्माइन्।"],
+    ["gen", 35, 26, "याकोबका छोराहरू यिनै थिए।"],
+  ],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
   // so a switch back to it fails here.
   bsb: [
@@ -68,8 +87,17 @@ for (const [id, list] of Object.entries(ENDINGS))
 const LEAKS: Record<string, RegExp> = {
   "urd-oucv": /[\u200e\u200f]/,
   "swh-onen": /\/\//,
+  "nld-sv": /\(\d+:\d+\)/,
+  "ces-kr": /#/,
+  "dan-1907": /[{}*+]|Dansk31/,
+  "nob-levende": /dedup|\$|`/,
+  "mya-judson": /\d/,
+  "npi-samakalin": /ल्याऊन्। मित्रहरू/, // a speaker label of the Song of Songs (1:4) typed into the verse
   "tgl-ulb": /(Ikalawang|Ikatlong|Ika-apat na|Ikalimang) (aklat|libro)/i,
 };
+// A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin".split(" "))
+  LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];
   for (const book of await readdir(path.join(TEXTS, id), { withFileTypes: true })) {

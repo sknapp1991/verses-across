@@ -1,0 +1,16 @@
+{
+  "$comment": "Maps npi-samakalin verse slots onto the canonical \"eng\" grid used by kjv. Joined verses come from the \\v N-M markers in eBible.org's USFM (the VPL file keeps only the first number); extra verses the source counts at the end of 3 John or Revelation 12 go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "1th 4:3": "1th 4:3-4",
+    "gen 24:29": "gen 24:29-30",
+    "heb 6:1": "heb 6:1-2",
+    "luk 20:42": "luk 20:42-43",
+    "pro 26:18": "pro 26:18-19",
+    "psa 102:19": "psa 102:19-20",
+    "psa 102:21": "psa 102:21-22",
+    "psa 105:5": "psa 105:5-6",
+    "rom 2:19": "rom 2:19-20",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

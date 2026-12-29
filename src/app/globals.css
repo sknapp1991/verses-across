@@ -1424,9 +1424,10 @@ dialog.sheet[open] {
   line-height: calc(var(--reader-leading, 1.65) + 0.1);
   word-break: keep-all; /* Korean wraps between words, like English */
 }
-/* Devanagari (Hindi, Marathi) and Bengali: matras sit above and below the line, so a little more leading. */
+/* Devanagari (Hindi, Marathi, Nepali) and Bengali: matras sit above and below the line, so a little more leading. */
 .reader-text:lang(hi),
-.reader-text:lang(mr) {
+.reader-text:lang(mr),
+.reader-text:lang(ne) {
   font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", Mangal, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.25);
@@ -1445,6 +1446,32 @@ dialog.sheet[open] {
   font-family: "Noto Serif Telugu", "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", "Nirmala UI", Gautami, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.3); /* vowel signs and stacked consonants reach far above and below */
+}
+.reader-text:lang(gu) {
+  font-family: "Noto Serif Gujarati", "Noto Sans Gujarati", "Gujarati Sangam MN", "Nirmala UI", Shruti, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.25);
+}
+.reader-text:lang(kn) {
+  font-family: "Noto Serif Kannada", "Noto Sans Kannada", "Kannada Sangam MN", "Nirmala UI", Tunga, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.3);
+}
+.reader-text:lang(ml) {
+  font-family: "Noto Serif Malayalam", "Noto Sans Malayalam", "Malayalam Sangam MN", "Nirmala UI", Kartika, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.3);
+}
+.reader-text:lang(or) {
+  font-family: "Noto Serif Oriya", "Noto Sans Oriya", "Noto Sans Odia", "Oriya Sangam MN", "Nirmala UI", Kalinga, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.3);
+}
+/* Burmese: Unicode text (not Zawgyi). Stacked marks reach far above and below the line. */
+.reader-text:lang(my) {
+  font-family: "Noto Serif Myanmar", "Noto Sans Myanmar", "Myanmar Sangam MN", "Myanmar Text", Padauk, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.5);
 }
 /* Persian: the Naskh web font we already ship for Arabic (it has the Persian letters), then system fonts. */
 .reader-text:lang(fa) {
@@ -2829,7 +2856,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 /* ===== end Info pages facelift ===== */
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
-   1. Indonesian, Tagalog, Swahili, Yoruba and Hausa are in Latin letters too, so they get the reader's letter spacing.
+   1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian and Turkish are in
+      Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -2839,7 +2867,13 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(sw),
 .reader-text:lang(yo),
 .reader-text:lang(ha),
-.reader-text:lang(pl) {
+.reader-text:lang(pl),
+.reader-text:lang(nl),
+.reader-text:lang(cs),
+.reader-text:lang(da),
+.reader-text:lang(nb),
+.reader-text:lang(hu),
+.reader-text:lang(tr) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
@@ -2857,6 +2891,12 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(mr),
 .reader-text :lang(ta),
 .reader-text :lang(te),
+.reader-text :lang(ne),
+.reader-text :lang(gu),
+.reader-text :lang(kn),
+.reader-text :lang(ml),
+.reader-text :lang(or),
+.reader-text :lang(my),
 .reader-text :lang(pa),
 .reader-text :lang(sa),
 .reader-text :lang(pi) {

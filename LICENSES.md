@@ -57,6 +57,20 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Indian Revised Version (IRV) मराठी | Marathi | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [mar](https://ebible.org/Scriptures/details.php?id=mar) |
 | Open Yoruba Contemporary Bible | Yoruba | 2017 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [yor](https://ebible.org/Scriptures/details.php?id=yor) |
 | Open Hausa Contemporary Bible | Hausa | 2020 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [hausa](https://ebible.org/Scriptures/details.php?id=hausa) |
+| De Heilige Schrift, Statenvertaling (1917 text) | Dutch | 1917 | The States Translation (Statenvertaling, first printed 1637) | Public domain | [nld](https://ebible.org/Scriptures/details.php?id=nld) |
+| Bible Kralická 1613 | Czech | 1613 | Jan Blahoslav and the translators of the Unity of the Brethren | Public domain | [ces1613](https://ebible.org/Scriptures/details.php?id=ces1613) |
+| Det Nye Testamente (1907) | Danish | 1907 | Danish Bible Society (Det Danske Bibelselskab) | Public domain | [dan1931](https://ebible.org/Scriptures/details.php?id=dan1931) |
+| Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna | Finnish | 1976 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [fin](https://ebible.org/Scriptures/details.php?id=fin) |
+| En Levende Bok: Det Nye Testamentet | Norwegian | 2005 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [noblb](https://ebible.org/Scriptures/details.php?id=noblb) |
+| Słowo Życia (Nowy Testament) | Polish | 2016 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [polsz](https://ebible.org/Scriptures/details.php?id=polsz) |
+| Nyitott Újszövetség: élet, igazság és világosság | Hungarian | 2021 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [hun](https://ebible.org/Scriptures/details.php?id=hun) |
+| Açık Lisans Temel Türkçe Tercüme İncil | Turkish | 2023 | Biblica, Inc., The Translation Trust, OM UK and Global Nomads | **CC BY-SA 4.0**: credit + share-alike (see below) | [turobt](https://ebible.org/Scriptures/details.php?id=turobt) |
+| မြန်မာကျမ်းစာ (Judson Burmese Bible) | Burmese | 1840 | Adoniram Judson | Public domain | [myajvb](https://ebible.org/Scriptures/details.php?id=myajvb) |
+| ഇന്ത്യൻ റിവൈസ്ഡ് വേർഷൻ (IRV) - മലയാളം (Indian Revised Version, Malayalam) | Malayalam | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [mal](https://ebible.org/Scriptures/details.php?id=mal) |
+| ઇન્ડિયન રીવાઇઝ્ડ વર્ઝન ગુજરાતી - 2019 (Indian Revised Version, Gujarati) | Gujarati | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [guj2017](https://ebible.org/Scriptures/details.php?id=guj2017) |
+| ಇಂಡಿಯನ್ ರಿವೈಜ್ಡ್ ವರ್ಸನ್ (IRV) - ಕನ್ನಡ - 2019 (Indian Revised Version, Kannada) | Kannada | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [kanirv](https://ebible.org/Scriptures/details.php?id=kanirv) |
+| ଇଣ୍ଡିୟାନ ରିୱାଇସ୍ଡ୍ ୱରସନ୍ ଓଡିଆ (Indian Revised Version, Odia) | Odia | 2021 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [ory](https://ebible.org/Scriptures/details.php?id=ory) |
+| नेपाली समकालीन सर्वसुलभ संस्करण (Open Nepali Contemporary Version) | Nepali | 2024 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [npioncb](https://ebible.org/Scriptures/details.php?id=npioncb) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -68,6 +82,25 @@ licensors do not endorse these changes. The Urdu text is one of the four Biblica
 text drops the source's notes of Hebrew verse numbers, e.g. "(030-1)".
 Where a version numbers verses differently, `data/versification/<id>.json` maps it onto the site's KJV grid; a verse a
 translation leaves out (e.g. John 5:4 in the Chinese and Persian) shows as a gap.
+
+The rows from Statenvertaling to the Nepali Contemporary Version were added on 2026-12-28, each licence read that day
+on the version's eBible.org copyright page. New Testament only: the Danish 1907 (the 1931 Old Testament beside it is
+still marked as copyrighted), Finnish, Norwegian, Polish, Hungarian and Turkish. The Finnish, Norwegian and Polish
+texts are free retellings, and their reader notes say so. **CC BY-SA 4.0:** the Malayalam, Gujarati, Kannada and Odia
+IRV and the Biblica texts (Finnish, Norwegian, Polish, Hungarian, Turkish, Nepali) may be shared with credit, adapted
+only under the same licence, and are never gap-filled. Footnotes, cross-references and headings are left out, and the
+licensors do not endorse these changes. The Biblica texts, being changed copies, carry no Biblica trademark in their
+titles. Each is credited with its copyright line, the licence and Biblica's own notice, in the wording of its eBible.org
+page: "The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible." (Finnish, Norwegian,
+Polish, Hungarian) or "The original Work by its copyright holders is available for free at www.biblica.com and
+open.bible." (Turkish, Nepali). The Hungarian copyright line is eBible.org's "Copyright © 2003 by Biblica, Inc."
+Also changed: the Kralice Bible's two lost verse breaks are restored (Exodus 2:11-12, Acts 19:40-41; checked against a
+second copy) and three stray "#" removed; the Dutch second verse numbers, the Danish inline notes and numbering marks,
+the Norwegian file's "$1" leftovers, Judson's Western-digit verse numbers and one gloss (Psalm 113:9), the Finnish
+file's brackets around supplied words and the Nepali Song of Songs' speaker labels are left out.
+Not added: Japanese and Thai "Freedom Bible" files (the publisher calls both drafts), the Japanese 1965 New Testament
+(public domain in Japan by eBible.org's account; its status in the United States is unclear), Swedish, Greek, Amharic
+and a Latin-script Cornilescu Romanian (nothing on eBible.org under a licence we can use).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

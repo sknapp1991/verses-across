@@ -1,0 +1,28 @@
+{
+  "$comment": "Maps hun-nyitott verse slots onto the canonical \"eng\" grid used by kjv. Joined verses come from the \\v N-M markers in eBible.org's USFM (the VPL file keeps only the first number); extra verses the source counts at the end of 3 John or Revelation 12 go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "1co 13:12": "1co 13:12-13",
+    "rev 2:28": "rev 2:28-29",
+    "rev 4:10": "rev 4:10-11",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14",
+    "jhn 1:39": "jhn 1:38",
+    "luk 23:57": "luk 23:56",
+    "jhn 1:40": "jhn 1:39",
+    "jhn 1:41": "jhn 1:40",
+    "jhn 1:42": "jhn 1:41",
+    "jhn 1:43": "jhn 1:42",
+    "jhn 1:44": "jhn 1:43",
+    "jhn 1:45": "jhn 1:44",
+    "jhn 1:46": "jhn 1:45",
+    "jhn 1:47": "jhn 1:46",
+    "jhn 1:48": "jhn 1:47",
+    "jhn 1:49": "jhn 1:48",
+    "jhn 1:50": "jhn 1:49",
+    "jhn 1:51": "jhn 1:50",
+    "jhn 1:52": "jhn 1:51"
+  }
+}
