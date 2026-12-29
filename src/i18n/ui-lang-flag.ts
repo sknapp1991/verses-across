@@ -3,10 +3,11 @@
  * labels are in. Scripture text is never translated by this; each version keeps its own language.
  *
  * On for everyone since Dec 28 (it shipped dark first; Fable GO, the owner's yes for it to go public):
- *  - UI_LANG_DEFAULT_ON = true: Settings > Reading offers "Interface language" (English / Español), saved as
- *    settings.uiLang (per device, not synced). English stays the default: nobody gets Spanish without choosing it.
- *  - ?ui=es on any page picks Español on this device, ?ui=en English (both saved, so they stick); ui= then leaves the
- *    address. (While the flag was off, ?ui=es also turned on a per-device preview, UI_PREVIEW_KEY; setting the flag back
+ *  - UI_LANG_DEFAULT_ON = true: Settings > Reading offers "Interface language" (English / Español / Português /
+ *    Français; Portuguese and French added Dec 28), saved as settings.uiLang (per device, not synced). English stays the
+ *    default: nobody gets another language without choosing it.
+ *  - ?ui=es (or pt, fr) on any page picks that language on this device, ?ui=en English (all saved, so they stick); ui=
+ *    then leaves the address. (While the flag was off, ?ui=es also turned on a per-device preview, UI_PREVIEW_KEY; setting the flag back
  *    to false brings that back as it was.)
  * No URL changes (no /es/ paths yet) and nothing for search engines: the server always renders English.
  *
@@ -19,17 +20,23 @@ export const UI_LANG_DEFAULT_ON = true;
 /** This device's preview flag (localStorage "1"). */
 export const UI_PREVIEW_KEY = "va-ui-preview";
 
-export type UiLang = "en" | "es";
+export type UiLang = "en" | "es" | "pt" | "fr";
 /** The interface languages, with their own names (shown as they are in any interface language). */
 export const UI_LANGS: readonly { id: UiLang; name: string }[] = [
   { id: "en", name: "English" },
   { id: "es", name: "Español" },
+  { id: "pt", name: "Português" },
+  { id: "fr", name: "Français" },
 ];
-export const isUiLang = (x: unknown): x is UiLang => x === "en" || x === "es";
+const IDS: readonly string[] = UI_LANGS.map((l) => l.id);
+export const isUiLang = (x: unknown): x is UiLang => typeof x === "string" && IDS.indexOf(x) >= 0;
+/** The ?ui= values, for the regexes here and in the pre-paint script ("en|es|pt|fr"). */
+const UI_ALT = IDS.join("|");
+const UI_RE = new RegExp(`[?&]ui=(${UI_ALT})(?:&|$)`);
 
-/** What ?ui= in a query asks for: "es" turn on and pick Spanish, "en" turn off, null leave as it is. */
+/** What ?ui= in a query asks for: "es", "pt", "fr" turn on and pick that language, "en" turn off, null leave as it is. */
 export function uiAsked(search: string): UiLang | null {
-  const m = /[?&]ui=(en|es)(?:&|$)/.exec(search);
+  const m = UI_RE.exec(search);
   return m ? (m[1] as UiLang) : null;
 }
 
@@ -49,7 +56,7 @@ export function effectiveUiLang(setting: unknown, preview: boolean, asked: UiLan
 export function applyUiPreview(search: string): boolean {
   try {
     const asked = uiAsked(search);
-    if (asked === "es") localStorage.setItem(UI_PREVIEW_KEY, "1");
+    if (asked && asked !== "en") localStorage.setItem(UI_PREVIEW_KEY, "1");
     else if (asked === "en") localStorage.removeItem(UI_PREVIEW_KEY);
     return localStorage.getItem(UI_PREVIEW_KEY) === "1";
   } catch {
@@ -67,12 +74,12 @@ export function uiPreviewStored(): boolean {
 }
 
 /**
- * What a ?ui= does on this device: es turns the preview on and saves Español; en turns the preview off and saves
+ * What a ?ui= does on this device: es, pt or fr turns the preview on and saves that language; en turns the preview off and saves
  * English (so, with the flag on for everyone, ?ui=en sticks on the next visit too). `save` is null when the saved
  * setting already says so (nothing written: a first visit with ?ui=en saves no settings at all).
  */
 export function uiParamStep(asked: UiLang, saved: UiLang): { preview: boolean; save: UiLang | null } {
-  return { preview: asked === "es", save: saved === asked ? null : asked };
+  return { preview: asked !== "en", save: saved === asked ? null : asked };
 }
 
 /** A query string without ui= (the rest kept, in order); "" when nothing is left. */
@@ -94,6 +101,6 @@ export const UI_WAIT_MS = 2500;
  * English (everyone who hasn't opted in) changes nothing. Inside its own try; storage errors leave the preview off.
  */
 export const uiLangInitJs = (s: string) =>
-  `var uq=/[?&]ui=(en|es)(?:&|$)/.exec(location.search),uf=false;try{if(uq){if(uq[1]==="es")localStorage.setItem(${JSON.stringify(UI_PREVIEW_KEY)},"1");else localStorage.removeItem(${JSON.stringify(
+  `var uq=/[?&]ui=(${UI_ALT})(?:&|$)/.exec(location.search),uf=false;try{if(uq){if(uq[1]!=="en")localStorage.setItem(${JSON.stringify(UI_PREVIEW_KEY)},"1");else localStorage.removeItem(${JSON.stringify(
     UI_PREVIEW_KEY,
-  )})}uf=localStorage.getItem(${JSON.stringify(UI_PREVIEW_KEY)})==="1"}catch(e){}var ul=uq?uq[1]:((${UI_LANG_DEFAULT_ON ? "true" : "false"}||uf)&&${s}.uiLang==="es"?"es":"en");if(ul!=="en"){var ud=document.documentElement;ud.setAttribute("lang",ul);ud.setAttribute("data-ui",ul);ud.setAttribute("data-ui-wait","");setTimeout(function(){ud.removeAttribute("data-ui-wait")},${UI_WAIT_MS})}`;
+  )})}uf=localStorage.getItem(${JSON.stringify(UI_PREVIEW_KEY)})==="1"}catch(e){}var ul=uq?uq[1]:((${UI_LANG_DEFAULT_ON ? "true" : "false"}||uf)&&${JSON.stringify(IDS)}.indexOf(${s}.uiLang)>0?${s}.uiLang:"en");if(ul!=="en"){var ud=document.documentElement;ud.setAttribute("lang",ul);ud.setAttribute("data-ui",ul);ud.setAttribute("data-ui-wait","");setTimeout(function(){ud.removeAttribute("data-ui-wait")},${UI_WAIT_MS})}`;

@@ -28,7 +28,8 @@ Reina-Valera revisions do. The Deuterocanon (not in the RVR 1909) takes the usua
 Catholic names: Tobías, Judit, Sabiduría, Eclesiástico, Baruc, 1-2 Macabeos. Antiguo Testamento, Nuevo Testamento.
 Other works keep their catalog (English) names for now.
 Traditions (Cristianismo, Judaísmo…) and the menu's group and layer rows (Canon católico, Fuera del canon) are in the
-same file; a shelf that is not a Bible testament or the Apocrypha (Torah, Quran) keeps its English name for now.
+same file. Every other shelf (Torá, Corán, Homero, Novelas clásicas...) is in `src/i18n/shelves.ts`, beside its
+Portuguese and French names (Dec 28).
 
 ## Glossary
 
@@ -113,8 +114,12 @@ Extracted (both tables): the top bar, the menu and library list, the reader's to
 (controls.tsx), the verse menu, the version picker, Settings, the front door, Home's main cards, search, the phone's
 bottom tabs and More sheet, panel headers, the Listen buttons, the original-word numbers (Strong's) switch and its
 hints, the AI gap-fill note and offer (the note's own text stays English), the most common empty states and toasts.
-aria-labels and titles too. The front door's "Read the Bible" still opens John 1 in English (the WEB), and its Spanish
-line says so.
+Since Dec 28 also: the reader's versions chip, "Aa" button and table labels, the swipe hint, the "AI translation" badge
+over a column, the end-of-chapter "Sources & credits" and "Appears in themes", the "Lost? Ask me." bubble, language
+names in the versions list and colours list (`languageHeading`; languages beyond the tables come from the browser's
+`Intl.DisplayNames`), and every shelf name (`shelves.ts`).
+aria-labels and titles too. The front door's "Read the Bible" opens John 1 in la Reina-Valera 1909 (RVR 1909) for a Spanish
+interface (since Dec 28; front-door.ts BIBLE_VERSION_UI), and its line and hint say so.
 
 Not extracted (stay English): articles and their reader, About / info / help pages, the Study lab and its views, the
 catalog's texts (tradition and shelf names other than the Bible's, "about" notes), doorway pages, study paths,

@@ -66,7 +66,8 @@ export function StudiedBox({ bookRef, title }: { bookRef: BookRef; title: string
               type="button"
               onClick={() => {
                 const n = undoStudyAgain(bookRef);
-                toast(plural(t, "studied.tookBack", n, { title }));
+                // (English's rule, "one" for 1 only, in every language: the .one lines say "once", so 0 takes the {n} line)
+                toast(plural(t, "studied.tookBack", n, { title }, "en"));
               }}
               title={t("studied.undoTitle")}
               className="flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-line px-4 text-sm text-muted hover:border-faint hover:text-ink"

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import { usePathname } from "next/navigation";
 import { minimizeAi, openAi, useAiChat } from "@/lib/ai-chat";
 import { usePrivate } from "@/lib/privacy";
-import { askFromSearch, askHintDue, cleanHintStore, HINT_SHOW_MS, HINT_TEXT, isHomePath, OTHER_NOTE_SELECTOR, type HintStore } from "@/lib/helper-showcase";
+import { askFromSearch, askHintDue, cleanHintStore, HINT_SHOW_MS, isHomePath, OTHER_NOTE_SELECTOR, type HintStore } from "@/lib/helper-showcase";
 import { CloseIcon, SparkIcon } from "./icons";
 import { doorVisit } from "@/lib/front-door";
 import { useT } from "@/i18n/use-t";
@@ -111,6 +111,7 @@ function placeUnder(el: HTMLElement): Pos {
  */
 function AskHint({ anchor, helperOpen }: { anchor: RefObject<HTMLButtonElement | null>; helperOpen: boolean }) {
   const pathname = usePathname();
+  const tr = useT();
   const [pos, setPos] = useState<Pos | null>(null);
   const [fading, setFading] = useState(false);
   const openRef = useRef(helperOpen);
@@ -215,9 +216,10 @@ function AskHint({ anchor, helperOpen }: { anchor: RefObject<HTMLButtonElement |
             }}
             className="min-h-11 text-left hover:text-accent"
           >
-            {HINT_TEXT}
+            {/* (HINT_TEXT, helper-showcase.ts, is the same English) */}
+            {tr("ask.hint")}
           </button>
-          <button type="button" onClick={close} aria-label="Close the tip" title="Close" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-faint hover:bg-raised hover:text-ink">
+          <button type="button" onClick={close} aria-label={tr("ask.hintClose")} title={tr("common.close")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-faint hover:bg-raised hover:text-ink">
             <CloseIcon width={14} height={14} />
           </button>
         </div>

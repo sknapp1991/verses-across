@@ -1,0 +1,52 @@
+/** Shared words: panel headers, toasts, empty states in French (docs/i18n-fr-glossary.md). */
+import type { en } from "../common";
+export const fr: Partial<Record<keyof typeof en, string>> = {
+  // Shared
+  "common.close": "Fermer",
+  "common.panelOpen": "Ouvrir ce panneau",
+  "common.panelFold": "Replier ce panneau",
+  // The reader's bar (reader.tsx, study-drawer.tsx, tap-modes.tsx)
+  "reader.contents": "Sommaire",
+  "reader.contentsLabel": "Sommaire\u00a0: {name}, introduction et tous les chapitres",
+  "reader.contentsTitle": "{name}\u00a0: introduction et tous les chapitres",
+  "reader.prev": "Chapitre précédent",
+  "reader.next": "Chapitre suivant",
+  "reader.drawer": "Laboratoire d’étude à côté du texte",
+  "reader.drawerTitle": "Laboratoire d’étude\u00a0: échos, mots originaux, lieux et plus pour le verset que vous touchez",
+  "reader.drawerShort": "Laboratoire",
+  "reader.tap.highlight": "Surligner",
+  "reader.tap.words": "Mots",
+  "reader.tap.xref": "Références croisées",
+  "reader.tapLabel": "Toucher un verset\u00a0: surligner, mots, références croisées",
+  "reader.tapLabelOn": "Toucher un verset ({name} activé)\u00a0: surligner, mots, références croisées",
+  "reader.tapTitle": "Toucher un verset\u00a0: Surligner, Mots, Références croisées",
+  "reader.tapShort": "Toucher",
+  "reader.tapHint": "Quand l’une de ces options est activée, toucher un verset fait cette action au lieu d’ouvrir son menu.",
+  // The end of a chapter (studied-box.tsx)
+  "studied.marked": "{title} marqué comme étudié",
+  "studied.unmarked": "{title} n’est plus marqué",
+  "studied.done": "{title} — étudié",
+  "studied.doneTimes": "{title} — étudié {n} fois",
+  "studied.mark": "Marquer {title} comme étudié",
+  "studied.firstLast": "Première fois {first} · dernière {last}",
+  "studied.keeps": "Garde une trace datée dans Mon étude et un ✓ dans la bibliothèque",
+  "studied.times": "{title} étudié {n} fois",
+  "studied.again": "Je l’ai étudié à nouveau",
+  "studied.tookBack.one": "Dernière annulée\u00a0: {title} étudié une fois",
+  "studied.tookBack.other": "Dernière annulée\u00a0: {title} étudié {n} fois",
+  "studied.undoTitle": "Annuler la mention «\u00a0étudié à nouveau\u00a0» la plus récente (les dates précédentes restent)",
+  "studied.undo": "Annuler la dernière",
+  "studied.spotted": "Vous avez repéré une erreur ou vous avez une idée\u00a0?",
+  // Toasts
+  "toast.saved.fav": "{what} enregistré dans Favoris",
+  "toast.saved.later": "{what} enregistré dans À étudier plus tard",
+  "toast.removed.fav": "{what} retiré des Favoris",
+  "toast.removed.later": "{what} retiré de À étudier plus tard",
+  "toast.simple": "Le mode Simple masque les outils d’étude. Revenez quand vous voulez depuis l’Accueil ou dans Paramètres.",
+  "toast.simplePhone": "Le mode Simple masque les outils d’étude. Revenez quand vous voulez depuis l’Accueil ou dans Paramètres (le menu ☰).",
+  "toast.started": "Commencé\u00a0: {name}. Le jour 1 est prêt.",
+  "toast.stopped": "{name} arrêté (vos coches sont conservées)",
+  "toast.deleted": "{name} supprimé (vos coches sont conservées)",
+  // Shared buttons
+  "common.done": "Terminé",
+};

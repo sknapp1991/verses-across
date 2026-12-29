@@ -210,7 +210,11 @@ authorized translation; AI-translate text whose source licence is ND, or SA text
 `<T>` / `plural()`, one string file per area (`src/i18n/strings/*.ts`, English + Spanish), modern Spanish book names
 for the chrome (mostly as in the Reina-Valera; `books-es.ts`), and the setting "Interface language" in Settings >
 Reading (`settings.ts uiLang`, `ui-lang-flag.ts UI_LANG_DEFAULT_ON = true`; it shipped dark first). English stays the
-default; `?ui=es` / `?ui=en` pick a language from a link. No `/es/` paths yet; the server still renders English. What is and isn't extracted: `docs/i18n-es-glossary.md`. Tests:
+default; `?ui=es` / `?ui=en` pick a language from a link. No `/es/` paths yet; the server still renders English. What is and isn't extracted: `docs/i18n-es-glossary.md`.
+**Dec 28, later: Portuguese (Brazil) and French too**, the same way: `src/i18n/strings/pt/*.ts`, `strings/fr/*.ts`
+(100% of the keys), book names as in the Bíblia Livre (`books-pt.ts`) and the Louis Segond 1910 (`books-fr.ts`), shelf
+names for all three (`shelves.ts`), `?ui=pt` / `?ui=fr`, plurals with 0 in the singular for both (`pluralForm`).
+Glossaries: `docs/i18n-pt-glossary.md`, `docs/i18n-fr-glossary.md`. Tests:
 `scripts/test-i18n.mts` (missing keys, coverage), `scripts/test-ui-lang.mts` (the flag). The paragraphs below are the
 Dec 22 research, kept as written.
 

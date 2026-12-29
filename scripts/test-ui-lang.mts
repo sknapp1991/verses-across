@@ -3,6 +3,7 @@
  * English the default.
  *   npx tsx scripts/test-ui-lang.mts
  *
+ *  - Portuguese and French (Dec 28) work as Spanish does: ?ui=pt / ?ui=fr, saved, html lang, the wait
  *  - THE flag is on: Settings offers the switch to everyone, English stays the default, nobody gets Spanish without
  *    choosing it; ?ui=en sticks (saved) once the flag is on; with the flag off (as it shipped first) only a ?ui=es
  *    preview device gets it
@@ -62,6 +63,11 @@ check("?ui=es: preview on, Español saved", F.uiParamStep("es", "en"), { preview
 check("?ui=en: preview off, English saved", F.uiParamStep("en", "es"), { preview: false, save: "en" });
 check("?ui=en with English saved: nothing written", F.uiParamStep("en", "en"), { preview: false, save: null });
 check("?ui=es with Español saved: nothing written", F.uiParamStep("es", "es"), { preview: true, save: null });
+check("?ui=pt: preview on, Português saved", F.uiParamStep("pt", "en"), { preview: true, save: "pt" });
+check("?ui=fr over Español: Français saved", F.uiParamStep("fr", "es"), { preview: true, save: "fr" });
+check("the languages offered: English, Español, Português, Français (each in itself)", F.UI_LANGS.map((l) => `${l.id}:${l.name}`), ["en:English", "es:Español", "pt:Português", "fr:Français"]);
+check("flag on: a saved Português / Français shows", [F.effectiveUiLang("pt", false, null), F.effectiveUiLang("fr", false, null)], ["pt", "fr"]);
+check("isUiLang: the four, nothing else", [F.isUiLang("en"), F.isUiLang("pt"), F.isUiLang("fr"), F.isUiLang("de"), F.isUiLang("pt-BR"), F.isUiLang(3)], [true, true, true, false, false, false]);
 {
   const saved = F.uiParamStep("en", "es").save ?? "es";
   check("flag on: ?ui=en sticks on the next visit (no ?ui=)", F.effectiveUiLang(saved, false, null, true), "en");
@@ -73,7 +79,11 @@ check("?ui=es with Español saved: nothing written", F.uiParamStep("es", "es"), 
 check("?ui=es", F.uiAsked("?ui=es"), "es");
 check("?ui=en", F.uiAsked("?ui=en"), "en");
 check("in the middle", F.uiAsked("?v=web&ui=es&x=1"), "es");
+check("?ui=pt", F.uiAsked("?ui=pt"), "pt");
+check("?ui=fr in the middle", F.uiAsked("?v=lsg1910&ui=fr&x=1"), "fr");
 check("another language: ignored", F.uiAsked("?ui=de"), null);
+check("a longer value: ignored (pt-BR)", F.uiAsked("?ui=pt-BR"), null);
+check("a longer value: ignored (fra)", F.uiAsked("?ui=fra"), null);
 check("a longer name: ignored", F.uiAsked("?xui=es"), null);
 check("a longer value: ignored", F.uiAsked("?ui=esp"), null);
 check("withoutUi: alone", F.withoutUi("?ui=es"), "");
@@ -93,9 +103,9 @@ check("the pre-paint script carries the rule", THEME_INIT_SCRIPT.includes(F.uiLa
   let agree = 0;
   let total = 0;
   let englishTouched = 0;
-  for (const setting of [undefined, null, "en", "es", "fr", 3])
+  for (const setting of [undefined, null, "en", "es", "pt", "fr", "de", 3])
     for (const stored of [false, true])
-      for (const search of ["", "?ui=es", "?ui=en", "?a=1&ui=es&b=2", "?ui=de", "?xui=es"]) {
+      for (const search of ["", "?ui=es", "?ui=en", "?ui=pt", "?ui=fr", "?a=1&ui=fr&b=2", "?a=1&ui=es&b=2", "?ui=de", "?ui=pt-BR", "?xui=es"]) {
         total++;
         store.clear();
         if (stored) store.set(F.UI_PREVIEW_KEY, "1");
@@ -109,7 +119,7 @@ check("the pre-paint script carries the rule", THEME_INIT_SCRIPT.includes(F.uiLa
         if (scriptLang === want && scriptPreview === wantPreview) agree++;
         else console.log(`  differs: setting ${JSON.stringify(setting)}, stored ${stored}, ${search}: script ${scriptLang}/${scriptPreview}, rule ${want}/${wantPreview}`);
         if (scriptLang === "en" && (Object.keys(page.attrs).length || page.timers)) englishTouched++;
-        if (scriptLang === "es") check(`Spanish (${JSON.stringify(setting)}, ${stored}, ${search}): lang, data-ui and the wait (with its time limit)`, [page.attrs.lang, page.attrs["data-ui"], "data-ui-wait" in page.attrs, page.timers], ["es", "es", true, 1]);
+        if (scriptLang !== "en") check(`${scriptLang} (${JSON.stringify(setting)}, ${stored}, ${search}): lang, data-ui and the wait (with its time limit)`, [page.attrs.lang, page.attrs["data-ui"], "data-ui-wait" in page.attrs, page.timers], [scriptLang, scriptLang, true, 1]);
       }
   check(`the script and the rule agree (${agree} of ${total})`, agree, total);
   check("English: the script sets nothing (no attribute, no hidden page)", englishTouched, 0);
@@ -130,6 +140,9 @@ check("the pre-paint script carries the rule", THEME_INIT_SCRIPT.includes(F.uiLa
   const attrs2: Record<string, string> = {};
   new Function("s", "document", "localStorage", "location", "setTimeout", F.uiLangInitJs("s"))({}, { documentElement: { setAttribute: (k: string, v: string) => (attrs2[k] = v) } }, blocked, { search: "?ui=es" }, () => 0);
   check("storage blocked, ?ui=es: Spanish for this page", attrs2.lang, "es");
+  const attrs3: Record<string, string> = {};
+  new Function("s", "document", "localStorage", "location", "setTimeout", F.uiLangInitJs("s"))({}, { documentElement: { setAttribute: (k: string, v: string) => (attrs3[k] = v) } }, blocked, { search: "?ui=fr" }, () => 0);
+  check("storage blocked, ?ui=fr: French for this page (html lang=fr)", attrs3.lang, "fr");
 }
 
 /* ---------- 4. settings.ts ---------- */
@@ -143,6 +156,10 @@ check("the pre-paint script carries the rule", THEME_INIT_SCRIPT.includes(F.uiLa
   s3.updateSettings({ uiLang: "es" });
   check("settings: Español is saved under the settings key", (JSON.parse(store.get(STORAGE_KEY)!) as { uiLang?: unknown }).uiLang, "es");
   check("settings: read back on the next visit", (await fresh(4)).getSettings().uiLang, "es");
+  store.set(STORAGE_KEY, JSON.stringify({ uiLang: "fr" }));
+  check("settings: a saved Français stays", (await fresh(41)).getSettings().uiLang, "fr");
+  store.set(STORAGE_KEY, JSON.stringify({ uiLang: "pt" }));
+  check("settings: a saved Português stays", (await fresh(42)).getSettings().uiLang, "pt");
   store.set(STORAGE_KEY, JSON.stringify({ uiLang: "klingon" }));
   const s5 = await fresh(5);
   check("settings: junk reads as English", s5.getSettings().uiLang, "en");
@@ -170,6 +187,8 @@ check("the pre-paint script carries the rule", THEME_INIT_SCRIPT.includes(F.uiLa
   check("globals.css: the page waits only under html[data-ui-wait]", /html\[data-ui-wait\] body \{\s*visibility: hidden;\s*\}/.test(css), true);
   const panel = read("src/components/settings-panel.tsx");
   check("Settings: the switch where it is available (everyone, flag on)", /\{uiLangOffered && <InterfaceLanguage \/>\}/.test(panel) && /const uiLangOffered = useUiLangAvailable\(\);/.test(panel), true);
+  check("Settings: the four choices wrap at 320px (flex-wrap)", /role="radiogroup" aria-label=\{t\("set\.uiLang"\)\} className="flex flex-wrap/.test(panel), true);
+  check("globals.css: narrow top-bar labels shrink for every non-English interface", /html\[data-ui\] header\[data-top-bar\]/.test(css), true);
   check("Settings: each choice 44px, named in its own language", /role="radio"\s*lang=\{l\.id\}/.test(panel) && /h-11 min-w-11/.test(panel.slice(panel.indexOf("function InterfaceLanguage"))), true);
   const sync = read("src/i18n/use-t.tsx");
   check("UiLangSync: takes ui= out of the address with the rest kept", /replaceState\(window\.history\.state, "", `\$\{pathname\}\$\{withoutUi\(search\)\}\$\{hash\}`\)/.test(sync), true);

@@ -11,5 +11,6 @@ import * as search from "./strings/search";
 import * as settings from "./strings/settings";
 import * as home from "./strings/home";
 import * as common from "./strings/common";
+import * as reading from "./strings/reading";
 
-export const es: Partial<Record<MsgKey, string>> = { ...chrome.es, ...controls.es, ...verse.es, ...search.es, ...settings.es, ...home.es, ...common.es };
+export const es: Partial<Record<MsgKey, string>> = { ...chrome.es, ...controls.es, ...verse.es, ...search.es, ...settings.es, ...home.es, ...common.es, ...reading.es };

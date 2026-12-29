@@ -170,7 +170,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 /**
- * Interface language (Dec 28): English / Español, saved per device (settings.uiLang). Shown only where the switch is
+ * Interface language (Dec 28): English / Español / Português / Français, saved per device (settings.uiLang). Shown only where the switch is
  * available (i18n/ui-lang-flag.ts: this device's ?ui=es preview, until the owner turns it on for everyone). Each
  * language is named in itself, and marked with its own lang so a screen reader says it right.
  */
@@ -180,7 +180,7 @@ function InterfaceLanguage() {
   return (
     <div className="space-y-1.5">
       <Row label={t("set.uiLang")}>
-        <div role="radiogroup" aria-label={t("set.uiLang")} className="flex gap-1 rounded-lg border border-line p-1">
+        <div role="radiogroup" aria-label={t("set.uiLang")} className="flex flex-wrap gap-1 rounded-lg border border-line p-1">
           {UI_LANGS.map((l) => (
             <button
               key={l.id}

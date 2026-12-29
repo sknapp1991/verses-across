@@ -137,7 +137,7 @@ export type Settings = {
    * book's colours. Per device; read before the first paint too (theme-script.ts sets html[data-mood]).
    */
   bookMood: boolean;
-  /** Phone: a bottom tab bar (Read, Search, My Study, Plans, More; bottom-tabs.tsx). Off until the owner has tried it. */
+  /** Phone: a bottom tab bar (Read, Search, My Study, Guided, More; bottom-tabs.tsx). Off until the owner has tried it. */
   bottomTabs: boolean;
   /**
    * Show reading progress (Dec 15, calm by default): Simple's weekly dots, the level number and ring on the Progress

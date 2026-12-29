@@ -69,7 +69,7 @@ import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
 import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood, useMoodKeep } from "./book-mood";
 import { useBookLabel, useT, useUiLang } from "@/i18n/use-t";
-import { languageLabel, type MsgKey } from "@/i18n";
+import { languageLabel, type MsgKey, type Translate } from "@/i18n";
 /** useLayoutEffect in the browser, useEffect on the server (no warning there). */
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -908,6 +908,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
 /** "‹ Genesis 1" / "Genesis 3 ›" while swiping; turns solid once letting go will change chapter. */
 function SwipeHintView({ hint, prev, next }: { hint: SwipeHint; prev?: BookRef; next?: BookRef }) {
   const refLabel = useRefLabel();
+  const tr = useT();
   if (!hint) return null;
   const to = hint.dir === "prev" ? prev : next;
   if (!to) return null;
@@ -921,7 +922,7 @@ function SwipeHintView({ hint, prev, next }: { hint: SwipeHint; prev?: BookRef; 
       style={{ opacity: 0.35 + hint.progress * 0.65 }}
     >
       {hint.dir === "prev" ? `‹ ${refLabel(to)}` : `${refLabel(to)} ›`}
-      <span className="block text-center text-[11px] font-normal">{ready ? "Let go to open" : "Keep swiping"}</span>
+      <span className="block text-center text-[11px] font-normal">{ready ? tr("reader.swipeLetGo") : tr("reader.swipeKeep")}</span>
     </div>
   );
 }
@@ -959,6 +960,7 @@ function ChapterHeader({
 }) {
   const book = findBook(bookRef.work, bookRef.book)!;
   const names = useBookLabel();
+  const tr = useT();
   const abbrs = versions.map((id) => getVersion(id)?.abbr ?? id);
   return (
     // Phone landscape (short): one row — the name, the versions chip and the buttons — so the text starts sooner.
@@ -971,7 +973,7 @@ function ChapterHeader({
         ) : (
           // Where the book sits, as real links (docs/seo-plan.md: crawlable breadcrumbs): the tradition's own page
           // (/traditions/<id>, src/lib/tradition-hubs.ts; else its place in "All scriptures"), the shelf in "All scriptures"
-          <nav aria-label="Breadcrumb" className="truncate text-xs font-medium uppercase tracking-wider text-faint pland:hidden">
+          <nav aria-label={tr("reader.breadcrumb")} className="truncate text-xs font-medium uppercase tracking-wider text-faint pland:hidden">
             <Link href={traditionPageHref(book.religion.id)} prefetch={false} className="hover:text-muted hover:underline">
               {names.tradition(book.religion.id, book.religion.name)}
             </Link>
@@ -1004,7 +1006,7 @@ function ChapterHeader({
           <button
             type="button"
             onClick={() => openSheet("versions")}
-            aria-label={`Versions: ${abbrs.join(", ")}. Change versions and languages`}
+            aria-label={tr("reader.versionsLabel", { list: abbrs.join(", ") })}
             className="mt-1 flex min-h-10 max-w-full items-center pland:mt-0"
           >
             <span className="flex h-8 max-w-full items-center gap-1.5 rounded-full border border-line bg-raised pl-2.5 pr-2 text-xs font-semibold text-muted">
@@ -1025,8 +1027,8 @@ function ChapterHeader({
           <button
             type="button"
             onClick={() => openSheet("text")}
-            aria-label="Text settings"
-            title="Text size, columns or stacked, width, alignment and colours"
+            aria-label={tr("ctl.textSettings")}
+            title={tr("reader.textSettingsTitle")}
             className="flex h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-raised px-2 text-muted hover:text-ink"
           >
             <span aria-hidden className="font-serif text-base font-semibold leading-none">Aa</span>
@@ -1083,6 +1085,7 @@ const BAR_TOP = "top-[57px] pland:top-[45px] desk:top-0";
  * top of the text while it scrolls, so they're always one tap away.
  */
 function ChapterBar({ bookRef, versions, prev, next, column }: { bookRef: BookRef; versions: string[]; prev?: BookRef; next?: BookRef; column: boolean }) {
+  const tr = useT();
   const abbrs = versions.map((id) => getVersion(id)?.abbr ?? id);
   return (
     <div
@@ -1093,7 +1096,7 @@ function ChapterBar({ bookRef, versions, prev, next, column }: { bookRef: BookRe
         <button
           type="button"
           onClick={() => openSheet("versions")}
-          aria-label={`Versions: ${abbrs.join(", ")}. Change versions and languages`}
+          aria-label={tr("reader.versionsLabel", { list: abbrs.join(", ") })}
           className="flex min-h-11 min-w-0 items-center"
         >
           <span className="flex h-8 max-w-full items-center gap-1.5 rounded-full border border-line bg-raised pl-2.5 pr-2 text-xs font-semibold text-muted">
@@ -1109,8 +1112,8 @@ function ChapterBar({ bookRef, versions, prev, next, column }: { bookRef: BookRe
           <button
             type="button"
             onClick={() => openSheet("text")}
-            aria-label="Text settings"
-            title="Text size, columns or stacked, width, alignment and colours"
+            aria-label={tr("ctl.textSettings")}
+            title={tr("reader.textSettingsTitle")}
             className="flex h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-raised px-2 text-muted hover:text-ink"
           >
             <span aria-hidden className="font-serif text-base font-semibold leading-none">Aa</span>
@@ -1131,6 +1134,7 @@ function ChapterBar({ bookRef, versions, prev, next, column }: { bookRef: BookRe
 function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { title: string; subtitle?: string; bookRef: BookRef; versions: string[]; prev?: BookRef; next?: BookRef }) {
   const book = findBook(bookRef.work, bookRef.book)!;
   const names = useBookLabel();
+  const tr = useT();
   return (
     // A container: when the reading area is narrow (panels open beside it) the settings fold into one button,
     // so the bar stays one row.
@@ -1148,7 +1152,7 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
           {subtitle && <span className="ml-2 font-serif text-base font-normal text-muted">{subtitle}</span>}
         </p>
       </div>
-      <div role="group" aria-label="Text settings" className="hidden shrink-0 items-center gap-1 @min-[48rem]:flex">
+      <div role="group" aria-label={tr("ctl.textSettings")} className="hidden shrink-0 items-center gap-1 @min-[48rem]:flex">
         <ViewToggle compact />
         <WidthButton />
         <TextMenuButton />
@@ -1255,13 +1259,14 @@ function NumsButton() {
 function VersionLabel({ version, compact = false }: { version: Version; compact?: boolean }) {
   const lang = getLanguage(version.language);
   const langName = languageLabel(useUiLang(), version.language, lang.name);
+  const tr = useT();
   return (
     <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5" title={`${version.name} (${version.yearNote ?? version.year}) — ${langName}`}>
       <span className="font-semibold text-ink">{version.abbr}</span>
       {/* Never cut short ("Spa…"): the name wraps under the abbreviation when the column is narrow. */}
       {!compact && <span className="whitespace-nowrap text-faint">{langName}</span>}
       {version.kind === "ai" && (
-        <span className="rounded bg-accent-soft px-1 text-[10px] font-bold uppercase text-accent">AI translation</span>
+        <span className="rounded bg-accent-soft px-1 text-[10px] font-bold uppercase text-accent">{tr("reader.aiBadge")}</span>
       )}
     </span>
   );
@@ -1270,6 +1275,7 @@ function VersionLabel({ version, compact = false }: { version: Version; compact?
 /** The unnumbered line a version prints before verse 1 (the basmala over a surah in the Arabic Qur'an). */
 function ChapterHead({ text, version }: { text: string; version: Version }) {
   const settings = useSettings();
+  const tr = useT();
   return (
     <p
       lang={version.language}
@@ -1278,7 +1284,7 @@ function ChapterHead({ text, version }: { text: string; version: Version }) {
       className="reader-text"
       // inline: the unlayered .reader-text rule (text-align: var(--reader-align)) beats Tailwind's text-center
       style={{ color: readerInk(versionColor(settings, version), settings.textContrast), textAlign: "center" }}
-      title="Heading, not a numbered verse"
+      title={tr("reader.headTitle")}
     >
       {text}
     </p>
@@ -1288,35 +1294,36 @@ function ChapterHead({ text, version }: { text: string; version: Version }) {
 /** A loaded column's chapter head, if it has one. */
 const headOf = (c: Col) => (c.entry.status === "ok" ? c.entry.data.head : undefined);
 
-function contLabel(cont: string, chapter: number) {
+function contLabel(tr: Translate, cont: string, chapter: number) {
   const [c, v] = cont.split(":");
-  return Number(c) === chapter ? `joined with v. ${v}` : `joined with ${cont}`;
+  return Number(c) === chapter ? tr("reader.joinedV", { v }) : tr("reader.joinedRef", { ref: cont });
 }
 
 function Cell({ verse, version, chapter, box }: { verse: Verse | null; version: Version; chapter: number; box?: React.ReactNode }) {
   const color = versionColor(useSettings(), version);
+  const tr = useT();
   if (!verse)
     return (
-      <span className="text-faint" title="Not present in this version">
+      <span className="text-faint" title={tr("reader.notPresent")}>
         {box}—
       </span>
     );
   if (verse.cont)
     return (
-      <span className="text-sm italic text-faint" title="This version prints this verse together with an earlier one">
-        {box}↑ {contLabel(verse.cont, chapter)}
+      <span className="text-sm italic text-faint" title={tr("reader.joinedTitle")}>
+        {box}↑ {contLabel(tr, verse.cont, chapter)}
       </span>
     );
   return (
     <VerseText v={verse.v} version={version.id} lang={version.language} dir={version.dir} color={color}>
       {box}
       {verse.n ? (
-        <span className="mr-1 select-none font-sans text-[0.65em] font-semibold text-faint" title={`Numbered ${verse.n} in ${version.abbr}`}>
+        <span className="mr-1 select-none font-sans text-[0.65em] font-semibold text-faint" title={tr("reader.numbered", { n: verse.n, abbr: version.abbr })}>
           ({verse.n})
         </span>
       ) : (
         verse.to && (
-          <span className="mr-1 select-none font-sans text-[0.65em] font-semibold text-faint" title={`${version.abbr} prints these verses as one`}>
+          <span className="mr-1 select-none font-sans text-[0.65em] font-semibold text-faint" title={tr("reader.asOne", { abbr: version.abbr })}>
             ({rangeLabel(verse, chapter)})
           </span>
         )
@@ -1347,6 +1354,7 @@ function ColumnView({
   onReorder: (from: number, to: number) => void;
 }) {
   const { drag, handlers } = useColumnDrag(onReorder);
+  const tr = useT();
   const n = cols.length;
   // One version with a chosen column width: keep that width (centred) instead of filling the screen, but
   // never narrower than a comfortable reading width (a width set small to fit five columns elsewhere
@@ -1377,7 +1385,7 @@ function ColumnView({
   return (
     <div
       role="table"
-      aria-label="Parallel versions"
+      aria-label={tr("reader.parallel")}
       data-columns={n}
       className="grid min-w-full"
       style={{
@@ -1686,16 +1694,16 @@ function ColumnError({ col, inline = false, stuck = false }: { col: Col; inline?
           </>
         )}
         {/* Never shown since Dec 28 2026 (GAP_PLANNED in catalog.ts is empty); kept for a future planned language. */}
-        {planned && <> · an AI translation into {planned} is coming</>}
+        {planned && <> · {t("reader.aiComing", { lang: planned })}</>}
         {stuck && <ReadInstead book={col.book} candidates={(DEFAULT_VERSIONS[ref.work] ?? []).filter((v) => !versions.includes(v))} />}
       </span>
     );
   }
   return (
     <span className={`${inline ? "" : "mt-1 flex"} items-center gap-2 text-xs text-red-700 dark:text-red-400`} role="alert">
-      Couldn’t load ({col.entry.message}).{" "}
+      {t("reader.loadFailed", { msg: col.entry.message })}{" "}
       <button type="button" onClick={col.retry} className="min-h-8 font-semibold underline underline-offset-2">
-        Retry
+        {t("reader.retry")}
       </button>
     </span>
   );
@@ -1723,8 +1731,9 @@ function SkeletonLine() {
   return <span className="block h-4 w-full animate-pulse rounded bg-line/70" aria-hidden />;
 }
 function Skeleton() {
+  const tr = useT();
   return (
-    <div className="space-y-3 py-4" aria-label="Loading" role="status">
+    <div className="space-y-3 py-4" aria-label={tr("verse.loading")} role="status">
       {Array.from({ length: 8 }, (_, i) => (
         <span key={i} className="block h-4 animate-pulse rounded bg-line/70" style={{ width: `${70 + ((i * 37) % 30)}%` }} />
       ))}
@@ -1734,9 +1743,10 @@ function Skeleton() {
 
 /** "Appears in themes: Forgiveness · Mercy and compassion", each a link to its theme page (server-rendered too). */
 function ChapterThemes({ list }: { list: { id: string; name: string }[] }) {
+  const tr = useT();
   return (
     <p className="mx-auto max-w-3xl px-4 pt-6 text-sm leading-relaxed text-muted md:px-8">
-      Appears in themes:{" "}
+      {tr("reader.themes")}{" "}
       {list.map((t, i) => (
         <Fragment key={t.id}>
           {i > 0 && " · "}
@@ -1751,9 +1761,10 @@ function ChapterThemes({ list }: { list: { id: string; name: string }[] }) {
 
 function ChapterNav({ prev, next, versions }: { prev?: BookRef; next?: BookRef; versions: string[] }) {
   const refLabel = useRefLabel();
+  const tr = useT();
   const cls = "flex min-h-12 flex-1 items-center gap-2 rounded-xl border border-line bg-raised px-4 text-sm hover:border-faint";
   return (
-    <nav aria-label="Chapter navigation" data-chapter-nav className="mx-auto flex max-w-3xl gap-3 px-4 pb-4 pt-8 md:px-8">
+    <nav aria-label={tr("reader.chapterNav")} data-chapter-nav className="mx-auto flex max-w-3xl gap-3 px-4 pb-4 pt-8 md:px-8">
       {prev ? (
         <Link href={readHref(prev, versions)} className={cls}>
           <ChevronLeft className="shrink-0 text-faint" />
@@ -1779,11 +1790,12 @@ function ChapterNav({ prev, next, versions }: { prev?: BookRef; next?: BookRef; 
  * them): always there as the licences ask, without a block of small print between chapters while scrolling.
  */
 function Attribution({ versions }: { versions: Version[] }) {
+  const tr = useT();
   return (
     <footer className="mx-auto max-w-3xl px-4 pb-10 pt-2 text-xs leading-relaxed text-faint md:px-8">
       <details className="group">
         <summary className="flex min-h-9 cursor-pointer list-none items-center justify-center gap-1 select-none hover:text-muted [&::-webkit-details-marker]:hidden">
-          Sources &amp; credits: {versions.map((v) => v.abbr).join(" · ")}
+          {tr("reader.credits", { list: versions.map((v) => v.abbr).join(" · ") })}
           <ChevronDown width={12} height={12} className="transition-transform group-open:rotate-180" />
         </summary>
         <div className="space-y-1 pt-1">
@@ -1792,7 +1804,7 @@ function Attribution({ versions }: { versions: Version[] }) {
           <span className="font-semibold">{v.abbr}</span> — {v.name} ({v.yearNote ?? v.year}). {v.license}.{" "}
           {v.attribution}{" "}
           <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-muted">
-            Source
+            {tr("reader.source")}
           </a>
         </p>
       ))}

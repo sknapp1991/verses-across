@@ -1790,10 +1790,18 @@ html:not([data-notes="hidden"]) .version-note-hidden {
     width: 2.25rem;
   }
 }
-/* Spanish: "Preguntar" and "Escuchar" are too wide for those narrow buttons at 9px */
+/* Other interface languages: "Preguntar", "Perguntar", "Escuchar", "Demander" are too wide for those narrow buttons
+   at 9px (html[data-ui] is set only for a non-English interface) */
 @media (max-width: 360px) {
-  html[data-ui="es"] header[data-top-bar] .h-12.w-12 > span[aria-hidden].leading-none {
+  html[data-ui] header[data-top-bar] .h-12.w-12 > span[aria-hidden].leading-none {
     font-size: 8px;
+    letter-spacing: -0.2px;
+  }
+}
+/* ...and the phone's bottom tabs ("Mon étude", "Mi estudio", "Meu estudo" at 11px are cut short at 320px; bottom-tabs.tsx) */
+@media (max-width: 360px) {
+  html[data-ui] .bt-label {
+    font-size: 10px;
     letter-spacing: -0.2px;
   }
 }

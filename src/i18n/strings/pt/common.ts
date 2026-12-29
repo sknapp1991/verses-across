@@ -1,0 +1,52 @@
+/** Shared words: panel headers, toasts, empty states, in Brazilian Portuguese (docs/i18n-pt-glossary.md). */
+import type { en } from "../common";
+export const pt: Partial<Record<keyof typeof en, string>> = {
+  // Compartilhados
+  "common.close": "Fechar",
+  "common.panelOpen": "Abrir este painel",
+  "common.panelFold": "Recolher este painel",
+  // A barra do leitor (reader.tsx, study-drawer.tsx, tap-modes.tsx)
+  "reader.contents": "Sumário",
+  "reader.contentsLabel": "Sumário: {name}, introdução e todos os capítulos",
+  "reader.contentsTitle": "{name}: introdução e todos os capítulos",
+  "reader.prev": "Capítulo anterior",
+  "reader.next": "Próximo capítulo",
+  "reader.drawer": "Laboratório de estudo ao lado do texto",
+  "reader.drawerTitle": "Laboratório de estudo: ecos, palavras originais, lugares e mais para o versículo que você tocar",
+  "reader.drawerShort": "Laboratório",
+  "reader.tap.highlight": "Destacar",
+  "reader.tap.words": "Palavras",
+  "reader.tap.xref": "Referências cruzadas",
+  "reader.tapLabel": "Toque em um versículo: destacar, palavras, referências cruzadas",
+  "reader.tapLabelOn": "Toque em um versículo ({name} ativado): destacar, palavras, referências cruzadas",
+  "reader.tapTitle": "Toque em um versículo: Destacar, Palavras, Referências cruzadas",
+  "reader.tapShort": "Tocar",
+  "reader.tapHint": "Com uma destas opções ativada, tocar em um versículo faz isso em vez de abrir o menu dele.",
+  // O fim de um capítulo (studied-box.tsx)
+  "studied.marked": "{title} marcado como estudado",
+  "studied.unmarked": "{title} desmarcado",
+  "studied.done": "{title} — estudado",
+  "studied.doneTimes": "{title} — estudado {n} vezes",
+  "studied.mark": "Marcar {title} como estudado",
+  "studied.firstLast": "Primeira vez {first} · última {last}",
+  "studied.keeps": "Guarda um registro com data em Meu estudo e um ✓ na biblioteca",
+  "studied.times": "{title} estudado {n} vezes",
+  "studied.again": "Estudei de novo",
+  "studied.tookBack.one": "O último foi desfeito: {title} estudado uma vez",
+  "studied.tookBack.other": "O último foi desfeito: {title} estudado {n} vezes",
+  "studied.undoTitle": "Desfazer o “estudei de novo” mais recente (as datas anteriores ficam)",
+  "studied.undo": "Desfazer o último",
+  "studied.spotted": "Viu um erro ou tem uma ideia?",
+  // Avisos
+  "toast.saved.fav": "{what} salvo em Favoritos",
+  "toast.saved.later": "{what} salvo em Estudar depois",
+  "toast.removed.fav": "{what} removido de Favoritos",
+  "toast.removed.later": "{what} removido de Estudar depois",
+  "toast.simple": "O modo Simples oculta as ferramentas de estudo. Volte quando quiser pelo Início ou em Configurações.",
+  "toast.simplePhone": "O modo Simples oculta as ferramentas de estudo. Volte quando quiser pelo Início ou em Configurações (o menu ☰).",
+  "toast.started": "Você começou: {name}. O dia 1 está pronto.",
+  "toast.stopped": "Você parou {name} (suas marcações ficam guardadas)",
+  "toast.deleted": "Você excluiu {name} (suas marcações ficam guardadas)",
+  // Botões compartilhados
+  "common.done": "Concluído",
+};

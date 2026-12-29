@@ -141,7 +141,7 @@ function Face({ icon, label }: { icon: ReactNode; label: string }) {
       <span aria-hidden className="flex h-6 items-center">
         {icon}
       </span>
-      <span className="max-w-full truncate">{label}</span>
+      <span className="bt-label max-w-full truncate">{label}</span>
     </>
   );
 }

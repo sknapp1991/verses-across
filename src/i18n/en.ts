@@ -13,9 +13,10 @@ import * as search from "./strings/search";
 import * as settings from "./strings/settings";
 import * as home from "./strings/home";
 import * as common from "./strings/common";
+import * as reading from "./strings/reading";
 
-export const en = { ...chrome.en, ...controls.en, ...verse.en, ...search.en, ...settings.en, ...home.en, ...common.en };
+export const en = { ...chrome.en, ...controls.en, ...verse.en, ...search.en, ...settings.en, ...home.en, ...common.en, ...reading.en };
 
 export type MsgKey = keyof typeof en;
 /** The areas, for the tests (each area's own keys). */
-export const AREAS = { chrome: chrome.en, controls: controls.en, verse: verse.en, search: search.en, settings: settings.en, home: home.en, common: common.en } as const;
+export const AREAS = { chrome: chrome.en, controls: controls.en, verse: verse.en, search: search.en, settings: settings.en, home: home.en, common: common.en, reading: reading.en } as const;

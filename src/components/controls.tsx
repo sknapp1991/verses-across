@@ -47,8 +47,8 @@ import { themeIsDark } from "@/lib/settings";
 import { openCustomColours } from "./custom-colours";
 import { ACCENT_SWATCH, MAIN_PALETTES, PALETTE_PREVIEW, paletteForcesDark, UI_ACCENTS, type UiAccent, type UiPalette } from "@/lib/palette";
 import { disableDailyPush } from "@/lib/push";
-import { tNow, useT } from "@/i18n/use-t";
-import { plural, type MsgKey } from "@/i18n";
+import { tNow, useT, useUiLang } from "@/i18n/use-t";
+import { languageHeading, plural, type MsgKey } from "@/i18n";
 
 /** An on/off switch (a sliding pill), used for the yes/no settings. */
 export function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (on: boolean) => void; label: React.ReactNode; hint?: React.ReactNode }) {
@@ -369,6 +369,12 @@ function VersionColorSwatch({ id, language, abbr }: { id: string; language: stri
   );
 }
 
+/** A language's name in the interface language, capitalised, for headings and rows ("Francés", "Anglais"; English as is). */
+function useLangName() {
+  const ui = useUiLang();
+  return (code: string, name: string) => languageHeading(ui, code, name);
+}
+
 /**
  * The chosen versions in display order. Reorder by dragging the handle (mouse or touch) or with ▲/▼;
  * the order is saved in the URL (?v=) and on the device.
@@ -377,6 +383,7 @@ function OrderList({ versions, setVersions }: { versions: string[]; setVersions:
   const listRef = useRef<HTMLOListElement>(null);
   const [drag, setDrag] = useState<{ id: string; over: number } | null>(null);
   const t = useT();
+  const langName = useLangName();
   const move = (from: number, to: number) => {
     if (to < 0 || to >= versions.length || from === to) return;
     const next = [...versions];
@@ -425,7 +432,7 @@ function OrderList({ versions, setVersions }: { versions: string[]; setVersions:
               <span className="w-5 text-center text-xs tabular-nums text-faint">{i + 1}</span>
               <VersionColorSwatch id={id} language={v.language} abbr={v.abbr} />
               <span className="min-w-0 flex-1 truncate text-sm">
-                <span className="font-medium">{v.abbr}</span> <span className="text-faint">{getLanguage(v.language).name}</span>
+                <span className="font-medium">{v.abbr}</span> <span className="text-faint">{langName(v.language, getLanguage(v.language).name)}</span>
               </span>
               <button type="button" aria-label={t("ctl.moveUp", { abbr: v.abbr })} disabled={i === 0} onClick={() => move(i, i - 1)} className="flex h-11 w-9 items-center justify-center text-muted disabled:opacity-30">
                 ▲
@@ -1174,6 +1181,7 @@ export function LanguageColors() {
   const s = useSettings();
   const one = useOneVersion();
   const t = useT();
+  const langName = useLangName();
   if (one) return null; // (colours tell columns apart: nothing to tell apart with one version)
   return (
     <div className="space-y-2">
@@ -1199,7 +1207,7 @@ export function LanguageColors() {
               <div key={l.code} className="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm hover:bg-raised">
                 <ColorPicker
                   value={color}
-                  label={t("ctl.colourOf", { name: l.name })}
+                  label={t("ctl.colourOf", { name: langName(l.code, l.name) })}
                   onPick={(c) => updateSettings({ palette: { ...getSettings().palette, [l.code]: c } })}
                 >
                   <span
@@ -1209,7 +1217,7 @@ export function LanguageColors() {
                   />
                 </ColorPicker>
                 <span className="min-w-0 truncate" style={{ color: color || undefined }}>
-                  {l.name}
+                  {langName(l.code, l.name)}
                 </span>
               </div>
             );
@@ -1328,6 +1336,7 @@ function OneVersionChooser() {
   const current = versions[0];
   const originals = all.filter((v) => ORIGINAL_LANGS.includes(v.language));
   const t = useT();
+  const langName = useLangName();
   const row = (v: (typeof all)[number]) => {
     const on = v.id === current;
     return (
@@ -1358,8 +1367,8 @@ function OneVersionChooser() {
         </section>
       )}
       {LANGUAGES.filter((lang) => !ORIGINAL_LANGS.includes(lang.code) && all.some((v) => v.language === lang.code)).map((lang) => (
-        <section key={lang.code} aria-label={lang.name}>
-          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{lang.name}</h3>
+        <section key={lang.code} aria-label={langName(lang.code, lang.name)}>
+          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{langName(lang.code, lang.name)}</h3>
           {(groupEnglish(all.filter((v) => v.language === lang.code), lang.code) ?? [{ label: "", items: all.filter((v) => v.language === lang.code) }]).map((g) => (
             <div key={g.label}>
               {g.label && <GroupLabel label={g.label} />}
@@ -1768,6 +1777,7 @@ function FullVersionChooser() {
   const selected = new Set(versions);
   const lastOne = versions.length <= 1;
   const t = useT();
+  const langName = useLangName();
   const toggle = (id: string, on: boolean) => {
     // New versions are added at the end; removing keeps the order of the rest.
     // (keepSaved: on an address with one version, the saved ones aren't replaced; lib/mode-versions.ts)
@@ -1792,10 +1802,10 @@ function FullVersionChooser() {
         const vs = all.filter((v) => v.language === lang.code);
         const isBase = lang.code === "en";
         return (
-          <section key={lang.code} aria-label={lang.name}>
+          <section key={lang.code} aria-label={langName(lang.code, lang.name)}>
             <h3 className="mb-1 flex items-baseline gap-2 px-2 text-xs font-semibold uppercase tracking-wide text-faint">
-              {lang.name}
-              {lang.native !== lang.name && (
+              {langName(lang.code, lang.name)}
+              {lang.native.toLowerCase() !== langName(lang.code, lang.name).toLowerCase() && (
                 <span lang={lang.code} dir={lang.dir} className="font-normal normal-case tracking-normal">
                   {lang.native}
                 </span>
@@ -1821,7 +1831,7 @@ function FullVersionChooser() {
             <summary className="cursor-pointer select-none py-1 hover:text-muted">
               {plural(t, "ctl.notYet", soon.length)}
             </summary>
-            <p className="pt-1 leading-relaxed">{soon.map((l) => l.name).join(" · ")}</p>
+            <p className="pt-1 leading-relaxed">{soon.map((l) => langName(l.code, l.name)).join(" · ")}</p>
           </details>
         );
       })()}

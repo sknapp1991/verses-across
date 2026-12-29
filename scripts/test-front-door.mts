@@ -7,9 +7,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { findBook, getVersion, versionsForWork } from "../src/lib/catalog";
 import { parseWith } from "../src/lib/theme-compare";
 import { en } from "../src/i18n/en";
+import { translate } from "../src/i18n";
 import {
   BIBLE_START,
   BIBLE_VERSION,
+  bibleVersionFor,
   DOOR_CHOICES,
   FAITHS_HREF,
   FRONT_DOOR_KEY,
@@ -117,8 +119,17 @@ ok(/>\s*\{t\("door\.skip"\)\}\s*</.test(door) && en["door.skip"] === "Skip", "a 
 for (const c of DOOR_CHOICES) ok(en[`door.${c.id}.title`] === c.title && en[`door.${c.id}.line`] === c.line, `${c.id}: the interface's English words are the answer's own`);
 ok(/if \(get\(FRONT_DOOR_KEY\) === "shown"\) put\("skip"\)/.test(door), "the dialog's close after an answer doesn't overwrite the answer with skip");
 ok(/put\("shown"\);[^\n]*\n\s*markDoorShownThisVisit\(\);\n\s*setOpen\(true\)/.test(door), "marked as it opens (never back, answered or not)");
-ok(!/setMode\(/.test(door) && /pickOneVersion\(full, BIBLE_VERSION\)/.test(door), "Read the Bible: the device's own mode (no switch), the WEB first of the saved versions (none dropped)");
-ok(/router\.push\(readHref\(BIBLE_START, \[BIBLE_VERSION\]\)\)/.test(door), "Read the Bible: opens John 1");
+ok(!/setMode\(/.test(door) && /pickOneVersion\(full, ver\)/.test(door) && /const ver = bibleVersionFor\(useUiLang\(\)\);/.test(door), "Read the Bible: the device's own mode (no switch), the WEB first of the saved versions (none dropped)");
+ok(/router\.push\(readHref\(BIBLE_START, \[ver\]\)\)/.test(door) && /<a href=\{readHref\(BIBLE_START, \[ver\]\)\}/.test(door), "Read the Bible: opens John 1");
+// in the interface language's own Bible (Dec 28): English the WEB, Spanish the RVR 1909, Portuguese the Bíblia Livre, French the Segond
+ok(bibleVersionFor("en") === BIBLE_VERSION && bibleVersionFor("es") === "rvr1909" && bibleVersionFor("pt") === "blivre" && bibleVersionFor("fr") === "lsg1910", "Read the Bible: each interface language's own Bible");
+for (const ui of ["es", "pt", "fr"] as const) {
+  const v = getVersion(bibleVersionFor(ui));
+  ok(!!v && v.work === "bible" && v.language === ui && v.kind !== "ai", `Read the Bible (${ui}): ${v?.abbr} is a human ${ui} Bible`);
+  const line = translate(ui, "door.bible.line");
+  ok(!/ingl|anglais/i.test(line), `Read the Bible (${ui}): the line no longer says English ("${line}")`);
+  for (const k of ["door.hint.chip.tap", "door.hint.chip.click"] as const) ok(translate(ui, k).includes(v?.abbr ?? "?") && !translate(ui, k).includes("WEB"), `the hint (${ui}, ${k}) names ${v?.abbr}, the chip that is really there`);
+}
 ok(/c\.id === "text"\) setTimeout\(\(\) => openSearch\(\)/.test(door), "Find a text: opens search (after the dialog hands focus back, so the box has it)");
 ok(/min-h-14/.test(door) && /min-h-11[^"]*rounded-full px-4/.test(door), "44px targets: rows 56px, Skip 44px");
 ok(/alt=""/.test(door) && /aria-hidden className="flex w-\[68px\] shrink-0/.test(door), "paintings are decoration (alt=\"\", hidden), in one fixed-width slot so every title starts at the same edge");
@@ -181,7 +192,7 @@ for (const simple of [true, false])
     }
 // (the labels named are the reader's own: the top bar's Versions group, the chapter's version chip)
 ok(/<Group label=\{t\("bar\.versions"\)\}>/.test(read("src/components/top-bar.tsx")) && /<span className="sr-only xl:not-sr-only xl:inline">\{t\("bar\.versions"\)\}<\/span>/.test(read("src/components/top-bar.tsx")) && en["bar.versions"] === "Versions", "Versions is the top bar's label (Advanced, computer)");
-ok(/aria-label=\{`Versions: \$\{abbrs\.join\(", "\)\}\. Change versions and languages`\}/.test(read("src/components/reader.tsx")), "the chapter's version chip shows the version's abbreviation (WEB)");
+ok(/aria-label=\{tr\("reader\.versionsLabel", \{ list: abbrs\.join\(", "\) \}\)\}/.test(read("src/components/reader.tsx")) && en["reader.versionsLabel"] === "Versions: {list}. Change versions and languages", "the chapter's version chip shows the version's abbreviation (WEB)");
 ok((BIBLE_HINT_KEY as string) !== FRONT_DOOR_KEY, "the hint has its own key");
 
 /**

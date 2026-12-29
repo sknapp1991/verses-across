@@ -15,7 +15,7 @@ import { DEFAULT_VERSIONS, readHref, sortVersions } from "@/lib/catalog";
 import {
   BIBLE_HINT_KEY,
   BIBLE_START,
-  BIBLE_VERSION,
+  bibleVersionFor,
   bibleHint,
   DOOR_CHOICES,
   FRONT_DOOR_KEY,
@@ -31,7 +31,7 @@ import { getSettings, updateSettings, useMediaQuery, WIDE_QUERY } from "@/lib/se
 import { CloseIcon, ChevronRight } from "./icons";
 import { Modal } from "./modal";
 import { openSearch } from "./search-store";
-import { useT } from "@/i18n/use-t";
+import { useT, useUiLang } from "@/i18n/use-t";
 
 // Read as soon as this file runs (with the first page, before the app saves anything of this visit): whether this
 // page load is a first visit the door is for (front-door.ts doorVisit, which also holds the rest of the visit quiet).
@@ -56,6 +56,8 @@ const put = (v: string) => {
 export function FrontDoor({ choice }: { choice: "home" | "reader" }) {
   const router = useRouter();
   const t = useT();
+  // the Bible "Read the Bible" opens: the WEB in English, else the interface language's own (front-door.ts BIBLE_VERSION_UI)
+  const ver = bibleVersionFor(useUiLang());
   const [open, setOpen] = useState(false);
   useEffect(() => {
     // (doorShownThisVisit: it has opened in this page already, even if storage couldn't keep the mark)
@@ -84,12 +86,12 @@ export function FrontDoor({ choice }: { choice: "home" | "reader" }) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // (a new tab: the link as it is)
     e.preventDefault();
     answer(c);
-    // The World English Bible first of the saved versions (none dropped: mode-versions.ts), in the device's own mode
+    // The World English Bible (or the interface language's Bible) first of the saved versions (none dropped: mode-versions.ts), in the device's own mode
     // (phones Simple, computers Advanced: mode.ts); the link's ?v=web opens it as one column in Advanced too.
     const s = getSettings();
     const full = s.versions[BIBLE_START.work]?.length ? s.versions[BIBLE_START.work] : sortVersions(DEFAULT_VERSIONS[BIBLE_START.work] ?? []);
-    updateSettings({ versions: { ...s.versions, [BIBLE_START.work]: pickOneVersion(full, BIBLE_VERSION) } });
-    router.push(readHref(BIBLE_START, [BIBLE_VERSION]));
+    updateSettings({ versions: { ...s.versions, [BIBLE_START.work]: pickOneVersion(full, ver) } });
+    router.push(readHref(BIBLE_START, [ver]));
   };
 
   return (
@@ -106,7 +108,7 @@ export function FrontDoor({ choice }: { choice: "home" | "reader" }) {
             return (
               <li key={c.id}>
                 {c.id === "bible" ? (
-                  <a href={readHref(BIBLE_START, [BIBLE_VERSION])} onClick={(e) => readBible(e, c)} className={cls} style={style}>
+                  <a href={readHref(BIBLE_START, [ver])} onClick={(e) => readBible(e, c)} className={cls} style={style}>
                     {body}
                   </a>
                 ) : c.href ? (

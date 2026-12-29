@@ -14,7 +14,7 @@
  * not synced (none of those are).
  */
 import { SITE_SIDE } from "./site";
-import { t as tEn, type Translate } from "@/i18n";
+import { t as tEn, type Translate, type UiLang } from "@/i18n";
 
 export const FRONT_DOOR_KEY = "va-front-door:v1";
 
@@ -60,6 +60,12 @@ export type DoorAnswer = "bible" | "faiths" | "theme" | "text" | "look";
 /** "Read the Bible": John 1 in one clear modern English version (the World English Bible), in the device's own mode. */
 export const BIBLE_START = { work: "bible", book: "jhn", chapter: 1 } as const;
 export const BIBLE_VERSION = "web";
+/**
+ * The Bible "Read the Bible" opens in each interface language (Dec 28): the reader's own language's Bible, the one its
+ * book names follow (i18n/books-*.ts): Reina-Valera 1909, Bíblia Livre, Louis Segond 1910. English: the WEB.
+ */
+export const BIBLE_VERSION_UI: Record<UiLang, string> = { en: BIBLE_VERSION, es: "rvr1909", pt: "blivre", fr: "lsg1910" };
+export const bibleVersionFor = (ui: UiLang): string => BIBLE_VERSION_UI[ui] ?? BIBLE_VERSION;
 /** A theme across faiths, already lined up: forgiveness, Christian and Buddhist passages side by side (theme-compare.ts). */
 export const THEME_START = { theme: "forgiveness", with: ["christianity", "buddhism"] } as const;
 export const THEME_HREF = `/themes/${THEME_START.theme}?with=${THEME_START.with.join(",")}`;

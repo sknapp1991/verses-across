@@ -53,8 +53,10 @@ export function useT(): Translate {
 }
 /** A translate function for now, outside React (toasts, confirm boxes). */
 export const tNow: Translate = (key, vars) => translator(getUiLang())(key, vars);
+// (its language, for plural(): read when it is used)
+Object.defineProperty(tNow, "uiLang", { get: getUiLang });
 
-/** Book and section names in the interface language (Bible books in Spanish: modern names, mostly as in the Reina-Valera). */
+/** Book and section names in the interface language (Bible books as in that language's Bible: books-es/pt/fr.ts). */
 export function useBookLabel() {
   const lang = useUiLang();
   return {
@@ -84,8 +86,8 @@ export function setUiLang(lang: UiLang) {
 }
 
 /**
- * Mounted once in the root layout. Applies ?ui= (es: Español saved, and the preview on; en: English saved, the preview
- * off: ui-lang-flag.ts uiParamStep) and takes ui= out
+ * Mounted once in the root layout. Applies ?ui= (es, pt, fr: that language saved, and the preview on; en: English
+ * saved, the preview off: ui-lang-flag.ts uiParamStep) and takes ui= out
  * of the address (the rest kept; the Next router follows the native history API, as strongs-numbers.tsx does for
  * ?nums=), and keeps <html lang> and html[data-ui] in step with the language; then lets the page show (data-ui-wait).
  */
