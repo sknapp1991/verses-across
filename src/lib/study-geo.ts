@@ -229,6 +229,7 @@ const WORKS: Record<string, { pin: Pin; books?: Record<string, Pin> }> = {
   masnavi: { pin: pin("konya", 2, "Rumi composed the Masnavi in Konya, dictating it to his student Husam al-Din, from about 1258.") },
   "songs-of-kabir": { pin: pin("varanasi", 1, "By tradition Kabir was a weaver of Varanasi, on the Ganges, in the 1400s.") },
   kural: { pin: pin("mylapore", 1, "By tradition Thiruvalluvar lived at Mylapore, now in Chennai; when and where the Kural was written is not known.") },
+  nicomachean: { pin: pin("athens", 2, "Aristotle taught at his school in Athens, the Lyceum; scholars take the Ethics to come from his lectures there.") },
   apollodorus: { pin: pin("athens", 0, "The Library's author is unknown; it gathers myths told all over Greece, shown here at Athens.") },
 };
 

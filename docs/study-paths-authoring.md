@@ -47,6 +47,8 @@ Each path is one file, `data/study-paths/<id>.json`. The paths' order on the map
   - `name` is optional and is added in brackets, e.g. a surah's name.
 - **Hebrew Bible:** use `tanakh` (JPS 1917). Its verse numbers are the Jewish ones (Psalm 19:2 = KJV 19:1). For the New
   Testament and the deuterocanon, use `bible`.
+  Exception: a path may use `bible` for Old Testament books when its notes rely on KJV quotes or Strong's taps
+  (Words mode), which only the Bible has; its verse numbers are then the KJV's (e.g. `jonathan-and-david`).
 - **`article`:** optional. A day can name one of our articles by its slug; it shows only once the article is
   published.
 - **`length`:** optional, for a path that isn't four weeks of five days, e.g. `"length": { "weeks": 1, "days": 5 }`.
