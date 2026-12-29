@@ -181,7 +181,7 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "verse.emailWith": "Enviar correo con",
   "verse.whichEmail": "¿Qué correo usas? (Se recuerda en este dispositivo.)",
   "verse.report": "¿Algo está mal en este versículo? Avísanos",
-  "verse.themesTitle": "Temas: los temas para los que los versículos de este capítulo están entre los pasajes más fuertes, cada uno en todas las tradiciones",
+  "verse.themesTitle": "Temas: los temas para los que los versículos de este capítulo están entre los pasajes más fuertes, cada uno a través de las tradiciones",
   "verse.themesHere": "Temas en este capítulo",
   "verse.inLab": "En el Laboratorio de estudio",
   "verse.inLabColon": "En el Laboratorio de estudio:",

@@ -66,8 +66,8 @@ export const fr: Partial<Record<keyof typeof en, string>> = {
   "ctl.floatingNav": "Boutons de chapitre ‹ › flottants",
   "ctl.privacy": "Confidentialité",
   "ctl.private": "Mode privé\u00a0: rien ne quitte cet appareil",
-  "ctl.privateHint": "Désactive l’assistant (Demander), le formulaire d’avis (vous recevez notre adresse e-mail à la place), les statistiques de lecture anonymes, la synchronisation, les groupes d’étude et la notification du verset du jour. La lecture, l’écoute, les notes et les téléchargements continuent de fonctionner.",
-  "ctl.privateNote": "Même désactivé, rien n’est collecté sauf si vous l’envoyez vous-même\u00a0: un avis, une question à l’assistant, ou l’activation de la notification du verset du jour. Pas de compte, pas de publicité, pas de pistage.",
+  "ctl.privateHint": "Désactive l’assistant (Demander), le formulaire d’avis (vous recevez notre adresse e-mail à la place), les comptages anonymes, la synchronisation, les groupes d’étude, la notification du verset du jour et le chat des testeurs. La lecture, l’écoute, les notes et les téléchargements continuent de fonctionner.",
+  "ctl.privateNote": "Même désactivé, à part des comptages anonymes, rien n’est collecté sauf si vous l’envoyez vous-même, par exemple un avis, une question à l’assistant, ou l’activation de la notification du verset du jour. Pas de compte, pas de publicité, pas de pistage.",
   // Width, alignment, text, spacing, toolbar buttons
   "ctl.colWidth": "Largeur des colonnes",
   "ctl.colWidthLandscape": "Largeur des colonnes (paysage)",

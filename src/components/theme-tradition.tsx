@@ -89,7 +89,7 @@ export function ThemeTraditionPage({
           </p>
           <p className="flex flex-wrap gap-x-4 text-sm">
             <Link href={`/themes/${theme.id}`} className={LINK}>
-              ← {theme.name} in every tradition
+              ← {theme.name} across traditions
             </Link>
           </p>
         </div>

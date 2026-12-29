@@ -10,7 +10,7 @@ import { AI_TRANSLATIONS, CC0_SCOPE, CC0_URL, REPO, repoFile, SHARE_ALIKE_NOTE }
 export const metadata: Metadata = pageMetadata({
   title: "How we make our AI translations",
   description:
-    "The rules we follow for the AI translations on Verses Across, and for each of them: its source, its written brief, how much of it was checked against the source, and its known limits.",
+    "The rules we follow for the AI translations on Verses Across, and for each of them: its source, whether a brief was written, how much of it was checked against the source, and its known limits.",
   path: "/about/ai-translations",
   type: "article",
 });

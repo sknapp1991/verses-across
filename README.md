@@ -13,8 +13,8 @@ npm run dev:lan    # also reachable from your phone on the same Wi-Fi: http://<y
 
 ## Scripture data
 
-Texts are static JSON in `public/texts/<work>/<version>/<book>/<chapter>.json`, produced only by the import scripts.
-Nobody edits them by hand, and AI never generates them.
+Texts are static JSON in `data/texts/<work>/<version>/<book>/<chapter>.json`, produced by the import scripts.
+The source texts are never written by AI; our AI translations are separate versions, labelled as such.
 
 ```bash
 npm run import:all   # download from eBible.org (cached in data/raw/) and convert
@@ -41,7 +41,9 @@ change and share it, but any version you share or run for others (including as a
 open source under the same license.
 
 The **scripture texts and recordings** are not ours and are not covered by this license. Each one is
-public domain or carries its own licence, listed in `LICENSES.md` and `data/catalog.json`.
+public domain, shared under an open licence, or free to use on a non-commercial site like this one (a few are
+non-commercial only, used with permission, or have no formal licence). Each is listed in `LICENSES.md` or
+`data/catalog.json`.
 
 **Name and logo:** "Verses Across" and the Verses Across logo are not covered by the license. If you share
 a modified version, please give it a different name and logo, so nobody mistakes it for this project.

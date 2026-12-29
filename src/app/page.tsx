@@ -86,7 +86,7 @@ export default function Root() {
                 <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">
                   {library
                     ? `${BOOKS} classic books on ${TRADITIONS.length} shelves, free to read with read-aloud, word help and notes. No ads, no sign-up.`
-                    : `${BOOKS} texts from ${TRADITIONS.length} traditions, from the Bible, the Torah and the Quran to the Bhagavad Gita, the Dhammapada and the Tao Te Ching, with the original languages beside English translations. Free, no ads, no sign-up.`}
+                    : `${BOOKS} texts from ${TRADITIONS.length} traditions, from the Bible, the Torah and the Quran to the Bhagavad Gita, the Dhammapada and the Tao Te Ching, with many of the original texts beside English translations. Free, no ads, no sign-up.`}
                 </p>
                 <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {LINKS.map((l) => (

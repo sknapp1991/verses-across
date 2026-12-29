@@ -65,8 +65,8 @@ export const en = {
   "ctl.floatingNav": "Floating ‹ › chapter buttons",
   "ctl.privacy": "Privacy",
   "ctl.private": "Private mode: nothing leaves this device",
-  "ctl.privateHint": "Turns off the helper (Ask), the feedback form (you get our email address instead), the anonymous reading counts, sync, study groups and the daily verse notification. Reading, listening, notes and downloads all keep working.",
-  "ctl.privateNote": "Even with it off, nothing is collected unless you send it: a feedback report, a question to the helper, or turning on the daily verse notification. No account, no ads, no tracking.",
+  "ctl.privateHint": "Turns off the helper (Ask), the feedback form (you get our email address instead), the anonymous counts, sync, study groups, the daily verse notification and the testers’ chat. Reading, listening, notes and downloads all keep working.",
+  "ctl.privateNote": "Even with it off, apart from anonymous counts, nothing is collected unless you send it, for example a feedback report, a question to the helper, or turning on the daily verse notification. No account, no ads, no tracking.",
   // Width, alignment, text, spacing, toolbar buttons
   "ctl.colWidth": "Column width",
   "ctl.colWidthLandscape": "Column width (landscape)",
@@ -261,8 +261,8 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "ctl.floatingNav": "Botones flotantes ‹ › de capítulo",
   "ctl.privacy": "Privacidad",
   "ctl.private": "Modo privado: nada sale de este dispositivo",
-  "ctl.privateHint": "Desactiva el asistente (Preguntar), el formulario de comentarios (en su lugar recibes nuestro correo), los conteos anónimos de lectura, la sincronización, los grupos de estudio y la notificación del versículo del día. Leer, escuchar, las notas y las descargas siguen funcionando.",
-  "ctl.privateNote": "Aun desactivado, no se recoge nada a menos que tú lo envíes: un comentario, una pregunta al asistente o activar la notificación del versículo del día. Sin cuenta, sin anuncios, sin rastreo.",
+  "ctl.privateHint": "Desactiva el asistente (Preguntar), el formulario de comentarios (en su lugar recibes nuestro correo), los recuentos anónimos, la sincronización, los grupos de estudio, la notificación del versículo del día y el chat de probadores. Leer, escuchar, las notas y las descargas siguen funcionando.",
+  "ctl.privateNote": "Aun desactivado, salvo recuentos anónimos, no se recoge nada a menos que tú lo envíes, por ejemplo un comentario, una pregunta al asistente o activar la notificación del versículo del día. Sin cuenta, sin anuncios, sin rastreo.",
   // Width, alignment, text, spacing, toolbar buttons
   "ctl.colWidth": "Ancho de columna",
   "ctl.colWidthLandscape": "Ancho de columna (horizontal)",

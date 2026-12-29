@@ -29,7 +29,7 @@ export const pt: Partial<Record<keyof typeof en, string>> = {
   "home.line.simple": "As escrituras do mundo, em muitos idiomas.",
   "home.line.adv": "As escrituras do mundo lado a lado, em muitos idiomas.",
   "home.intro.library": "De graça para ler, com leitura em voz alta, ajuda com as palavras, notas e grupos de estudo. Sem anúncios e sem cadastro.",
-  "home.intro": "Os idiomas originais ao lado de traduções em inglês, com leitura em voz alta, notas, planos de leitura e grupos de estudo. De graça, sem anúncios e sem cadastro.",
+  "home.intro": "Muitos textos originais ao lado de traduções em inglês, com leitura em voz alta, notas, planos de leitura e grupos de estudo. De graça, sem anúncios e sem cadastro.",
   "home.groups": "Grupos de estudo",
   "home.groupsLine": "Leia com amigos ou família: vejam o progresso uns dos outros e conversem. Sem contas.",
   "home.chat": "chat",

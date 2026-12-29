@@ -1,14 +1,16 @@
 # Text licences
 
-Every text in Verses Across is public domain or carries an open licence. Each version also lives in
+Every text in Verses Across is public domain, carries an open licence, or is free to use on a non-commercial
+site like this one. Each version also lives in
 `data/catalog.json` (name, year, translator, licence, source URL), which is the complete list, and its
 attribution is shown under the text in the reader. The table below covers the Bibles. Licences were
-checked on the eBible.org details page and catalog on 2026-11-03.
+first checked on the eBible.org details page and catalog on 2026-11-03.
 
 **Non-commercial texts:** the William Davidson Talmud (English), the Hebrew Midrash Rabbah (Torat Emet)
 and Eliyahu Touger's English Mishneh Torah (Moznaim), all via Sefaria, are **CC BY-NC**. That is fine
 because Verses Across is free, with no ads and no purchases. If that ever changes, these texts must be
-removed or licensed first. The Bahá'í writings are also for non-commercial use only (see below).
+removed or licensed first. The Bahá'í writings and Julio Cortés's Spanish Quran (from Tanzil) are also for
+non-commercial use only, and Khalsa's Guru Granth Sahib translation has no formal licence (see below).
 
 These licences cover the texts only. The app's own code is under the AGPL (see `LICENSE` and `README.md`).
 
@@ -247,8 +249,9 @@ joined verse numbers, one stray asterisk in 2 Chronicles 3:16 is removed, and so
 Psalms that the source types into four verses ("Ikalawang Aklat" in Psalm 41:13, "Ikatlong Libro" in 72:20, "Ika-apat na
 aklat" in 90:1, "Ikalimang Aklat" in 106:48). Revelation 4:8 has an opening quotation mark and no closing one: it is
 printed that way in the source and is left so.
-Not taken: Alkitab Yang Terbuka (AYT), whose own terms limit use to non-commercial, and Tanzil's translations
-(non-commercial).
+Not taken: Alkitab Yang Terbuka (AYT), whose own terms limit use to non-commercial. Tanzil's translation files
+are non-commercial too; the only one we use is Julio Cortés's Spanish Quran, under those terms (no ads, no sales,
+with credit).
 
 The Tamil, Telugu, Marathi, Yoruba and Hausa rows were added on 2026-12-28, each licence read that day on the version's
 eBible.org copyright page (all state Creative Commons Attribution Share-Alike 4.0). They are never gap-filled. Footnotes,
@@ -480,7 +483,8 @@ bilara-data, all dedicated to the public domain (CC0) (`scripts/import-tipitaka.
   matched to the standard numbering by content (lengths against the Arabic) and his own number is shown.
   A few verse numbers are unreadable in the scan: those verses show as a gap or as part of the previous
   verse until Wikisource's proofreading covers them (re-run the import to pick that up).
-  Tanzil's translation files are non-commercial, so no text is taken from them.
+  Tanzil's translation files are non-commercial; the only one we use is Julio Cortés's Spanish, under those terms
+  (no ads, no sales, with credit).
 
 ## Yoga Sutras of Patanjali (Yoga, added Nov 2026)
 
@@ -2169,6 +2173,10 @@ shared under the same licence. Changed: split into chapters and verses, footnote
   (archive.org item `bible_kjv_complete_2001_librivox`; LibriVox recordings are dedicated to the public
   domain). Cut into chapters with verse timings by `scripts/tts/align-librivox.py`; the player labels it
   "Michael Armenta · human reader (LibriVox)".
+- **Other Bible and scripture human readings (LibriVox)**: public-domain recordings by LibriVox volunteers,
+  including the World English Bible, ASV, Young's Literal, Bible in Basic English, the King James Apocrypha,
+  Reina-Valera 1909, Louis Segond 1910, Luther 1912, the Hebrew and Greek Bibles, the JPS 1917 Tanakh and
+  other books on the scripture shelves. Several of these cover only some books.
 - **Library Across human readings (LibriVox, from Nov 2026)**: public-domain LibriVox recordings of the same
   Project Gutenberg texts the Library shows, cut into chapters with paragraph timings by
   `scripts/tts/librivox-sets.py` (spoken LibriVox introductions trimmed). LibriVox recordings are dedicated
@@ -2179,8 +2187,10 @@ shared under the same licence. Changed: split into chapters and verses, footnote
   public-domain texts above into chapter MP3s (`scripts/tts/generate.py`). The model card states it was
   trained on permissive / non-copyrighted audio. The recordings are derived from public-domain texts and
   an Apache-licensed model, and the reader shows "Generated with Kokoro-82M (Apache-2.0)".
-- **French voice ff_siwis** was trained partly on the SIWIS corpus (CC BY 4.0). If French recordings are
-  published, credit: "SIWIS French Speech Synthesis Database (CC BY 4.0)".
+- **Piper** (the GPL-3.0 tool), voice `el_GR-rapunzelina` (from rhasspy/piper-voices, trained from scratch on a
+  CC0 dataset), reads the Greek Bible's computer-voice recording.
+- **French voice ff_siwis** was trained partly on the SIWIS corpus (CC BY 4.0). It reads the Louis Segond 1910
+  recordings; credit: "SIWIS French Speech Synthesis Database (CC BY 4.0)".
 - The model's helper libraries (misaki, spaCy en_core_web_sm, and espeak-ng for non-English languages)
   run only on the generating PC and are not shipped.
 

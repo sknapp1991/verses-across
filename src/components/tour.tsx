@@ -207,7 +207,7 @@ const ALL_STEPS: Step[] = [
   {
     icon: <BookIcon />,
     title: "Private by default",
-    body: "No account, no ads, no tracking. Nothing is collected unless you send it: a feedback report or a question to the helper. Want none of that? Private mode switches it all off, and nothing leaves your device.",
+    body: "No account, no ads, no tracking. Apart from anonymous counts, nothing is collected unless you send it, for example a feedback report or a question to the helper. Want none of that? Private mode switches it all off, and nothing leaves your device.",
     where: on("Settings (in the menu on the left, or Display options at the top, then All settings), then Privacy.", "More in the bar at the bottom, then Settings, then Privacy.", "The menu ☰, then Settings, then Privacy."),
     tryIt: {
       label: "Turn on Private mode",

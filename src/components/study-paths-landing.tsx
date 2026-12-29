@@ -289,8 +289,8 @@ export function StudyPathsLanding({
       about={
         <div className="space-y-2 text-sm text-muted">
           <p>
-            Each path is a set of lessons to do at your own pace: a few short readings from different traditions, a note on why
-            they sit together, and one question to think over. Each part ends at a waymark with a question for a study group.
+            Each path is a set of lessons to do at your own pace: a few short readings (often from different traditions), a note
+            on them, and one question to think over. Each part ends at a waymark with a question for a study group.
           </p>
           <p>The notes compare; they do not rank. Every text is shown exactly as written, in its own words.</p>
         </div>

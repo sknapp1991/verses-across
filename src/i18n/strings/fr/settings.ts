@@ -84,7 +84,7 @@ export const fr: Partial<Record<keyof typeof en, string>> = {
   "more.reading": "Lecture",
   "more.moreInSettings": "Couleurs, mode, confidentialité et plus dans Paramètres",
   "more.themes": "Thèmes",
-  "more.themesTitle": "Un thème (le pardon, le déluge, l’exil…) dans chaque tradition et chaque livre, côte à côte",
+  "more.themesTitle": "Un thème (le pardon, le déluge, l’exil…) à travers les traditions et les livres, côte à côte",
   "more.articles": "Articles",
   "more.lab": "Laboratoire",
   "more.labTitle": "Laboratoire d’étude\u00a0: cartes, parcours de mots, échos et d’autres façons d’entrer dans les textes",

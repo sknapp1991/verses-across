@@ -44,7 +44,7 @@ const PLANNED: { title: string; tag?: string; text: string; points?: string[] }[
   },
   {
     title: "Study guides and lesson plans from the themes",
-    text: "Themes are here: one theme (forgiveness, suffering, creation…) across every tradition and book. Next, study material built on them.",
+    text: "Themes are here: one theme (forgiveness, suffering, creation…) across traditions and books. Next, study material built on them.",
     points: ["A study guide for each theme: the key passages side by side, with questions", "Quizzes on a theme", "Lesson plans for a class or study group, week by week"],
   },
   {

@@ -24,7 +24,7 @@ export const directoryMetadata: Metadata = pageMetadata({
   title: LIB ? "All books: every shelf and book" : "All scriptures: every tradition and text",
   description: LIB
     ? `Every book on ${SITE_NAME}, ${BOOKS} classics shelf by shelf: novels, poetry, drama, children's books, Freethought and Psychology. Free to read, no ads.`
-    : `Every text on ${SITE_NAME}: ${BOOKS} books from ${TRADITIONS.length} traditions, the Bible, Tanakh, Quran, Bhagavad Gita, Pali Canon, Tao Te Ching and more, side by side with the originals. Free, no ads.`,
+    : `Every text on ${SITE_NAME}: ${BOOKS} books from ${TRADITIONS.length} traditions, the Bible, Tanakh, Quran, Bhagavad Gita, Pali Canon, Tao Te Ching and more, many side by side with the originals. Free, no ads.`,
   path: DIRECTORY_PATH,
 });
 

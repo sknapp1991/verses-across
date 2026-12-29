@@ -78,7 +78,7 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
       lede={
         lib
           ? `Coming of age, revenge, voyages at sea: ${themes.length} themes, each with the books that carry it most.`
-          : `Forgiveness, the flood, exile, mercy: ${themes.length} themes, each with the passages from every tradition side by side.`
+          : `Forgiveness, the flood, exile, mercy: ${themes.length} themes, each with passages from many traditions side by side.`
       }
       // (Library Across: no painting; this one has a lampstand among its symbols)
       painting={lib ? undefined : THEMES_PAINTING}
@@ -87,7 +87,7 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
           <p>
             {lib
               ? "Themes of stories, poems and plays: the books that carry each one most, with a passage from each, and where the scriptures echo it."
-              : "One theme, every tradition: the passages that speak most closely to it in each scripture, side by side, and the Library's books that echo it."}
+              : "One theme, many traditions: the passages that speak most closely to it in their scriptures, side by side, and the Library's books that echo it."}
           </p>
           <p>
             Most passages are found by comparing meaning (the same method as the cross references), so some will fit better
@@ -798,7 +798,7 @@ export function ThemesList({ themes }: { themes: ThemeSummary[] }) {
       )}
       <p className="text-sm">
         {side === "scriptures"
-          ? "One theme, every tradition: the passages that speak most closely to it in each scripture, side by side, and the Library's books that echo it."
+          ? "One theme, many traditions: the passages that speak most closely to it in their scriptures, side by side, and the Library's books that echo it."
           : "Themes of stories, poems and plays: the books that carry each one most, with a passage from each, and where the scriptures echo it."}
       </p>
       {groups.map((g) => (

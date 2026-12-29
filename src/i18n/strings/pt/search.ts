@@ -67,7 +67,7 @@ export const pt: Partial<Record<keyof typeof en, string>> = {
   "search.top200": "Aparecem os 200 livros com mais capítulos correspondentes. Adicione uma palavra para refinar a busca.",
   "search.browseThemes": "Explorar por tema",
   "search.browseLibrary": "Amadurecimento, vingança, viagens e mais",
-  "search.browseScriptures": "Perdão, misericórdia e mais, em todas as tradições",
+  "search.browseScriptures": "Perdão, misericórdia e mais, através das tradições",
   "search.showTraditions": "Mostrar tradições",
   "search.all": "Todas",
   "search.help": "Busque qualquer palavra das versões escolhidas, ou digite um tema (por ex.",

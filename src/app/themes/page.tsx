@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     SITE_SIDE === "library"
       ? "Coming of age, revenge, voyages at sea and more across the classic books: each theme with a passage from the books that carry it most."
-      : "Forgiveness, the flood, exile and mercy across the world's scriptures: over 60 themes, the passages from each tradition side by side.",
+      : "Forgiveness, the flood, exile and mercy across the world's scriptures: over 60 themes, passages from many traditions side by side.",
   path: "/themes",
 });
 

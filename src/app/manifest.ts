@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: SITE_NAME,
     description:
       SITE_SIDE === "library"
-        ? "Read the classics free: novels, poetry, drama, children's books, Freethought and Psychology, from Project Gutenberg. Read-aloud, word help, notes. Free, no ads."
+        ? "Read the classics free: novels, poetry, drama, children's books, Freethought and Psychology, mostly from Project Gutenberg. Read-aloud, word help, notes. Free, no ads."
         : "Read the world's scriptures side by side, in many languages: the Bible, Quran, Torah, Gita, Dhammapada and more. Audio read-aloud, word study, cross references. Free, no ads.",
     lang: "en",
     dir: "ltr",
