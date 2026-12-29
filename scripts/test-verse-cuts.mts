@@ -81,6 +81,13 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
   "tvn-twftw": [["rom", 1, 7, "ငြီသတ်ရှင်းဟှာ နန်းနို့လေ ခံစားရဂေ့ပါစေ။"]],
   "ikz-wbt": [["rev", 17, 5, "Unina abhasimbɨ na amiigatanʼyʉ gɨ ɨɨsɨ."]],
   "lag-wbt": [["rev", 4, 8, "amwaarɨ, amwaarɨ, na kʉva arɨ amwaarɨ!”"]],
+  // Wave 4: poetry lines in Revelation, Romans 1:7 and the openings of the letters.
+  "zin-wbt": [["rev", 19, 16, "ali omukáma wa abakáma."]],
+  "ldb-wbt": [["rev", 4, 8, "icɛrɛ, nu uwuku ububa.>>"]],
+  "zak-wbt": [["rev", 19, 16, "no Omukuru wa abhakuru.”"]],
+  "dao-twftw": [["rom", 1, 7, "ja dim’yenak be se."]],
+  "dnv-twftw": [["rom", 1, 7, "ကျေးဇူးတော်နဲ့ ငြိမ်းချမ်းခြင်းဟို နင်လို့နှိုက် ဆိပါစေ။"]],
+  "rki-twftw": [["rom", 1, 7, "သင်ရို့အား ကျေးဇူးတော်နှင့် ငြိမ်သက်ခြင်းကို ပီးသနားတော်မူပါစီသောဝ်။"]],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
   // so a switch back to it fails here.
   bsb: [
@@ -148,9 +155,17 @@ const LEAKS: Record<string, RegExp> = {
   "hwo-seed": /\bq[12]\b|2 Samaila 7:12|Luka 3:12; 7/,
   "tvn-twftw": /ဆောင်းသတ်တမျိုး|ကျမ်းဟောန်းဆောင်းသတ်|^\[11\]$/,
   "ydd-afii": /\*|\((?:ישעיהו|תהלים|דברים|בראשית) [^()]*\)/,
+  // Wave 4: typed numbers, headings and control characters.
+  "sbs-d43": /^(?:3|16) /,
+  "dao-twftw": /\{\d+\}/,
+  "bgg-twftw": /\{\d+\}/,
+  "mni-twftw": /[\u0080-\u009f]/,
+  "tgj-twftw": /[\u0080-\u009f]/,
+  "dnv-twftw": /နည်းဟောင်းတမျိုး|နည်းဟောင်းအဆုံးသတ်|^\[\p{Nd}+\]$/u,
+  "rki-twftw": /နည်းဟောင်းအဆုံးသတ်တစ်မျိုး|နည်းဟောင်း အဆုံးသတ်|^\[\p{Nd}+\]$/u,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
-for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt".split(" "))
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt bwo-twftw ghn-seed iyx-wbt zin-wbt dnv-twftw ldb-wbt rki-twftw bhd-tlf zak-wbt vaa-twftw sbs-d43 mni-twftw dao-twftw tgj-twftw bgc-tlf alw-twftw tvt-twftw sch-twftw bgg-twftw bht-tlf".split(" "))
   LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];

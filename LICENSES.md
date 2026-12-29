@@ -128,6 +128,26 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Kiŋwakti ki Nyɔ Miŋkaiŋ Mifiaŋ (Cung) | Cung | 2021 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [cug](https://ebible.org/Scriptures/details.php?id=cug) |
 | Nchane (Ncane) | Ncane | 2020 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ncr](https://ebible.org/Scriptures/details.php?id=ncr) |
 | Bekwel | Bekwel | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [bkw](https://ebible.org/Scriptures/details.php?id=bkw) |
+| Handr Taara (Borna) | Borna | 2018 | The Word for the World International | **CC BY 4.0**: credit (see below) | [bwo](https://ebible.org/Scriptures/details.php?id=bwo) |
+| Kubokota Adapt New Testament (Ghanongga) | Ghanongga | 2024 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [ghn](https://ebible.org/Scriptures/details.php?id=ghn) |
+| New Testament in the Yaka language (Congo-Brazzaville) | Yaka | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [iyx](https://ebible.org/Scriptures/details.php?id=iyx) |
+| Endagano Eénsha omu Chiziinza (Zinza) | Zinza | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [zin](https://ebible.org/Scriptures/details.php?id=zin) |
+| ဓမ္မသစ်ကျမ်း ဓနုဘာသာစကား (Danu) | Danu | not given (files 2025) | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [dnv](https://ebible.org/Scriptures/details.php?id=dnv) |
+| Ibibemuwe-Num Iyiki Ifa Ru Dũya | Duya | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ldb](https://ebible.org/Scriptures/details.php?id=ldb) |
+| ဓမ္မသစ်ကျမ်း ရခိုင်ဘာသာစကား (Rakhine) | Rakhine | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [rki](https://ebible.org/Scriptures/details.php?id=rki) |
+| भड्लाई बाइबिल (Bhadrawahi) | Bhadrawahi | 2020 | The Love Fellowship | **CC BY-SA 4.0**: credit + share-alike (see below) | [bhd](https://ebible.org/Scriptures/details.php?id=bhd) |
+| Eriiragano Eriihya (Zanaki) | Zanaki | not given (files 2025) | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [zak](https://ebible.org/Scriptures/details.php?id=zak) |
+| ದೇವ್ನಿ ಖ್ಹಾಚಿ ವಚನ್ (Vaagri Booli) | Vaagri Booli | 2023 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [vaa](https://ebible.org/Scriptures/details.php?id=vaa) |
+| Kuhane Bible | Kuhane | 2020 | Door 43 International Mission Community | **CC BY 4.0**: credit (see below) | [sbs](https://ebible.org/Scriptures/details.php?id=sbs) |
+| ANOUBA WAREPNABA (Meitei, Roman script) | Meitei | 2022 | The Word for the World International | **CC BY 4.0**: credit (see below) | [mni](https://ebible.org/Scriptures/details.php?id=mni) |
+| Dai Cangcim Kthai (Daai Chin) | Daai Chin | 2018 | The Word for the World International | **CC BY 4.0**: credit (see below) | [dao](https://ebible.org/Scriptures/details.php?id=dao) |
+| ANWNV GAMLV (Tagin) | Tagin | 2018 | The Word for the World International NECTAR | **CC BY 4.0**: credit (see below) | [tgj](https://ebible.org/Scriptures/details.php?id=tgj) |
+| हरियाणवी बाइबिल (Haryanvi) | Haryanvi | 2021 | The Love Fellowship | **CC BY-SA 4.0**: credit + share-alike (see below) | [bgc](https://ebible.org/Scriptures/details.php?id=bgc) |
+| ሃዕሮ ወኣድ መጻፈ (Alaba-K’abeena) | Alaba-K’abeena | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [alw](https://ebible.org/Scriptures/details.php?id=alw) |
+| Esa Leedap Ena Banlam (Tutsa Naga) | Tutsa Naga | 2018 | The Word for the World International | **CC BY 4.0**: credit (see below) | [tvt](https://ebible.org/Scriptures/details.php?id=tvt) |
+| Pathien Lekhabu Inthieng Chongtung Thar (Sakachep) | Sakachep | 2017 | The Word for the World International | **CC BY 4.0**: credit (see below) | [sch](https://ebible.org/Scriptures/details.php?id=sch) |
+| Iwo Surua Mua Wie Pha Bible (Bugun) | Bugun | 2023 | The Word for the World International | **CC BY 4.0**: credit (see below) | [bgg](https://ebible.org/Scriptures/details.php?id=bgg) |
+| भटियाली नोआ नियम (Bhattiyali) | Bhattiyali | 2022 | The Love Fellowship | **CC BY-SA 4.0**: credit + share-alike (see below) | [bht](https://ebible.org/Scriptures/details.php?id=bht) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -240,6 +260,24 @@ own. Judson's file also puts runs of verses one or two numbers off (Exodus 27-28
 missing; Colossians 2:19's words, typed at 2:18, are shown at 2:19 in place of a rendering of 3:19, and 2:18 shows as
 missing. Holiya (Exodus 4:4, Ezekiel 26:12, 36:28, 36:29; near-duplicates of the neighbouring verse), Ekajuk (1 Kings 1:30) and Baga Sitemu (Exodus 27:4): the
 copied words are trimmed. Nothing is filled from another translation. Each is listed in docs/errata/ebible.md.
+
+The Borna, Ghanongga, Yaka, Zinza, Danu, Duya, Rakhine, Bhadrawahi, Zanaki, Vaagri Booli, Kuhane, Meitei,
+Daai Chin, Tagin, Haryanvi, Alaba-K’abeena, Tutsa Naga, Sakachep, Bugun and Bhattiyali rows were added on 2026-12-29 (wave 4
+of the same push), all New Testaments. Each licence was read that day on the copr.htm inside the version's eBible.org USFM
+download: Borna, Kuhane, Meitei, Daai Chin, Tagin, Tutsa Naga, Sakachep and Bugun state Creative Commons Attribution 4.0;
+the other twelve state Creative Commons Attribution Share-Alike 4.0. None calls itself a draft or limits its copyright to
+Myanmar. Tagakaulo, Kara, Vwanji,
+Janji, Kisi, Gamit, Ndengereko, Southeastern Kolami, Mahanji and Gowli were imported and are held, not shown; Vaghri and
+Dongxiang were not imported (docs/errata/ebible.md says why). **CC BY 4.0 and CC BY-SA 4.0:** shared with credit (each with
+its copyright line as eBible.org gives it), changes stated, never gap-filled; the share-alike ones adapted only under the
+same licence; the licensors do not endorse these changes. Footnotes, cross-references, section headings and book
+introductions are left out; where a source numbers 3 John 15 and Revelation 12:18 apart, those words are shown with
+3 John 14 and Revelation 13:1. Also left out: the verse numbers typed into Mark 2:3 and Luke 7:16 (Kuhane) and into the
+shorter ending of Mark (Daai Chin, Bugun); the headings of the two endings of Mark and the printed number of an empty
+Matthew 18:11 (Danu, Rakhine); stray invisible control characters beside quotation marks (Meitei, Tagin). Restored where
+the plain-text file loses them: cut verses in Danu (24), Rakhine (22), Zinza and Zanaki (Revelation 17:5 and 19:16), Duya
+(Revelation 2:27 and 4:8) and Daai Chin (Romans 1:7), and the "[" opening John 7:53 (Zinza, Zanaki, Tutsa Naga,
+Sakachep). The [brackets] in several of these texts are the publishers'. Vaagri Booli is in Kannada script.
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

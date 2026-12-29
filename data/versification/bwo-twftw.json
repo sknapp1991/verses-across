@@ -1,0 +1,17 @@
+{
+  "$comment": "Maps bwo-twftw verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "luk 1:54": "luk 1:54-55",
+    "luk 20:42": "luk 20:42-43",
+    "act 2:34": "act 2:34-35",
+    "act 24:6": "act 24:6-8",
+    "act 25:2": "act 25:2-3",
+    "rom 15:5": "rom 15:5-6",
+    "1ti 3:14": "1ti 3:14-15",
+    "heb 7:9": "heb 7:9-10",
+    "rev 1:4": "rev 1:4-5"
+  }
+}

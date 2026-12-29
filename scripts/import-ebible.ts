@@ -175,6 +175,42 @@ Object.assign(FIXES, {
   ],
 } satisfies typeof FIXES);
 
+// Underserved languages, wave 4.
+Object.assign(FIXES, {
+  // The VPL loses the "[" that opens John 7:53-8:11, which these sources print inside 8:1 (its "]" at 8:11 stays).
+  "zin-wbt": [["JOH 8:1", "Niho abo", "[Niho abo"]],
+  "zak-wbt": [["JOH 8:1", "Niho bhayo", "[Niho bhayo"]],
+  "tvt-twftw": [["JOH 8:1", "Erah lih", "[Erah lih"]],
+  "sch-twftw": [["JOH 8:1", "Hanchu", "[Hanchu"]],
+  // Verse numbers typed at the start of two verses.
+  "sbs-d43": [
+    ["MAR 2:3", "3 Linu", "Linu"],
+    ["LUK 7:16", "16 Linu", "Linu"],
+  ],
+  // The shorter ending of Mark carries its own verse numbers typed in braces.
+  "dao-twftw": [
+    ["MAR 16:20", "{9} ", ""],
+    ["MAR 16:20", "{10} ", ""],
+  ],
+  "bgg-twftw": [
+    ["MAR 16:20", "{9} ", ""],
+    ["MAR 16:20", "{10} ", ""],
+  ],
+  // As in tvn-twftw: the headings of the two endings of Mark are printed inside the verse before each.
+  "dnv-twftw": [
+    ["MAR 16:8", " အဆုံးသတ်လဲ့ နည်းဟောင်းတမျိုး [", ""],
+    ["MAR 16:9", "တနင်္ဂနွေနေ့", "[တနင်္ဂနွေနေ့"],
+    ["MAR 16:20", " အခြားသော နည်းဟောင်းအဆုံးသတ် [", ""],
+    ["MAR 16:21", "အမျိုးသမီးများဟ", "[အမျိုးသမီးများဟ"],
+  ],
+  "rki-twftw": [
+    ["MAR 16:8", " သတင်းကောင်း၏ နည်းဟောင်းအဆုံးသတ်တစ်မျိုး [", ""],
+    ["MAR 16:9", "ယေသျှုသည်", "[ယေသျှုသည်"],
+    ["MAR 16:20", " အခြား နည်းဟောင်း အဆုံးသတ် [", ""],
+    ["MAR 16:21", "ထိုမိန်းမများသည်", "[ထိုမိန်းမများသည်"],
+  ],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.
@@ -368,6 +404,19 @@ const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]
 Object.assign(SOURCE_CLEAN, { "hwo-seed": [[/\s*\bq[12]\b/g, ""]] } satisfies typeof SOURCE_CLEAN);
 // Tavoyan's Matthew 18:11 has no words, only its printed number (\vp), which the USFM reader would bring in as "[11]".
 Object.assign(SOURCE_CLEAN, { "tvn-twftw": [[/^\s*\[11\]\s*$/, ""]] } satisfies typeof SOURCE_CLEAN);
+
+// Danu and Rakhine: as Tavoyan, a printed verse number (\vp) standing for a verse with no words.
+Object.assign(SOURCE_CLEAN, {
+  "dnv-twftw": [[/^\s*\[\p{Nd}+\]\s*$/u, ""]],
+  "rki-twftw": [[/^\s*\[\p{Nd}+\]\s*$/u, ""]],
+} satisfies typeof SOURCE_CLEAN);
+
+// Meitei and Tagin carry stray invisible control characters (U+0092, U+0093, U+0094, U+009B), each beside a properly typed quotation
+// mark: debris of a lost text encoding.
+Object.assign(SOURCE_CLEAN, {
+  "mni-twftw": [[/[\u0092\u0093\u0094\u009b]/g, ""]],
+  "tgj-twftw": [[/[\u0092\u0093\u0094\u009b]/g, ""]],
+} satisfies typeof SOURCE_CLEAN);
 
 // The Orthodox Yiddish Brit Chadasha types its Bible references into the verses in parentheses ("… (ישעיהו כט, יד.)"),
 // with no USFM marker. Only parentheses holding nothing but a book name, chapter and verse letters go; its glosses stay.

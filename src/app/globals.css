@@ -1399,8 +1399,9 @@ dialog.sheet[open] {
   font-size: calc(var(--reader-size) * 1.1);
   line-height: calc(var(--reader-leading, 1.65) + 0.35);
 }
-/* Ge'ez (Meqabyan, Sinodos): the system's Ethiopic fonts (Windows: Nyala/Ebrima; macOS/iOS: Kefa; Android: Noto). */
-.reader-text:lang(gez) {
+/* Ge'ez (Meqabyan, Sinodos) and Alaba-K'abeena, written in Ethiopic letters: the system's Ethiopic fonts (Windows: Nyala/Ebrima; macOS/iOS: Kefa; Android: Noto). */
+.reader-text:lang(gez),
+.reader-text:lang(alw) {
   font-family: "Abyssinica SIL", "Noto Serif Ethiopic", "Noto Sans Ethiopic", Nyala, Kefa, Ebrima, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.2);
@@ -1424,7 +1425,7 @@ dialog.sheet[open] {
   line-height: calc(var(--reader-leading, 1.65) + 0.1);
   word-break: keep-all; /* Korean wraps between words, like English */
 }
-/* Devanagari (Hindi, Marathi, Nepali; Ahirani, Dhanki, Holiya, Lodhi, Gowlan, Halbi, Nahali, Rana Tharu, Bhilali, Bhunjia and Mahasu Pahari from India's smaller languages) and Bengali:
+/* Devanagari (Hindi, Marathi, Nepali; Ahirani, Dhanki, Holiya, Lodhi, Gowlan, Halbi, Nahali, Rana Tharu, Bhilali, Bhunjia, Mahasu Pahari, Bhadrawahi, Haryanvi and Bhattiyali from India's smaller languages) and Bengali:
    matras sit above and below the line, so a little more leading. */
 .reader-text:lang(hi),
 .reader-text:lang(mr),
@@ -1439,7 +1440,10 @@ dialog.sheet[open] {
 .reader-text:lang(thr),
 .reader-text:lang(bhi),
 .reader-text:lang(bhu),
-.reader-text:lang(bfz) {
+.reader-text:lang(bfz),
+.reader-text:lang(bhd),
+.reader-text:lang(bgc),
+.reader-text:lang(bht) {
   font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", Mangal, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.25);
@@ -1464,7 +1468,8 @@ dialog.sheet[open] {
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.25);
 }
-.reader-text:lang(kn) {
+.reader-text:lang(kn),
+.reader-text:lang(vaa) {
   font-family: "Noto Serif Kannada", "Noto Sans Kannada", "Kannada Sangam MN", "Nirmala UI", Tunga, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.3);
@@ -1487,7 +1492,9 @@ dialog.sheet[open] {
 }
 /* Burmese: Unicode text (not Zawgyi). Stacked marks reach far above and below the line. */
 .reader-text:lang(my),
-.reader-text:lang(tvn) {
+.reader-text:lang(tvn),
+.reader-text:lang(dnv),
+.reader-text:lang(rki) {
   font-family: "Noto Serif Myanmar", "Noto Sans Myanmar", "Myanmar Sangam MN", "Myanmar Text", Padauk, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.5);
@@ -2876,7 +2883,7 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
    1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
-      and the Latin-script languages of the underserved-languages waves 1 to 3 are in Latin letters too, so they get the reader's letter spacing.
+      and the Latin-script languages of the underserved-languages waves 1 to 4 are in Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -2931,7 +2938,20 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(sk),
 .reader-text:lang(tyx),
 .reader-text:lang(yns),
-.reader-text:lang(ztp) {
+.reader-text:lang(ztp),
+.reader-text:lang(bwo),
+.reader-text:lang(ghn),
+.reader-text:lang(iyx),
+.reader-text:lang(zin),
+.reader-text:lang(ldb),
+.reader-text:lang(zak),
+.reader-text:lang(sbs),
+.reader-text:lang(mni),
+.reader-text:lang(dao),
+.reader-text:lang(tgj),
+.reader-text:lang(tvt),
+.reader-text:lang(sch),
+.reader-text:lang(bgg) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
@@ -2972,6 +2992,13 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(dso),
 .reader-text :lang(unx),
 .reader-text :lang(tvn),
+.reader-text :lang(alw),
+.reader-text :lang(bhd),
+.reader-text :lang(bgc),
+.reader-text :lang(bht),
+.reader-text :lang(vaa),
+.reader-text :lang(dnv),
+.reader-text :lang(rki),
 .reader-text :lang(my),
 .reader-text :lang(pa),
 .reader-text :lang(sa),

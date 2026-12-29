@@ -1,0 +1,30 @@
+{
+  "$comment": "Maps rki-twftw verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "mrk 16:21": "mrk 16:20+",
+    "mrk 16:22": "mrk 16:20+",
+    "mrk 1:43": "mrk 1:43-44",
+    "mrk 5:27": "mrk 5:27-28",
+    "mrk 7:18": "mrk 7:18-19",
+    "mrk 15:42": "mrk 15:42-43",
+    "mrk 16:3": "mrk 16:3-4",
+    "luk 1:73": "luk 1:73-74",
+    "luk 2:30": "luk 2:30-32",
+    "luk 11:50": "luk 11:50-51",
+    "luk 23:44": "luk 23:44-45",
+    "luk 23:50": "luk 23:50-51",
+    "jhn 5:28": "jhn 5:28-29",
+    "jhn 10:14": "jhn 10:14-15",
+    "act 8:27": "act 8:27-28",
+    "act 13:38": "act 13:38-39",
+    "act 17:2": "act 17:2-3",
+    "rom 9:11": "rom 9:11-12",
+    "1co 5:12": "1co 5:12-13",
+    "2co 12:3": "2co 12:3-4",
+    "eph 2:8": "eph 2:8-9",
+    "eph 3:14": "eph 3:14-15"
+  }
+}

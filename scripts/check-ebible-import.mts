@@ -64,6 +64,7 @@ for (const [name, data] of Object.entries(unzipSync(new Uint8Array(await readFil
     .replace(/\\(f|fe|x|ef|ex|rq)\s[\s\S]*?\\\1\*/g, " ") // notes, cross-references and inline references
     .replace(/\\fig\s[\s\S]*?\\fig\*/g, " ")
     .replace(/\\(va|vp|ca|cp)\s[\s\S]*?\\\1\*/g, " ") // alternate and published numbers
+    .replace(/\/\//g, " ") // USFM's optional line break
     .replace(/\|[^\\|]*?(?=\\\+?w\*)/g, ""); // word attributes: \w word|strong="..."\w*
   const lines = src.split(/\r?\n/);
   const kept: string[] = [];

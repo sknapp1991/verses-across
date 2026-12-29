@@ -162,6 +162,40 @@ Verses Across removes it. Everything else is published as the source has it.
 17. **gyl (Gayil), held: a foreign letter stands for one of the language's own.** The Cherokee letter Ꮊ (U+13BA) is typed
     inside Ethiopic words 6,355 times, in USFM and plain text; a reader would see a Cherokee shape.
 
+## Underserved languages, wave 4 (30 texts imported 2026-12-29; 20 shown, 10 held; 2 more not imported)
+
+Found by the full compare, the leftover scans, the repeated-verse check, a search for a long passage typed twice and a
+search for typed numbers. "Left out" means Verses Across removes it. Everything else is published as the source has it.
+
+1. **sbs (Kuhane).** MRK 2:3 and LUK 7:16 start with their own verse numbers (left out). LUK 6:17 types a zero for "o"
+   ("chakav0la") and 1PE 2:7 ends with "_" (both published as is).
+2. **dao (Daai Chin), bgg (Bugun).** The shorter ending of Mark, printed in 16:20, carries "{9}" and "{10}" (left out).
+3. **dao.** The plain-text file cuts the end of ROM 1:7 (restored).
+4. **mni (Meitei), tgj (Tagin).** 2,671 and 161 stray control characters (U+0092, U+0093, U+0094, U+009B) stand beside
+   properly typed quotation marks in the plain-text file, and in the USFM too (left out).
+5. **dnv (Danu), rki (Rakhine).** The plain-text file prints the headings of the two endings of Mark inside MRK 16:8 and
+   16:20 (left out, each "[" moved back to the verse it opens) and cuts 24 and 22 verses, mostly at the openings of the
+   letters and of Revelation (restored from the USFM). MAT 18:11 has only its printed number.
+6. **zin, zak, ldb.** The plain-text file loses poetry lines (REV 17:5 and 19:16; ldb REV 2:27 and 4:8); restored.
+7. **zin, zak, tvt, sch.** The plain-text file loses the "[" before JHN 7:53 (restored).
+8. **iyx (Yaka).** The "]" at JHN 8:11 has no "[" in the source. Published as is.
+9. **gok (Gowli), vaa (Vaagri Booli).** Both texts are in Kannada script, though the copyright page says Devanagari for
+    Gowli.
+10. **klg (Tagakaulo), held: some books labelled draft in the source.** The \id lines of six USFM books (JHN, EPH, PHP,
+    COL, 1TI, 2TI) say "draft"; the copyright page does not. Drafts are skipped.
+11. **jni (Janji), held: a passage pasted over another.** 1PE 4:1-4 repeats ACT 4:1-4; HEB 11:4 opens with 11:3.
+12. **reg (Kara), held: verses copied.** JHN 2:12 carries 2:13 and 2:14 as well as their own places.
+13. **wbi (Vwanji), held: verses copied.** MAT 15:6 ends with the whole of 15:7, MRK 12:26 with 12:27.
+14. **kiz (Kisi), held: verses overwritten.** REV 20:10 is 21:4; 1JN 5:9 is 5:16; ROM 2:8 repeats 2:7.
+15. **gbl (Gamit), held: a verse copied.** MAT 22:16 also carries the whole of 22:17.
+16. **ndg (Ndengereko), held: verses copied.** GAL 6:8 carries 6:3 (and words of 6:4).
+17. **nit (Southeastern Kolami), held: verses in the wrong place.** JHN 10:22 carries 11:22.
+18. **zgam (Mahanji), held: a verse overwritten.** MRK 14:36 gives 14:37's words in place of its own.
+19. **gok (Gowli), held: a verse copied.** 1PE 1:9 repeats the end of 1:8.
+20. **vgr (Vaghri), not imported: conflicting copyright.** The copyright page gives The Word for the World International,
+    CC BY-SA 4.0; the \id line of every USFM book says "Copyright World Bible Translation Center". Ask the publisher.
+21. **sce (Dongxiang), not imported: draft.** The \id line of every USFM book says "DongXiang Bible draft 2".
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

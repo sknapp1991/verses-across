@@ -13,6 +13,8 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   "utr-itdal",
   // Wave 3: the first verse of an epistle after its greeting (tvn) and poetry lines in Revelation (ikz, lag).
   "tvn-twftw", "ikz-wbt", "lag-wbt",
+  // Wave 4: poetry lines (zin, ldb, zak), Romans 1:7 (dao) and the openings of the letters (dnv, rki).
+  "zin-wbt", "ldb-wbt", "zak-wbt", "dao-twftw", "dnv-twftw", "rki-twftw",
 ]);
 
 /**

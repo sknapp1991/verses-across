@@ -1,0 +1,22 @@
+{
+  "$comment": "Maps zin-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "luk 8:28": "luk 8:28-29",
+    "luk 9:30": "luk 9:30-31",
+    "luk 23:50": "luk 23:50-51",
+    "act 4:21": "act 4:21-22",
+    "act 8:1": "act 8:1-2",
+    "rom 8:38": "rom 8:38-39",
+    "rom 9:11": "rom 9:11-12",
+    "1co 5:12": "1co 5:12-13",
+    "2co 1:13": "2co 1:13-14",
+    "heb 7:20": "heb 7:20-21",
+    "1pe 2:2": "1pe 2:2-3",
+    "1pe 3:1": "1pe 3:1-2",
+    "rev 20:2": "rev 20:2-3",
+    "jhn 8:1": "jhn 7:53-8:1"
+  }
+}
