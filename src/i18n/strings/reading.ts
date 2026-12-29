@@ -27,6 +27,8 @@ export const en = {
   "reader.themes": "Appears in themes:",
   "reader.credits": "Sources & credits: {list}",
   "reader.source": "Source",
+  // Under an AI translation's credit: the methods page (/about/ai-translations, English only)
+  "reader.aiMethods": "How we make our AI translations",
   // The one-time bubble by the Ask button (ai-button.tsx; helper-showcase.ts HINT_TEXT)
   "ask.hint": "Lost? Ask me. I'll pull it up.",
   "ask.hintClose": "Close the tip",
@@ -60,6 +62,7 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "reader.themes": "Aparece en los temas:",
   "reader.credits": "Fuentes y créditos: {list}",
   "reader.source": "Fuente",
+  "reader.aiMethods": "Cómo hacemos nuestras traducciones con IA (en inglés)",
   // The one-time bubble by the Ask button
   "ask.hint": "¿Perdido? Pregúntame y te lo muestro.",
   "ask.hintClose": "Cerrar el consejo",

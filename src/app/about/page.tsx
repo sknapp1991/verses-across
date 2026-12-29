@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FeedbackButton } from "@/components/feedback-dialog";
 import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-meta";
@@ -7,6 +8,7 @@ import { LISTING } from "@/lib/open-groups";
 import { SocialRow } from "@/components/social-row";
 import { SupportBlock } from "@/components/support-block";
 import { SUPPORT_URL } from "@/lib/support";
+import { CC0_SCOPE, CC0_URL, SHARE_ALIKE_NOTE } from "@/lib/ai-translation-methods";
 
 const LIB = SITE_SIDE === "library";
 
@@ -16,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-const REPO = "https://github.com/sknapp1991/snoopwiggy";
+const REPO = "https://github.com/sknapp1991/verses-across";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -103,8 +105,8 @@ export default function AboutPage() {
             <>
               <p>
                 The books are public domain in the United States, almost all from Project Gutenberg; each one is credited, with
-                a link to its source, at the bottom of every chapter. The texts are shown as published: we change formatting
-                only, never wording.
+                a link to its source, at the bottom of every chapter. The texts are shown as published: we don&rsquo;t change
+                the wording, except to correct transcription errors against the printed page, apply a book&rsquo;s own printed errata and fix plain misprints.
               </p>
               <p>
                 <strong className="text-ink">Audio.</strong> The human readings (Pride and Prejudice, Moby-Dick, Alice&rsquo;s
@@ -129,16 +131,20 @@ export default function AboutPage() {
             you copy it.
           </p>
           <p>
-            The texts are shown as published: we change formatting only, never wording. Every translation is the work of
+            The texts are shown as published: we don&rsquo;t change the wording, except to correct transcription errors against the printed page, apply a book&rsquo;s own printed errata and fix plain misprints. Every translation is the work of
             its human translators, with one clearly marked exception below.
           </p>
           <p>
-            <strong className="text-ink">AI translations.</strong> For a few texts no free English translation exists, or
-            only part of one does. For those we made an English version with AI (Claude, by Anthropic), currently{" "}
-            <em>Mencius</em>, the complete <em>Popol Vuh</em>, 1-3 <em>Meqabyan</em> and three parts of the <em>Sinodos</em> of the Ethiopian Bible (from the Ge&apos;ez), its Galilee discourse (from Guerrier&apos;s French) and books 1-3 of the 7 of its <em>Clement</em> (from Grébaut&apos;s French; book 3 stops at chapter 10, where the published instalments of his translation that we have end), and the start of each Hadith collection (a trial: book 1, or its first 50 hadith). Where an old Bible lacks a book, we may also offer our own AI translation of it in that Bible&apos;s language, so far the Deuterocanon in Spanish, French, German, Italian and Russian, in the style of the Reina-Valera 1909, the Louis Segond 1910, the Luther Bible 1912, the Diodati and the Russian Synodal (from the Greek Septuagint); it appears in that column only when you ask for it, marked &ldquo;Not part of&rdquo; that Bible. These are always separate versions, never mixed into a
+            <strong className="text-ink">AI translations.</strong> For a few texts we found no free English translation, or
+            only part of one. For those we made an English version with AI (Claude, by Anthropic), currently{" "}
+            <em>Mencius</em> (James Legge&rsquo;s complete translation exists, but we carry only its first part; ours is a new, plain one), the <em>Huainanzi</em> (from the Chinese), the complete <em>Popol Vuh</em>, 1-3 <em>Meqabyan</em> and three parts of the <em>Sinodos</em> of the Ethiopian Bible (from the Ge&apos;ez), its Galilee discourse (from Guerrier&apos;s French) and books 1-3 of the 7 of its <em>Clement</em> (from Grébaut&apos;s French; book 3 stops at chapter 10, where the published instalments of his translation that we have end), and the start of each Hadith collection (a trial: book 1, or its first 50 hadith). Where our copy of an old Bible lacks a book, we may also offer our own AI translation of it in that Bible&apos;s language, so far the Deuterocanon in Spanish, French, German, Italian and Russian, in the style of the Reina-Valera 1909, the Louis Segond 1910, the Luther Bible 1912, the Diodati and the Russian Synodal (from the Greek Septuagint); it appears in that column only when you ask for it, marked &ldquo;Not part of&rdquo; that Bible. These are always separate versions, never mixed into a
             human translation: each is named &ldquo;AI translation&rdquo;, carries an <strong className="text-ink">AI</strong>{" "}
-            badge above its column, and sits beside the text it was translated from so you can compare.
-            They can contain mistakes. We may add more where nothing else exists, always labelled the same way.
+            badge above its column, and sits beside the text it was translated from so you can compare (one exception: the Greek of the Letter of Jeremiah is not on the site yet).
+            They can contain mistakes. We may add more where nothing else exists, always labelled the same way.{" "}
+            <Link href="/about/ai-translations" className={a}>
+              How we make and check them
+            </Link>
+            , one by one.
           </p>
           <p>
             <strong className="text-ink">Audio.</strong> The human readings (the whole King James Version, and other Bibles and
@@ -342,6 +348,14 @@ export default function AboutPage() {
               </a>
             </li>
           </ul>
+          <p className="text-sm">
+            Our corrections to public-domain texts (the errata lists, fix logs and correction data we made) are dedicated
+            to the public domain under{" "}
+            <a href={CC0_URL} target="_blank" rel="noopener noreferrer" className={a}>
+              CC0 1.0
+            </a>
+            . {CC0_SCOPE} {SHARE_ALIKE_NOTE}
+          </p>
           <SupportBlock />
         </Section>
     </InfoPage>

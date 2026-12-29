@@ -212,7 +212,7 @@ words show. The panel's icon is ع for the Quran.
 **Licence line for the data.**
 
 - Arabic: Tanzil Project, CC BY 3.0, verbatim.
-- Glosses and notes: "Verses Across (free to read and share with credit)", like the AI hadith translation.
+- Glosses and notes: "Verses Across (on this site only; not offered for reuse elsewhere)", like the AI hadith translation (Dec 29).
 - Transliteration: made by rule.
 - The data files are public (the repo is public). That is fine: they are ours.
 

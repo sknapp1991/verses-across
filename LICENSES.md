@@ -71,6 +71,11 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | ಇಂಡಿಯನ್ ರಿವೈಜ್ಡ್ ವರ್ಸನ್ (IRV) - ಕನ್ನಡ - 2019 (Indian Revised Version, Kannada) | Kannada | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [kanirv](https://ebible.org/Scriptures/details.php?id=kanirv) |
 | ଇଣ୍ଡିୟାନ ରିୱାଇସ୍ଡ୍ ୱରସନ୍ ଓଡିଆ (Indian Revised Version, Odia) | Odia | 2021 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [ory](https://ebible.org/Scriptures/details.php?id=ory) |
 | नेपाली समकालीन सर्वसुलभ संस्करण (Open Nepali Contemporary Version) | Nepali | 2024 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [npioncb](https://ebible.org/Scriptures/details.php?id=npioncb) |
+| Ilagano lya Katali, Ilagano Linyale kwa Wanhu Weng’ha (Vidunda) | Vidunda | 2018 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [vid](https://ebible.org/Scriptures/details.php?id=vid) |
+| प्रेम संदेश (Ahirani Bible) | Ahirani | 2025 | The Word for the World International and Ahirani Christi Iswari Mandli | **CC BY-SA 4.0**: credit + share-alike (see below) | [ahr](https://ebible.org/Scriptures/details.php?id=ahr) |
+| परमेश्वरन सत्य वचन (Dhanki) | Dhanki | 2025 | The Word for the World International and Dhankavi Mandli | **CC BY-SA 4.0**: credit + share-alike (see below) | [dhn](https://ebible.org/Scriptures/details.php?id=dhn) |
+| परमेश्‍वर उन वचन (Holiya) | Holiya | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [hoy](https://ebible.org/Scriptures/details.php?id=hoy) |
+| जीवन को वचन (Lodhi) | Lodhi | 2025 | The Word for the World International and Lodhi Translation Samithi | **CC BY-SA 4.0**: credit + share-alike (see below) | [lbm](https://ebible.org/Scriptures/details.php?id=lbm) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -101,6 +106,16 @@ file's brackets around supplied words and the Nepali Song of Songs' speaker labe
 Not added: Japanese and Thai "Freedom Bible" files (the publisher calls both drafts), the Japanese 1965 New Testament
 (public domain in Japan by eBible.org's account; its status in the United States is unclear), Swedish, Greek, Amharic
 and a Latin-script Cornilescu Romanian (nothing on eBible.org under a licence we can use).
+
+The Vidunda, Ahirani, Dhanki, Holiya and Lodhi rows were added on 2026-12-29, the first of a push for languages with
+little or no other Bible online (docs/underserved-languages-survey.md). Each licence was read that day on the version's
+eBible.org copyright page and again in the copr.htm inside its USFM download; all five state Creative Commons
+Attribution Share-Alike 4.0. **CC BY-SA 4.0:** shared with credit (each with its copyright line as eBible.org gives it),
+adapted only under the same licence, never gap-filled; the licensors do not endorse these changes. Each has the whole New
+Testament and part of the Old (Vidunda 26 books, Ahirani 13, Dhanki and Holiya 11, Lodhi 10). Footnotes,
+cross-references, section headings and book introductions are left out; joined verses are shown joined. Also changed in
+the Dhanki text: about 90 cross-references typed into verses in parentheses, two verse numbers typed into the words
+(Luke 15:32, Acts 1:12) and six stray backticks (Ezekiel 15:4) are left out (listed in docs/errata/ebible.md).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).
@@ -144,6 +159,25 @@ but do not require, that they keep the label "AI translation" and credit Verses 
 German, Italian and Russian Deuterocanon, the Galilee discourse, the Qalementos, the Mencius and the Popol Vuh. Translations made from
 share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Beta maṣāḥǝft's Ge'ez) and the Huainanzi
 (from the zh.wikisource transcription). The AI translation of the hadith is not offered for reuse outside this site.
+How each was made and checked: https://versesacross.com/about/ai-translations.
+
+## Our corrections to public-domain texts: CC0 (Dec 29 2026, the owner's decision)
+
+Where we corrected a public-domain text (OCR mistakes fixed against the page images, printed errata applied, stray
+marks and tags removed), our corrections are dedicated to the public domain under **CC0 1.0**
+(https://creativecommons.org/publicdomain/zero/1.0/): the errata lists, fix logs and correction data we made, such as
+the lists in `scripts/data/` and in the importers, and the change tables in `docs/`. This covers only our corrections,
+not the underlying texts, which keep their own licenses. Our corrections to texts we share under a share-alike licence (such as
+the Huainanzi's Chinese and the Persian and Japanese originals from Wikisource) stay under that licence.
+
+## Our word alignments and verse maps: CC0 (Dec 29 2026, the owner's decision)
+
+Our machine alignment of Strong's numbers to the words of a translation (`data/strongs/<version>/` for the versions
+named as our alignment under "Word study data") and our verse-numbering maps (`data/versification/`) are dedicated to
+the public domain under **CC0 1.0** (https://creativecommons.org/publicdomain/zero/1.0/). This covers only our work, not
+the underlying texts, which keep their own licenses. The Old Testament numbers in those alignments come from the Open
+Scriptures Hebrew Bible and stay under its CC BY 4.0 licence: credit it when you use them. Where the tag files carry a
+translation's own words (the Bíblia Livre, CC BY 4.0), those words keep that translation's licence.
 
 ## Fill the gaps: AI translations of books a version lacks (roadmap row AX, added Dec 2026)
 
@@ -475,7 +509,7 @@ copyright and are not used; the Arabic chapters say so.
   "AI translation" in the reader: book 1 of each collection, in full for Muwatta Malik, al-Nawawi's Forty and
   the Forty Qudsi, and its first 50 hadith for the six longer collections (each chapter's note says so; the
   other books show a note and stay Arabic only). AI translation made for this site from the public-domain
-  Arabic; free to share with credit; not a scholarly translation. Translated from the Arabic only, without
+  Arabic; for reading on this site only, not offered for reuse elsewhere; not a scholarly translation. Translated from the Arabic only, without
   using the copyrighted English translations. Chains of narrators are shortened to the final narrators, and
   repeated reports through other chains are summarised. Shown from the version picker (the default is the
   Arabic alone).
@@ -2030,9 +2064,11 @@ shared under the same licence. Changed: split into chapters and verses, footnote
 
 ## Word study data
 
-- **Strong's number tags** (Words mode: the same Hebrew / Greek word across versions) — from the eBible.org
-  USFM editions of the same public-domain texts (KJV, WEB, ASV, BBE, Reina-Valera 1909, Louis Segond,
-  Luther 1912, Greek TR). The WEB, ASV, BBE and Louis Segond tags are machine alignments and can be off by a word.
+- **Strong's number tags** (Words mode: the same Hebrew / Greek word across versions) — KJV, Reina-Valera 1909,
+  Luther 1912 and the Greek TR: from the eBible.org tagged USFM editions of those public-domain texts. WEB, ASV, BBE,
+  Louis Segond 1910, Diodati, the Russian Synodal and the Bíblia Livre: our own machine alignment
+  (`scripts/realign-strongs.ts`), which takes the Old Testament numbers from the Open Scriptures Hebrew Bible (below) together with the tagged KJV
+  and the New Testament numbers from the tagged KJV and Greek TR; it can be off by a word.
 - **Berean Standard Bible tags** — the publisher's own translation tables, https://bereanbible.com/bsb_tables.tsv
   (3rd printing, fetched Dec 28 2026), not a machine alignment. Public domain: the terms page
   (https://berean.bible/terms.htm), "Clarification 12-1-26": "All files offered for download via BereanBible.com,

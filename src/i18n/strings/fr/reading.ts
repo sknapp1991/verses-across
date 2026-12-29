@@ -28,6 +28,7 @@ export const fr: Partial<Record<keyof typeof en, string>> = {
   "reader.themes": "Dans les thèmes\u00a0:",
   "reader.credits": "Sources et crédits\u00a0: {list}",
   "reader.source": "Source",
+  "reader.aiMethods": "Comment nous faisons nos traductions par IA (en anglais)",
   // The one-time bubble by the Ask button
   "ask.hint": "Perdu\u00a0? Demandez-moi, je vous le montre.",
   "ask.hintClose": "Fermer l’astuce",

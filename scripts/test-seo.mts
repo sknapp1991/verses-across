@@ -50,6 +50,7 @@ function oldSitemap(side: Side): string[] {
   const articles = articleIndex as ArticleSummary[];
   const urls = [`${SITE}/`, `${SITE}/about`, `${SITE}/coming-soon`, `${SITE}/whats-new`, `${SITE}/themes`];
   if (side === "scriptures") urls.push(`${SITE}/differences`, `${SITE}/bible-history`);
+  if (side === "scriptures") urls.push(`${SITE}/about/ai-translations`); // (Dec 29) the AI translations' methods page
   if (side === "scriptures")
     articles.filter((a) => a.status === "published").forEach((a, i) => urls.push(...(i ? [] : [`${SITE}/articles`]), `${SITE}/articles/${a.slug}`));
   urls.push(...themes.filter((t) => ((t as { side?: string }).side ?? "scriptures") === side).map((t) => `${SITE}/themes/${t.id}`));

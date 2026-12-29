@@ -1806,6 +1806,14 @@ function Attribution({ versions }: { versions: Version[] }) {
           <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-muted">
             {tr("reader.source")}
           </a>
+          {v.kind === "ai" && (
+            <>
+              {" · "}
+              <Link href="/about/ai-translations" className="underline underline-offset-2 hover:text-muted">
+                {tr("reader.aiMethods")}
+              </Link>
+            </>
+          )}
         </p>
       ))}
       {versions[0]?.work === "bible" && <p>Verse numbers follow the English (KJV) system so versions line up; a version’s own number is shown where it differs.</p>}

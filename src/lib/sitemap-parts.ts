@@ -72,6 +72,8 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
     { url: `${origin}/themes`, priority: 0.6 },
     ...(side === "scriptures" ? [{ url: `${origin}/differences`, priority: 0.5 }, { url: `${origin}/bible-history`, priority: 0.5 }] : []),
     { url: `${origin}/about`, priority: 0.5 },
+    // (Dec 29) how our AI translations are made and checked, Verses Across only
+    ...(side === "scriptures" ? [{ url: `${origin}/about/ai-translations`, priority: 0.4 }] : []),
     { url: `${origin}/whats-new`, priority: 0.3 },
     { url: `${origin}/coming-soon`, priority: 0.3 },
   ];

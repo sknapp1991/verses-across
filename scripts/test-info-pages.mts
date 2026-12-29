@@ -24,6 +24,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createElement, type ReactElement } from "react";
 import { renderToString } from "react-dom/server";
+import catalogJson from "../data/catalog.json";
+import { AI_TRANSLATIONS } from "../src/lib/ai-translation-methods";
 
 const args = process.argv.slice(2);
 const BASE_FILE = "docs/info-pages-shots/before/text.json";
@@ -31,6 +33,8 @@ const PAGES = [
   { route: "/bible-history", file: "src/app/bible-history/page.tsx", sides: ["scriptures"] },
   { route: "/differences", file: "src/app/differences/page.tsx", sides: ["scriptures"] },
   { route: "/about", file: "src/app/about/page.tsx", sides: ["scriptures", "library"] },
+  // (Dec 29) how our AI translations are made and checked: About's quiet look, Verses Across only (not in the baseline)
+  { route: "/about/ai-translations", file: "src/app/about/ai-translations/page.tsx", sides: ["scriptures"] },
 ] as const;
 /** The words the old "← Back to reading" / "← Home" link carried: the top bar's "⌂ Home" and "← Previous page" do its job now. */
 const ALLOWED_GONE: Record<string, number> = { back: 1, to: 1, reading: 1 };
@@ -177,6 +181,18 @@ for (const [key, was] of Object.entries(before)) {
       check(`${route}: plain section heads`, (s.html.match(/ip-sec-plain/g) ?? []).length === 5);
       check(`${route}: no painting`, !/ip-paint/.test(s.html));
       check(`${route}: quiet fact cards`, /ip-facts-quiet/.test(s.html));
+    } else if (route === "/about/ai-translations") {
+      check(`${route}: a quiet wash, no trail`, /ip-wash-quiet/.test(s.html) && !/ip-trail/.test(s.html));
+      check(`${route}: plain section heads (7)`, (s.html.match(/ip-sec-plain/g) ?? []).length === 7);
+      // one row per AI translation in the catalog, no more, no less (src/lib/ai-translation-methods.ts)
+      const ai = (catalogJson as { versions: { id: string; kind?: string }[] }).versions.filter((v) => v.kind === "ai").map((v) => v.id).sort();
+      check(`${route}: the rows are exactly the catalog's AI versions (${ai.length})`, JSON.stringify(AI_TRANSLATIONS.map((r) => r.id).sort()) === JSON.stringify(ai), { rows: AI_TRANSLATIONS.map((r) => r.id), catalog: ai });
+      check(`${route}: a table row for each`, ai.every((id) => s.html.includes(`id="t-${id}"`)));
+      // every mention of CC0 for our corrections carries the scope sentence (the owner's ask, Dec 29)
+      const scope = "This covers only our corrections, not the underlying texts, which keep their own licenses.";
+      check(`${route}: CC0 for corrections with its scope`, textOf(s.html).includes(scope));
+      check("/about: CC0 for corrections with its scope", textOf(all["/about"].html).includes(scope) && /\/about\/ai-translations/.test(all["/about"].html));
+      check("LICENSES.md: CC0 for corrections with its scope", readFileSync("LICENSES.md", "utf8").replace(/\s+/g, " ").includes(scope));
     } else check(`${route}: the wash`, /ip-wash/.test(s.html) && /ip-trail/.test(s.html));
     check(`${route}: Share in the top bar`, /aria-label="Share this page"/.test(s.html));
     check(`${route}: a section rail`, /aria-label="On this page"/.test(s.html) && /lab-rail/.test(s.html));
@@ -191,13 +207,14 @@ for (const [key, was] of Object.entries(before)) {
 {
   const src = (f: string) => readFileSync(f, "utf8");
   check("/bible-history redirects on Library Across", /SITE_SIDE !== "scriptures"\) permanentRedirect\(`\$\{ORIGINS\.scriptures\}\/bible-history`\)/.test(src("src/app/bible-history/page.tsx")));
+  check("/about/ai-translations redirects on Library Across", /SITE_SIDE !== "scriptures"\) permanentRedirect\(`\$\{ORIGINS\.scriptures\}\/about\/ai-translations`\)/.test(src("src/app/about/ai-translations/page.tsx")));
   check("/differences redirects on Library Across", /SITE_SIDE !== "scriptures"\) permanentRedirect\(`\$\{ORIGINS\.scriptures\}\/differences`\)/.test(src("src/app/differences/page.tsx")));
   check("library /about names Library Across", /About Library Across/.test(now["library/about"]?.text ?? ""));
   check("library /about has no Verses-Across-only parts", !/Study group chat is for ages 13|Testers’ chat|Daily verse notification/.test(now["library/about"]?.text ?? ""));
 }
 
 /* ---- 3. Safari 15.6 ---- */
-const TOUCHED = ["src/app/bible-history/page.tsx", "src/app/differences/page.tsx", "src/app/about/page.tsx", "src/components/info-page.tsx"];
+const TOUCHED = ["src/app/bible-history/page.tsx", "src/app/differences/page.tsx", "src/app/about/page.tsx", "src/components/info-page.tsx", "src/app/about/ai-translations/page.tsx", "src/lib/ai-translation-methods.ts"];
 const css = readFileSync("src/app/globals.css", "utf8");
 // (later features append their own blocks after it: the block is found by its two markers, not by being last)
 const START = "/* ===== Info pages facelift";
