@@ -15,6 +15,7 @@ export const LANGUAGES: Language[] = [
   { code: "it", name: "Italian", native: "Italiano", dir: "ltr" },
   { code: "pt", name: "Portuguese", native: "Português", dir: "ltr" },
   { code: "de", name: "German", native: "Deutsch", dir: "ltr" },
+  { code: "fi", name: "Finnish", native: "Suomi", dir: "ltr" },
   { code: "ru", name: "Russian", native: "Русский", dir: "ltr" },
   { code: "uk", name: "Ukrainian", native: "Українська", dir: "ltr" },
   { code: "pl", name: "Polish", native: "Polski", dir: "ltr" },

@@ -1359,6 +1359,7 @@ dialog.sheet[open] {
 .reader-text:lang(it),
 .reader-text:lang(pt),
 .reader-text:lang(de),
+.reader-text:lang(fi),
 .reader-text:lang(la),
 .reader-text:lang(vi),
 .reader-text:lang(nah),
@@ -1379,7 +1380,8 @@ dialog.sheet[open] {
 .reader-text:lang(fr),
 .reader-text:lang(it),
 .reader-text:lang(pt),
-.reader-text:lang(de) {
+.reader-text:lang(de),
+.reader-text:lang(fi) {
   hyphens: auto;
 }
 .reader-text:lang(el) {

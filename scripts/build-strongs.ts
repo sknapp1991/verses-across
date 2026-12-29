@@ -5,6 +5,8 @@
  *   npx tsx scripts/build-strongs.ts --extract   raw sources → data/strongs/ + data/lexicon/strongs.json (committed);
  *                                                then scripts/realign-strongs.ts web / asv / lsg1910 (eBible's machine
  *                                                alignment of those is too often wrong) and scripts/test-strongs-key.mts
+ *   npx tsx scripts/build-bsb-strongs.ts         the Berean Standard Bible's own tagging tables → data/strongs/bsb
+ *                                                (publisher-tagged; --extract leaves that folder alone)
  *   npx tsx scripts/build-strongs.ts             data/strongs + data/lexicon → public/strongs + public/lexicon
  *                                                (runs in `npm run pack`, i.e. predev / prebuild; output git-ignored)
  *
@@ -33,6 +35,7 @@ import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promise
 import path from "node:path";
 import { strFromU8, unzipSync } from "fflate";
 import { catalogSchema } from "../src/lib/schema";
+import { canon, STOP_WORDS, usageHeads } from "./strongs-usage";
 
 const ROOT = path.resolve(__dirname, "..");
 const RAW = path.join(ROOT, "data", "raw", "strongs");
@@ -61,8 +64,6 @@ const SOURCES: Source[] = [
   { id: "hebrew", kind: "morphhb", lang: "hbo", parts: [{ zip: "morphhb", collection: "ot" }] },
 ];
 
-/** English function words whose tags are often phrase-level spill-over in the machine-aligned editions. */
-const STOP_WORDS = ["the", "a", "an", "of", "and", "to", "in", "that", "for", "on", "with", "by", "at", "from", "as", "but", "or", "unto", "upon", "into"];
 
 const OSIS_TO_BOOK: Record<string, string> = {
   Gen: "gen", Exod: "exo", Lev: "lev", Num: "num", Deut: "deu", Josh: "jos", Judg: "jdg", Ruth: "rut", "1Sam": "1sa", "2Sam": "2sa",
@@ -355,64 +356,6 @@ function usageWords(num: string, lex: Lex) {
   return s;
 }
 
-/** Split on , and ; outside brackets: "to (be, the end, -ward), of" → ["to (be, the end, -ward)", " of"]. */
-function splitTopLevel(s: string) {
-  const out: string[] = [];
-  let depth = 0;
-  let cur = "";
-  for (const ch of s) {
-    if (ch === "(" || ch === "[") depth = 1; // no nesting: Strong's lists have stray "((" / unbalanced brackets
-    else if ((ch === ")" || ch === "]") && depth > 0) depth--;
-    if ((ch === "," || ch === ";") && depth === 0) {
-      out.push(cur);
-      cur = "";
-    } else cur += ch;
-  }
-  out.push(cur);
-  return out;
-}
-
-const headSet = new Map<string, Set<string>>();
-/** Archaic and plain forms of the same preposition count as one. */
-const SAME_WORD: Record<string, string> = { an: "a", unto: "to", upon: "on", into: "in" };
-const canon = (w: string) => SAME_WORD[w] ?? w;
-
-/**
- * Head words of the entry's KJV-usage list ("kjv", Strong's list of every KJV rendering): for each comma/semicolon
- * item, minus Strong's marks (X, +), the first word outside brackets, every alternative inside brackets, and the
- * hyphen joins Strong uses for compounds. Words inside multi-word renderings ("to the intent that") do not count.
- *   G1519 "in (among, at, unto, -so much that, -to), to the intent that" → in, among, at, unto, into, to   (not "the")
- *   G1722 "(here-)in(-to, -wardly)" → in, herein, into, inwardly      H5921 "(up-) on" → on, upon      G1520 "a(-n" → a, an
- *   H853 "(as such unrepresented in English)" → nothing (a wholly bracketed note)
- * Returned words are canonical (SAME_WORD).
- */
-function usageHeads(num: string, lex: Lex) {
-  let s = headSet.get(num);
-  if (!s) {
-    s = new Set();
-    for (const raw of splitTopLevel((lex[num]?.kjv ?? "").toLowerCase().replace(/[.\s]+$/, ""))) {
-      const item = raw.replace(/(^|\s)[x+](?=\s)/g, " ").replace(/\[idiom\]/g, "").trim();
-      const groups = [...item.matchAll(/[([]([^)\]]*)[)\]]?/g)].map((m) => ({ text: m[1], at: m.index }));
-      const base = item.replace(/[([][^)\]]*[)\]]?/g, (g) => " ".repeat(g.length)).replace(/[()[\]]/g, " ");
-      const hm = /[a-z]+/.exec(base);
-      if (!hm) continue; // a wholly bracketed note
-      const head = hm[0];
-      s.add(canon(head));
-      for (const g of groups)
-        for (const alt of g.text.split(",").map((a) => a.trim())) {
-          // single words only: "to (be, the end, -ward)" means "to the end", which must not admit "the"
-          const w = /^-?([a-z]+)-?$/.exec(alt.replace(/[()[\]]/g, ""))?.[1];
-          if (!w) continue;
-          if (alt.endsWith("-")) s.add(canon(w + head)); // (up-)on → upon
-          else if (g.at < hm.index) continue; // "(the) whole": an optional word before the rendering, not a rendering
-          else if (alt.startsWith("-")) s.add(canon(head + w)); // in(-to) → into
-          else s.add(canon(w)); // in (among, at, unto) → among, at, unto
-        }
-    }
-    headSet.set(num, s);
-  }
-  return s;
-}
 
 type StopStat = { occurrences: number; tagged: number; dropped: number; numbers: Map<string, number>; droppedNumbers: Map<string, number> };
 function filterStopWords(versionId: string, verses: SrcVerse[], lex: Lex, report: Map<string, Map<string, StopStat>>) {
@@ -501,7 +444,8 @@ async function extract() {
   const summary: string[] = [];
   const kjvCounts = new Map<string, { count: number; verses: number }>();
   const origCounts = new Map<string, number>();
-  await rm(DATA, { recursive: true, force: true });
+  // Only the folders built here: data/strongs/bsb comes from the Berean tables (scripts/build-bsb-strongs.ts).
+  for (const src of SOURCES) await rm(path.join(DATA, src.id), { recursive: true, force: true });
 
   for (const src of SOURCES) {
     const mapFile = path.join(ROOT, "data", "versification", `${src.id}.json`);
@@ -629,6 +573,7 @@ async function extract() {
   console.log(
     "  NOW re-run the realignment, or WEB/ASV/LSG go back to eBible's shifted tags:\n" +
       "    npx tsx scripts/realign-strongs.ts web && npx tsx scripts/realign-strongs.ts asv && npx tsx scripts/realign-strongs.ts lsg1910\n" +
+      "    npx tsx scripts/build-bsb-strongs.ts   (the BSB's own tables; its folder is kept, re-run if the lexicon changed)\n" +
       "    npx tsx scripts/test-strongs-key.mts",
   );
 }

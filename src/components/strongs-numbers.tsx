@@ -1,7 +1,7 @@
 "use client";
 /**
  * KJV+ ("Original-word numbers", settings.strongsNums): a small Strong's number after each word that has one, in every
- * Bible on screen whose words are tagged with them (KJV, WEB, ASV, BBE, Reina-Valera 1909, Segond 1910 (French),
+ * Bible on screen whose words are tagged with them (KJV, WEB, ASV, BBE, BSB, Reina-Valera 1909, Segond 1910 (French),
  * Luther 1912, the Greek and the Hebrew: lib/strongs.ts TAGGED). Tap a number for the word card (word-study.tsx), with the
  * same word lit across the versions for a moment; hover one on a desktop for its original word and a short meaning.
  *
