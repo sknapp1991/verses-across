@@ -8,12 +8,12 @@
  * Versions whose Strong's numbers we show (KJV+ numbers, Words-mode links, the word card's renderings).
  * WEB and ASV were hidden on Dec 28 (eBible's machine alignment put "God" = H8064, heaven, in WEB Gen 1:1) and came
  * back the same day only after scripts/realign-strongs.ts re-tagged them (and BBE) from the KJV's hand tagging and
- * scripts/test-strongs-key.mts measured them at 95%+ on a hand answer key (WEB 97.7%, ASV 98.0%, BBE 97.4% of
+ * scripts/test-strongs-key.mts measured them at 95%+ on an answer key answered by AI (Claude) from the Hebrew/Greek (WEB 97.7%, ASV 98.0%, BBE 97.4% of
  * content words). Every version here must pass that test.
  * Louis Segond 1910 (lsg1910) was hidden the same day (grammar words carried wrong numbers: "je", "mon", "manquerai"
  * = H3068, the LORD, in Ps 23:1; content words 94.8%) and came back once realign-strongs.ts tagged the French text
  * afresh (grammar words never tagged; word habits learned from the whole Bible and through the KJV's hand tagging):
- * 97.7% of 914 tagged content words on a hand key of Gen 1, Ps 23, John 1, Rom 8 (99.0% on the held-back half).
+ * 97.7% of 914 tagged content words on a key answered by AI (Claude) from the Hebrew/Greek, of Gen 1, Ps 23, John 1, Rom 8 (99.0% on the held-back half).
  * The Berean Standard Bible (bsb) came the same day from its publisher's own translation tables (public domain;
  * scripts/build-bsb-strongs.ts), so it is tagged by the translators, not machine-matched, and is not in APPROX:
  * 97.4% (1,016 of 1,043 scored words) on its key for the same four chapters as first frozen, before any key entry was
@@ -31,12 +31,34 @@
  *   Bíblia Livre 95.6% of 937 (held-back 97.0%; tuned half 95.0%, the closest to the bar). Its key accepts only G3708
  *   for the "see" verbs where the other keys also accept G1492 (two spellings of one verb), so it is the strictest key.
  * Grammar words never carry a number in any of these: test-strongs-key.mts checks with its own word lists (GATE),
- * not the tagger's (Dec 29, after "nè", "чрез", "dele" were found tagged).
+ * not the tagger's (Dec 29, after "nè", "чрез", "dele" were found tagged); for Chinese also any word made only of
+ * grammar characters (是从, 不了, 就让).
+ * The Chinese Union Version (simplified, cuv-s) was added Dec 29 the same way, on words cut by scripts/segment-zh.py
+ * (jieba; Chinese has no spaces; about 1,150 Bible names found from the text and the Hebrew/Greek names' numbers are
+ * kept whole, but names in one or two verses, or behind a grammar character, can still be cut: of the cut names Fable
+ * listed on Dec 29, 28 tags remain, e.g. 舍伯 9, 腓立 6, 犹士 3) with a character-level model beside the word one.
+ * Names: each name's number comes from votes over the whole Bible (verses whose names and the KJV's name numbers line up
+ * one to one: a full vote for a verse with one name, 0.3 for more), so names that always share their verses (Alpha /
+ * Omega, Shadrach / Meshach / Abed-nego) keep their own numbers; where the votes can't settle it (Rizpah / Aiah, Zebah
+ * in Judges 8) the name is left untagged. A name's number sits only on a name, and a name carries only a name's number.
+ * Measured on its own key of the same four chapters, answered by AI (Claude) from the Hebrew/Greek and frozen before any
+ * tags existed: 95.8% of 826 tagged content words, 80.7% of the key's words tagged; tuned half 96.0%, held-back half
+ * 95.3% (263 of 276, about +/-2.5 points at that size; one more miss there and it fails). The held-back half was kept
+ * out of tuning choices but used as the pass/fail gate through four rounds of fixes (Fable's reviews), so it is a
+ * validation figure, not an independent test. The key has almost no names, so names are measured apart: a frozen
+ * sample of 200 name places (scripts/zh-name-sample.json), drawn after the round-4 findings (and after the 40% name bar
+ * was set for Ruth, which came before any sample existed), then frozen: 95.9% of the 172 tagged right. Apart: the 147
+ * answered by an AI helper (Claude, from the verse and its KJV tags only, without the cuv-s tags; that can't be checked
+ * after the fact) 97.6% of 123 tagged; the 53 answered automatically (the verse's only name number: the same idea as the
+ * tagger's, so not independent) 91.8% of 49, and all 4 misses there are the automatic answer's (Canaan H3667, Joshua and
+ * Jerubbaal not counted as names, so it answered Egypt, Israel, Ai, Jerubbaal). First, untuned run 95.0%
+ * (held-back 93.8%); spans() lets a Han word sit between Han characters. The traditional edition (cuv-t) is a different
+ * text (上帝 for God), so it is not tagged.
  * Drop a version from here, not its files, if its numbers are ever found wrong again.
  */
-export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "bsb", "lsg1910", "diodati", "synodal", "blivre", "rvr1909", "luther1912", "greek", "hebrew"]);
+export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "bsb", "lsg1910", "diodati", "synodal", "blivre", "cuv-s", "rvr1909", "luther1912", "greek", "hebrew"]);
 /** Machine-aligned tags: often right, sometimes off by a word. */
-export const APPROX = new Set(["web", "asv", "bbe", "lsg1910", "diodati", "synodal", "blivre"]);
+export const APPROX = new Set(["web", "asv", "bbe", "lsg1910", "diodati", "synodal", "blivre", "cuv-s"]);
 
 /** [surface words, ...Strong's numbers] in reading order. */
 export type Tag = [string, ...string[]];
@@ -86,8 +108,17 @@ export async function lexicon(num: string): Promise<LexEntry | null> {
 export type Span = { start: number; end: number; nums: string[] };
 
 const LETTER = /[\p{L}\p{M}\p{N}]/u;
-/** Is text[start, end) a whole word (no letter glued on either side)? */
-const whole = (text: string, start: number, end: number) => !LETTER.test(text.charAt(start - 1)) && !LETTER.test(text.charAt(end));
+/** Chinese characters: written without spaces, so two of them side by side can be a word boundary. */
+export const HAN = /\p{Script=Han}/u;
+/**
+ * Is text[start, end) a whole word (no letter glued on either side)? Chinese has no spaces between words, so a Han
+ * character next to a Han word does not glue (the Chinese tags are cut on word boundaries by scripts/segment-zh.py,
+ * and realign-strongs.ts keeps only tags this search places on their own word). Latin, Cyrillic etc. are unchanged.
+ */
+const whole = (text: string, start: number, end: number) => {
+  const a = text.charAt(start - 1), b = text.charAt(end);
+  return (!LETTER.test(a) || (HAN.test(a) && HAN.test(text.charAt(start)))) && (!LETTER.test(b) || (HAN.test(b) && HAN.test(text.charAt(end - 1))));
+};
 
 /** The next place `surface` sits in `text` from `pos` as a whole word (exact case first, then any case), or -1. */
 function findWhole(text: string, lower: string, surface: string, pos: number) {
@@ -103,6 +134,7 @@ function findWhole(text: string, lower: string, surface: string, pos: number) {
 /**
  * Where each tagged word sits in our verse text (searched in order; the tags follow the text). A tag matches a whole
  * word ("in" is not found inside "beginning"); a surface that only occurs inside a longer word is left out.
+ * Chinese words have no spaces around them, so there a Han word between Han characters counts as whole (see whole).
  */
 export function spans(text: string, tags: Tag[]): Span[] {
   const out: Span[] = [];
@@ -116,6 +148,35 @@ export function spans(text: string, tags: Tag[]): Span[] {
     pos = i + surface.length;
   }
   return out;
+}
+
+/** The code point holding the UTF-16 index i, as [start, end) (a character outside the BMP is two units: 𠀀). */
+export function codePointSpan(text: string, i: number): [number, number] {
+  if (i > 0 && /[\uDC00-\uDFFF]/.test(text.charAt(i)) && /[\uD800-\uDBFF]/.test(text.charAt(i - 1))) i--;
+  const c = text.codePointAt(i);
+  return [i, i + (c !== undefined && c > 0xffff ? 2 : 1)];
+}
+/** The code point just before the UTF-16 offset, as [start, end). */
+export const codePointBefore = (text: string, offset: number): [number, number] => codePointSpan(text, offset - 1);
+
+/**
+ * The word a tap in Words mode lands on (components/word-study.tsx pickWord), and its tag if it has one. `offset` is the
+ * caret's place in the text. The run of letters around it, and the tag whose word touches the caret (as before Dec 29).
+ * `han` (only for a version with Chinese tags, cuv-s: TAGGED): a run of Han characters is a clause there, not a word, so
+ * the word is the tagged word that holds the tapped character (`char`, its UTF-16 index, when the caller knows which side
+ * of the caret was tapped; else the one after the caret), or that one character (a whole code point) when no tag holds
+ * it. Without `han` (cuv-t, Japanese, classical Chinese texts, every other version) a tap works as it always did.
+ */
+export function tapWord(text: string, offset: number, sp: Span[] | undefined, han = false, char?: number): { word: string; hit?: Span } {
+  for (const m of text.matchAll(/[\p{L}\p{M}\p{N}'’]+/gu)) {
+    const a = m.index ?? 0, z = a + m[0].length;
+    if (offset < a || offset > z) continue;
+    if (!han || !HAN.test(m[0])) return { word: m[0].replace(/^['’]+|['’]+$/g, ""), hit: sp?.find((s) => s.start <= offset && offset <= s.end) };
+    const [i, e] = codePointSpan(text, Math.min(Math.max(char ?? offset, a), z - 1));
+    const hit = sp?.find((s) => s.start <= i && i < s.end);
+    return hit ? { word: text.slice(hit.start, hit.end), hit } : { word: text.slice(i, e) };
+  }
+  return { word: "" };
 }
 
 /** Strong's derivation note for "Comes from: …": its own leading "from" dropped ("from H7218" → "H7218"). */

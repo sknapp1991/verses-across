@@ -1,9 +1,9 @@
 /**
  * Re-check machine-aligned Strong's tags against the original-language words of each verse.
  *
- *   tsx scripts/realign-strongs.ts lsg1910|diodati|synodal|blivre [--dry] [--out <dir>] [--show jhn:3:16,...]
+ *   tsx scripts/realign-strongs.ts lsg1910|diodati|synodal|blivre|cuv-s [--dry] [--out <dir>] [--show jhn:3:16,...]
  *   tsx scripts/realign-strongs.ts web|asv|bbe [--dry] [--out <dir>] [--show ...]
- *   then: tsx scripts/test-strongs-key.mts   (agreement with the hand answer key)
+ *   then: tsx scripts/test-strongs-key.mts   (agreement with the AI-answered key)
  * Run after `npm run strongs:extract` (it rewrites data/strongs/<version>; `npm run pack` copies it to public/).
  *
  * French (Louis Segond 1910). eBible's fraLSG tags were often off (John 3:16 "aimé" = G3588, the Greek article;
@@ -21,6 +21,12 @@
  * its own grammar words (STOP_IT / STOP_RU / STOP_PT), elision rule and learning stem (LANGS), plus more Greek pronoun
  * and "be" numbers treated as grammar (MORE_FUNCTION_NUMS). Measured by test-strongs-key.mts on their own keys.
  *
+ * Chinese (Chinese Union Version, simplified, cuv-s), Dec 29: the same tagger on words cut by scripts/segment-zh.py
+ * (run it first; jieba 0.42.1, Bible names kept whole), with its own grammar words (STOP_ZH, and any word made only of
+ * their characters), a character-level model beside the word one, name pieces joined to the name beside them, and tags
+ * the reader would place on another word dropped. Measured on its own key (tuned half Gen 1 + John 1; Ps 23 + Rom 8
+ * held back, not blind).
+ *
  * English (WEB, ASV, BBE). eBible's tags for these were shifted: WEB Gen 1:1 had "God" = H8064 (heaven). Their
  * tags are not trusted at all; the words are tagged afresh from the reader's own verse text:
  *   - the KJV's hand tagging is the dictionary: for every English word, how often the KJV tags it, and with which
@@ -33,6 +39,7 @@
  */
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { spans } from "../src/lib/strongs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA = path.join(ROOT, "data", "strongs");
@@ -292,14 +299,123 @@ export function stemPt(w: string): string {
   return m ? m[1] : x;
 }
 
+// ---------------------------------------------------------------- Chinese (cuv-s)
+
+/**
+ * Chinese grammar words (Chinese Union Version, simplified): never tagged. Structural and aspect particles, pronouns,
+ * demonstratives, 是 / 有 / 乃 (be, have, exist), prepositions and localisers, conjunctions, negation, auxiliaries,
+ * measure words. Not 地 / 得 (also "earth", "obtain") or 能 (G1410, "can", which the KJV tags too).
+ */
+export const STOP_ZH = new Set(
+  (
+    // particles
+    "的 了 着 过 之 所 呢 吗 啊 阿 呀 吧 哉 乎 矣 焉 么 " +
+    // pronouns, demonstratives, interrogatives
+    "我 你 他 她 它 我们 你们 他们 她们 它们 咱们 自己 己 尔 汝 吾 其 彼 此 这 那 这些 那些 这样 那样 这个 那个 这般 如此 谁 什么 甚么 何 哪 " +
+    // be, have, exist
+    "是 有 乃 乃是 就是 便是 不是 原是 " +
+    // prepositions and localisers
+    "在 于 从 自 向 往 到 对 给 把 被 将 为 为着 为了 替 由 借着 藉着 照着 按着 按 照 同 与 和 跟 及 以 里 上 下 " +
+    // conjunctions and linking adverbs
+    "并 且 而 而且 或 或是 但 但是 却 只是 然而 因 因为 所以 因此 于是 若 若是 倘若 如 如同 像 好像 虽然 虽 就 便 也 又 都 还 " +
+    // negation
+    "不 没 没有 未 非 勿 莫 别 不要 不可 不能 不致 " +
+    // auxiliaries and aspect adverbs
+    "必 要 会 可 当 应当 该 已 已经 曾 必要 将要 必将 就要 " +
+    // measure words
+    "个 位 件 条 些 " +
+    // found carrying numbers in the first run by the grammar gate (Dec 29, Fable): "since", "how could", "even", "may",
+    // "there / here / where", "among / inside", "how / why", "one another", "someone", "until", "all"
+    "既 既然 岂 岂可 岂非 连 甚至 可以 那里 这里 哪里 里面 中间 之中 之间 之下 之上 怎样 怎么 如何 为什么 为何 何必 何其 何曾 " +
+    "彼此 有人 所有 无论 不论 不但 不但如此 直到 自从 从此 还有 还要 们 不如 当下 不过 如下 与其 这么 那么 过于 不必 并非 莫非 若非 未必 而已 因而 并且 " +
+    // "than" (比大卫 "than David" was joined to the name on Dec 29)
+    "比 " +
+    // round 2: conjunctions, indefinite and interrogative pronouns found carrying numbers by the gate's own wider list
+    "免得 只要 或者 除了 何况 以致 不然 纵然 即便 除非 况且 至于 此外 某 某人 大家 人家 本身 各自 多少 几时 何时 岂能 似乎 仿佛 好比 犹如 遂 故 尚且 倘或 如果 什么样 假如 以至"
+  ).split(" "),
+);
+/** A word made only of STOP_ZH's single characters is grammar too (是从, 不了, 就让), but for these content words. */
+const ZH_STOP_CH = new Set([...STOP_ZH].filter((w) => w.length === 1));
+const ZH_CONTENT = new Set(["以为", "不同", "跟着", "跟随", "所在", "是非", "上当"]);
+export const stopZh = (w: string) => STOP_ZH.has(w) || (w.length > 1 && !ZH_CONTENT.has(w) && [...w].every((c) => ZH_STOP_CH.has(c) || c === "让"));
+
+/**
+ * The verse cut into words by scripts/segment-zh.py (jieba; Chinese has no spaces), read once. Each verse's pieces,
+ * punctuation and spaces included, rebuild its text exactly.
+ */
+let zhSeg: Record<string, string[]> | null = null;
+async function loadZhSeg(version: string) {
+  const f = path.join(ROOT, ".cache", "zh-seg", `${version}.json`);
+  try {
+    zhSeg = JSON.parse(await readFile(f, "utf8"));
+  } catch {
+    throw new Error(`realign-strongs: ${path.relative(ROOT, f)} is missing; run: python -I scripts/segment-zh.py ${version}`);
+  }
+}
+/**
+ * For joining Chinese name pieces: the Strong's numbers that are names (every item of the lexicon's KJV renderings
+ * begins with a capital letter: "Hebron.", "Egypt, Egyptians, Mizraim."; not "Ai (from margin), city" or "Gentile,
+ * heathen, nation"), and the characters names are spelled with: in at least 3 names of scripts/zh-names.json (made by
+ * segment-zh.py), and inside one of those names in at least 60% of their uses in the whole text (so 从, 见, 属, 里,
+ * 便, 生, 来, which are in names too, are not: tried Dec 29 without this, "从耶路撒冷", "见大卫", "保罗从" came out).
+ */
+let zhNames: { proper: Set<string>; loose: Set<string>; chars: Set<string>; list: Set<string> } | null = null;
+async function loadZhNames(texts: string[]) {
+  const lex: Record<string, { kjv?: string }> = JSON.parse(await readFile(path.join(ROOT, "data", "lexicon", "strongs.json"), "utf8"));
+  const names: string[] = JSON.parse(await readFile(path.join(ROOT, "scripts", "zh-names.json"), "utf8"));
+  const inNames = new Map<string, number>();
+  for (const s of names) for (const c of new Set(s)) if (c !== "·") inNames.set(c, (inNames.get(c) ?? 0) + 1);
+  const total = new Map<string, number>(), inside = new Map<string, number>();
+  const longest = [...names].sort((a, b) => b.length - a.length);
+  for (let t of texts) {
+    for (const c of t) total.set(c, (total.get(c) ?? 0) + 1);
+    for (const s of longest)
+      if (t.includes(s)) {
+        const k = t.split(s).length - 1;
+        for (const c of s) inside.set(c, (inside.get(c) ?? 0) + k);
+        t = t.split(s).join("|");
+      }
+  }
+  const items = (k: string) => k.replace(/\[(?:idiom|phrase)\]|\bX\b/g, "").split(",").map((x) => x.trim()).filter(Boolean);
+  zhNames = {
+    proper: new Set(Object.entries(lex).filter(([, e]) => { const it = items(e.kjv ?? ""); return it.length > 0 && it.every((x) => /^[A-Z][a-z]/.test(x)); }).map(([k]) => k)),
+    // a name among other renderings ("Canaan, merchant, traffick"): the first one capitalised
+    loose: new Set(Object.entries(lex).filter(([, e]) => /^[A-Z][a-z]/.test(items(e.kjv ?? "")[0] ?? "")).map(([k]) => k)),
+    chars: new Set([...inNames].filter(([c, n]) => n >= 3 && (inside.get(c) ?? 0) >= 0.6 * (total.get(c) ?? 1)).map(([c]) => c)),
+    list: new Set(names),
+  };
+}
+/** The verse's words with their character offsets (pieces without a letter, i.e. punctuation and spaces, left out). */
+function zhWords(book: string, key: string, text: string): { w: string; at: number }[] {
+  const pieces = zhSeg?.[`${book} ${key}`];
+  if (!pieces || pieces.join("") !== text) throw new Error(`realign-strongs: segmentation does not match the text of ${book} ${key}; re-run scripts/segment-zh.py`);
+  const out: { w: string; at: number }[] = [];
+  let at = 0;
+  for (const p of pieces) {
+    if (/[\p{L}\p{N}]/u.test(p)) out.push({ w: p, at });
+    at += p.length;
+  }
+  return out;
+}
+
 /** A language the foreign tagger knows: its grammar words, elision rule, learning stem, and spelling for names. */
-type Lang = { stop: Set<string>; unElide: (w: string) => string; stem: (w: string) => string; latin?: (w: string) => string; moreFunc?: boolean; cut?: number };
+type Lang = {
+  stop: { has(w: string): boolean };
+  unElide: (w: string) => string;
+  stem: (w: string) => string;
+  latin?: (w: string) => string;
+  moreFunc?: boolean;
+  cut?: number;
+  /** Words come from a segmentation with offsets (Chinese), not from spaces; tags the reader would place elsewhere are dropped. */
+  seg?: boolean;
+};
 export const LANGS: Record<string, Lang> = {
   lsg1910: { stop: STOP_FR, unElide, stem: stemFr },
   diodati: { stop: STOP_IT, unElide: unElideIt, stem: stemIt, moreFunc: true },
   synodal: { stop: STOP_RU, unElide: (w) => w, stem: stemRu, latin: latinRu, moreFunc: true },
   // cut: the stem's first 4 letters only (Gen 1 + John 1: 95.0%, against 94.8% uncut and 94.5% at 5)
   blivre: { stop: STOP_PT, unElide: (w) => w, stem: stemPt, moreFunc: true, cut: 4 },
+  "cuv-s": { stop: { has: stopZh }, unElide: (w) => w, stem: (w) => w, moreFunc: true, seg: true },
 };
 
 /**
@@ -335,8 +451,16 @@ async function realignForeign(L: Lang) {
     return i;
   };
   /** f: French stems; n: the verse's numbers (once per use); e: the KJV's tagged English words, en: their numbers. */
-  type Verse = { book: string; key: string; surf: string[]; f: number[]; n: number[]; e: number[]; en: number[][]; names: [string, number[]][] };
+  /** Chinese only: c = the characters of the verse's words (cOf: per word), a second, character-level model. */
+  type Verse = { book: string; key: string; surf: string[]; at: number[]; text: string; f: number[]; c: number[]; cOf: number[][]; n: number[]; e: number[]; en: number[][]; names: [string, number[]][] };
+  const cIds = new Map<string, number>([["", 0]]);
+  const cid = (s: string) => {
+    let i = cIds.get(s);
+    if (i === undefined) cIds.set(s, (i = cIds.size));
+    return i;
+  };
   const verses: Verse[] = [];
+  if (L.seg) await loadZhSeg(TARGET);
   for (const f of files) {
     const book = f.replace(/\.json$/, "");
     const all = await Promise.all(REFS.map((r) => read(r, f)));
@@ -351,11 +475,13 @@ async function realignForeign(L: Lang) {
       }
       if (!cand.size) continue;
       const surf: string[] = [];
+      const at: number[] = [];
       const fs: number[] = [];
-      for (const raw of words(t)) {
+      for (const { w: raw, at: a } of L.seg ? zhWords(book, key, t) : words(t).map((w) => ({ w, at: -1 }))) {
         const w = L.unElide(raw);
         if (L.stop.has(w.toLowerCase()) || /^\d/.test(w)) continue;
         surf.push(w);
+        at.push(a);
         fs.push(fid(L.cut ? L.stem(w).slice(0, L.cut) : L.stem(w)));
       }
       const ns: number[] = [];
@@ -370,7 +496,8 @@ async function realignForeign(L: Lang) {
           en.push(ok.map(nid));
           if (/^\p{Lu}/u.test(w) && w.length > 2) names.push([plain(w), ok.map(nid)]);
         }
-      verses.push({ book, key, surf, f: fs, n: ns, e: es, en, names });
+      const cOf = L.seg ? surf.map((w) => [...w].map(cid)) : [];
+      verses.push({ book, key, surf, at, text: L.seg ? t : "", f: fs, c: cOf.flat(), cOf, n: ns, e: es, en, names });
     }
   }
 
@@ -407,6 +534,11 @@ async function realignForeign(L: Lang) {
   const bwd = train((v) => v.f, (v) => v.n, NN); // P(number | French stem)
   const efw = train((v) => v.e, (v) => v.f, NF); // P(French stem | KJV English word)
   const ebw = train((v) => v.f, (v) => v.e, NE); // P(KJV English word | French stem)
+  // Chinese: the same model over single characters, so a word seldom written alone (渊, mostly in 深渊; 昼, in 白昼)
+  // borrows what its characters learned elsewhere
+  const NC = cIds.size;
+  const cfw = L.seg ? train((v) => v.n, (v) => v.c, NC) : new Map<number, number>(); // P(character | number)
+  const cbw = L.seg ? train((v) => v.c, (v) => v.n, NN) : new Map<number, number>(); // P(number | character)
 
   /** Which of the verse's src items produced target b: posterior per distinct src id (NULL left out). */
   const post = (t: Map<number, number>, NT: number, src: number[], b: number) => {
@@ -419,9 +551,59 @@ async function realignForeign(L: Lang) {
 
   const FUNC = new Set([...FUNCTION_NUMS, ...(L.moreFunc ? MORE_FUNCTION_NUMS : [])].map((n) => nIds.get(n)).filter((i): i is number => i !== undefined));
   const FUNC_MIN = 0.6;
+  // (plus "they are" G1526, "being" G5607, "I am" G1510 for Chinese only, Fable round 5: 昔 = G5607 5x in Revelation,
+  // 一样 / 既然如此 = G1526; MORE_FUNCTION_NUMS itself is shared with the Italian, Russian and Portuguese taggers)
+  const ZH_NEVER = new Set([...MORE_FUNCTION_NUMS, "G1526", "G5607", "G1510"].map((n) => nIds.get(n)).filter((i): i is number => i !== undefined));
   const MIN = 0.3; // the pair must be at least this sure, else the word stays untagged
   const REUSE = 0.6; // a number already used in the verse goes to a second word only this sure
-  let tagged = 0, untagged = 0, reused = 0;
+  let tagged = 0, untagged = 0, reused = 0, misplaced = 0, namePieces = 0;
+  if (L.seg) await loadZhNames(verses.map((v) => v.text));
+  // Chinese names by votes on their order (Fable, Dec 29: names that always share their verses can't be told apart by counting:
+  // 阿拉法 / 俄梅戛 had each other's numbers, 米煞 had Abed-nego's, 撒慕拿 Zebah's). Votes, over the whole Bible: a verse
+  // whose names (zh-names.json, in reading order) and the KJV's name numbers (in its order) are as many as each other
+  // pairs them by place: a full vote when it is one name, 0.3 when more (Chinese puts "of" first, so "Gog, the land of
+  // Magog" is 玛各地的歌革: place in a longer verse is only a hint). A name takes the number its votes give (0.6+, 60%+:
+  // one verse of its own, or two that agree).
+  // "Twins", two name numbers in each other's verses 80%+ of the time (2+ verses): a name left with one of them and no vote
+  // is left untagged rather than guessed.
+  const kjvNames = (v: Verse) => {
+    const out: number[] = [];
+    for (const ns of v.en) for (const n of ns) if (zhNames!.proper.has(nNames[n]) && !out.includes(n)) out.push(n);
+    return out;
+  };
+  const zhNamesIn = (v: Verse) => {
+    const out: string[] = [];
+    for (const { w } of zhWords(v.book, v.key, v.text)) if (zhNames!.list.has(w) && !out.includes(w)) out.push(w);
+    return out;
+  };
+  const votes = new Map<string, Map<number, number>>();
+  const twins = new Map<number, Set<number>>();
+  if (L.seg) {
+    const cnt = new Map<number, number>(), co = new Map<string, number>();
+    for (const v of verses) {
+      const cn = zhNamesIn(v), kn = kjvNames(v);
+      if (cn.length && cn.length === kn.length)
+        cn.forEach((w, i) => {
+          const m = votes.get(w) ?? new Map<number, number>();
+          m.set(kn[i], (m.get(kn[i]) ?? 0) + (cn.length === 1 ? 1 : 0.3));
+          votes.set(w, m);
+        });
+      const ps = [...new Set(v.n)].filter((n) => zhNames!.proper.has(nNames[n]));
+      for (const a of ps) {
+        cnt.set(a, (cnt.get(a) ?? 0) + 1);
+        for (const b of ps) if (a < b) co.set(`${a},${b}`, (co.get(`${a},${b}`) ?? 0) + 1);
+      }
+    }
+    for (const [k, c] of co) {
+      const [a, b] = k.split(",").map(Number);
+      if (c >= 2 && c >= 0.8 * Math.min(cnt.get(a)!, cnt.get(b)!)) {
+        twins.set(a, (twins.get(a) ?? new Set()).add(b));
+        twins.set(b, (twins.get(b) ?? new Set()).add(a));
+      }
+    }
+  }
+  let byVote = 0, twinDropped = 0, offName = 0;
+  const zhText = L.seg ? verses.map((v) => v.text).join("\n") : "";
   const books = new Map<string, BookTags>();
   const shown: string[] = [];
   for (const v of verses) {
@@ -456,16 +638,28 @@ async function realignForeign(L: Lang) {
           for (const n of ns) qf.set(key(v.f[i], n), 1), qb.set(key(v.f[i], n), 1);
     });
     const g = (m: Map<number, number>, m2: Map<number, number>, k: number) => Math.sqrt(Math.min(1, m.get(k) ?? 0) * Math.min(1, m2.get(k) ?? 0));
-    const score = (f: number, n: number) => {
+    const ckey = (c: number, n: number) => c * NN + n;
+    const rf = new Map<number, number>(), rb = new Map<number, number>();
+    if (L.seg) {
+      for (const c of new Set(v.c)) for (const [n, p] of post(cfw, NC, v.n, c)) rf.set(ckey(c, n), p);
+      for (const n of nums) for (const [c, p] of post(cbw, NN, v.c, n)) rb.set(ckey(c, n), Math.max(rb.get(ckey(c, n)) ?? 0, p));
+    }
+    const score = (f: number, n: number, i: number) => {
       const d = g(pf, pb, key(f, n)), q = g(qf, qb, key(f, n));
-      const s = (d + q) / 2; // averaged: on Gen 1 + John 1 either alone was ~94.5%, together 96%
+      // averaged: on Gen 1 + John 1 either alone was ~94.5%, together 96% (French); Chinese adds its character model
+      // (Gen 1 + John 1, the tuned half: 95.6% without it, 96.3% with it, and more words tagged; measured before the
+      // grammar and name fixes of the same day)
+      const s = L.seg ? (d + q + Math.max(0, ...v.cOf[i].map((c) => g(rf, rb, ckey(c, n))))) / 3 : (d + q) / 2;
       // a grammar word of the original goes to a French word only on a strong habit ("non" = G3756)
+      // Chinese: the Greek pronoun and "be" numbers (MORE_FUNCTION_NUMS) never go to a Chinese word, whose pronouns are
+      // all grammar words (祖宗 "ancestors" took G2257 "our" 21 times, Fable round 4)
+      if (L.seg && ZH_NEVER.has(n)) return 0;
       return FUNC.has(n) && s < FUNC_MIN ? 0 : s;
     };
     const pairs: { i: number; n: number; s: number }[] = [];
     v.f.forEach((f, i) => {
       for (const n of nums) {
-        const s = score(f, n);
+        const s = score(f, n, i);
         if (s >= MIN) pairs.push({ i, n, s });
       }
     });
@@ -485,10 +679,108 @@ async function realignForeign(L: Lang) {
         reused++;
       }
     const out: Tag[] = [];
+    const outAt: number[] = [];
     v.surf.forEach((w, i) => {
-      if (pick[i]) out.push([w, nNames[pick[i]]]), tagged++;
+      if (pick[i]) out.push([w, nNames[pick[i]]]), outAt.push(v.at[i]), tagged++;
       else untagged++;
     });
+    if (L.seg) {
+      // Chinese names jieba doesn't know come out in pieces (1 Ch 15:18 撒迦 / 利雅 = Zechariah). A tag whose number is a
+      // name takes in the pieces right beside it (no gap) that are spelled only with name characters, are not grammar
+      // words, and are untagged or carry the same number: at most 3 more pieces, each at most 2 characters.
+      const all = zhWords(v.book, v.key, v.text);
+      const tagAt = new Map<number, string>();
+      out.forEach(([, n], j) => tagAt.set(outAt[j], n));
+      // names by their votes (see above)
+      {
+        const want = new Map<string, number>();
+        for (const p of all) {
+          const m = votes.get(p.w);
+          if (!m || want.has(p.w)) continue;
+          const here = [...m].filter(([n]) => nCount.has(n)).sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+          if (!here.length) continue;
+          // share among all its votes of the same testament (per verse instead, 耶稣 took Christ's number in Rom 8:34,
+          // where the KJV's Greek has only "Christ", and 歌革 took "Lord GOD"'s in Ezekiel 38-39)
+          const same = [...m].filter(([n]) => nNames[n][0] === nNames[here[0][0]][0]).reduce((t, [, c]) => t + c, 0);
+          if (here[0][1] >= 0.6 && here[0][1] >= 0.6 * same) want.set(p.w, here[0][0]);
+        }
+        const forced = new Set<number>();
+        for (const p of all) {
+          const n = want.get(p.w);
+          if (n === undefined) continue;
+          if (tagAt.get(p.at) !== nNames[n]) {
+            if (!tagAt.has(p.at)) tagged++;
+            tagAt.set(p.at, nNames[n]);
+            byVote++;
+          }
+          forced.add(p.at);
+        }
+        // a name with a twin's number in a verse that has both, and no vote: left untagged
+        for (const [at, n] of [...tagAt]) {
+          const id = nIds.get(n)!;
+          if (forced.has(at) || !zhNames!.proper.has(n)) continue;
+          if ([...(twins.get(id) ?? [])].some((t) => nCount.has(t))) tagAt.delete(at), tagged--, twinDropped++;
+        }
+        // a number now on more words than the verse has it: the words not given it by name lose it
+        const uses = new Map<string, number[]>();
+        for (const [at, n] of tagAt) uses.set(n, [...(uses.get(n) ?? []), at]);
+        for (const [n, ats] of uses) {
+          const max = nCount.get(nIds.get(n)!) ?? 1;
+          if (ats.length > max && ats.some((a) => forced.has(a)))
+            for (const a of ats.filter((x) => !forced.has(x)).slice(0, ats.length - max)) tagAt.delete(a), tagged--;
+        }
+      }
+      const used = new Set<number>();
+      const joined: { w: string; at: number; n: string }[] = [];
+      for (let j = 0; j < all.length; j++) {
+        const n = tagAt.get(all[j].at);
+        if (!n || used.has(j)) continue;
+        let a = j, z = j;
+        if (zhNames!.proper.has(n)) {
+          // a name's first character that is also a grammar word (以利押 = 以 / 利押, 以西结, 该亚法, 非尼哈, 阿拉法) joins too,
+          // on the left only, when the whole is written at least twice in the Bible (Fable round 3: 利押 16x, 西结 4x)
+          const lead = (k: number) =>
+            k === a - 1 && all[k].w.length === 1 && "以非该阿".includes(all[k].w) && !tagAt.has(all[k].at) && zhText.split(all[k].w + all[a].w).length > 2;
+          const ok = (k: number) =>
+            k >= 0 && k < all.length && !used.has(k) && (tagAt.get(all[k].at) ?? n) === n && all[k].w.length <= 2 &&
+            ((!L.stop.has(all[k].w) && [...all[k].w].every((c) => zhNames!.chars.has(c))) || lead(k));
+          const next = (k: number, l: number) => all[k].at + all[k].w.length === all[l].at;
+          while (z - a < 3 && ok(a - 1) && next(a - 1, a)) a--;
+          while (z - a < 3 && ok(z + 1) && next(z, z + 1)) z++;
+        }
+        for (let k = a; k <= z; k++) {
+          if (k !== j && tagAt.has(all[k].at)) tagged--;
+          if (k !== j) namePieces++;
+          used.add(k);
+        }
+        joined.push({ w: v.text.slice(all[a].at, all[z].at + all[z].w.length), at: all[a].at, n });
+      }
+      out.length = 0;
+      outAt.length = 0;
+      // Fable round 4: a name's number only on a name (scripts/zh-names.json, or a joined name spelled only in name
+      // characters): Ruth's H7327 had gone to 催 and 麦穗 while 路得 was cut in two; and a name only with a name's number
+      // (保罗 had τε G5037, 祖宗 "our" G2257): otherwise left untagged
+      const nameLike = (w: string) =>
+        zhNames!.list.has(w) || (w.length > 1 && [...w].every((c) => zhNames!.chars.has(c) || "以非该阿·".includes(c)));
+      // (the second rule only for names of two characters or more, with the looser test for a name's number: 迦南 =
+      // H3667 "Canaan, merchant, traffick"; one-character names, 含 闪 嫩, are ordinary words too)
+      for (const x of joined) {
+        const proper = zhNames!.proper.has(x.n);
+        if ((proper && !nameLike(x.w)) || (x.w.length > 1 && !zhNames!.loose.has(x.n) && zhNames!.list.has(x.w))) {
+          tagged--, offName++;
+          continue;
+        }
+        out.push([x.w, x.n]), outAt.push(x.at);
+      }
+      // Chinese: the reader finds each tag by searching the verse in order (lib/strongs.ts spans). A tag that search
+      // would put anywhere but on its own word (an earlier, untagged 光 inside 光明) is dropped, and the search re-run.
+      for (let bad = true; bad; ) {
+        const sp = spans(v.text, out);
+        const k = out.findIndex((_, j) => sp[j]?.start !== outAt[j]);
+        bad = k >= 0;
+        if (bad) out.splice(k, 1), outAt.splice(k, 1), tagged--, untagged++, misplaced++;
+      }
+    }
     const b = books.get(v.book) ?? {};
     b[v.key] = out;
     books.set(v.book, b);
@@ -496,7 +788,8 @@ async function realignForeign(L: Lang) {
   }
   console.log(shown.join("\n"));
   console.log(
-    `${TARGET}: ${verses.length} verses, ${tagged} words tagged (${reused} sharing a number with a word next to it), ${untagged} content words left untagged; ` +
+    `${TARGET}: ${verses.length} verses, ${tagged} words tagged (${reused} sharing a number with a word next to it), ${untagged} content words left untagged` +
+      `${L.seg ? ` (${misplaced} dropped: the reader would place them on another word; ${namePieces} name pieces joined to the name beside them; names numbered by their votes: ${byVote}; names with a twin's number left untagged: ${twinDropped}; a name's number off a name, or a name with another number, left untagged: ${offName})` : ""}; ` +
       `${(process.memoryUsage().rss / 1e9).toFixed(1)} GB peak-ish`,
   );
   await writeBooks(books);

@@ -12,7 +12,7 @@ import { findBook, getVersion } from "@/lib/catalog";
 import { derivNums, padNum, renderings, unpadNum } from "@/lib/strongs-marks";
 import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
-import { APPROX, derivText, kjvRenderings, lexicon, loadTags, spans, TAGGED, type LexEntry } from "@/lib/strongs";
+import { APPROX, codePointBefore, codePointSpan, derivText, HAN, kjvRenderings, lexicon, loadTags, spans, TAGGED, tapWord, type LexEntry } from "@/lib/strongs";
 import { getLanguage } from "@/lib/languages";
 import { translit } from "@/lib/translit";
 import { ALPHABET_NAME, LETTER_LANGS, lettersOf } from "@/lib/alphabets";
@@ -114,19 +114,27 @@ export async function pickWord(x: number, y: number, at: { work: string; book: s
   if (!root) return;
   const offset = textOffset(root, c.node, c.offset);
   const text = root.textContent ?? "";
-  let word = "";
-  for (const m of text.matchAll(/[\p{L}\p{M}\p{N}'’]+/gu))
-    if (m.index! <= offset && offset <= m.index! + m[0].length) {
-      word = m[0].replace(/^['’]+|['’]+$/g, "");
-      break;
-    }
+  // Chinese: in a Chinese-language Bible (the catalog's language zh-*) that has word tags (TAGGED: cuv-s; the untagged
+  // cuv-t keeps the old tap), which character was tapped (the caret can sit on either side of it): the one before the
+  // caret if the tap is inside that character's box, else the one after (lib/strongs.ts tapWord). Whole code points, so
+  // a character outside the BMP is never cut in half.
+  const han = at.work === "bible" && /^zh\b/.test(getVersion(at.version)?.language ?? "") && TAGGED.has(at.version);
+  let char: number | undefined;
+  if (han && offset > 0 && (HAN.test(text.slice(...codePointBefore(text, offset))) || HAN.test(text.slice(...codePointSpan(text, offset))))) {
+    const [b0, b1] = codePointBefore(text, offset);
+    const box = rangeOf(root, b0, b1)?.getBoundingClientRect();
+    char = box && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom ? b0 : offset;
+  }
+  const { word } = tapWord(text, offset, undefined, han, char);
   if (!word) return;
   const pick = { ...at, word, offset };
   set({ pick, nums: null });
   const tags = at.work === "bible" ? await loadTags(at.version, at.book) : null;
   const list = tags?.[`${at.chapter}:${at.v}`];
-  const hit = list ? spans(text, list).find((s) => s.start <= offset && offset <= s.end) : undefined;
-  if (state?.pick === pick) set({ pick, nums: hit?.nums ?? [] });
+  const tw = list ? tapWord(text, offset, spans(text, list), han, char) : { word };
+  // a Chinese tap's word is the tagged word once the tags are in (one character until then)
+  const done = tw.word && tw.word !== word ? { ...pick, word: tw.word } : pick;
+  if (state?.pick === pick) set({ pick: done, nums: tw.hit?.nums ?? [] });
 }
 
 /* ---------- highlights across versions ---------- */

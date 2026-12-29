@@ -9,7 +9,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { anyTagged, derivNums, numKind, numLabel, numsAsked, numsButtonFor, numsButtonLabel, numsName, numsShown, numsStep, NUMS_NAME, taggedPhrase, visitFromStore, withoutNums, numsSpoken, padNum, renderings, shortGloss, unpadNum, uniqNums, verseMarks, versePieces, type Piece } from "../src/lib/strongs-marks";
-import { APPROX, derivText, kjvRenderings, nextSlice, TAGGED, tapPad, type LexEntry, type Tag } from "../src/lib/strongs";
+import { APPROX, codePointBefore, codePointSpan, derivText, kjvRenderings, nextSlice, spans, TAGGED, tapPad, tapWord, type LexEntry, type Tag } from "../src/lib/strongs";
+import { STOP_ZH } from "./realign-strongs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f: string) => readFileSync(path.join(root, f), "utf8");
@@ -81,6 +82,34 @@ eq(verseMarks("", jn["1:1"]), [], "no text: no marks");
 
 /* ---- the real tag files against the REAL verse text (data/texts): numbers land on nearly every tag, never inside a word ---- */
 const LETTER = /[\p{L}\p{M}\p{N}]/u;
+const HAN_CH = /\p{Script=Han}/u;
+/**
+ * Chinese (Dec 29): words have no spaces, so a Han character beside a Han word is not "inside a word" by itself.
+ * There the rule is: a tagged word is never just a piece of a longer word that the version's own tags write as one, at
+ * least 3 times in the book (天地, 深渊, 水面), unless the rest of that longer word is another tagged word beside it (圣 + 山上
+ * is the segmenter's cut, not a stray number; 地 alone inside an untagged 天地 is a stray number and fails).
+ */
+function hanWords(book: Record<string, Tag[]>): string[] {
+  const n = new Map<string, number>();
+  for (const list of Object.values(book)) for (const [s] of list) if (s.length > 1 && [...s].every((c) => HAN_CH.test(c))) n.set(s, (n.get(s) ?? 0) + 1);
+  return [...n].filter(([, c]) => c >= 3).map(([s]) => s);
+}
+/** Does the tagged word text[st, at) sit inside a longer known word whose other characters no other tag covers? */
+export function hanCut(text: string, st: number, at: number, known: string[], covered: Set<number>): boolean {
+  return known.some((w) => {
+    if (w.length <= at - st) return false;
+    for (let a = Math.max(0, at - w.length); a <= st; a++)
+      if (text.slice(a, a + w.length) === w) {
+        const rest = [];
+        for (let k = a; k < a + w.length; k++) if (k < st || k >= at) rest.push(k);
+        if (rest.some((k) => !covered.has(k))) return true;
+      }
+    return false;
+  });
+}
+/** Is the word edge glued to a letter outside the word? Only for Latin, Cyrillic etc. (any letter outside, as before Dec 29). */
+const glued = (out: string, inn: string) => LETTER.test(out) && !(HAN_CH.test(out) && HAN_CH.test(inn));
+
 for (const v of TAGGED) {
   const dir = path.join(root, "public/strongs", v);
   ok(existsSync(dir), `${v}: tag files exist`);
@@ -94,6 +123,7 @@ for (const v of TAGGED) {
   for (const b of ["gen", "psa", "jhn", "rom"]) {
     if (!files.includes(`${b}.json`)) continue;
     const book = json<Record<string, Tag[]>>(`public/strongs/${v}/${b}.json`);
+    const known = hanWords(book);
     for (let ch = 1; ch <= 3; ch++) {
       const f = `data/texts/bible/${v}/${b}/${ch}.json`;
       if (!existsSync(path.join(root, f))) continue;
@@ -104,7 +134,13 @@ for (const v of TAGGED) {
         tags += list.filter((t) => t[0] && uniqNums(t.slice(1)).length).length;
         const ms = verseMarks(vs.t, list);
         found += ms.length;
-        for (const mk of ms) if (LETTER.test(vs.t.charAt(mk.at)) || LETTER.test(vs.t.charAt(mk.at - mk.word.length - 1))) inWord++;
+        const covered = new Set<number>();
+        for (const mk of ms) for (let k = mk.at - mk.word.length; k < mk.at; k++) covered.add(k);
+        for (const mk of ms) {
+          const st = mk.at - mk.word.length;
+          if (glued(vs.t.charAt(mk.at), vs.t.charAt(mk.at - 1)) || glued(vs.t.charAt(st - 1), vs.t.charAt(st))) inWord++;
+          else if (HAN_CH.test(mk.word) && hanCut(vs.t, st, mk.at, known, covered)) inWord++;
+        }
         if (textOf(versePieces(vs.t, [], ms)) !== vs.t) inWord += 1000; // (the text must never change)
       }
     }
@@ -118,7 +154,90 @@ for (const v of TAGGED) {
 // whole words only: "in" isn't found inside "beginning"
 eq(verseMarks("the beginning in it", [["in", "G1722"]]), [{ at: 16, nums: ["G1722"], word: "in" }], "a tag matches a whole word, not part of one");
 eq(verseMarks("beginning", [["in", "G1722"]]), [], "only inside a word: left out");
-ok(["web", "asv", "bbe", "lsg1910", "diodati", "synodal", "blivre"].every((v) => APPROX.has(v)), "machine-matched versions still marked approximate");
+// Chinese (cuv-s): no spaces, so a Han word between Han characters is whole; Latin rules unchanged next to it
+eq(verseMarks("起初，　神创造天地。", [["起初", "H7225"], ["神", "H430"], ["创造", "H1254"], ["天地", "H8064"]]).map((x) => [x.word, x.at]), [["起初", 2], ["神", 5], ["创造", 7], ["天地", 9]], "Han words placed between Han characters");
+eq(verseMarks("太初有道，道与　神同在", [["道", "G3056"], ["道", "G3056"], ["神", "G2316"]]).map((x) => x.at), [4, 6, 9], "a repeated Han word: each in order");
+eq(verseMarks("Abc神", [["Ab", "G1"]]), [], "a Latin word glued to a Latin letter is still left out, Han beside it or not");
+eq(verseMarks("神Ab", [["Ab", "G1"]]).length, 0, "a Han letter before a Latin word still glues (Han rule only between two Han characters)");
+ok(hanCut("神创造天地", 4, 5, ["天地"], new Set([0, 1, 2, 4])), "Han rule: 地 alone inside an untagged 天地 fails");
+ok(!hanCut("神创造天地", 4, 5, ["天地"], new Set([3, 4])), "Han rule: 天 and 地 both tagged side by side passes");
+ok(!hanCut("在我以后来的", 2, 4, ["后来"], new Set([2, 3, 4])), "Han rule: an overlap (以后 + 来 against 后来) is not a piece of a longer word");
+ok(["web", "asv", "bbe", "lsg1910", "diodati", "synodal", "blivre", "cuv-s"].every((v) => APPROX.has(v)), "machine-matched versions still marked approximate");
+
+/* ---- Chinese names (Dec 29, Fable): never a number on one character of a known name ---- */
+// scripts/zh-names.json: names segment-zh.py found from the text and the Hebrew/Greek names' numbers (not from the tags
+// under test). A one-character tag inside a name's place in the text, with no tag reaching past the name's edges, is a
+// name cut in pieces (Gen 23:2 had 列 = H7153, 希 = H2275 inside 基列·亚巴 before the names were kept whole). A tag
+// or another name that reaches past an edge is a different reading of the characters (Mark 6:27 拿 "take" + 约翰 John
+// is not the name 拿约, Naioth).
+if (TAGGED.has("cuv-s")) {
+  const names = json<string[]>("scripts/zh-names.json");
+  ok(names.length > 1000 && names.includes("基列·亚巴") && names.includes("以利亚"), `Chinese names list (${names.length})`);
+  // Fable round 2: phrases ("摩押地杀败米甸", "旷野里") had got in. Each part of a name is at most 5 characters, and none
+  // begins or ends with a grammar character of the tagger's STOP_ZH, but for the ones real names begin or end with
+  // (以色列, 他玛, 她玛, 所罗门, 何西阿, 便雅悯, 别是巴, 比拿雅, 亚们, 但, 非尼哈, 该亚法, 阿拉法) or with 从 往 向 见 来 去 死 里 对 用 些 个 地 长 前.
+  const zhStopCh = new Set([...STOP_ZH].filter((w) => w.length === 1));
+  const edgeOk = new Set([..."以他她所何便别比们但非该阿"]);
+  const badEdge = (c: string) => (zhStopCh.has(c) && !edgeOk.has(c)) || "从往向见来去死里对用些个地长前".includes(c);
+  const badNames = names.filter((nm) => nm.split("·").some((p) => !p || [...p].length > 5 || badEdge(p[0]) || badEdge(p[p.length - 1])));
+  eq(badNames, [], "Chinese names: no part over 5 characters, none beginning or ending with a grammar character");
+  let split = 0, checked = 0;
+  const seen: string[] = [];
+  for (const f of readdirSync(path.join(root, "public/strongs/cuv-s"))) {
+    const b = f.slice(0, -5);
+    const book = json<Record<string, Tag[]>>(`public/strongs/cuv-s/${f}`);
+    for (let ch = 1; existsSync(path.join(root, `data/texts/bible/cuv-s/${b}/${ch}.json`)); ch++)
+      for (const vs of json<{ verses: { v: string; t: string }[] }>(`data/texts/bible/cuv-s/${b}/${ch}.json`).verses) {
+        const list = book[`${ch}:${vs.v}`];
+        if (!list || !vs.t) continue;
+        const sp = spans(vs.t, list);
+        for (const nm of names.filter((x) => x.length > 1))
+          for (let i = vs.t.indexOf(nm); i >= 0; i = vs.t.indexOf(nm, i + 1)) {
+            checked++;
+            const j = i + nm.length;
+            const crosses =
+              sp.some((x) => x.start < j && x.end > i && (x.start < i || x.end > j)) ||
+              names.some((o) => {
+                for (let k = vs.t.indexOf(o); k >= 0; k = vs.t.indexOf(o, k + 1)) if (k < j && k + o.length > i && (k < i || k + o.length > j)) return true;
+                return false;
+              });
+            if (!crosses && sp.some((x) => x.end - x.start === 1 && x.start >= i && x.end <= j)) {
+              split++;
+              if (seen.length < 5) seen.push(`${b} ${ch}:${vs.v} ${nm}`);
+            }
+          }
+      }
+  }
+  ok(checked > 20000, `Chinese name places checked (${checked})`);
+  eq(split, 0, `Chinese names never numbered on one character alone (${seen.join(", ")})`);
+}
+
+/* ---- Words mode: the tapped word (lib/strongs.ts tapWord) ---- */
+{
+  const zh = "起初，　神创造天地。";
+  const zs = spans(zh, [["起初", "H7225"], ["神", "H430"], ["创造", "H1254"], ["天地", "H8064"]]);
+  eq(tapWord(zh, 6, zs, true, 6).word, "创造", "Chinese: the tagged word under the tapped character, not the whole clause");
+  eq(tapWord(zh, 7, zs, true, 6).word, "创造", "Chinese: caret after the character, tap inside it: still that word");
+  eq(tapWord(zh, 7, zs, true, 7).word, "天地", "Chinese: the next character tapped: the next word");
+  eq(tapWord(zh, 7, zs, true, 7).hit?.nums, ["H8064"], "Chinese: its numbers");
+  eq(tapWord(zh, 6, undefined, true, 6).word, "造", "Chinese, no tags: one character");
+  eq(tapWord("这是好的", 1, [], true, 1).word, "是", "Chinese, untagged character: one character");
+  const en = "In the beginning was the Word";
+  const es = spans(en, [["beginning", "G746"], ["Word", "G3056"]]);
+  eq(tapWord(en, 9, es).word, "beginning", "Latin: the run of letters, as before");
+  eq(tapWord(en, 16, es).hit?.nums, ["G746"], "Latin: a caret at the word's end still finds it, as before");
+  eq(tapWord("God’s love", 2, undefined).word, "God’s", "Latin: apostrophes kept inside, as before");
+  eq(tapWord("  ", 1, undefined).word, "", "no word: empty");
+  eq(tapWord(zh, 6, undefined).word, "神创造天地", "Chinese in a version without Chinese tags (cuv-t, Japanese): the whole run, as before");
+  eq(tapWord(zh, 6, zs, false, 6).word, "神创造天地", "no han flag: tags or not, the old behaviour");
+  const ast = "神𠀀造天";
+  eq(tapWord(ast, 1, undefined, true, 1).word, "𠀀", "a character outside the BMP is one character, never half of one");
+  eq(tapWord(ast, 2, undefined, true, 2).word, "𠀀", "an index on its second half: the whole character");
+  eq(codePointBefore(ast, 3), [1, 3], "the code point before a caret, whole");
+  eq(codePointSpan(ast, 3), [3, 4], "the code point at an index");
+  ok(/const han = at\.work === "bible" && \/\^zh\\b\/\.test\(getVersion\(at\.version\)\?\.language \?\? ""\) && TAGGED\.has\(at\.version\)/.test(read("src/components/word-study.tsx")), "Words mode: the Chinese tap only in a Chinese Bible with tags");
+  ok(/tapWord\(text, offset, spans\(text, list\), han, char\)/.test(read("src/components/word-study.tsx")), "Words mode uses tapWord with the verse's tags");
+}
 ok(!APPROX.has("kjv") && !APPROX.has("rvr1909") && !APPROX.has("luther1912"), "KJV, RVR, Luther are not approximate");
 // the Berean Standard Bible: its publisher's own tagging (scripts/build-bsb-strongs.ts), shown and not approximate
 ok(TAGGED.has("bsb") && !APPROX.has("bsb") && numsButtonFor("bsb"), "BSB tagged, not approximate, has the # switch");
