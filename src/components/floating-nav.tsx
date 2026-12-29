@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { chapterTitle, findBook, readHref, type BookRef } from "@/lib/catalog";
+import { useBookLabel } from "@/i18n/use-t";
 import { NARROW_COLUMNS_QUERY, useMediaQuery, WIDE_QUERY } from "@/lib/settings";
 import { ChevronLeft, ChevronRight } from "./icons";
 import { tabbarPx, useTabbarTick } from "@/lib/tabbar";
@@ -31,7 +32,6 @@ function readPos(): Pos | null {
   }
 }
 
-const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
 
 /** The bottom safe area (home indicator) in px, measured once with a probe (CSS env() can't be read directly). */
 let safeBottomPx: number | null = null;
@@ -48,6 +48,11 @@ function safeAreaBottom() {
 }
 
 export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: BookRef; next?: BookRef; versions: string[]; faint: boolean; raised: boolean }) {
+  const names = useBookLabel();
+  const label = (r: BookRef) => {
+    const book = findBook(r.work, r.book);
+    return chapterTitle(book && names.item(book), r.chapter, r.book);
+  };
   const [pos, setPos] = useState<Pos | null>(null);
   const [dragging, setDragging] = useState(false);
   const [custom, setCustom] = useState(false); // moved by the user (else the default spot)

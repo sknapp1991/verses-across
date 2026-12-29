@@ -1790,6 +1790,13 @@ html:not([data-notes="hidden"]) .version-note-hidden {
     width: 2.25rem;
   }
 }
+/* Spanish: "Preguntar" and "Escuchar" are too wide for those narrow buttons at 9px */
+@media (max-width: 360px) {
+  html[data-ui="es"] header[data-top-bar] .h-12.w-12 > span[aria-hidden].leading-none {
+    font-size: 8px;
+    letter-spacing: -0.2px;
+  }
+}
 
 /* The phone's bottom tab bar (bottom-tabs.tsx; Settings > Reading > Bottom tabs): html[data-btabs] is set before the
    first paint (theme-script.ts), so the room under the text and the top bar's lighter row are there from the start.

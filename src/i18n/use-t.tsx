@@ -10,7 +10,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { getSettings, subscribeSettings, updateSettings } from "@/lib/settings";
 import { effectiveUiLang, uiAsked, uiParamStep, uiLangAvailable, UI_LANG_DEFAULT_ON, UI_PREVIEW_KEY, uiPreviewStored, withoutUi, type UiLang } from "./ui-lang-flag";
-import { bookItem, bookLabel, sectionLabel, translator, type MsgKey, type Translate, type Vars } from "./index";
+import { bookItem, bookLabel, groupLabel, sectionLabel, traditionLabel, translator, type MsgKey, type Translate, type Vars } from "./index";
 
 // this device's preview flag, cached (read once; written by UiLangSync on ?ui=)
 let preview: boolean | undefined;
@@ -62,6 +62,8 @@ export function useBookLabel() {
     /** A catalog entry with its names in the interface language (for chapterTitle). */
     item: <T extends { work?: string; id: string; name: string; chapterName?: string }>(item: T) => bookItem(lang, item),
     section: (id: string, name: string) => sectionLabel(lang, id, name),
+    tradition: (id: string, name: string, short?: boolean) => traditionLabel(lang, id, name, short),
+    group: (name: string) => groupLabel(lang, name),
   };
 }
 

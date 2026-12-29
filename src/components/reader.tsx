@@ -68,7 +68,7 @@ import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
 import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood, useMoodKeep } from "./book-mood";
-import { useT, useUiLang } from "@/i18n/use-t";
+import { useBookLabel, useT, useUiLang } from "@/i18n/use-t";
 import { languageLabel, type MsgKey } from "@/i18n";
 /** useLayoutEffect in the browser, useEffect on the server (no warning there). */
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -225,6 +225,7 @@ function NextChapterFlow({
   /** `past`: how far the reader has scrolled beyond the next chapter's heading. */
   onGo: (past: number) => void;
 }) {
+  const names = useBookLabel();
   const keys = versions.map((v) => chapterKey(next.work, v, next.book, next.chapter));
   const entries = useChapters(keys);
   const rows = useMemo(() => alignVerses(entries.map((e) => (e.status === "ok" ? e.data : undefined))), [entries]);
@@ -290,7 +291,7 @@ function NextChapterFlow({
   return (
     <div ref={box} aria-hidden>
       <div className={`border-t border-line ${column ? "sticky left-0 w-[var(--rw)]" : ""}`}>
-        <ChapterHeader title={chapterTitle(book, next.chapter)} bookRef={next} versions={versions} preview titleOnly />
+        <ChapterHeader title={chapterTitle(names.item(book), next.chapter)} bookRef={next} versions={versions} preview titleOnly />
       </div>
       {column ? (
         // The same grid as the chapter itself (ColumnView): every version side by side at the same column
@@ -729,9 +730,10 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     return () => ro.disconnect();
   }, [valid]);
 
+  const names = useBookLabel(); // (a hook: before the early return)
   if (!valid || !book) return <NotFound />;
 
-  const title = chapterTitle(book, ref.chapter);
+  const title = chapterTitle(book && names.item(book), ref.chapter);
   const subtitle = entries.flatMap((e) => (e.status === "ok" && e.data.title ? [e.data.title] : [])).filter((t, i, a) => a.indexOf(t) === i && !(isLiteratureWork(ref.work) && title.toLowerCase().endsWith(t.toLowerCase()))).join(" · ");
   // Column width: phone portrait shows one column per swipe unless the user picked a width;
   // phone landscape and desktop use the saved width (or a sensible default) so 2–3 columns fit.
@@ -905,6 +907,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
 
 /** "‹ Genesis 1" / "Genesis 3 ›" while swiping; turns solid once letting go will change chapter. */
 function SwipeHintView({ hint, prev, next }: { hint: SwipeHint; prev?: BookRef; next?: BookRef }) {
+  const refLabel = useRefLabel();
   if (!hint) return null;
   const to = hint.dir === "prev" ? prev : next;
   if (!to) return null;
@@ -923,9 +926,13 @@ function SwipeHintView({ hint, prev, next }: { hint: SwipeHint; prev?: BookRef; 
   );
 }
 
-/** Small round ‹ › buttons at the bottom corners; they fade while scrolling and return when idle. */
-function refLabel(r: BookRef) {
-  return chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
+/** A chapter's name as shown (a Bible book's in the interface language). */
+function useRefLabel() {
+  const names = useBookLabel();
+  return (r: BookRef) => {
+    const book = findBook(r.work, r.book);
+    return chapterTitle(book && names.item(book), r.chapter, r.book);
+  };
 }
 
 function ChapterHeader({
@@ -951,6 +958,7 @@ function ChapterHeader({
   next?: BookRef;
 }) {
   const book = findBook(bookRef.work, bookRef.book)!;
+  const names = useBookLabel();
   const abbrs = versions.map((id) => getVersion(id)?.abbr ?? id);
   return (
     // Phone landscape (short): one row — the name, the versions chip and the buttons — so the text starts sooner.
@@ -958,18 +966,18 @@ function ChapterHeader({
       <div className="min-w-0 pland:flex pland:flex-wrap pland:items-center pland:gap-x-3">
         {preview ? (
           <p className="truncate text-xs font-medium uppercase tracking-wider text-faint pland:hidden">
-            {book.religion.name} · {book.collection.name}
+            {names.tradition(book.religion.id, book.religion.name)} · {names.section(book.collection.id, book.collection.name)}
           </p>
         ) : (
           // Where the book sits, as real links (docs/seo-plan.md: crawlable breadcrumbs): the tradition's own page
           // (/traditions/<id>, src/lib/tradition-hubs.ts; else its place in "All scriptures"), the shelf in "All scriptures"
           <nav aria-label="Breadcrumb" className="truncate text-xs font-medium uppercase tracking-wider text-faint pland:hidden">
             <Link href={traditionPageHref(book.religion.id)} prefetch={false} className="hover:text-muted hover:underline">
-              {book.religion.name}
+              {names.tradition(book.religion.id, book.religion.name)}
             </Link>
             {" · "}
             <Link href={directoryHref(book.religion.id, book.collection.id)} className="hover:text-muted hover:underline">
-              {book.collection.name}
+              {names.section(book.collection.id, book.collection.name)}
             </Link>
           </nav>
         )}
@@ -1039,9 +1047,10 @@ function ChapterHeader({
  */
 function ContentsLink({ bookRef, small = false }: { bookRef: BookRef; small?: boolean }) {
   const book = findBook(bookRef.work, bookRef.book);
+  const names = useBookLabel();
   const href = bookLandingPath(bookRef.work, bookRef.book);
   if (!book || !href || ((book.chapters ?? 0) <= 1 && booksOfWork(bookRef.work).length === 1)) return null;
-  return <ContentsLinkInner href={href} name={book.name.split(" · ")[0]} small={small} />;
+  return <ContentsLinkInner href={href} name={names.book(bookRef.work, bookRef.book, book.name).split(" · ")[0]} small={small} />;
 }
 function ContentsLinkInner({ href, name, small }: { href: string; name: string; small: boolean }) {
   const t = useT();
@@ -1121,6 +1130,7 @@ function ChapterBar({ bookRef, versions, prev, next, column }: { bookRef: BookRe
  */
 function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { title: string; subtitle?: string; bookRef: BookRef; versions: string[]; prev?: BookRef; next?: BookRef }) {
   const book = findBook(bookRef.work, bookRef.book)!;
+  const names = useBookLabel();
   return (
     // A container: when the reading area is narrow (panels open beside it) the settings fold into one button,
     // so the bar stays one row.
@@ -1130,7 +1140,7 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
     <div className="flex items-center gap-3 px-4 py-1.5 md:px-6">
       <div className="min-w-0 flex-1">
         <p className="truncate text-[11px] font-medium uppercase leading-4 tracking-wider text-faint">
-          {book.religion.name} · {book.collection.name}
+          {names.tradition(book.religion.id, book.religion.name)} · {names.section(book.collection.id, book.collection.name)}
         </p>
         {/* (not a heading: the chapter's own name below is the page's one <h1>) */}
         <p className="book-mood-title truncate font-serif text-xl font-semibold leading-tight" title={subtitle ? `${title} · ${subtitle}` : title}>
@@ -1166,6 +1176,7 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
 const NAV_KEYS: Record<string, MsgKey> = { "Previous chapter": "reader.prev", "Next chapter": "reader.next" };
 function NavIcon({ to, versions, label, icon, small = false }: { to?: BookRef; versions: string[]; label: string; icon: React.ReactNode; small?: boolean }) {
   const t = useT();
+  const refLabel = useRefLabel();
   const cls = `flex ${small ? "h-9 w-9" : "h-11 w-11"} items-center justify-center rounded-lg border border-line bg-raised`;
   if (!to)
     return (
@@ -1243,11 +1254,12 @@ function NumsButton() {
 
 function VersionLabel({ version, compact = false }: { version: Version; compact?: boolean }) {
   const lang = getLanguage(version.language);
+  const langName = languageLabel(useUiLang(), version.language, lang.name);
   return (
-    <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5" title={`${version.name} (${version.yearNote ?? version.year}) — ${lang.name}`}>
+    <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5" title={`${version.name} (${version.yearNote ?? version.year}) — ${langName}`}>
       <span className="font-semibold text-ink">{version.abbr}</span>
       {/* Never cut short ("Spa…"): the name wraps under the abbreviation when the column is narrow. */}
-      {!compact && <span className="whitespace-nowrap text-faint">{lang.name}</span>}
+      {!compact && <span className="whitespace-nowrap text-faint">{langName}</span>}
       {version.kind === "ai" && (
         <span className="rounded bg-accent-soft px-1 text-[10px] font-bold uppercase text-accent">AI translation</span>
       )}
@@ -1738,6 +1750,7 @@ function ChapterThemes({ list }: { list: { id: string; name: string }[] }) {
 }
 
 function ChapterNav({ prev, next, versions }: { prev?: BookRef; next?: BookRef; versions: string[] }) {
+  const refLabel = useRefLabel();
   const cls = "flex min-h-12 flex-1 items-center gap-2 rounded-xl border border-line bg-raised px-4 text-sm hover:border-faint";
   return (
     <nav aria-label="Chapter navigation" data-chapter-nav className="mx-auto flex max-w-3xl gap-3 px-4 pb-4 pt-8 md:px-8">

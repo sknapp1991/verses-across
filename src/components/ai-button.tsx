@@ -6,6 +6,7 @@ import { usePrivate } from "@/lib/privacy";
 import { askFromSearch, askHintDue, cleanHintStore, HINT_SHOW_MS, HINT_TEXT, isHomePath, OTHER_NOTE_SELECTOR, type HintStore } from "@/lib/helper-showcase";
 import { CloseIcon, SparkIcon } from "./icons";
 import { doorVisit } from "@/lib/front-door";
+import { useT } from "@/i18n/use-t";
 
 /** Takes ?ask= off the address (a reload or a shared link doesn't ask again). */
 function dropAskParam() {
@@ -31,6 +32,7 @@ function dropAskParam() {
 export function AiButton() {
   const { ready, open, minimized, busy } = useAiChat();
   const privateMode = usePrivate();
+  const t = useT();
   const btn = useRef<HTMLButtonElement>(null);
   const on = !!ready && !privateMode;
   // ?ask=… : on Home with the helper on, open with the question in the box. Private mode, no helper, or not Home:
@@ -50,16 +52,16 @@ export function AiButton() {
         type="button"
         data-helper-button
         onClick={() => (showing ? minimizeAi() : openAi())}
-        aria-label={showing ? "Minimize the helper" : "Ask the helper"}
+        aria-label={t(showing ? "ask.minimize" : "ask.open")}
         aria-pressed={showing}
-        title="Ask the helper: about what you're reading, or where anything is in the app"
+        title={t("ask.title")}
         className={`relative flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg hover:bg-raised hover:text-ink desk:h-11 desk:w-auto desk:flex-row desk:gap-1.5 desk:border desk:border-line desk:px-3 ${
           showing ? "bg-accent-soft text-accent" : open ? "text-accent desk:bg-raised" : "text-muted desk:bg-raised"
         }`}
       >
         <SparkIcon />
         <span aria-hidden className="text-[10px] font-medium leading-none desk:text-sm desk:font-normal">
-          Ask
+          {t("ask.short")}
         </span>
         {open && minimized && (
           <span className={`absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent ${busy ? "animate-pulse" : ""}`} aria-hidden />

@@ -17,8 +17,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { en, AREAS, type MsgKey } from "../src/i18n/en";
 import { es } from "../src/i18n/es";
-import { translate, fill, bookItem, plural, t } from "../src/i18n";
-import { BOOK_IDS_ES, bookNameEs } from "../src/i18n/books-es";
+import { translate, fill, bookItem, plural, t, groupLabel, languageLabel, sectionLabel, traditionLabel } from "../src/i18n";
+import { BOOK_IDS_ES, bookNameEs, traditionNameEs } from "../src/i18n/books-es";
 import { DOOR_CHOICES, bibleHint } from "../src/lib/front-door";
 import { homeLine } from "../src/lib/simple-home";
 import { catalog } from "../src/lib/catalog";
@@ -181,6 +181,18 @@ for (const simple of [true, false])
   ok(bookItem("es", john).name === "Juan" && bookItem("en", john) === john, "bookItem: Spanish names, English untouched");
   ok(bookItem("es", { work: "bible", id: "psa", name: "Psalms", chapterName: "Psalm" }).chapterName === "Salmo", "Psalm 23 is Salmo 23");
   ok(bookItem("es", { work: "quran", id: "quran", name: "Qur'an" }).name === "Qur'an", "other works keep their names");
+}
+
+/* ---------- 5. tradition, shelf and group names; language names beside a version ---------- */
+{
+  const lacking = catalog.religions.filter((r) => !traditionNameEs(r.id)).map((r) => r.id);
+  ok(lacking.length === 0, `every tradition has a Spanish name${lacking.length ? ` (lacking: ${lacking.join(", ")})` : ""}`);
+  const sections = new Set(catalog.religions.flatMap((r) => r.collections.flatMap((c) => (c.section && c.section !== "Mishneh Torah" ? [c.section] : []))));
+  for (const s of sections) ok(groupLabel("es", s) !== s && groupLabel("en", s) === s, `group "${s}" in Spanish, English untouched`);
+  ok(traditionLabel("es", "christianity", "Christianity") === "Cristianismo" && traditionLabel("en", "christianity", "Christianity") === "Christianity", "Christianity / Cristianismo");
+  ok(traditionLabel("es", "european", "European Myths", true) === "Mitos europeos" && traditionLabel("es", "islam", "Islam", true) === "Islam", "the menu's short names");
+  ok(sectionLabel("es", "nt", "New Testament") === "Nuevo Testamento" && sectionLabel("en", "nt", "New Testament") === "New Testament", "New Testament / Nuevo Testamento");
+  ok(languageLabel("es", "en", "English") === "inglés" && languageLabel("es", "es", "Spanish") === "español" && languageLabel("en", "en", "English") === "English", "a version's language");
 }
 
 /* ---------- report ---------- */

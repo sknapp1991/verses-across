@@ -102,6 +102,11 @@ export const en = {
   "listen.stop": "Stop listening",
   "listen.chapter": "Listen to this chapter",
   "listen.chapterTitle": "Listen (read aloud)",
+  // The helper's Ask button (ai-button.tsx)
+  "ask.short": "Ask",
+  "ask.open": "Ask the helper",
+  "ask.minimize": "Minimize the helper",
+  "ask.title": "Ask the helper: about what you're reading, or where anything is in the app",
 } as const satisfies Record<string, string>;
 
 export const es: Partial<Record<keyof typeof en, string>> = {
@@ -207,4 +212,9 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "listen.stop": "Dejar de escuchar",
   "listen.chapter": "Escuchar este capítulo",
   "listen.chapterTitle": "Escuchar (lectura en voz alta)",
+  // El botón Preguntar (ai-button.tsx)
+  "ask.short": "Preguntar",
+  "ask.open": "Preguntar al asistente",
+  "ask.minimize": "Minimizar el asistente",
+  "ask.title": "Pregunta al asistente: sobre lo que estás leyendo, o dónde está algo en la aplicación",
 };

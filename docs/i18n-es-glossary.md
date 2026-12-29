@@ -27,6 +27,8 @@ Santiago, 1-2 Pedro, 1-3 Juan, Judas, Apocalipsis. Where the 1909 printing spell
 Reina-Valera revisions do. The Deuterocanon (not in the RVR 1909) takes the usual Spanish
 Catholic names: Tobías, Judit, Sabiduría, Eclesiástico, Baruc, 1-2 Macabeos. Antiguo Testamento, Nuevo Testamento.
 Other works keep their catalog (English) names for now.
+Traditions (Cristianismo, Judaísmo…) and the menu's group and layer rows (Canon católico, Fuera del canon) are in the
+same file; a shelf that is not a Bible testament or the Apocrypha (Torah, Quran) keeps its English name for now.
 
 ## Glossary
 

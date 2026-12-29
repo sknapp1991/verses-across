@@ -76,7 +76,7 @@ function sectionsOf(cols: Collection[]): { section?: string; cols: Collection[] 
 }
 
 /** The last chapter read on a side (from the saved reading positions), other than the one on screen. */
-function lastRead(side: Side, now: BookRef): { ref: BookRef; title: string } | null {
+function lastRead(side: Side, now: BookRef): { ref: BookRef; item: CatalogItem } | null {
   // saved reading places (most recent first), then the open tabs (a chapter opened but not scrolled yet)
   let tabs: string[] = [];
   try {
@@ -90,7 +90,7 @@ function lastRead(side: Side, now: BookRef): { ref: BookRef; title: string } | n
     if (!work || !book || !chapter || sideOfWork(work) !== side) continue;
     if (work === now.work && book === now.book && chapter === now.chapter) continue;
     const item = catalog.religions.flatMap((r) => r.collections.flatMap((c) => c.items)).find((i) => i.work === work && i.id === book);
-    if (item) return { ref: { work, book, chapter }, title: chapterTitle(item, chapter) };
+    if (item) return { ref: { work, book, chapter }, item };
   }
   return null;
 }
@@ -120,7 +120,7 @@ function whereIs(ref: BookRef, view: (r: Religion) => MenuView) {
           // (the layer, when the tradition shows layers and the book isn't in Scripture: "Christianity › Beyond the canon › …")
           const layer = layerOf(r.id, c, overrides) as Layer; // (shownCols leaves hidden shelves out)
           const shown = layer !== "scripture" && hasLayers(layerGroups(r.id, cols, overrides));
-          return { religion: r.name, layer: shown ? layerLabel(r, layer) : null, section: c.section ?? null, collection: c.items.length === 1 ? null : c.name, chapter: chapterTitle(it, ref.chapter) };
+          return { religion: r, layer: shown ? layerLabel(r, layer) : null, section: c.section ?? null, collection: c.items.length === 1 ? null : c, item: it };
         }
   }
   return null;
@@ -139,7 +139,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   // The book finder looks on this side only, unless asked to look on the other one too.
   const [bothSides, setBothSides] = useState(false);
   // Continue reading on this side (read from this device's saved places after the page is on screen).
-  const [cont, setCont] = useState<{ ref: BookRef; title: string } | null>(null);
+  const [cont, setCont] = useState<{ ref: BookRef; item: CatalogItem } | null>(null);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable in the browser
     setCont(lastRead(side, ref));
@@ -364,9 +364,9 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       const sid = `s:${r.id}/${g.section}`;
       return (
         <li key={sid} className="pl-3">
-          <InfoRow name={g.section}>
+          <InfoRow name={names.group(g.section)}>
             <TreeButton level={1} open={isOpen(sid)} onClick={() => toggle(sid)}>
-              <span className={`font-medium ${currentPath.has(sid) ? "text-accent" : ""}`}>{g.section}</span>
+              <span className={`font-medium ${currentPath.has(sid) ? "text-accent" : ""}`}>{names.group(g.section)}</span>
               <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
             </TreeButton>
           </InfoRow>
@@ -395,7 +395,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     };
     const rowOf = (g: (typeof groups)[number]) => {
       const lid = layerId(r.id, g.layer);
-      const label = layerLabel(r, g.layer);
+      const label = names.group(layerLabel(r, g.layer));
       // A layer of a single book: the book itself, named with its layer (no row that hides one book).
       if (soleBook(g.cols)) {
         const c = g.cols[0];
@@ -505,7 +505,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           className="flex min-h-11 w-full items-center gap-1.5 border-b border-line px-4 text-left text-sm hover:bg-raised"
         >
           <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-faint">{t("side.lastRead")}</span>
-          <span className="min-w-0 truncate font-medium">{cont.title}</span>
+          <span className="min-w-0 truncate font-medium">{chapterTitle(names.item(cont.item), cont.ref.chapter)}</span>
         </Link>
       )}
       {!q && here && (
@@ -520,7 +520,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         >
           <PinIcon width={14} height={14} className="shrink-0" />
           <span className="min-w-0 truncate">
-            {[t(sideOfWork(ref.work) === "library" ? "side.library" : "side.scriptures"), here.religion, here.layer, here.section, here.collection, here.chapter].filter(Boolean).join(" › ")}
+            {[
+              t(sideOfWork(ref.work) === "library" ? "side.library" : "side.scriptures"),
+              names.tradition(here.religion.id, here.religion.name),
+              here.layer && names.group(here.layer),
+              here.section && names.group(here.section),
+              here.collection && names.section(here.collection.id, here.collection.name),
+              chapterTitle(names.item(here.item), ref.chapter),
+            ].filter(Boolean).join(" › ")}
           </span>
         </button>
       )}
@@ -571,7 +578,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               <li key={`${h.religion.id}/${h.collection.id}/${h.item.id}`}>
                 <ItemRow
                   item={h.item}
-                  sub={[authorMatch(h, q) ?? bookByline(h.item.work), h.religion.name, h.collection.name].filter(Boolean).join(" · ")}
+                  sub={[authorMatch(h, q) ?? bookByline(h.item.work), names.tradition(h.religion.id, h.religion.name), names.section(h.collection.id, h.collection.name)].filter(Boolean).join(" · ")}
                   open={isOpen(`b:${h.item.work}/${h.item.id}`)}
                   onToggle={() => toggle(`b:${h.item.work}/${h.item.id}`)}
                   current={ref}
@@ -602,13 +609,13 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               const available = r.collections.some((c) => c.items.some((i) => i.status !== "coming-soon"));
               return (
                 <li key={r.id}>
-                  <InfoRow name={r.name} slot={hasTraditionPage(r.id) ? <TraditionPageButton id={r.id} name={r.name} onNavigate={onNavigate} /> : undefined}>
+                  <InfoRow name={names.tradition(r.id, r.name)} slot={hasTraditionPage(r.id) ? <TraditionPageButton id={r.id} name={names.tradition(r.id, r.name)} onNavigate={onNavigate} /> : undefined}>
                   <TreeButton level={0} open={isOpen(rid)} onClick={() => toggle(rid)} rid={rid}>
                     {/* the tradition's colour and tag (Warm and Calm palettes only, globals.css .trad-tag; not Library Across's shelves) */}
                     {!LIBRARY_SHELVES.has(r.id) && traditionTag(r.id) && (<span data-trad={r.id} className="trad-tag" aria-hidden="true">{traditionTag(r.id)}</span>)}
                     {/* one line per shelf (hub 68c10d30): the short name if it has one, never wrapping */}
-                    <span title={r.short ? r.name : undefined} className={`min-w-0 truncate font-semibold ${currentPath.has(rid) ? "text-accent" : ""}`}>
-                      {r.short ?? r.name}
+                    <span title={r.short ? names.tradition(r.id, r.name) : undefined} className={`min-w-0 truncate font-semibold ${currentPath.has(rid) ? "text-accent" : ""}`}>
+                      {names.tradition(r.id, r.short ?? r.name, true)}
                     </span>
                     {!available && <Soon />}
                     <Progress {...progressOf(r.collections.flatMap((c) => c.items))} />

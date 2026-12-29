@@ -14,7 +14,7 @@
 import { en, type MsgKey } from "./en";
 import { es } from "./es";
 import type { UiLang } from "./ui-lang-flag";
-import { bibleLanguageEs, bookNameEs, chapterNameEs, languageNameEs, sectionNameEs } from "./books-es";
+import { bibleLanguageEs, bookNameEs, chapterNameEs, groupNameEs, languageNameEs, sectionNameEs, traditionNameEs } from "./books-es";
 
 export type { MsgKey } from "./en";
 export type { UiLang } from "./ui-lang-flag";
@@ -87,4 +87,13 @@ export function bibleLanguageLabel(lang: UiLang, code: string, name: string): st
 /** A menu section's name (Old Testament...) in the interface language; others keep the catalog's. */
 export function sectionLabel(lang: UiLang, id: string, name: string): string {
   return lang === "es" ? (sectionNameEs(id) ?? name) : name;
+}
+
+/** A tradition's name in the interface language (`short`: the menu's short name where there is one). */
+export function traditionLabel(lang: UiLang, id: string, name: string, short = false): string {
+  return lang === "es" ? (traditionNameEs(id, short) ?? name) : name;
+}
+/** A menu group's or layer's name ("Catholic canon", "Beyond the canon") in the interface language. */
+export function groupLabel(lang: UiLang, name: string): string {
+  return lang === "es" ? groupNameEs(name) : name;
 }

@@ -124,6 +124,52 @@ const SECTIONS: Record<string, string> = {
   "ethiopian-ot": "Antiguo Testamento",
   "ethiopian-nt": "Nuevo Testamento",
   apocrypha: "Apócrifos y deuterocanónicos",
+  between: "Entre los Testamentos",
 };
 /** The Spanish name of a menu section (collection id), if it has one. */
 export const sectionNameEs = (id: string): string | undefined => SECTIONS[id];
+
+/** Traditions' names in Spanish, by catalog religion id: [the name, the menu's short name where the catalog has one]. */
+const TRADITIONS: Record<string, [string, string?]> = {
+  christianity: ["Cristianismo"],
+  judaism: ["Judaísmo"],
+  islam: ["Islam"],
+  hinduism: ["Hinduismo"],
+  yoga: ["Yoga"],
+  buddhism: ["Budismo"],
+  sikhism: ["Sijismo"],
+  jainism: ["Jainismo"],
+  zoroastrianism: ["Zoroastrismo"],
+  yezidi: ["Fe yazidí", "Yazidí"],
+  mandaean: ["Fe mandea", "Mandea"],
+  bahai: ["Fe bahá’í"],
+  taoism: ["Taoísmo y religión popular china", "Taoísmo y folclore"],
+  confucianism: ["Confucianismo"],
+  shinto: ["Sintoísmo"],
+  african: ["Tradiciones africanas y de la diáspora", "África y diáspora"],
+  indigenous: ["Tradiciones indígenas y chamánicas", "Indígenas"],
+  secular: ["Filosofía y pensamiento laico", "Filosofía"],
+  "greco-roman": ["Mitología griega y romana", "Grecia y Roma"],
+  european: ["Mitología europea", "Mitos europeos"],
+  "ancient-near-east": ["Antiguo Egipto y Cercano Oriente", "Cercano Oriente antiguo"],
+  psychology: ["Psicología"],
+  literature: ["Literatura"],
+  freethought: ["Libre pensamiento"],
+};
+/** A tradition's Spanish name (`short`: the menu's short one), if it has one. */
+export const traditionNameEs = (id: string, short = false): string | undefined => TRADITIONS[id]?.[short && TRADITIONS[id][1] ? 1 : 0];
+
+/** The menu's group and layer rows (a shelf's `section`, library-layers.ts labels), by their English words. */
+const GROUPS: Record<string, string> = {
+  "Catholic canon": "Canon católico",
+  "Ethiopian canon": "Canon etíope",
+  "Latter-day Saint scripture": "Escrituras de los Santos de los Últimos Días",
+  "Newer movements": "Movimientos más recientes",
+  Fiction: "Ficción",
+  "Non-fiction": "No ficción",
+  Scripture: "Escrituras",
+  "Beyond the canon": "Fuera del canon",
+  "Deuterocanon / Apocrypha": "Deuterocanónicos / Apócrifos",
+  "Teaching & commentary": "Enseñanza y comentario",
+};
+export const groupNameEs = (name: string): string => GROUPS[name] ?? name;
