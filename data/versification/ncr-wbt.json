@@ -1,0 +1,16 @@
+{
+  "$comment": "Maps ncr-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "mrk 9:43": "mrk 9:43-44",
+    "mrk 9:45": "mrk 9:45-46",
+    "luk 1:54": "luk 1:54-55",
+    "luk 3:1": "luk 3:1-2",
+    "luk 23:50": "luk 23:50-51",
+    "act 1:21": "act 1:21-22",
+    "act 24:6": "act 24:6-7",
+    "rom 9:11": "rom 9:11-12"
+  }
+}

@@ -77,6 +77,10 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
   ],
   // Wave 2: the poetry inside Revelation 4:8.
   "utr-itdal": [["rev", 4, 8, "ɛ nghataa gyegwu ba.>>"]],
+  // Wave 3: a verse after an epistle greeting, and poetry lines in Revelation.
+  "tvn-twftw": [["rom", 1, 7, "ငြီသတ်ရှင်းဟှာ နန်းနို့လေ ခံစားရဂေ့ပါစေ။"]],
+  "ikz-wbt": [["rev", 17, 5, "Unina abhasimbɨ na amiigatanʼyʉ gɨ ɨɨsɨ."]],
+  "lag-wbt": [["rev", 4, 8, "amwaarɨ, amwaarɨ, na kʉva arɨ amwaarɨ!”"]],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
   // so a switch back to it fails here.
   bsb: [
@@ -137,9 +141,16 @@ const LEAKS: Record<string, RegExp> = {
   "dne-twftw": /jpgcol|^14 Pilatu/,
   "mwe-pbt": /^v 14 | 5:18$/,
   "poy-pbt": /zawu\. 14|Luka 14\.27|^7 Manemu/,
+  // Wave 3: typed numbers, references and markers.
+  "ztp-wbt": /^14 Mod/,
+  "bfz-tlf": /^28 /,
+  "bhi-twftw": /गलाती 4:8/,
+  "hwo-seed": /\bq[12]\b|2 Samaila 7:12|Luka 3:12; 7/,
+  "tvn-twftw": /ဆောင်းသတ်တမျိုး|ကျမ်းဟောန်းဆောင်းသတ်|^\[11\]$/,
+  "ydd-afii": /\*|\((?:ישעיהו|תהלים|דברים|בראשית) [^()]*\)/,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
-for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw".split(" "))
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt".split(" "))
   LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];

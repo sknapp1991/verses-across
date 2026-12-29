@@ -1,0 +1,13 @@
+{
+  "$comment": "Maps slk-biblica verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14",
+    "2ti 4:3": "2ti 4:3-4",
+    "phm 1:23": "phm 1:23-24",
+    "2jn 1:2": "2jn 1:2-3"
+  }
+}

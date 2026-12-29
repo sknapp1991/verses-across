@@ -1,0 +1,12 @@
+{
+  "$comment": "Maps bfz-tlf verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "rom 3:25": "rom 3:25-26",
+    "rom 8:38": "rom 8:38-39",
+    "heb 11:17": "heb 11:17-19",
+    "2pe 1:17": "2pe 1:17-18"
+  }
+}

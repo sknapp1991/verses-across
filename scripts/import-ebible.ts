@@ -50,16 +50,37 @@ const FIXES: Record<string, [string, string, string][]> = {
   luther1912: [["JDG 11:25", "gerechtet 518heeft oder", "gerechtet oder"]], // stray digits and a Dutch word
   leeser: [["PSA 5:3", "1ook up", "look up"]],
   // Judson's file types a gloss on "Hallelujah" (a footnote: the word = "great is God's glory") after the psalm.
-  "mya-judson": [["PSA 113:9", " ဟာလေလုယ=ဘုရားသခင် ဘုန်းကြီး ပါပေ ၏", ""]],
+  "mya-judson": [
+    ["PSA 113:9", " ဟာလေလုယ=ဘုရားသခင် ဘုန်းကြီး ပါပေ ၏", ""],
+    // Deuteronomy 2:2 and 2:3 each carry both verses; each keeps its own words (divided as the other e-text of Judson,
+    // getBible "judson", divides them).
+    ["DEU 2:2", " တဖန် မြောက် မျက်နှာသို့သွား ကြဦးလော့။", ""],
+    ["DEU 2:3", "သင်တို့သည် ကာလအချိန်စေ့အောင် ဤတောင်ကိုလှည့်လည်ကြပြီ။ ", ""],
+  ],
   // The source types a verse number into the words at the start of two verses (eBible's USFM too: "\v 12 12 जव…").
   "dhn-twftw": [
     ["ACT 1:12", "12 जव", "जव"],
     ["LUK 15:32", "1 पुन", "पुन"],
     ["GEN 7:2", " (लेव्यव्यवस्ता 11)", ""], // the one cross-reference that names only a chapter
     ["EZE 15:4", "``````", ""], // six stray backticks
+    // Colossians 2:19's words sit in 2:18, and 2:19 holds a rendering of 3:19 (which has its own): the words go to
+    // 2:19, and 2:18, whose own words the file has nowhere, shows as missing.
+    ["COL 2:18", "आरू ओको शिरोमणि क धरने नी रयता जिनासे सारी देह जुडू आरू पट्टा क द्वारा पावीन पुछीन देखीन आरू एक साथे गठकर, यहोवा–भगवान की आरू छे बढ़ती जाती छे।", ""],
+    ["COL 2:19", "ए घर वाळा आपसी–सआपसी घर वाळी सी मोंग राखो, आरू ओका सी वातड़ो व्यवहार मा करो।", "आरू ओको शिरोमणि क धरने नी रयता जिनासे सारी देह जुडू आरू पट्टा क द्वारा पावीन पुछीन देखीन आरू एक साथे गठकर, यहोवा–भगवान की आरू छे बढ़ती जाती छे।"],
+    // Each holds another verse's words in place of its own (2:22's; 1:8's), so it shows as missing.
+    ["COL 2:21", "यो सब समान काम मा लावता लावता नष्ट होय जाछे काहकि यो मानुस की हुकुम आरू शिक्षा क लारे", ""],
+    ["JON 1:11", "ती चे योना काजे कोया, “हामुक देखाड़ की कुनीन कोरता यी पीड़ा हामरे पोर आय पोड़ली छे?”", ""],
   ],
   // Holiya gives Romans 16:23-24 as one verse, typing the second number into the words ("23 (२४) गयुस…") and leaving 24 empty.
-  "hoy-twftw": [["ROM 16:23", "(२४) ", ""]],
+  "hoy-twftw": [
+    ["ROM 16:23", "(२४) ", ""],
+    // A neighbouring verse's words, or a near-duplicate of them, typed into a verse beside its own (36:28 and 36:29 each
+    // hold both).
+    ["EXO 4:4", " कि आ लॉकुर विश्‍वास माळुल कि नीम पुर्वजगोळ परमेश्वर मतलब अब्राहम उन परमेश्वर, इसहाक उन परमेश्वर, अदिक याकूब उन परमेश्वर, यहोवा नीनी दर्शन कोटान.”", ""],
+    ["EZE 26:12", " अदिक ना नीन हाळगोळ्द सुरताल बंद माळाईन, अदिक नीन वीणागोळ आवाज मात्त केळ बंदीत.", ""],
+    ["EZE 36:28", " ना नीम इक नीम्द सप्पा अशुध्दता देल बीळसाईन, अदिक अन्न पैदा माळोद आग्या कोटकु, अदरी वाळुसाईन अदिक नीम न्याड्या अकाल केडुतीदील.", ""],
+    ["EZE 36:29", "नीव आ द्याश दा बसुसीर जो ना नीम आप्पगोळी कोटीदीन; अदिक नीव नान प्रजा ठहरूसीर, अदिक ना नीमव परमेश्वर ठहरूसाईन. ", ""],
+  ],
   // The Wolio VPL types a section's verse range (the USFM's \sr line) into the verse before the heading.
   "wlo-wbt": [["GEN 35:22", " 35:22-29", ""]],
   // Typing debris, the words themselves untouched: a run of "@" (asg), two stray USFM-like slashes (eka), "***" (bsp).
@@ -67,8 +88,14 @@ const FIXES: Record<string, [string, string, string][]> = {
   "eka-list": [
     ["1SA 25:1", "/s ", ""],
     ["1SA 30:13", "/ ", ""],
+    // The whole of 1:31 copied onto the end of 1:30.
+    ["1KI 1:30", " Owo Betiseba kehm gongo esamahr ebe go ndi, fere noongo tanne go esamahr ntul, kehm bungu re, <<Nong nsoo ewame, ntula Devid bel nlabe elkpin!>>", ""],
   ],
-  "bsp-pbt": [["MAT 21:41", " ***", ""]],
+  "bsp-pbt": [
+    ["MAT 21:41", " ***", ""],
+    // A copy of 27:5 on the end of 27:4.
+    ["EXO 27:4", " Məcəmbər mi kəbər ka tetek toloŋnɛ tantɔf, deŋeci da manta mamɔkɔ mɛcbəp dacɔ da tetek.", ""],
+  ],
   // Underserved languages, wave 2.
   // Juray: the publisher's USFM puts the first sentence of Acts 8:1 (Saul's consent) before the verse number, where the
   // VPL loses it.
@@ -111,6 +138,43 @@ const FIXES: Record<string, [string, string, string][]> = {
   ],
 };
 
+// Underserved languages, wave 3 (in a block of its own).
+Object.assign(FIXES, {
+  // A number typed at the start of Mark 1:1.
+  "ztp-wbt": [
+    ["MAR 1:1", "14 Mod", "Mod"],
+  ],
+  // A number typed at the start of John 16:1.
+  "bfz-tlf": [
+    ["JOH 16:1", "28 “", "“"],
+  ],
+  // A cross-reference typed after 1 Corinthians 12:2.
+  "bhi-twftw": [
+    ["1CO 12:2", " गलाती 4:8", ""],
+  ],
+  // A stray asterisk.
+  "ydd-afii": [
+    ["LUK 2:24", "*", ""],
+  ],
+  // Cross-references typed after two verses, without USFM markers.
+  "hwo-seed": [
+    ["LUK 1:33", " 1:33 2 Samaila 7:12; 13; 16; Ishaya:haya 9:7 1:33, Ndaniyel 2:44; 7:27; Mika 4:7.", ""],
+    ["MAT 21:32", " 21:32 Luka 3:12; 7:29-30.", ""],
+  ],
+  // The VPL prints the headings of the two endings of Mark (\ms1) inside the verse before each, and leaves the
+  // publisher's "[" behind them: the headings go and each "[" opens its own verse, as in the USFM.
+  "tvn-twftw": [
+    ["MAR 16:8", " ဒန်းကောန်း နည်းဟောန်းဆောင်းသတ်တမျိုး [", ""],
+    ["MAR 16:9", "ယေရှုဟှာ", "[ယေရှုဟှာ"],
+    ["MAR 16:20", " တခြားကျမ်းဟောန်းဆောင်းသတ် [", ""],
+    ["MAR 16:21", "မီးမဂီးလေဟှာ", "[မီးမဂီးလေဟှာ"],
+  ],
+  // The VPL loses the "[" that opens John 8:1-11 (its "]" at 8:11 stays).
+  "ikz-wbt": [
+    ["JOH 8:1", "Neho", "[Neho"],
+  ],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.
@@ -134,6 +198,119 @@ function resplit(lines: string[], splits: [string, string, string][]) {
     for (let j = i + 1; j < lines.length && lines[j].startsWith(head); j++)
       lines[j] = lines[j].replace(/^(\S+ \d+:)(\d+)/, (_, a, n) => `${a}${Number(n) + 1}`);
     lines.splice(i, 1, lines[i].slice(0, at).trimEnd(), `${head}${v + 1} ${lines[i].slice(at)}`);
+  }
+}
+
+// mya-judson verse numbers
+/**
+ * Verses a source file puts under the wrong numbers: version → steps, run in order on the VPL lines (in file order, so a
+ * run may cross chapters). Each step checks the slots it fills are empty, so a changed source fails the import.
+ *   ["shift", from, to, by]  the words of slots from..to move `by` slots on (back if negative); the slots they leave
+ *                            become empty
+ *   ["split", ref]           the slot holds two verses, the second opening at the verse number typed into the words:
+ *                            that part moves into the next slot (the typed number must be that slot's)
+ *   ["glue", ref]            the slot's words are the end of the verse before it: moved onto it, the slot left empty
+ * A slot holding only "-" (the file's mark for a verse given together with a neighbour) is read as empty.
+ */
+type Renumber = ["shift", string, string, number] | ["split", string] | ["glue", string];
+const RENUMBER: Record<string, Renumber[]> = {
+  // eBible's Judson (2026-12-29); verse limits checked against getBible's "judson". Verses given together stay together
+  // (data/versification/mya-judson.json).
+  "mya-judson": [
+    // Exodus 27:4 also holds 27:5 (typed "5"), and the 37 verses after it are one number early, to 28:20.
+    ["shift", "EXO 28:21", "EXO 28:21", 2], // 28:23-25
+    ["shift", "EXO 27:5", "EXO 28:20", 1],
+    ["split", "EXO 27:4"],
+    ["shift", "LEV 4:10", "LEV 4:10", 1], // 4:9 holds 4:9-10
+    ["shift", "LEV 10:8", "LEV 10:8", 1], // 10:9-11
+    ["split", "LEV 10:7"], // typed "8"
+    ["shift", "LEV 11:46", "LEV 11:46", 1], // 11:45 holds 11:45-46
+    ["shift", "LEV 15:2", "LEV 15:2", -1], // 15:1 and 15:2 (typed "2") sit in 15:2
+    ["split", "LEV 15:1"],
+    // Leviticus 15:21 holds 15:21-22, and the next 87 verses, to 18:27, are one number late.
+    ["shift", "LEV 15:24", "LEV 18:27", -1],
+    ["shift", "LEV 23:37", "LEV 23:37", 1], // 23:36 holds 23:36-37
+    ["shift", "DEU 2:18", "DEU 2:18", -1], // 2:19 holds 2:18-19
+    // 1 Kings 8:35 also holds 8:36 (typed "36"); the next 23 verses are one number early; 8:59-60 is in three slots.
+    ["glue", "1KI 8:60"],
+    ["glue", "1KI 8:59"],
+    ["shift", "1KI 8:36", "1KI 8:58", 1],
+    ["split", "1KI 8:35"],
+    // Psalm 63: 63:5 holds 63:5-6 and 63:8 holds 63:9-10, so 63:7-9 are one number early; 63:11 is in three slots.
+    ["glue", "PSA 63:11"],
+    ["glue", "PSA 63:10"],
+    ["shift", "PSA 63:9", "PSA 63:9", 2],
+    ["shift", "PSA 63:6", "PSA 63:8", 1],
+    // Matthew 14:10 also holds 14:11 (typed "11"); the 32 verses after it are one number early, to 15:6.
+    ["shift", "MAT 14:11", "MAT 15:6", 1],
+    ["split", "MAT 14:10"],
+    // Matthew 15:8 holds 15:8-9; the next 25 verses are one number early; 15:34 is in two slots.
+    ["glue", "MAT 15:34"],
+    ["shift", "MAT 15:9", "MAT 15:33", 1],
+    // Revelation 12:17 is in 13:1, and every verse after it is one number late, to 18:18, which also holds 18:17.
+    ["shift", "REV 13:1", "REV 18:18", -1],
+    ["split", "REV 18:17"],
+  ],
+};
+
+function renumber(lines: string[], steps: Renumber[]) {
+  if (!steps.length) return;
+  const at = new Map(lines.map((l, i) => [/^\S+ \d+:\d+/.exec(l)?.[0] ?? "", i]));
+  const ref = (i: number) => /^\S+ \d+:\d+/.exec(lines[i])![0];
+  const words = (i: number) => lines[i].slice(ref(i).length).trim().replace(/^-$/, "");
+  const set = (i: number, t: string) => (lines[i] = t ? `${ref(i)} ${t}` : ref(i));
+  const find = (r: string) => {
+    const i = at.get(r);
+    if (i === undefined) throw new Error(`renumber: ${r} not in the file`);
+    return i;
+  };
+  for (let i = 0; i < lines.length; i++) if (/^\S+ \d+:\d+\s+-\s*$/.test(lines[i])) set(i, "");
+  for (const step of steps) {
+    const i = find(step[1]);
+    if (step[0] === "glue") {
+      if (!words(i)) throw new Error(`renumber: glue ${step[1]}: slot is empty`);
+      set(i - 1, `${words(i - 1)} ${words(i)}`);
+      set(i, "");
+    } else if (step[0] === "split") {
+      const m = /^(.*?\S)\s*(\d+)\s*(\S.*)$/.exec(words(i));
+      const next = ref(i + 1);
+      if (!m || next.split(":")[1] !== m[2]) throw new Error(`renumber: split ${step[1]}: no "${next.split(":")[1]}" typed in it`);
+      if (words(i + 1)) throw new Error(`renumber: split ${step[1]}: ${next} is not empty`);
+      set(i, m[1]);
+      set(i + 1, m[3]);
+    } else {
+      const [, , to, by] = step;
+      const j = find(to);
+      const texts = lines.slice(i, j + 1).map((_, k) => words(i + k));
+      const into = (k: number) => i + k + by;
+      for (let k = 0; k < texts.length; k++)
+        if ((into(k) < i || into(k) > j) && words(into(k))) throw new Error(`renumber: shift ${step[1]}: ${ref(into(k))} is not empty`);
+      for (let k = i; k <= j; k++) set(k, "");
+      texts.forEach((t, k) => set(into(k), t));
+    }
+  }
+}
+
+type Patch = { copyOf: string; source: string; url: string; retrieved: string; verses: Record<string, string> };
+
+/**
+ * Puts back verses where a source file has another passage pasted over them: data/source-patches/<version>.json. Each
+ * patched verse must still be word for word the passage it was overwritten with, so a mended source is noticed.
+ */
+async function restore(lines: string[], versionId: string) {
+  const file = path.join(ROOT, "data", "source-patches", `${versionId}.json`);
+  if (!(await exists(file))) return;
+  const { patches } = JSON.parse(await readFile(file, "utf8")) as { patches: Patch[] };
+  const at = new Map(lines.map((l, i) => [l.split(" ", 2).join(" "), i]));
+  const words = (ref: string) => lines[at.get(ref) ?? -1]?.slice(ref.length + 1);
+  for (const p of patches) {
+    for (const [ref, text] of Object.entries(p.verses)) {
+      const copy = `${p.copyOf}:${ref.split(":")[1]}`;
+      if (words(ref) === undefined || words(ref) !== words(copy))
+        throw new Error(`${versionId} patch ${ref}: the source verse is no longer a copy of ${copy}; check the source`);
+      lines[at.get(ref)!] = `${ref} ${text}`;
+    }
+    console.log(`  ${Object.keys(p.verses).length} verse(s) restored from ${p.url}`);
   }
 }
 
@@ -186,6 +363,34 @@ const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]
   // so no Western digit is the translation's.
   "mya-judson": [[/\d+/g, ""]],
 };
+
+// Underserved languages, wave 3: Hwana's 1 Peter 2:24-25 has its poetry markers typed without the backslash ("q2").
+Object.assign(SOURCE_CLEAN, { "hwo-seed": [[/\s*\bq[12]\b/g, ""]] } satisfies typeof SOURCE_CLEAN);
+// Tavoyan's Matthew 18:11 has no words, only its printed number (\vp), which the USFM reader would bring in as "[11]".
+Object.assign(SOURCE_CLEAN, { "tvn-twftw": [[/^\s*\[11\]\s*$/, ""]] } satisfies typeof SOURCE_CLEAN);
+
+// The Orthodox Yiddish Brit Chadasha types its Bible references into the verses in parentheses ("… (ישעיהו כט, יד.)"),
+// with no USFM marker. Only parentheses holding nothing but a book name, chapter and verse letters go; its glosses stay.
+const YIDDISH_BOOK =
+  "(?:ישעיהו|תהלים|דברים|בראשית|שמות|דניאל|ויקרא|במדבר|ירמיהו|זכריה|משלי|מלאכי|הושע|יחזקאל|שמואל [אב]|מלכים [אב]|חבקוק|יואל|מיכה|איוב|עמוס|חגי|יהושע|יונה|עזרא|לוקאס|רוימער|פעטרוס א)";
+const YIDDISH_NUM = `[א-ת]{1,3}[׳'״"]?[א-ת]?`;
+const YIDDISH_REF = new RegExp(
+  `^(?:(?:ועיין|זעט|זע|אויך) )?(?<book>${YIDDISH_BOOK},? )?${YIDDISH_NUM}(?:(?:\\s*[,\\-–‑]\\s*|\\s+)${YIDDISH_NUM}){0,6}\\.?$`,
+  "u",
+);
+Object.assign(SOURCE_CLEAN, {
+  "ydd-afii": [
+    [
+      /\s*\(([^()]*)\)/gu,
+      (m: string, inner: string) => {
+        // "(יהושע; זכריה ג, ח; …)" opens with a book named alone.
+        const parts = inner.split(";").map((p) => p.trim()).filter((p, i) => !(i === 0 && p === "יהושע"));
+        const found = parts.map((p) => YIDDISH_REF.exec(p));
+        return found.every(Boolean) && found[0]?.groups?.book ? "" : m;
+      },
+    ],
+  ],
+} satisfies typeof SOURCE_CLEAN);
 
 /**
  * Versions whose Song of Songs types the speaker labels (a heading, not Scripture) into the verses in the VPL; the USFM
@@ -351,6 +556,8 @@ async function main() {
   }
 
   resplit(lines, SPLITS[version.id] ?? []);
+  renumber(lines, RENUMBER[version.id] ?? []); // mya-judson verse numbers
+  await restore(lines, version.id);
 
   // 2b. Verses the VPL cuts short (see VPL_CUTS_VERSES)
   let usfm = new Map<string, string>();

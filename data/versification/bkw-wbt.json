@@ -1,0 +1,18 @@
+{
+  "$comment": "Maps bkw-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "mrk 3:9": "mrk 3:9-10",
+    "luk 23:50": "luk 23:50-51",
+    "jhn 4:1": "jhn 4:1-2",
+    "jhn 4:7": "jhn 4:7-8",
+    "jhn 5:3": "jhn 5:3-4",
+    "act 13:38": "act 13:38-39",
+    "act 24:6": "act 24:6-7",
+    "2co 12:3": "2co 12:3-4",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14"
+  }
+}

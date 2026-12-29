@@ -36,9 +36,10 @@ compare). Verses Across leaves these out; the words of the translation are uncha
 
 Source files dated 11 Jul 2025.
 
-1. **Exodus 4:4 repeats 4:5.** 4:4 ends "…कि आ लॉकुर विश्‍वास माळुल कि नीम पुर्वजगोळ परमेश्वर मतलब अब्राहम उन परमेश्वर,
-   इसहाक उन परमेश्वर, अदिक याकूब उन परमेश्वर, यहोवा नीनी दर्शन कोटान.”", and 4:5 is the same sentence again ("ताकी आ
-   लॉकुर विश्वास माळुल कि …"). Same place as the Dhanki slip above; the two texts may share a base. Left as it is.
+1. **Exodus 4:4 carries 4:5 too.** 4:4 ends "…कि आ लॉकुर विश्‍वास माळुल कि नीम पुर्वजगोळ परमेश्वर मतलब अब्राहम उन परमेश्वर,
+   इसहाक उन परमेश्वर, अदिक याकूब उन परमेश्वर, यहोवा नीनी दर्शन कोटान.”", and 4:5 is a near-duplicate of that sentence ("ताकी आ
+   लॉकुर विश्वास माळुल कि …"). Same place as the Dhanki slip above; the two texts may share a base. Verses Across leaves the copy at the
+   end of 4:4 out (see "Repeated and misplaced verses" below).
 2. **Verse number typed into Romans 16:23; verse 24 left empty.** USFM: `\v 23 (२४) \x + \xo १६:२३ \xt …\x*गयुस जो नान
    अदिक मंडली अन पाहुनचार माळावाळा आन…`; VPL: `ROM 16:23 (२४) गयुस जो नान…` and `ROM 16:24` with no text. The translation
    gives 16:23-24 as one verse and writes the second number, in Devanagari digits, into the words. Suggested fix: `\v 23-24`
@@ -124,21 +125,104 @@ Everything else is published as the source has it.
 17. **dne (Ndendeule).** MAT 15:7 holds the whole quotation from Isaiah, which 15:8 then gives again. Published as is,
    and said in the catalog.
 
+## Underserved languages, wave 3 (25 texts imported 2026-12-29; 18 shown, 7 held)
+
+Found by the full compare, the leftover scans, the repeated-verse check and a search for typed numbers. "Left out" means
+Verses Across removes it. Everything else is published as the source has it.
+
+1. **ztp (Loxicha Zapotec).** MRK 1:1 starts with a typed "14" (left out). In USFM and plain text.
+2. **bfz (Mahasu Pahari).** JHN 16:1 starts with a typed "28" (left out).
+3. **bhi (Bhilali).** 1CO 12:2 ends with a typed cross-reference "गलाती 4:8" (left out). USFM only: an introduction to Luke
+   stands after `\c 1`, before `\v 1`.
+4. **bkw (Bekwel).** USFM only: an introduction to Philemon stands after `\c 1`, before `\v 1`.
+5. **hwo (Hwana).** 1PE 2:24-25 have poetry markers typed without the backslash ("q1", "q2"); cross-references are typed
+   after LUK 1:33 and MAT 21:32 (all left out).
+6. **tvn (Tavoyan).** The plain-text file prints the `\ms1` headings of the two endings of Mark inside MRK 16:8 and 16:20
+   (left out, each "[" moved back to the verse it opens) and cuts 22 verses at the openings of the letters and of
+   Revelation (restored from the USFM). MAT 18:11 has only its `\vp [11]` number.
+7. **ydd (Yiddish).** 357 references are typed into verses in parentheses without `\x` (left out); LUK 2:24 has a stray
+   "*" (left out). MRK 9:43 and 9:45 give the words of 9:44 and 9:46.
+8. **ikz (Ikizu), lag (Rangi).** The plain-text file loses the "[" before JHN 8:1 (ikz), the poetry lines of REV 17:5 (ikz)
+   and of REV 4:8 (lag); all restored.
+9. **yns (Yansi).** ɛ is often typed as the Cyrillic ԑ (U+0511, about 420 times), so a search for the Latin letter misses
+   those words. JHN 8:59 has a stray "1" ("ba b 1 bür"). Both published as is.
+10. **bhu (Bhunjia).** The copyright line gives no year.
+11. **sle (Sholaga), held: verses overwritten by other verses.** 2CO 8, 11 and 12 repeat the same few sentences across many
+    verses (for example 11:6, 11:17 and 12:8 are one text; 11:21, 11:23 and 8:3 another).
+12. **amo (Amo), held: verses in the wrong place.** MRK 7:28 carries MRK 13:11-13. Digits are typed for letters ("ukule3e",
+    "U4shalima") and "|" stands before some words.
+13. **dov (Dombe), held: verses out of place and notes typed into verses.** JHN 3:16 gives 3:14 again and 3:17 carries 3:16.
+    Textual and study notes run inside many verses (ACT 15:34, LUK 2:14, 11:11, MRK 15:40, 1CO 10:29, PHP 4:23 and more).
+14. **sbk (Safwa), held: verses overwritten by other verses.** EPH 2:3 also carries 2:4; JHN 14:29 gives 14:30's words;
+    2CO 3:9 gives 3:10's.
+15. **isn (Isanzu), held: a verse overwritten.** JHN 5:21 is a copy of 5:20. "|" is typed for "!", digits inside words
+    ("kulungan3e"), and notes inside MRK 16:9-17.
+16. **jid (Bu), held: translators' notes typed into the verses** in about 100 verses, not marked in the USFM and not safely
+    separable (ACT 15:34, 28:29, 2TI 2:14, 1CO 10:28 and more).
+17. **gyl (Gayil), held: a foreign letter stands for one of the language's own.** The Cherokee letter Ꮊ (U+13BA) is typed
+    inside Ethiopic words 6,355 times, in USFM and plain text; a reader would see a Cherokee shape.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit
-382eaf623. These faults are in the publisher's files too. The versions are live and have not been changed. Only repeats
+382eaf623. These faults are in the publisher's files too (checked again against the live downloads the same day, which
+are identical to ours). Only repeats
 within a few verses of each other, and runs, were read; repeats between distant passages are mostly parallels and have
 not all been read.
 
-- **mya-judson (Burmese): Isaiah 43 is a word-for-word copy of Isaiah 44** (all 28 verses), in eBible's plain-text and
-  USFM files. Isaiah 43's own text is not there. The most serious hit.
-- **mya-judson**: DEU 2:2 also carries 2:3's words.
-- **dhn (Dhanki)**: COL 2:21 repeats 2:22 instead of "do not handle, taste, touch"; JON 1:11 gives the sailors' question
-  from 1:8 instead of 1:11's.
-- **hoy (Holiya)**: EXO 4:4 also carries 4:5; EZK 26:12 also carries 26:13; EZK 36:28 and 36:29 repeat each other.
-- **eka (Ekajuk)**: 1KI 1:30 also carries 1:31.
-- **bsp (Baga Sitemu)**: EXO 27:4 also carries 27:5's words.
+- **mya-judson (Burmese): Isaiah 43 is a word-for-word copy of Isaiah 44** (all 28 verses), in eBible's plain-text,
+  USFM and web files. Isaiah 43's own text is not there. The most serious hit. *Done:* Isaiah 43 taken from getBible's
+  "judson" (public domain, the same translation: 24,749 of 31,088 verses compared are identical apart from spacing and
+  punctuation, and 96.6% are at least 95% alike); data/source-patches/mya-judson.json. getBible labels that text
+  "Judson (1835)", eBible's is the Judson version of 1840: the same translation, not shown to be the same edition. It puts a
+  space between phrases (one per 13-15 letters), eBible's text about twice as often. The patch was checked character for
+  character against a fresh download (2026-12-29): all 28 verses identical, including getBible's own spelling "အရာတီု့ကို"
+  in 43:18.
+- **mya-judson**: DEU 2:2 also carries 2:3's words, and 2:3 carries 2:2's. *Done:* each trimmed to its own, divided as
+  getBible divides them.
+- **dhn (Dhanki)**: COL 2:18 holds 2:19's words ("not holding the Head…"), and 2:19 holds another rendering of 3:19
+  ("husbands, love your wives…"; 3:19 has its own). The USFM has the same. *Done:* the words shown at 2:19; the 3:19
+  rendering left out; 2:18, whose own words the file has nowhere, shown as missing.
+- **dhn (Dhanki)**: COL 2:21 repeats 2:22 instead of "do not handle, taste, touch" (2:22 itself stops two words short of
+  the copy in 2:21; left as it is); JON 1:11 gives the sailors' question from 1:8 instead of 1:11's. *Done:* 2:21 and
+  1:11 left out, shown as missing. No other source for the text was found.
+- **hoy (Holiya)**: EXO 4:4 also carries 4:5; EZK 26:12 also carries 26:13 (and has lost its own ending); EZK 36:28 and
+  36:29 each hold both verses. The extra text is a near-duplicate, not word for word (e.g. अन्न in 36:28, अनाज in 36:29).
+  *Done:* the near-duplicates trimmed. EXO 4:4 is left with an opening quotation mark unclosed.
+- **eka (Ekajuk)**: 1KI 1:30 also carries 1:31. *Done:* trimmed.
+- **bsp (Baga Sitemu)**: EXO 27:4 also carries 27:5's words. *Done:* trimmed.
+
+## mya-judson: verse numbers out of step (found and fixed 2026-12-29)
+
+In eBible's Judson (VPL and USFM alike) a verse sometimes holds the next verse's words too, often with that verse's
+number typed into the words, and every verse after it then sits one number off until the file catches up, where a later
+verse is left empty ("-") or holds two verses. Found by comparing every verse with getBible's "judson"; fixed in
+scripts/import-ebible.ts (RENUMBER: shift, split at the typed number, glue a verse cut in two), each step checking that
+the slots it fills are empty. The words are not changed. Verses the file gives together are shown together
+(data/versification/mya-judson.json).
+
+- EXO 27:4 also holds 27:5 (typed "5"); 27:5-28:20 one early; 28:21-22 and 28:23-25 are each given together.
+- LEV 4:9 holds 4:9-10, 4:11 sat at 4:10. LEV 10:7 also holds 10:8 (typed "8"), 10:9-11 sat at 10:8. LEV 11:45 holds
+  11:45-46, 11:47 sat at 11:46. LEV 23:36 holds 23:36-37, 23:38 sat at 23:37.
+- LEV 15:1-2 both in 15:2 (typed "2"). LEV 15:21 holds 15:21-22; 15:23-18:26 (87 verses) one late; 18:26-28 together.
+- DEU 2:17 sat at 2:18, and 2:19 holds 2:18-19.
+- 1KI 8:35 also holds 8:36 (typed "36"); 8:37-58 one early; 8:59-60 (given together) spread over three slots.
+- PSA 63:5 holds 63:5-6 and 63:8 holds 63:9-10, so 63:7-9 sat one early; 63:11 spread over three slots.
+- MAT 14:10 also holds 14:11 (typed "11"); 14:12-15:7 one early, 15:7 shown as "-". MAT 15:8 holds 15:8-9;
+  15:10-15:34 one early, 15:34 in two slots.
+- REV 12:17 is "-"; 12:17-18:17 (103 verses) each sit one number late; 18:18 also holds 18:17 (typed "18").
+- 43 more places (1 Kings to 2 Corinthians, e.g. 1KI 11:9, 1CH 6:33-37, PSA 132:2-4) give a verse as "-" and its words with
+  the next verse; JOB 28:24 and REV 10:10 are empty and given with the verse before. Now shown as joined, not as "-".
+- The other typed numbers (36 lines in all) are a verse's own number at its start or end (e.g. EZR 8:30-36, JHN 13:38,
+  LUK 9:6 "...7"), or Psalm 7's title before "1"; removed, as before.
+
+After the fix, every verse of the 59 changed chapters is at least 90% alike to getBible's (verses given together compared
+with getBible's verses joined), except 27 verses in 13 chapters that were already so and are not numbering faults: the
+two e-texts divide a long Burmese sentence or a list at a slightly different word (LEV 4:1-4, 11:16-19, 15:17-18, 15:32,
+23:1-2, 23:23-24, 1KI 8:15-16, 1CH 6:4-6), getBible repeats a verse (1KI 8:41-42) or the wording differs (EXO 28:34,
+DEU 2:21-22, NUM/NEH/PRO/1CH single verses). Over the whole Bible, verses below 90% fell from 872 to 431; the rest are of
+the same kinds, or places where getBible's own text is out of step (e.g. LUK 1:68-75, DEU 29:10-13, 1CH 9:35-44, which
+getBible lacks).
 
 ## translations.csv against the copyright pages
 

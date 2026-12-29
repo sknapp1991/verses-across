@@ -61,7 +61,7 @@ for (const [name, data] of Object.entries(unzipSync(new Uint8Array(await readFil
   if (!id) continue;
   const book = (BOOK_ALIAS[id] ?? id).toLowerCase();
   src = src
-    .replace(/\\(f|fe|x|ef|ex)\s[\s\S]*?\\\1\*/g, " ") // notes and cross-references
+    .replace(/\\(f|fe|x|ef|ex|rq)\s[\s\S]*?\\\1\*/g, " ") // notes, cross-references and inline references
     .replace(/\\fig\s[\s\S]*?\\fig\*/g, " ")
     .replace(/\\(va|vp|ca|cp)\s[\s\S]*?\\\1\*/g, " ") // alternate and published numbers
     .replace(/\|[^\\|]*?(?=\\\+?w\*)/g, ""); // word attributes: \w word|strong="..."\w*
@@ -229,7 +229,8 @@ for (const [book, slots] of usfm) {
     if (!s.t) continue;
     const key = `${book} ${s.ch}:${s.v}`;
     const to = vmap[key] ?? key;
-    if (to !== "(apocrypha)") targets.add(to);
+    // "c:v+" is an extra row of its own for each verse sent there.
+    if (to !== "(apocrypha)") targets.add(to.endsWith("+") ? `${to} ${key}` : to);
   }
 }
 say(`verse slots: USFM ${usfmSlots} with text (+${usfmEmpty} empty) → ${targets.size} cells expected, import has ${importedCells}`);

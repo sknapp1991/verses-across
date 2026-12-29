@@ -108,6 +108,24 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Etulo NT | Etulo | 2024 | Initiative for the Translation and Development of African Languages | **CC BY-SA 4.0**: credit + share-alike (see below) | [utr](https://ebible.org/Scriptures/details.php?id=utr) |
 | Ngoni Bible Version Translation Project | Ngoni | 2020 | The Word for the World International | **CC BY 4.0**: credit (see below) | [xnj](https://ebible.org/Scriptures/details.php?id=xnj) |
 | Lilangano lya Sambano (Yao) | Yao | 2018 | The Word for the World International | **CC BY 4.0**: credit (see below) | [yao](https://ebible.org/Scriptures/details.php?id=yao) |
+| El Nuevo Testament en el idioma Zapoteco de Loxicha | Loxicha Zapotec | 2025 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ztp](https://ebible.org/Scriptures/details.php?id=ztp) |
+| ସତିଅର୍‌ ବାଟ୍‌ (Desiya) | Desiya | 2020 | The Word for the World International | **CC BY 4.0**: credit (see below) | [dso](https://ebible.org/Scriptures/details.php?id=dso) |
+| ဓမ္မသစ်ကျမ်း ထားဝယ်ဘာသာစကား (Tavoyan) | Tavoyan | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [tvn](https://ebible.org/Scriptures/details.php?id=tvn) |
+| ପାର୍‌ମେଶ୍ୱାର୍‌ଆଃ ଜୀନିଦ୍‌ ବାଚାନ୍‌ (Munda) | Munda | 2020 | The Word for the World International | **CC BY 4.0**: credit (see below) | [unx](https://ebible.org/Scriptures/details.php?id=unx) |
+| Bible Iyansi (Yansi) | Yansi | 2024 | Seed Company in coordination with Forum Communautaire des Traducteurs de la Bible et Alphabétisation | **CC BY-SA 4.0**: credit + share-alike (see below) | [yns](https://ebible.org/Scriptures/details.php?id=yns) |
+| भगवानेन छाचला बुल (Bhilali) | Bhilali | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [bhi](https://ebible.org/Scriptures/details.php?id=bhi) |
+| Ʉbhʉragɨ Ubhuhya Mʉkɨgambʉ chi Ikikiizʉ (Ikizu) | Ikizu | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ikz](https://ebible.org/Scriptures/details.php?id=ikz) |
+| Rangi | Rangi | 2023 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [lag](https://ebible.org/Scriptures/details.php?id=lag) |
+| Teke Sud-Ouest (Teke-Tyee) | Teke-Tyee | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [tyx](https://ebible.org/Scriptures/details.php?id=tyx) |
+| דער ארטאדאקסישע יידישער ברית חדשה (Orthodox Yiddish Brit Chadasha) | Yiddish | 2022 | Artists for Israel International | **CC BY 4.0**: credit (see below) | [ydd](https://ebible.org/Scriptures/details.php?id=ydd) |
+| भगवान कर सच्चा बचन (Bhunjia) | Bhunjia | 2023 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [bhu](https://ebible.org/Scriptures/details.php?id=bhu) |
+| Hona Bible (Hwana) | Hwana | 2023 | The Seed Company in collaboration with Language Developers and Bible Translators Association | **CC BY-SA 4.0**: credit + share-alike (see below) | [hwo](https://ebible.org/Scriptures/details.php?id=hwo) |
+| Nádej pre každého, verejne dostupné | Slovak | 2023 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [slk](https://ebible.org/Scriptures/details.php?id=slk) |
+| बघल्याणी नवां विधान (Baghlayani, Mahasu Pahari) | Mahasu Pahari | 2021 | The Love Fellowship | **CC BY-SA 4.0**: credit + share-alike (see below) | [bfz](https://ebible.org/Scriptures/details.php?id=bfz) |
+| Sari | Sari | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [asj](https://ebible.org/Scriptures/details.php?id=asj) |
+| Kiŋwakti ki Nyɔ Miŋkaiŋ Mifiaŋ (Cung) | Cung | 2021 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [cug](https://ebible.org/Scriptures/details.php?id=cug) |
+| Nchane (Ncane) | Ncane | 2020 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ncr](https://ebible.org/Scriptures/details.php?id=ncr) |
+| Bekwel | Bekwel | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [bkw](https://ebible.org/Scriptures/details.php?id=bkw) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -188,6 +206,38 @@ old manuscripts; Etulo's quotations are marked << >> and < >, as the source type
 these texts are the source's own. So are the explanations of words inside some Pogolo verses (what a name or title is in
 Greek or Hebrew, as at Mark 8:30 and 16:2). The year of the Dieri New Testament is from the title page given in the front
 matter of its USFM download: "Gedruckt für die „ev. Luth. Immanuel-Synode in Australien“ von G. Unricht, Tanunda. 1897."
+
+The Loxicha Zapotec, Desiya, Tavoyan, Munda, Yansi, Bhilali, Ikizu, Rangi, Teke-Tyee, Yiddish, Bhunjia, Hwana, Slovak,
+Mahasu Pahari, Sari, Cung, Ncane and Bekwel rows were added on 2026-12-29 (wave 3 of the same push), all New Testaments.
+Each licence was read that day on the version's eBible.org copyright page and in the copr.htm inside its USFM download:
+Desiya, Munda and Yiddish state Creative Commons Attribution 4.0; the other fifteen state Creative Commons Attribution
+Share-Alike 4.0. None calls itself a draft or limits its copyright to Myanmar. Sholaga, Amo, Dombe, Safwa, Isanzu, Bu and
+Gayil were imported and are held, not shown (docs/errata/ebible.md says why). **CC BY 4.0 and CC BY-SA 4.0:** shared with
+credit (each with its copyright line as eBible.org gives it), changes stated, never gap-filled; the share-alike ones
+adapted only under the same licence; the licensors do not endorse these changes. Footnotes, cross-references, section
+headings and book introductions are left out; where a source numbers 3 John 15 and Revelation 12:18 apart, those words
+are shown with 3 John 14 and Revelation 13:1. Also left out: a typed number (Loxicha Zapotec, Mark 1:1; Mahasu Pahari,
+John 16:1); the headings of the two endings of Mark and the number "[11]" of an empty Matthew 18:11 (Tavoyan); typed
+cross-references (Bhilali, 1 Corinthians 12:2; Hwana, Luke 1:33 and Matthew 21:32) and poetry markers (Hwana,
+1 Peter 2:24-25); 357 Bible references typed in parentheses and a stray asterisk (Yiddish). Restored where the
+plain-text file loses them: the openings of 22 verses in the letters and Revelation (Tavoyan), the "[" opening John 8:1
+and the end of Revelation 17:5 (Ikizu), and the end of Revelation 4:8 (Rangi). The Slovak text is Biblica's: as a changed
+copy it does not carry Biblica's trademark in its title, and carries its notice: "The original work by Biblica, Inc. is
+available for free at www.biblica.com and open.bible." The year of the Bhunjia New Testament is from its own title page
+(2023); its copyright line gives none. The [brackets] in several of these texts are the publishers', round passages
+missing from some old manuscripts.
+
+**Repeated and overwritten verses (changed 2026-12-29).** In five of the versions above eBible's own files put one
+verse's words in another's place. Judson (Burmese): Isaiah 43 was a copy of Isaiah 44, and is now taken from getBible's
+public-domain e-text of the same translation (`https://api.getbible.net/v2/judson.json`, "Judson (1835)", from
+myanmarbible.com; kept in data/source-patches/mya-judson.json; eBible's text is the Judson version of 1840, so the same
+translation but not shown to be the same edition); Deuteronomy 2:2 and 2:3 each carried both verses and now keep their
+own. Judson's file also puts runs of verses one or two numbers off (Exodus 27-28, Leviticus 4, 10, 11, 15-18, 23, Deuteronomy 2,
+1 Kings 8, Psalm 63, Matthew 14-15, Revelation 12-18): the words are moved back under their own numbers, unchanged
+(scripts/import-ebible.ts, RENUMBER), and verses the file gives together are shown together. Dhanki: Colossians 2:21 and Jonah 1:11 held only another verse's words and are left out, showing as
+missing; Colossians 2:19's words, typed at 2:18, are shown at 2:19 in place of a rendering of 3:19, and 2:18 shows as
+missing. Holiya (Exodus 4:4, Ezekiel 26:12, 36:28, 36:29; near-duplicates of the neighbouring verse), Ekajuk (1 Kings 1:30) and Baga Sitemu (Exodus 27:4): the
+copied words are trimmed. Nothing is filled from another translation. Each is listed in docs/errata/ebible.md.
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

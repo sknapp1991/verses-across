@@ -1,0 +1,11 @@
+{
+  "$comment": "Maps ikz-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14",
+    "jhn 8:1": "jhn 7:53-8:1"
+  }
+}

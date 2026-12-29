@@ -11,6 +11,8 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   "asg-ldti", "mbu-seed", "wlo-wbt", "yom-biblica", "lth-wbt", "mfo-seed",
   // Wave 2: poetry lines inside Revelation 4:8.
   "utr-itdal",
+  // Wave 3: the first verse of an epistle after its greeting (tvn) and poetry lines in Revelation (ikz, lag).
+  "tvn-twftw", "ikz-wbt", "lag-wbt",
 ]);
 
 /**
