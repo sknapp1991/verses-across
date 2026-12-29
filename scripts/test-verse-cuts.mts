@@ -94,9 +94,13 @@ const LEAKS: Record<string, RegExp> = {
   "mya-judson": /\d/,
   "npi-samakalin": /ल्याऊन्। मित्रहरू/, // a speaker label of the Song of Songs (1:4) typed into the verse
   "tgl-ulb": /(Ikalawang|Ikatlong|Ika-apat na|Ikalimang) (aklat|libro)/i,
+  // Dhanki: cross-references in parentheses, verse numbers typed into the words, backticks
+  // Holiya: the verse number typed into Romans 16:23
+  "hoy-twftw": /\(\s*[0-9०-९]+\s*\)/,
+  "dhn-twftw": /\([^()]*\d+\s?:\s?\d+[^()]*\)|\(लेव्यव्यवस्ता 11\)|^1?2 जव|^1 पुन|`/,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
-for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin".split(" "))
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw".split(" "))
   LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];

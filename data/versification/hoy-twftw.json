@@ -1,0 +1,10 @@
+{
+  "$comment": "Maps hoy-twftw verse slots onto the canonical \"eng\" grid used by kjv. Joined verses come from the \\v N-M markers in eBible.org's USFM (the VPL file keeps only the first number); extra verses the source counts at the end of 3 John or Revelation 12 go with their KJV verse. Romans 16:23 carries 16:24 too (the source types \"(२४)\" into verse 23 and leaves 24 empty).",
+  "reference": "kjv",
+  "map": {
+    "1co 5:3": "1co 5:3-4",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "rom 16:23": "rom 16:23-24"
+  }
+}

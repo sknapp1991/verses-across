@@ -43,6 +43,15 @@ export const LANGUAGES: Language[] = [
   { code: "ml", name: "Malayalam", native: "മലയാളം", dir: "ltr" },
   { code: "or", name: "Odia", native: "ଓଡ଼ିଆ", dir: "ltr" },
   { code: "my", name: "Burmese", native: "မြန်မာ", dir: "ltr" },
+  // Languages with little or no other Bible online (docs/underserved-languages-survey.md): ISO 639-3 codes, as they have
+  // no two-letter one. A native name only where the source gives one (Ahirani's own script; Holiya calls itself Gohllaru).
+  // Dhanki, Lodhi and Vidunda have none in their sources, so `native` repeats the English name, as for Hausa and
+  // Tagalog: the language list (controls.tsx) shows a native name only when it differs from the English one.
+  { code: "ahr", name: "Ahirani", native: "अहिराणी", dir: "ltr" },
+  { code: "dhn", name: "Dhanki", native: "Dhanki", dir: "ltr" },
+  { code: "hoy", name: "Holiya", native: "Gohllaru", dir: "ltr" },
+  { code: "lbm", name: "Lodhi", native: "Lodhi", dir: "ltr" },
+  { code: "vid", name: "Vidunda", native: "Vidunda", dir: "ltr" },
   { code: "vi", name: "Vietnamese", native: "Tiếng Việt", dir: "ltr" },
   { code: "id", name: "Indonesian", native: "Bahasa Indonesia", dir: "ltr" },
   { code: "tl", name: "Tagalog", native: "Tagalog", dir: "ltr" },

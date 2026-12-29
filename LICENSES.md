@@ -74,7 +74,7 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Ilagano lya Katali, Ilagano Linyale kwa Wanhu Weng’ha (Vidunda) | Vidunda | 2018 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [vid](https://ebible.org/Scriptures/details.php?id=vid) |
 | प्रेम संदेश (Ahirani Bible) | Ahirani | 2025 | The Word for the World International and Ahirani Christi Iswari Mandli | **CC BY-SA 4.0**: credit + share-alike (see below) | [ahr](https://ebible.org/Scriptures/details.php?id=ahr) |
 | परमेश्वरन सत्य वचन (Dhanki) | Dhanki | 2025 | The Word for the World International and Dhankavi Mandli | **CC BY-SA 4.0**: credit + share-alike (see below) | [dhn](https://ebible.org/Scriptures/details.php?id=dhn) |
-| परमेश्‍वर उन वचन (Holiya) | Holiya | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [hoy](https://ebible.org/Scriptures/details.php?id=hoy) |
+| परमेश्‍वर उन वचन (Holiya) | Holiya | 2020 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [hoy](https://ebible.org/Scriptures/details.php?id=hoy) |
 | जीवन को वचन (Lodhi) | Lodhi | 2025 | The Word for the World International and Lodhi Translation Samithi | **CC BY-SA 4.0**: credit + share-alike (see below) | [lbm](https://ebible.org/Scriptures/details.php?id=lbm) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
@@ -114,8 +114,10 @@ Attribution Share-Alike 4.0. **CC BY-SA 4.0:** shared with credit (each with its
 adapted only under the same licence, never gap-filled; the licensors do not endorse these changes. Each has the whole New
 Testament and part of the Old (Vidunda 26 books, Ahirani 13, Dhanki and Holiya 11, Lodhi 10). Footnotes,
 cross-references, section headings and book introductions are left out; joined verses are shown joined. Also changed in
-the Dhanki text: about 90 cross-references typed into verses in parentheses, two verse numbers typed into the words
-(Luke 15:32, Acts 1:12) and six stray backticks (Ezekiel 15:4) are left out (listed in docs/errata/ebible.md).
+the Dhanki text: 90 cross-references typed into verses in parentheses, two verse numbers typed into the words
+(Luke 15:32, Acts 1:12) and six stray backticks (Ezekiel 15:4) are left out; so is the verse number the Holiya text
+types into Romans 16:23 ("(२४)": the source gives 16:23-24 as one verse, shown joined). All are listed in
+docs/errata/ebible.md. The Holiya copyright line is "© 2020 The Word for the World International", as on its page.
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

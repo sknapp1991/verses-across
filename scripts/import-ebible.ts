@@ -51,6 +51,15 @@ const FIXES: Record<string, [string, string, string][]> = {
   leeser: [["PSA 5:3", "1ook up", "look up"]],
   // Judson's file types a gloss on "Hallelujah" (a footnote: the word = "great is God's glory") after the psalm.
   "mya-judson": [["PSA 113:9", " ဟာလေလုယ=ဘုရားသခင် ဘုန်းကြီး ပါပေ ၏", ""]],
+  // The source types a verse number into the words at the start of two verses (eBible's USFM too: "\v 12 12 जव…").
+  "dhn-twftw": [
+    ["ACT 1:12", "12 जव", "जव"],
+    ["LUK 15:32", "1 पुन", "पुन"],
+    ["GEN 7:2", " (लेव्यव्यवस्ता 11)", ""], // the one cross-reference that names only a chapter
+    ["EZE 15:4", "``````", ""], // six stray backticks
+  ],
+  // Holiya gives Romans 16:23-24 as one verse, typing the second number into the words ("23 (२४) गयुस…") and leaving 24 empty.
+  "hoy-twftw": [["ROM 16:23", "(२४) ", ""]],
   "tgl-ulb": [
     ["2CH 3:16", " *", ""], // a stray asterisk
     // Headings of the five books of Psalms that the source types into the verse beside them.
@@ -95,6 +104,13 @@ const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]
   // Hindi IRV prints cross-references in bold italic after verses: "… सृष्टि की। (इब्रा. 1:10, इब्रा. 11:3)".
   // Only parentheses holding nothing but Devanagari book abbreviations and chapter:verse numbers go.
   "hin-irv": [
+    [
+      /\s*\(([^()]*)\)/gu,
+      (m, inner) => (/\d+\s?:\s?\d+/.test(inner) && /^[\p{Script=Devanagari}\p{M}.\s\d:,;\-–]+$/u.test(inner) ? "" : m),
+    ],
+  ],
+  // The Dhanki text types cross-references into about 90 verses the same way, in parentheses at the end ("… (इब्रा 12:24)").
+  "dhn-twftw": [
     [
       /\s*\(([^()]*)\)/gu,
       (m, inner) => (/\d+\s?:\s?\d+/.test(inner) && /^[\p{Script=Devanagari}\p{M}.\s\d:,;\-–]+$/u.test(inner) ? "" : m),

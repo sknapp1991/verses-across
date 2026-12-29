@@ -1,0 +1,9 @@
+{
+  "$comment": "Maps ahr-twftw verse slots onto the canonical \"eng\" grid used by kjv. Joined verses come from the \\v N-M markers in eBible.org's USFM (the VPL file keeps only the first number); extra verses the source counts at the end of 3 John or Revelation 12 go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "2co 1:13": "2co 1:13-14",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

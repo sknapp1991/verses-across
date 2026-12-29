@@ -1,0 +1,15 @@
+{
+  "$comment": "Maps vid-pbt verse slots onto the canonical \"eng\" grid used by kjv. Joined verses come from the \\v N-M markers in eBible.org's USFM (the VPL file keeps only the first number); extra verses the source counts at the end of 3 John or Revelation 12 go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "2ki 10:2": "2ki 10:2-3",
+    "2sa 13:37": "2sa 13:37-38",
+    "2sa 15:16": "2sa 15:16-17",
+    "2sa 4:6": "2sa 4:6-7",
+    "3jn 1:15": "3jn 1:14",
+    "gen 17:26": "gen 17:26-27",
+    "psa 105:5": "psa 105:5-6",
+    "rev 12:18": "rev 13:1",
+    "zec 6:10": "zec 6:10-11"
+  }
+}

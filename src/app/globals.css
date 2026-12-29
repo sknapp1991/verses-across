@@ -1424,10 +1424,15 @@ dialog.sheet[open] {
   line-height: calc(var(--reader-leading, 1.65) + 0.1);
   word-break: keep-all; /* Korean wraps between words, like English */
 }
-/* Devanagari (Hindi, Marathi, Nepali) and Bengali: matras sit above and below the line, so a little more leading. */
+/* Devanagari (Hindi, Marathi, Nepali; Ahirani, Dhanki, Holiya and Lodhi from India's smaller languages) and Bengali:
+   matras sit above and below the line, so a little more leading. */
 .reader-text:lang(hi),
 .reader-text:lang(mr),
-.reader-text:lang(ne) {
+.reader-text:lang(ne),
+.reader-text:lang(ahr),
+.reader-text:lang(dhn),
+.reader-text:lang(hoy),
+.reader-text:lang(lbm) {
   font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", Mangal, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.25);
@@ -2856,8 +2861,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 /* ===== end Info pages facelift ===== */
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
-   1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian and Turkish are in
-      Latin letters too, so they get the reader's letter spacing.
+   1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish and Vidunda
+      are in Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -2873,7 +2878,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(da),
 .reader-text:lang(nb),
 .reader-text:lang(hu),
-.reader-text:lang(tr) {
+.reader-text:lang(tr),
+.reader-text:lang(vid) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
@@ -2892,6 +2898,10 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(ta),
 .reader-text :lang(te),
 .reader-text :lang(ne),
+.reader-text :lang(ahr),
+.reader-text :lang(dhn),
+.reader-text :lang(hoy),
+.reader-text :lang(lbm),
 .reader-text :lang(gu),
 .reader-text :lang(kn),
 .reader-text :lang(ml),

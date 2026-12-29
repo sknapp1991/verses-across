@@ -1,0 +1,1288 @@
+rank,lang,language,ebible_texts,whole_bible_on_ebible_any_licence,texts_by_class,best_usable_class,carried_by_verses_across,best_clean_text,best_clean_scope,best_clean_verses,best_clean_licence,best_clean_is_draft,script,direction,open_source_elsewhere,ebible_ids
+1,vid,Vidunda,1,no,CLEAN 1,CLEAN,pilot 2026-12-29,vid,"NT+OT part (OT 26 bk, NT 27 bk)",22631,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),vid
+2,asg,Cishingini,1,no,CLEAN 1,CLEAN,no,asg,"portions (OT 31 bk, NT 0 bk)",19187,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),asg
+3,mbu,Mbula-Bwazza,1,no,CLEAN 1,CLEAN,no,mbu,"portions (OT 10 bk, NT 26 bk)",16540,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mbu
+4,eka,Ekajuk,1,no,CLEAN 1,CLEAN,no,eka,"portions (OT 13 bk, NT 26 bk)",15890,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),eka
+5,dhn,Dhanki,1,no,CLEAN 1,CLEAN,pilot 2026-12-29,dhn,"NT+OT part (OT 11 bk, NT 27 bk)",14540,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),dhn
+6,ahr,Ahirani,1,no,CLEAN 1,CLEAN,pilot 2026-12-29,ahr,"NT+OT part (OT 11 bk, NT 27 bk)",14539,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),ahr
+7,hoy,Holiya,1,no,CLEAN 1,CLEAN,pilot 2026-12-29,hoy,"NT+OT part (OT 11 bk, NT 27 bk)",14539,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),hoy
+8,lbm,Lodhi,1,no,CLEAN 1,CLEAN,pilot 2026-12-29,lbm,"NT+OT part (OT 10 bk, NT 27 bk)",14434,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),lbm
+9,wlo,Wolio,1,no,CLEAN 1,CLEAN,no,wlo,"portions (OT 5 bk, NT 23 bk)",12473,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),wlo
+10,bsp,Baga Sitemu,1,no,CLEAN 1,CLEAN,no,bsp,"portions (OT 7 bk, NT 8 bk)",10717,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bsp
+11,sav,Saafi-Saafi,1,no,CLEAN 1,CLEAN,no,sav,"NT+OT part (OT 3 bk, NT 27 bk)",10672,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),sav
+12,yer,Tarok,1,no,CLEAN 1,CLEAN,no,yer,"portions (OT 12 bk, NT 20 bk)",10499,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),yer
+13,yom,Kiyombi,1,no,CLEAN 1,CLEAN,no,yom,"NT+OT part (OT 1 bk, NT 27 bk)",10415,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),yom
+14,ada,Dangme,1,no,CLEAN 1,CLEAN,no,ada,"NT+OT part (OT 1 bk, NT 27 bk)",10339,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ada
+15,ena,Apal,1,no,CLEAN 1,CLEAN,no,ena,"NT+OT part (OT 2 bk, NT 27 bk)",10218,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ena
+16,lga,Lungga,1,no,CLEAN 1,CLEAN,no,lga,"NT+OT part (OT 3 bk, NT 27 bk)",9614,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),lga
+17,msc,Sankaran Maninka,1,no,CLEAN 1,CLEAN,no,msc,"portions (OT 5 bk, NT 15 bk)",8522,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),msc
+18,lth,Thur,1,no,CLEAN 1,CLEAN,no,lth,"portions (OT 2 bk, NT 18 bk)",8410,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),lth
+19,mfo,Mbe,1,no,CLEAN 1,CLEAN,no,mfo,"portions (OT 10 bk, NT 0 bk)",8106,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mfo
+20,aab,Alumu-Tesu,1,no,CLEAN 1,CLEAN,no,aab,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),aab
+21,bdv,Bodo Parja,1,no,CLEAN 1,CLEAN,no,bdv,"NT (OT 0 bk, NT 27 bk)",7959,CC BY,,Latin,ltr,n/a (CLEAN on eBible),bdv
+22,csy,"Chin, Siyin",1,no,CLEAN 1,CLEAN,no,csy,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),csy
+23,dif,Dieri,1,no,CLEAN 1,CLEAN,no,dif,"NT (OT 0 bk, NT 27 bk)",7959,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),dif
+24,dne,Ndendeule,1,no,CLEAN 1,CLEAN,no,dne,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),dne
+25,gaq,Gata',1,no,CLEAN 1,CLEAN,no,gaq,"NT (OT 0 bk, NT 27 bk)",7959,CC BY,,Latin,ltr,n/a (CLEAN on eBible),gaq
+26,goj,Gowlan,1,no,CLEAN 1,CLEAN,no,goj,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),goj
+27,hlb,Halbi,1,no,CLEAN 1,CLEAN,no,hlb,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),hlb
+28,juy,Juray,1,no,CLEAN 1,CLEAN,no,juy,"NT (OT 0 bk, NT 27 bk)",7959,CC BY,,Latin,ltr,n/a (CLEAN on eBible),juy
+29,kff,Koya,1,no,CLEAN 1,CLEAN,no,kff,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kff
+30,lyn,Luyana,1,no,CLEAN 1,CLEAN,no,lyn,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),lyn
+31,mgv,Matengo,1,no,CLEAN 1,CLEAN,no,mgv,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mgv
+32,mpa,Mpoto,1,no,CLEAN 1,CLEAN,no,mpa,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mpa
+33,mwe,Mwera,1,no,CLEAN 1,CLEAN,no,mwe,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mwe
+34,nlx,Nahali,1,no,CLEAN 1,CLEAN,no,nlx,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),nlx
+35,nww,Ndwewe,1,no,CLEAN 1,CLEAN,no,nww,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),nww
+36,poy,Pogolo,1,no,CLEAN 1,CLEAN,no,poy,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),poy
+37,sby,Soli,1,no,CLEAN 1,CLEAN,no,sby,"NT (OT 0 bk, NT 27 bk)",7959,CC BY,,Latin,ltr,n/a (CLEAN on eBible),sby
+38,thr,"Tharu, Rana",1,no,CLEAN 1,CLEAN,no,thr,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),thr
+39,utr,Etulo,1,no,CLEAN 1,CLEAN,no,utr,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),utr
+40,xnj,Ngoni,1,no,CLEAN 1,CLEAN,no,xnj,"NT (OT 0 bk, NT 27 bk)",7959,CC BY,,Latin,ltr,n/a (CLEAN on eBible),xnj
+41,yao,Chiyawo,1,no,CLEAN 1,CLEAN,no,yao,"NT (OT 0 bk, NT 27 bk)",7959,CC BY,,Latin,ltr,n/a (CLEAN on eBible),yao
+42,ztp,"Zapotec, Loxicha",1,no,CLEAN 1,CLEAN,no,ztp,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ztp
+43,dso,Desiya,1,no,CLEAN 1,CLEAN,no,dso,"NT (OT 0 bk, NT 27 bk)",7958,CC BY,,Latin,ltr,n/a (CLEAN on eBible),dso
+44,sle,Sholaga,1,no,CLEAN 1,CLEAN,no,sle,"NT (OT 0 bk, NT 27 bk)",7958,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),sle
+45,tvn,Tavoyan,1,no,CLEAN 1,CLEAN,no,tvn,"NT (OT 0 bk, NT 27 bk)",7958,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),tvn
+46,unx,Munda,1,no,CLEAN 1,CLEAN,no,unx,"NT (OT 0 bk, NT 27 bk)",7958,CC BY,,Latin,ltr,n/a (CLEAN on eBible),unx
+47,yns,Yansi,1,no,CLEAN 1,CLEAN,no,yns,"NT (OT 0 bk, NT 27 bk)",7958,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),yns
+48,bhi,Bhilali,1,no,CLEAN 1,CLEAN,no,bhi,"NT (OT 0 bk, NT 27 bk)",7957,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bhi
+49,dov,Dombe,1,no,CLEAN 1,CLEAN,no,dov,"NT (OT 0 bk, NT 27 bk)",7957,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),dov
+50,ikz,Ikizu,1,no,CLEAN 1,CLEAN,no,ikz,"NT (OT 0 bk, NT 27 bk)",7957,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ikz
+51,lag,Rangi,1,no,CLEAN 1,CLEAN,no,lag,"NT (OT 0 bk, NT 27 bk)",7957,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),lag
+52,tyx,Teke-Tyee,1,no,CLEAN 1,CLEAN,no,tyx,"NT (OT 0 bk, NT 27 bk)",7957,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),tyx
+53,ydd,"Yiddish, Eastern",1,no,CLEAN 1,CLEAN,no,ydd,"NT (OT 0 bk, NT 27 bk)",7957,CC BY,,Hebrew,rtl,n/a (CLEAN on eBible),ydd
+54,amo,Amo,1,no,CLEAN 1,CLEAN,no,amo,"NT (OT 0 bk, NT 27 bk)",7956,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),amo
+55,bhu,Bhunjia,1,no,CLEAN 1,CLEAN,no,bhu,"NT (OT 0 bk, NT 27 bk)",7956,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bhu
+56,sbk,Safwa,1,no,CLEAN 1,CLEAN,no,sbk,"NT (OT 0 bk, NT 27 bk)",7956,CC BY,,Latin,ltr,n/a (CLEAN on eBible),sbk
+57,hwo,Hwana,1,no,CLEAN 1,CLEAN,no,hwo,"NT (OT 0 bk, NT 27 bk)",7955,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),hwo
+58,isn,Isanzu,1,no,CLEAN 1,CLEAN,no,isn,"NT (OT 0 bk, NT 27 bk)",7955,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),isn
+59,slk,Slovak,1,no,CLEAN 1,CLEAN,no,slk,"NT (OT 0 bk, NT 27 bk)",7955,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),slk
+60,bfz,"Pahari, Mahasu",1,no,CLEAN 1,CLEAN,no,bfz,"NT (OT 0 bk, NT 27 bk)",7954,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),bfz
+61,jid,Bu,1,no,CLEAN 1,CLEAN,no,jid,"NT (OT 0 bk, NT 27 bk)",7954,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),jid
+62,reg,Kara,1,no,CLEAN 1,CLEAN,no,reg,"NT (OT 0 bk, NT 27 bk)",7954,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),reg
+63,gyl,Gayil,1,no,CLEAN 1,CLEAN,no,gyl,"NT (OT 0 bk, NT 27 bk)",7953,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),gyl
+64,wbi,Vwanji,1,no,CLEAN 1,CLEAN,no,wbi,"NT (OT 0 bk, NT 27 bk)",7953,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),wbi
+65,jni,Janji,1,no,CLEAN 1,CLEAN,no,jni,"NT (OT 0 bk, NT 27 bk)",7952,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),jni
+66,asj,Sari,1,no,CLEAN 1,CLEAN,no,asj,"NT (OT 0 bk, NT 27 bk)",7951,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),asj
+67,cug,Cung,1,no,CLEAN 1,CLEAN,no,cug,"NT (OT 0 bk, NT 27 bk)",7951,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),cug
+68,ncr,Ncane,1,no,CLEAN 1,CLEAN,no,ncr,"NT (OT 0 bk, NT 27 bk)",7951,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ncr
+69,bkw,Bekwel,1,no,CLEAN 1,CLEAN,no,bkw,"NT (OT 0 bk, NT 27 bk)",7950,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bkw
+70,vgr,Vaghri,1,no,CLEAN 1,CLEAN,no,vgr,"NT (OT 0 bk, NT 27 bk)",7950,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),vgr
+71,bwo,Borna,1,no,CLEAN 1,CLEAN,no,bwo,"NT (OT 0 bk, NT 27 bk)",7948,CC BY,,Latin,ltr,n/a (CLEAN on eBible),bwo
+72,ghn,Ghanongga,1,no,CLEAN 1,CLEAN,no,ghn,"NT (OT 0 bk, NT 27 bk)",7948,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ghn
+73,iyx,Yaka,1,no,CLEAN 1,CLEAN,no,iyx,"NT (OT 0 bk, NT 27 bk)",7947,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),iyx
+74,gok,Gowli,1,no,CLEAN 1,CLEAN,no,gok,"NT (OT 0 bk, NT 27 bk)",7946,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),gok
+75,zin,Zinza,1,no,CLEAN 1,CLEAN,no,zin,"NT (OT 0 bk, NT 27 bk)",7945,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),zin
+76,ndg,Ndengereko,1,no,CLEAN 1,CLEAN,no,ndg,"NT (OT 0 bk, NT 27 bk)",7944,CC BY,,Latin,ltr,n/a (CLEAN on eBible),ndg
+77,kiz,Kisi,1,no,CLEAN 1,CLEAN,no,kiz,"NT (OT 0 bk, NT 27 bk)",7943,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kiz
+78,dnv,Danu,1,no,CLEAN 1,CLEAN,no,dnv,"NT (OT 0 bk, NT 27 bk)",7941,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),dnv
+79,ldb,Duya,1,no,CLEAN 1,CLEAN,no,ldb,"NT (OT 0 bk, NT 27 bk)",7940,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ldb
+80,rki,Rakhine,1,no,CLEAN 1,CLEAN,no,rki,"NT (OT 0 bk, NT 27 bk)",7940,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),rki
+81,bhd,Bhadrawahi,1,no,CLEAN 1,CLEAN,no,bhd,"NT (OT 0 bk, NT 27 bk)",7938,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bhd
+82,klg,Tagakaulo,1,no,CLEAN 1,CLEAN,no,klg,"NT (OT 0 bk, NT 27 bk)",7937,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),klg
+83,zak,Zanaki,1,no,CLEAN 1,CLEAN,no,zak,"NT (OT 0 bk, NT 27 bk)",7937,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),zak
+84,vaa,Vaagri Booli,1,no,CLEAN 1,CLEAN,no,vaa,"NT (OT 0 bk, NT 27 bk)",7936,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),vaa
+85,nit,"Kolami, Southeastern",1,no,CLEAN 1,CLEAN,no,nit,"NT (OT 0 bk, NT 27 bk)",7934,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),nit
+86,sbs,Kuhane,1,no,CLEAN 1,CLEAN,no,sbs,"NT (OT 0 bk, NT 27 bk)",7931,CC BY,,Latin,ltr,n/a (CLEAN on eBible),sbs
+87,mni,Meitei,1,no,CLEAN 1,CLEAN,no,mni,"NT (OT 0 bk, NT 27 bk)",7929,CC BY,,Latin,ltr,n/a (CLEAN on eBible),mni
+88,dao,"Chin, Daai",1,no,CLEAN 1,CLEAN,no,dao,"NT (OT 0 bk, NT 27 bk)",7926,CC BY,,Latin,ltr,n/a (CLEAN on eBible),dao
+89,gbl,Gamit,1,no,CLEAN 1,CLEAN,no,gbl,"NT (OT 0 bk, NT 27 bk)",7923,CC BY-SA,,Gujarati,ltr,n/a (CLEAN on eBible),gbl
+90,tgj,Tagin,1,no,CLEAN 1,CLEAN,no,tgj,"NT (OT 0 bk, NT 27 bk)",7922,CC BY,,Latin,ltr,n/a (CLEAN on eBible),tgj
+91,sce,Dongxiang,1,no,CLEAN 1,CLEAN,no,sce,"NT (OT 0 bk, NT 27 bk)",7920,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),sce
+92,bgc,Haryanvi,1,no,CLEAN 1,CLEAN,no,bgc,"NT (OT 0 bk, NT 27 bk)",7918,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),bgc
+93,alw,Alaba-K'abeena,1,no,CLEAN 1,CLEAN,no,alw,"NT (OT 0 bk, NT 27 bk)",7917,CC BY-SA,,Ethiopic,ltr,n/a (CLEAN on eBible),alw
+94,tvt,"Naga, Tutsa",1,no,CLEAN 1,CLEAN,no,tvt,"NT (OT 0 bk, NT 27 bk)",7916,CC BY,,Latin,ltr,n/a (CLEAN on eBible),tvt
+95,sch,Sakachep,1,no,CLEAN 1,CLEAN,no,sch,"NT (OT 0 bk, NT 27 bk)",7912,CC BY,,Latin,ltr,n/a (CLEAN on eBible),sch
+96,bgg,Bugun,1,no,CLEAN 1,CLEAN,no,bgg,"NT (OT 0 bk, NT 27 bk)",7911,CC BY,,Latin,ltr,n/a (CLEAN on eBible),bgg
+97,zga,Kinga,1,no,CLEAN 1,CLEAN,no,zgam,"portions (OT 0 bk, NT 26 bk)",7908,CC BY,,Latin,ltr,n/a (CLEAN on eBible),zgam
+98,bht,Bhattiyali,1,no,CLEAN 1,CLEAN,no,bht,"NT (OT 0 bk, NT 27 bk)",7888,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bht
+99,peg,Pengo,1,no,CLEAN 1,CLEAN,no,peg,"portions (OT 0 bk, NT 25 bk)",7829,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),peg
+100,bsj,Bangwinji,1,no,CLEAN 1,CLEAN,no,bsj,"portions (OT 0 bk, NT 26 bk)",7825,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bsj
+101,nob,Norwegian,1,no,CLEAN 1,CLEAN,yes,noblb,"NT (OT 0 bk, NT 27 bk)",7748,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),noblb
+102,taw,Tai,1,no,CLEAN 1,CLEAN,no,taw,"NT (OT 0 bk, NT 27 bk)",7734,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),taw
+103,fin,Finnish,1,no,CLEAN 1,CLEAN,yes,fin,"NT (OT 0 bk, NT 27 bk)",7638,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),fin
+104,cha,Chamorro,1,no,CLEAN 1,CLEAN,no,cha,"portions (OT 1 bk, NT 5 bk)",7245,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),cha
+105,yaf,Yaka,1,no,CLEAN 1,CLEAN,no,yaf,"portions (OT 0 bk, NT 22 bk)",7106,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),yaf
+106,nkn,Nkangala,1,no,CLEAN 1,CLEAN,no,nkn,"portions (OT 0 bk, NT 17 bk)",6794,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),nkn
+107,plj,Polci,1,no,CLEAN 1,CLEAN,no,plj,"portions (OT 0 bk, NT 13 bk)",6194,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),plj
+108,mfm,Marghi South,1,no,CLEAN 1,CLEAN,no,mfm,"portions (OT 0 bk, NT 24 bk)",5840,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mfm
+109,gyz,Geji,1,no,CLEAN 1,CLEAN,no,gyz,"portions (OT 0 bk, NT 11 bk)",5742,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),gyz
+110,pwr,Powari,1,no,CLEAN 1,CLEAN,no,pwr,"portions (OT 0 bk, NT 7 bk)",5656,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),pwr
+111,gel,ut-Ma'in,1,no,CLEAN 1,CLEAN,no,gel,"portions (OT 3 bk, NT 9 bk)",5255,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),gel
+112,tbx,Kapin,1,no,CLEAN 1,CLEAN,no,tbx,"portions (OT 0 bk, NT 6 bk)",5185,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),tbx
+113,tap,Taabwa,1,no,CLEAN 1,CLEAN,no,tap,"portions (OT 12 bk, NT 0 bk)",5061,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),tap
+114,gqa,Ga'anda,1,no,CLEAN 1,CLEAN,no,gqa,"portions (OT 0 bk, NT 11 bk)",4192,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),gqa
+115,glw,Glavda,1,no,CLEAN 1,CLEAN,no,glwl,"portions (OT 0 bk, NT 8 bk)",3997,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),glwl
+116,mgj,Abureni,1,no,CLEAN 1,CLEAN,no,mgj,"portions (OT 0 bk, NT 13 bk)",3892,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mgj
+117,cdz,Koda,1,no,CLEAN 1,CLEAN,no,cdz,"portions (OT 0 bk, NT 10 bk)",3799,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),cdz
+118,sur,Mwaghavul,1,no,CLEAN 1,CLEAN,no,sur,"portions (OT 0 bk, NT 18 bk)",3796,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),sur
+119,wbq,Waddar,1,no,CLEAN 1,CLEAN,no,wbq,"portions (OT 0 bk, NT 10 bk)",3793,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),wbq
+120,bou,Bondei,1,no,CLEAN 1,CLEAN,no,bou,"portions (OT 0 bk, NT 4 bk)",3779,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bou
+121,bre,Breton,1,no,CLEAN 1,CLEAN,no,breBRG,"portions (OT 0 bk, NT 4 bk)",3779,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),breBRG
+122,idc,Ajiya,1,no,CLEAN 1,CLEAN,no,idc,"portions (OT 0 bk, NT 4 bk)",3778,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),idc
+123,stw,Satawalese,1,no,CLEAN 1,CLEAN,no,stw,"portions (OT 0 bk, NT 4 bk)",3770,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),stw
+124,rei,Reli,1,no,CLEAN 1,CLEAN,no,rei,"portions (OT 0 bk, NT 19 bk)",3535,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),rei
+125,nce,Yale,1,no,CLEAN 1,CLEAN,no,nce,"portions (OT 1 bk, NT 6 bk)",3513,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),nce
+126,six,Somau Karia,1,no,CLEAN 1,CLEAN,no,six,"portions (OT 0 bk, NT 12 bk)",2932,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),six
+127,ymp,Yamap,1,no,CLEAN 1,CLEAN,no,ymp,"portions (OT 0 bk, NT 3 bk)",2856,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ymp
+128,jum,Jumjum,1,no,CLEAN 1,CLEAN,no,jum,"portions (OT 1 bk, NT 1 bk)",2601,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),jum
+129,puu,Yipunu,1,no,CLEAN 1,CLEAN,no,puu,"portions (OT 0 bk, NT 3 bk)",2263,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),puu
+130,xsn,Sanga,1,no,CLEAN 1,CLEAN,no,xsn,"portions (OT 0 bk, NT 2 bk)",2222,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),xsn
+131,rup,Armãneashti/Arumanisht,1,no,CLEAN 1,CLEAN,no,rup,"portions (OT 0 bk, NT 10 bk)",2174,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),rup
+132,hav,Havu,1,no,CLEAN 1,CLEAN,no,hav,"portions (OT 0 bk, NT 2 bk)",2155,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),hav
+133,bvw,Boga,1,no,CLEAN 1,CLEAN,no,bvw,"portions (OT 0 bk, NT 3 bk)",2122,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bvw
+134,tcn,Tichurong,1,no,CLEAN 1,CLEAN,no,tcn,"portions (OT 0 bk, NT 2 bk)",1886,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),tcn
+135,wro,Worrorra,1,no,CLEAN 1,CLEAN,no,wro,"portions (OT 0 bk, NT 2 bk)",1829,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),wro
+136,zbu,Bu (Bauchi State),1,no,CLEAN 1,CLEAN,no,zbu,"portions (OT 0 bk, NT 3 bk)",1793,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),zbu
+137,wja,Waja,1,no,CLEAN 1,CLEAN,no,wja,"portions (OT 0 bk, NT 11 bk)",1764,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),wja
+138,gdf,Guduf-Gava,1,no,CLEAN 1,CLEAN,no,gdf,"portions (OT 0 bk, NT 2 bk)",1749,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),gdf
+139,bwc,Bwile,1,no,CLEAN 1,CLEAN,no,bwc,"portions (OT 0 bk, NT 3 bk)",1226,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bwc
+140,omb,"Ambae, East",1,no,CLEAN 1,CLEAN,no,omb,"portions (OT 15 bk, NT 0 bk)",1226,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),omb
+141,hru,Hruso,1,no,CLEAN 1,CLEAN,no,hru,"portions (OT 0 bk, NT 2 bk)",1176,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),hru
+142,mzq,Mori Atas,1,no,CLEAN 1,CLEAN,no,mzq,"portions (OT 0 bk, NT 1 bk)",1152,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mzq
+143,aqk,Aninka,1,no,CLEAN 1,CLEAN,no,aqk,"portions (OT 0 bk, NT 1 bk)",1151,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),aqk
+144,arp,Arapaho,1,no,CLEAN 1,CLEAN,no,arp,"portions (OT 0 bk, NT 1 bk)",1151,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),arp
+145,khj,Kuturmi,1,no,CLEAN 1,CLEAN,no,khj,"portions (OT 0 bk, NT 1 bk)",1151,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),khj
+146,pdo,Padoe,1,no,CLEAN 1,CLEAN,no,pdo,"portions (OT 0 bk, NT 1 bk)",1150,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),pdo
+147,awk,Awabakal,1,no,CLEAN 1,CLEAN,no,awk,"portions (OT 0 bk, NT 1 bk)",1136,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),awk
+148,abc,"Ayta, Ambala",1,no,CLEAN 1,CLEAN,no,abc,"portions (OT 0 bk, NT 6 bk)",1084,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),abc
+149,bla,Blackfoot,1,no,CLEAN 1,CLEAN,no,bla,"portions (OT 0 bk, NT 1 bk)",1071,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),bla
+150,bpx,"Bareli, Palya",1,no,CLEAN 1,CLEAN,no,bpx,"portions (OT 0 bk, NT 1 bk)",1071,CC BY,,Latin,ltr,n/a (CLEAN on eBible),bpx
+151,buj,Basa-Gurmana,1,no,CLEAN 1,CLEAN,no,buj,"portions (OT 0 bk, NT 1 bk)",1071,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),buj
+152,njd,Ndonde Hamba,1,no,CLEAN 1,CLEAN,no,njd,"portions (OT 0 bk, NT 1 bk)",1071,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),njd
+153,kqa,Mum,1,no,CLEAN 1,CLEAN,no,kqa,"portions (OT 0 bk, NT 1 bk)",1046,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kqa
+154,dji,Djinang,1,no,CLEAN 1,CLEAN,no,dji,"portions (OT 1 bk, NT 2 bk)",911,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),dji
+155,krh,Kurama,1,no,CLEAN 1,CLEAN,no,krh,"portions (OT 0 bk, NT 7 bk)",710,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),krh
+156,mey,Hassaniyya,1,no,CLEAN 1,CLEAN,no,mey,"portions (OT 1 bk, NT 0 bk)",693,CC BY-SA,,Latin,rtl,n/a (CLEAN on eBible),mey
+157,cfm,Falam,1,no,CLEAN 1,CLEAN,no,cfm,"portions (OT 0 bk, NT 1 bk)",680,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),cfm
+158,pll,"Palaung, Shwe",1,no,CLEAN 1,CLEAN,no,pll,"portions (OT 0 bk, NT 1 bk)",680,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),pll
+159,bea,Beaver,1,no,CLEAN 1,CLEAN,no,bea,"portions (OT 0 bk, NT 1 bk)",678,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),bea
+160,pub,Purum,1,no,CLEAN 1,CLEAN,no,pub,"portions (OT 0 bk, NT 1 bk)",672,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),pub
+161,anh,Nend,1,no,CLEAN 1,CLEAN,no,anh,"portions (OT 0 bk, NT 1 bk)",635,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),anh
+162,nay,Narrinyeri,1,no,CLEAN 1,CLEAN,no,nay,"portions (OT 2 bk, NT 2 bk)",390,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),nay
+163,pga,"Arabic, Sudanese Creole",1,no,CLEAN 1,CLEAN,no,pga,"portions (OT 0 bk, NT 5 bk)",375,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),pga
+164,thd,Thayore,1,no,CLEAN 1,CLEAN,no,thd,"portions (OT 1 bk, NT 3 bk)",170,CC BY,yes,Latin,ltr,n/a (CLEAN on eBible),thd
+165,yij,Yindjibarndi,1,no,CLEAN 1,CLEAN,no,yij,"portions (OT 0 bk, NT 1 bk)",16,CC BY,,Latin,ltr,n/a (CLEAN on eBible),yij
+166,afr,Afrikaans,1,no,CLEAN 1,CLEAN,no,afr,"portions (OT 0 bk, NT 1 bk)",13,CC BY-SA,yes,Latin,ltr,n/a (CLEAN on eBible),afr
+167,kky,Guugu Yimidhirr,1,no,CLEAN 1,CLEAN,no,kky,"portions (OT 0 bk, NT 1 bk)",9,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),kky
+168,aai,Miniafia,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) aai (licence per repo, not checked)",aai
+169,aak,Ankave,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aak
+170,aau,Abau,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) aau (licence per repo, not checked)",aau
+171,aaz,Amarasi,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) aaz (licence per repo, not checked)",aaz
+172,abp,"Ayta, Abellen",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) abp (licence per repo, not checked)",abp
+173,abx,Inabaknon,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),abx
+174,aby,Aneme Wake,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aby
+175,aca,Achagua,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),aca
+176,acd,Gikyode,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),acd
+177,acf,Saint Lucian Creole French,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),acfNT
+178,acu,Achuar-shiwiar,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),acuNT
+179,adj,Adioukrou,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),adj
+180,adt,Adnyamathanha,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),adt
+181,adz,Adzera,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),adz
+182,aer,"Arrernte, Eastern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aer
+183,aey,Amele,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) aey-x-haya, aey-x-huar, aey-x-jagalaha (licence per repo, not checked)",aey
+184,agd,Agarabi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) agd-x-agarabibus, agd-x-kona, agd-x-namel (licence per repo, not checked)",agd
+185,agg,Angor,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),agg
+186,agm,Angaataha,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),agm
+187,agn,Agutaynen,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),agn
+188,agr,Aguaruna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),agr
+189,agt,"Agta, Central Cagayan",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),agt
+190,agu,Aguacateco,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aguBl
+191,aia,Arosi,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aia
+192,aii,Assyrian Neo-Aramaic,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Syriac,rtl,no (eBible + Door43 checked),aii
+193,ake,Akawaio,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),akeNT
+194,akh,Angal Heneng,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),akh
+195,akp,Siwu,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),akp
+196,alh,Alawa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),alh
+197,alp,Alune,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),alpNT
+198,alq,Algonquin,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),alqALGNT
+199,aly,Alyawarr,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aly
+200,ame,Yanesha',1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ameNT
+201,amf,Hamer-Banna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),amf
+202,amk,Ambai,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),amk
+203,amm,Ama,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),amm
+204,amp,Alamblak,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),amp
+205,amr,Amarakaeri,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),amrNT
+206,amu,"Amuzgo, Guerrero",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),amuNT
+207,amx,Anmatyerre,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),amx
+208,anv,Denya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),anvNT
+209,any,Agni Sanvi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) any-x-agnibona (licence per repo, not checked)",any
+210,aoi,Anindilyakwa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aoi
+211,aom,Omie,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aom
+212,aon,Arapesh,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aon
+213,apb,Sa'a,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) apb-x-ulawa (licence per repo, not checked)",apb
+214,apn,Apinayé,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),apnNT
+215,app,Apma,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),app
+216,apr,Arop-Lokep,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),apr
+217,apu,Apurinã,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),apuNT
+218,apw,"Apache, Western",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),apwNT
+219,apz,Safeyoka,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),apz
+220,are,"Arrarnta, Western",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),are
+221,arl,Arabela,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),arlNT
+222,arn,Mapudungun,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),arnNT
+223,arq,"Arabic, Algerian Spoken",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Arabic,rtl,"draft only: Door43 unreleased repo(s) arq (licence per repo, not checked)",arq
+224,aso,Dano,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aso
+225,ata,Pele-Ata,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ata
+226,atb,Zaiwa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),atbNT
+227,atd,"Manobo, Ata",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),atdNT
+228,atg,Ivbie North-Okpela-Arhe,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) atg (licence per repo, not checked)",atgNT
+229,att,"Atta, Pamplona",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),att
+230,auc,Waorani,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aucNT
+231,aui,Anuki,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aui
+232,auu,Auye,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),auu
+233,auy,Awiyaana,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),auy
+234,avt,Au,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),avt
+235,avu,Avokaya,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),avu
+236,awb,Awa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),awb
+237,awx,Awara,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),awx
+238,ayz,Mai Brat,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ayz
+239,azg,"Amuzgo, San Pedro Amuzgos",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),azgNT
+240,azz,"Nahuatl, Highland Puebla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),azzNT
+241,bao,Waimaha,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),baoNT
+242,bbb,Barai,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bbb
+243,bbd,Bau,1,no,CLEAN 1,CLEAN,no,bbd,"portions (OT 0 bk, NT 0 bk)",,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bbd
+244,bcf,Bamu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bcf
+245,bch,Bariai,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bch
+246,bco,Kaluli,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bco
+247,bcw,Bana,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bcw
+248,bdd,Bunama,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bdd
+249,bdh,Baka,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bdh
+250,bds,Burunge,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bds
+251,bef,Benabena,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bef
+252,beu,Blagar,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),beu
+253,bex,Jur Mödö,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bex
+254,bfd,Bafut,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bfd
+255,bgs,Tagabawa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bgs
+256,bgt,Bughotu,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bgt
+257,bhg,Binandere,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bhg
+258,bhl,Bimin,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bhl
+259,bib,Bissa,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bib
+260,biv,"Birifor, Southern",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),biv
+261,bjk,Barok,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bjk
+262,bjp,Fanamaket,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bjp
+263,bjr,Binumarien,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bjr
+264,bjv,Bedjond,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) bjv (licence per repo, not checked)",bjvNT
+265,bjz,Baruga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bjz
+266,bkd,Binukid,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bkd
+267,bki,Baki,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bki
+268,bkq,Bakairí,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bkqNT
+269,bkx,Baikeno,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bkx
+270,blr,Blang,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),blr
+271,blt,Thai Den,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) blt (licence per repo, not checked)",blt
+272,blw,Balangao,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),blw
+273,blx,"Ayta, Mag-Indi",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) blx (licence per repo, not checked)",blx
+274,blz,Balantak,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),blzNT
+275,bmh,Kein,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bmh
+276,bmk,Ghayavi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bmk
+277,bmo,Bambalang,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bmo
+278,bmr,Muinane,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bmrNT
+279,bmu,Somba-Siawari or Burum-Mindik,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bmu
+280,bno,Bantoanon,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bno
+281,bnp,Bola,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bnp
+282,boa,Bora,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) boa (licence per repo, not checked)",boaNT
+283,bon,Bine,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bon
+284,bor,Borôro,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bor
+285,bov,Tuwuli,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bov
+286,box,Buamu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) box (licence per repo, not checked)",boxNT
+287,bpr,"Blaan, Koronadal",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bpr
+288,bps,"Blaan, Sarangani",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bps
+289,bqj,Bandial,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bqj
+290,bqp,Busa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bqp
+291,brb,Brao,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),brb
+292,bsc,Oniyan,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) bsc (licence per repo, not checked)",bsc
+293,bsn,Barasana-Eduria,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bsnNT
+294,bss,Akoose,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bssNT
+295,bus,Bokobaru,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bus
+296,bvd,Baeggu,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bvd
+297,bvr,Burarra,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bvr
+298,bwd,Bwaidoka,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bwd
+299,bwu,Buli (Ghana),1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bwu
+300,byx,Qaqet,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),byx
+301,bzd,Bribri,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bzdNTpo
+302,bzh,Buang,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bzh
+303,bzi,Bisu,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Thai,ltr,no (eBible + Door43 checked),bzi
+304,bzj,Belize Kriol English,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bzj
+305,caa,Chorti,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),caa
+306,cab,Garifuna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cabNT
+307,caf,"Carrier, Southern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cafNT
+308,cam,Cemuhî,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),cam
+309,cao,Chácobo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),caoNT
+310,cap,Chipaya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),capNT
+311,car,Carib,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),car
+312,cav,Cavineña,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cavNT
+313,cax,Chiquitano,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),caxNT
+314,cbc,Carapana,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cbcNT
+315,cbi,Chachi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cbiNTpo
+316,cbk,Chavacano,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cbk
+317,cbr,Cashibo-Cacataibo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cbrNT
+318,cbs,Kashinawa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cbsNT
+319,cbt,Chayahuita,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cbtNTpo
+320,cbu,Candoshi-Shapra,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cbuNT
+321,cbv,Cacua,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cbv
+322,cco,"Chinantec, Comaltepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ccoNT
+323,cgc,Kagayanen,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cgc
+324,chd,"Chontal, Highland Oaxaca",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),chdNT
+325,chf,"Chontal, Tabasco",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),chfNT
+326,chq,"Chinantec, Quiotepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),chqNT
+327,chz,"Chinantec, Ozumacín",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),chzNTps
+328,cje,Chru,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),cje
+329,cjo,Ashéninka Pajonal,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cjoNT
+330,cjv,Chuave,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cjv
+331,cko,Anufo,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),cko
+332,cle,"Chinantec, Lealao",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cleNT
+333,clu,Caluyanun,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),clu
+334,cme,Cerma,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cmeNT
+335,cni,Asháninka,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cniNT
+336,cnl,"Chinantec, Lalana",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cnlNT
+337,cnt,"Chinantec, Tepetotutla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cntNT
+338,coe,Koreguaje,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),coe
+339,cof,Colorado,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cofNT
+340,cok,"Cora, Santa Teresa",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),cok
+341,con,Cofán,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),conNTpo
+342,cot,Caquinte,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cotNT
+343,cou,Wamey,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),cou
+344,cpa,"Chinantec, Palantla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cpaNT
+345,cpb,"Ashéninka, Ucayali-yurúa",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cpbNT
+346,cpc,Ajyíninka Apurucayali,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cpcNT
+347,cpu,"Ashéninka, Pichis",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cpuNT
+348,cpy,"Ashéninka, South Ucayali",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cpy
+349,crj,Īnū Ayimūn,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),crj
+350,crl,"Cree, Northern East",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Canadian,ltr,no (eBible + Door43 checked),crl
+351,crn,"Cora, El Nayar",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),crnNT
+352,crx,Carrier,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),crxNTpo
+353,cso,"Chinantec, Sochiapam",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),csoNT
+354,cta,"Chatino, Tataltepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ctaNT
+355,ctp,"Chatino, Western Highland",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ctpNT
+356,cub,Cubeo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cubNT
+357,cuc,"Chinantec, Usila",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cucNT
+358,cui,Cuiba,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cui
+359,cul,Kulina,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),cul
+360,cut,"Cuicatec, Teutila",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cutNT
+361,cux,"Cuicatec, Tepeuxila",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cuxNT
+362,cwe,Kwere,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cwe
+363,cya,"Chatino, Nopala",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cya
+364,daa,Dangaléat,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),daaNT
+365,dad,Marik,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dad
+366,daf,Dan,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),daf
+367,dah,Gwahatike,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dah
+368,ded,Dedua,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ded
+369,des,Desano,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),des
+370,dgc,"Agta, Casiguran Dumagat",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dgc
+371,dgr,Dogrib,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dgrDOGNT
+372,dgz,Daga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dgz
+373,dik,"Dinka, Southwestern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dikNT
+374,div,Dhivehi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Thaana,rtl,no (eBible + Door43 checked),div
+375,djj,Djeebbana,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),djj
+376,djk,Eastern Maroon Creole,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),djkNT
+377,djr,Djambarrpuyngu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),djr
+378,dnj,Dan,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),dnj
+379,dob,Dobu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) dob (licence per repo, not checked)",dob
+380,dud,Hun-Saare,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),dud
+381,due,"Agta, Umiray Dumaget",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),due
+382,duo,"Agta, Dupaninan",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),duo
+383,dww,Dawawa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dww
+384,dwy,Dhuwaya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dwy
+385,ebk,"Bontok, Eastern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ebk
+386,eko,Kote,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),eko
+387,emi,Mussau-Emira,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),emi
+388,emp,"Emberá, Northern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),empNTpo
+389,enq,Enga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),enq2
+390,eri,Ogea,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),eri
+391,ese,Ese Ejja,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),eseNT
+392,esg,Aheri Gondi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),esg
+393,esk,Northwest Alaska Eskimo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),eskNT
+394,etr,Edolo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),etr
+395,faa,Fasu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),faa
+396,fad,Wagi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),fad
+397,fag,Finongan,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),fag
+398,fai,Faiwol,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),fai
+399,far,Fataleka,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) far (licence per repo, not checked)",far
+400,ffm,"Fulfulde, Maasina",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ffm
+401,for,Fore,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),for
+402,frd,Fordata,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) frd (licence per repo, not checked)",frd
+403,fue,"Fulfulde, Borgu",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),fue
+404,fuf,Pular,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),fuf
+405,fuv,Fulfulde Caka Nigeria,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Arabic,rtl,no (eBible + Door43 checked),fuv
+406,gah,Alekano or Gahuku,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gah
+407,gai,Borei,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gai
+408,gam,Kandawo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gam
+409,gaw,Nobonob,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gaw
+410,gde,Gude,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),gde
+411,gdg,Ga'dang,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),gdg
+412,gdn,Umanakaina,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gdn
+413,gdr,Wipi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gdr
+414,geb,Kire,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),geb
+415,gge,Guragone,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gge
+416,ghs,Guhu-Samane,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ghs
+417,gia,Kitja,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gia
+418,glk,Gilaki,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,rtl,"draft only: Door43 unreleased repo(s) glk (licence per repo, not checked)",glk
+419,gng,Ngangam,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gngNT
+420,gnn,Gumatj,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gnn
+421,gnw,"Guaraní, Western Bolivian",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gnwNT
+422,gqr,Gor,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),gqr
+423,guc,Wayuu,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),guc
+424,gue,Gurinji,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gue
+425,guf,Gupapuyngu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),guf
+426,guh,Guahibo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),guh
+427,gui,"Guaraní, Eastern Bolivian",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),guiNT
+428,gul,Sea Island Creole English,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gulNT
+429,gum,Guambiano,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gum
+430,guo,Guayabero,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),guoNT
+431,gvc,Guanano,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gvc
+432,gvf,Golin,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gvf
+433,gvn,Kuku-Yalanji,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gvn
+434,gvr,"Gurung, Western",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),gvr
+435,gvs,Gumawana,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gvs
+436,gwi,Gwich'in,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gwiNT
+437,gwr,Gwere,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),gwr
+438,gym,Ngäbere,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gymNT
+439,gyr,Guarayu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gyrNT
+440,heg,Helong,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hegNTpo
+441,hix,Hixkaryána,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hixNT
+442,hla,Halia,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hla
+443,hns,"Hindustani, Caribbean",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hnsNT
+444,hop,Hopi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hopNT
+445,hot,Malei-Hote,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hot
+446,hrw,Warwar Feni,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hrw
+447,hto,"Huitoto, Minica",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hto
+448,hub,Huambisa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hubNT
+449,huu,"Huitoto, Murui",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),huuNT
+450,huv,"Huave, San Mateo Del Mar",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),huvNT
+451,hvn,Hawu,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hvn
+452,ian,Iatmul,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ian
+453,ibd,Iwaidja,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ibd
+454,ibl,Ibaloi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ibl
+455,ifu,"Ifugao, Mayoyao",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ifu
+456,ify,Antipolo Ifugao,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ify
+457,ign,Ignaciano,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ignNT
+458,ikk,Ika,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ikkNT
+459,ikw,Ikwere,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ikwNT
+460,imo,Imbo Ungu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),imo
+461,inb,Inga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),inb
+462,iou,Tuma-Irumu,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),iou
+463,ipi,Ipili,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ipi
+464,isd,Isnag,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),isd
+465,ivb,Ibatan,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ivb
+466,ivv,Ivatan,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ivv
+467,iws,"Iwam, Sepik",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),iws
+468,jaa,Jamamadí,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),jaa
+469,jac,Jakalteko,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),jacNT
+470,jae,Yabem,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),jae
+471,jao,Yanyuwa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),jao
+472,jay,Yan-nhangu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),jay
+473,jib,Jibu,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),jib
+474,jic,Tol,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),jicNT
+475,jiv,Shuar,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),jivNT
+476,jvn,"Javanese, Caribbean",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),jvnNT
+477,kaq,Capanahua,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kaqNT
+478,kbc,Kadiwéu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kbcNT
+479,kbh,Camsá,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kbh
+480,kbm,Iwal,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kbm
+481,kbo,Keliko,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kbo
+482,kby,"Kanuri, Manga",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kby
+483,kca,Khanty,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kca
+484,kde,Makonde,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kde
+485,kdh,Tem,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kdh
+486,kek,Q'eqchi',1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kekNT
+487,ken,Kenyang,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kenNT
+488,kew,West Kewa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kew
+489,key,Kupia,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),key
+490,kfw,"Naga, Kharam",1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kfw
+491,kgf,Kube,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kgf
+492,kgk,Kaiwá,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kgkNT
+493,kgp,Kaingang,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kgpNT
+494,khs,Kasua,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),khs
+495,khz,Keapara,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),khz
+496,kiw,"Kiwai, Northeast",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kiw
+497,kje,Kisar,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kjeNT
+498,kjl,"Kham, Western Parbate",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kjl
+499,kjn,Kunjen,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kjn
+500,kjs,East Kewa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kjs
+501,kkc,Odoodee,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kkc
+502,kkj,Kako,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kkj
+503,kkl,"Yale, Kosarek",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kkl
+504,kld,Gamilaraay,1,no,CLEAN 1,CLEAN,no,kld,"portions (OT 0 bk, NT 0 bk)",,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),kld
+505,klt,Nukna,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),klt
+506,klv,Maskelynes,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),klv
+507,kma,Konni,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kma
+508,kmg,Kate,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kmg
+509,kmk,"Kalinga, Limos",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kmk
+510,kmo,Kwoma,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kmo
+511,kms,Kamasau,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kms
+512,kne,Kankanaey,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kne
+513,knf,Mankanya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),knf
+514,knj,Akateko,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),knjNT
+515,kog,Kogi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kog
+516,kpf,Komba,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kpf
+517,kpj,Karajá,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kpjNT
+518,kpr,Korafe,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kpr
+519,kpw,Kobon,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kpw
+520,kpx,"Koiali, Mountain",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kpx
+521,kqc,Doromu-Koki,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kqc
+522,kqf,Kakabai,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kqf
+523,kql,Kyenele,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kql
+524,kqp,Kimré,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kqp
+525,kqw,Kandas,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kqw
+526,krj,Kinaray-a,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),krj
+527,krx,Karon,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),krx
+528,ksc,"Kalinga, Southern",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ksc
+529,ksj,Uare,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ksj
+530,ksp,Kabba,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ksp
+531,ksr,Borong,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ksr
+532,ktj,Plapo Krumen,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ktj
+533,ktm,Kurti,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ktm
+534,kto,Kuot,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kto
+535,kue,Kuman,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kue
+536,kup,Kunimaipa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kup
+537,kux,Kukatja,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kux
+538,kvg,Kuni-Boazi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kvg
+539,kvn,"Kuna, Border",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kvnNT
+540,kwd,Kwaio,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kwd
+541,kwf,Kwara'ae,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kwf
+542,kwi,Awa-Cuaiquer,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kwi
+543,kwj,Kwanga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kwj
+544,kwo,Kwomtari,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kwo
+545,kxf,Manumanaw,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kxf
+546,kxw,Konai,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kxw
+547,kyb,Butbut Kalinga,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kyb
+548,kyc,Kyaka Enga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kyc
+549,kyf,Kouya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kyf
+550,kyg,Keyagana,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kyg
+551,kyq,Kenga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kyq
+552,kyz,Kayabí,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kyzNT
+553,kze,Kosena,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kze
+554,lac,Lacandon,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lacNT
+555,lbb,Label,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lbb
+556,lbj,Ladakhi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),lbj
+557,lbk,"Bontok, Central",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lbk
+558,lbv,Lavatbura-Lamusong,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),lbv
+559,lcm,Tungag,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lcm
+560,leu,Kara,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),leu
+561,lex,Luang,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lex
+562,lgl,Wala,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lgl
+563,lhi,Lahu Si,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),lhi
+564,lid,Nyindrou,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lid
+565,lik,Lika,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),lik
+566,lip,Sekpele,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),lip
+567,llg,Lole,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),llg
+568,llu,Lau,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),llu
+569,lmd,Lumun,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),lmd
+570,lng,Larrakia,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lrg
+571,log,Logo,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),log
+572,loq,Lobala,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) loq (licence per repo, not checked)",loq
+573,lro,Laro,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) lro (licence per repo, not checked)",lro
+574,luc,Aringa,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),luc
+575,lwo,Luwo,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),lwo
+576,lww,Lewo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lww
+577,maa,"Mazatec, San Jerónimo Tecóatl",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),maaNT
+578,mai,Maithili,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mai
+579,maj,"Mazatec, Jalapa de Díaz",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),majNT
+580,maq,"Mazatec, Chiquihuitlán",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),maqNT
+581,mau,"Mazatec, Huautla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mauNT
+582,mav,Sateré-Mawé,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mavNT
+583,maz,"Mazahua, Central",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mazNT
+584,mbb,"Manobo, Western Bukidnon",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mbbOT
+585,mbc,Macushi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mbcNT
+586,mbh,Mangseng,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mbh
+587,mbi,"Manobo, Ilianen",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mbi
+588,mbj,Nadeb,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mbjNT
+589,mbl,Maxakalí,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mblNT
+590,mbs,"Manobo, Sarangani",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mbs
+591,mbt,"Manobo, Matigsalug",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mbtNT
+592,mca,Maka,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mca
+593,mcb,Machiguenga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mcbNT
+594,mcd,Sharanahua,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mcdNT
+595,mcf,Matsés,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mcfNT
+596,mco,"Mixe, Coatlán",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mcoNT
+597,mcp,Makaa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mcp
+598,mcq,Ese or Managalasi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mcq
+599,mcr,Menya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mcr
+600,mcu,Cameroon Mambila,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mcu
+601,mdm,Mayogo,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mdm
+602,med,Melpa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),med
+603,mee,Mengen,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mee
+604,mek,Mekeo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mek
+605,meq,Merey,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),meq
+606,met,Mato,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),met
+607,mfh,Matal,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mfh
+608,mfi,Wandala,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mfi
+609,mfy,Mayo,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mfy
+610,mgc,Morokodo,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mgc
+611,mge,Mango,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mge
+612,mgq,Malila,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) mgq (licence per repo, not checked)",mgq
+613,mgw,Matumbi,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mgw
+614,mhl,Mauwake,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mhl
+615,mib,"Mixtec, Atatláhuca",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mibNT
+616,mic,Mi'kmaq,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),micMIQNT
+617,mie,"Mixtec, Ocotepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mieNT
+618,mif,Mofu-Gudur,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mif
+619,mig,"Mixtec, San Miguel el Grande",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),migNT
+620,mih,"Mixtec, Chayuco",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mihNT
+621,mil,"Mixtec, Peñoles",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) mil (licence per repo, not checked)",milNT
+622,mim,"Mixtec, Alacatlatzala",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mim
+623,mio,"Mixtec, Pinotepa Nacional",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mioNT
+624,mir,"Mixe, Isthmus",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mirNT
+625,mit,"Mixtec, Southern Puebla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mitNT
+626,miy,Ayutla Mixtec,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),miy
+627,miz,"Mixtec, Coatzospan",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mizNT
+628,mjc,"Mixtec, San Juan Colorado",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mjcNT
+629,mkj,Mokilese,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mkj
+630,mkl,Mokole,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mkl
+631,mkn,Kupang Malay,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mkn
+632,mks,"Mixtec, Silacayoapan",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mksNT
+633,mle,Manambu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mle
+634,mlh,Mape,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mlh
+635,mlp,Bargam,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mlp
+636,mmn,Mamanwa,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mmn
+637,mmo,"Buang, Mangga",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mmo
+638,mmx,Madak,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mmx
+639,mna,Mbula,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mna
+640,mnh,Mono,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mnh
+641,mnv,Rennell-Bellona,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mnv
+642,moa,Mwan,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),moa
+643,mop,"Maya, Mopán",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mopNT
+644,mox,Molima,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mox
+645,moz,Mukulu,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),moz
+646,mph,Mawng,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mph
+647,mpj,Martu Wangka,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mpj
+648,mpm,"Mixtec, Yosondúa",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mpmNT
+649,mpp,Migabac,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mpp
+650,mpt,Mian,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mpt
+651,mpx,Misima-Paneati,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mpx
+652,mqb,Mbuko,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mqbNT
+653,mqj,Mamasa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mqjNT
+654,mrr,Maria,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mrr
+655,msb,Masbatenyo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),msb
+656,msk,Mansaka,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),msk
+657,msm,"Manobo, Agusan",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),msmNT
+658,mta,"Manobo, Cotabato",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mta
+659,mti,Maiwa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mti
+660,mto,"Mixe, Totontepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mtoNT
+661,muh,Mündü,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),muh
+662,mur,Murle,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mur
+663,mux,Bo-Ung,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mux
+664,muy,Muyang,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),muy
+665,mva,Manam,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mva
+666,mvn,Minaveha,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mvn
+667,mwc,Are,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mwc
+668,mwf,Murrinh-Patha,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mwf2018
+669,mwp,Kala Lagaw Ya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mwp
+670,mxb,"Mixtec, Tezoatlán",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mxbNT
+671,mxm,Meramera,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mxm
+672,mxp,"Mixe, Tlahuitoltepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mxpNT
+673,mxq,"Mixe, Juquila",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mxqNT
+674,mxt,"Mixtec, Jamiltepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mxtNT
+675,mxv,Metlatónoc Mixtec,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mxv
+676,myk,"Sénoufo, Mamara",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),myk
+677,myu,Mundurukú,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),myu
+678,myw,Muyuw,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) myw-x-lougwau (licence per repo, not checked)",myw
+679,myy,Macuna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),myy
+680,mza,"Mixtec, Santa María Zacatepec",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mza
+681,mzz,Maiadomu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mzz
+682,nab,"Nambikuára, Southern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nabNT
+683,naf,Nabak,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),naf
+684,nak,Nakanai,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nak
+685,nal,Nalik,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nal
+686,nas,Naasioi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nas
+687,naw,Nawuri,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),naw
+688,nbq,Nggem,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nbq
+689,nca,Iyo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nca
+690,ncf,Notsi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ncf
+691,ncj,"Nahuatl, Northern Puebla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ncjNT
+692,nck,Nakara,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nck
+693,ncl,"Nahuatl, Michoacán",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nclNT
+694,ncq,Northern Katang,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Lao,ltr,no (eBible + Door43 checked),ncq
+695,ncu,Chumburung,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ncuNT
+696,ndh,Ndali,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) ndh (licence per repo, not checked)",ndh
+697,ndj,Ndamba,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ndj
+698,ndv,Ndut,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ndv
+699,ndz,Ndogo,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ndz
+700,nfa,Dhao,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nfa
+701,ngp,Nguu,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ngp
+702,ngu,"Nahuatl, Guerrero",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nguNT
+703,nhg,"Nahuatl, Tetelcingo",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nhgNT
+704,nhi,"Nahuatl, Zacatlán-Ahuacatlán-Tepetzintla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nhiNT
+705,nho,Takuu,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nho
+706,nhr,Naro,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nhr
+707,nhu,Noone,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nhuNT
+708,nhx,"Nahuatl, Isthmus-Mecayapan",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nhx
+709,nhy,"Nahuatl, Northern Oaxaca",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nhyNT
+710,nif,Nek,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nif
+711,nii,Nii,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nii
+712,nin,Ninzo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ninNT
+713,niy,Ngiti,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),niy
+714,nko,Nkonya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nkoNT
+715,nkr,Nukuoro,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nkr
+716,nlg,Gela,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) nlg (licence per repo, not checked)",nlg
+717,nmw,Nimoa,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nmws
+718,nmx,Nama,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nmx
+719,nna,Nyangumarta,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nna
+720,nnq,Ngindo,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nnq
+721,nnw,"Nuni, Southern",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nnw
+722,nod,"Thai, Northern",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Thai,ltr,no (eBible + Door43 checked),nod
+723,nop,Numanggang,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nop
+724,not,Nomatsiguenga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),notNT
+725,nou,Ewage-Notu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nou
+726,npl,"Nahuatl, Southeastern Puebla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nplNT
+727,nrz,Lala,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nrz
+728,nsn,Nehan,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nsn
+729,nss,Nali,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nss
+730,nsu,Nahuatl,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nsu
+731,ntj,Ngaanyatjarra,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ntj
+732,ntp,"Tepehuan, Northern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ntpNT
+733,ntr,Delo,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ntr
+734,ntu,Natügu,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ntu
+735,nuj,Lunyole,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nuj
+736,num,Niuafo'ou,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),num
+737,nuq,Nukumanu,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nuq
+738,nuy,Nunggubuyu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nuy
+739,nvm,Namiae,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nvm
+740,nwb,Nyabwa,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nwb
+741,nwi,Southwest Tanna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nwi
+742,nxl,"Nuaulu, South",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nxl
+743,nyf,Giryama,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nyf
+744,nys,Noongar,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nys
+745,nyu,Nyungwe,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nyu
+746,nyy,Nyakyusa-Ngonde,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),nyy
+747,obo,"Manobo, Obo",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),oboNT
+748,ong,Olo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ong
+749,ons,Ono,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ons
+750,ood,Tohono O'odham,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),oodNT
+751,opm,Oksapmin,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),opm
+752,ote,"Otomi, Mezquital",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),oteNT
+753,otm,"Otomi, Eastern Highland",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),otmNT
+754,otn,"Otomi, Tenango",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),otnNT
+755,otq,"Otomi, Querétaro",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),otqNT
+756,ots,"Otomi, Estado de México",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),otsNT
+757,pab,Parecís,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pabNT
+758,pac,Pacoh (Cado),1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) pac (licence per repo, not checked)",pac
+759,pad,Paumarí,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),padNT
+760,pah,Tenharim,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pahNT
+761,pao,"Paiute, Northern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),paoNT
+762,pbb,Páez,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),pbb
+763,pib,Yine,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pibNT
+764,pio,Piapoco,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pioNT
+765,pir,Piratapuyo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pirNT
+766,piu,Pintupi-Luritja,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),piu2006
+767,pjt,Pitjantjatjara,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pjt
+768,pls,"Popoloca, San Marcos Tlalcoyalco",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),plsNT
+769,plu,Palikúr,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) plu (licence per repo, not checked)",plu
+770,plw,Brooke's Point Palawano,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),plw
+771,pma,Paama,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pma
+772,poe,"Popoloca, San Juan Atzingo",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),poeNT
+773,poh,Poqomchi',1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pohNT
+774,poi,"Popoluca, Highland",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) poi (licence per repo, not checked)",poiNT
+775,ppo,Folopa,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ppo
+776,pps,"Popoloca, San Luís Temalacayuca",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),pps
+777,prf,Paranan,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),prfNT
+778,pri,Paicî,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),priNT
+779,prq,Ashéninka Perené,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),prq
+780,ptp,Patep,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ptp
+781,ptu,Bambam,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ptu
+782,pwg,Gapapaiwa,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),pwg
+783,quf,"Quechua, Lambayeque",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qufNT
+784,quh,"Quechua, South Bolivian",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),quhNT
+785,qul,"Quechua, North Bolivian",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qulNT
+786,qup,"Quechua, Southern Pastaza",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qupNT
+787,qva,"Quechua, Ambo-Pasco",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),qva
+788,qvc,"Quechua, Cajamarca",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qvcNT
+789,qve,"Quechua, Eastern Apurímac",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qveNT
+790,qvh,"Quechua, Huamalíes-Dos de Mayo Huánuco",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qvhNT
+791,qvm,"Quechua, Margos-Yarowilca-Lauricocha",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qvmNT
+792,qvn,"Quechua, North Junín",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qvnNT
+793,qvo,"Quechua, Napo",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),qvo
+794,qvs,"Quechua, San Martín",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qvsNT
+795,qvw,"Quechua, Huaylla Wanca",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qvwNT
+796,qvz,"Quichua, Northern Pastaza",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qvzNT
+797,qwh,"Quechua, Huaylas Ancash",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qwhNT
+798,qxh,"Quechua, Panao Huánuco",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qxhNT
+799,qxl,Salasakaguna,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),qxl
+800,qxn,"Quechua, Northern Conchucos Ancash",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qxnNT
+801,qxo,"Quechua, Southern Conchucos Ancash",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qxoNT
+802,rai,Ramoaaina,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),rai
+803,ram,Canela,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ram
+804,rgu,Rikou,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),rgu
+805,rkb,Rikbaktsa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),rkbNT
+806,rmb,Rembarunga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),rmb
+807,rol,Romblomanon,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),rol
+808,roo,Rotokas,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),roo
+809,rro,Waima,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),rro
+810,rub,Gungu,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),rub
+811,ruf,Luguru,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ruf
+812,sab,Buglere,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sabNT
+813,sbe,Saliba,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sbe
+814,sbl,Botolan Sambal,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),sbl
+815,seh,Sena,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),seh
+816,ses,Songhai de Gao,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ses
+817,sey,Secoya,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),seyNT
+818,sgb,"Ayta, Mag-antsi",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sgb
+819,sgz,Sursurunga,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sgz
+820,shj,Shatt,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) shj (licence per repo, not checked)",shj
+821,shp,Shipibo-Conibo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),shpNTpo
+822,sig,Sisaala-Paasaal,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),sig
+823,sil,"Sisaala, Tumulung",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),sil
+824,sim,Mende,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sim
+825,sja,Epena,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sjaNT
+826,sll,Salt-Yui,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sll
+827,slm,"Sama, Pangutaran",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),slm
+828,slu,Selaru,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),slu
+829,smk,Bolinao,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),smkNT
+830,sml,Central Sama,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),sml
+831,snc,Sinaugoro,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),snc
+832,snf,Noon,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),snf
+833,snn,Siona,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),snnNT
+834,snw,Selee,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),snw
+835,snx,Sam,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),snx
+836,sny,Saniyo-Hiyewe,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sny
+837,soq,Kanasi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),soq
+838,sor,Somrai,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) sor (licence per repo, not checked)",sor
+839,soy,Miyobe,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),soy
+840,spl,Selepet,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),spl
+841,spm,Akukem,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),spm
+842,spp,"Sénoufo, Supyire",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),spp
+843,sps,Saposa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sps
+844,spy,Sabaot,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),spyNT
+845,sri,Siriano,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sri
+846,srm,Saramaccan,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),srmNT
+847,srn,Sranan,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),srnNT
+848,srq,Sirionó,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),srqNT
+849,ssd,Siroi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ssd
+850,ssg,Seimat,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ssg
+851,ssx,Sembeleke,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ssx
+852,stb,"Subanen, Northern",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),stb
+853,stp,"Tepehuan, Southeastern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),stpNT
+854,sua,Sulka,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sua
+855,suc,"Subanon, Western",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),suc
+856,sue,Suena,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sue
+857,swp,Suau,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) swp-x-sinaki (licence per repo, not checked)",swp
+858,sxb,Suba,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sxbNT
+859,syb,Central Subanen,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),syb
+860,tac,"Tarahumara, Western",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tacNT
+861,taj,"Tamang, Eastern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),taj
+862,taq,Tamasheq,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) taq (licence per repo, not checked)",taq
+863,tav,Tatuyo,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tav
+864,tbc,Takia,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tbc
+865,tbf,Mandara,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tbf
+866,tbk,"Tagbanwa, Calamian",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),tbk
+867,tbl,Tboli,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tblNT
+868,tbo,Tawala,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tbo
+869,tca,Ticuna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tcaNT
+870,tcs,Torres Strait Creole,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tcs
+871,tdt,Tetun Dili,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tdt
+872,ted,Tepo Krumen,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ted
+873,tee,"Tepehua, Huehuetla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),teeNT
+874,ter,Terêna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),terNT
+875,tet,Tetun,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tet
+876,tew,Tewa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tew
+877,tfr,Teribe,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tfrNTpo
+878,tgo,Sudest,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tgo
+879,tgp,Tangoa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tgp
+880,thv,"Tamahaq, Tahaggart",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),thv
+881,tif,Tifal,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tif
+882,tim,Timbe,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tim
+883,tiy,Tiruray,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tiy
+884,tke,Takwane,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tke
+885,tkr,Tsakhur,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tkr
+886,tku,"Totonac, Upper Necaxa",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tkuNT
+887,tlf,Telefol,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tlf
+888,tlj,Talinga-Bwisi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) tlj (licence per repo, not checked)",tlj
+889,tmd,Haruai,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tmd
+890,tna,Tacana,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tnaNT
+891,tnc,Tanimuca-Retuarã,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tnc
+892,tnk,Nafe,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tnk
+893,tnn,North Tanna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tnn
+894,tnp,Whitesands,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tnp
+895,toc,"Totonac, Coyutla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tocNT
+896,tof,Gizrra,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tof
+897,toj,Tojolabal,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tojNT
+898,too,"Totonac, Xicotepec De Juárez",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tooNT
+899,top,"Totonac, Papantla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) top (licence per repo, not checked)",topNT
+900,tos,"Totonac, Highland",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tosNT
+901,tpa,Taupota,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tpa
+902,tpp,"Tepehua, Pisaflores",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),tpp
+903,tpt,"Tepehua, Tlachichilco",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tptNT
+904,tpu,តំពួន,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Khmer,ltr,no (eBible + Door43 checked),tpu
+905,tpx,Me'phaa Xma'íín (Teocuitlapa),1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),tpx
+906,tpz,Tinputz,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tpz
+907,trc,"Triqui, Copala",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),trcNT
+908,trq,San Martín Itunyoso Triqui,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),trq
+909,tsg,Tausug,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),tsg
+910,ttc,Tektiteko,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ttcNT
+911,tue,Tuyuca,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tue
+912,tuf,"Tunebo, Central",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tuf
+913,tuo,Tucano,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tuoNT
+914,tvk,"Ambrym, Southeast",1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tvk
+915,txq,Tii,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),txq
+916,txu,Kayapó,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),txuNT
+917,ubr,Ubir,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ubr
+918,udi,Udi,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),udi
+919,udu,Uduk,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),udu
+920,uli,Ulithian,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),uli
+921,upv,Uripiv-Wala-Rano-Atchin,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),upv
+922,ura,Urarina,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),uraNT
+923,urb,Kaapor,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),urbNT
+924,uro,Ura,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),uro
+925,urt,Urat,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),urt
+926,urw,Sop,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),urw
+927,ury,Orya,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ury
+928,usa,Usarufa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) usa (licence per repo, not checked)",usa
+929,usp,Uspanteko,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),uspNT
+930,uth,u̱t-Hun,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),uth
+931,uvh,Uri,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),uvh
+932,uvl,Lote,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),uvl
+933,var,Huarijio,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),var
+934,viv,Iduna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),viv
+935,vmy,"Mazateco, Ayautla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),vmyNT
+936,waj,Waffa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),waj
+937,wal,Wolaytta,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wal
+938,wap,Wapishana,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wapNT
+939,wat,Kaninuwa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wat
+940,wbp,Warlpiri,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wbp
+941,wer,Weri,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wer
+942,wib,"Toussian, Southern",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),wib
+943,wim,Wik-Mungkan,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wim
+944,wiu,Wiru,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wiu
+945,wiv,Vitu,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wiv
+946,wlg,Kunbarlang,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wlg
+947,wmt,Walmajarri,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wmt
+948,wmw,Mwani,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) wmw (licence per repo, not checked)",wmw
+949,wnc,Wantoat,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wnc
+950,wnu,Usan,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wnu
+951,wob,Wè Northern,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),wob
+952,wos,Hanga Hundi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wos
+953,wrk,Garrwa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wrk
+954,wrs,Waris,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wrs
+955,wsk,Waskia,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wsk
+956,wuv,Wuvalu-Aua,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wuv
+957,xav,Xavánte,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xavNT
+958,xed,Hdi,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xed
+959,xla,Kamula,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xla
+960,xnn,"Kankanay, Northern",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xnn
+961,xon,Konkomba,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xon
+962,xrb,Eastern Karaboro,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),xrb
+963,xsb,Sambal,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),xsb
+964,xsi,Sio,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xsi
+965,xsm,Kasem,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),xsm
+966,xsr,Sherpa,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) xsr-x-shyarpa (licence per repo, not checked)",xsr
+967,xtc,Katcha-Kadugli-Miri,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) xtc (licence per repo, not checked)",xtc
+968,xtd,"Mixtec, Diuxi-tilantongo",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xtdNT
+969,xtm,"Mixtec, Magdalena Peñasco",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xtmNTpp
+970,xtn,"Mixtec, Northern Tlaxiaco",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),xtn
+971,xuo,Kuo,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),xuo
+972,yaa,Yaminahua,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yaaNT
+973,yad,Yagua,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yadNT
+974,yam,Yamba,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),yam
+975,yaq,Yaqui,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yaqNT
+976,yby,Yaweyuha,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yby
+977,ycn,Yucuna,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ycn
+978,yka,Yakan,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yka
+979,yle,Yele,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yle
+980,yml,Iamalele,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yml
+981,yon,Yongkom,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yon
+982,yrb,Yareba,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yrb
+983,yre,Yaouré,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yreNT
+984,yuj,Karkar-Yuri,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yuj
+985,yut,Yopno,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yut
+986,yuw,Yau,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yuw
+987,yva,Yawa,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yvaNT
+988,zaa,"Zapotec, Sierra de Juárez",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zaaNT
+989,zab,"Zapotec, San Juan Guelavía",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zabNT
+990,zac,"Zapotec, Ocotlán",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zacNT
+991,zad,"Zapotec, Cajonos",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zadNT
+992,zae,"Zapotec, Yareni",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),zae
+993,zai,"Zapotec, Isthmus",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) zai (licence per repo, not checked)",zaiNT
+994,zam,"Zapotec, Miahuatlán",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zamNT
+995,zao,"Zapotec, Ozolotepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zaoNT
+996,zar,"Zapotec, Rincón",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zarNT
+997,zas,"Zapotec, Santo Domingo Albarradas",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zasNT
+998,zat,"Zapotec, Tabaa",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zatNTps
+999,zav,"Zapotec, Yatzachi",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zavNT
+1000,zaw,"Zapotec, Mitla",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zawNT
+1001,zca,"Zapotec, Coatecas Altas",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zcaNT
+1002,zia,Zia,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zia
+1003,ziw,Zigua,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ziw
+1004,zos,"Zoque, Francisco León",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zosNT
+1005,zpc,"Zapotec, Choapan",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpcNT
+1006,zpg,Guevea De Humboldt Zapotec,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpg
+1007,zpl,"Zapotec, Lachixío",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zplNT
+1008,zpm,"Zapotec, Mixtepec",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpmNT
+1009,zpo,"Zapotec, Amatlán",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpoNT
+1010,zpq,"Zapotec, Zoogocho",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpqNT
+1011,zpt,"Zapotec, San Vicente Coatlán",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpt
+1012,zpu,"Zapotec, Yalálag",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpuNT
+1013,zpv,"Zapotec, Chichicapan",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpvNT
+1014,zpz,"Zapotec, Texmelucan",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zpzNTpp
+1015,zsr,"Zapotec, Southern Rincon",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zsrNT
+1016,ztq,"Zapotec, Quioquitani-Quierí",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ztqNT
+1017,zty,"Zapotec, Yatee",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ztyNTps
+1018,zyp,"Chin, Zyphe",1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zypNT
+1019,shr,Shi,1,yes,CLEAN 1,CLEAN,no,shr,"Bible (OT 39 bk, NT 27 bk)",31343,CC BY,,Latin,ltr,n/a (CLEAN on eBible),shr
+1020,lin,Lingála,1,yes,CLEAN 1,CLEAN,no,lin,"Bible (OT 39 bk, NT 27 bk)",31169,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),lin
+1021,dan,Danish,1,yes,CLEAN 1,CLEAN,yes,dan1931,"Bible (OT 39 bk, NT 27 bk)",31168,Public Domain (NT only),,Latin,ltr,n/a (CLEAN on eBible),dan1931
+1022,yal,Yalunka,1,yes,CLEAN 1,CLEAN,no,yal,"Bible (OT 39 bk, NT 27 bk)",31168,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),yal
+1023,mkw,Kituba,1,yes,CLEAN 1,CLEAN,no,mkw,"Bible (OT 39 bk, NT 27 bk)",31165,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mkw
+1024,cth,"Chin, Thaiphum",1,yes,CLEAN 1,CLEAN,no,cth,"Bible (OT 39 bk, NT 27 bk)",31104,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),cth
+1025,lug,Luganda,1,yes,CLEAN 1,CLEAN,no,lug,"Bible (OT 39 bk, NT 27 bk)",31104,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),lug
+1026,nya,Chichewa,1,yes,CLEAN 1,CLEAN,no,nya,"Bible (OT 39 bk, NT 27 bk)",31104,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),nya
+1027,ckb,Central Kurdish,1,yes,CLEAN 1,CLEAN,no,ckb,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Arabic,rtl,n/a (CLEAN on eBible),ckb
+1028,hne,Chhattisgarhi,1,yes,CLEAN 1,CLEAN,no,hne,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),hne
+1029,ibo,Igbo,1,yes,CLEAN 1,CLEAN,no,ibo,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ibo
+1030,luo,Dholuo,1,yes,CLEAN 1,CLEAN,no,luo,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),luo
+1031,nde,Ndebele,1,yes,CLEAN 1,CLEAN,no,nde,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),nde
+1032,sna,chiShona,1,yes,CLEAN 1,CLEAN,no,sna,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),sna
+1033,epo,Esperanto,1,yes,CLEAN 1,CLEAN,no,epo,"Bible (OT 39 bk, NT 27 bk)",31102,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),epo
+1034,haw,Hawaiian,1,yes,CLEAN 1,CLEAN,no,haw1868,"Bible (OT 39 bk, NT 27 bk)",31102,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),haw1868
+1035,ton,Tongan,1,yes,CLEAN 1,CLEAN,no,ton,"Bible (OT 39 bk, NT 27 bk)",31102,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),ton
+1036,kik,Gikuyu,1,yes,CLEAN 1,CLEAN,no,kik,"Bible (OT 39 bk, NT 27 bk)",31101,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kik
+1037,ach,Acholi,1,yes,CLEAN 1,CLEAN,no,ach,"Bible (OT 39 bk, NT 27 bk)",31093,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),ach
+1038,kbq,Kamano,1,yes,CLEAN 1,CLEAN,no,kbq,"Bible (OT 39 bk, NT 27 bk)",31092,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kbq
+1039,yor,Yorùbá,1,yes,CLEAN 1,CLEAN,yes,yor,"Bible (OT 39 bk, NT 27 bk)",31087,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),yor
+1040,tdx,"Malagasy, Tandroy-Mahafaly",1,yes,CLEAN 1,CLEAN,no,tdx,"Bible (OT 39 bk, NT 27 bk)",31081,CC BY-SA,yes,Latin,ltr,n/a (CLEAN on eBible),tdx
+1041,cek,"Chin, Eastern Khumi",1,yes,CLEAN 1,CLEAN,no,cekak,"Bible (OT 39 bk, NT 27 bk)",31075,Public Domain (outside Myanmar),,Latin,ltr,n/a (CLEAN on eBible),cekak
+1042,gax,gujii,1,yes,CLEAN 1,CLEAN,no,gax,"Bible (OT 39 bk, NT 27 bk)",31068,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),gax
+1043,kor,Korean,1,yes,CLEAN 1,CLEAN,no,kor,"Bible (OT 39 bk, NT 27 bk)",30991,Public Domain,,Hangul,ltr,n/a (CLEAN on eBible),kor
+1044,kos,Kosraean,1,yes,CLEAN 1,CLEAN,no,kos,"Bible (OT 39 bk, NT 27 bk)",30946,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),kos
+1045,hil,Ilonggo,1,yes,CLEAN 1,CLEAN,no,hil,"Bible (OT 39 bk, NT 27 bk)",30334,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),hil
+1046,beo,Beami,1,yes,CLEAN 1,CLEAN,no,beo,"Bible (OT 39 bk, NT 27 bk)",30059,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),beo
+1047,apy,Apalaí,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),apyNT
+1048,azb,"Azerbaijani, South",1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),azb
+1049,bba,Baatonum,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bba
+1050,bim,Bimoba,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bim
+1051,bqc,Boko,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bqcsim
+1052,bru,Eastern Bru,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bru
+1053,cac,Chuj,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cac
+1054,chk,Chuukese,1,yes,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),chk
+1055,dig,Chidigo,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),dig
+1056,dop,Lukpa,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dop
+1057,dyi,Djimini Senoufo,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),dyi
+1058,dyu,Julakan,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),dyu
+1059,flr,Fuliiru,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) flr (licence per repo, not checked)",flr
+1060,gri,Ghari,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),gri
+1061,gub,Guajajára,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gubBl
+1062,gun,"Guaraní, Mbyá",1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gun
+1063,guz,Ekegusii,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),guz
+1064,hmo,"Motu, Hiri",1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hmo
+1065,hui,Huli,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),hui
+1066,hwc,Hawai'i Pidgin,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),hwc
+1067,ifa,"Ifugao, Amganad",1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ifa
+1068,ifb,Batad Ifugao,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ifb
+1069,ifk,"Ifugao, Tuwali",1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),ifk
+1070,iqw,Ikwo,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),iqw
+1071,izz,Izii,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),izz
+1072,kij,Kilivila,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kij
+1073,kpg,Kapingamarangi,1,yes,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kpg
+1074,ksd,Kauana,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ksd
+1075,lcp,"Lawa, Western",1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Thai,ltr,no (eBible + Door43 checked),lcp
+1076,meu,Motu,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),meu
+1077,mps,Dadibi,1,yes,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mps
+1078,nch,"Nahuatl, Huasteca Central",1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nchBl
+1079,new,Newar,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Devanagari,ltr,no (eBible + Door43 checked),new
+1080,nhw,"Nahuatl,  Huasteca Occidental",1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nhwBl
+1081,pcm,Nigerian Pidgin,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),pcm
+1082,pdc,Pennsilfaanisch Deitsch,1,yes,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),pdc
+1083,qub,"Quechua, Huallaga Huánuco",1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),qub
+1084,rug,Roviana,1,yes,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),rug
+1085,som,Somali,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),som
+1086,suz,Sunwar,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Devanagari,ltr,no (eBible + Door43 checked),suzBl
+1087,tbz,Ditammari,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tbzsim
+1088,tod,Toma,1,yes,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tod
+1089,yap,Yapese,1,yes,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yap
+1090,zul,Zulu,1,yes,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zul
+1091,hbo,Hebrew,2,no,CLEAN 2,CLEAN,yes,hbo,"OT (OT 39 bk, NT 0 bk)",23213,Public Domain,,Latin,rtl,n/a (CLEAN on eBible),hbo hboWLC
+1092,zaj,Zaramo,2,no,CLEAN 2,CLEAN,no,zajp,"NT+OT part (OT 2 bk, NT 27 bk)",10700,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),zaj zajp
+1093,isl,Icelandic,2,no,CLEAN 2,CLEAN,no,isl,"NT+OT part (OT 1 bk, NT 27 bk)",9906,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),isl isl316
+1094,row,Dela-Oenale,1,no,CLEAN 1,CLEAN,no,row,"NT+OT part (OT 1 bk, NT 27 bk)",9084,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),row
+1095,kdc,Kutu,2,no,CLEAN 1; ND (BY-ND) 1,CLEAN,no,kdc2014,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kdc kdc2014
+1096,rhg,Rohingya,2,no,CLEAN 2,CLEAN,no,rhgc,"NT (OT 0 bk, NT 27 bk)",7958,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),rhg rhgc
+1097,ekk,"Estonian, Standard",2,no,CLEAN 2,CLEAN,no,ekk,"NT (OT 0 bk, NT 27 bk)",7957,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ekk ekkpkp
+1098,hun,Magyar,1,no,CLEAN 1,CLEAN,yes,hun,"NT (OT 0 bk, NT 27 bk)",7957,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),hun
+1099,mgh,Makhuwa-Meetto,2,no,CLEAN 1; ND (BY-ND) 1,CLEAN,no,mgh2016,"NT (OT 0 bk, NT 27 bk)",7957,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mgh mgh2016
+1100,rmn,"Romani, Balkan",2,no,CLEAN 1; ND (BY-NC-ND) 1,CLEAN,no,rmna,"NT (OT 0 bk, NT 27 bk)",7956,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),rmn rmna
+1101,gux,Gourmanchéma,2,no,CLEAN 2,CLEAN,no,gux,"NT (OT 0 bk, NT 27 bk)",7955,CC BY,,Latin,ltr,n/a (CLEAN on eBible),gux guxg
+1102,bsw,Baiso,2,no,CLEAN 2,CLEAN,no,bswe,"NT (OT 0 bk, NT 27 bk)",7950,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),bswe bswl
+1103,mfx,Melo,2,no,CLEAN 2,CLEAN,no,mfxe,"NT (OT 0 bk, NT 27 bk)",7938,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),mfxe mfxl
+1104,oyd,Oyda,2,no,CLEAN 2,CLEAN,no,oyde,"NT (OT 0 bk, NT 27 bk)",7931,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),oyde oydl
+1105,jnj,Yemsa,2,no,CLEAN 2,CLEAN,no,jnje,"NT (OT 0 bk, NT 27 bk)",7924,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),jnje jnjl
+1106,kfc,Konda-Dora,2,no,CLEAN 1; NOLIC 1,CLEAN,no,kfcp,"portions (OT 0 bk, NT 26 bk)",7897,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kfc kfcp
+1107,kxv,Kuvi,2,no,CLEAN 1; NOLIC 1,CLEAN,no,kxv,"portions (OT 0 bk, NT 26 bk)",7870,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kus kxv
+1108,ulk,Meriam,2,no,CLEAN 1; ND (BY-NC-ND) 1,CLEAN,no,ulk1902,"portions (OT 0 bk, NT 4 bk)",3779,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),ulk ulk1902
+1109,tsw,Tsishingini,2,no,CLEAN 1; ND (BY-NC-ND) 1,CLEAN,no,tsw,"portions (OT 6 bk, NT 0 bk)",1929,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),tsw tswNT
+1110,kdl,Tsikimba,2,no,CLEAN 1; ND (BY-NC-ND) 1,CLEAN,no,kdl,"portions (OT 5 bk, NT 0 bk)",1149,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),kdl kdlNT
+1111,abt,Ambulas,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),abt-maprik abt-wosera
+1112,aeb,العهد الجديد بالدارجة التونسية 2022,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Arabic,rtl,"draft only: Door43 unreleased repo(s) aeb (licence per repo, not checked)",aeb aeu
+1113,amh,Amharic,1,no,NC 1,NC,no,,,,,,Ethiopic,ltr,"yes: Door43 Door43-Catalog/am_ulb (66 books, CC BY-SA 4.0)",amh
+1114,amn,Amanab,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),amn-amanab amn-n
+1115,aoj,Mufian,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),aoj aoj-filifita
+1116,ape,Bukiyip,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),apeB apec
+1117,bbr,Girawa,2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bbr bbr2013
+1118,bcc,"Balochi, Southern",2,no,NOLIC 2,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),bcc bccl
+1119,big,Biangai,2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),big big2013
+1120,bjn,Banjar,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"yes: Door43 bahtraku/PB-Banjar-Edisi-Percobaan (27 books, CC BY-SA 4.0)",bjn
+1121,boj,Anjam,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),boj boj2014
+1122,buk,Bukawa,2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),buk buk2013
+1123,bxh,Buhutu,2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),bxh bxh24
+1124,byr,Baruya,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),byr byr-w
+1125,cmo,Central Mnong,2,no,NOLIC 2,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),cmo cmok
+1126,dwu,Dhuwal,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dwu dwuliv
+1127,fuh,"Fulfulde, Western Niger",2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),fuh fuhbkf
+1128,hus,Huastec,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),husNT1971 husNT2005
+1129,ino,Inoke-Yate,2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ino ino2013
+1130,ixl,Ixil,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ixlCNT ixlNNT
+1131,kmh,Kalam,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kmh kmh-m
+1132,kmu,Kanite,2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kmu knb
+1133,knv,Tabo,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),knv-aramia knv-fly_river
+1134,kqe,Kalagan,2,no,NOLIC 2,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),kqe kqew
+1135,kud,'Auhelawa,2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),kud kud2014
+1136,kyu,"Kayah, Western",2,no,NOLIC 2,no licence / all rights reserved,no,,,,,,Kayah,ltr,no (eBible + Door43 checked),kyu kyuk
+1137,lif,Limbu,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),lifNT lifNT2
+1138,mam,Mam,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),mamC mamNT
+1139,mbd,Dibabawon Manobo,2,no,NOLIC 2,no licence / all rights reserved,no,,,,,,Latin,ltr,no (eBible + Door43 checked),did mbd
+1140,noa,Woun Meu,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),noaE noaH
+1141,okv,Orokaiva,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),okv okvh
+1142,rwo,Rawa,2,no,ND (BY-ND) 2,ND (BY-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) rwo-x-karo (licence per repo, not checked)",rwo-karo rwo-rawa
+1143,set,Sentani,1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"yes: Door43 bahtraku/PB-Sentani-Tengah-Nolobhu-Edisi-Percobaan (27 books, CC BY-SA 4.0)",set
+1144,snp,Siane,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),snp snp-lambau
+1145,tbg,Tairora,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) tbg-x-abuhaina (licence per repo, not checked)",tbg tbg-a
+1146,tgk,Tajik,1,no,ND (BY-NC-ND) 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,"yes: Door43 Door43-Catalog/tg_ult (1 books, CC BY-SA 4.0)",tgk
+1147,tiw,Tiwi,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tiw tiwm
+1148,tte,Bwanabwana,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tte tteo
+1149,ttq,"Tamajaq, Tawallammat",2,no,NOLIC 2,no licence / all rights reserved,no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) ttq, ttq-x-ttwestniger (licence per repo, not checked)",ttq ttqt
+1150,tuc,Mutu,2,no,ND (BY-NC-ND) 1; ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tuc-o tuc-t
+1151,tzj,Tz'utujil,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),tzjE tzjNT
+1152,uri,Urim,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),uri urim
+1153,wed,Wedau,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),wed wed-topura
+1154,xbi,Kombio,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),xbi-w xbi-y
+1155,yss,Yessan-Mayo,2,no,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),yss-yamano yss-yawu
+1156,zlm,Malay,1,no,ND (BY-ND) 1,ND (BY-ND),no,,,,,,Latin,ltr,"yes: Door43 bahtraku/PB-Akit-Edisi-Percobaan (27 books, CC BY-SA 4.0)",zlmKSZI
+1157,zpi,"Zapotec, Santa María Quiegolani",2,no,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),zapNT zpi
+1158,lat,Latin,2,yes,CLEAN 2,CLEAN,yes,latVUC,"Bible (OT 39 bk, NT 27 bk)",31434,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),latbse latVUC
+1159,ewe,eʋegbe,1,yes,CLEAN 1,CLEAN,no,ewe,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ewe
+1160,hat,Haitian,2,yes,CLEAN 2,CLEAN,no,hatbsa,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),hat hatbsa
+1161,tgl,Tagalog,1,yes,CLEAN 1,CLEAN,yes,tglulb,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),tglulb
+1162,tha,Thai,2,yes,CLEAN 1; ND (BY-NC-ND) 1,CLEAN,no,thafb,"Bible (OT 39 bk, NT 27 bk)",31103,Public Domain,yes,Thai,ltr,n/a (CLEAN on eBible),thafb thaKJV
+1163,gaz,"Oromo, West Central",2,yes,CLEAN 2,CLEAN,no,gaz,"Bible (OT 39 bk, NT 27 bk)",31102,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),gaz gaze
+1164,ilo,Ilocano,1,yes,CLEAN 1,CLEAN,no,iloulb,"Bible (OT 39 bk, NT 27 bk)",31102,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),iloulb
+1165,twi,Twi,2,yes,CLEAN 2,CLEAN,no,twi,"Bible (OT 39 bk, NT 27 bk)",31100,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),twi twiasante
+1166,mdy,Male,2,yes,CLEAN 1; ND (BY-ND) 1,CLEAN,no,mdyeth,"Bible (OT 39 bk, NT 27 bk)",30506,CC BY-SA,,Ethiopic,ltr,n/a (CLEAN on eBible),mdybse mdyeth
+1167,msy,Aruamu,2,yes,CLEAN 1; ND (BY-NC-ND) 1,CLEAN,no,msy2020,"Bible (OT 39 bk, NT 27 bk)",29926,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),msy msy2020
+1168,hre,Hre,2,yes,CLEAN 1; NOLIC 1,CLEAN,no,hrebt,"NT+OT part (OT 4 bk, NT 27 bk)",12848,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),hre hrebt
+1169,jpn,Japanese,2,yes,CLEAN 2,CLEAN,no,jpn1965,"NT (OT 0 bk, NT 27 bk)",7939,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),jpn1965 jpnm
+1170,pol,Polish,2,yes,CLEAN 1; ND (BY-ND) 1,CLEAN,yes,polsz,"NT (OT 0 bk, NT 27 bk)",7915,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),polsz polubg
+1171,tur,Turkish,2,yes,CLEAN 1; ND (BY-ND) 1,CLEAN,yes,turobt,"NT (OT 0 bk, NT 27 bk)",7896,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),turobt turytc
+1172,lit,Lithuanian,2,yes,CLEAN 2,CLEAN,no,lit,"Bible (OT 39 bk, NT 27 bk)",7136,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),lit litb
+1173,bel,Belarusian,2,yes,UNCLEAR 2,UNCLEAR,no,,,,,,Cyrillic,ltr,no (eBible + Door43 checked),bel beln
+1174,bod,Tibetan,2,yes,ND (BY-NC-ND) 1; NOLIC 1,ND (BY-NC-ND),no,,,,,,Tibetan,ltr,no (eBible + Door43 checked),bod bodn
+1175,cuk,San Blas Kuna,2,yes,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cuk cuk09
+1176,hch,Huichol,2,yes,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) hch, hch-x-huicholesdeleste, hch-x-huicholeste (licence per repo, not checked)",hch hchNT
+1177,khm,Central Khmer,2,yes,NOLIC 2,no licence / all rights reserved,no,,,,,,Khmer,ltr,"draft only: Door43 unreleased repo(s) km (licence per repo, not checked)",khm khm-h
+1178,mri,Māori,2,yes,UNCLEAR 2,UNCLEAR,no,,,,,,Latin,ltr,no (eBible + Door43 checked),mri mri2012
+1179,nhe,"Nahuatl, Huasteca Oriental",2,yes,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),nheBl nheNT
+1180,rmc,"Romani, Carpathian",2,yes,ND (BY-ND) 2,ND (BY-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),rmc rmczrb
+1181,rop,Kriol,2,yes,ND (BY-NC-ND) 1; UNCLEAR 1,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),rop ropk
+1182,sus,Susu,2,yes,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),sus susa
+1183,tpi,Melanesian Pidgin,2,yes,ND (BY-NC-ND) 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) tpi (licence per repo, not checked)",tpi tpiOTNT
+1184,wol,Wolof,2,yes,NC 1; ND (BY-NC-ND) 1,NC,no,,,,,,Latin,ltr,no (eBible + Door43 checked),wol2010 wolmbs
+1185,hrv,Croatian,2,no,CLEAN 2,CLEAN,no,hrv,"NT+OT part (OT 38 bk, NT 27 bk)",31169,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),hrv hrvbib
+1186,nag,Naga Pidgin,1,no,CLEAN 1,CLEAN,no,nag,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),nag
+1187,cop,Coptic,3,no,CLEAN 2; NOLIC 1,CLEAN,no,copcnt,"NT (OT 0 bk, NT 27 bk)",7957,Public Domain,,Coptic,ltr,n/a (CLEAN on eBible),copbhc copcnt copshc
+1188,quc,K'iche',3,no,CLEAN 1; ND (BY-NC-ND) 2,CLEAN,no,quctt,"NT (OT 0 bk, NT 27 bk)",7957,CC BY,,Latin,ltr,n/a (CLEAN on eBible),qucNNT qucTNT quctt
+1189,tsn,Setswana,3,no,CLEAN 3,CLEAN,no,tsn,"NT (OT 0 bk, NT 27 bk)",7586,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),tsn tsnfb tsnsa
+1190,acr,Achi,3,no,ND (BY-NC-ND) 3,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),acr-acc acrNNT acrTNT
+1191,ctu,Chol,3,no,ND (BY-NC-ND) 3,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ctu76 ctuBl ctucti
+1192,dhg,Djangu,3,no,ND (BY-NC-ND) 3,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),dhg dhgdol dhgduwadha
+1193,gfk,Patpatar,3,no,ND (BY-NC-ND) 3,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gfk gfkh gfks
+1194,gup,Gunwinggu,3,no,ND (BY-NC-ND) 3,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),gup gupk gupmay
+1195,omw,"Tairora, South",3,no,ND (BY-NC-ND) 3,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),omw omw-a omw-v
+1196,syl,Sylheti,3,no,NOLIC 3,no licence / all rights reserved,no,,,,,,Bengali,ltr,no (eBible + Door43 checked),syl syll syls
+1197,ubu,Umbu-Ungu,3,no,ND (BY-NC-ND) 3,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),ubu-andelale ubu-kala ubu-nopenge
+1198,ces,Czech,3,yes,CLEAN 2; ND (BY-ND) 1,CLEAN,yes,ces1613,"Bible (OT 39 bk, NT 27 bk)",31172,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),ces1613 ceslb cesnkb
+1199,hlt,"Chin, Matu",3,yes,CLEAN 3,CLEAN,no,hlt,"Bible (OT 39 bk, NT 27 bk)",31104,Public Domain (outside Myanmar),,Latin,ltr,n/a (CLEAN on eBible),hlt hltmcsb hltthb
+1200,pan,"Panjabi, Eastern",1,yes,CLEAN 1,CLEAN,no,pan,"Bible (OT 39 bk, NT 27 bk)",31104,CC BY-SA,,Gurmukhi,ltr,n/a (CLEAN on eBible),pan
+1201,ita,Italian,3,yes,CLEAN 3,CLEAN,yes,ita1927,"Bible (OT 39 bk, NT 27 bk)",31102,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),ita1885 ita1927 itafb
+1202,mya,Burmese,2,yes,CLEAN 2,CLEAN,yes,myajvb,"Bible (OT 39 bk, NT 27 bk)",31102,Public Domain,,Myanmar,ltr,n/a (CLEAN on eBible),mya myajvb
+1203,asm,Assamese,1,yes,CLEAN 1,CLEAN,no,asmfb,"Bible (OT 39 bk, NT 27 bk)",31092,CC BY-SA,,Bengali,ltr,n/a (CLEAN on eBible),asmfb
+1204,hau,Hausa,2,yes,CLEAN 2,CLEAN,yes,hausa,"Bible (OT 39 bk, NT 27 bk)",31087,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),hausa hauulb
+1205,dwr,Dawro,3,yes,CLEAN 3,CLEAN,no,dwrENT,"Bible (OT 39 bk, NT 27 bk)",30815,CC BY-SA,,Ethiopic,ltr,n/a (CLEAN on eBible),dwrENT dwrl dwrNT
+1206,rif,Tarifit,3,yes,ND (BY-NC-ND) 3,ND (BY-NC-ND),no,,,,,,Arabic,rtl,no (eBible + Door43 checked),rifa rifl rift
+1207,swe,Swedish,3,yes,ND (BY-NC-ND) 1; NOLIC 2,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),swe swef swessb
+1208,srp,Serbian,4,yes,CLEAN 4,CLEAN,no,srp1865,"Bible (OT 39 bk, NT 27 bk)",31111,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),srp1865 srp1868 srponspc srponstl
+1209,ceb,Cebuano,2,yes,CLEAN 2,CLEAN,no,cebulb,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),cebocb cebulb
+1210,heb,Hebrew,4,yes,CLEAN 4,CLEAN,yes,heb,"Bible (OT 39 bk, NT 27 bk)",31102,Public Domain,,Hebrew,rtl,n/a (CLEAN on eBible),heb heblb hebsg hebwlc
+1211,ron,Romanian,4,yes,CLEAN 3; NOLIC 1,CLEAN,no,ron1924,"Bible (OT 39 bk, NT 27 bk)",31102,Public Domain,,Cyrillic,ltr,n/a (CLEAN on eBible),ron1924 ronbl ronbtf ronludari
+1212,ukr,Ukrainian,4,yes,CLEAN 3; NC 1,CLEAN,yes,ukr1871,"Bible (OT 39 bk, NT 27 bk)",31082,Public Domain,,Cyrillic,ltr,n/a (CLEAN on eBible),ukr1871 ukr1996 ukrfb ukronpu
+1213,gmv,Gamo,4,yes,CLEAN 3; ND (BY-NC-ND) 1,CLEAN,no,gmve,"Bible (OT 39 bk, NT 27 bk)",30906,CC BY-SA,,Ethiopic,ltr,n/a (CLEAN on eBible),gmve gmvggm gmvl gmvRNT
+1214,uig,Uyghur,4,yes,CLEAN 4,CLEAN,no,uigara,"Bible (OT 39 bk, NT 27 bk)",30826,CC BY-SA,,Arabic,rtl,n/a (CLEAN on eBible),uigara uigcyr uiglat uigpin
+1215,pon,Pohnpeian,4,yes,CLEAN 2; ND (BY-NC-ND) 2,CLEAN,no,pon,"NT+OT part (OT 1 bk, NT 27 bk)",10415,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),pon pon2006 pon2006a pon-pdn
+1216,tzo,Tzotzil,5,no,ND (BY-NC-ND) 5,ND (BY-NC-ND),no,,,,,,Latin,ltr,"draft only: Door43 unreleased repo(s) tzo (licence per repo, not checked)",tzoNT tzoSA tzotzc tzotze tzoZNT
+1217,deu,"German, Standard",5,yes,CLEAN 4; ND (BY-NC-ND) 1,CLEAN,yes,deutkw,"Bible (OT 39 bk, NT 27 bk)",31157,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),deu1912 deu1951 deuelbbk deuelo deutkw
+1218,swh,Swahili,4,yes,CLEAN 4,CLEAN,yes,swhonen,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),swh1850 swhonen swhonmm swhulb
+1219,tam,Tamil,3,yes,CLEAN 2; NOLIC 1,CLEAN,yes,tam2017,"Bible (OT 39 bk, NT 27 bk)",31103,CC BY-SA,,Tamil,ltr,n/a (CLEAN on eBible),tam2008 tam2017 tamtcv
+1220,gof,Goofa,5,yes,CLEAN 3; ND (BY-NC-ND) 2,CLEAN,no,gofe,"Bible (OT 39 bk, NT 27 bk)",30977,CC BY-SA,,Ethiopic,ltr,n/a (CLEAN on eBible),gofe gofENT gofl gofRNT gofwftw
+1221,nld,Dutch,6,yes,CLEAN 5; UNCLEAR 1,CLEAN,yes,nldov,"Bible (OT 39 bk, NT 27 bk)",31173,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),nld nld1939 nldgbv nldnbg nldov nldow
+1222,ory,Oriya,1,yes,CLEAN 1,CLEAN,yes,ory,"Bible (OT 39 bk, NT 27 bk)",31104,CC BY-SA,,Oriya,ltr,n/a (CLEAN on eBible),ory
+1223,mal,Malayalam,3,yes,CLEAN 3,CLEAN,yes,mal,"Bible (OT 39 bk, NT 27 bk)",31102,CC BY-SA,,Malayalam,ltr,n/a (CLEAN on eBible),mal mal2015 malc
+1224,rmy,"Romani, Vlax",6,no,CLEAN 6,CLEAN,no,rmyChergash,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),rmyArli rmyChergash rmyGurbet rmylovari rmyservi rmyvlakh
+1225,cak,Kaqchikel,7,no,ND (BY-NC-ND) 7,ND (BY-NC-ND),no,,,,,,Latin,ltr,no (eBible + Door43 checked),cak cakCNT cakENT cakNT cakSNT cakWNT cakYNT
+1226,pmy,"Malay, Papuan",1,no,NOLIC 1,no licence / all rights reserved,no,,,,,,Latin,ltr,"yes: Door43 saripurnomo/pmy_phm_text_ulb_L2 (1 books, CC BY-SA 4.0); saripurnomo/pmy_1ti_text_ulb_L2 (1 books, CC BY-SA 4.0); saripurnomo/pmy_col_text_ulb_L2 (1 books, CC BY-SA 4.0) …",pmy
+1227,npi,Nepali,3,yes,CLEAN 2; NOLIC 1,CLEAN,yes,npiulb,"Bible (OT 39 bk, NT 27 bk)",31102,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),npi2010 npioncb npiulb
+1228,vie,Vietnamese,3,yes,CLEAN 2; NOLIC 1,CLEAN,yes,vie1934,"Bible (OT 39 bk, NT 27 bk)",31102,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),vie1934 vie2011 vieovcb
+1229,ben,Bengali,3,yes,CLEAN 2; NOLIC 1,CLEAN,yes,benobcv,"Bible (OT 39 bk, NT 27 bk)",31100,CC BY-SA,,Bengali,ltr,n/a (CLEAN on eBible),ben2006 benirv benobcv
+1230,pes,Iranian Persian,2,yes,CLEAN 2,CLEAN,yes,pesOPV,"Bible (OT 39 bk, NT 27 bk)",31090,Public Domain,,Arabic,rtl,n/a (CLEAN on eBible),pesopcb pesOPV
+1231,mar,Marathi,2,yes,CLEAN 2,CLEAN,yes,mar,"Bible (OT 39 bk, NT 27 bk)",31087,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),mar marc
+1232,guj,Gujarati,2,yes,CLEAN 1; NOLIC 1,CLEAN,yes,guj2017,"Bible (OT 39 bk, NT 27 bk)",31104,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),guj2009 guj2017
+1233,ind,Indonesian,3,yes,CLEAN 2; UNCLEAR 1,CLEAN,yes,ind,"NT+OT part (OT 21 bk, NT 27 bk)",20650,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),ind indags indayt
+1234,por,Português,7,yes,CLEAN 5; NOLIC 2,CLEAN,yes,poronbv,"Bible (OT 39 bk, NT 27 bk)",31105,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),porblt porbr2018 porbrbsl porbrntbt poronbv portft por-WBTC
+1235,arb,"Arabic, Standard",3,yes,CLEAN 2; NOLIC 1,CLEAN,yes,arb-vd,"Bible (OT 39 bk, NT 27 bk)",31104,Public Domain,,Arabic,rtl,n/a (CLEAN on eBible),arbnav arb-vd arbwbtc
+1236,hin,Hindi,3,yes,CLEAN 2; NOLIC 1,CLEAN,yes,hin2017,"Bible (OT 39 bk, NT 27 bk)",31104,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),hin2010 hin2017 hincv
+1237,urd,Urdu,7,yes,CLEAN 2; ND (BY-NC-ND) 5,CLEAN,yes,urd,"Bible (OT 39 bk, NT 27 bk)",31104,CC BY-SA,,Devanagari,ltr,n/a (CLEAN on eBible),urd urdgvb urdgvh urdgvhmu urdgvr urdgvu urdoucv
+1238,tel,Telugu,3,yes,CLEAN 2; NOLIC 1,CLEAN,yes,tel2017,"Bible (OT 39 bk, NT 27 bk)",31004,CC BY-SA,,Telugu,ltr,n/a (CLEAN on eBible),tel2010 tel2017 telotsa
+1239,grc,"Greek, Ancient",10,no,CLEAN 9; ND (BY-NC-ND) 1,CLEAN,yes,grcsr,"NT (OT 0 bk, NT 27 bk)",7961,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),grcbrent grcbyz grcf35 grclxx grcmt grcsbl grcsr grctcgnt grc-tisch grctr
+1240,fra,French,5,yes,CLEAN 5,CLEAN,yes,francl,"Bible (OT 39 bk, NT 27 bk)",31445,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),fra_fob frajnd fraLSG francl frasbl
+1241,cmn,Chinese,9,yes,CLEAN 6; NOLIC 3,CLEAN,yes,cmnswcb,"Bible (OT 39 bk, NT 27 bk)",31096,Public Domain,,Han,ltr,n/a (CLEAN on eBible),cmn2006 cmncbs cmncbt cmn-cu89s cmn-cu89t cmnfeb cmn-ncvs cmn-ncvt cmnswcb
+1242,kan,Kannada,4,yes,CLEAN 3; NOLIC 1,CLEAN,yes,kanokcv,"Bible (OT 39 bk, NT 27 bk)",31090,CC BY-SA,,Kannada,ltr,n/a (CLEAN on eBible),kan2010 kanirv kanokcv kans
+1243,rus,Russian,2,yes,CLEAN 2,CLEAN,yes,russyn,"Bible (OT 39 bk, NT 27 bk)",31169,Public Domain,,Cyrillic,ltr,n/a (CLEAN on eBible),rusfb russyn
+1244,spa,Spanish,12,yes,CLEAN 7; NC 1; ND (BY-NC-ND) 1; NOLIC 3,CLEAN,yes,spabll,"Bible (OT 39 bk, NT 27 bk)",31103,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),spabes spabll spablm spaLBLA spanblh spantbt spaonbv spapddpt spaRV1909 sparvg spav1602p spavbl
+1245,san,Sanskrit,22,no,CLEAN 22,CLEAN,no,sanasm,"NT (OT 0 bk, NT 27 bk)",7959,CC BY-SA,,Latin,ltr,n/a (CLEAN on eBible),sanasm sanben sanbur sancol sandev sanguj sanhk sanias saniso sanitr sankan sankhm sanmal sanori sanpun sansin santam santel santha santib sanurd sanvel
+1246,eng,English,59,yes,CLEAN 46; ND (BY-NC-ND) 6; ND (BY-ND) 1; NOLIC 6,CLEAN,yes,engDRA,"Bible (OT 39 bk, NT 27 bk)",31438,Public Domain,,Latin,ltr,n/a (CLEAN on eBible),engamp engaoi eng-asv engasvbt engbarkly engBBE eng-Brenton engbsb engbtnt engDBY engDRA enge2t engemtv engerv engf35 engfbv eng-glw enggnv enggw engjps eng-kjv eng-kjv2006 engkjvcpb englee englsv eng-lxx2012 englxx2026 englxxup engmet engmsb engnasb engnet engnna engnoy engoebcw engoebus engojb engoke engourb engPEV eng-rv eng-t4t engtcent engtnt eng-uk-lxx2012 engULB eng-web eng-webbe eng-web-c engwebp engwebpb engwebster engwebu engwmb engwmbb engwyc2017 engwyc2018 engWycliffe engylt
+,adn,Adang,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Adang-Edisi-Percobaan | CC BY-SA 4.0,
+,aqm,Atohwaim,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Atohwaim-Edisi-Percobaan | CC BY-SA 4.0,
+,bkr,Dusun Kalahien,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Dusun-Kalahien-Edisi-Percobaan | CC BY-SA 4.0; bahtraku/PB-Paju-Epat-Edisi-Percobaan | CC BY-SA 4.0,
+,btm,Batak Mandailing,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Batak-Mandailing-Edisi-Percobaan | CC BY-SA 4.0,
+,dun,Dusun Deyah,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Dusun-Deyah-Edisi-Percobaan | CC BY-SA 4.0,
+,hna,Mina (Cameroon),0,no,,not on eBible,no,,,,,,,,yes: Door43 Door43-Catalog/hna_ulb | CC BY-SA 4.0,
+,iba,Dayak Salako,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Dayak-Salako-Edisi-Percobaan | CC BY-SA 4.0,
+,kbp,Kabiyè,0,no,,not on eBible,no,,,,,,,,yes: Door43 Door43-Catalog/kbp_ulb | CC BY-SA 4.0,
+,kdy,Keder,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Keijer-Edisi-Percobaan | CC BY-SA 4.0,
+,knl,Dayak Kebahatn Ulak,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Dayak-Kebahatn-Edisi-Percobaan | CC BY-SA 4.0,
+,knx,Dayak Bajare,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Dayak-Bajare-Edisi-Percobaan | CC BY-SA 4.0,
+,kod,Kodi,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Kodi-Edisi-Percobaan | CC BY-SA 4.0,
+,kpo,Ikposo,0,no,,not on eBible,no,,,,,,,,yes: Door43 Door43-Catalog/kpo_ulb | CC BY-SA 4.0,
+,kps,Kaigar,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Kaigar-Edisi-Percobaan | CC BY-SA 4.0,
+,kvb,Kubu,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Kubu-Edisi-Percobaan | CC BY-SA 4.0,
+,las,Lama (Togo),0,no,,not on eBible,no,,,,,,,,yes: Door43 Door43-Catalog/las_ulb | CC BY-SA 4.0,
+,lbx,Lawangan,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Lawangan-Edisi-Percobaan | CC BY-SA 4.0,
+,lio,Liki,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Liki-Edisi-Percobaan | CC BY-SA 4.0,
+,lmy,Lamboya,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Lamboya-Edisi-Percobaan | CC BY-SA 4.0,
+,lpx,Lopit,0,no,,not on eBible,no,,,,,,,,yes: Door43 Door43-Catalog/lpx_ulb | CC BY-SA 4.0,
+,lra,Rara Bakati',0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Bakati-Rara-Edisi-Percobaan | CC BY-SA 4.0,
+,lur,Laura,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Laura-Edisi-Percobaan | CC BY-SA 4.0,
+,mhy,Dayak Ma'anyan Banua Lima,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Benua-Lima-Edisi-Percobaan | CC BY-SA 4.0,
+,mvd,Mamboru,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Mamboru-Edisi-Percobaan | CC BY-SA 4.0,
+,mzn,زبان مازندرانی,0,no,,not on eBible,no,,,,,,,,yes: Door43 Door43-Catalog/mzn_ulb | CC BY-SA 4.0,
+,orz,Raran'kwa,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Rarankwa-Edisi-Percobaan | CC BY-SA 4.0,
+,pku,Paku,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Paku-Edisi-Percobaan | CC BY-SA 4.0,
+,plt,Plateau Malagasy,0,no,,not on eBible,no,,,,,,,,yes: Door43 Door43-Catalog/plt_ulb | CC BY-SA 4.0,
+,ret,Retta,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Reta-Edisi-Percobaan | CC BY-SA 4.0,
+,rml,Baltic Romani,0,no,,not on eBible,no,,,,,,,,yes: Door43 DevleskoDrom/rml_rhb | CC BY-SA 4.0; rm_ol/rml_rbs | CC BY-SA 4.0,
+,saw,Sawi,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PL-Sawi-Edisi-Percobaan | CC BY-SA 4.0,
+,skv,Skou,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Skou-Edisi-Percobaan | CC BY-SA 4.0,
+,sob,Sobei,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Sobei-Edisi-Percobaan | CC BY-SA 4.0,
+,swr,Saweru,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Saweru-Edisi-Percobaan | CC BY-SA 4.0,
+,tnm,Tabla,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Tabla-Edisi-Percobaan | CC BY-SA 4.0; bahtraku/PB-Yokari-Edisi-Percobaan | CC BY-SA 4.0,
+,tpf,Tarpia,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Tarpia-Edisi-Percobaan | CC BY-SA 4.0,
+,ums,Pendau,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/Perjanjian-Baru-Pendau | CC BY-SA 4.0,
+,wnk,Wanukaka,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Wanukaka-Edisi-Percobaan | CC BY-SA 4.0,
+,xdy,Dayak Tamuan,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Dayak-Tamuan-Edisi-Percobaan | CC BY-SA 4.0,
+,xem,Hibun,0,no,,not on eBible,no,,,,,,,,yes: Door43 bahtraku/PB-Dayak-Hibun-Edisi-Percobaan | CC BY-SA 4.0,
+,xsu,Sanumá,0,no,,not on eBible,no,,,,,,,,yes: Door43 idiomasPuentes/xsu_tji | CC BY-SA 4.0,
