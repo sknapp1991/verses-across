@@ -21,11 +21,22 @@
  * the key had followed the KJV's Greek text, which the BSB does not translate: 97.9% (1,018 of 1,040) on today's tags.
  * The key's non-copied answers were written by an AI helper from the Hebrew/Greek, not reviewed by a person
  * (scripts/test-strongs-key.mts).
+ * Diodati (Italian, diodati), the Synodal (Russian, synodal) and the Bíblia Livre (Portuguese, blivre) were added
+ * Dec 28 the same way as Louis Segond (realign-strongs.ts: each language's grammar words never tagged; word habits
+ * learned from the whole Bible and through the KJV), each measured on its own key of the same four chapters, answered
+ * from the Hebrew/Greek by an AI helper (Claude) before any tags existed, not reviewed by a person. Tuned on Gen 1 +
+ * John 1 only; Ps 23 + Rom 8 held back:
+ *   Diodati 96.7% of 900 tagged content words (held-back half 97.6%; 96.5% on the first, untuned run);
+ *   Synodal 96.4% of 898 (held-back 97.2%; 93.7% before tuning: learning stem = first 4 letters, Greek pronoun numbers);
+ *   Bíblia Livre 95.6% of 937 (held-back 97.0%; tuned half 95.0%, the closest to the bar). Its key accepts only G3708
+ *   for the "see" verbs where the other keys also accept G1492 (two spellings of one verb), so it is the strictest key.
+ * Grammar words never carry a number in any of these: test-strongs-key.mts checks with its own word lists (GATE),
+ * not the tagger's (Dec 29, after "nè", "чрез", "dele" were found tagged).
  * Drop a version from here, not its files, if its numbers are ever found wrong again.
  */
-export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "bsb", "lsg1910", "rvr1909", "luther1912", "greek", "hebrew"]);
+export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "bsb", "lsg1910", "diodati", "synodal", "blivre", "rvr1909", "luther1912", "greek", "hebrew"]);
 /** Machine-aligned tags: often right, sometimes off by a word. */
-export const APPROX = new Set(["web", "asv", "bbe", "lsg1910"]);
+export const APPROX = new Set(["web", "asv", "bbe", "lsg1910", "diodati", "synodal", "blivre"]);
 
 /** [surface words, ...Strong's numbers] in reading order. */
 export type Tag = [string, ...string[]];

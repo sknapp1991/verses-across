@@ -118,7 +118,7 @@ for (const v of TAGGED) {
 // whole words only: "in" isn't found inside "beginning"
 eq(verseMarks("the beginning in it", [["in", "G1722"]]), [{ at: 16, nums: ["G1722"], word: "in" }], "a tag matches a whole word, not part of one");
 eq(verseMarks("beginning", [["in", "G1722"]]), [], "only inside a word: left out");
-ok(["web", "asv", "bbe", "lsg1910"].every((v) => APPROX.has(v)), "machine-matched versions still marked approximate");
+ok(["web", "asv", "bbe", "lsg1910", "diodati", "synodal", "blivre"].every((v) => APPROX.has(v)), "machine-matched versions still marked approximate");
 ok(!APPROX.has("kjv") && !APPROX.has("rvr1909") && !APPROX.has("luther1912"), "KJV, RVR, Luther are not approximate");
 // the Berean Standard Bible: its publisher's own tagging (scripts/build-bsb-strongs.ts), shown and not approximate
 ok(TAGGED.has("bsb") && !APPROX.has("bsb") && numsButtonFor("bsb"), "BSB tagged, not approximate, has the # switch");

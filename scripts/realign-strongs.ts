@@ -1,14 +1,14 @@
 /**
  * Re-check machine-aligned Strong's tags against the original-language words of each verse.
  *
- *   tsx scripts/realign-strongs.ts lsg1910 [--dry] [--show jhn:3:16,...]
+ *   tsx scripts/realign-strongs.ts lsg1910|diodati|synodal|blivre [--dry] [--out <dir>] [--show jhn:3:16,...]
  *   tsx scripts/realign-strongs.ts web|asv|bbe [--dry] [--out <dir>] [--show ...]
  *   then: tsx scripts/test-strongs-key.mts   (agreement with the hand answer key)
  * Run after `npm run strongs:extract` (it rewrites data/strongs/<version>; `npm run pack` copies it to public/).
  *
  * French (Louis Segond 1910). eBible's fraLSG tags were often off (John 3:16 "aimé" = G3588, the Greek article;
  * Ps 23:1 "je", "mon", "manquerai" = H3068, the LORD), and re-scoring them was not enough (94.8% on content words, Dec 28).
- * They are not used at all now; the reader's own Segond text is tagged afresh (see realignFrench below):
+ * They are not used at all now; the reader's own Segond text is tagged afresh (see realignForeign below):
  *   - grammar words (pronouns, possessives, articles, ne/pas/point, être and avoir, prepositions, conjunctions) never
  *     carry a number (STOP_FR);
  *   - French word ↔ number habits are learned from the whole Bible (IBM Model 1 both ways, verse by verse, against the
@@ -16,6 +16,10 @@
  *     the KJV's hand tagging gives; the two are averaged; names spelled alike (Bigthan / Bigthana) match directly;
  *   - one use per number, surest pairs first; a grammar word of the original (kai, asher, lo, ...) only on a strong habit;
  *     anything under the bar is left untagged.
+ *
+ * Italian (Diodati), Russian (Synodal), Portuguese (Bíblia Livre), Dec 28: the same tagger (realignForeign), each with
+ * its own grammar words (STOP_IT / STOP_RU / STOP_PT), elision rule and learning stem (LANGS), plus more Greek pronoun
+ * and "be" numbers treated as grammar (MORE_FUNCTION_NUMS). Measured by test-strongs-key.mts on their own keys.
  *
  * English (WEB, ASV, BBE). eBible's tags for these were shifted: WEB Gen 1:1 had "God" = H8064 (heaven). Their
  * tags are not trusted at all; the words are tagged afresh from the reader's own verse text:
@@ -33,7 +37,7 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA = path.join(ROOT, "data", "strongs");
 const TEXTS = path.join(ROOT, "data", "texts", "bible");
-const TARGET = process.argv.slice(2).find((a) => /^[a-z0-9]+$/.test(a) && !a.startsWith("-")) ?? "lsg1910";
+const TARGET = process.argv.slice(2).find((a) => /^[a-z0-9-]+$/.test(a) && !a.startsWith("-")) ?? "lsg1910";
 const REFS = ["greek", "hebrew", "kjv"];
 const dry = process.argv.includes("--dry");
 const outArg = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : null;
@@ -116,6 +120,16 @@ const FUNCTION_NUMS = new Set(
   ).split(" "),
 );
 
+/**
+ * More grammar numbers of the Greek (Strong's gives the pronoun's cases and "be"'s forms their own numbers: me, mou, moi,
+ * se, sou, soi, hymin, hymas, hymōn, hēmin, hēmas, hēmōn, ei, esti, ēn, kagō, hosos, oude, chōris, seautou). Used for the
+ * Italian, Russian and Portuguese taggers (tuned on Gen 1 + John 1, Dec 28: John 1:19 "спросить" = G1488 "you are",
+ * 1:33 "Пославший" = G3165 "me"); the French tagger keeps FUNCTION_NUMS alone, so its tags stay as measured.
+ */
+const MORE_FUNCTION_NUMS = new Set(
+  "G3165 G3450 G3427 G1691 G1698 G1700 G4571 G4675 G4671 G5209 G5216 G5213 G2248 G2257 G2254 G1488 G2076 G2258 G2504 G3745 G3761 G5565 G4572 G1683 G1438".split(" "),
+);
+
 /** Lower case without accents: "Théresch" → theresch. */
 const plain = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 /** Spelling likeness, 0..1 (Dice over letter pairs): bigthan ~ bigthana 0.92, theresch ~ teresh 0.5, jean ~ john 0. */
@@ -141,8 +155,155 @@ export function stemFr(w: string): string {
   return m ? m[1] : x;
 }
 
+// ---------------------------------------------------------------- Italian (diodati), Russian (synodal), Portuguese (blivre)
+
+/** Italian elision: "dell'acque" → acque, "l'abisso" → abisso, "v'era" → era (the part after the last apostrophe). */
+export function unElideIt(w: string): string {
+  const m = /^[\p{L}]+['’](?:[\p{L}]+['’])*([\p{L}\p{M}]+)$/u.exec(w);
+  return m ? m[1] : w;
+}
+
 /**
- * Tag the Segond text afresh (eBible's French tags are not trusted at all). Learned, not looked up: IBM Model 1,
+ * Italian grammar words (Diodati 1885's older spellings too: "de'", "ne'" lose their apostrophe in words(), so "de",
+ * "ne", "co", "su", "da", "a" are here; "conciossiachè", "perciocchè", "acciocchè"). Never tagged.
+ */
+export const STOP_IT = new Set(
+  (
+    // articles (old plural "li", "lo"), articulated prepositions
+    "il lo la i gli le li un uno una de del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle " +
+    "nel nello nella nei negli nelle ne col collo colla coi cogli colle co sul sullo sulla sui sugli sulle su pel pei pello " +
+    // personal and reflexive pronouns, clitics
+    "io tu egli ei ella esso essa noi voi essi esse eglino elleno loro lui lei me te se sé mi ti ci vi si " +
+    // possessives
+    "mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra nostri nostre vostro vostra vostri vostre " +
+    // demonstratives, relatives, interrogatives
+    "questo questa questi queste quello quella quelli quelle quei quegli quel costui costei costoro colui colei coloro cotesto cotesta ciò " +
+    "che chi cui quale quali qual " +
+    // negation
+    "non né " +
+    // essere
+    "essere sono sei è siamo siete era eri eravamo eravate erano eran fui fosti fu fummo foste furono furon fia fien " +
+    "sarò sarai sarà saremo sarete saranno sarei saresti sarebbe saremmo sareste sarebbero sia sii siate siano sieno fossi fosse fossimo foste fossero " +
+    "stato stata stati state essendo " +
+    // avere
+    "avere ho hai ha abbiamo avete hanno avea aveva avevi avevamo avevate aveano avevano ebbi avesti ebbe avemmo aveste ebbero " +
+    "avrò avrai avrà avremo avrete avranno avrei avrebbe avrebbero abbia abbi abbiate abbiano avessi avesse avessimo avessero avuto avendo " +
+    // prepositions
+    "di a da in con per tra fra sopra sotto dentro verso presso contro intorno appresso dinanzi davanti innanzi infino fino sin " +
+    // conjunctions and little linking words
+    "e ed o od ma però perciò perché perchè perciocché perciocchè poiché poichè conciossiaché conciossiachè acciocché acciocchè affinché " +
+    "se come quando mentre siccome onde dunque adunque anzi pure eziandio ancora così anche " +
+    // interjections
+    "oh deh " +
+    // Diodati's clipped and accent-variant forms (Dec 29, found carrying numbers: John 1:13 "nè" = G3761, "abbiam" = G2254)
+    "lor sè nè son siam abbiam or ovvero ossia"
+  ).split(" "),
+);
+
+/** Light Italian stemmer for learning (creò, creato, creare → cre; acque, acqua → acqu). Tags keep the word as written. */
+export function stemIt(w: string): string {
+  const x = w.toLowerCase().normalize("NFC");
+  const m = /^(.{3,}?)(arono|erono|irono|avano|evano|ivano|eranno|iranno|ando|endo|ato|ata|ati|ate|ito|ita|iti|ite|uto|uta|uti|ute|are|ere|ire|ono|ano|ava|eva|iva|erà|irà|ò|ì|à|a|e|i|o)$/.exec(x);
+  return m ? m[1] : x;
+}
+
+/** Russian grammar words: never tagged. Pronouns, possessives, prepositions, conjunctions, particles, negation, быть. */
+export const STOP_RU = new Set(
+  (
+    // conjunctions and particles
+    "и а но же ибо что чтобы если ли бы да или ни то также тоже как когда где куда откуда потому так дабы ежели или либо " +
+    // negation
+    "не нет " +
+    // prepositions
+    "в во на над надо под подо пред предо перед передо при о об обо от ото из изо к ко с со у по за для до без через между среди около против ради " +
+    // personal and reflexive pronouns
+    "я меня мне мной мною мы нас нам нами ты тебя тебе тобой тобою вы вас вам вами он его него ему нему им ним нём нем " +
+    "она её ее неё нее ей ней ею нею оно они их них ими ними себя себе собой собою " +
+    // possessives
+    "мой моя моё мое мои моего моей моему моим моих моими моею твой твоя твоё твое твои твоего твоей твоему твоим твоих твоими твоею " +
+    "свой своя своё свое свои своего своей своему своим своих своими своею наш наша наше наши нашего нашей нашему нашим наших нашими " +
+    "ваш ваша ваше ваши вашего вашей вашему вашим ваших вашими " +
+    // demonstratives, relatives, interrogatives
+    "чрез котором которою " +
+    "этот эта это эти этого этой этому этим этих этими тот та то те того той тому тем тех теми сей сия сие сии сего сей сему сим сих " +
+    "который которая которое которые которого которой которому которым которых которыми кто кого кому кем ком чего чему чем чём " +
+    // быть
+    "быть был была было были есть будет будут буду будешь будем будете будь будьте суть еси есмь"
+  ).split(" "),
+);
+
+const CYR: Record<string, string> = Object.fromEntries(
+  "а a б b в v г g д d е e ё e ж zh з z и i й i к k л l м m н n о o п p р r с s т t у u ф f х h ц ts ч ch ш sh щ sh ъ _ ы y ь _ э e ю yu я ya"
+    .split(" ")
+    .reduce<string[][]>((acc, x, i, all) => (i % 2 ? acc : [...acc, [x, all[i + 1]]]), [])
+    .map(([c, l]) => [c, l === "_" ? "" : l]),
+);
+/** Cyrillic → Latin letters, so a Russian name can be compared with the KJV's ("Давида" → davida ~ david). */
+export const latinRu = (w: string) => [...w.toLowerCase()].map((c) => CYR[c] ?? c).join("");
+
+/**
+ * Russian learning stem: the first four letters (ё read as е, reflexive -ся/-сь dropped): сотворил, сотворить → сотв;
+ * землю, земли → земл. Russian endings are too many for a light suffix list (tried Dec 28: 93.1% on Gen 1 + John 1;
+ * the first 4 letters 96.1%, 5 94.4%, 6 93.9%). Tags keep the word as written.
+ */
+export function stemRu(w: string): string {
+  const x = w.toLowerCase().replace(/ё/g, "е").replace(/^(.{3,}?)(ся|сь)$/, "$1");
+  return x.slice(0, 4);
+}
+
+/** Portuguese grammar words: never tagged. */
+export const STOP_PT = new Set(
+  (
+    // articles, contractions
+    "o a os as um uma uns umas do da dos das no na nos nas num numa nuns numas ao aos à às pelo pela pelos pelas dum duma " +
+    // personal and reflexive pronouns, clitics (fez-se → fez, se)
+    "eu tu ele ela eles elas nós vós me te se lhe lhes vos mim ti si comigo contigo consigo conosco convosco lo la los las no " +
+    // possessives
+    "meu minha meus minhas teu tua teus tuas seu sua seus suas nosso nossa nossos nossas vosso vossa vossos vossas " +
+    // demonstratives, relatives, interrogatives
+    "este esta estes estas isto esse essa esses essas isso aquele aquela aqueles aquelas aquilo deste desta destes destas disto " +
+    "desse dessa desses dessas disso daquele daquela daqueles daquelas daquilo neste nesta nestes nestas nisto nesse nessa nisso " +
+    "naquele naquela naqueles naquelas naquilo àquele àquela que quem qual quais cujo cuja cujos cujas " +
+    // negation
+    "não nem " +
+    // ser
+    "ser sou és é somos sois são era eras éramos éreis eram fui foste foi fomos fostes foram fora seja sejas sejamos sejais sejam " +
+    "fosse fosses fôssemos fossem for formos forem serei serás será seremos sereis serão seria seriam sido sendo " +
+    // estar
+    "estar estou estás está estamos estais estão estava estavas estavam esteve estiveram esteja estejam estivesse estivessem estando " +
+    // ter, haver
+    "ter tenho tens tem temos tendes têm tinha tinhas tinham teve tiveram tenha tenham tivesse tivessem terá terão teria tido tendo " +
+    "haver hei hás há havemos haveis hão havia haviam houve houveram haja hajam houvesse haverá haverão havido havendo " +
+    // prepositions
+    "de em por para com sem sobre sob entre até contra desde perante após ante trás " +
+    // conjunctions and little linking words
+    "e ou mas porém pois porque porquanto se como quando também logo contudo todavia portanto assim conforme " +
+    // interjections
+    "ó oh ah " +
+    // de/em + pronoun contractions and "ei" (Dec 29, found carrying numbers: 1Ch 29:3 "ei" = H7521)
+    "dele dela deles delas nele nela neles nelas nesses nessas ei"
+  ).split(" "),
+);
+
+/** Light Portuguese stemmer for learning (criou, criar, criado → cri; águas → águ). Tags keep the word as written. */
+export function stemPt(w: string): string {
+  const x = w.toLowerCase().normalize("NFC");
+  const m = /^(.{3,}?)(aram|eram|iram|avam|iam|ando|endo|indo|ados|adas|idos|idas|ado|ada|ido|ida|ará|erá|irá|ões|ãos|ão|ar|er|ir|ou|eu|iu|am|em|as|es|os|a|e|o|s)$/.exec(x);
+  return m ? m[1] : x;
+}
+
+/** A language the foreign tagger knows: its grammar words, elision rule, learning stem, and spelling for names. */
+type Lang = { stop: Set<string>; unElide: (w: string) => string; stem: (w: string) => string; latin?: (w: string) => string; moreFunc?: boolean; cut?: number };
+export const LANGS: Record<string, Lang> = {
+  lsg1910: { stop: STOP_FR, unElide, stem: stemFr },
+  diodati: { stop: STOP_IT, unElide: unElideIt, stem: stemIt, moreFunc: true },
+  synodal: { stop: STOP_RU, unElide: (w) => w, stem: stemRu, latin: latinRu, moreFunc: true },
+  // cut: the stem's first 4 letters only (Gen 1 + John 1: 95.0%, against 94.8% uncut and 94.5% at 5)
+  blivre: { stop: STOP_PT, unElide: (w) => w, stem: stemPt, moreFunc: true, cut: 4 },
+};
+
+/**
+ * Tag a foreign text afresh (Segond, Diodati, Synodal, Bíblia Livre; eBible's French tags are not trusted at all). Learned, not looked up: IBM Model 1,
  * trained both ways over the whole Bible between the French verse (grammar words removed, light stems) and the
  * Strong's numbers that really are in that verse (Hebrew OT / Greek NT words, plus the KJV's numbers):
  *   - forward: each French word picks the number it most likely translates (or none);
@@ -152,7 +313,7 @@ export function stemFr(w: string): string {
  * number); a word whose choice was used up keeps it only if very sure (two French words for one original word:
  * "connus d’avance", "premier-né"); anything under the bar is left untagged.
  */
-async function realignFrench() {
+async function realignForeign(L: Lang) {
   const files = (await readdir(path.join(DATA, "kjv"))).filter((f) => f.endsWith(".json"));
   const fIds = new Map<string, number>([["", 0]]); // 0 = NULL
   const nIds = new Map<string, number>([["", 0]]);
@@ -192,10 +353,10 @@ async function realignFrench() {
       const surf: string[] = [];
       const fs: number[] = [];
       for (const raw of words(t)) {
-        const w = unElide(raw);
-        if (STOP_FR.has(w.toLowerCase()) || /^\d/.test(w)) continue;
+        const w = L.unElide(raw);
+        if (L.stop.has(w.toLowerCase()) || /^\d/.test(w)) continue;
         surf.push(w);
-        fs.push(fid(stemFr(w)));
+        fs.push(fid(L.cut ? L.stem(w).slice(0, L.cut) : L.stem(w)));
       }
       const ns: number[] = [];
       for (const [n, c] of cand) for (let k = 0; k < c; k++) ns.push(nid(n));
@@ -256,7 +417,7 @@ async function realignFrench() {
     return out;
   };
 
-  const FUNC = new Set([...FUNCTION_NUMS].map((n) => nIds.get(n)).filter((i): i is number => i !== undefined));
+  const FUNC = new Set([...FUNCTION_NUMS, ...(L.moreFunc ? MORE_FUNCTION_NUMS : [])].map((n) => nIds.get(n)).filter((i): i is number => i !== undefined));
   const FUNC_MIN = 0.6;
   const MIN = 0.3; // the pair must be at least this sure, else the word stays untagged
   const REUSE = 0.6; // a number already used in the verse goes to a second word only this sure
@@ -289,7 +450,7 @@ async function realignFrench() {
     // (Bigthan / Théresch always share their verses, so counting alone cannot tell them apart)
     v.surf.forEach((w, i) => {
       if (!/^\p{Lu}/u.test(w)) return;
-      const p = plain(w);
+      const p = plain(L.latin ? L.latin(w) : w);
       for (const [name, ns] of v.names)
         if (similar(p, name) >= 0.5)
           for (const n of ns) qf.set(key(v.f[i], n), 1), qb.set(key(v.f[i], n), 1);
@@ -495,9 +656,18 @@ async function realignEnglish() {
   await writeBooks(books);
 }
 
+/** The English versions the KJV-dictionary tagger is for. */
+const ENGLISH = new Set(["web", "asv", "bbe"]);
+
 const isMain = !!process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename ?? "");
 if (isMain)
-  (TARGET === "lsg1910" ? realignFrench() : realignEnglish()).catch((e) => {
+  // an unknown name must not fall through to the English tagger (it would tag a foreign text with English habits)
+  (LANGS[TARGET]
+    ? realignForeign(LANGS[TARGET])
+    : ENGLISH.has(TARGET)
+      ? realignEnglish()
+      : Promise.reject(new Error(`realign-strongs: unknown version "${TARGET}" (known: ${[...ENGLISH, ...Object.keys(LANGS)].join(", ")})`))
+  ).catch((e) => {
     console.error(e);
     process.exit(1);
   });
