@@ -39,6 +39,7 @@ import { startersOrdered } from "@/lib/starter-plans";
 import { PanelHeader } from "./panel-header";
 import { noteBookPlanDays, planDone, setPlanTick } from "@/lib/book-plan-progress";
 import { stopAsks } from "@/lib/book-plans";
+import { tNow } from "@/i18n/use-t";
 
 const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
 
@@ -114,7 +115,7 @@ function PlanRows({ plans, onStart }: { plans: PlanDef[]; onStart: (p: PlanDef) 
             onClick={() => {
               startPlan(p.id);
               onStart(p);
-              toast(`Started: ${p.name}. Day 1 is ready.`);
+              toast(tNow("toast.started", { name: p.name }));
             }}
             className="min-h-10 shrink-0 rounded-lg border border-accent px-3 text-sm font-medium text-accent hover:bg-accent-soft"
           >
@@ -252,7 +253,7 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
             type="button"
             onClick={() => {
               stopPlan(plan.id);
-              toast(`Stopped ${plan.name} (your ticks are kept)`);
+              toast(tNow("toast.stopped", { name: plan.name }));
             }}
             className="min-h-10 font-semibold text-accent hover:underline"
           >
@@ -274,11 +275,11 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
           if (isOwnPlan(plan)) {
             if (!window.confirm(`Delete your plan “${plan.name}”? Your ticks on its chapters are kept.`)) return;
             removeCustomPlan(plan.id);
-            toast(`Deleted ${plan.name} (your ticks are kept)`);
+            toast(tNow("toast.deleted", { name: plan.name }));
             return;
           }
           stopPlan(plan.id);
-          toast(`Stopped ${plan.name} (your ticks are kept)`);
+          toast(tNow("toast.stopped", { name: plan.name }));
         }}
         className="mt-1 min-h-10 text-xs text-faint underline-offset-2 hover:text-ink hover:underline"
       >

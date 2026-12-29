@@ -22,6 +22,7 @@ import { getItem, toggle, useStudy } from "@/lib/study";
 import { toast } from "@/lib/ui-store";
 import { ClockIcon, StarIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
+import { tNow } from "@/i18n/use-t";
 
 /** Only one card at a time, across all references. */
 let closeOpen: (() => void) | null = null;
@@ -534,7 +535,7 @@ function SaveButtons({ r }: { r: FoundRef }) {
     const on = !all(kind);
     for (const x of refs) if (!!getItem(kind, x) !== on) toggle(kind, x);
     if (kind === "later" && !on && inGuide) toggleSaved({ ...saved[GUIDE_VERSE_ID(r)] }, false);
-    toast(`${on ? "Saved" : "Removed"} ${r.label} ${on ? "to" : "from"} ${kind === "favorite" ? "Favorites" : "Study later"}`);
+    toast(tNow(`toast.${on ? "saved" : "removed"}.${kind === "favorite" ? "fav" : "later"}`, { what: r.label }));
   };
   const btn = (on: boolean) =>
     `inline-flex min-h-9 items-center gap-1 rounded-lg border px-2.5 text-xs ${on ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink"}`;

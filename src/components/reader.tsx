@@ -67,6 +67,8 @@ import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
 import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood, useMoodKeep } from "./book-mood";
+import { useT } from "@/i18n/use-t";
+import type { MsgKey } from "@/i18n";
 /** useLayoutEffect in the browser, useEffect on the server (no warning there). */
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -1038,12 +1040,15 @@ function ContentsLink({ bookRef, small = false }: { bookRef: BookRef; small?: bo
   const book = findBook(bookRef.work, bookRef.book);
   const href = bookLandingPath(bookRef.work, bookRef.book);
   if (!book || !href || ((book.chapters ?? 0) <= 1 && booksOfWork(bookRef.work).length === 1)) return null;
-  const name = book.name.split(" · ")[0];
+  return <ContentsLinkInner href={href} name={book.name.split(" · ")[0]} small={small} />;
+}
+function ContentsLinkInner({ href, name, small }: { href: string; name: string; small: boolean }) {
+  const t = useT();
   return (
     <Link
       href={href}
-      aria-label={`Contents: ${name}, introduction and all chapters`}
-      title={`${name}: introduction and all chapters`}
+      aria-label={t("reader.contentsLabel", { name })}
+      title={t("reader.contentsTitle", { name })}
       className={
         small
           ? "relative flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-raised text-xs font-medium text-muted after:absolute after:-inset-1 after:content-[''] hover:text-ink @min-[48rem]:w-auto @min-[48rem]:px-2.5"
@@ -1054,7 +1059,7 @@ function ContentsLink({ bookRef, small = false }: { bookRef: BookRef; small?: bo
         <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
       </svg>
       <span aria-hidden className={small ? "sr-only @min-[48rem]:not-sr-only" : "text-[10px] font-medium leading-none max-[339px]:sr-only"}>
-        Contents
+        {t("reader.contents")}
       </span>
     </Link>
   );
@@ -1156,7 +1161,10 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
   );
 }
 
+// (the arrows' names in the interface language: the call sites name them in English)
+const NAV_KEYS: Record<string, MsgKey> = { "Previous chapter": "reader.prev", "Next chapter": "reader.next" };
 function NavIcon({ to, versions, label, icon, small = false }: { to?: BookRef; versions: string[]; label: string; icon: React.ReactNode; small?: boolean }) {
+  const t = useT();
   const cls = `flex ${small ? "h-9 w-9" : "h-11 w-11"} items-center justify-center rounded-lg border border-line bg-raised`;
   if (!to)
     return (
@@ -1165,7 +1173,7 @@ function NavIcon({ to, versions, label, icon, small = false }: { to?: BookRef; v
       </span>
     );
   return (
-    <Link href={readHref(to, versions)} aria-label={`${label}: ${refLabel(to)}`} title={refLabel(to)} className={`${cls} text-muted hover:text-ink`}>
+    <Link href={readHref(to, versions)} aria-label={`${NAV_KEYS[label] ? t(NAV_KEYS[label]) : label}: ${refLabel(to)}`} title={refLabel(to)} className={`${cls} text-muted hover:text-ink`}>
       {icon}
     </Link>
   );

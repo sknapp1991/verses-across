@@ -92,6 +92,8 @@ export const en = {
   "menu.level": "level {n}",
   "menu.new": "{n} new",
   "menu.groupCode": "Have a group code?",
+  // The list's heading (my-scriptures.tsx ShowingLine)
+  "side.shown": "Scriptures shown: ",
 } as const satisfies Record<string, string>;
 
 export const es: Partial<Record<keyof typeof en, string>> = {
@@ -187,4 +189,6 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "menu.level": "nivel {n}",
   "menu.new": "{n} nuevos",
   "menu.groupCode": "¿Tienes un código de grupo?",
+  // The list's heading (my-scriptures.tsx ShowingLine)
+  "side.shown": "Escrituras que se muestran: ",
 };

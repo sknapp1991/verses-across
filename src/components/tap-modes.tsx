@@ -11,6 +11,7 @@ import { HighlightModeToggle } from "./highlight-mode";
 import { WordModeToggle } from "./word-study";
 import { XrefToggle } from "./xref-panel";
 import { MarkerIcon, WordsIcon } from "./icons";
+import { useT } from "@/i18n/use-t";
 
 const TapIcon = (p: React.SVGProps<SVGSVGElement>) => (
   <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden {...p}>
@@ -31,7 +32,8 @@ export function TapModesButton() {
   const box = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const on = highlightMode || wordMode || xrefMode;
-  const name = highlightMode ? "Highlight" : wordMode ? "Words" : xrefMode ? "Cross references" : null;
+  const t = useT();
+  const name = highlightMode ? t("reader.tap.highlight") : wordMode ? t("reader.tap.words") : xrefMode ? t("reader.tap.xref") : null;
 
   // Close on a tap outside or Esc.
   useEffect(() => {
@@ -62,15 +64,15 @@ export function TapModesButton() {
           setOpen((o) => !o);
         }}
         aria-expanded={open}
-        aria-label={`Tap a verse${name ? ` (${name} is on)` : ""}: highlight, words, cross references`}
-        title="Tap a verse: Highlight, Words, Cross references"
+        aria-label={name ? t("reader.tapLabelOn", { name }) : t("reader.tapLabel")}
+        title={t("reader.tapTitle")}
         className={`flex h-11 min-w-11 items-center justify-center gap-1 rounded-lg border px-2 desk:h-9 desk:w-9 desk:px-0 ${
           on ? "border-accent bg-accent-soft text-accent" : "border-line bg-raised text-muted hover:text-ink"
         }`}
       >
         {highlightMode ? <MarkerIcon /> : wordMode ? <WordsIcon /> : xrefMode ? <XrefIcon /> : <TapIcon />}
         {/* a word beside the hand on a phone (UX study: the icon alone didn't say what it was); the computer's bar keeps the icon */}
-        <span className="text-xs font-medium max-[399px]:hidden desk:hidden">Tap</span>
+        <span className="text-xs font-medium max-[399px]:hidden desk:hidden">{t("reader.tapShort")}</span>
       </button>
       {open &&
         // Drawn at page level: the pinned bar's blur would otherwise become the card's frame.
@@ -78,12 +80,12 @@ export function TapModesButton() {
         <div
           ref={card}
           role="group"
-          aria-label="Tap a verse"
+          aria-label={t("more.tapVerse")}
           // Right edge under the button's (never closer than 16 px to the screen's edge, so it can't run off).
           style={{ top: at.top, right: at.right }}
           className="fixed z-30 w-[min(18rem,calc(100vw-2rem))] space-y-2 rounded-2xl border border-line bg-panel p-3 shadow-xl"
         >
-          <p className="text-xs text-muted">With one of these on, tapping a verse does that instead of opening its menu.</p>
+          <p className="text-xs text-muted">{t("reader.tapHint")}</p>
           <div className="grid grid-cols-3 gap-2" onClick={() => setOpen(false)}>
             <HighlightModeToggle tile />
             <WordModeToggle tile />

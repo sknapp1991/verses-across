@@ -26,6 +26,7 @@ import { Ring } from "./progress-panel";
 import { religionsOfWork, useMyScriptures } from "./my-scriptures";
 import { ThemesList } from "./themes-list";
 import { useReaderState } from "./use-reader-state";
+import { tNow } from "@/i18n/use-t";
 
 const library = SITE_SIDE === "library";
 const THEMES = (themeIndex as ThemeSummary[]).filter((t) => (t.side ?? "scriptures") === SITE_SIDE);
@@ -165,7 +166,7 @@ export function ForYouTab({ onNavigate, onTab }: { onNavigate?: () => void; onTa
               type="button"
               onClick={() => {
                 startPlan(starter.id);
-                toast(`Started: ${starter.name}. Day 1 is ready.`);
+                toast(tNow("toast.started", { name: starter.name }));
               }}
               className="min-h-10 rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink hover:opacity-90"
             >
@@ -202,7 +203,7 @@ export function ForYouTab({ onNavigate, onTab }: { onNavigate?: () => void; onTa
             type="button"
             onClick={() => {
               startPlan(sugPlan.id);
-              toast(`Started: ${sugPlan.name}. Day 1 is ready.`);
+              toast(tNow("toast.started", { name: sugPlan.name }));
             }}
             className={cardCls}
           >

@@ -22,6 +22,7 @@
  */
 import { getSettings, updateSettings, useSettings, WIDE_QUERY, type UiMode } from "./settings";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { tNow } from "@/i18n/use-t";
 import { bareLinkVersions, DEFAULT_VERSIONS, parseVersionParam, plainLinkVersions, setLinkVersions, sortVersions } from "./catalog";
 import { closePanel, getUi, hiddenNow, toast } from "./ui-store";
 import { dropSimpleAddress, simpleLinkVersions } from "./mode-versions";
@@ -99,7 +100,7 @@ export function setMode(mode: UiMode) {
     }
     if (!seen) {
       const wide = typeof window !== "undefined" && window.matchMedia(WIDE_QUERY).matches;
-      toast(`Simple mode hides study tools. Switch back anytime on Home, or in Settings${wide ? "" : " (the menu ☰)"}.`, 7000);
+      toast(tNow(wide ? "toast.simple" : "toast.simplePhone"), 7000);
     }
   } else {
     restoreVersionsInAddress();

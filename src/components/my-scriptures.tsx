@@ -21,6 +21,7 @@ import { setBibleCanon } from "./bible-canon";
 import { traditionTag } from "@/lib/palette";
 import { CheckIcon, CloseIcon } from "./icons";
 import { StartHereLink } from "./start-here";
+import { useT } from "@/i18n/use-t";
 
 /** My scriptures is a Verses Across feature (see above). */
 export const MY_SCRIPTURES_ON = SITE_SIDE === "scriptures";
@@ -281,7 +282,8 @@ export function ShowingLine({ heading = "Scriptures", filter = true }: { heading
   const [editing, setEditing] = useState(false);
   const id = useId();
   const on = filter && MY_SCRIPTURES_ON;
-  const label = showingLabel(chosen, traditionName, "All", off);
+  const t = useT();
+  const label = showingLabel(chosen, traditionName, t("side.all"), off);
   return (
     <div className="px-4 pt-2">
       <div className="flex min-h-11 items-center gap-2">
@@ -295,8 +297,8 @@ export function ShowingLine({ heading = "Scriptures", filter = true }: { heading
             onClick={() => setEditing((e) => !e)}
             className="-mr-2 ml-auto flex min-h-11 min-w-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-accent-text hover:bg-raised"
           >
-            <span className="sr-only">Scriptures shown: </span>
-            <span className="min-w-0 max-w-[13rem] truncate">{editing ? "Done" : label}</span>
+            <span className="sr-only">{t("side.shown")}</span>
+            <span className="min-w-0 max-w-[13rem] truncate">{editing ? t("common.done") : label}</span>
             {!editing && <span aria-hidden>▾</span>}
           </button>
         )}

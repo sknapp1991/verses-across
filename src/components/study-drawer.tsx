@@ -7,6 +7,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, type RefObject } from "react";
 import { useMediaQuery, useSettings } from "@/lib/settings";
+import { useT } from "@/i18n/use-t";
 import {
   DRAWER_QUERY,
   DRAWER_TOGGLE_ID,
@@ -29,6 +30,7 @@ export const STUDY_DRAWER_ID = "study-drawer";
 
 export function StudyDrawerButton() {
   const open = useStudyDrawerOpen();
+  const t = useT();
   const wide = useMediaQuery(DRAWER_QUERY, false); // (only where the drawer can show)
   if (!hasStudyDrawer || !wide) return null;
   return (
@@ -37,8 +39,8 @@ export function StudyDrawerButton() {
       type="button"
       aria-expanded={open}
       aria-controls={open ? STUDY_DRAWER_ID : undefined}
-      aria-label="Study Lab beside the text"
-      title="Study Lab: echoes, original words, places and more for the verse you tap"
+      aria-label={t("reader.drawer")}
+      title={t("reader.drawerTitle")}
       onClick={() => setStudyDrawer(!open)}
       className={`flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2 text-sm ${
         open ? "border-accent bg-accent-soft text-accent" : "border-line bg-raised text-muted hover:text-ink"
@@ -50,7 +52,7 @@ export function StudyDrawerButton() {
         <path d="M9 3h6M10 3v6.5L4.6 18.2A1.9 1.9 0 0 0 6.2 21h11.6a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3" />
         <path d="M7.5 15h9" />
       </svg>
-      <span className="hidden 2xl:inline">Study Lab</span>
+      <span className="hidden 2xl:inline">{t("reader.drawerShort")}</span>
     </button>
   );
 }

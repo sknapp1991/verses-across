@@ -14,6 +14,7 @@ import { startPlan, getStartedPlans } from "@/lib/plans";
 import { starterById, starterDays, startersFor, tipsDue, type Starter } from "@/lib/starter-plans";
 import { toast } from "@/lib/ui-store";
 import { CloseIcon } from "./icons";
+import { tNow } from "@/i18n/use-t";
 
 const versionsOf = (work: string) => getSettings().versions[work] ?? DEFAULT_VERSIONS[work] ?? [];
 const hrefOfFirst = (s: Starter) => readHref(starterDays(s)[0].refs[0], versionsOf(s.work));
@@ -22,7 +23,7 @@ const hrefOfFirst = (s: Starter) => readHref(starterDays(s)[0].refs[0], versions
 function begin(s: Starter) {
   if (!getStartedPlans()[s.id]) {
     startPlan(s.id);
-    toast(`Started: ${s.name}. Day 1 is ready.`);
+    toast(tNow("toast.started", { name: s.name }));
   }
 }
 
