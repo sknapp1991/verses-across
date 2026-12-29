@@ -76,6 +76,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | परमेश्वरन सत्य वचन (Dhanki) | Dhanki | 2025 | The Word for the World International and Dhankavi Mandli | **CC BY-SA 4.0**: credit + share-alike (see below) | [dhn](https://ebible.org/Scriptures/details.php?id=dhn) |
 | परमेश्‍वर उन वचन (Holiya) | Holiya | 2020 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [hoy](https://ebible.org/Scriptures/details.php?id=hoy) |
 | जीवन को वचन (Lodhi) | Lodhi | 2025 | The Word for the World International and Lodhi Translation Samithi | **CC BY-SA 4.0**: credit + share-alike (see below) | [lbm](https://ebible.org/Scriptures/details.php?id=lbm) |
+| Cishingini Agwara Kambari | Cishingini | 2025 | Language Development and Translation Initiative (LDTI) | **CC BY-SA 4.0**: credit + share-alike (see below) | [asg](https://ebible.org/Scriptures/details.php?id=asg) |
+| Mbula-Bwazza | Mbula-Bwazza | 2022 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [mbu](https://ebible.org/Scriptures/details.php?id=mbu) |
+| Ekajuk Scriptures Bible Portions | Ekajuk | 2024 | Luke Initiative for Scripture Translation and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [eka](https://ebible.org/Scriptures/details.php?id=eka) |
+| Kitabi Momangkilona Wolio | Wolio | 2024 | Wycliffe Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [wlo](https://ebible.org/Scriptures/details.php?id=wlo) |
+| Kitabu ka Kanu (Baga Sitemu) | Baga Sitemu | 2015 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [bsp](https://ebible.org/Scriptures/details.php?id=bsp) |
+| Saafi-Saafi | Saafi-Saafi | 2019 | Wycliffe Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [sav](https://ebible.org/Scriptures/details.php?id=sav) |
+| Tarok Bible | Tarok | 2024 | Luke Initiative for Scripture Translation | **CC BY-SA 4.0**: credit + share-alike (see below) | [yer](https://ebible.org/Scriptures/details.php?id=yer) |
+| Nkanda wu Moyo, Nguizani Yimona ayi Minkunga (Yombe) | Yombe | 2002 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [yom](https://ebible.org/Scriptures/details.php?id=yom) |
+| Dangme Living New Testament and Psalms | Dangme | 2025 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ada](https://ebible.org/Scriptures/details.php?id=ada) |
+| Asɨ dɨ manasɨŋ (Apal) | Apal | 2022 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [ena](https://ebible.org/Scriptures/details.php?id=ena) |
+| Luqa Full Bible (Lungga) | Lungga | 2024 | The Seed Company and Islands Bible Ministries | **CC BY-SA 4.0**: credit + share-alike (see below) | [lga](https://ebible.org/Scriptures/details.php?id=lga) |
+| Alla la Kitabu Seniman (Sankaran Maninka) | Sankaran Maninka | 2022 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [msc](https://ebible.org/Scriptures/details.php?id=msc) |
+| Leb-Thur | Thur | 2024 | SIL Uganda and Wycliffe Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [lth](https://ebible.org/Scriptures/details.php?id=lth) |
+| Mbembe Okohm | Mbe | 2025 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [mfo](https://ebible.org/Scriptures/details.php?id=mfo) |
+| Arum New Testament (Alumu-Tesu) | Alumu-Tesu | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [aab](https://ebible.org/Scriptures/details.php?id=aab) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -118,6 +133,23 @@ the Dhanki text: 90 cross-references typed into verses in parentheses, two verse
 (Luke 15:32, Acts 1:12) and six stray backticks (Ezekiel 15:4) are left out; so is the verse number the Holiya text
 types into Romans 16:23 ("(२४)": the source gives 16:23-24 as one verse, shown joined). All are listed in
 docs/errata/ebible.md. The Holiya copyright line is "© 2020 The Word for the World International", as on its page.
+
+The Cishingini, Mbula-Bwazza, Ekajuk, Wolio, Baga Sitemu, Saafi-Saafi, Tarok, Yombe, Dangme, Apal, Lungga, Sankaran
+Maninka, Thur, Mbe and Alumu-Tesu rows were added on 2026-12-29 (wave 1 of the same push). Each licence was read that
+day on the version's eBible.org copyright page and in the copr.htm inside its USFM download; all fifteen state Creative
+Commons Attribution Share-Alike 4.0, and none calls itself a draft. **CC BY-SA 4.0:** shared with credit (each with its
+copyright line as eBible.org gives it), adapted only under the same licence, never gap-filled; the licensors do not
+endorse these changes. Most are partial Bibles, as each version's note says. Footnotes, cross-references, section
+headings and book introductions are left out; joined verses are shown joined, and verses numbered the Hebrew way (or
+divided differently) sit beside their English numbers, with the source's number shown. Biblica's two (Yombe, Dangme)
+leave out its trademark and carry its notice: "The original work by Biblica, Inc. is available for free at
+www.biblica.com and open.bible." Also left out: the Song of Songs' speaker labels and a run of "@" (Cishingini,
+Jeremiah 8:2); two stray slashes (Ekajuk, 1 Samuel 25:1 and 30:13); a verse range typed into Genesis 35:22 (Wolio);
+"***" at Matthew 21:41 (Baga Sitemu); 46 glossary asterisks (Tarok); four footnote asterisks
+(Apal). All are listed in docs/errata/ebible.md. The
+[brackets] in the Wolio text are the publisher's and are of two kinds: the translators' added explanations or words, and
+marks round passages missing from old manuscripts (Matthew 6:13, Mark 16:9-20, John 5:4, John 7:53-8:11, Acts 8:37,
+15:34, 24:6-8 and 28:29, among others).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

@@ -6,6 +6,9 @@
 export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   "yor-ycb", "hau-hcb", "swh-onen", "urd-oucv",
   "nob-levende", "pol-slowo", "hun-nyitott", "tur-temel", "ory-irv", "npi-samakalin",
+  // Wave 1 of the underserved languages: poetry lines (mbu, yom), the people's "Amen" (lth, mfo) and a paragraph after
+  // the greeting (wlo) are cut; asg is also read from the USFM for its Song of Songs (see import-ebible.ts).
+  "asg-ldti", "mbu-seed", "wlo-wbt", "yom-biblica", "lth-wbt", "mfo-seed",
 ]);
 
 /**

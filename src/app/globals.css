@@ -2861,8 +2861,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 /* ===== end Info pages facelift ===== */
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
-   1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish and Vidunda
-      are in Latin letters too, so they get the reader's letter spacing.
+   1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
+      and the fifteen languages of the underserved-languages wave 1 are in Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -2879,7 +2879,22 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(nb),
 .reader-text:lang(hu),
 .reader-text:lang(tr),
-.reader-text:lang(vid) {
+.reader-text:lang(vid),
+.reader-text:lang(asg),
+.reader-text:lang(mbu),
+.reader-text:lang(eka),
+.reader-text:lang(wlo),
+.reader-text:lang(bsp),
+.reader-text:lang(sav),
+.reader-text:lang(yer),
+.reader-text:lang(yom),
+.reader-text:lang(ada),
+.reader-text:lang(ena),
+.reader-text:lang(lga),
+.reader-text:lang(msc),
+.reader-text:lang(lth),
+.reader-text:lang(mfo),
+.reader-text:lang(aab) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),

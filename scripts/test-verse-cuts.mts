@@ -50,6 +50,31 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
     ["gen", 22, 23, "नाहोरका निम्ति जन्माइन्।"],
     ["gen", 35, 26, "याकोबका छोराहरू यिनै थिए।"],
   ],
+  // Underserved languages, wave 1: verses the VPL cuts (or, for the Cishingini Song of Songs, types a speaker label into).
+  "asg-ldti": [
+    ["sng", 5, 1, "n ucigi u ɗa̱."],
+    ["sng", 6, 13, "kujeꞋe tsu Mahanayim?"],
+  ],
+  "mbu-seed": [
+    ["luk", 23, 38, "MALA AMƏ YAHUDI.>>"],
+    ["rev", 5, 2, "sǝ nǝ̀ panzǝi?>>"],
+  ],
+  "wlo-wbt": [
+    ["col", 1, 2, "apoose tee ingkomiu."],
+    ["2th", 1, 1, "Isa Al Masi Oputa Momalanga."],
+  ],
+  "yom-biblica": [
+    ["act", 7, 6, "mu tezo ki zikhama ziya zi mimvu."],
+    ["1co", 1, 31, "kakiniemisina kaka mu Pfumu."],
+  ],
+  "lth-wbt": [
+    ["deu", 27, 15, "bino gamö nï, “Amën!”"],
+    ["deu", 27, 26, "bino gamö nï, “Amën!”"],
+  ],
+  "mfo-seed": [
+    ["deu", 27, 15, "“Tte kwẹ ode mando!”"],
+    ["deu", 27, 26, "“Tte kwẹ ode mando!”"],
+  ],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
   // so a switch back to it fails here.
   bsb: [
@@ -98,9 +123,16 @@ const LEAKS: Record<string, RegExp> = {
   // Holiya: the verse number typed into Romans 16:23
   "hoy-twftw": /\(\s*[0-9०-९]+\s*\)/,
   "dhn-twftw": /\([^()]*\d+\s?:\s?\d+[^()]*\)|\(लेव्यव्यवस्ता 11\)|^1?2 जव|^1 पुन|`/,
+  // Underserved languages, wave 1: stray marks, and the speaker labels of the Cishingini Song of Songs.
+  "asg-ldti": /@|Kolobo ?ka ?dansai|[Mm]ekere ma dansai|e mekere (a|ma) dansai/,
+  "eka-list": /\/s Devid|no\? \//,
+  "bsp-pbt": /\*\*\*/,
+  "yer-list": /\*/,
+  "ena-pbt": /\*/,
+  "wlo-wbt": /35:22-29/,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
-for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw".split(" "))
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw".split(" "))
   LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];

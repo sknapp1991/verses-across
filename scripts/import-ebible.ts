@@ -60,6 +60,15 @@ const FIXES: Record<string, [string, string, string][]> = {
   ],
   // Holiya gives Romans 16:23-24 as one verse, typing the second number into the words ("23 (२४) गयुस…") and leaving 24 empty.
   "hoy-twftw": [["ROM 16:23", "(२४) ", ""]],
+  // The Wolio VPL types a section's verse range (the USFM's \sr line) into the verse before the heading.
+  "wlo-wbt": [["GEN 35:22", " 35:22-29", ""]],
+  // Typing debris, the words themselves untouched: a run of "@" (asg), two stray USFM-like slashes (eka), "***" (bsp).
+  "asg-ldti": [["JER 8:2", "@@@@@@@", ""]],
+  "eka-list": [
+    ["1SA 25:1", "/s ", ""],
+    ["1SA 30:13", "/ ", ""],
+  ],
+  "bsp-pbt": [["MAT 21:41", " ***", ""]],
   "tgl-ulb": [
     ["2CH 3:16", " *", ""], // a stray asterisk
     // Headings of the five books of Psalms that the source types into the verse beside them.
@@ -116,6 +125,8 @@ const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]
       (m, inner) => (/\d+\s?:\s?\d+/.test(inner) && /^[\p{Script=Devanagari}\p{M}.\s\d:,;\-–]+$/u.test(inner) ? "" : m),
     ],
   ],
+  // The Tarok text puts "*" before words its glossary explains; the glossary is not part of the download.
+  "yer-list": [[/\*/g, ""]],
   // Vietnamese 1923 notes the Hebrew verse number in parentheses where it differs: "(030-1) Môi-se nói…".
   "vie1923": [[/\(\d{1,3}[-:]\d+\)\s*/g, ""]],
   // Open Urdu Contemporary Version: stray left-to-right and right-to-left marks, at the start of verses and inside words.
@@ -144,6 +155,12 @@ const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]
   "mya-judson": [[/\d+/g, ""]],
 };
 
+/**
+ * Versions whose Song of Songs types the speaker labels (a heading, not Scripture) into the verses in the VPL; the USFM
+ * marks them apart (\sp), so that book is read from it. Each must also be in VPL_CUTS_VERSES, which loads the USFM.
+ */
+const SONG_FROM_USFM = new Set(["npi-samakalin", "asg-ldti"]);
+
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */
 function usfmVerses(files: Record<string, Uint8Array>) {
   const out = new Map<string, string>();
@@ -154,8 +171,9 @@ function usfmVerses(files: Record<string, Uint8Array>) {
     const code = /\\id (\S+)/.exec(src)?.[1].toLowerCase();
     const body = src
       .replace(/\\(f|x|fe|fm)\s[\s\S]*?\\\1\*/g, "") // footnotes, their marks, cross-references
+      .replace(/\\fig\s[\s\S]*?\\fig\*/g, "") // pictures and their captions
       .split(/\r?\n/)
-      .filter((l) => !/^\\(ms\d?|mr|s\d?|r|sp|qa|cl|iex)(?![a-z0-9])/.test(l)) // headings and editors' notes
+      .filter((l) => !/^\\(ms\d?|mr|s\d?|sr|r|sp|qa|cl|iex)(?![a-z0-9])/.test(l)) // headings and editors' notes
       .join("\n");
     const unmark = (s: string) => s.replace(/\\\+?[a-z]+\d*\*/g, "").replace(/\\\+?[a-z]+\d* ?/g, "");
     let ch = "";
@@ -358,9 +376,7 @@ async function main() {
         restored++;
       } else if (bare(whole).length > bare(src).length) unmatched.push(`${code} ${chS}:${v}`);
     }
-    // The Nepali VPL types the Song of Songs' speaker labels (a heading, not Scripture) into the verses; the USFM
-    // marks them apart, so that book is read from it.
-    if (version.id === "npi-samakalin" && code === "SOL" && whole !== undefined) src = whole;
+    if (SONG_FROM_USFM.has(version.id) && code === "SOL" && whole !== undefined) src = whole;
     for (const [re, to] of SOURCE_CLEAN[version.id] ?? []) src = typeof to === "string" ? src.replace(re, to) : src.replace(re, to);
     let t = cleanText(src, !!version.import.stripBrackets);
     for (const [ref, from, to] of FIXES[version.id] ?? [])

@@ -1,0 +1,9 @@
+{
+  "$comment": "Maps lga-ibm verse slots onto the canonical \"eng\" grid used by kjv. Joined verses come from the \\v N-M markers in eBible.org's USFM (the VPL file keeps only the first number); verses the source divides differently at the end of 3 John, Revelation 12, Acts 19 or 2 Corinthians 13 go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "luk 23:16": "luk 23:16-17",
+    "rev 12:18": "rev 13:1"
+  }
+}

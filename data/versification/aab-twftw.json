@@ -1,0 +1,8 @@
+{
+  "$comment": "Maps aab-twftw verse slots onto the canonical \"eng\" grid used by kjv. verses the source divides differently at the end of 3 John, Revelation 12, Acts 19 or 2 Corinthians 13 go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$comment": "Maps asg-ldti verse slots onto the canonical \"eng\" grid used by kjv. Joined verses come from the \\v N-M markers in eBible.org's USFM (the VPL file keeps only the first number).",
+  "reference": "kjv",
+  "map": {
+    "gen 17:11": "gen 17:11-12"
+  }
+}

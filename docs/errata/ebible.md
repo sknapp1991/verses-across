@@ -55,6 +55,33 @@ Source files dated 11 Jul 2025.
 No source problems found: every book is identical to the USFM, no leftovers, no cut verses. Joined verses (`\v N-M`)
 are all marked in the USFM.
 
+## Underserved languages, wave 1 (15 texts, imported 2026-12-29)
+
+Found by the full compare and leftover scans. "Left out" means Verses Across removes it; everything else is published as
+the source has it.
+
+1. **asg (Cishingini).** The VPL types the Song of Songs' speaker labels (`\sp`) into the verse before them (5:1, 5:2,
+   6:13, 7:9, 8:5); Verses Across reads that book from the USFM. JER 8:2 starts with seven "@" (USFM and VPL; left out).
+2. **mbu (Mbula-Bwazza).** The VPL drops the `\qc` lines of LUK 23:38 and REV 5:2 (restored from the USFM). Twenty-two
+   backticks inside words (e.g. MAT 9:18 "kū`ndǝó") look like a mistyped accent; left as they are.
+3. **eka (Ekajuk).** 1SA 25:1: a mistyped section marker "/s" left in the verse; 1SA 30:13: a lone "/" (both left out).
+   1KI 18:24 "agun__ye" has two underscores inside a word; left as it is. Some numbers are glued to words
+   ("awubu,(57kilogram)", 1SA 17:5).
+4. **wlo (Wolio).** GEN 35:22: the VPL types the `\sr 35:22-29` line into the verse (left out). The VPL drops the text
+   after a `\po` paragraph in COL 1:2 and 2TH 1:1, and two other verses (restored). LUK 17:36 and 23:17 are empty.
+5. **bsp (Baga Sitemu).** MAT 21:41 ends "***" (left out). The USFM has a stray "1" after `\p` before JAS 4:1; the
+   plain-text file, which Verses Across reads for this text, does not have it.
+   MRK 9:44 and 9:46 are empty.
+6. **yer (Tarok).** 46 "*" before glossary words, with no glossary in the download (left out). 2CO 8:14 "0o" has a zero
+   typed in a word; left as it is.
+7. **yom (Yombe).** The VPL drops `\qm1` poetry lines at the ends of verses (ACT 7:6, ROM 9:33, 10:21, 1CO 1:31,
+   2CO 6:18, REV 4:11; restored). ACT 28:29 is absent.
+8. **ena (Apal).** Footnote callers "\fm *\fm*" in MAT 12:47, 16:2, 21:44 and LUK 23:34 are in the USFM, not the VPL.
+9. **lth (Thur), mfo (Mbe).** The VPL drops the `\pmr` line "all the people shall say Amen" in DEU 27:15-26, twelve
+   verses in each (restored).
+10. **Quotation marks typed as "<<", ">>", "<", ">"** and never converted: asg, mbu, eka, yer, lga, aab.
+11. **ada, lga, msc, sav, aab.** No source problems found by these checks.
+
 ## translations.csv against the copyright pages
 
 eBible.org's translations.csv (https://ebible.org/Scriptures/translations.csv, 1,568 rows, fetched 2026-12-29) was
