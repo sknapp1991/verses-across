@@ -22,6 +22,9 @@ import { BOOK_IDS_ES, bookNameEs } from "../src/i18n/books-es";
 import { DOOR_CHOICES, bibleHint } from "../src/lib/front-door";
 import { homeLine } from "../src/lib/simple-home";
 import { catalog } from "../src/lib/catalog";
+import { ACCENT_NAMES, PALETTE_PREVIEW } from "../src/lib/palette";
+import { SPACING_NAMES } from "../src/lib/text-spacing";
+import { STREAK_VIEWS } from "../src/lib/streak-view";
 
 let pass = 0;
 let fail = 0;
@@ -128,6 +131,16 @@ ok(EN["home.line.library"] === homeLine(true, true) && EN["home.line.simple"] ==
   const src = readFileSync("src/components/home-page.tsx", "utf8");
   for (const m of src.matchAll(/\{ href: "[^"]+", title: "([^"]+)", line: "([^"]+)",[^}]*k: "(\w+)" \}/g))
     ok(EN[`home.deep.${m[3]}.title`] === m[1] && EN[`home.deep.${m[3]}.line`] === m[2], `Go deeper ${m[3]}: same English as GO_DEEPER`);
+}
+// the looks, accents, spacing steps and streak choices (their English lives in the libs too)
+for (const [id, p] of Object.entries(PALETTE_PREVIEW)) ok(EN[`ctl.pal.${id}`] === p.name && EN[`ctl.pal.${id}Hint`] === p.hint, `look ${id}: same English as palette.ts`);
+for (const [id, name] of Object.entries(ACCENT_NAMES)) ok(EN[id === "auto" ? "ctl.auto" : `ctl.acc.${id}`] === name, `accent ${id}: same English as palette.ts`);
+ok(["ctl.off", "ctl.aLittle", "ctl.more", "ctl.most"].map((k) => EN[k]).join() === SPACING_NAMES.join(), "spacing steps: same English as text-spacing.ts");
+for (const v of STREAK_VIEWS) ok(EN[`set.streak.${v.id}`] === v.label && EN[`set.streak.${v.id}.hint`] === v.hint, `streak ${v.id}: same English as streak-view.ts`);
+{
+  const src = readFileSync("src/components/home-page.tsx", "utf8");
+  for (const m of src.matchAll(/\{ trad: "(\w+)", name: "([^"]+)", sub: "([^"]+)"/g))
+    ok(EN[`home.trad.${m[1]}`] === m[2] && EN[`home.trad.${m[1]}.sub`] === m[3], `Explore ${m[1]}: same English as EXPLORE`);
 }
 for (const simple of [true, false])
   for (const desk of [true, false])
