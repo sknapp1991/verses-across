@@ -103,6 +103,7 @@ export const en = {
   "gap.offer": "Show our AI translation into {lang}",
   "gap.notPart": "Not part of the {name}.",
   "gap.hide": "Hide",
+  "gap.readIn": "Read it in {name}",
 } as const satisfies Record<string, string>;
 
 export const es: Partial<Record<keyof typeof en, string>> = {
@@ -209,4 +210,5 @@ export const es: Partial<Record<keyof typeof en, string>> = {
   "gap.offer": "Mostrar nuestra traducción con IA al {lang}",
   "gap.notPart": "No forma parte de {name}.",
   "gap.hide": "Ocultar",
+  "gap.readIn": "Léelo en la {name}",
 };

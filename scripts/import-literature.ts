@@ -18,6 +18,7 @@
 import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { cached, gutenbergBody, resetVersion, ROOT, roman, writeChapter, type Verse } from "./lib/world";
+import { stripItalicMarks } from "./lib/italics";
 
 const MIRROR = (id: number) => `https://gutenberg.pglaf.org/cache/epub/${id}/pg${id}.txt`;
 /** The older layout on the same mirror (some books have no generated pg<n>.txt): /3/3/2/8/33283/33283-0.txt */
@@ -234,7 +235,7 @@ function cleanBlock(b: string) {
   if (/^\S+\.(jpg|jpeg|png|gif)\b/i.test(t)) return "";
   if (/^\[?\s*(Full Size|Enlarge|Larger image)\s*\]?$/i.test(t)) return ""; // a picture link's leftover text
   if (sentenceNumbers) b = b.replace(/^\s*\[\d{1,3}:\d{1,3}\]\s*/gm, "").replace(/\s?\((\d{1,3}:)?\d{1,3}\)\s?/g, " ").replace(/ {2,}/g, " ");
-  return b
+  return stripItalicMarks(b)
     .replace(/\[Illustration[\s\S]*?\]\s*\]?/gi, "")
     .replace(/\[_?(Copyright|Picture)[^\]]*\]\]?/gi, "")
     .replace(/\[Illustration[^\]]*\]/gi, "")
@@ -242,7 +243,6 @@ function cleanBlock(b: string) {
     .replace(longNoteMarks ? /\[(\d{1,4}|[A-Z]|[*†‡])\]/g : /\[(\d{1,3}|[A-Z]|[*†‡])\]/g, "")
     .replace(/\{\d{1,3}\}/g, "")
     .replace(/\s*\[(Pg|Page|p\.)\s*[\divxlcIVXLC]+\]\s*/g, " ") // page markers: [Pg 12], [Pg xix]
-    .replace(/_(?=\S)([^_\n]{1,200}?)_/g, "$1") // _italics_ (Gutenberg's plain-text italics)
     .replace(/<\/?(?:i|b|em|strong)>/gi, "") // a few Gutenberg texts keep HTML italics in the plain text
     .replace(/(^|\s)=(?=\S)([^=\n]+?)=(?=[\s.,;:!?]|$)/gm, "$1$2"); // =bold=
 }

@@ -15,7 +15,12 @@ import { DRAWER_W, useStudyDrawerShowing } from "@/lib/study-drawer";
 
 const KEY = "gs:navpos:v1"; // { x, y } as fractions of the window (pill centre)
 type Pos = { x: number; y: number };
-const DEFAULT: Pos = { x: 0.5, y: 0.94 }; // (a computer: low and centred, clear of the text lines above it)
+/** The pill's height, its gap from the bottom in the phone's corner spot, and its centre on a computer (share of the
+ *  height): where the default spot is, for things that must stay above it (strongs-numbers.tsx StrongsNote). */
+export const PILL_H = 48;
+export const PILL_PHONE_GAP = 18;
+export const PILL_DESK_Y = 0.94;
+const DEFAULT: Pos = { x: 0.5, y: PILL_DESK_Y }; // (a computer: low and centred, clear of the text lines above it)
 
 function readPos(): Pos | null {
   try {
@@ -115,7 +120,7 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
   const W = (typeof window === "undefined" ? 400 : window.innerWidth) - (drawer ? DRAWER_W : 0);
   const H = typeof window === "undefined" ? 800 : window.innerHeight;
   const pw = 124; // the pill's size (two 44px buttons, the grip, padding)
-  const ph = 48;
+  const ph = PILL_H;
   // The default spot moves up above the read-aloud bar while it's open.
   const y = !custom && raised ? 0.78 : pos.y;
   // Phone default: the bottom right corner (out of the way of the text); above the player, or its chip, while it reads.
@@ -126,7 +131,7 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
   const safeBottom = safeAreaBottom();
   // Never under the desktop reader bar (above it, z-[26]) or the phone's bottom tab bar (z-30), wherever it was dragged.
   const barBottom = typeof document === "undefined" ? 0 : (document.querySelector("[data-reader-toolbar]")?.getBoundingClientRect().bottom ?? 0);
-  const top = Math.min(H - ph - 6 - tabbarPx(), Math.max(Math.max(6, barBottom + 6), above ?? (phoneDefault ? H - ph - 18 - Math.max(safeBottom, tabbarPx()) : y * H - ph / 2)));
+  const top = Math.min(H - ph - 6 - tabbarPx(), Math.max(Math.max(6, barBottom + 6), above ?? (phoneDefault ? H - ph - PILL_PHONE_GAP - Math.max(safeBottom, tabbarPx()) : y * H - ph / 2)));
   const aside = !wide && navSeen && !dragging;
 
   const startDrag = (e: React.PointerEvent) => {
