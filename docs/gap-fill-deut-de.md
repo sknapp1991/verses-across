@@ -106,7 +106,7 @@ applied: D3 chose "Asidäer" for both places (the Greek has one sigma).
 
 ## Second pass, Dec 29: every remaining verse, planted errors, a non-Claude check, a slant check, a final sample
 
-Run with `npx tsx scripts/translate/run.mts luther1912-ai-deut` (the ai-translation-standard skill, "How to run it");
+Run with `npx tsx scripts/translate/run.mts luther1912-ai-deut` (docs/ai-translation-standard.md, "How to run it");
 the pass bar was frozen in this record (below) before any check ran.
 
 - **Full check.** Every verse outside the first sample, **3,292**, read against the Greek by 10 fresh Claude reviewers

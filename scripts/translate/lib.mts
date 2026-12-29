@@ -37,7 +37,7 @@ export type Text = {
   /** What reviewers must read first for the conventions (paths, sections). */
   conventions: string;
   /** Was a brief written and kept BEFORE drafting? Never written after the fact. */
-  brief: { status: "kept" | "not kept" | "thin" | "none recorded"; path?: string; note: string };
+  brief: { status: "kept" | "kept privately (not in the repository)" | "not kept" | "thin" | "none recorded"; path?: string; note: string };
   load(): Unit[];
   /** Verses already read in full against the source by an earlier pass (left out of the full check). */
   priorChecked?(u: Unit): boolean;
@@ -272,8 +272,8 @@ export const TEXTS: Record<string, Text> = {
   "rvr1909-ai-deut": deut("es", "rvr1909-ai-deut", "Deuterocanon in Spanish (RVR 1909 style)", "docs/gap-fill-deut-es.md", { status: "not kept", note: "A written brief was used (data/raw/deut-es/BRIEF.txt, git-ignored) and is not kept; the record keeps its rules." }),
   "lsg1910-ai-deut": deut("fr", "lsg1910-ai-deut", "Deuterocanon in French (Segond 1910 style)", "docs/gap-fill-deut-fr.md", { status: "not kept", note: "A written brief was used and is not kept; the record keeps the conventions." }),
   "luther1912-ai-deut": deut("de", "luther1912-ai-deut", "Deuterocanon in German (Luther 1912 style)", "docs/gap-fill-deut-de.md", { status: "not kept", note: "A written brief was used and is not kept; the record keeps the conventions." }),
-  "diodati-ai-deut": deut("it", "diodati-ai-deut", "Deuterocanon in Italian (Diodati style)", "docs/gap-fill-deut-it.md", { status: "kept", path: "data/raw/deut-it/BRIEF.txt", note: "Full brief kept (git-ignored copy on the build PC; its rules are in the record)." }),
-  "synodal-ai-deut": deut("ru", "synodal-ai-deut", "Deuterocanon in Russian (Synodal style)", "docs/gap-fill-deut-ru.md", { status: "kept", path: "data/raw/deut-ru/BRIEF.txt", note: "Full brief kept (git-ignored copy on the build PC; its rules are in the record)." }),
+  "diodati-ai-deut": deut("it", "diodati-ai-deut", "Deuterocanon in Italian (Diodati style)", "docs/gap-fill-deut-it.md", { status: "kept privately (not in the repository)", path: "data/raw/deut-it/BRIEF.txt", note: "Full brief kept (git-ignored copy on the build PC; its rules are in the record)." }),
+  "synodal-ai-deut": deut("ru", "synodal-ai-deut", "Deuterocanon in Russian (Synodal style)", "docs/gap-fill-deut-ru.md", { status: "kept privately (not in the repository)", path: "data/raw/deut-ru/BRIEF.txt", note: "Full brief kept (git-ignored copy on the build PC; its rules are in the record)." }),
   "ai-men": {
     version: "ai-men", title: "Mencius", target: "en", srcLang: "Classical Chinese", srcCode: "lzh", record: "docs/mencius-second-pass.md",
     conventions: "docs/mencius-second-pass.md (no brief was recorded: judge only whether the English says what the Chinese says; a plain modern English rendering is the style; romanisation is pinyin)",

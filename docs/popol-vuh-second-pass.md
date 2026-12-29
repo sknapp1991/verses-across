@@ -1,10 +1,10 @@
 # Popol Vuh: AI translation (ai-popol), second pass (Dec 2026)
 
-The record of the checks run on our AI translation of the Popol Vuh from the Spanish (Ximénez, 1857 ed.) (scripts/translate/run.mts; standard: the ai-translation-standard skill). Brief: none recorded (No brief for the translation is recorded (the Spanish cleaning is in its import script).)
+The record of the checks run on our AI translation of the Popol Vuh from the Spanish (Ximénez, 1857 ed.) (scripts/translate/run.mts; standard: docs/ai-translation-standard.md). Brief: none recorded (No brief for the translation is recorded (the Spanish cleaning is in its import script).)
 
 ## What was done (Dec 29)
 
-Run with `npx tsx scripts/translate/run.mts ai-popol` (the ai-translation-standard skill, "How to run it"); the pass
+Run with `npx tsx scripts/translate/run.mts ai-popol` (docs/ai-translation-standard.md, "How to run it"); the pass
 bar below was frozen before any check ran. No earlier check was recorded, so every paragraph was read; this text failed
 its final sample twice, and under the frozen bar that meant reading every paragraph again each time.
 

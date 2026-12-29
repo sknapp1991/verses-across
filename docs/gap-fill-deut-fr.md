@@ -128,7 +128,7 @@ take Segond's own form where Segond has the place (Beth-Tsur). The section title
 
 ## Second pass, Dec 29: every remaining verse, planted errors, a non-Claude check, a slant check, a final sample
 
-Run with `npx tsx scripts/translate/run.mts lsg1910-ai-deut` (the ai-translation-standard skill, "How to run it"); the
+Run with `npx tsx scripts/translate/run.mts lsg1910-ai-deut` (docs/ai-translation-standard.md, "How to run it"); the
 pass bar was frozen in this record (below) before any check ran.
 
 - **Full check.** Every verse outside the first sample, **3,291**, read against the Greek by 10 fresh Claude reviewers

@@ -1,10 +1,10 @@
 # Huainanzi: AI translation (ai-hnz), second pass (Dec 2026)
 
-The record of the checks run on our AI translation of the Huainanzi from the Classical Chinese (scripts/translate/run.mts; standard: the ai-translation-standard skill). Brief: kept (A written glossary and style guide, with chapter 1 as the model.)
+The record of the checks run on our AI translation of the Huainanzi from the Classical Chinese (scripts/translate/run.mts; standard: docs/ai-translation-standard.md). Brief: kept (A written glossary and style guide, with chapter 1 as the model.)
 
 ## What was done (Dec 29)
 
-Run with `npx tsx scripts/translate/run.mts ai-hnz` (the ai-translation-standard skill, "How to run it"); the pass bar
+Run with `npx tsx scripts/translate/run.mts ai-hnz` (docs/ai-translation-standard.md, "How to run it"); the pass bar
 below was frozen before any check ran. No earlier verse-by-verse check was recorded, so every passage was read.
 
 - **Full check.** All **819** passages read against the Chinese by 12 fresh Claude reviewers (Sonnet), then the five

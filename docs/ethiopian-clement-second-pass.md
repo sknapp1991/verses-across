@@ -135,7 +135,7 @@ between the languages because Grébaut's "(ne) ... (pas)" or "tous (deux)" becam
 
 ## Dec 29: cross-family and slant checks
 
-Run with `npx tsx scripts/translate/run.mts ai-qal` (the ai-translation-standard skill). The text had already been read
+Run with `npx tsx scripts/translate/run.mts ai-qal` (docs/ai-translation-standard.md). The text had already been read
 in full (above), so this pass added the two checks the standard asks for that had not been run.
 
 - **Cross-family check.** All 552 verses read beside Grébaut's French by a local model of a different family

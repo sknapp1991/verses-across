@@ -1,6 +1,6 @@
 /**
  * The translation pipeline: one resumable command per text, for making and checking our AI translations to the
- * standard in the ai-translation-standard skill (FOBAI-based: brief kept first, full verse check, planted errors,
+ * standard in docs/ai-translation-standard.md (FOBAI-based: brief kept first, full verse check, planted errors,
  * cross-family pass, slant check, frozen pass bar, final fresh sample). First real run: the Dec 29 second pass.
  *
  *   npx tsx scripts/translate/run.mts <version>                 status: which stages are done, what's waiting
@@ -81,7 +81,7 @@ function recordPath() {
 function ensureRecord() {
   const p = recordPath();
   if (!existsSync(p)) {
-    writeFileSync(p, `# ${T.title}: AI translation (${version}), second pass (Dec 2026)\n\nThe record of the checks run on our AI translation of the ${T.title} from the ${T.srcLang} (scripts/translate/run.mts; standard: the ai-translation-standard skill). Brief: ${T.brief.status} (${T.brief.note})\n`, "utf8");
+    writeFileSync(p, `# ${T.title}: AI translation (${version}), second pass (Dec 2026)\n\nThe record of the checks run on our AI translation of the ${T.title} from the ${T.srcLang} (scripts/translate/run.mts; standard: docs/ai-translation-standard.md). Brief: ${T.brief.status} (${T.brief.note})\n`, "utf8");
   }
 }
 function setSection(tag: string, body: string, frozen: boolean) {
@@ -802,7 +802,7 @@ const stagePass3 = () => stagePassN(3), stageFinal3 = () => stageFinalN(3);
 
 // ---------- decision records (per-verse translator's notes, machine-readable) ----------
 /**
- * data/translation-notes/<version>.json, schema 2 (documented in the ai-translation-standard skill):
+ * data/translation-notes/<version>.json, schema 2 (documented in docs/ai-translation-standard.md):
  *   { schema: 2, version, work, generated, about, notes: Note[] }
  *   Note = { book, chapter, verse, verses, source, chosen, earlier, alternatives, why, kind, stage, from }
  *     book/chapter      the folder and chapter in data/texts/<work>/<version>/

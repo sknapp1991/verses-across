@@ -1,10 +1,10 @@
 # Hadith (book 1 of nine collections): AI translation (hadith-en-ai), second pass (Dec 2026)
 
-The record of the checks run on our AI translation of the Hadith (book 1 of nine collections) from the Arabic (scripts/translate/run.mts; standard: the ai-translation-standard skill). Brief: thin (the rules are recorded only in brief, in the commit that added it).
+The record of the checks run on our AI translation of the Hadith (book 1 of nine collections) from the Arabic (scripts/translate/run.mts; standard: docs/ai-translation-standard.md). Brief: thin (the rules are recorded only in brief, in the commit that added it).
 
 ## What was done (Dec 29)
 
-Run with `npx tsx scripts/translate/run.mts hadith-en-ai` (the ai-translation-standard skill). This pass ran only the
+Run with `npx tsx scripts/translate/run.mts hadith-en-ai` (docs/ai-translation-standard.md). This pass ran only the
 two checks below. **A correction to the frozen bar's wording:** it first said the text was "already read in full"; that
 was wrong, and the wording below now says so (the bar's criteria are unchanged). The record (the commit that added it) shows about 190 of the 413 reports reviewed against the Arabic, so a full
 verse-by-verse check, with planted errors and a final sample, is still to do. The methods page keeps "Sample".

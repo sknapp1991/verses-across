@@ -170,7 +170,7 @@ const ROWS: AiTranslationRow[] = [
     source: "Greek Septuagint (Brenton's edition, public domain)",
     model: "Claude (our work log names an Opus helper running it)",
     spec: "Yes",
-    specNote: "A full written brief (kept), and conventions taken from the 1885 Diodati itself; the translators were told not to reproduce Diodati's own translation of these books, or any modern Italian Bible.",
+    specNote: "A full written brief (kept privately, not in the repository), and conventions taken from the 1885 Diodati itself; the translators were told not to reproduce Diodati's own translation of these books, or any modern Italian Bible.",
     check: "Every verse",
     checkNote:
       "A first sample (794 verses) found 22 errors (2.8%), so every other verse (3,288) was then read against the Greek by 13 more reviewers: 93 changes. A final random sample of 200 verses, read by a new reviewer, found 0 errors.",
@@ -185,7 +185,7 @@ const ROWS: AiTranslationRow[] = [
     source: "Greek Septuagint (Brenton's edition, public domain)",
     model: "Claude (our work log names an Opus helper running it)",
     spec: "Yes",
-    specNote: "A full written brief (kept), and conventions taken from the Synodal as we carry it; the translators were told not to reproduce the Synodal's own 19th-century translation of these books, or any modern Russian Bible.",
+    specNote: "A full written brief (kept privately, not in the repository), and conventions taken from the Synodal as we carry it; the translators were told not to reproduce the Synodal's own 19th-century translation of these books, or any modern Russian Bible.",
     check: "Every verse",
     checkNote:
       "Every verse (4,082) read against the Greek by reviewers who had not translated it. The first two reviews came back fast with few changes, so 77 errors were planted at random across all 13 parts and those two parts were reviewed again by new reviewers; all 77 plants were caught. 39 real errors were found and fixed (about 1.0%). A final random sample of 200 verses, read by a new reviewer, found 0 errors.",

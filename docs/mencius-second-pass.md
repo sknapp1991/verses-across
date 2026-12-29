@@ -1,12 +1,12 @@
 # Mencius: AI translation (ai-men), second pass (Dec 2026)
 
-The record of the checks run on our AI translation of the Mencius from the Classical Chinese (scripts/translate/run.mts; standard: the ai-translation-standard skill). Brief: none recorded (No brief or glossary is recorded.)
+The record of the checks run on our AI translation of the Mencius from the Classical Chinese (scripts/translate/run.mts; standard: docs/ai-translation-standard.md). Brief: none recorded (No brief or glossary is recorded.)
 
 ## What was done (Dec 29, 2026)
 
 Mencius was among our first AI translations (Nov 6); no brief, glossary or second reading was recorded, and none is
 written now after the fact. This pass is the first full check, run with `npx tsx scripts/translate/run.mts ai-men`
-(the ai-translation-standard skill, "How to run it"). The pass bar was frozen in this record (below) before any check.
+(docs/ai-translation-standard.md, "How to run it"). The pass bar was frozen in this record (below) before any check.
 
 - **Full check.** Every passage, **259**, read against the Chinese (Project Gutenberg #24178) by 4 fresh Claude
   reviewers (Sonnet). **40 planted errors** hidden first (12 dropped negations, 8 numbers, 8 names, 8 left-out

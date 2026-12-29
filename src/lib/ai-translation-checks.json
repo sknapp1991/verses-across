@@ -330,7 +330,7 @@
  "diodati-ai-deut": {
   "version": "diodati-ai-deut",
   "updated": "2026-12-29",
-  "brief": "kept",
+  "brief": "kept privately (not in the repository)",
   "verses": 4082,
   "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
   "priorChecked": 0,
@@ -567,7 +567,7 @@
  "synodal-ai-deut": {
   "version": "synodal-ai-deut",
   "updated": "2026-12-29",
-  "brief": "kept",
+  "brief": "kept privately (not in the repository)",
   "verses": 4082,
   "bar": "Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
   "priorChecked": 0,

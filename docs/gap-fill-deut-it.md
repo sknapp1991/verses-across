@@ -242,7 +242,7 @@ as the French); Judith 16:11 "temettero" as the Greek has it (Brenton's English 
 
 ## Dec 29: cross-family and slant checks
 
-Run with `npx tsx scripts/translate/run.mts diodati-ai-deut` (the ai-translation-standard skill). This version had
+Run with `npx tsx scripts/translate/run.mts diodati-ai-deut` (docs/ai-translation-standard.md). This version had
 already been read in full (above), so this pass added the two checks the standard asks for that had not been run.
 
 - **Cross-family check.** A random **1,200** of the 4,082 verses translated back into English by a local model of a
@@ -263,6 +263,8 @@ already been read in full (above), so this pass added the two checks the standar
 
 Pass bar, frozen 2026-12-29 18:35 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only, on a text already read in full): every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.
 <!-- /translate:bar diodati-ai-deut -->
+
+Brief status since renamed "kept privately (not in the repository)": the brief is git-ignored.
 
 <!-- translate:report diodati-ai-deut -->
 ### Second pass (Dec 29): results (written by scripts/translate/run.mts)

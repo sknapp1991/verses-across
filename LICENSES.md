@@ -365,7 +365,7 @@ the Huainanzi's Chinese and the Persian and Japanese originals from Wikisource) 
 ## Our word alignments and verse maps: CC0 (Dec 29 2026, the owner's decision)
 
 Our machine alignment of Strong's numbers to the words of a translation (`data/strongs/<version>/` for the versions
-named as our alignment under "Word study data") and our verse-numbering maps (`data/versification/`) are dedicated to
+named as our alignment under "Word study data", including the Chinese Union Version, `cuv-s`) and our verse-numbering maps (`data/versification/`) are dedicated to
 the public domain under **CC0 1.0** (https://creativecommons.org/publicdomain/zero/1.0/). This covers only our work, not
 the underlying texts, which keep their own licenses. The Old Testament numbers in those alignments come from the Open
 Scriptures Hebrew Bible and stay under its CC BY 4.0 licence: credit it when you use them. Where the tag files carry a
@@ -378,17 +378,17 @@ translation's own words (the Bíblia Livre, CC BY 4.0), those words keep that tr
   Maccabees, made by Claude for Verses Across from the Septuagint in Brenton's edition (public domain, eBible.org
   grcbrent), in the vocabulary and spelling of the 1909 revision; CC0 1.0. **Not part of the
   Reina-Valera 1909**: shown only in its column, only for these books, only when the reader asks, always with a note
-  saying what it is. `scripts/import-gap-fill.ts`, `scripts/check-gap-fill.ts`, sample second pass in
+  saying what it is. `scripts/import-gap-fill.ts`, `scripts/check-gap-fill.ts`, full second pass (every verse) in
   `docs/gap-fill-deut-es.md`.
 - **AI translation into French of the Deuterocanon, from the Greek Septuagint, in the style of the Louis Segond 1910**
   (`lsg1910-ai-deut`): the same seven books from the same Greek, in the vocabulary and spelling of the Segond 1910,
   "le Seigneur" for κύριος; CC0 1.0. **Not part of the Louis Segond 1910**, shown the same way in
-  its column. Sample second pass in `docs/gap-fill-deut-fr.md`.
+  its column. Full second pass (every verse) in `docs/gap-fill-deut-fr.md`.
 - **AI translation into German of the Deuterocanon, from the Greek Septuagint, in the style of the Luther Bible 1912**
   (`luther1912-ai-deut`): the same seven books from the same Greek, in the vocabulary and 1912 spelling of the Luther
   Bible, "der HERR" for κύριος meaning God; CC0 1.0. **Not part of the Luther 1912 text we carry**
   (eBible.org's edition has no Apocrypha) and **not Luther's own translation** of these books, shown the same way in
-  its column. Sample second pass in `docs/gap-fill-deut-de.md`.
+  its column. Full second pass (every verse) in `docs/gap-fill-deut-de.md`.
 - **AI translation into Italian of the Deuterocanon, from the Greek Septuagint, in the style of the Diodati Bible**
   (`diodati-ai-deut`): the same seven books from the same Greek, in the vocabulary and spelling of the 1885 Diodati,
   "il Signore" for κύριος meaning God; CC0 1.0. **Not part of the Diodati text we carry** (eBible.org's 1885 revision
@@ -2268,6 +2268,13 @@ shared under the same licence. Changed: split into chapters and verses, footnote
   Louis Segond 1910, Diodati, the Russian Synodal and the Bíblia Livre: our own machine alignment
   (`scripts/realign-strongs.ts`), which takes the Old Testament numbers from the Open Scriptures Hebrew Bible (below) together with the tagged KJV
   and the New Testament numbers from the tagged KJV and Greek TR; it can be off by a word.
+- **Chinese Union Version (Simplified, `cuv-s`) tags** — our own machine alignment (added Dec 29 2026). Chinese has no
+  spaces, so verses are first cut into words with jieba 0.42.1, Bible names found and kept whole
+  (`scripts/segment-zh.py`), then aligned with the KJV and the Hebrew/Greek (`scripts/realign-strongs.ts`). On an answer
+  key written by AI (Claude) from the Hebrew/Greek, not reviewed by a person (`scripts/strongs-answer-key.json`,
+  checked by `scripts/test-strongs-key.mts`), 95.8% of 826 tagged content words were right and 80.7% of keyed words
+  have a number. The held-back half (95.3%) was also used as the pass/fail gate, so it is a validation figure, not an
+  independent test. It can be off by a word.
 - **Berean Standard Bible tags** — the publisher's own translation tables, https://bereanbible.com/bsb_tables.tsv
   (3rd printing, fetched Dec 28 2026), not a machine alignment. Public domain: the terms page
   (https://berean.bible/terms.htm), "Clarification 12-1-26": "All files offered for download via BereanBible.com,

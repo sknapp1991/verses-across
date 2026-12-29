@@ -180,7 +180,7 @@ The translations themselves (the source of truth the imports read) are in `data/
 
 ## Dec 29: slant check and the cross-family question (1-3 Meqabyan, Sinodos)
 
-Run with `npx tsx scripts/translate/run.mts <version>` (the ai-translation-standard skill). These texts had already
+Run with `npx tsx scripts/translate/run.mts <version>` (docs/ai-translation-standard.md). These texts had already
 been read in full (above), so this pass added only the checks the standard asks for that had not been run.
 
 - **Cross-family check: not possible.** No local model on this PC reads Ge'ez reliably (qwen3.5-9b misread a 1
