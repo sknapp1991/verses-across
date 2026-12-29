@@ -302,6 +302,17 @@ export default function AboutPage() {
               </a>
               .
             </li>
+            <li id="delete-data" className="scroll-mt-20">
+              <strong className="text-ink">Deleting your data.</strong> No account is needed to ask. Feedback reports: email{" "}
+              <a href="mailto:privacy@versesacross.com" className={a}>
+                privacy@versesacross.com
+              </a>{" "}
+              with roughly what you sent and when, and we&rsquo;ll delete it within 30 days. Your locked sync copy (with your study groups):
+              delete it yourself in My Study → Sync. Kept only for a set time, then deleted automatically:{!LIB && " testers’ chat posts after 30 days and"} reports
+              of a group message after 90 days; group chat messages, which we can&rsquo;t read, stop being shown after 90 days. Helper
+              conversations are never stored. The anonymous counts can&rsquo;t be deleted for one person, because nothing in them points to you;
+              Private mode stops them.
+            </li>
             <li>
               Like every website, our host (Cloudflare) briefly handles standard technical data such as your IP address, to
               deliver pages and to limit abuse.
