@@ -1779,6 +1779,19 @@ footnote markers are left out; each version's note in `data/catalog.json` says h
   1911-25), from Benziger's "Complete American Edition", Gutenberg #17611, #17897, #18755, #19950.
 - **The Quran: Rodwell and Sale** — J. M. Rodwell (1861), Gutenberg #2800; George Sale (1734), Gutenberg #7440. Older
   translations by non-Muslims; matched to the Hafs verse numbers by a computer alignment (see their notes).
+- **Le Koran, French** (`kazimirski`, `scripts/import-kazimirski.ts`): Albin de Kazimirski Biberstein (d. 1887), Paris:
+  Charpentier, 1869 printing (first published 1840), from French Wikisource's transcription
+  (https://fr.wikisource.org/wiki/Le_Koran_(Traduction_de_Kazimirski); page status "proofread" once; Wikisource's own
+  contributions CC BY-SA 4.0). Footnotes left out. The transcription mixes in some readings of the earlier editions
+  and has many slips. It was compared with OCR of the 1869 page images and of older printings, and flagged places were
+  read on the images, and then all 523 page images were proofread verse by verse; the corrections are in `scripts/data/kazimirski-proof.txt`,
+  `scripts/data/kazimirski-print.txt` and the importer. The printing's older spellings are kept ("cortége"); where it
+  has a plain misprint the right word is kept (for example "Ismaël" at 21:85, and "il nous a préservés" at
+  52:27). The translator's own insertions, italic in the print, are shown as plain text. Capital A is
+  unaccented as printed; capital É, printed unevenly, is always accented. Small slips of spelling, capitals and
+  punctuation may remain in places.
+  His 6,238 numbered verses (and the unnumbered opening line of sura 1) are matched to the Hafs numbering in 6,080 cells by a computer alignment (13 suras differ in
+  count); Hamidullah's translation from tanzil.net is read as the yardstick and none of it is shown or committed.
 - **The Gulistan** — Sa'di, tr. James Ross (1823; reprinted 1900), Gutenberg #13060.
 - **The Alchemy of Happiness** — al-Ghazali, tr. Claud Field (1910), Internet Archive `alchemyofhappine00algh`, OCR
   corrected.

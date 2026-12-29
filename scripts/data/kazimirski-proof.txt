@@ -1,0 +1,444 @@
+# Corrections to the French Wikisource text of Kazimirski, each read on the page image of the 1869 printing.
+# sura|his verse number|as transcribed (after clean())|as printed. Applied in order; each must be found exactly once.
+2|12|N’est-ce pas plutôt eux qui|Hélas ! ce sont eux-mêmes qui
+2|12|sots ? Mais|sots ? mais
+2|13|des fidèles, ils|des croyants, ils
+2|13|Nous avons la même croyance que vous|Nous sommes croyants
+2|13|se trouvent à l’écart, en société de leurs|ont rejoint en secret leurs
+2|19|que la foudre ne|que l’éclair ne
+2|28|et répande le|et répandra le
+2|34|d’usufruit temporaire.|d’usufruit temporaires.
+2|52|dites alors à|dîtes à
+2|52|créance avant que nous ayons|créance que nous n’ayons
+2|62|d’exemple terrible|d’exemples terribles
+2|81|donné la livre|donné le livre
+2|115|ajoutent aucune foi|ajoutent pas foi
+2|117|aucun équivalant|aucun équivalent
+2|118|tenta Abraham par des paroles|éprouvait Abraham par certaines paroles
+2|11|Ils commettent|Hélas ! ils commettent
+2|24|proposant cette parabole|offrant cela comme sujet de comparaison
+2|119|oratoire ; nous fîmes un pacte avec Abraham et Ismaël en leur disant : Purifiez|oratoire. Nous recommandâmes à Abraham et à Ismaël ceci : Rendez pure
+2|119|viendront pour y vaquer à la prière, aux génuflexions et aux prostrations|y viendront vaquer à la prière, faire des génuflexions et des prostrations
+2|180|Avant tant|Avant tout
+2|185|Ta piété|La piété
+2|190|op primez|opprimez
+2|195|les autres le font|les autres les font
+2|198|auront mérité|auront méritée
+2|200|a témoin des pensées de cœur|à témoin des pensées de son cœur
+2|231|gardes-la|gardez-la
+2|235|gardiez le secret|gardiez l’intention secrète
+2|237|selon ses moyens|selon ses facultés
+2|237|selon les siens|selon les siennes
+2|238|l’assignation de dot|la fixation de la dot
+2|259|Thaghout|Thagout
+2|260|Pieu|Dieu
+2|261|que les os|que des os
+2|262|que non cœur|que mon cœur
+2|284|pardonnera a qui|pardonnera à qui
+3|66|dans tes mains|dans les mains
+3|98|étiez. Il|étiez, il
+3|116|là crainte|la crainte
+3|147|la flûte|la fuite
+3|156|Semeuse|demeure
+3|192|accordez-nous|accorde-nous
+2|28|placer sur terre|placer sur la terre
+2|30|! Répondirent|! répondirent
+2|45|en quoique ce soit|en quoi que ce soit
+2|87|du culte du veau.|du culte du veau, ingrats qu’ils étaient.
+2|177|testateur au froment|testateur au moment
+2|177|un crime Dieu|un crime. Dieu
+2|200|te parlera de ce monde|te parlera de la vie de ce monde
+2|237|aucun péché de répudier|aucun péché à répudier
+2|239|Accomplissez exactement la prière, surtout celle du milieu. Levez-vous pénétrés|Observez avec soin les heures des prières et la prière du milieu, et levez-vous à la prière pénétrés
+2|241|leurs femmes leur assigneront un legs|leurs femmes, assigneront à celles-ci un legs
+3|66|été donnée » Disputeront|été donnée. Disputeront
+4|51|d’autre » dieux|d’autres dieux
+4|53|à l’égard de Dieu|au sujet de Dieu
+4|90|a égarés Tu|a égarés ? Tu
+7|44|ils crièrent|ils crieront
+7|52|se porte avec|se porta avec
+7|86|eu bien revenu|ou bien revenez
+7|103|laissent partir|laisse partir
+9|91|s’excuser : Et demander|s’excuser et demander
+12|48|qui consommeront|qui consumeront
+12|51|à ses femmes|à ces femmes
+12|51|vos désirs —|vos désirs ? —
+12|52|il dit : Ehje ne l’ai|il dit : Eh bien, que mon ancien maître sache maintenant que je ne l’ai
+12|53|si Dieu à pitié|si Dieu a pitié
+12|83|tout cela vous-même ;|tout cela vous-mêmes ;
+12|85|de parlerais Joseph|de parler de Joseph
+13|15|et cent qui implorent|et ceux qui implorent
+14|13|des hommes comme ;|des hommes comme vous ;
+15|78|Et somme les habitants|Et comme les habitants
+16|124|nombre du idolâtres|nombre des idolâtres
+17|37|Posez avec une|Pesez avec une
+17|75|ils l’auraient regardé|ils t’auraient regardé
+22|72|écoutez-là|écoutez-la
+22|72|ne sauront|ne sauraient
+27|10|Moïse te jeta|Moïse le jeta
+27|53|sont affaissée dans|sont affaissées dans
+27|54|et qui craignent|et qui craignaient
+27|93|Tai reçu ordre d’êtres résigné à volonté|J’ai reçu ordre d’être résigné à sa volonté
+34|30|disent. :|disent :
+35|34|fais-nous sortit|fais-nous sortir
+36|25|dans la paradis|dans le paradis
+39|60|tu lésas traités|tu les as traités
+40|29|les transgressées|les transgresseurs
+41|9|il a établi les montagnes|Il a établi les montagnes
+41|14|pis réfléchi|pas réfléchi
+42|27|il est le Protecteur|Il est le Protecteur
+42|53|Vers la sentier|Vers le sentier
+42|53|tout te qui|tout ce qui
+43|38|regret ne vous|regrets ne vous
+43|38|vous avec été|vous avez été
+48|27|sains et sauts|sains et saufs
+48|27|cheveux coupes|cheveux coupés
+50|15|bons savons|nous savons
+51|40|Nous l’avions saisi|Nous l’avons saisi
+53|6|C’est te Vigoureux|C’est le Vigoureux
+54|36|il se mirent|ils se mirent
+54|36|les menace.|les menaces.
+58|6|les ont précédé.|les ont précédés.
+63|8|La foule appartient|La force appartient
+72|19|se poussaient autour|se pressaient autour
+88|13|disposés par rangés|au-dessus du sol
+88|21|tu n’est|tu n’es
+88|25|C’est moi qu’ils redouteront|C’est à moi qu’ils retourneront
+90|17|ceux dpi croient|ceux qui croient
+92|7|nous rendront|nous rendrons
+92|16|ta révélation|la révélation
+102|8|voilà serez interrogés|vous serez interrogés
+104|7|envahira le cœur|envahira les cœurs
+6|136|échera|écherra
+10|61|bonté inouïe|bonté infinie
+17|35|détendu|défendu
+18|13|amenée|amenés
+25|9|Las méchants|Les méchants
+26|78|droite voile|droite voie
+28|5|leurs années|leurs armées
+26|188|Chmib|Choaïb
+43|61|suives|suivez
+45|29|un honneur|un bonheur
+48|5|un honneur|un bonheur
+54|1|se tendit|se fendit
+57|4|assoir|asseoir
+9|35|leur lira|leur dira
+9|72|s’interdiront|s’interdisent
+34|45|Présentes|Présentez
+38|23|rajouter|l’ajouter
+38|31|de la vite|de la vue
+42|44|les méchante |les méchants 
+43|56|la fable clé|la fable de
+43|65|députer|disputer
+59|17|Leur un à|Leur fin à
+62|2|enseignant|enseignât
+66|3|communique |communiqua 
+72|8|flamboyante|flamboyants
+7|46|réprouvées|réprouvés
+16|36|a environné|a environnés
+20|36|je raccorde|je t’accorde
+36|47|Faite |Faites 
+39|38|Pieu|Dieu
+43|86|vous invoquer|vous invoquez
+17|69|vous invoquer|vous invoquez
+48|1|Nous ayons|Nous avons
+54|48|seront traîner|seront traînés
+55|60|du bleu|du bien
+63|1|ils disant|ils disent
+65|12|les arrêtés|les arrêts
+111|2|ne loi |ne lui 
+5|48|prix intime|prix infime
+7|99|sur le cœur|sur les cœurs
+9|8|jurés|jurée
+35|31|lis diront|Ils diront
+2|180|et qui n’aura pas|(et qui n’aura pas
+2|261|demanda, :|demanda :
+3|74|incrédules. après|incrédules après
+3|124|il est indulgent|Il est indulgent
+3|159|première fois et vous|première fois (et vous
+4|77|les. femmes|les femmes
+4|108|il est présent|Il est présent
+7|195|les justes. .|les justes.
+12|67|enfants !en|enfants ! en
+12|84|s’écria :, |s’écria :
+16|77|pour objet. de|pour objet de
+16|78|naissance. et|naissance, et
+16|116|mais. si|mais, si
+16|116|contraint. s’il|contraint, s’il
+16|118|sera. douloureux|sera douloureux
+18|53|l’univers. .|l’univers.
+23|40|à Dieu,, nous|à Dieu, nous
+24|43|aux hommes,.|aux hommes.
+26|76|les anciens,,|les anciens,
+26|78|droite voie ; .|droite voie ;
+27|11|peut-être (celui|peut-être celui
+51|39|apppuyé|appuyé
+11|62|et av ait suivi|et avait suivi
+12|89|ignorauce|ignorance
+39|30|e( puis|et puis
+35|25|Cest ainsi|C’est ainsi
+36|5|Ann que|Afin que
+5|49|Ame pour âme|âme pour âme
+40|5|la venté|la vérité
+7|170|leurs tète|leurs têtes
+4|26|déjà accomplit|déjà accompli
+16|124|d’Abra qui|d’Abraham qui
+34|44|été terrible)|été terrible !
+2|214|ora toire|oratoire
+2|214|peuvent Mais|peuvent. Mais
+2|27|terre ; Cette|terre ; cette
+39|40|peuple À agis|peuple ! agis
+39|54|serviteurs À vous|serviteurs ! vous
+7|5|avons envoyée des|avons envoyé des
+12|32|misé- rables|misérables
+7|168|monde à plus|monde a plus
+9|37|Dieu à interdit|Dieu a interdit
+22|17|jour de là |jour de la 
+23|64|dit là vérité|dit la vérité
+28|14|demanda dû |demanda du 
+66|1|Dieu à permis|Dieu a permis
+6|142|ce qui est du au|ce qui est dû au
+27|58|ta famille de Loth|la famille de Loth
+2|151|A ceux |À ceux 
+5|30|r dit a son f|r dit à son f
+5|35|a vie a tout |a vie à tout 
+5|35|a vie a un ho|a vie à un ho
+5|53| tous a Dieu | tous à Dieu 
+5|53|is il a voulu|is il à voulu
+5|64|t, et a ce qu|t, et à ce qu
+5|64|Dis a ceux |Dis à ceux 
+5|105| même a nos p| même à nos p
+5|120|A Dieu |À Dieu 
+6|1|égaux a leur |égaux à leur 
+6|1|uange a Dieu |uange à Dieu 
+6|12|Dis : A qui a|Dis : À qui a
+6|13|A lui a|À lui a
+6|19| ceux a qui i| ceux à qui i
+6|70|llent a la ro|llent à la ro
+6|81|uvoir la-dessu|uvoir là-dessu
+6|100|énies a Dieu,|énies à Dieu,
+6|122| vie, a qui n| vie, à qui n
+6|124|areil a ceux |areil à ceux 
+6|136|A qui é|À qui é
+6|153| vous a recom| vous à recom
+6|153|dèles a l’all|dèles à l’all
+6|155|Livre a Moise|Livre à Moise
+7|30|ments a ceux |ments à ceux 
+7|35|ont : Ou sont |ont : Où sont 
+7|36|oment ou elles|oment où elles
+7|46|vés : A quoi |vés : À quoi 
+7|65|in de la, je s|in de là, je s
+8|43| jour ou vous | jour où vous 
+9|1|phète a ceux |phète à ceux 
+9|3|ureux a ceux |ureux à ceux 
+9|21|rdins ou ils g|rdins où ils g
+9|36| jour ou il cr| jour où il cr
+9|70|reils a ceux |reils à ceux 
+10|27|A ceux |À ceux 
+10|29|ieu : A vos p|ieu : À vos p
+10|29|ociés a Dieu |ociés à Dieu 
+10|64|A ceux |À ceux 
+10|65|A ceux-|À ceux-
+10|87|se et a son f|se et à son f
+10|87|alors a Moïse|alors à Moïse
+11|74|e mit a rire.|e mit à rire.
+11|105| jour ou tous | jour où tous 
+11|112|e mit a dispu|e mit à dispu
+11|116|ur et a l’ent|ur et à l’ent
+11|123|A Dieu |À Dieu 
+12|79|— A Dieu |— À Dieu 
+12|104|resse a tous.|resse à tous.
+14|20| pas. A cela | pas. À cela 
+14|34|nfer, ou ils s|nfer, où ils s
+14|35|égaux a Dieu |égaux à Dieu 
+15|18|A moins|À moins
+16|46|vres. A toi a|vres. À toi a
+16|54|A lui a|À lui a
+16|68|opres a vous |opres à vous 
+16|77|homme a qui n|homme à qui n
+16|90|ceté, a ceux |ceté, à ceux 
+16|94|point a cette|point à cette
+16|108| cœur a l’inf| cœur à l’inf
+17|45|loire a Dieu |loire à Dieu 
+17|54| jour ou Dieu | jour où Dieu 
+17|104| voué a la pe| voué à la pe
+17|108|loire a Dieu |loire à Dieu 
+18|30|A ceux-|À ceux-
+18|99|endra ou nous |endra où nous 
+19|2| jour ou il in| jour où il in
+19|9|rrivé a l’âge|rrivé à l’âge
+19|34| jour ou je se| jour où je se
+19|34| jour ou je mo| jour où je mo
+19|34| jour ou je na| jour où je na
+20|5|A lui a|À lui a
+22|47|mps ! A la fi|mps ! À la fi
+23|86|eur : A qui a|eur : À qui a
+24|5|A moins|À moins
+24|42|A Dieu |À Dieu 
+25|8|tous. A moins|tous. À moins
+26|13|s ont a me fa|s ont à me fa
+26|207|A quoi |À quoi 
+31|5|ayer. A de te|ayer. À de te
+35|33|A ceux |À ceux 
+37|59|A l’œuv|À l’œuv
+37|128|A l’exc|À l’exc
+37|135|A l’exc|À l’exc
+38|29|A David|À David
+42|43|A la vu|À la vu
+42|47|aveur a l’hom|aveur à l’hom
+42|49|A d’aut|À d’aut
+43|69|A vous |À vous 
+50|8| aime a retou| aime à retou
+52|9| jour ou le ci| jour où le ci
+52|45| jour ou ils s| jour où ils s
+54|40|ropre a servi|ropre à servi
+55|24|A lui a|À lui a
+55|58|blent a l’hya|blent à l’hya
+55|66|Ou jaill|Où jaill
+56|88|A celui|À celui
+56|89|A celui|À celui
+57|2|A lui a|À lui a
+57|6| jour a la nu| jour à la nu
+60|9|utres a le fa|utres à le fa
+65|11|A ceux |À ceux 
+68|37|crite ou vous |crite où vous 
+68|42| jour ou les j| jour où les j
+68|44|egrés a leur |egrés à leur 
+69|23|aisés a cueil|aisés à cueil
+69|28|A quoi |À quoi 
+70|28|n’est a l’abr|n’est à l’abr
+71|12|roire a la bo|roire à la bo
+71|29|si qu’a mes e|si qu’à mes e
+74|48|oment ou nous |oment où nous 
+78|38| jour ou l’esp| jour où l’esp
+79|6| jour ou reten| jour où reten
+79|46| jour ou ils l| jour où ils l
+82|19| jour ou une â| jour où une â
+83|28|taine ou se dé|taine où se dé
+83|31|aient a leurs|aient à leurs
+86|9| jour ou tout | jour où tout 
+19|78|coin duits|conduits
+100|5|les colonnes ; ennemies|les colonnes ennemies ;
+35|23|ont trait d’imposteurs|ont traité d’imposteurs
+6|51|: Peut-être|: peut-être
+11|115|ne Vous atteigne|ne vous atteigne
+12|11|Un Jour|Un jour
+12|11|notre père pourquoi|notre père ! pourquoi
+12|55|du pays : J’en|du pays ; j’en
+14|6|Moise dit|Moïse dit
+19|39|viendront, devant|viendront devant
+24|23|; Ils éprouveront|; ils éprouveront
+28|16|égard, Je|égard, je
+36|6|d’ entre|d’entre
+5|108|Le jour ou|Le jour où
+6|30|au jour ou|au jour où
+6|72|le jour ou|le jour où
+7|13|au jour ou|au jour où
+17|73|Le jour ou|Le jour où
+27|60|paix a ceux|paix à ceux
+4|154|Dieu à mis|Dieu a mis
+49|3|Dieu à disposé|Dieu a disposé
+2|106|ne t’atteindra|ne l’atteindra
+4|2|orphelins majeurs|orphelins devenus majeurs
+4|52|et ils hommes|et les hommes
+4|96|et qui tous adressera|et qui vous adressera
+6|116|ils s’écarteront|ils t’écarteront
+6|153|Nous t’imposerons|Nous n’imposerons
+7|85|de vous nuit à|de vous croit à
+8|9|se succèdent|se succédant
+9|5|partout on vous|partout où vous
+9|49|Ne sont-ils|N’y sont-ils
+9|84|préféré rester|préféré de rester
+9|119|aime revenir|aime à revenir
+11|87|faveur Dieu|faveur de Dieu
+12|43|et sept épis desséchés|et sept autres épis desséchés
+12|56|ainsi une nous|ainsi que nous
+12|76|il n’aurai pas|il n’aurait pas
+12|79|Si te le faisais|Si je le faisais
+14|13|veut entre ses|veut d’entre ses
+16|91|la volonté Dieu|la volonté de Dieu
+17|42|choisis ses pour fils|choisis pour ses fils
+18|2|de le part|de la part
+18|55|commises lui-même|commises lui-mêmes
+18|64|ils rencontreront|ils rencontrèrent
+19|48|j’implore le|j’implorerai le
+20|74|de Dieu de moi|de Dieu ou de moi
+22|18|sur fa terre|sur la terre
+22|66|Nous ayons établi|Nous avons établi
+23|63|autres fers les|autres vers les
+23|89|voue|vous
+26|146|qu’on tous laissera|qu’on vous laissera
+27|58|exception de la femme|exception de sa femme
+28|43|et lu preuve|et la preuve
+30|6|ne doutent pas|ne se doutent pas
+30|26|rentrer ta son sein|rentrer dans son sein
+30|36|à pleine mains|à pleines mains
+31|4|Ils dont dirigés|Ils sont dirigés
+34|51|comment atteindraient|comment y atteindraient
+37|11|et ils cieux|et les cieux
+37|57|livrés ai supplice|livrés au supplice
+39|38|Celui mie Dieu|Celui que Dieu
+39|39|voulait qu’accorder|voulait m’accorder
+40|66|et la ciel|et le ciel
+41|44|pour ils cœurs|pour les cœurs
+54|4|récits on il|récits où il
+54|27|enverrons ans femelle|enverrons une femelle
+56|14|la tenue de|la venue de
+57|27|d’entre aux qui|d’entre eux qui
+60|4|que nous n’imiterez|que vous n’imiterez
+66|4|Dieu nous pardonnera|Dieu vous pardonnera
+69|9|vécu avant ici|vécu avant lui
+69|44|sur nom compte|sur notre compte
+73|11|Accords|Accorde
+73|14|Le jour on la|Le jour où la
+84|7|à qui ou donnera|à qui on donnera
+87|6|Nous l’enseignerons|Nous t’enseignerons
+105|5|dont la grain|dont le grain
+4|83|dans la trait|dans la nuit
+6|16|Dieu lut aura|Dieu lui aura
+7|182|à toute preuve|à toute épreuve
+6|141|par folle, par|par folie, par
+59|4|Est-ce, parce|Et ce, parce
+78|24|d’aucune|ni aucune
+58|8|avec eux, ce|avec eux, en
+5|53|il à voulu|il a voulu
+6|151|Dieu à défendu|Dieu a défendu
+6|153|vous à recommandé|vous a recommandé
+2|88|séjour éternel à|séjour éternel, à
+2|88|vous les juifs,|vous, juifs,
+4|18|envoyé » et|envoyé, et
+4|19|contre elles » enfermez|contre elles, enfermez
+12|50|demande-lui ce voulaient|demande-lui ce que voulaient
+12|51|qui avait sollicité|qui avais sollicité
+45|22|a appose|a apposé
+2|89|Mais non, ils|Mais non. Ils
+5|89|Ô croyants ! N’interdisez|O croyants ! n’interdisez
+5|89|au-delà|au delà
+5|91|serments, Mais|serments, mais
+5|91|violeriez ; Et|violeriez ; et
+6|100|lui ! Il est|lui ! il est
+6|102|adorez-le ; Il|adorez-le ; il
+6|103|regards : Le|regards : le
+8|15|Ô croyants ! Lorsque|O croyants ! lorsque
+11|85|! Leur dit-il|! leur dit-il
+11|86|! Remplissez|! remplissez
+15|79|vengeance ; nous|vengeance. Nous
+28|8|la femme de Pharaon|La femme de Pharaon
+45|21|; IL|; il
+76|19|; En les|; en les
+86|1|NOCTURNE.|NOCTURNE,
+86|16|les miens|les miens.
+2|86|son absence, vous|son absence vous
+27|8|qu’Une|qu’une
+27|16|des Oiseaux|des oiseaux
+27|20|il passa en|Il passa en
+27|32|; Je ne|; je ne
+27|51|ils mirent en|Ils mirent en
+27|53|impies, il y a|impies. Il y a
+27|55|: commettrez|: Commettrez
+27|57|été là réponse|été la réponse
+27|59|pierres ; Quelle, fut|pierres. Qu’elle fut
+27|61|cependant Ils|cependant ils
+27|67|Quand ils|quand ils
+27|92|seront précipiter|seront précipités
+27|92|vous rétribues|vous rétribués

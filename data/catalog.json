@@ -2566,6 +2566,24 @@
       "versification": "hafs"
     },
     {
+      "id": "kazimirski",
+      "work": "quran",
+      "abbr": "Kazimirski",
+      "name": "Le Koran (A. de Kazimirski)",
+      "language": "fr",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1840,
+      "yearNote": "First published 1840; the text of the 1869 Charpentier printing",
+      "translator": "Albin de Kazimirski Biberstein",
+      "license": "Public Domain",
+      "licenseNote": "An older translation (first 1840; this is the text of the 1869 printing) by a non-Muslim. His verses are divided and numbered differently from the usual Hafs numbering, so they were matched to it by a computer alignment against a modern French translation (none of whose text is shown): where one of his verses covers several ayat it shows as one verse spanning them, and where he splits an ayah the parts are joined. His own verse number is shown where it differs. The alignment can be off by a verse in places. Footnotes are left out. The transcription was corrected against scans of the printed pages with the help of computer readings; the printing's older spellings are kept and only plain misprints are put right; capital É is always accented (the print is uneven); capital A is left unaccented as printed. Small slips of spelling, capitals and punctuation may remain in places. The translator's own insertions (in italics in the print, for example \"ô Mohammed !\" or \"(le Koran)\") are part of the text and are shown as plain text.",
+      "attribution": "Albin de Kazimirski Biberstein, Le Koran, an older translation by a non-Muslim translator (1840; text of the 1869 printing), public domain. Transcription from French Wikisource (CC BY-SA 4.0 for its contributors' work), corrected against the page images; small slips of spelling, capitals and punctuation may remain in places. His verses are matched by computer to the standard numbering and can be off by a verse in places.",
+      "sourceUrl": "https://fr.wikisource.org/wiki/Le_Koran_(Traduction_de_Kazimirski)",
+      "licensed": false,
+      "versification": "hafs"
+    },
+    {
       "id": "jowett-dial",
       "work": "plato-dialogues",
       "abbr": "Jowett",
