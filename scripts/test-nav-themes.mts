@@ -158,8 +158,8 @@ const { ThemesTopBar } = await import("../src/components/themes-top-bar");
 {
   const s = src("src/components/sidebar.tsx");
   ok(/SITE_SIDE === "scriptures" \? \(\["articles", "lab", "themes"\] as const\)/.test(s), "Shortcuts: Themes after Articles and the Study lab, Verses Across only");
-  ok(/themes: \{ label: "Themes", icon: <StarIcon width=\{18\} height=\{18\} \/>, href: "\/themes", cls: DESK_ADV \}/.test(s), "Shortcuts: Themes is a link, on a computer in Advanced (as Articles and the Study lab)");
-  ok(/settings: \{ label: "Settings",.*cls: SITE_SIDE === "scriptures" \? "menu-wide-adv" : undefined \}/.test(s), "Shortcuts: Settings takes the last row's two columns on Verses Across");
+  ok(/themes: \{ label: t\("menu\.themes"\), icon: <StarIcon width=\{18\} height=\{18\} \/>, href: "\/themes", cls: DESK_ADV \}/.test(s), "Shortcuts: Themes is a link, on a computer in Advanced (as Articles and the Study lab)");
+  ok(/settings: \{ label: t\("menu\.settings"\),.*cls: SITE_SIDE === "scriptures" \? "menu-wide-adv" : undefined \}/.test(s), "Shortcuts: Settings takes the last row's two columns on Verses Across");
   ok(/@media \(min-width: 768px\) and \(min-height: 501px\) \{\s*html:not\(\[data-mode="simple"\]\) \.menu-wide-adv \{\s*grid-column: span 2 \/ span 2;/.test(src("src/app/globals.css")), "globals.css: .menu-wide-adv only on a computer in Advanced");
   // nine rows on a computer in Advanced (home, My Study, Guided, Group, Progress, Articles, Study lab, Themes, Settings;
   // More is phone-only): Settings spanning two makes five even rows
@@ -180,7 +180,7 @@ const { ThemesTopBar } = await import("../src/components/themes-top-bar");
   const m = src("src/components/more-sheet.tsx");
   ok(/if \(scriptures\) openStudy\(href, \(\) => router\.push\(href\)\);\s*else router\.push\(href\);/.test(m), "More: Articles, Study lab and Themes open in the study tab (Library Across: here)");
   ok(/onClick=\{study\("\/themes"\)\}/.test(m) && /onClick=\{study\("\/articles"\)\}/.test(m) && /onClick=\{study\("\/study-lab"\)\}/.test(m), "More: all three go through the study tab");
-  ok(/<section aria-labelledby="more-explore-h"/.test(m) && /id="more-explore-h"[^>]*>\s*Explore\s*</.test(m), "More: the Explore group is a labelled section");
+  ok(/<section aria-labelledby="more-explore-h"/.test(m) && /id="more-explore-h"[^>]*>\s*(?:Explore|\{t\("more\.explore"\)\})\s*</.test(m), "More: the Explore group is a labelled section");
 }
 
 /* ---------- 5. the verse menu's Themes row (verse-menu.tsx, chapter-themes.ts, themes-list.tsx ?ch=) ---------- */

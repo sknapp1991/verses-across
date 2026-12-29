@@ -21,6 +21,7 @@ import { setTabbarHidden, useTabbarHidden } from "@/lib/tabbar";
 import { isShowing, openPanel, useUi, type PanelId } from "@/lib/ui-store";
 import { BookIcon, CalendarIcon, LibraryIcon, MoreIcon, SearchIcon } from "./icons";
 import { openSearch } from "./search-store";
+import { useT } from "@/i18n/use-t";
 
 const noSubscribe = () => () => {};
 const CHAPTER = /^\/read\/[^/]+\/[^/]+\/\d+/;
@@ -77,6 +78,7 @@ export function BottomTabs({ onMore, moreOpen }: { onMore: () => void; moreOpen:
     return () => document.removeEventListener("scroll", onScroll, true);
   }, []);
 
+  const t = useT();
   if (SITE_SIDE !== "scriptures") return null;
   const panelOn = (id: PanelId) => isShowing(u, xrefMode, id);
   const reading = !panelOn("search") && !panelOn("study") && !panelOn("plans") && !moreOpen;
@@ -84,7 +86,7 @@ export function BottomTabs({ onMore, moreOpen }: { onMore: () => void; moreOpen:
     <nav
       data-bt-bar
       data-no-swipe
-      aria-label="Main"
+      aria-label={t("tabs.main")}
       inert={hidden || undefined}
       aria-hidden={hidden || undefined}
       className="bt-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-panel pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] print:hidden"
@@ -102,27 +104,27 @@ export function BottomTabs({ onMore, moreOpen }: { onMore: () => void; moreOpen:
             aria-current={reading ? "page" : undefined}
             className={tab(reading)}
           >
-            <Face icon={<BookIcon />} label="Read" />
+            <Face icon={<BookIcon />} label={t("tabs.read")} />
           </Link>
         </li>
         <li className="flex">
           <button type="button" onClick={() => openSearch()} aria-current={panelOn("search") ? "page" : undefined} className={tab(panelOn("search"))}>
-            <Face icon={<SearchIcon />} label="Search" />
+            <Face icon={<SearchIcon />} label={t("tabs.search")} />
           </button>
         </li>
         <li className="flex">
           <button type="button" onClick={() => openPanel("study")} aria-current={panelOn("study") ? "page" : undefined} className={tab(panelOn("study"))}>
-            <Face icon={<LibraryIcon />} label="My Study" />
+            <Face icon={<LibraryIcon />} label={t("tabs.study")} />
           </button>
         </li>
         <li className="flex">
           <button type="button" onClick={() => openPanel("plans")} aria-current={panelOn("plans") ? "page" : undefined} className={tab(panelOn("plans"))}>
-            <Face icon={<CalendarIcon />} label="Guided" />
+            <Face icon={<CalendarIcon />} label={t("tabs.guided")} />
           </button>
         </li>
         <li className="flex">
           <button type="button" onClick={onMore} aria-current={moreOpen ? "page" : undefined} className={tab(moreOpen)}>
-            <Face icon={<MoreIcon />} label="More" />
+            <Face icon={<MoreIcon />} label={t("tabs.more")} />
           </button>
         </li>
       </ul>

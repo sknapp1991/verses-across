@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { findBook, getVersion, versionsForWork } from "../src/lib/catalog";
 import { parseWith } from "../src/lib/theme-compare";
+import { en } from "../src/i18n/en";
 import {
   BIBLE_START,
   BIBLE_VERSION,
@@ -110,8 +111,10 @@ ok(!DOOR_CHOICES[3].href && !DOOR_CHOICES[4].href, "a text and look around stay 
 
 const door = read("src/components/front-door.tsx");
 ok(/<Modal open=\{open\} onClose=\{skip\} variant="card"/.test(door), "a native dialog (modal.tsx): focus stays inside; Esc, a tap outside and a swipe down are Skip");
-ok(/label="What brings you here\?"/.test(door) && /<h2[^>]*>What brings you here\?<\/h2>/.test(door), "the dialog is named, with a heading");
-ok(/>\s*Skip\s*</.test(door), "a Skip button");
+// (the words come from the interface language, i18n: door.ask is "What brings you here?" in English)
+ok(/label=\{t\("door\.ask"\)\}/.test(door) && /<h2[^>]*>\{t\("door\.ask"\)\}<\/h2>/.test(door) && en["door.ask"] === "What brings you here?", "the dialog is named, with a heading");
+ok(/>\s*\{t\("door\.skip"\)\}\s*</.test(door) && en["door.skip"] === "Skip", "a Skip button");
+for (const c of DOOR_CHOICES) ok(en[`door.${c.id}.title`] === c.title && en[`door.${c.id}.line`] === c.line, `${c.id}: the interface's English words are the answer's own`);
 ok(/if \(get\(FRONT_DOOR_KEY\) === "shown"\) put\("skip"\)/.test(door), "the dialog's close after an answer doesn't overwrite the answer with skip");
 ok(/put\("shown"\);[^\n]*\n\s*markDoorShownThisVisit\(\);\n\s*setOpen\(true\)/.test(door), "marked as it opens (never back, answered or not)");
 ok(!/setMode\(/.test(door) && /pickOneVersion\(full, BIBLE_VERSION\)/.test(door), "Read the Bible: the device's own mode (no switch), the WEB first of the saved versions (none dropped)");
@@ -177,7 +180,7 @@ for (const simple of [true, false])
       ok(simple ? /simple view/.test(h.foot ?? "") : h.foot === null, `the Bible hint (${tag}): ${simple ? "says it is the simple view" : "no word about modes"}`);
     }
 // (the labels named are the reader's own: the top bar's Versions group, the chapter's version chip)
-ok(/<Group label="Versions">/.test(read("src/components/top-bar.tsx")) && /<span className="sr-only xl:not-sr-only xl:inline">Versions<\/span>/.test(read("src/components/top-bar.tsx")), "Versions is the top bar's label (Advanced, computer)");
+ok(/<Group label=\{t\("bar\.versions"\)\}>/.test(read("src/components/top-bar.tsx")) && /<span className="sr-only xl:not-sr-only xl:inline">\{t\("bar\.versions"\)\}<\/span>/.test(read("src/components/top-bar.tsx")) && en["bar.versions"] === "Versions", "Versions is the top bar's label (Advanced, computer)");
 ok(/aria-label=\{`Versions: \$\{abbrs\.join\(", "\)\}\. Change versions and languages`\}/.test(read("src/components/reader.tsx")), "the chapter's version chip shows the version's abbreviation (WEB)");
 ok((BIBLE_HINT_KEY as string) !== FRONT_DOOR_KEY, "the hint has its own key");
 
@@ -214,7 +217,7 @@ ok(/\{SITE_SIDE === "scriptures" && <FrontDoorHint pathname=\{pathname\} \/>\}/.
 ok(/\[aria-label="Read aloud"\]/.test(door.slice(door.indexOf("export function FrontDoorHint"))), "the hint never opens while the read-aloud player is open");
 ok(/const AVOID = "\[data-audio-dock\], \[data-note-avoid\], \[data-chapter-nav\]"/.test(door) && /var\(--tabbar-h, 0px\)/.test(door), "the hint keeps above the player, the chapter pill and the phone's tab bar");
 ok(/data-one-note/.test(door) && /news-card/.test(door), "the hint counts as a note on screen (the Ask bubble, install and colours cards keep away)");
-ok(/Take a 30-second tour/.test(read("src/components/today-card.tsx")) && /Take the tour/.test(read("src/components/today-card.tsx")), "Take the tour stays on Home");
+ok(/"set\.tour30" : "set\.tour"/.test(read("src/components/today-card.tsx")) && en["set.tour30"] === "Take a 30-second tour" && en["set.tour"] === "Take the tour", "Take the tour stays on Home");
 
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

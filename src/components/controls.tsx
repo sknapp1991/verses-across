@@ -45,8 +45,10 @@ import { pickOneVersion } from "@/lib/mode-versions";
 import { effectiveOpenOn } from "@/lib/simple-home";
 import { themeIsDark } from "@/lib/settings";
 import { openCustomColours } from "./custom-colours";
-import { ACCENT_NAMES, ACCENT_SWATCH, MAIN_PALETTES, PALETTE_PREVIEW, paletteForcesDark, UI_ACCENTS, type UiAccent, type UiPalette } from "@/lib/palette";
+import { ACCENT_SWATCH, MAIN_PALETTES, PALETTE_PREVIEW, paletteForcesDark, UI_ACCENTS, type UiAccent, type UiPalette } from "@/lib/palette";
 import { disableDailyPush } from "@/lib/push";
+import { tNow, useT } from "@/i18n/use-t";
+import type { MsgKey } from "@/i18n";
 
 /** An on/off switch (a sliding pill), used for the yes/no settings. */
 export function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (on: boolean) => void; label: React.ReactNode; hint?: React.ReactNode }) {
@@ -94,13 +96,14 @@ function useOneVersion() {
 export function ViewToggle({ full = false, compact = false, heading = false }: { full?: boolean; compact?: boolean; heading?: boolean }) {
   const view = useViewMode();
   const one = useOneVersion();
+  const t = useT();
   if (one) return null; // (UX study, Dec 15: Columns / Stacked with one version just confused readers)
   const opts = [
-    { id: "column" as const, label: "Columns", Icon: ColumnsIcon },
-    { id: "stacked" as const, label: "Stacked", Icon: RowsIcon },
+    { id: "column" as const, label: t("ctl.columns"), Icon: ColumnsIcon },
+    { id: "stacked" as const, label: t("ctl.stacked"), Icon: RowsIcon },
   ];
   const group = (
-    <div role="group" aria-label="Layout" className={`flex rounded-lg border border-line bg-raised p-0.5 ${full ? "w-full" : ""}`}>
+    <div role="group" aria-label={t("ctl.layout")} className={`flex rounded-lg border border-line bg-raised p-0.5 ${full ? "w-full" : ""}`}>
       {opts.map(({ id, label, Icon }) => (
         <button
           key={id}
@@ -108,7 +111,7 @@ export function ViewToggle({ full = false, compact = false, heading = false }: {
           aria-pressed={view === id}
           onClick={() => updateSettings({ view: id })}
           title={label}
-          aria-label={compact ? `${label} view` : undefined}
+          aria-label={compact ? t("ctl.viewOf", { label }) : undefined}
           className={`flex ${compact ? "h-8 px-2" : "h-11 px-3"} flex-1 items-center justify-center gap-1.5 rounded-md text-sm ${
             view === id ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"
           }`}
@@ -121,7 +124,7 @@ export function ViewToggle({ full = false, compact = false, heading = false }: {
   );
   return heading ? (
     <div className="space-y-2">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Layout</h3>
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.layout")}</h3>
       {group}
     </div>
   ) : (
@@ -135,6 +138,7 @@ export function ViewToggle({ full = false, compact = false, heading = false }: {
  */
 export function ZoomControl() {
   const { appZoom } = useSettings();
+  const t = useT();
   const set = (n: number) => {
     const z = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, n));
     updateSettings({ appZoom: z });
@@ -146,23 +150,23 @@ export function ZoomControl() {
   // (the buttons are sized in px, not rem, so the zoom never makes them too small to tap)
   const btn = "flex h-[44px] w-[44px] items-center justify-center rounded-md text-[18px] text-muted hover:text-ink disabled:opacity-40";
   return (
-    <div role="group" aria-label="Zoom" className="flex items-center rounded-lg border border-line bg-raised p-0.5">
+    <div role="group" aria-label={t("ctl.zoom")} className="flex items-center rounded-lg border border-line bg-raised p-0.5">
       <span role="status" className="sr-only">
-        Zoom {appZoom}%
+        {t("ctl.zoomN", { n: appZoom })}
       </span>
-      <button type="button" onClick={() => set(appZoom - 5)} disabled={appZoom <= ZOOM_MIN} aria-label="Zoom out" className={btn}>
+      <button type="button" onClick={() => set(appZoom - 5)} disabled={appZoom <= ZOOM_MIN} aria-label={t("ctl.zoomOut")} className={btn}>
         −
       </button>
       <button
         type="button"
         onClick={() => set(100)}
-        aria-label={appZoom !== 100 ? `Zoom ${appZoom}%: back to 100%` : "Zoom 100%"}
-        title={appZoom !== 100 ? "Back to 100%" : undefined}
+        aria-label={appZoom !== 100 ? t("ctl.zoomBack", { n: appZoom }) : t("ctl.zoomN", { n: 100 })}
+        title={appZoom !== 100 ? t("ctl.back100") : undefined}
         className="h-[44px] w-[52px] text-center text-[13px] tabular-nums text-faint hover:text-ink"
       >
         {appZoom}%
       </button>
-      <button type="button" onClick={() => set(appZoom + 5)} disabled={appZoom >= ZOOM_MAX} aria-label="Zoom in" className={btn}>
+      <button type="button" onClick={() => set(appZoom + 5)} disabled={appZoom >= ZOOM_MAX} aria-label={t("ctl.zoomIn")} className={btn}>
         +
       </button>
     </div>
@@ -171,14 +175,15 @@ export function ZoomControl() {
 
 export function FontSizeControl({ compact = false }: { compact?: boolean }) {
   const { fontSize } = useSettings();
+  const t = useT();
   const set = (n: number) => updateSettings({ fontSize: Math.min(FONT_MAX, Math.max(FONT_MIN, n)) });
   return (
-    <div role="group" aria-label="Text size" className="flex items-center rounded-lg border border-line bg-raised p-0.5">
+    <div role="group" aria-label={t("ctl.textSize")} className="flex items-center rounded-lg border border-line bg-raised p-0.5">
       <button
         type="button"
         onClick={() => set(fontSize - 2)}
         disabled={fontSize <= FONT_MIN}
-        aria-label="Smaller text"
+        aria-label={t("ctl.smaller")}
         className={`flex ${compact ? "h-8 w-8" : "h-11 w-11"} items-center justify-center rounded-md text-sm text-muted hover:text-ink disabled:opacity-40`}
       >
         A−
@@ -186,7 +191,7 @@ export function FontSizeControl({ compact = false }: { compact?: boolean }) {
       <span
         className={`${compact ? "w-6" : "w-8"} text-center text-xs tabular-nums text-faint`}
         aria-live="polite"
-        title={fontSize <= FONT_MIN ? "Smallest text size" : fontSize >= FONT_MAX ? "Largest text size" : undefined}
+        title={fontSize <= FONT_MIN ? t("ctl.smallest") : fontSize >= FONT_MAX ? t("ctl.largest") : undefined}
       >
         {fontSize}
       </span>
@@ -194,7 +199,7 @@ export function FontSizeControl({ compact = false }: { compact?: boolean }) {
         type="button"
         onClick={() => set(fontSize + 2)}
         disabled={fontSize >= FONT_MAX}
-        aria-label="Larger text"
+        aria-label={t("ctl.larger")}
         className={`flex ${compact ? "h-8 w-8" : "h-11 w-11"} items-center justify-center rounded-md text-base font-medium text-muted hover:text-ink disabled:opacity-40`}
       >
         A+
@@ -206,14 +211,15 @@ export function FontSizeControl({ compact = false }: { compact?: boolean }) {
 export function ThemeToggle() {
   // The Night look is always dark (palette.ts paletteForcesDark): the button says so and does nothing.
   const night = paletteForcesDark(useSettings().uiPalette);
+  const t = useT();
   return (
     <button
       type="button"
       // The current theme (incl. "system") is whatever class is on <html> right now.
       onClick={() => updateSettings({ theme: document.documentElement.classList.contains("dark") ? "light" : "dark" })}
       disabled={night}
-      aria-label={night ? "Light or dark: the Night look is always dark" : "Toggle dark mode"}
-      title={night ? "The Night look is always dark" : "Light / dark"}
+      aria-label={night ? t("ctl.nightAria") : t("ctl.toggleDark")}
+      title={night ? t("ctl.nightTitle") : t("ctl.lightDark")}
       className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-raised text-muted hover:text-ink disabled:opacity-50 disabled:hover:text-muted"
     >
       <SunIcon className="hidden dark:block" />
@@ -223,12 +229,13 @@ export function ThemeToggle() {
 }
 
 function VersionRow({ v, checked, onChange, disableUncheck }: { v: Version; checked: boolean; onChange: (c: boolean) => void; disableUncheck: boolean }) {
+  const t = useT();
   return (
     <label
       className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 hover:bg-raised ${
         checked && disableUncheck ? "cursor-default" : ""
       }`}
-      title={checked && disableUncheck ? "At least one version must stay selected" : undefined}
+      title={checked && disableUncheck ? t("ctl.keepOne") : undefined}
     >
       <input
         type="checkbox"
@@ -268,6 +275,7 @@ const SWATCHES = [
  */
 function ColorPicker({ value, onPick, label, children }: { value: string; onPick: (c: string) => void; label: string; children: React.ReactNode }) {
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  const t = useT();
   const btn = useRef<HTMLButtonElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -327,11 +335,11 @@ function ColorPicker({ value, onPick, label, children }: { value: string; onPick
             className={`mt-2 flex min-h-9 w-full items-center justify-center gap-2 rounded-lg text-xs hover:bg-raised ${value ? "text-muted" : "font-medium text-ink"}`}
           >
             <span className="h-4 w-4 rounded border border-line bg-ink" aria-hidden />
-            Normal (black, or white in dark mode)
+            {t("ctl.normalColour")}
           </button>
           <label className="flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-lg text-xs text-muted hover:bg-raised">
             <input type="color" value={value || "#888888"} onChange={(e) => onPick(e.target.value)} className="h-5 w-5 cursor-pointer border-0 bg-transparent p-0" />
-            More colours…
+            {t("ctl.moreColours")}
           </label>
         </div>
       )}
@@ -343,14 +351,15 @@ function ColorPicker({ value, onPick, label, children }: { value: string; onPick
 function VersionColorSwatch({ id, language, abbr }: { id: string; language: string; abbr: string }) {
   const s = useSettings();
   const own = s.versionColors[id];
+  const t = useT();
   const effective = own || (s.palette[language] ?? DEFAULT_PALETTE[language]) || "";
   return (
     <ColorPicker
       value={effective}
-      label={`${abbr} text colour`}
+      label={t("ctl.textColourOf", { abbr })}
       onPick={(c) => updateSettings({ versionColors: { ...getSettings().versionColors, [id]: c }, langColors: true })}
     >
-      <span className="flex h-11 w-9 shrink-0 cursor-pointer items-center justify-center" title={own ? `${abbr} colour (tap to change)` : `Pick a colour for ${abbr}`}>
+      <span className="flex h-11 w-9 shrink-0 cursor-pointer items-center justify-center" title={own ? t("ctl.colourOfTap", { abbr }) : t("ctl.pickColourFor", { abbr })}>
         <span
           className={`h-6 w-6 rounded-md border ${!s.langColors ? "border-dashed border-faint" : effective ? "border-transparent" : "border-line bg-ink"}`}
           style={{ background: s.langColors && effective ? effective : undefined }}
@@ -367,6 +376,7 @@ function VersionColorSwatch({ id, language, abbr }: { id: string; language: stri
 function OrderList({ versions, setVersions }: { versions: string[]; setVersions: (ids: string[]) => void }) {
   const listRef = useRef<HTMLOListElement>(null);
   const [drag, setDrag] = useState<{ id: string; over: number } | null>(null);
+  const t = useT();
   const move = (from: number, to: number) => {
     if (to < 0 || to >= versions.length || from === to) return;
     const next = [...versions];
@@ -381,8 +391,8 @@ function OrderList({ versions, setVersions }: { versions: string[]; setVersions:
   };
   if (versions.length < 2) return null;
   return (
-    <section aria-label="Column order">
-      <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">Your columns, in order</h3>
+    <section aria-label={t("ctl.columnOrder")}>
+      <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.yourColumns")}</h3>
       <ol ref={listRef} className="space-y-1">
         {versions.map((id, i) => {
           const v = getVersion(id);
@@ -397,7 +407,7 @@ function OrderList({ versions, setVersions }: { versions: string[]; setVersions:
             >
               <button
                 type="button"
-                aria-label={`Drag to reorder ${v.abbr}`}
+                aria-label={t("ctl.dragReorder", { abbr: v.abbr })}
                 className="flex h-11 w-9 shrink-0 cursor-grab touch-none items-center justify-center text-faint active:cursor-grabbing"
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture(e.pointerId);
@@ -417,13 +427,13 @@ function OrderList({ versions, setVersions }: { versions: string[]; setVersions:
               <span className="min-w-0 flex-1 truncate text-sm">
                 <span className="font-medium">{v.abbr}</span> <span className="text-faint">{getLanguage(v.language).name}</span>
               </span>
-              <button type="button" aria-label={`Move ${v.abbr} up`} disabled={i === 0} onClick={() => move(i, i - 1)} className="flex h-11 w-9 items-center justify-center text-muted disabled:opacity-30">
+              <button type="button" aria-label={t("ctl.moveUp", { abbr: v.abbr })} disabled={i === 0} onClick={() => move(i, i - 1)} className="flex h-11 w-9 items-center justify-center text-muted disabled:opacity-30">
                 ▲
               </button>
-              <button type="button" aria-label={`Move ${v.abbr} down`} disabled={i === versions.length - 1} onClick={() => move(i, i + 1)} className="flex h-11 w-9 items-center justify-center text-muted disabled:opacity-30">
+              <button type="button" aria-label={t("ctl.moveDown", { abbr: v.abbr })} disabled={i === versions.length - 1} onClick={() => move(i, i + 1)} className="flex h-11 w-9 items-center justify-center text-muted disabled:opacity-30">
                 ▼
               </button>
-              <button type="button" aria-label={`Remove ${v.abbr}`} onClick={() => setVersions(versions.filter((x) => x !== id))} className="flex h-11 w-9 items-center justify-center text-muted hover:text-ink">
+              <button type="button" aria-label={t("ctl.remove", { abbr: v.abbr })} onClick={() => setVersions(versions.filter((x) => x !== id))} className="flex h-11 w-9 items-center justify-center text-muted hover:text-ink">
                 <CloseIcon width={16} height={16} />
               </button>
             </li>
@@ -444,8 +454,11 @@ export function SavedSetups() {
  * brings them back.
  */
 export const SETUPS_ON = false;
+/** A new setup's id (the time it was saved; only ever called from a tap). */
+const newSetupId = () => `${Date.now()}`;
 function SavedSetupsFull() {
   const s = useSettings();
+  const t = useT();
   const { ref, versions, setVersions } = useReaderState();
   const [name, setName] = useState("");
   const [naming, setNaming] = useState(false);
@@ -480,7 +493,7 @@ function SavedSetupsFull() {
   const active = mine.find((x) => x.id === s.activeSetup);
   const changed = !!active && !same(active);
   const save = () => {
-    const setup = { id: `${Date.now()}`, name: name.trim() || suggested, ...snapshot() };
+    const setup = { id: newSetupId(), name: name.trim() || suggested, ...snapshot() };
     updateSettings({ setups: [...s.setups, setup], activeSetup: setup.id });
     setName("");
     setNaming(false);
@@ -524,14 +537,14 @@ function SavedSetupsFull() {
         type="button"
         onClick={reset}
         className="min-h-10 w-full rounded-lg border border-line px-3 text-sm text-muted hover:border-faint hover:text-ink"
-        title="Default versions, text size, view, widths and colours (your highlights and notes stay)"
+        title={t("ctl.resetLookTitle")}
       >
-        Reset the look to default
+        {t("ctl.resetLook")}
       </button>
     );
   return (
     <div className="space-y-2">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Saved setups</h3>
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.savedSetups")}</h3>
       {mine.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {mine.map((x) =>
@@ -550,7 +563,7 @@ function SavedSetupsFull() {
                   onChange={(e) => setRenaming({ id: x.id, text: e.target.value })}
                   onBlur={rename}
                   onKeyDown={(e) => e.key === "Escape" && setRenaming(null)}
-                  aria-label={`New name for ${x.name}`}
+                  aria-label={t("ctl.newNameFor", { name: x.name })}
                   className="h-8 w-40 bg-transparent text-base outline-none md:text-sm"
                 />
                 <button type="submit" className="h-8 rounded-full bg-accent px-3 text-xs font-medium text-accent-ink">
@@ -562,7 +575,7 @@ function SavedSetupsFull() {
               key={x.id}
               className={`flex min-h-10 items-center rounded-full border text-sm ${x.id === s.activeSetup ? "border-accent bg-accent-soft text-accent" : "border-line bg-raised"}`}
             >
-              <button type="button" onClick={() => apply(x)} className="flex min-h-10 items-center gap-1.5 pl-3 pr-1" title={`Switch to ${x.name}`}>
+              <button type="button" onClick={() => apply(x)} className="flex min-h-10 items-center gap-1.5 pl-3 pr-1" title={t("ctl.switchTo", { name: x.name })}>
                 <span className="flex">
                   {x.versions.slice(0, 4).map((id) => {
                     const v = getVersion(id);
@@ -575,8 +588,8 @@ function SavedSetupsFull() {
               <button
                 type="button"
                 onClick={() => setRenaming({ id: x.id, text: x.name })}
-                aria-label={`Rename setup ${x.name}`}
-                title="Rename"
+                aria-label={t("ctl.renameSetup", { name: x.name })}
+                title={t("ctl.rename")}
                 className="flex h-10 w-7 items-center justify-center text-faint hover:text-ink"
               >
                 <PencilIcon width={13} height={13} />
@@ -584,7 +597,7 @@ function SavedSetupsFull() {
               <button
                 type="button"
                 onClick={() => updateSettings({ setups: s.setups.filter((y) => y.id !== x.id) })}
-                aria-label={`Delete setup ${x.name}`}
+                aria-label={t("ctl.deleteSetup", { name: x.name })}
                 className="flex h-10 w-8 items-center justify-center text-faint hover:text-ink"
               >
                 <CloseIcon width={14} height={14} />
@@ -607,11 +620,11 @@ function SavedSetupsFull() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={suggested}
-            aria-label="Setup name"
+            aria-label={t("ctl.setupName")}
             className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-raised px-3 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
           />
           <button type="submit" className="h-11 rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink">
-            Save
+            {t("ctl.save")}
           </button>
         </form>
       ) : (
@@ -620,7 +633,7 @@ function SavedSetupsFull() {
           onClick={() => setNaming(true)}
           className="min-h-11 w-full rounded-lg border border-dashed border-line text-sm text-muted hover:border-faint hover:text-ink"
         >
-          + Save as a new setup ({suggested}, {s.fontSize}px{s.langColors ? ", colours" : ""})
+          {t(s.langColors ? "ctl.saveNewColours" : "ctl.saveNew", { suggested, px: s.fontSize })}
         </button>
       )}
       <div className="flex flex-wrap gap-2">
@@ -629,18 +642,18 @@ function SavedSetupsFull() {
             type="button"
             onClick={update}
             className="min-h-10 flex-1 rounded-lg bg-accent px-3 text-sm font-medium text-accent-ink"
-            title={`Save the current look into “${active!.name}”`}
+            title={t("ctl.saveInto", { name: active!.name })}
           >
-            Save changes to “{active!.name}”
+            {t("ctl.saveChanges", { name: active!.name })}
           </button>
         )}
         <button
           type="button"
           onClick={reset}
           className="min-h-10 flex-1 rounded-lg border border-line px-3 text-sm text-muted hover:border-faint hover:text-ink"
-          title="Default versions, text size, view, widths and colours (your setups, highlights and notes stay)"
+          title={t("ctl.resetTitle")}
         >
-          Reset to default
+          {t("ctl.reset")}
         </button>
       </div>
     </div>
@@ -653,15 +666,16 @@ export function ChapterSwipeControl() {
   // each side keeps its own choice: the Library's books flow as one long scroll by default
   const onLibrary = sideOfWork(useReaderState().ref.work) === "library"; // the side of the page being read (as the reader uses)
   const flow = onLibrary ? continuousLibrary : continuousScroll;
+  const t = useT();
   const opts = [
-    { id: "one" as const, label: "One finger" },
-    { id: "two" as const, label: "Two fingers" },
-    { id: "off" as const, label: "Off" },
+    { id: "one" as const, label: t("ctl.oneFinger") },
+    { id: "two" as const, label: t("ctl.twoFingers") },
+    { id: "off" as const, label: t("ctl.off") },
   ];
   return (
     <div className="space-y-2">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Swipe to change chapter</h3>
-      <div role="radiogroup" aria-label="Swipe to change chapter" className="flex rounded-lg border border-line bg-raised p-0.5">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.swipe")}</h3>
+      <div role="radiogroup" aria-label={t("ctl.swipe")} className="flex rounded-lg border border-line bg-raised p-0.5">
         {opts.map((o) => (
           <button
             key={o.id}
@@ -677,26 +691,26 @@ export function ChapterSwipeControl() {
       </div>
       <p className="text-xs text-faint">
         {chapterSwipe === "off"
-          ? "Use the ‹ › buttons to change chapter."
-          : `Swipe ${chapterSwipe === "two" ? "with two fingers " : ""}sideways across most of the screen and let go. In Column view, swipe past the first or last column.`}
+          ? t("ctl.swipeOffHint")
+          : t(chapterSwipe === "two" ? "ctl.swipeTwoHint" : "ctl.swipeHint")}
       </p>
       <Switch
         checked={flow}
         onChange={(on) => updateSettings(onLibrary ? { continuousLibrary: on } : { continuousScroll: on })}
-        label={onLibrary ? "Continuous scroll in the Library" : "Continuous scroll"}
-        hint={onLibrary ? "A book reads as one long scroll: the next chapter follows below" : "The next chapter follows below as you read"}
+        label={onLibrary ? t("ctl.continuousLibrary") : t("ctl.continuous")}
+        hint={onLibrary ? t("ctl.continuousLibraryHint") : t("ctl.continuousHint")}
       />
       {flow && (
         <Switch
           checked={autoStudied}
           onChange={(on) => updateSettings({ autoStudied: on })}
-          label="Mark chapters as studied as I scroll on"
-          hint="Scrolling into the next chapter marks the one you finished"
+          label={t("ctl.autoStudied")}
+          hint={t("ctl.autoStudiedHint")}
         />
       )}
       {/* Phones have the ‹ › in the pinned bar above the text; the floating pair is for wider screens. */}
       <div className="hidden desk:block">
-        <Switch checked={floatingNav} onChange={(on) => updateSettings({ floatingNav: on })} label="Floating ‹ › chapter buttons" />
+        <Switch checked={floatingNav} onChange={(on) => updateSettings({ floatingNav: on })} label={t("ctl.floatingNav")} />
       </div>
     </div>
   );
@@ -705,20 +719,21 @@ export function ChapterSwipeControl() {
 /** Private mode (src/lib/privacy.ts): one switch that stops everything that would send data off the device. */
 export function PrivacyControl({ heading = false }: { heading?: boolean }) {
   const { privateMode } = useSettings();
+  const t = useT();
   return (
     <div className="space-y-2">
-      {heading && <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Privacy</h3>}
+      {heading && <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.privacy")}</h3>}
       <Switch
         checked={privateMode}
         onChange={(on) => {
           updateSettings({ privateMode: on });
           if (on) disableDailyPush().catch(() => {}); // the daily verse notification stops too (push.ts)
         }}
-        label="Private mode: nothing leaves this device"
-        hint="Turns off the helper (Ask), the feedback form (you get our email address instead), the anonymous reading counts, sync, study groups and the daily verse notification. Reading, listening, notes and downloads all keep working."
+        label={t("ctl.private")}
+        hint={t("ctl.privateHint")}
       />
       <p className="text-xs text-faint">
-        Even with it off, nothing is collected unless you send it: a feedback report, a question to the helper, or turning on the daily verse notification. No account, no ads, no tracking.
+        {t("ctl.privateNote")}
       </p>
     </div>
   );
@@ -735,6 +750,7 @@ export function WidthControl() {
   const { simple } = useMode();
   const wideScreen = useMediaQuery(WIDE_QUERY, true);
   const single = view === "column" && versions.length === 1 && wideScreen && !landscape;
+  const t = useT();
   const column = view === "column" && !single;
   const key = column ? (landscape ? "colWidthLandscape" : "colWidth") : "stackWidth";
   const [min, max, auto] = column ? [COL_MIN, COL_MAX, landscape ? 14 : 17] : [STACK_MIN, STACK_MAX, 48];
@@ -792,13 +808,13 @@ export function WidthControl() {
     <div className="peek-keep space-y-1">
       <div className="flex items-center justify-between">
         <label htmlFor="width-range" className="text-xs font-semibold uppercase tracking-wide text-faint">
-          {column ? `Column width${landscape ? " (landscape)" : ""}` : "Reading width"}
+          {column ? (landscape ? t("ctl.colWidthLandscape") : t("ctl.colWidth")) : t("ctl.readWidth")}
           <span className="ml-2 font-normal normal-case tracking-normal tabular-nums">
-            {isAuto ? "auto" : `${value} rem`}
+            {isAuto ? t("ctl.autoLower") : `${value} rem`}
           </span>
         </label>
         <button type="button" onClick={() => updateSettings({ [key]: null })} className="min-h-8 text-xs text-accent underline-offset-2 hover:underline">
-          Auto
+          {t("ctl.auto")}
         </button>
       </div>
       <input
@@ -816,25 +832,26 @@ export function WidthControl() {
         onBlur={() => peek(false)}
         className="h-11 w-full accent-[var(--accent)]"
       />
-      <p className="text-[11px] text-faint">Drag to preview: the text shows through while you slide.</p>
+      <p className="text-[11px] text-faint">{t("ctl.dragPreview")}</p>
     </div>
   );
 }
 
-const ALIGNS: { id: TextAlign; label: string; lines: [number, number][] }[] = [
-  { id: "start", label: "Left", lines: [[4, 20], [4, 14], [4, 18], [4, 11]] },
-  { id: "center", label: "Center", lines: [[4, 20], [7, 17], [5, 19], [8, 16]] },
-  { id: "end", label: "Right", lines: [[4, 20], [10, 20], [6, 20], [13, 20]] },
-  { id: "justify", label: "Justified", lines: [[4, 20], [4, 20], [4, 20], [4, 13]] },
+const ALIGNS: { id: TextAlign; label: MsgKey; lines: [number, number][] }[] = [
+  { id: "start", label: "ctl.left", lines: [[4, 20], [4, 14], [4, 18], [4, 11]] },
+  { id: "center", label: "ctl.center", lines: [[4, 20], [7, 17], [5, 19], [8, 16]] },
+  { id: "end", label: "ctl.right", lines: [[4, 20], [10, 20], [6, 20], [13, 20]] },
+  { id: "justify", label: "ctl.justified", lines: [[4, 20], [4, 20], [4, 20], [4, 13]] },
 ];
 
 /** Verse text alignment: left, center, right or justified. */
 export function AlignControl() {
   const { textAlign } = useSettings();
+  const t = useT();
   return (
     <div className="space-y-1">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Text alignment</h3>
-      <div role="radiogroup" aria-label="Text alignment" className="flex rounded-lg border border-line bg-raised p-0.5">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.alignment")}</h3>
+      <div role="radiogroup" aria-label={t("ctl.alignment")} className="flex rounded-lg border border-line bg-raised p-0.5">
         {ALIGNS.map((a) => (
           <button
             key={a.id}
@@ -842,7 +859,7 @@ export function AlignControl() {
             role="radio"
             aria-checked={textAlign === a.id}
             onClick={() => updateSettings({ textAlign: a.id })}
-            title={a.label}
+            title={t(a.label)}
             className={`flex h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-md text-[11px] ${
               textAlign === a.id ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"
             }`}
@@ -852,11 +869,11 @@ export function AlignControl() {
                 <path key={i} d={`M${x1} ${2 + i * 4.5}H${x2}`} />
               ))}
             </svg>
-            {a.label}
+            {t(a.label)}
           </button>
         ))}
       </div>
-      <p className="text-[11px] text-faint">Hebrew and Arabic are read from the right, so for them Left and Right swap.</p>
+      <p className="text-[11px] text-faint">{t("ctl.rtlNote")}</p>
     </div>
   );
 }
@@ -926,9 +943,10 @@ export function WidthButton() {
   const column = useViewMode() === "column";
   const { simple } = useMode();
   const one = useOneVersion();
+  const t = useT();
   if (simple && one) return null;
   return (
-    <ToolPopover label={column ? "Column width" : "Reading width"} title={column ? "Column width" : "Reading width"} text="Width" icon={<WidthIcon width={18} height={18} />}>
+    <ToolPopover label={column ? t("ctl.colWidth") : t("ctl.readWidth")} title={column ? t("ctl.colWidth") : t("ctl.readWidth")} text={t("ctl.width")} icon={<WidthIcon width={18} height={18} />}>
       <WidthControl />
     </ToolPopover>
   );
@@ -937,33 +955,37 @@ export function WidthButton() {
 /** Reading toolbar: text alignment (the button shows the current one). */
 export function AlignButton() {
   const { textAlign } = useSettings();
-  const name = ALIGNS.find((a) => a.id === textAlign)?.label ?? "Left";
+  const t = useT();
+  const name = t(ALIGNS.find((a) => a.id === textAlign)?.label ?? "ctl.left");
   return (
-    <ToolPopover label={`Text alignment: ${name}`} title="Text alignment: left, center, right or justified" text="Align" icon={<AlignGlyph id={textAlign} />}>
+    <ToolPopover label={t("ctl.alignmentIs", { name })} title={t("ctl.alignTitle")} text={t("ctl.align")} icon={<AlignGlyph id={textAlign} />}>
       <AlignControl />
     </ToolPopover>
   );
 }
 
-const FONTS: { id: ReaderFont; label: string }[] = [
-  { id: "reading", label: "Default" },
-  { id: "literata", label: "Literata" },
-  { id: "readable", label: "Readable" },
-  { id: "serif", label: "Serif" },
-  { id: "sans", label: "Sans" },
-  { id: "mono", label: "Mono" },
+// (labels are i18n keys: Literata, Serif, Sans and Mono are typeface names and stay as they are)
+const FONTS: { id: ReaderFont; label: MsgKey }[] = [
+  { id: "reading", label: "ctl.fontDefault" },
+  { id: "literata", label: "ctl.fontLiterata" },
+  { id: "readable", label: "ctl.fontReadable" },
+  { id: "serif", label: "ctl.fontSerif" },
+  { id: "sans", label: "ctl.fontSans" },
+  { id: "mono", label: "ctl.fontMono" },
 ];
-const SPACINGS: { id: keyof typeof LINE_SPACINGS; label: string }[] = [
-  { id: "tight", label: "Tight" },
-  { id: "normal", label: "Normal" },
-  { id: "loose", label: "Loose" },
+const SPACINGS: { id: keyof typeof LINE_SPACINGS; label: MsgKey }[] = [
+  { id: "tight", label: "ctl.tight" },
+  { id: "normal", label: "ctl.normal" },
+  { id: "loose", label: "ctl.loose" },
 ];
-const CONTRASTS: { id: TextContrast; label: string }[] = [
-  { id: "soft", label: "Soft" },
-  { id: "normal", label: "Normal" },
-  { id: "strong", label: "Strong" },
+const CONTRASTS: { id: TextContrast; label: MsgKey }[] = [
+  { id: "soft", label: "ctl.soft" },
+  { id: "normal", label: "ctl.normal" },
+  { id: "strong", label: "ctl.strong" },
 ];
-const PARA_NAMES = ["Tightest", "Tight", "Normal", "Roomy", "Roomiest"];
+const PARA_NAMES: MsgKey[] = ["ctl.tightest", "ctl.tight", "ctl.normal", "ctl.roomy", "ctl.roomiest"];
+/** text-spacing.ts SPACING_NAMES, step by step ("Off", "A little", "More", "Most"). */
+const SPACING_KEYS: MsgKey[] = ["ctl.off", "ctl.aLittle", "ctl.more", "ctl.most"];
 
 /** A row of choices with one picked (font, line spacing, contrast). */
 function Choices<T extends string | number>({ label, items, value, onPick, render }: { label: string; items: { id: T; label: string }[]; value: T; onPick: (id: T) => void; render?: (it: { id: T; label: string }) => React.ReactNode }) {
@@ -1000,11 +1022,13 @@ export function TypographyControls() {
   const at = PARA_SPACINGS.indexOf(paraSpacing as (typeof PARA_SPACINGS)[number]);
   const step = at < 0 ? PARA_SPACINGS.indexOf(1) : at;
   const setStep = (i: number) => updateSettings({ paraSpacing: PARA_SPACINGS[Math.max(0, Math.min(PARA_SPACINGS.length - 1, i))] });
+  const t = useT();
+  const tr = <T extends string>(list: { id: T; label: MsgKey }[]) => list.map((x) => ({ id: x.id, label: t(x.label) }));
   return (
     <>
       <Choices
-        label="Font"
-        items={FONTS}
+        label={t("ctl.font")}
+        items={tr(FONTS)}
         value={readerFont}
         onPick={(id) => updateSettings({ readerFont: id })}
         render={(it) => (
@@ -1018,22 +1042,22 @@ export function TypographyControls() {
           </>
         )}
       />
-      <Choices label="Line spacing" items={SPACINGS} value={spacing} onPick={(id) => updateSettings({ lineSpacing: LINE_SPACINGS[id] })} />
+      <Choices label={t("ctl.lineSpacing")} items={tr(SPACINGS)} value={spacing} onPick={(id) => updateSettings({ lineSpacing: LINE_SPACINGS[id] })} />
       <div className="space-y-1">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Space between verses and paragraphs</h3>
-        <div role="group" aria-label="Space between verses and paragraphs" className="flex items-center rounded-lg border border-line bg-raised p-0.5">
-          <button type="button" onClick={() => setStep(step - 1)} disabled={step <= 0} aria-label="Less space between verses and paragraphs" className="flex h-11 w-12 items-center justify-center rounded-md text-lg text-muted hover:text-ink disabled:opacity-40">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.paraSpace")}</h3>
+        <div role="group" aria-label={t("ctl.paraSpace")} className="flex items-center rounded-lg border border-line bg-raised p-0.5">
+          <button type="button" onClick={() => setStep(step - 1)} disabled={step <= 0} aria-label={t("ctl.paraLess")} className="flex h-11 w-12 items-center justify-center rounded-md text-lg text-muted hover:text-ink disabled:opacity-40">
             −
           </button>
           <span aria-live="polite" className="flex-1 text-center text-sm">
-            {PARA_NAMES[step]}
+            {t(PARA_NAMES[step])}
           </span>
-          <button type="button" onClick={() => setStep(step + 1)} disabled={step >= PARA_SPACINGS.length - 1} aria-label="More space between verses and paragraphs" className="flex h-11 w-12 items-center justify-center rounded-md text-lg text-muted hover:text-ink disabled:opacity-40">
+          <button type="button" onClick={() => setStep(step + 1)} disabled={step >= PARA_SPACINGS.length - 1} aria-label={t("ctl.paraMore")} className="flex h-11 w-12 items-center justify-center rounded-md text-lg text-muted hover:text-ink disabled:opacity-40">
             +
           </button>
         </div>
       </div>
-      <Choices label="Text contrast" items={CONTRASTS} value={textContrast} onPick={(id) => updateSettings({ textContrast: id })} />
+      <Choices label={t("ctl.contrast")} items={tr(CONTRASTS)} value={textContrast} onPick={(id) => updateSettings({ textContrast: id })} />
     </>
   );
 }
@@ -1048,21 +1072,23 @@ export function TextSpacingControls() {
   const { letterSpacing, wordSpacing, readerFont } = useSettings();
   const { simple } = useMode();
   const state = { readerFont, letterSpacing, wordSpacing };
-  const steps = (list: readonly number[]) => list.map((id, i) => ({ id, label: SPACING_NAMES[i] }));
+  const t = useT();
+  // (SPACING_NAMES are the English words, kept in step with SPACING_KEYS)
+  const steps = (list: readonly number[]) => list.map((id, i) => ({ id, label: SPACING_KEYS[i] ? t(SPACING_KEYS[i]) : SPACING_NAMES[i] }));
   return (
     <>
       <Switch
         checked={isEasierReading(state)}
         onChange={(on) => updateSettings(easierReadingPatch(on))}
-        label="Easier reading"
-        hint="A font with letters that are easy to tell apart (Atkinson Hyperlegible), with a little more space between letters and words."
+        label={t("ctl.easier")}
+        hint={t("ctl.easierHint")}
       />
       {spacingRowsShown(simple, state) && (
         <>
-          <Choices label="Letter spacing" items={steps(LETTER_SPACINGS)} value={letterSpacing} onPick={(id) => updateSettings({ letterSpacing: id })} />
-          <Choices label="Word spacing" items={steps(WORD_SPACINGS)} value={wordSpacing} onPick={(id) => updateSettings({ wordSpacing: id })} />
+          <Choices label={t("ctl.letterSpacing")} items={steps(LETTER_SPACINGS)} value={letterSpacing} onPick={(id) => updateSettings({ letterSpacing: id })} />
+          <Choices label={t("ctl.wordSpacing")} items={steps(WORD_SPACINGS)} value={wordSpacing} onPick={(id) => updateSettings({ wordSpacing: id })} />
           {(letterSpacing > 0 || wordSpacing > 0) && (
-            <p className="-mt-1 text-xs text-muted">Letter spacing is only for scripts whose letters stand apart (Latin, Greek, Cyrillic, Ge&rsquo;ez, Chinese); Hebrew keeps its vowel points close, and Arabic, Hindi, Punjabi and other joined scripts get word spacing only.</p>
+            <p className="-mt-1 text-xs text-muted">{t("ctl.spacingNote")}</p>
           )}
         </>
       )}
@@ -1072,13 +1098,14 @@ export function TextSpacingControls() {
 
 /** Zoom, kept low and explained: Text size is the one most readers want (UX study, Dec 15: two size controls confused). */
 export function ZoomRow() {
+  const t = useT();
   return (
     <div className="space-y-1 border-t border-line pt-3">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Zoom</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.zoom")}</h3>
         <ZoomControl />
       </div>
-      <p className="text-xs text-faint">Makes the whole app bigger, menus too. For just the scripture, use Text size.</p>
+      <p className="text-xs text-faint">{t("ctl.zoomNote")}</p>
     </div>
   );
 }
@@ -1088,10 +1115,11 @@ export function ZoomRow() {
  * alignment, reading levels, colours). Columns/stacked and width keep their own buttons.
  */
 export function TextMenuButton() {
+  const t = useT();
   return (
-    <ToolPopover label="Text: size, font, spacing, contrast, alignment, reading levels and colours" title="Text: size, font, spacing, contrast, alignment, reading levels and colours" text="Text" wide icon={<span aria-hidden className="font-serif text-base font-semibold leading-none">Aa</span>}>
+    <ToolPopover label={t("ctl.textMenu")} title={t("ctl.textMenu")} text={t("ctl.text")} wide icon={<span aria-hidden className="font-serif text-base font-semibold leading-none">Aa</span>}>
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Text size</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.textSize")}</h3>
         <FontSizeControl />
       </div>
       <TypographyControls />
@@ -1108,13 +1136,14 @@ export function TextMenuButton() {
 
 /** Reading toolbar when the reading area is narrow: every text setting in one panel. */
 export function TextSettingsButton() {
+  const t = useT();
   return (
-    <ToolPopover label="Text settings" title="Columns or stacked, width, alignment, size and colours" wide icon={<span aria-hidden className="font-serif text-base font-semibold leading-none">Aa</span>}>
+    <ToolPopover label={t("ctl.textSettings")} title={t("ctl.textSettingsTitle")} wide icon={<span aria-hidden className="font-serif text-base font-semibold leading-none">Aa</span>}>
       <ViewToggle full heading />
       {/* the width right under the layout (columns or stacked): like things together (hub 814f3560) */}
       <WidthControl />
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Text size</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{t("ctl.textSize")}</h3>
         <FontSizeControl />
       </div>
       <TypographyControls />
@@ -1132,8 +1161,9 @@ export function TextSettingsButton() {
 /** Reading toolbar: text and language colours. */
 export function ColoursButton() {
   const { langColors } = useSettings();
+  const t = useT();
   return (
-    <ToolPopover label="Text and language colours" title={`Text and language colours${langColors ? " (on)" : ""}`} text="Colours" wide icon={<PaletteIcon width={18} height={18} className={langColors ? "text-accent" : ""} />}>
+    <ToolPopover label={t("ctl.colours")} title={langColors ? t("ctl.coloursOn") : t("ctl.colours")} text={t("ctl.coloursShort")} wide icon={<PaletteIcon width={18} height={18} className={langColors ? "text-accent" : ""} />}>
       <LanguageColors />
     </ToolPopover>
   );
@@ -1143,14 +1173,15 @@ export function ColoursButton() {
 export function LanguageColors() {
   const s = useSettings();
   const one = useOneVersion();
+  const t = useT();
   if (one) return null; // (colours tell columns apart: nothing to tell apart with one version)
   return (
     <div className="space-y-2">
       <Switch
         checked={s.langColors}
         onChange={(on) => updateSettings({ langColors: on })}
-        label="Coloured text"
-        hint="Give each version on screen its own text colour, so the columns are easy to tell apart."
+        label={t("ctl.colouredText")}
+        hint={t("ctl.colouredTextHint")}
       />
       {/* (my brother, hub 449aef59: less to read) the versions on screen first; language colours folded below */}
       {s.langColors && (
@@ -1158,9 +1189,9 @@ export function LanguageColors() {
           <SelectedVersionColors />
           <details className="rounded-lg border border-line">
             <summary className="flex min-h-10 cursor-pointer select-none items-center px-3 text-sm text-muted hover:text-ink">
-              Colours by language
+              {t("ctl.byLanguage")}
             </summary>
-            <p className="px-3 text-[11px] text-faint">Used for any version you haven&rsquo;t given its own colour.</p>
+            <p className="px-3 text-[11px] text-faint">{t("ctl.byLanguageNote")}</p>
             <div className="grid grid-cols-2 gap-1 p-1">
           {LANGUAGES.map((l) => {
             const color = s.palette[l.code] ?? DEFAULT_PALETTE[l.code] ?? "";
@@ -1168,13 +1199,13 @@ export function LanguageColors() {
               <div key={l.code} className="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm hover:bg-raised">
                 <ColorPicker
                   value={color}
-                  label={`${l.name} colour`}
+                  label={t("ctl.colourOf", { name: l.name })}
                   onPick={(c) => updateSettings({ palette: { ...getSettings().palette, [l.code]: c } })}
                 >
                   <span
                     className={`h-7 w-7 shrink-0 cursor-pointer rounded border border-line ${color ? "" : "bg-ink"}`}
                     style={{ background: color || undefined }}
-                    title={color ? undefined : "The normal text colour"}
+                    title={color ? undefined : t("ctl.normalTextColour")}
                   />
                 </ColorPicker>
                 <span className="min-w-0 truncate" style={{ color: color || undefined }}>
@@ -1190,7 +1221,7 @@ export function LanguageColors() {
             onClick={() => updateSettings({ palette: {}, versionColors: {} })}
             className="min-h-10 w-full rounded-lg text-sm text-accent hover:bg-raised"
           >
-            Reset colours
+            {t("ctl.resetColours")}
           </button>
         </div>
       )}
@@ -1202,9 +1233,10 @@ export function LanguageColors() {
 function SelectedVersionColors() {
   const { versions } = useReaderState();
   const s = useSettings();
+  const t = useT();
   return (
     <div className="space-y-1">
-      <p className="px-2 text-[11px] font-semibold uppercase tracking-wide text-faint">On screen</p>
+      <p className="px-2 text-[11px] font-semibold uppercase tracking-wide text-faint">{t("ctl.onScreen")}</p>
       <div className="grid grid-cols-2 gap-1">
         {versions.map((id) => {
           const v = getVersion(id);
@@ -1218,8 +1250,8 @@ function SelectedVersionColors() {
               {s.versionColors[id] && (
                 <button
                   type="button"
-                  aria-label={`Use the language colour for ${v.abbr}`}
-                  title="Use the language colour"
+                  aria-label={t("ctl.useLangColourFor", { abbr: v.abbr })}
+                  title={t("ctl.useLangColour")}
                   onClick={() => {
                     const next = { ...s.versionColors };
                     delete next[id];
@@ -1240,7 +1272,7 @@ function SelectedVersionColors() {
 
 /** Greek and Hebrew texts are the originals: the choosers list them first, as one group (UX study, Dec 15). */
 const ORIGINAL_LANGS = ["el", "he"];
-const ORIGINALS_TITLE = "Original languages (Greek, Hebrew)";
+const ORIGINALS_TITLE: MsgKey = "ctl.originals";
 
 /**
  * Newcomer help in the picker (UX study, Dec 15): WEB is marked Recommended (the most readable modern public-domain
@@ -1252,6 +1284,8 @@ const ENGLISH_GROUPS: [string, string[]][] = [
   ["Modern", ["web", "bsb", "bbe"]],
   ["Literal", ["ylt", "darby"]],
 ];
+/** The group names' i18n keys (the English names stay the groups' React keys). */
+const GROUP_KEYS: Record<string, MsgKey> = { Modern: "ctl.modern", Literal: "ctl.literal", Classic: "ctl.classic" };
 function groupEnglish(vs: Version[], lang: string): { label: string; items: Version[] }[] | null {
   if (lang !== "en" || SITE_SIDE === "library" || !vs.length || vs[0].work !== "bible") return null;
   const used = new Set<string>();
@@ -1264,18 +1298,21 @@ function groupEnglish(vs: Version[], lang: string): { label: string; items: Vers
   return out.filter((g) => g.items.length);
 }
 function RecommendedTag({ id, work }: { id: string; work: string }) {
+  const t = useT();
   if (work !== "bible" || !RECOMMENDED_VERSIONS.has(id) || SITE_SIDE === "library") return null;
-  return <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 align-middle text-[11px] font-medium text-accent">Recommended</span>;
+  return <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 align-middle text-[11px] font-medium text-accent">{t("ctl.recommended")}</span>;
 }
-function GroupLabel({ children }: { children: React.ReactNode }) {
-  return <h4 className="mb-0.5 mt-2 px-2 text-[11px] font-medium text-faint">{children}</h4>;
+function GroupLabel({ label }: { label: string }) {
+  const t = useT();
+  return <h4 className="mb-0.5 mt-2 px-2 text-[11px] font-medium text-faint">{GROUP_KEYS[label] ? t(GROUP_KEYS[label]) : label}</h4>;
 }
 
 /** Choose which versions/languages appear as columns. Used in the desktop popover and the mobile sheet. */
 export function VersionChooser() {
+  const t = useT();
   return (
     <>
-      {SITE_SIDE !== "library" && <p className="px-1 pb-2 text-xs text-faint">Only free-to-use translations are here, which is why NIV or ESV aren&rsquo;t.</p>}
+      {SITE_SIDE !== "library" && <p className="px-1 pb-2 text-xs text-faint">{t("ctl.freeOnly")}</p>}
       {useMode().simple ? <OneVersionChooser /> : <FullVersionChooser />}
     </>
   );
@@ -1290,6 +1327,7 @@ function OneVersionChooser() {
   const all = versionsForWork(ref.work);
   const current = versions[0];
   const originals = all.filter((v) => ORIGINAL_LANGS.includes(v.language));
+  const t = useT();
   const row = (v: (typeof all)[number]) => {
     const on = v.id === current;
     return (
@@ -1312,10 +1350,10 @@ function OneVersionChooser() {
     );
   };
   return (
-    <div className="space-y-1" role="radiogroup" aria-label="Version">
+    <div className="space-y-1" role="radiogroup" aria-label={t("ctl.version")}>
       {originals.length > 0 && (
-        <section aria-label={ORIGINALS_TITLE}>
-          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{ORIGINALS_TITLE}</h3>
+        <section aria-label={t(ORIGINALS_TITLE)}>
+          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{t(ORIGINALS_TITLE)}</h3>
           {originals.map(row)}
         </section>
       )}
@@ -1324,7 +1362,7 @@ function OneVersionChooser() {
           <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{lang.name}</h3>
           {(groupEnglish(all.filter((v) => v.language === lang.code), lang.code) ?? [{ label: "", items: all.filter((v) => v.language === lang.code) }]).map((g) => (
             <div key={g.label}>
-              {g.label && <GroupLabel>{g.label}</GroupLabel>}
+              {g.label && <GroupLabel label={g.label} />}
               {g.items.map(row)}
             </div>
           ))}
@@ -1338,6 +1376,7 @@ function OneVersionChooser() {
 /** Simple's picker is one-choice: a clear row (not a footnote) says where several translations live, and switches (UX study, Dec 15). */
 function SeveralVersionsRow() {
   const [ask, setAsk] = useState(false);
+  const t = useT();
   return (
     <div className="space-y-2 pt-2">
       <button
@@ -1346,7 +1385,7 @@ function SeveralVersionsRow() {
         onClick={() => setAsk((a) => !a)}
         className="flex min-h-12 w-full items-center gap-2 rounded-lg border border-line px-3 text-left text-sm hover:bg-raised"
       >
-        <span className="min-w-0 flex-1">Read several translations side by side</span>
+        <span className="min-w-0 flex-1">{t("ctl.severalRow")}</span>
         <AdvancedTag />
       </button>
       {ask && <AdvancedAsk onSwitch={() => setMode("advanced")} onCancel={() => setAsk(false)} />}
@@ -1357,30 +1396,31 @@ function SeveralVersionsRow() {
 /** Simple or Advanced (src/lib/mode.ts): in Settings (Mode) and Display options; Home has its own switch. */
 export function ModeControl() {
   const { mode } = useMode();
+  const t = useT();
   return (
     <div className="space-y-1.5">
       <RadioPills
-        label="Mode"
+        label={t("ctl.mode")}
         value={mode}
         options={[
-          ["simple", "Simple"],
-          ["advanced", "Advanced"],
+          ["simple", t("ctl.simple")],
+          ["advanced", t("ctl.advanced")],
         ]}
         onPick={setMode}
         className="grid-cols-2"
       />
       <p className="px-1 text-xs text-faint">
         {mode === "simple"
-          ? "One version, your notes and highlights, read aloud and reading plans. Nothing is deleted."
-          : "Everything: versions side by side, word study, Progress, study groups and more."}
+          ? t("ctl.simpleHint")
+          : t("ctl.advancedHint")}
       </p>
       {/* what Advanced adds, in plain words (UX study, Dec 15: "shows everything again" told newcomers nothing) */}
       {mode === "simple" && (
         <ul className="list-disc space-y-0.5 pl-6 pr-1 text-xs text-faint">
-          <li>Several translations side by side</li>
-          <li>Original Greek and Hebrew words, word by word</li>
-          <li>Tap modes for highlighting and related verses</li>
-          <li>More layout options (columns, widths, spacing)</li>
+          <li>{t("ctl.adv1")}</li>
+          <li>{t("ctl.adv2")}</li>
+          <li>{t("ctl.adv3")}</li>
+          <li>{t("ctl.adv4")}</li>
         </ul>
       )}
       <OpenOnControl />
@@ -1398,17 +1438,18 @@ function OpenOnControl() {
   const { openOn } = useSettings();
   const on = effectiveOpenOn(openOn, mode);
   const id = useId();
+  const t = useT();
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
       <span id={id} className="text-sm font-medium">
-        Open on
+        {t("ctl.openOn")}
       </span>
       <RadioPills
         labelledBy={id}
         value={on}
         options={[
-          ["home", "Home"],
-          ["resume", "Where I left off"],
+          ["home", t("ctl.home")],
+          ["resume", t("ctl.resume")],
         ]}
         onPick={(v) => {
           if (v !== on) updateSettings({ openOn: v });
@@ -1418,6 +1459,19 @@ function OpenOnControl() {
     </div>
   );
 }
+
+/** The looks' names and hints (palette.ts PALETTE_PREVIEW has the English) and the accents' names (ACCENT_NAMES). */
+const PALETTE_KEYS: Record<UiPalette, { name: MsgKey; hint: MsgKey }> = {
+  warm: { name: "ctl.pal.warm", hint: "ctl.pal.warmHint" },
+  calm: { name: "ctl.pal.calm", hint: "ctl.pal.calmHint" },
+  classic: { name: "ctl.pal.classic", hint: "ctl.pal.classicHint" },
+  sepia: { name: "ctl.pal.sepia", hint: "ctl.pal.sepiaHint" },
+  night: { name: "ctl.pal.night", hint: "ctl.pal.nightHint" },
+  olive: { name: "ctl.pal.olive", hint: "ctl.pal.oliveHint" },
+  seashell: { name: "ctl.pal.seashell", hint: "ctl.pal.seashellHint" },
+  custom: { name: "ctl.pal.custom", hint: "ctl.pal.customHint" },
+};
+const ACCENT_KEYS: Record<UiAccent, MsgKey> = { auto: "ctl.auto", teal: "ctl.acc.teal", indigo: "ctl.acc.indigo", wine: "ctl.acc.wine", forest: "ctl.acc.forest", amber: "ctl.acc.amber", slate: "ctl.acc.slate" };
 
 /** A palette's tiny preview (palette.ts PALETTE_PREVIEW): its page colour, its accent and two tradition dots, light or
  * dark as the site shows now. Fixed colours, so each swatch shows its own palette whatever is in use. */
@@ -1457,14 +1511,15 @@ export function ColourSwatches({ labelledBy, hint = false, moreLink = false }: {
   const osDark = useMediaQuery("(prefers-color-scheme: dark)");
   const dark = themeIsDark(theme, osDark, uiPalette);
   const night = paletteForcesDark(uiPalette);
-  const name = PALETTE_PREVIEW[uiPalette].name;
+  const t = useT();
+  const name = t(PALETTE_KEYS[uiPalette].name);
   // Tapping the look you already have flips light/dark (the owner's idea). From Auto, the first flip is the explicit
   // opposite of what is showing now, not back to Auto. Night is always dark, so it only says so.
   const pick = (p: UiPalette) => {
     if (p !== uiPalette) return setPalette(p);
-    if (night) return toast("Night is always dark");
+    if (night) return toast(tNow("ctl.nightAlways"));
     updateSettings({ theme: dark ? "light" : "dark" });
-    toast(dark ? "Light mode on" : "Dark mode on"); // (the toast is a polite live region, so screen readers hear it)
+    toast(tNow(dark ? "ctl.lightOn" : "ctl.darkOn")); // (the toast is a polite live region, so screen readers hear it)
   };
   return (
     <div className="@container">
@@ -1477,7 +1532,7 @@ export function ColourSwatches({ labelledBy, hint = false, moreLink = false }: {
             p,
             <span key={p} className="flex flex-col items-center gap-1 py-1.5">
               <PaletteSwatch p={p} />
-              {PALETTE_PREVIEW[p].name}
+              {t(PALETTE_KEYS[p].name)}
               {/* the mode now showing, on the chosen card only (aria-hidden: the hint line says it in words) */}
               {p === uiPalette && (
                 <span aria-hidden="true" className="absolute right-1 top-1 text-muted">
@@ -1493,12 +1548,12 @@ export function ColourSwatches({ labelledBy, hint = false, moreLink = false }: {
     />
     {hint && (
       <p className="px-1 pt-1.5 text-xs text-faint">
-        {night ? "Night \u00B7 Dark. Night is always dark." : `${name} \u00B7 ${dark ? "Dark" : "Light"}. Tap it again for ${dark ? "Light" : "Dark"}.`}
+        {night ? t("ctl.nightHint") : t(dark ? "ctl.lookDark" : "ctl.lookLight", { name })}
       </p>
     )}
     {moreLink && (
       <button type="button" onClick={() => openSettings("reading")} className="flex min-h-11 items-center px-1 text-sm font-medium text-accent underline-offset-2 hover:underline">
-        More colour options
+        {t("ctl.moreColourOptions")}
       </button>
     )}
     </div>
@@ -1511,6 +1566,7 @@ export function ColourSwatches({ labelledBy, hint = false, moreLink = false }: {
 function OwnColourSwatches({ labelledBy }: { labelledBy: string }) {
   const { uiPalette, customPalette } = useSettings();
   const own: UiPalette[] = uiPalette === "classic" ? ["classic", "custom"] : ["custom"];
+  const t = useT();
   return (
     <div className="@container">
       <RadioPills
@@ -1522,7 +1578,7 @@ function OwnColourSwatches({ labelledBy }: { labelledBy: string }) {
               p,
               <span key={p} className="flex flex-col items-center gap-1 py-1.5">
                 <PaletteSwatch p={p} />
-                {PALETTE_PREVIEW[p].name}
+                {t(PALETTE_KEYS[p].name)}
               </span>,
             ] as const,
         )}
@@ -1537,11 +1593,12 @@ function OwnColourSwatches({ labelledBy }: { labelledBy: string }) {
 /** An accent's dot: its light colour on a light page, its dark one on a dark page. */
 function AccentDot({ a }: { a: Exclude<UiAccent, "auto"> }) {
   const { light, dark } = ACCENT_SWATCH[a];
+  const t = useT();
   return (
     <>
       <span aria-hidden="true" className="block h-6 w-6 rounded-full ring-1 ring-line dark:hidden" style={{ background: light }} />
       <span aria-hidden="true" className="hidden h-6 w-6 rounded-full ring-1 ring-line dark:block" style={{ background: dark }} />
-      <span className="sr-only">{ACCENT_NAMES[a]}</span>
+      <span className="sr-only">{t(ACCENT_KEYS[a])}</span>
     </>
   );
 }
@@ -1552,12 +1609,13 @@ function AccentDot({ a }: { a: Exclude<UiAccent, "auto"> }) {
  */
 export function AccentSwatches({ labelledBy }: { labelledBy: string }) {
   const { uiAccent } = useSettings();
+  const t = useT();
   return (
     <div className="@container">
       <RadioPills
         labelledBy={labelledBy}
         value={uiAccent}
-        options={UI_ACCENTS.map((a) => [a, a === "auto" ? <span key={a}>Auto</span> : <AccentDot key={a} a={a} />] as const)}
+        options={UI_ACCENTS.map((a) => [a, a === "auto" ? <span key={a}>{t("ctl.auto")}</span> : <AccentDot key={a} a={a} />] as const)}
         onPick={setAccent}
         className="grid-cols-4 @[22rem]:grid-cols-7"
         pillClassName="flex min-h-11 min-w-11 items-center justify-center text-xs"
@@ -1578,33 +1636,34 @@ export function ColoursControl({ showLabel = true }: { showLabel?: boolean }) {
   const [userOpen, setUserOpen] = useState<boolean | null>(null);
   const customizeOpen = userOpen ?? (uiPalette === "custom" || uiPalette === "classic" || uiAccent !== "auto");
   const night = paletteForcesDark(uiPalette);
+  const t = useT();
   return (
     <div className="space-y-1.5">
       <span id={id} className={showLabel ? "block text-sm font-medium" : "sr-only"}>
-        Colours &amp; dark mode
+        {t("ctl.coloursDark")}
       </span>
       {/* light or dark here too, so every colour choice is in one place (my brother, hub e3012803) */}
       <div className="space-y-1">
         <span id={lightId} className="block px-1 text-xs font-medium text-muted">
-          Light or dark{night ? ": the Night look is always dark" : ""}
+          {night ? t("ctl.nightAria") : t("ctl.lightOrDark")}
         </span>
         {!night && (
           <RadioPills
             labelledBy={lightId}
             value={theme}
             options={[
-              ["light", "Light"],
-              ["dark", "Dark"],
-              ["system", "Auto"],
+              ["light", t("ctl.light")],
+              ["dark", t("ctl.dark")],
+              ["system", t("ctl.auto")],
             ]}
-            onPick={(t) => updateSettings({ theme: t })}
+            onPick={(th) => updateSettings({ theme: th })}
             className="grid-cols-3"
             pillClassName="min-h-9 px-2 text-sm"
           />
         )}
       </div>
       <ColourSwatches labelledBy={id} hint />
-      <p className="px-1 text-xs text-faint">{uiPalette === "custom" ? "Your own colours." : `${PALETTE_PREVIEW[uiPalette].hint}.`}</p>
+      <p className="px-1 text-xs text-faint">{uiPalette === "custom" ? t("ctl.ownColoursDot") : `${t(PALETTE_KEYS[uiPalette].hint)}.`}</p>
       {/* Accent and Custom (and Classic, when saved) under one disclosure; open to start with when one is in use */}
       <button
         type="button"
@@ -1616,27 +1675,27 @@ export function ColoursControl({ showLabel = true }: { showLabel?: boolean }) {
         <span aria-hidden="true" className="inline-block w-3 text-xs">
           {customizeOpen ? "\u25BE" : "\u25B8"}
         </span>
-        Customize
+        {t("ctl.customize")}
       </button>
       {customizeOpen && (
         <div id={customizeId} className="space-y-1.5">
           <div className="space-y-1">
             <span id={ownId} className="block px-1 text-xs font-medium text-muted">
-              Your own colours
+              {t("ctl.ownColours")}
             </span>
             <OwnColourSwatches labelledBy={ownId} />
           </div>
           {uiPalette === "custom" ? (
             <div className="flex flex-wrap items-center gap-x-2 px-1">
               <button type="button" onClick={openCustomColours} className="flex min-h-11 items-center gap-1 text-sm font-medium text-accent underline-offset-2 hover:underline">
-                <PencilIcon width={14} height={14} /> Edit colours
+                <PencilIcon width={14} height={14} /> {t("ctl.editColours")}
               </button>
             </div>
           ) : (
             /* (Custom has no Accent row: its accent is one of its own picks) */
             <div className="space-y-1 pt-1">
               <span id={accentId} className="block px-1 text-xs font-medium text-muted">
-                Accent{uiAccent === "auto" ? ": Auto (the look's own)" : `: ${ACCENT_NAMES[uiAccent]}`}
+                {uiAccent === "auto" ? t("ctl.accentAuto") : t("ctl.accentIs", { name: t(ACCENT_KEYS[uiAccent]) })}
               </span>
               <AccentSwatches labelledBy={accentId} />
             </div>
@@ -1708,6 +1767,7 @@ function FullVersionChooser() {
   const all = versionsForWork(ref.work);
   const selected = new Set(versions);
   const lastOne = versions.length <= 1;
+  const t = useT();
   const toggle = (id: string, on: boolean) => {
     // New versions are added at the end; removing keeps the order of the rest.
     // (keepSaved: on an address with one version, the saved ones aren't replaced; lib/mode-versions.ts)
@@ -1719,8 +1779,8 @@ function FullVersionChooser() {
       <OrderList versions={versions} setVersions={setVersions} />
       {/* Languages this book has, together at the top; the rest fold into one "coming soon" line (ticket 8ff7bbd1). */}
       {all.some((v) => ORIGINAL_LANGS.includes(v.language)) && (
-        <section aria-label={ORIGINALS_TITLE}>
-          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{ORIGINALS_TITLE}</h3>
+        <section aria-label={t(ORIGINALS_TITLE)}>
+          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{t(ORIGINALS_TITLE)}</h3>
           {all
             .filter((v) => ORIGINAL_LANGS.includes(v.language))
             .map((v) => (
@@ -1740,11 +1800,11 @@ function FullVersionChooser() {
                   {lang.native}
                 </span>
               )}
-              {isBase && <span className="font-normal normal-case tracking-normal">· base language</span>}
+              {isBase && <span className="font-normal normal-case tracking-normal">· {t("ctl.baseLanguage")}</span>}
             </h3>
             {(groupEnglish(vs, lang.code) ?? [{ label: "", items: vs }]).map((g) => (
               <div key={g.label}>
-                {g.label && <GroupLabel>{g.label}</GroupLabel>}
+                {g.label && <GroupLabel label={g.label} />}
                 {g.items.map((v) => (
                   <VersionRow key={v.id} v={v} checked={selected.has(v.id)} onChange={(c) => toggle(v.id, c)} disableUncheck={lastOne} />
                 ))}
@@ -1759,7 +1819,7 @@ function FullVersionChooser() {
         return (
           <details className="px-2 text-xs text-faint">
             <summary className="cursor-pointer select-none py-1 hover:text-muted">
-              Not yet in {soon.length} other language{soon.length === 1 ? "" : "s"}
+              {t(soon.length === 1 ? "ctl.notYet.one" : "ctl.notYet.other", { n: soon.length })}
             </summary>
             <p className="pt-1 leading-relaxed">{soon.map((l) => l.name).join(" · ")}</p>
           </details>

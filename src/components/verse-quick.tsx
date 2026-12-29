@@ -10,6 +10,7 @@ import { toast } from "@/lib/ui-store";
 import { verseReference } from "./verse-menu";
 import { ClockIcon, HeadphonesIcon, NoteIcon, StarIcon } from "./icons";
 import { VERSE_BOX_HELP, VERSE_BOX_HELP_ID } from "./verse-parts";
+import { useT } from "@/i18n/use-t";
 
 export type QuickAt = { verse: string; rect: { left: number; top: number; bottom: number; width: number } };
 
@@ -26,6 +27,7 @@ export function VerseQuick({
   onListen?: (verse: string) => void;
   onMenu: (verse: string, focus?: "note") => void;
 }) {
+  const tr = useT();
   const myColours = highlightColours(useSettings().highlightExtra); // (the five, then the ones added with "+")
   useStudy(); // re-render when marks change
   const box = useRef<HTMLDivElement>(null);
@@ -118,11 +120,11 @@ export function VerseQuick({
           onClick={() => {
             const on = toggle("favorite", r);
             // stays open (UX study, Dec 15): the next tap is often Note; the star and the toast show it worked
-            toast(on ? `★ ${ref} added to favorites` : `Removed ${ref} from favorites`);
+            toast(on ? tr("verse.favAdded", { ref }) : tr("verse.favRemoved", { ref }));
           }}
         >
           <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} />
-          Favorite
+          {tr("verse.favorite")}
         </button>
         <button
           type="button"
@@ -130,12 +132,12 @@ export function VerseQuick({
           className={`${item} ${later ? "text-accent" : ""}`}
           onClick={() => {
             const on = toggle("later", r);
-            toast(on ? `${ref} saved to Study later` : `Removed ${ref} from Study later`);
+            toast(on ? tr("verse.laterAdded", { ref }) : tr("verse.laterRemoved", { ref }));
             onClose();
           }}
         >
           <ClockIcon width={18} height={18} />
-          Study later
+          {tr("verse.later")}
         </button>
         {onListen && (
           <button
@@ -147,7 +149,7 @@ export function VerseQuick({
             }}
           >
             <HeadphonesIcon width={18} height={18} />
-            Listen
+            {tr("verse.listen")}
           </button>
         )}
         <button
@@ -159,7 +161,7 @@ export function VerseQuick({
           }}
         >
           <NoteIcon width={18} height={18} />
-          Note
+          {tr("verse.note")}
         </button>
         <button
           type="button"
@@ -170,17 +172,17 @@ export function VerseQuick({
           }}
         >
           <span aria-hidden className="text-lg leading-[18px]">⋯</span>
-          More
+          {tr("verse.more")}
         </button>
       </div>
-      <div className="mt-1 flex items-center justify-center gap-1.5 border-t border-line pt-1.5" role="group" aria-label="Highlight">
+      <div className="mt-1 flex items-center justify-center gap-1.5 border-t border-line pt-1.5" role="group" aria-label={tr("verse.highlight")}>
         {myColours.map((h) => (
           <button
             key={h.id}
             type="button"
-            aria-label={`${h.label} highlight`}
+            aria-label={tr("verse.colourHighlight", { colour: h.label })}
             aria-pressed={hl === h.id}
-            title={hl === h.id ? "Remove highlight" : `${h.label} highlight`}
+            title={hl === h.id ? tr("verse.removeHighlight") : tr("verse.colourHighlight", { colour: h.label })}
             onClick={() => setHighlight(r, hl === h.id ? null : h.id)}
             className={`flex h-8 w-8 items-center justify-center rounded-full border-2 ${hl === h.id ? "border-ink" : "border-transparent"}`}
           >

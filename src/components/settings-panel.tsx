@@ -50,19 +50,12 @@ import { openTour } from "./tour";
 import { MyScripturesControl } from "./my-scriptures";
 import { BibleCanonControl } from "./bible-canon";
 import { DailyPushControl } from "./daily-push-control";
+import { setUiLang, useT, useUiLang, useUiLangAvailable } from "@/i18n/use-t";
+import { UI_LANGS } from "@/i18n/ui-lang-flag";
+import type { MsgKey } from "@/i18n";
 
-const TITLES: Record<SettingsSection, { title: string; hint: string }> = {
-  reading: { title: "Reading", hint: "Text size, light or dark, colours, font and spacing" },
-  display: { title: "Layout & display", hint: "Columns, width, alignment, reading levels, language colours" },
-  versions: { title: "Translations & languages", hint: "Which versions show" },
-  mode: { title: "Mode", hint: "Simple or Advanced, and what the app opens on" },
-  scriptures: { title: "My scriptures", hint: "Which traditions show, and which books your Bible has" },
-  notifications: { title: "Notifications", hint: "A daily verse at the hour you pick (off unless you turn it on)" },
-  privacy: { title: "Privacy", hint: "Private mode: nothing leaves this device" },
-  offline: { title: "Offline & install", hint: "Read with no signal; add the app to your home screen" },
-  about: { title: "About & help", hint: "The tour, feedback, help and about" },
-
-};
+/** Each section's title and hint (keys in i18n/strings/settings.ts: set.<id> and set.<id>.hint). */
+const TITLES = (id: SettingsSection): { title: MsgKey; hint: MsgKey } => ({ title: `set.${id}`, hint: `set.${id}.hint` });
 
 /**
  * Brings a section to the top of the panel by scrolling the panel only. scrollIntoView also scrolls every ancestor,
@@ -77,6 +70,7 @@ const btn = "flex min-h-11 w-full items-center justify-center gap-2 rounded-lg b
 
 export function SettingsPanel() {
   const { simple } = useMode();
+  const t = useT();
   const { settingsSection } = useUi();
   const sections = settingsSections(simple, SITE_SIDE === "library");
   // Sections start closed; one asked for (openSettings("privacy")) opens and scrolls into view.
@@ -103,7 +97,7 @@ export function SettingsPanel() {
     <div className="flex h-full min-h-0 flex-col">
       <PanelHeader
         icon={<GearIcon width={18} height={18} />}
-        title="Settings"
+        title={t("set.title")}
         // "?" opens About & help in place (UX study, Dec 15: newcomers looked for Help)
         action={
           sections.includes("about") ? (
@@ -113,15 +107,15 @@ export function SettingsPanel() {
                 setOpen((o) => new Set(o).add("about"));
                 requestAnimationFrame(() => showSection(body.current, "about"));
               }}
-              aria-label="Help: open About & help"
-              title="Help"
+              aria-label={t("set.helpLabel")}
+              title={t("set.help")}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg font-serif text-base font-semibold text-muted hover:bg-accent-soft hover:text-ink"
             >
               ?
             </button>
           ) : undefined
         }
-        onClose={() => closePanel("settings")} closeLabel="Close Settings" />
+        onClose={() => closePanel("settings")} closeLabel={t("set.close")} />
       <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3">
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-raised/40">
           {sections.map((s) => (
@@ -136,9 +130,10 @@ export function SettingsPanel() {
 }
 
 function Section({ id, open, onToggle, simpleHere, children }: { id: SettingsSection; open: boolean; onToggle: () => void; simpleHere: boolean; children: React.ReactNode }) {
-  const t = TITLES[id];
+  const tr = useT();
+  const keys = TITLES(id);
   // (Simple's About & help also holds Install and Offline downloads)
-  const hint = id === "about" && simpleHere ? "Install, offline, the tour, feedback and help" : t.hint;
+  const hint = tr(id === "about" && simpleHere ? "set.about.hintSimple" : keys.hint);
   return (
     <li id={`set-${id}`}>
       <h3>
@@ -150,7 +145,7 @@ function Section({ id, open, onToggle, simpleHere, children }: { id: SettingsSec
           className="flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left hover:bg-raised"
         >
           <span className="min-w-0 flex-1">
-            <span className="block font-medium text-ink">{t.title}</span>
+            <span className="block font-medium text-ink">{tr(keys.title)}</span>
             <span className="block truncate text-xs text-muted">{hint}</span>
           </span>
           {open ? <ChevronDown width={18} height={18} className="shrink-0 text-faint" /> : <ChevronRight width={18} height={18} className="shrink-0 text-faint" />}
@@ -174,16 +169,52 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
+/**
+ * Interface language (Dec 28): English / Español, saved per device (settings.uiLang). Shown only where the switch is
+ * available (i18n/ui-lang-flag.ts: this device's ?ui=es preview, until the owner turns it on for everyone). Each
+ * language is named in itself, and marked with its own lang so a screen reader says it right.
+ */
+function InterfaceLanguage() {
+  const t = useT();
+  const lang = useUiLang();
+  return (
+    <div className="space-y-1.5">
+      <Row label={t("set.uiLang")}>
+        <div role="radiogroup" aria-label={t("set.uiLang")} className="flex gap-1 rounded-lg border border-line p-1">
+          {UI_LANGS.map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              role="radio"
+              lang={l.id}
+              aria-checked={lang === l.id}
+              onClick={() => setUiLang(l.id)}
+              className={`h-11 min-w-11 rounded-md px-3 text-sm ${lang === l.id ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
+            >
+              {l.name}
+            </button>
+          ))}
+        </div>
+      </Row>
+      <p className="text-xs text-muted">{t("set.uiLang.hint")}</p>
+    </div>
+  );
+}
+
 function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
   const { libraryAccordion, libraryLayersOpen, bottomTabs, showProgress, restDays } = useSettings();
   const streakView = useStreakView();
   const helpId = useId();
+  const t = useT();
+  const uiLangOffered = useUiLangAvailable();
   if (id === "reading")
     return (
       <>
+        {/* Interface language (Dec 28, i18n/ui-lang-flag.ts): only where it is available (this device's ?ui=es preview) */}
+        {uiLangOffered && <InterfaceLanguage />}
         {/* (UX study, Dec 15: readers looked here for a language setting) */}
         <p className="rounded-lg bg-raised px-3 py-2 text-xs leading-relaxed text-muted">
-          The app&rsquo;s menus are in English for now. Scripture comes in many languages:{" "}
+          {uiLangOffered ? t("set.langNoteOffered") : t("set.langNote")}{" "}
           <button
             type="button"
             onClick={() => {
@@ -192,11 +223,11 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
             }}
             className="font-medium text-accent underline underline-offset-2"
           >
-            see Translations &amp; languages
+            {t("set.seeVersions")}
           </button>
           .
         </p>
-        <Row label="Text size">
+        <Row label={t("set.textSize")}>
           <FontSizeControl />
         </Row>
         <ColoursControl />
@@ -214,8 +245,8 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
             <Switch
               checked={bottomTabs}
               onChange={(on) => updateSettings({ bottomTabs: on })}
-              label="Bottom tabs"
-              hint="A bar at the bottom of the screen: Read, Search, My Study, Plans and More. The top bar then keeps just the title, Listen and Ask; Home and the library are under More."
+              label={t("set.bottomTabs")}
+              hint={t("set.bottomTabs.hint")}
             />
           </div>
         )}
@@ -224,13 +255,13 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <Switch
           checked={showProgress}
           onChange={(on) => updateSettings({ showProgress: on })}
-          label="Show reading progress (dots, levels)"
-          hint="This week's dots, your level and quiet badge notes. Missing a day never costs you anything. Off hides all of it."
+          label={t("set.showProgress")}
+          hint={t("set.showProgress.hint")}
         />
         {/* The streak, Show / Quiet / Hidden (Dec 22, b2.2): folded in here beside "Show reading progress", no new section.
             Never chosen: Simple Quiet, Advanced Show (streak-view.ts streakViewOf). */}
-        <Row label="Streak">
-          <div role="group" aria-label="Streak" className="flex gap-1 rounded-lg border border-line p-1">
+        <Row label={t("set.streak")}>
+          <div role="group" aria-label={t("set.streak")} className="flex gap-1 rounded-lg border border-line p-1">
             {STREAK_VIEWS.map((v) => (
               <button
                 key={v.id}
@@ -239,17 +270,17 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
                 onClick={() => updateSettings({ streakView: v.id })}
                 className={`h-11 min-w-11 rounded-md px-3 text-sm ${streakView === v.id ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
               >
-                {v.label}
+                {t(`set.streak.${v.id}`)}
               </button>
             ))}
           </div>
         </Row>
         <p className="-mt-2 text-xs text-muted" aria-live="polite">
-          {STREAK_VIEWS.find((v) => v.id === streakView)?.hint}
+          {t(`set.streak.${streakView}.hint`)}
         </p>
         {/* Rest days (Dec 22): a streak skips over this many missed days in any week, automatically */}
-        <Row label="Rest days a week">
-          <div role="group" aria-label="Rest days a week" className="flex gap-1 rounded-lg border border-line p-1">
+        <Row label={t("set.restDays")}>
+          <div role="group" aria-label={t("set.restDays")} className="flex gap-1 rounded-lg border border-line p-1">
             {[0, 1, 2].map((n) => (
               <button
                 key={n}
@@ -263,7 +294,7 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
             ))}
           </div>
         </Row>
-        <p className="-mt-2 text-xs text-muted">A missed day is skipped over without breaking your streak, up to this many in any week. Reading an article or time in the Study lab counts as a day too.</p>
+        <p className="-mt-2 text-xs text-muted">{t("set.restDays.hint")}</p>
       </>
     );
   if (id === "display")
@@ -288,13 +319,13 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
       <>
         <ModeControl />
         {simple ? (
-          <p className="px-1 text-xs text-faint">In Simple, opening a {SITE_SIDE === "library" ? "shelf" : "tradition"} in the menu closes the others.</p>
+          <p className="px-1 text-xs text-faint">{t(SITE_SIDE === "library" ? "set.simpleOneShelf" : "set.simpleOneTradition")}</p>
         ) : (
           <Switch
             checked={libraryAccordion}
             onChange={(on) => updateSettings({ libraryAccordion: on })}
-            label={SITE_SIDE === "library" ? "Keep one shelf open" : "Keep one tradition open"}
-            hint="In the menu, opening one closes the others"
+            label={t(SITE_SIDE === "library" ? "set.oneShelf" : "set.oneTradition")}
+            hint={t("set.oneOpen.hint")}
           />
         )}
         {/* Library layers (lib/library-layers.ts): Verses Across only, Advanced only (Simple keeps them closed) */}
@@ -302,8 +333,8 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
           <Switch
             checked={libraryLayersOpen}
             onChange={(on) => updateSettings({ libraryLayersOpen: on })}
-            label="Show all layers open"
-            hint="In the menu, each tradition's Beyond the canon and Teaching & commentary shelves show without a tap"
+            label={t("set.layersOpen")}
+            hint={t("set.layersOpen.hint")}
           />
         )}
       </>
@@ -337,7 +368,7 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
       )}
       <div role="group" aria-labelledby={helpId} className="grid grid-cols-2 gap-2">
         <span id={helpId} className="sr-only">
-          Help
+          {t("set.help")}
         </span>
         <button
           type="button"
@@ -347,30 +378,30 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
           }}
           className={btn}
         >
-          {simple ? "Take a 30-second tour" : "Take the tour"}
+          {t(simple ? "set.tour30" : "set.tour")}
         </button>
         <FeedbackButton onOpen={() => closePanel("settings")} className={btn}>
-          Send feedback
+          {t("set.feedback")}
         </FeedbackButton>
         <a href="mailto:support@versesacross.com" className={btn}>
-          Email for help
+          {t("set.email")}
         </a>
         <Link href="/about" onClick={() => closePanel("settings")} className={btn}>
-          About &amp; privacy
+          {t("set.aboutPrivacy")}
         </Link>
         <Link href="/whats-new" onClick={() => closePanel("settings")} className={`${btn} col-span-2`}>
-          What&rsquo;s new
+          {t("set.whatsNew")}
         </Link>
         {/* helplines (Dec 22, care.ts): reachable here too, so Private mode readers (no helper) can find it */}
         <Link href="/help" onClick={() => closePanel("settings")} className={`${btn} col-span-2`}>
-          Need to talk to someone?
+          {t("set.talk")}
         </Link>
         <AskHelperButton prefill={SHOW_AROUND} send before={() => closePanel("settings")} className={`${btn} col-span-2`}>
-          Ask the helper to show you around
+          {t("set.showAround")}
         </AskHelperButton>
         {SITE_SIDE === "scriptures" && (
           <AskHelperButton prefill={SET_ME_UP_PROMPT} send before={() => closePanel("settings")} className={`${btn} col-span-2`}>
-            Help me set up
+            {t("set.setMeUp")}
           </AskHelperButton>
         )}
       </div>

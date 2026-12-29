@@ -39,7 +39,8 @@ import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LibraryIcon, MailIcon, 
 import { readToday, useGroups, useLastGroupView, type MyGroup } from "@/lib/groups";
 import { useMode } from "@/lib/mode";
 import { ModeSwitch, SimpleHeadsUp, TodayCard } from "./today-card";
-import { homeLine } from "@/lib/simple-home";
+import { useBookLabel, useT } from "@/i18n/use-t";
+import type { MsgKey } from "@/i18n";
 import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { openGroupChat, openJoinWithCode } from "./groups-section";
 import { useGroupsUnread } from "@/lib/group-unread";
@@ -98,30 +99,31 @@ function Tile({ icon, title, children, href, onClick, newTab }: { icon: ReactNod
 function GroupsTile() {
   const groups = useGroups();
   const unread = useGroupsUnread();
+  const t = useT();
   if (!groups.length)
     return (
-      <Tile icon={<UsersIcon width={18} height={18} />} title="Study groups" onClick={() => openPanel("groups")}>
-        Read with friends or family: see each other&apos;s progress and chat. No accounts.
+      <Tile icon={<UsersIcon width={18} height={18} />} title={t("home.groups")} onClick={() => openPanel("groups")}>
+        {t("home.groupsLine")}
       </Tile>
     );
   return (
     <div className={tileCls}>
-      <TileHead icon={<UsersIcon width={18} height={18} />} title="Study groups" />
+      <TileHead icon={<UsersIcon width={18} height={18} />} title={t("home.groups")} />
       <ul className="space-y-1">
         {groups.slice(0, 4).map((g) => (
           <li key={g.code}>
             <button type="button" onClick={() => openGroupChat(g.code)} className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-medium text-accent hover:underline">
               <span className="min-w-0 truncate">{g.name}</span>
-              <span className="shrink-0">· chat →</span>
+              <span className="shrink-0">· {t("home.chat")} →</span>
               {(unread[g.code] ?? 0) > 0 && (
-                <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink">{unread[g.code]} new</span>
+                <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink">{t("menu.new", { n: unread[g.code] ?? 0 })}</span>
               )}
             </button>
           </li>
         ))}
       </ul>
       <button type="button" onClick={() => openPanel("groups")} className="min-h-11 self-start text-left text-sm text-muted hover:text-ink hover:underline">
-        {groups.length > 4 ? `All ${groups.length} groups, or start a new one →` : "Start or join another group →"}
+        {groups.length > 4 ? t("home.allGroups", { n: groups.length }) : t("home.anotherGroup")}
       </button>
     </div>
   );
@@ -134,11 +136,12 @@ function GroupsTile() {
  */
 function SimpleGroupCard() {
   const groups = useGroups();
+  const t = useT();
   if (!groups.length) return null;
   return (
-    <section aria-label={groups.length > 1 ? "My groups" : "My group"} className="rounded-2xl border border-line bg-panel p-3 shadow-sm">
+    <section aria-label={t(groups.length > 1 ? "home.myGroups" : "home.myGroup")} className="rounded-2xl border border-line bg-panel p-3 shadow-sm">
       <h2 className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wide text-faint">
-        <UsersIcon width={14} height={14} /> {groups.length > 1 ? "My groups" : "My group"}
+        <UsersIcon width={14} height={14} /> {t(groups.length > 1 ? "home.myGroups" : "home.myGroup")}
       </h2>
       <ul className="mt-1">
         {groups.slice(0, 3).map((g) => (
@@ -146,19 +149,20 @@ function SimpleGroupCard() {
         ))}
       </ul>
       <button type="button" onClick={openJoinWithCode} className="mt-1 min-h-11 px-1 text-left text-xs text-muted hover:text-ink hover:underline">
-        Have a code for another group?
+        {t("home.codeAnother")}
       </button>
     </section>
   );
 }
 function GroupRow({ g }: { g: MyGroup }) {
   const view = useLastGroupView(g.code);
+  const t = useT();
   const n = view ? readToday(view) : 0;
   return (
     <li>
       <button type="button" onClick={() => openGroupChat(g.code)} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 text-left hover:bg-raised">
         <span className="min-w-0 flex-1 truncate font-medium text-ink">{g.name}</span>
-        <span className="shrink-0 text-sm text-accent">{n > 0 ? `${n} read today →` : "Open your group →"}</span>
+        <span className="shrink-0 text-sm text-accent">{n > 0 ? t("home.readToday", { n }) : t("home.openGroup")}</span>
       </button>
     </li>
   );
@@ -170,9 +174,7 @@ function GroupRow({ g }: { g: MyGroup }) {
  * seeing it drop away as the page wakes up) moves nothing below it.
  */
 const SISTER_HIDDEN = "va-sister-card:hidden";
-const SISTER_TEXT = library
-  ? "scriptures and philosophy of the world's traditions (Plato, Marcus Aurelius, Confucius…) side by side, with the same reader, highlights and study groups."
-  : "literature and fiction. Classic novels, poetry, philosophy and history, with the same reader, highlights and study groups.";
+const SISTER_TEXT: MsgKey = library ? "home.sister.library" : "home.sister.scriptures";
 let sisterListeners: (() => void)[] = [];
 const sisterHidden = () => {
   try {
@@ -190,6 +192,7 @@ const subscribeSister = (fn: () => void) => {
 
 function SisterCard() {
   const hidden = useSyncExternalStore(subscribeSister, sisterHidden, () => false);
+  const t = useT();
   if (hidden) return null;
   const hide = () => {
     try {
@@ -206,13 +209,13 @@ function SisterCard() {
       </span>
       {/* A plain link: DomainMove opens links to the sister site in a new tab, with the saved data. */}
       <a href={`${OTHER_ORIGIN}/`} className="min-w-0 flex-1 hover:text-ink">
-        <span className="font-semibold text-ink">{OTHER_NAME}</span>: {SISTER_TEXT} <span className="whitespace-nowrap font-medium text-accent">Visit ↗</span>
+        <span className="font-semibold text-ink">{OTHER_NAME}</span>: {t(SISTER_TEXT)} <span className="whitespace-nowrap font-medium text-accent">{t("home.visit")} ↗</span>
       </a>
       <button
         type="button"
         onClick={hide}
-        aria-label={`Hide the ${OTHER_NAME} card`}
-        title="Hide"
+        aria-label={t("home.hideCard", { site: OTHER_NAME })}
+        title={t("home.hide")}
         className="absolute right-0.5 top-0.5 flex h-11 w-11 items-center justify-center rounded-lg text-faint hover:bg-panel hover:text-ink"
       >
         <CloseIcon width={14} height={14} />
@@ -227,6 +230,13 @@ function SisterCard() {
  * was. Each opens the tradition's first book at chapter 1.
  */
 type ExploreTile = { trad: string; name: string; sub: string; ref: BookRef };
+/** The curated tiles' name and book in the interface language (i18n/strings/home.ts). */
+const TRAD_NAMES: Record<string, [MsgKey, MsgKey] | undefined> = {
+  christianity: ["home.trad.christianity", "home.trad.christianity.sub"],
+  judaism: ["home.trad.judaism", "home.trad.judaism.sub"],
+  islam: ["home.trad.islam", "home.trad.islam.sub"],
+  buddhism: ["home.trad.buddhism", "home.trad.buddhism.sub"],
+};
 const EXPLORE: ExploreTile[] = [
   { trad: "christianity", name: "Christianity", sub: "Bible", ref: { work: "bible", book: "gen", chapter: 1 } },
   { trad: "judaism", name: "Judaism", sub: "Torah", ref: { work: "tanakh", book: "gen", chapter: 1 } },
@@ -281,26 +291,30 @@ function exploreFallback(trad: string): ExploreTile | null {
 function ExploreRow() {
   // My scriptures (phase 2): the chosen traditions' tiles (the curated four when everything shows)
   const tiles = exploreList(useMyScriptures(), EXPLORE, TRADITION_IDS, exploreFallback);
+  const t = useT();
+  // (the four curated tiles' names in the interface language; any other tradition keeps the catalog's name)
+  const tradName = (x: ExploreTile) => (TRAD_NAMES[x.trad] ? t(TRAD_NAMES[x.trad]![0]) : x.name);
+  const tradSub = (x: ExploreTile) => (TRAD_NAMES[x.trad] && EXPLORE.some((e) => e.trad === x.trad && e.sub === x.sub) ? t(TRAD_NAMES[x.trad]![1]) : x.sub);
   // The server's address first (the same on hydration); once in the browser, with this reader's saved versions and
   // Simple mode's shorter address (readHref).
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const href = (ref: BookRef) => (mounted ? readHref(ref, getSettings().versions[ref.work] ?? DEFAULT_VERSIONS[ref.work]) : serverReadHref(ref, DEFAULT_VERSIONS[ref.work]));
   return (
     <section aria-labelledby="home-explore" className="trad-explore mt-8 md:mt-10" style={tone(TONES.explore)}>
-      <SectionHead id="home-explore" title="Explore" note="A tradition's first book, at chapter 1." />
+      <SectionHead id="home-explore" title={t("home.explore")} note={t("home.exploreNote")} />
       {/* (each tile a painting and the words, the whole tile the link, as Go deeper's cards: on a phone a small
           picture beside the words, so the row is no taller than before; from 640px the painting across the top,
           fading into the tile; it eases in on hover, still with reduced motion: globals.css .lab-zoom) */}
       {/* (four across from 640px, but two from 768 to 1023px, where the library menu takes the left and four tiles were
           ~108px wide: "Christi…", "Buddh…" cut off on a tablet, test round Dec 28) */}
       <div className="mt-3 grid grid-cols-2 gap-3 sm:max-md:grid-cols-4 lg:grid-cols-4">
-        {tiles.map((t) => {
-          const art = artOf(t.trad);
+        {tiles.map((x) => {
+          const art = artOf(x.trad);
           return (
             <Link
-              key={t.trad}
-              href={href(t.ref)}
-              data-trad={t.trad}
+              key={x.trad}
+              href={href(x.ref)}
+              data-trad={x.trad}
               className={`trad-tile hm-explore group min-h-11 rounded-2xl border border-line bg-raised shadow-sm outline-none ${
                 art ? "grid grid-cols-[2.75rem_minmax(0,1fr)] items-center gap-2 overflow-hidden p-2 sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:p-0" : "flex min-h-24 flex-col justify-between gap-2 p-3"
               }`}
@@ -322,20 +336,20 @@ function ExploreRow() {
                     {/* (the dot from 640px: on a phone the painting beside the name says the tradition, and the name
                         needs the room: "Christianity" at 360px) */}
                     <span className="trad-tag hm-explore-dot" aria-hidden="true">
-                      {traditionTag(t.trad)}
+                      {traditionTag(x.trad)}
                     </span>
-                    <span className="truncate text-[0.9375rem] font-semibold leading-tight text-ink sm:text-base">{t.name}</span>
+                    <span className="truncate text-[0.9375rem] font-semibold leading-tight text-ink sm:text-base">{tradName(x)}</span>
                   </span>
-                  <span className="trad-sub block truncate text-[0.8125rem] text-muted sm:text-sm">{t.sub}</span>
+                  <span className="trad-sub block truncate text-[0.8125rem] text-muted sm:text-sm">{tradSub(x)}</span>
                 </span>
               ) : (
                 <>
                   <span className="trad-tag" aria-hidden="true">
-                    {traditionTag(t.trad)}
+                    {traditionTag(x.trad)}
                   </span>
                   <span>
-                    <span className="block font-semibold leading-tight text-ink">{t.name}</span>
-                    <span className="trad-sub block text-sm text-muted">{t.sub}</span>
+                    <span className="block font-semibold leading-tight text-ink">{tradName(x)}</span>
+                    <span className="trad-sub block text-sm text-muted">{tradSub(x)}</span>
                   </span>
                 </>
               )}
@@ -345,22 +359,22 @@ function ExploreRow() {
       </div>
       {/* each tile's tradition in brief, its own page (/traditions/<id>: overview, timeline, every text; tradition-hubs.ts),
           and the list of all of them: soft chips in the tradition's colour, under the row (the owner's yes, Dec 28) */}
-      <ul aria-label="Traditions in brief" className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+      <ul aria-label={t("home.inBriefLabel")} className="mt-2 flex flex-wrap items-center gap-2 text-sm">
         <li aria-hidden="true" className="text-muted">
-          In brief:
+          {t("home.inBrief")}
         </li>
         {tiles
-          .filter((t) => hasHub(t.trad))
-          .map((t) => (
-            <li key={t.trad} data-trad={t.trad}>
-              <Link href={hubPath(t.trad)} prefetch={false} className="tc-tint inline-flex min-h-11 items-center rounded-full px-3.5 font-medium text-ink hover:underline">
-                {t.name}
+          .filter((x) => hasHub(x.trad))
+          .map((x) => (
+            <li key={x.trad} data-trad={x.trad}>
+              <Link href={hubPath(x.trad)} prefetch={false} className="tc-tint inline-flex min-h-11 items-center rounded-full px-3.5 font-medium text-ink hover:underline">
+                {tradName(x)}
               </Link>
             </li>
           ))}
         <li>
           <Link href={START_HERE_PATH} prefetch={false} className="inline-flex min-h-11 items-center px-2 text-muted underline-offset-2 hover:text-ink hover:underline">
-            All traditions →
+            {t("home.allTraditions")} →
           </Link>
         </li>
       </ul>
@@ -370,6 +384,8 @@ function ExploreRow() {
 
 export function HomePage() {
   const { simple } = useMode();
+  const t = useT();
+  const names = useBookLabel();
   // One one-time note at a time (my-scriptures.ts homeNote): the scriptures card for a new reader in Simple, else
   // Simple mode's heads-up note, never both in one Home visit.
   const { scripturesAsked } = useSettings();
@@ -444,8 +460,8 @@ export function HomePage() {
                   {SITE_NAME}
                   <span className="sr-only">: </span>
                   {/* both lines in the server's HTML, the right one shown by html[data-mode] before the first paint (no swap on hydration) */}
-                  <span className="adv-only mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, false)}</span>
-                  <span className="simple-only mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, true)}</span>
+                  <span className="adv-only mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{t(library ? "home.line.library" : "home.line.adv")}</span>
+                  <span className="simple-only mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{t(library ? "home.line.library" : "home.line.simple")}</span>
                 </h1>
                 <div className="hm-mode xl:mt-6">
                   <ModeSwitch />
@@ -453,9 +469,7 @@ export function HomePage() {
               </div>
               {/* (a desktop's wider first screen has room for what is here; a phone goes straight to Today) */}
               <p className="mt-5 hidden max-w-xl text-sm leading-relaxed text-muted xl:block">
-                {library
-                  ? "Free to read, with read-aloud, word help, notes and study groups. No ads, no sign-up."
-                  : "The original languages beside English translations, with read-aloud, notes, reading plans and study groups. Free, no ads, no sign-up."}
+                {t(library ? "home.intro.library" : "home.intro")}
               </p>
             </header>
             {/* flex + order: on a phone the folded scriptures line comes after Today (verse of the day, Start reading); from md up it stays first, as before */}
@@ -482,13 +496,13 @@ export function HomePage() {
 
           {/* Your reading: what to read next, study groups (Advanced), Suggestions */}
           <section aria-labelledby="home-yours" className="mt-8 md:mt-10" style={tone(TONES.yours)}>
-            <SectionHead id="home-yours" title={simple ? "Your reading" : "Your study"} note="Where to go next, who you read with, and a few picks that fit you." />
+            <SectionHead id="home-yours" title={t(simple ? "home.yourReading" : "home.yourStudy")} note={t("home.yoursNote")} />
             {/* dense: a single tile moves up into a hole left before a wide one, so no gaps show (hub 64e1ba05) */}
             <div className="mt-3 grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {library ? (
                 <div className={tileCls}>
-                  <TileHead icon={<CalendarIcon width={18} height={18} />} title="What to read next" />
-                  <span className="text-sm text-muted">{last && lastEntry ? `Books like ${lastEntry.name.split(" · ")[0]}:` : "A few favourites to start with:"}</span>
+                  <TileHead icon={<CalendarIcon width={18} height={18} />} title={t("home.readNext")} />
+                  <span className="text-sm text-muted">{last && lastEntry ? t("home.booksLike", { book: lastEntry.name.split(" · ")[0] }) : t("home.favourites")}</span>
                   <ul className="text-sm">
                     {next.map((b) => (
                       <li key={b.work}>
@@ -501,14 +515,14 @@ export function HomePage() {
                 </div>
               ) : (
                 <div className={tileCls}>
-                  <TileHead icon={<CalendarIcon width={18} height={18} />} title={simple ? "What to read next" : "What to study next"} />
+                  <TileHead icon={<CalendarIcon width={18} height={18} />} title={t(simple ? "home.readNext" : "home.studyNext")} />
                   {nextChapter && lastEntry && (
                     <Link href={readHref(nextChapter, versions(nextChapter))} className="inline-flex min-h-11 items-center self-start text-sm font-medium text-accent hover:underline">
-                      Next up: {chapterTitle(lastEntry, nextChapter.chapter)} →
+                      {t("home.nextUp", { place: chapterTitle(names.item(lastEntry), nextChapter.chapter) })} →
                     </Link>
                   )}
                   <button type="button" onClick={() => openPanel("plans")} className="min-h-11 self-start text-left text-sm font-medium text-accent hover:underline">
-                    Pick a reading plan to follow day by day →
+                    {t("home.pickPlan")} →
                   </button>
                 </div>
               )}
@@ -526,24 +540,24 @@ export function HomePage() {
 
           {/* More: the rest of the ways in, as short rows */}
           <section aria-labelledby="home-more" className="mt-8 md:mt-10" style={tone(TONES.more)}>
-            <SectionHead id="home-more" title="More" note={library ? "Every book on one page, and story themes across the books." : "Every book on one page, how the Bible came to be, and why Bibles differ."} />
+            <SectionHead id="home-more" title={t("home.more")} note={t(library ? "home.moreNote.library" : "home.moreNote")} />
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
               <Row icon={<LibraryIcon width={16} height={16} />} title={DIRECTORY_NAME} href={DIRECTORY_PATH}>
-                {library ? `Every book on ${SITE_NAME}, shelf by shelf.` : "Every tradition and book, on one page."}
+                {library ? t("home.everyBook", { site: SITE_NAME }) : t("home.everyTradition")}
               </Row>
               {library && (
-                <Row icon={<SparkIcon width={16} height={16} />} title="Themes" href="/themes#library">
-                  Story themes across the books: love, war, home, the journey…
+                <Row icon={<SparkIcon width={16} height={16} />} title={t("home.themes")} href="/themes#library">
+                  {t("home.themesLine")}
                 </Row>
               )}
               {!library && (
-                <Row icon={<BookIcon width={16} height={16} />} title="How the Bible came to be" href="/bible-history">
-                  How the books were written and chosen.
+                <Row icon={<BookIcon width={16} height={16} />} title={t("home.history")} href="/bible-history">
+                  {t("home.historyLine")}
                 </Row>
               )}
               {!library && (
-                <Row icon={<ColumnsIcon width={16} height={16} />} title="Why Bibles differ" href="/differences">
-                  Where translations part ways, and why.
+                <Row icon={<ColumnsIcon width={16} height={16} />} title={t("home.differ")} href="/differences">
+                  {t("home.differLine")}
                 </Row>
               )}
               <SisterCard />
@@ -552,18 +566,18 @@ export function HomePage() {
           <SocialRow className="mt-8" />
           {/* About and Send feedback: always the last thing on Home, in a quiet footer of their own (my brother, hub
               44c5dfa9), in both modes and on both sites */}
-          <footer aria-label={`About ${SITE_NAME} and feedback`} className="mt-6 border-t border-line pt-3">
+          <footer aria-label={t("home.footer", { site: SITE_NAME })} className="mt-6 border-t border-line pt-3">
             <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm">
               <li>
                 <Link href="/about" data-hm-target="" className={FOOT}>
                   <StarIcon width={15} height={15} aria-hidden />
-                  About {SITE_NAME}
+                  {t("home.about", { site: SITE_NAME })}
                 </Link>
               </li>
               <li>
                 <button type="button" onClick={() => openFeedback()} data-hm-target="" className={FOOT}>
                   <MailIcon width={15} height={15} aria-hidden />
-                  Send feedback
+                  {t("set.feedback")}
                 </button>
               </li>
             </ul>
@@ -645,17 +659,19 @@ function Row({ icon, title, children, href, onClick }: { icon: ReactNode; title:
  * short row each, the painting beside the words. The whole card is the link; hovering it lifts the shadow and eases
  * the painting in (still with reduced motion).
  */
-export const GO_DEEPER: { href: string; title: string; line: string; img: string; c: string }[] = [
-  { href: "/articles", title: "Articles", line: "Essays and research on the scriptures, with new ones often.", img: "/article-img/dove-and-raven/dove-with-olive-leaf.webp", c: "#e07a6b" },
-  { href: "/study-lab", title: "Study lab", line: "Maps, word journeys, echoes and short guided courses.", img: "/lab-img/tools/study-paths.webp", c: "#e0a548" },
+// (`k`: the card's words in the interface language, i18n/strings/home.ts home.deep.<k>.*, the same English as here)
+export const GO_DEEPER: { href: string; title: string; line: string; img: string; c: string; k: "articles" | "lab" | "themes" }[] = [
+  { href: "/articles", title: "Articles", line: "Essays and research on the scriptures, with new ones often.", img: "/article-img/dove-and-raven/dove-with-olive-leaf.webp", c: "#e07a6b", k: "articles" },
+  { href: "/study-lab", title: "Study lab", line: "Maps, word journeys, echoes and short guided courses.", img: "/lab-img/tools/study-paths.webp", c: "#e0a548", k: "lab" },
   // (Themes' own painting: src/lib/themes-browse.ts THEMES_PAINTING)
-  { href: "/themes", title: "Themes", line: "Big themes, with the passages that speak to them.", img: "/lab-img/trees/more.webp", c: "#b48ad6" },
+  { href: "/themes", title: "Themes", line: "Big themes, with the passages that speak to them.", img: "/lab-img/trees/more.webp", c: "#b48ad6", k: "themes" },
 ];
 
 function GoDeeper() {
+  const t = useT();
   return (
     <section aria-labelledby="home-deeper" className="mt-8 md:mt-10" style={tone(TONES.deeper)}>
-      <SectionHead id="home-deeper" title="Go deeper" note="Essays, study tools and themes: three ways to look closer at the texts." />
+      <SectionHead id="home-deeper" title={t("home.deeper")} note={t("home.deeperNote")} />
       <ul className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-3 sm:gap-5 xl:gap-8">
         {GO_DEEPER.map((d) => (
           <li key={d.href} className="hm-deep group relative grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-4 sm:block" style={tone(d.c)}>
@@ -672,11 +688,11 @@ function GoDeeper() {
                   href={d.href}
                   className="outline-none transition-colors after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-accent focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent motion-reduce:transition-none"
                 >
-                  {d.title}
+                  {t(`home.deep.${d.k}.title`)}
                   <span aria-hidden>&nbsp;→</span>
                 </Link>
               </h3>
-              <p className="mt-1 text-sm leading-snug text-muted">{d.line}</p>
+              <p className="mt-1 text-sm leading-snug text-muted">{t(`home.deep.${d.k}.line`)}</p>
             </div>
           </li>
         ))}

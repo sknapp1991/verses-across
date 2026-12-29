@@ -6,6 +6,7 @@
  */
 import { createContext, useContext } from "react";
 import { ChevronDown, CloseIcon } from "./icons";
+import { useT } from "@/i18n/use-t";
 
 export type DockPanelCtx = { split: boolean; collapsed: boolean; toggle: () => void };
 export const DockPanelContext = createContext<DockPanelCtx | null>(null);
@@ -35,6 +36,7 @@ export function PanelHeader({
   className?: string;
 }) {
   const d = useDockPanel();
+  const t = useT();
   const slim = !!d?.split;
   const name = (
     <>
@@ -61,7 +63,7 @@ export function PanelHeader({
             type="button"
             onClick={d.toggle}
             aria-expanded={!d.collapsed}
-            title={d.collapsed ? "Open this panel" : "Fold this panel up"}
+            title={t(d.collapsed ? "common.panelOpen" : "common.panelFold")}
             className="flex h-8 w-full min-w-0 items-center gap-1.5 rounded-md px-1.5 text-left font-serif text-[15px] font-semibold hover:bg-accent-soft"
           >
             <ChevronDown width={14} height={14} className={`shrink-0 text-muted transition-transform ${d.collapsed ? "-rotate-90" : ""}`} />

@@ -28,6 +28,7 @@ import { PanelHeader } from "./panel-header";
 import { closeSearch, setUi, useSearchUi } from "./search-store";
 import { BookMatches } from "./book-matches";
 import { bookByline } from "@/lib/book-match";
+import { tNow, useBookLabel, useT } from "@/i18n/use-t";
 export { openSearch, useSearchUi } from "./search-store";
 
 /* ---------- open/close + state that survives closing the panel: search-store.ts ---------- */
@@ -58,7 +59,7 @@ async function searchEverywhere(query: string, versions: string[], opts: Paramet
   };
   await Promise.all(Array.from({ length: 10 }, worker));
   const ok = parts.filter((p): p is { r: SearchResult; work: string } => !!p);
-  if (!ok.length && !stale()) throw new Error("Search is unavailable right now (are you offline?).");
+  if (!ok.length && !stale()) throw new Error(tNow("search.unavailable"));
   return {
     terms: parseQuery(query),
     termsByVersion: Object.assign({}, ...ok.map((p) => p.r.termsByVersion)),
@@ -86,6 +87,8 @@ function mergeHits(hits: VerseHit[]): VerseHit[] {
 const PAGE = 40;
 
 export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
+  const tr = useT();
+  const names = useBookLabel();
   const state = useSearchUi();
   const { versions: readerVersions, ref } = useReaderState();
   // Versions picked here belong to the text they were picked on: when the reader moves to another religion's text,
@@ -240,12 +243,12 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <PanelHeader icon={<SearchIcon width={18} height={18} />} title="Search" onClose={closeSearch} closeLabel="Close search" />
+      <PanelHeader icon={<SearchIcon width={18} height={18} />} title={tr("search.title")} onClose={closeSearch} closeLabel={tr("search.close")} />
       <div className="space-y-2 border-b border-line p-3">
         <div className="flex items-center gap-1">
           <label className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border border-line bg-raised px-3 focus-within:ring-2 focus-within:ring-accent/50">
             <SearchIcon className="shrink-0 text-faint" width={18} height={18} />
-            <span className="sr-only">Search the text</span>
+            <span className="sr-only">{tr("search.label")}</span>
             <input
               ref={inputRef}
               type="search"
@@ -258,7 +261,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
                 router.push(jumpHref);
                 onNavigate?.();
               }}
-              placeholder="Word, theme or verse (John 3:16)"
+              placeholder={tr("search.placeholder")}
               enterKeyHint={jump ? "go" : "search"}
               autoCapitalize="none"
               autoCorrect="off"
@@ -270,7 +273,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
         {!onLibrary && (
           <div
             role="radiogroup"
-            aria-label="Search in"
+            aria-label={tr("search.in")}
             onKeyDown={(e) => {
               const next = radioArrow(e.key, everywhere);
               if (next === null) return;
@@ -291,10 +294,10 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
                   setUi({ everywhere: all });
                   inputRef.current?.focus(); // (so the word can be edited right away)
                 }}
-                title={all ? "Every religion's texts and the philosophy shelves at once, in one version of each (English where there is one; a word typed in Arabic, Hebrew, Hindi… searches the versions in that script)" : `Only ${scopeLabel(work)}, in the versions below`}
+                title={all ? tr("search.allTextsTitle") : tr("search.onlyTitle", { scope: scopeLabel(work) })}
                 className={`min-h-10 min-w-0 flex-1 truncate rounded-md px-2 ${everywhere === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
               >
-                {all ? "All texts" : scopeLabel(work)}
+                {all ? tr("search.allTexts") : scopeLabel(work)}
               </button>
             ))}
           </div>
@@ -302,7 +305,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
         {onLibrary && (
           <div
             role="radiogroup"
-            aria-label="Search in"
+            aria-label={tr("search.in")}
             onKeyDown={(e) => {
               const next = radioArrow(e.key, state.allBooks);
               if (next === null) return;
@@ -325,13 +328,13 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
                 }}
                 className={`min-h-10 flex-1 rounded-md px-2 ${state.allBooks === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
               >
-                {all ? "All books in the Library" : "This book"}
+                {all ? tr("search.allBooks") : tr("search.thisBook")}
               </button>
             ))}
           </div>
         )}
         {everywhere ? (
-          <p className="px-1 text-xs text-faint">In: every religion&rsquo;s texts and the philosophy shelves, one version of each (English; Arabic, Hebrew, Hindi… if you type in them), grouped by tradition.</p>
+          <p className="px-1 text-xs text-faint">{tr("search.allTextsLine")}</p>
         ) : (
           !libMode && (
             <>
@@ -348,17 +351,17 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
         {!libMode && (
         <div className="space-y-2 px-1 pb-2">
         <div className="flex flex-wrap gap-1">
-          <Toggle on={state.crossLanguage} onChange={(v) => setUi({ crossLanguage: v })} title="Find the same word in the other languages (e.g. sacrifice → sacrificio)">
-            🌐 Same word in other languages
+          <Toggle on={state.crossLanguage} onChange={(v) => setUi({ crossLanguage: v })} title={tr("search.crossTitle")}>
+            🌐 {tr("search.cross")}
           </Toggle>
           {!everywhere && (
-            <Toggle on={state.allVersions} onChange={(v) => setUi({ allVersions: v })} title="Show every chosen version's text in the results">
-              Show all versions
+            <Toggle on={state.allVersions} onChange={(v) => setUi({ allVersions: v })} title={tr("search.allVersionsTitle")}>
+              {tr("search.allVersions")}
             </Toggle>
           )}
         </div>
         {showSuggestions && (
-          <div className="flex flex-wrap gap-1" aria-label="Word suggestions">
+          <div className="flex flex-wrap gap-1" aria-label={tr("search.suggestions")}>
             {suggestions.map((s) => (
               <button
                 key={s.word}
@@ -380,8 +383,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             className="mx-1 mb-2 flex min-h-11 items-center rounded-lg bg-accent-soft px-3 font-medium text-accent"
           >
-            Go to {chapterTitle(jump.hit.item, jump.chapter)}
-            {jump.verse ? `:${jump.verse}` : ""}
+            {tr("search.goTo", { place: `${chapterTitle(names.item(jump.hit.item), jump.chapter)}${jump.verse ? `:${jump.verse}` : ""}` })}
           </Link>
         )}
 
@@ -393,34 +395,34 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
             className="mx-1 mb-2 flex min-h-11 items-center rounded-lg border border-l-4 border-line px-3 py-2"
             style={{ borderLeftColor: "var(--tc, var(--accent))" }}
           >
-            <span className="block text-sm font-medium text-accent">New to {door.newTo}? Start here →</span>
+            <span className="block text-sm font-medium text-accent">{tr("search.newTo", { name: door.newTo })}</span>
           </Link>
         )}
 
         {themes.length > 0 && (
           <section aria-label="Themes" className="mx-1 mb-2 rounded-lg border border-line px-3 py-1">
-            <h3 className="pt-1 text-xs font-medium uppercase tracking-wide text-faint">Themes</h3>
+            <h3 className="pt-1 text-xs font-medium uppercase tracking-wide text-faint">{tr("search.themes")}</h3>
             <ul>
               {themes.map((t) => (
                 <li key={t.id}>
                   <Link href={`/themes/${t.id}`} onClick={onNavigate} className="block min-h-11 py-1.5">
                     <span className="block text-sm font-medium text-accent">{t.name}</span>
                     <span className="line-clamp-1 block text-xs text-muted">
-                      {SITE_SIDE === "library" ? `${t.books} books` : `${t.traditions} traditions`} · {t.text}
+                      {SITE_SIDE === "library" ? tr("search.nBooks", { n: t.books }) : tr("search.nTraditions", { n: t.traditions })} · {t.text}
                     </span>
                   </Link>
                 </li>
               ))}
             </ul>
             <Link href="/themes" onClick={onNavigate} className="flex min-h-9 items-center text-xs text-accent hover:underline">
-              All themes →
+              {tr("search.allThemes")}
             </Link>
           </section>
         )}
 
         {articles.length > 0 && !libMode && (
           <section aria-label="Articles" className="mx-1 mb-2 rounded-lg border border-line px-3 py-1">
-            <h3 className="pt-1 text-xs font-medium uppercase tracking-wide text-faint">Articles</h3>
+            <h3 className="pt-1 text-xs font-medium uppercase tracking-wide text-faint">{tr("search.articles")}</h3>
             <ul>
               {articles.map((a) => (
                 <li key={a.slug}>
@@ -443,25 +445,30 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
         {query && !error && result && (
           <>
             <p className="px-2 pb-2 text-sm text-muted">
-              {busy ? "Searching… " : ""}
+              {busy ? `${tr("search.searching")} ` : ""}
               <span className="font-semibold text-ink tabular-nums">{shownTotal.toLocaleString()}</span>{" "}
               {narrowedBy
-                ? `${shownTotal === 1 ? "verse" : "verses"} in the chosen ${state.traditions.length === 1 ? "tradition" : "traditions"} (of ${total.toLocaleString()} across all texts)`
+                ? tr(
+                    shownTotal === 1
+                      ? state.traditions.length === 1 ? "search.chosenVerseTrad" : "search.chosenVerseTrads"
+                      : state.traditions.length === 1 ? "search.chosenVersesTrad" : "search.chosenVersesTrads",
+                    { total: total.toLocaleString() },
+                  )
                 : everywhere
                 ? total === 1
-                  ? "verse across all texts"
-                  : "verses across all texts"
+                  ? tr("search.verseAll")
+                  : tr("search.versesAll")
                 : sideOfWork(work) === "library"
                   ? total === 1
-                    ? "passage in this book"
-                    : "passages in this book"
+                    ? tr("search.passageBook")
+                    : tr("search.passagesBook")
                   : total === 1
-                    ? "verse"
-                    : "verses"}
+                    ? tr("search.verse")
+                    : tr("search.verses")}
               {result.terms.some((t) => t.prefix) && result.forms.length > 0 && (
                 <span className="block text-xs text-faint">
-                  Matching: {result.forms.slice(0, 12).join(", ")}
-                  {result.forms.length > 12 ? ` +${result.forms.length - 12} more` : ""}
+                  {tr("search.matching", { list: result.forms.slice(0, 12).join(", ") })}
+                  {result.forms.length > 12 ? ` ${tr("search.more", { n: result.forms.length - 12 })}` : ""}
                 </span>
               )}
             </p>
@@ -469,13 +476,13 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
               <div className="space-y-1 px-2 pb-2">
                 {Object.entries(result.equivalents).map(([vid, list]) => (
                   <p key={vid} className="flex flex-wrap items-center gap-1 text-xs text-muted">
-                    <span className="font-semibold">{getVersion(vid)?.abbr}</span> also searched:
+                    <span className="font-semibold">{getVersion(vid)?.abbr}</span> {tr("search.alsoSearched")}
                     {list.map((w) => (
                       <button
                         key={w}
                         type="button"
                         onClick={() => setUi({ exclude: [...state.exclude, `${vid}:${w}`] })}
-                        title="Not a good match? Tap to leave it out"
+                        title={tr("search.leaveOut")}
                         dir="auto"
                         className="inline-flex min-h-7 items-center gap-1 rounded-full border border-line px-2 hover:border-faint"
                       >
@@ -488,13 +495,12 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
             )}
             {state.exclude.length > 0 && (
               <button type="button" onClick={() => setUi({ exclude: [] })} className="mx-2 mb-2 text-xs text-accent hover:underline">
-                Restore {state.exclude.length} removed word{state.exclude.length === 1 ? "" : "s"}
+                {tr(state.exclude.length === 1 ? "search.restore.one" : "search.restore.other", { n: state.exclude.length })}
               </button>
             )}
             {total === 0 && (
               <p className="px-3 py-6 text-center text-sm text-faint">
-                No {sideOfWork(work) === "library" ? "passages" : "verses"} contain {result.terms.length > 1 ? "all of these words" : "this word"} {everywhere ? "in any text" : "in the chosen versions"}. Try a
-                trailing * (e.g. <em>{result.terms[0]?.word}*</em>){everywhere ? "." : " or another version."}
+                {tr(sideOfWork(work) === "library" ? "search.nonePassages" : "search.noneVerses", { words: tr(result.terms.length > 1 ? "search.allWords" : "search.thisWord"), where: tr(everywhere ? "search.inAnyText" : "search.inChosen") })} {tr("search.tryStar")} <em>{result.terms[0]?.word}*</em>){tr(everywhere ? "search.tryEnd" : "search.tryEndVersion")}
               </p>
             )}
             {chips.length > 1 || narrowedBy ? (
@@ -511,7 +517,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
             />
           </>
         )}
-        {query && !result && !error && <p className="px-3 py-6 text-center text-sm text-faint">Searching…</p>}
+        {query && !result && !error && <p className="px-3 py-6 text-center text-sm text-faint">{tr("search.searching")}</p>}
         </div>
         )}
       </div>
@@ -521,6 +527,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
 
 /** Results across the Library's books: books with the chapters that contain every word. */
 function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () => void }) {
+  const tr = useT();
   const [got, setGot] = useState<{ q: string; result?: LibraryResult; error?: string } | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => {
@@ -540,12 +547,12 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
     return (
       <div className="space-y-2 px-3 py-4 text-sm text-muted" aria-live="polite">
         <BrowseThemes onNavigate={onNavigate} />
-        <p>Find which books mention something, e.g. <em>whale</em>, <em>lighthouse</em> or <em>dragon* gold</em>.</p>
-        <p className="text-faint">Every word must be in the same chapter. Results show each book with the chapters to open.</p>
+        <p>{tr("search.libHelp")} <em>whale</em>, <em>lighthouse</em> {tr("search.or")} <em>dragon* gold</em>.</p>
+        <p className="text-faint">{tr("search.libHelp2")}</p>
       </div>
     );
   const cur = got?.q === query ? got : null;
-  if (!cur) return <p className="px-3 py-6 text-center text-sm text-faint" aria-live="polite">Searching the Library…</p>;
+  if (!cur) return <p className="px-3 py-6 text-center text-sm text-faint" aria-live="polite">{tr("search.searchingLibrary")}</p>;
   if (cur.error) return <p className="px-3 py-6 text-center text-sm text-red-700 dark:text-red-400">{cur.error}</p>;
   const r = cur.result!;
   const go = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -560,15 +567,15 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
       <p className="px-1 text-sm text-muted">
         {r.books.length ? (
           <>
-            In <span className="font-semibold tabular-nums text-ink">{r.books.length.toLocaleString()}</span> {r.books.length === 1 ? "book" : "books"} (
-            {r.chapters.toLocaleString()} {r.chapters === 1 ? "chapter" : "chapters"})
+            {tr("search.libIn")} <span className="font-semibold tabular-nums text-ink">{r.books.length.toLocaleString()}</span> {tr(r.books.length === 1 ? "search.book" : "search.books")} (
+            {tr(r.chapters === 1 ? "search.chapters.one" : "search.chapters.other", { n: r.chapters.toLocaleString() })})
           </>
         ) : (
-          "No book in the Library has all of these words in one chapter."
+          tr("search.libNone")
         )}
         {r.skipped.length > 0 && (
           <span className="block text-xs text-faint">
-            Left out (too common, or a number): {r.skipped.join(", ")}
+            {tr("search.leftOut", { list: r.skipped.join(", ") })}
           </span>
         )}
       </p>
@@ -583,7 +590,7 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
                   {b.title}
                 </Link>
                 <span className="shrink-0 text-xs tabular-nums text-faint">
-                  {b.chapters.length} of {b.total} ch.
+                  {tr("search.chOf", { n: b.chapters.length, total: b.total })}
                 </span>
               </div>
               {bookByline(b.work) && <p className="text-xs text-faint">{bookByline(b.work)}</p>}
@@ -602,7 +609,7 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
                   ))}
                   {b.chapters.length > shown.length && (
                     <button type="button" onClick={() => setOpen(b.work)} className="min-h-8 px-1.5 text-xs text-accent hover:underline">
-                      +{b.chapters.length - shown.length} more
+                      {tr("search.more", { n: b.chapters.length - shown.length })}
                     </button>
                   )}
                 </div>
@@ -611,7 +618,7 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
           );
         })}
       </ul>
-      {r.books.length > 200 && <p className="px-1 text-xs text-faint">The 200 books with the most matching chapters are shown. Add a word to narrow it down.</p>}
+      {r.books.length > 200 && <p className="px-1 text-xs text-faint">{tr("search.top200")}</p>}
     </div>
   );
 }
@@ -633,12 +640,13 @@ function Toggle({ on, onChange, title, children }: { on: boolean; onChange: (v: 
 
 /** "Browse by theme": themes are found by typing too, but an empty box shouldn't make people guess a word. */
 function BrowseThemes({ onNavigate }: { onNavigate?: () => void }) {
+  const tr = useT();
   return (
     <Link href="/themes" onClick={onNavigate} className="flex min-h-11 items-center justify-between gap-2 rounded-lg border border-line px-3 py-1.5 hover:border-faint">
       <span className="min-w-0">
-        <span className="block text-sm font-medium text-accent">Browse by theme</span>
+        <span className="block text-sm font-medium text-accent">{tr("search.browseThemes")}</span>
         <span className="block truncate text-xs text-faint">
-          {SITE_SIDE === "library" ? "Coming of age, revenge, voyages and more" : "Forgiveness, mercy and more, across traditions"}
+          {tr(SITE_SIDE === "library" ? "search.browseLibrary" : "search.browseScriptures")}
         </span>
       </span>
       <ChevronRight width={16} height={16} className="shrink-0 text-faint" />
@@ -654,6 +662,7 @@ function BrowseThemes({ onNavigate }: { onNavigate?: () => void }) {
  * as long as the page is open, and is not saved.
  */
 function TraditionFilter({ chips, total, chosen }: { chips: ReturnType<typeof traditionChips>; total: number; chosen: string[] }) {
+  const tr = useT();
   const chip = (on: boolean) =>
     `flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs ${on ? "border-accent bg-accent-soft font-medium text-accent" : "border-line text-muted hover:border-faint"}`;
   // More chips off to the right (phones only: from md up they wrap, so nothing overflows)
@@ -675,11 +684,11 @@ function TraditionFilter({ chips, total, chosen }: { chips: ReturnType<typeof tr
     <div
       ref={row}
       role="group"
-      aria-label="Show traditions"
+      aria-label={tr("search.showTraditions")}
       className={`-mx-1 mb-2 flex gap-1 overflow-x-auto px-2 pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible [&::-webkit-scrollbar]:hidden ${more ? "[mask-image:linear-gradient(to_right,black_80%,transparent)]" : ""}`}
     >
       <button type="button" aria-pressed={!chosen.length} onClick={() => setUi({ traditions: toggleTradition(chosen, null) })} className={chip(!chosen.length)}>
-        All <span className="tabular-nums opacity-75">{total.toLocaleString()}</span>
+        {tr("search.all")} <span className="tabular-nums opacity-75">{total.toLocaleString()}</span>
       </button>
       {chips.map((c) => (
         <button key={c.id} type="button" aria-pressed={c.on} onClick={() => setUi({ traditions: toggleTradition(chosen, c.id) })} className={chip(c.on)}>
@@ -693,25 +702,27 @@ function TraditionFilter({ chips, total, chosen }: { chips: ReturnType<typeof tr
 }
 
 function Help({ onNavigate }: { onNavigate?: () => void }) {
+  const tr = useT();
   return (
     <div className="space-y-2 px-3 py-4 text-sm text-muted">
       <BrowseThemes onNavigate={onNavigate} />
-      <p>Search every word of the chosen versions, or type a theme (e.g. <em>forgiveness</em>).</p>
+      <p>{tr("search.help")} <em>{tr("search.helpExample")}</em>).</p>
       <ul className="list-disc space-y-1 pl-5 text-faint">
         <li>
-          Several words find verses with <em>all</em> of them: <em>light darkness</em>
+          {tr("search.helpSeveral")} <em>{tr("search.helpAll")}</em> {tr("search.helpOfThem")} <em>light darkness</em>
         </li>
         <li>
-          End a word with * to match its beginning: <em>bless*</em>
+          {tr("search.helpStar")} <em>bless*</em>
         </li>
-        <li>Case and accents don’t matter (Greek, Hebrew and Arabic vowel marks are ignored).</li>
-        <li>Double-click a word while reading to search for it.</li>
+        <li>{tr("search.helpCase")}</li>
+        <li>{tr("search.helpDouble")}</li>
       </ul>
     </div>
   );
 }
 
 function VersionFilter({ work, selected, perVersion }: { work: string; selected: string[]; perVersion?: Record<string, number> }) {
+  const tr = useT();
   // AI gap fillers (row AX) only appear inside the column they fill, never as a version to search on its own.
   const all = catalog.versions.filter((v) => v.work === work && !v.fillsGap);
   const toggle = (id: string) => {
@@ -748,7 +759,7 @@ function VersionFilter({ work, selected, perVersion }: { work: string; selected:
   return (
     <div>
       <div className="flex flex-wrap items-center gap-1">
-        <span className="pr-1 text-xs text-faint">In:</span>
+        <span className="pr-1 text-xs text-faint">{tr("search.inColon")}</span>
         {selected.map((id) => {
           const v = getVersion(id);
           if (!v) return null;
@@ -757,8 +768,8 @@ function VersionFilter({ work, selected, perVersion }: { work: string; selected:
               key={id}
               type="button"
               onClick={() => toggle(id)}
-              aria-label={`Stop searching ${v.abbr}`}
-              title={`${v.name} — tap to remove`}
+              aria-label={tr("search.stopSearching", { abbr: v.abbr })}
+              title={tr("search.tapToRemove", { name: v.name })}
               className="flex min-h-9 items-center gap-1 rounded-full bg-accent-soft px-2.5 text-xs font-medium text-accent"
             >
               {v.abbr}
@@ -769,7 +780,7 @@ function VersionFilter({ work, selected, perVersion }: { work: string; selected:
         })}
         <details ref={details} onToggle={place} className="group relative">
           <summary className="flex min-h-9 cursor-pointer list-none items-center rounded-full border border-line px-2.5 text-xs text-muted hover:border-faint">
-            + Versions
+            {tr("search.addVersions")}
           </summary>
           <div
             style={{ left: shift }}
@@ -861,6 +872,7 @@ function ResultTree({
   byTradition?: boolean;
   onNavigate?: () => void;
 }) {
+  const names = useBookLabel();
   // Few results: open every book. Many: books start closed (counts only).
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const [prevTree, setPrevTree] = useState(tree);
@@ -901,7 +913,7 @@ function ResultTree({
               {r.collections.map((c) => (
                 <li key={c.id}>
                   <GroupButton open={isOpen(`c:${c.id}`, true)} onClick={() => toggle(`c:${c.id}`, true)} count={c.count} level={1}>
-                    {c.name}
+                    {names.section(c.id, c.name)}
                   </GroupButton>
                   {isOpen(`c:${c.id}`, true) && (
                     <ul className="space-y-0.5 pl-3">
@@ -911,7 +923,7 @@ function ResultTree({
                         return (
                           <li key={`${b.entry.work}/${b.entry.id}`}>
                             <GroupButton open={open} onClick={() => toggle(id, openBooks)} count={b.hits.length} level={2}>
-                              {b.entry.name}
+                              {names.book(b.entry.work, b.entry.id, b.entry.name)}
                             </GroupButton>
                             {open && <BookHits group={b} result={result} showVersions={shown} readerVersions={readerVersions} onNavigate={onNavigate} />}
                           </li>
@@ -993,6 +1005,8 @@ function BookHits({
   readerVersions: string[];
   onNavigate?: () => void;
 }) {
+  const tr = useT();
+  const names = useBookLabel();
   const [shown, setShown] = useState(PAGE);
   const [files, setFiles] = useState<Record<string, BookFile | "error">>({});
   const { entry, hits } = group;
@@ -1025,7 +1039,7 @@ function BookHits({
               onClick={onNavigate}
               className="inline-flex min-h-8 items-center text-sm font-semibold text-accent hover:underline"
             >
-              {entry.chapterName ?? entry.name} {h.chapter}:{h.v}
+              {names.item(entry).chapterName ?? names.item(entry).name} {h.chapter}:{h.v}
             </Link>
             <div className="space-y-1">
               {linesFor(h).map((vid) => {
@@ -1042,7 +1056,7 @@ function BookHits({
                       </span>
                     )}
                     {file === "error" ? (
-                      <span className="text-faint">Couldn’t load text.</span>
+                      <span className="text-faint">{tr("search.loadFailed")}</span>
                     ) : verse ? (
                       <span className="font-serif">
                         {markMatches(verse.t, terms).map((p, i) =>
@@ -1071,7 +1085,7 @@ function BookHits({
           onClick={() => setShown((n) => n + PAGE)}
           className="mt-1 min-h-11 w-full rounded-lg text-sm font-medium text-accent hover:bg-raised"
         >
-          Show more ({(hits.length - shown).toLocaleString()} left)
+          {tr("search.showMore", { n: (hits.length - shown).toLocaleString() })}
         </button>
       )}
     </div>

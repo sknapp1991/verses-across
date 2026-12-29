@@ -31,7 +31,7 @@ ok(!/<Tile[^>]*title="Themes"/.test(src), "no separate Themes tile");
 ok(!/<Tile[^>]*title="Articles"/.test(src), "no separate Articles tile");
 ok((src.match(/href="\/articles"/g) ?? []).length === 0, "no stray /articles link outside the strip");
 {
-  const at = src.indexOf('title="Themes" href="/themes#library"');
+  const at = src.indexOf('title={t("home.themes")} href="/themes#library"');
   ok(at > 0 && src.lastIndexOf("{library && (", at) > at - 160, "Library Across: Themes stays, as a row");
 }
 ok(/\{!library && <GoDeeper \/>\}/.test(src), "the strip only on Verses Across (no Articles or Study lab on Library Across)");
@@ -47,8 +47,9 @@ const keep: [RegExp, string][] = [
   [/<SuggestionsTile /, "Suggestions"],
   [/<ExploreRow \/>/, "the Explore row"],
   [/openPanel\("plans"\)/, "pick a reading plan"],
-  [/Next up: /, "next chapter"],
-  [/What to read next/, "Library Across's what to read next"],
+  // (the words come from the interface language now, i18n/strings/home.ts: home.nextUp, home.readNext)
+  [/t\("home\.nextUp"/, "next chapter"],
+  [/title=\{t\("home\.readNext"\)\}/, "Library Across's what to read next"],
   [/href=\{DIRECTORY_PATH\}/, "All scriptures"],
   [/href="\/bible-history"/, "How the Bible came to be"],
   [/href="\/differences"/, "Why Bibles differ"],
@@ -115,7 +116,7 @@ ok(!/(bg|text|border|ring)-[a-z-]+\/\d+/.test(src.replace(/\/\/.*$/gm, "")), "no
   // (the tour: the link under the mode switch at the top of Home, in both modes now: today-card.tsx ModeSwitch)
   const today = readFileSync("src/components/today-card.tsx", "utf8");
   const sw = today.slice(today.indexOf("export function ModeSwitch"), today.indexOf("/* ---------- the one-time note"));
-  ok(/onClick=\{\(\) => openTour\(\)\}[\s\S]{0,200}tabIndex=\{mode === null \? -1 : undefined\}[\s\S]{0,120}mode === null \? "invisible"[\s\S]{0,80}min-h-11/.test(sw) && /"Take a 30-second tour" : "Take the tour"/.test(sw), "the tour: up top under the mode switch, both modes, 44px (its room kept but invisible and unfocusable until the mode is known: no shift, no mismatch)");
+  ok(/onClick=\{\(\) => openTour\(\)\}[\s\S]{0,200}tabIndex=\{mode === null \? -1 : undefined\}[\s\S]{0,120}mode === null \? "invisible"[\s\S]{0,80}min-h-11/.test(sw) && /t\(mode === "simple" \? "set\.tour30" : "set\.tour"\)/.test(sw), "the tour: up top under the mode switch, both modes, 44px (its room kept but invisible and unfocusable until the mode is known: no shift, no mismatch)");
   const top = src.slice(src.indexOf("hm-top-intro"), src.indexOf('className="hm-top-today'));
   ok(/<ModeSwitch \/>/.test(top), "the mode switch (with the tour) is in Home's first screen");
   const more = src.slice(src.indexOf('aria-labelledby="home-more"'), src.indexOf("</section>", src.indexOf('aria-labelledby="home-more"')));

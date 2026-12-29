@@ -31,6 +31,7 @@ import { getSettings, updateSettings, useMediaQuery, WIDE_QUERY } from "@/lib/se
 import { CloseIcon, ChevronRight } from "./icons";
 import { Modal } from "./modal";
 import { openSearch } from "./search-store";
+import { useT } from "@/i18n/use-t";
 
 // Read as soon as this file runs (with the first page, before the app saves anything of this visit): whether this
 // page load is a first visit the door is for (front-door.ts doorVisit, which also holds the rest of the visit quiet).
@@ -54,18 +55,19 @@ const put = (v: string) => {
 /** Mounted with the app's Home on "/" only (root-home.tsx). */
 export function FrontDoor({ choice }: { choice: "home" | "reader" }) {
   const router = useRouter();
+  const t = useT();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     // (doorShownThisVisit: it has opened in this page already, even if storage couldn't keep the mark)
     if (choice !== "home" || location.pathname !== "/" || !doorVisit() || doorShownThisVisit() || get(FRONT_DOOR_KEY) !== null) return;
     // a moment after Home paints, so it reads as a welcome rather than a wall; not over another dialog
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       if (location.pathname !== "/" || doorShownThisVisit() || document.querySelector("dialog[open]")) return;
       put("shown"); // (marked as it opens: it never comes back, answered or not)
       markDoorShownThisVisit();
       setOpen(true);
     }, 400);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [choice]);
 
   // (also the dialog's own close event, which follows an answer too: only a door still unanswered becomes "skip")
@@ -91,10 +93,10 @@ export function FrontDoor({ choice }: { choice: "home" | "reader" }) {
   };
 
   return (
-    <Modal open={open} onClose={skip} variant="card" label="What brings you here?">
+    <Modal open={open} onClose={skip} variant="card" label={t("door.ask")}>
       <div className="max-h-[85dvh] overflow-y-auto overscroll-contain px-5 pb-4 pt-6 desk:max-h-[80vh] desk:px-6 desk:pt-6">
-        <h2 className="font-serif text-2xl font-semibold leading-tight text-ink">What brings you here?</h2>
-        <p className="mt-1 text-sm text-muted">Pick one to start. Everything else is on Home, any time.</p>
+        <h2 className="font-serif text-2xl font-semibold leading-tight text-ink">{t("door.ask")}</h2>
+        <p className="mt-1 text-sm text-muted">{t("door.pick")}</p>
         <ul className="mt-4 flex flex-col gap-2 [@media(min-height:700px)]:gap-2.5">
           {DOOR_CHOICES.map((c) => {
             const body = <Row c={c} />;
@@ -123,7 +125,7 @@ export function FrontDoor({ choice }: { choice: "home" | "reader" }) {
         {/* Skip stays in reach on a short phone (375x667: the list scrolls under it) */}
         <div className="sticky -bottom-4 z-10 -mx-5 mt-1 flex justify-end bg-panel px-5 pb-1 pt-1 desk:-mx-6 desk:px-6">
           <button type="button" onClick={skip} className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-muted underline-offset-2 hover:text-ink hover:underline">
-            Skip
+            {t("door.skip")}
           </button>
         </div>
       </div>
@@ -134,6 +136,7 @@ export function FrontDoor({ choice }: { choice: "home" | "reader" }) {
 /** Overlap of a row's 1-3 thumbnails (40px each), so any number fills the same 68px slot and every title starts at one edge. */
 const OVERLAP = ["", "-ml-3", "-ml-[26px]"];
 function Row({ c }: { c: DoorChoice }) {
+  const t = useT();
   return (
     <>
       {/* its little paintings, overlapping (decoration: the words say where it goes) */}
@@ -153,8 +156,9 @@ function Row({ c }: { c: DoorChoice }) {
         ))}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="font-serif text-lg font-semibold leading-snug">{c.title}</span>
-        <span className="text-sm leading-snug">{c.line}</span>
+        {/* (the words in the interface language: i18n/strings/home.ts door.<id>.*, the same English as c.title / c.line) */}
+        <span className="font-serif text-lg font-semibold leading-snug">{t(`door.${c.id}.title`)}</span>
+        <span className="text-sm leading-snug">{t(`door.${c.id}.line`)}</span>
       </span>
       <ChevronRight className="shrink-0 opacity-60 motion-safe:transition-transform group-hover:translate-x-0.5" />
     </>
@@ -172,7 +176,8 @@ export function FrontDoorHint({ pathname }: { pathname: string }) {
   const { simple } = useMode();
   const desk = useMediaQuery(WIDE_QUERY, true);
   const touch = useMediaQuery("(pointer: coarse)", false);
-  const hint = bibleHint({ simple, desk, touch });
+  const t = useT();
+  const hint = bibleHint({ simple, desk, touch }, t);
   // the page it showed on: it goes when the reader moves on
   const [shownAt, setShownAt] = useState<string | null>(null);
   const show = shownAt !== null && shownAt === pathname;
@@ -181,7 +186,7 @@ export function FrontDoorHint({ pathname }: { pathname: string }) {
   useEffect(() => {
     if (!bibleHintDue({ doorKey: get(FRONT_DOOR_KEY), hintSeen: get(BIBLE_HINT_KEY) !== null, pathname })) return;
     // after the chapter has settled; never over a dialog, another card, or the read-aloud player
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       if (window.location.pathname !== pathname || document.querySelector('dialog[open], .news-card, .install-card, [aria-label="Read aloud"]')) return;
       try {
         localStorage.setItem(BIBLE_HINT_KEY, "1"); // (once: marked as it shows)
@@ -190,7 +195,7 @@ export function FrontDoorHint({ pathname }: { pathname: string }) {
       }
       setShownAt(pathname);
     }, 2500);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [pathname]);
   useEffect(() => {
     if (!show) return;
@@ -236,7 +241,7 @@ export function FrontDoorHint({ pathname }: { pathname: string }) {
       <button
         type="button"
         onClick={() => setShownAt(null)}
-        aria-label="Close"
+        aria-label={t("common.close")}
         className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ink"
       >
         <CloseIcon width={16} height={16} />
@@ -245,19 +250,19 @@ export function FrontDoorHint({ pathname }: { pathname: string }) {
         {hint.title}
       </h2>
       <ol className="mt-2 space-y-1.5 pr-2 text-sm text-ink">
-        {hint.steps.map((t, i) => (
-          <li key={t} className="flex gap-2.5">
+        {hint.steps.map((step, i) => (
+          <li key={step} className="flex gap-2.5">
             <span aria-hidden className="tc-tint flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold" style={{ "--tc": "var(--t-wine)", "--tc-soft": "var(--t-wine-soft)" } as CSSProperties}>
               {i + 1}
             </span>
-            <span className="pt-0.5">{t}</span>
+            <span className="pt-0.5">{step}</span>
           </li>
         ))}
       </ol>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3">
         {hint.foot && <p className="text-xs text-muted">{hint.foot}</p>}
         <button type="button" onClick={() => setShownAt(null)} className="ml-auto inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-accent hover:underline">
-          Got it
+          {t("door.gotIt")}
         </button>
       </div>
     </div>

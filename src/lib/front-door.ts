@@ -14,6 +14,7 @@
  * not synced (none of those are).
  */
 import { SITE_SIDE } from "./site";
+import { t as tEn, type Translate } from "@/i18n";
 
 export const FRONT_DOOR_KEY = "va-front-door:v1";
 
@@ -129,15 +130,13 @@ export const BIBLE_HINT_KEY = "va-front-door-hint:v1";
  * Simple, and any phone, have the version chip (WEB) at the top of the chapter; Advanced on a computer has Versions
  * in the top bar, which adds versions side by side. "Tap" on a touch screen, "Click" with a mouse.
  */
-export function bibleHint(o: { simple: boolean; desk: boolean; touch: boolean }): { title: string; steps: string[]; foot: string | null } {
-  const T = o.touch ? "Tap" : "Click";
+export function bibleHint(o: { simple: boolean; desk: boolean; touch: boolean }, t: Translate = tEn): { title: string; steps: string[]; foot: string | null } {
+  // (the words: i18n/strings/home.ts door.hint.*, in the interface language `t`; English by default)
+  const T = o.touch ? "tap" : "click";
   return {
-    title: "Two things to try",
-    steps: [
-      `${T} any verse to highlight it, add a note or share it.`,
-      o.desk && !o.simple ? `${T} Versions at the top to read another version or language beside this one.` : `${T} WEB at the top of the chapter for another version or language.`,
-    ],
-    foot: o.simple ? "This is the simple view. Home has the switch to Advanced." : null,
+    title: t("door.hint.title"),
+    steps: [t(`door.hint.verse.${T}`), o.desk && !o.simple ? t(`door.hint.versions.${T}`) : t(`door.hint.chip.${T}`)],
+    foot: o.simple ? t("door.hint.simple") : null,
   };
 }
 export function bibleHintDue(o: { doorKey: string | null; hintSeen: boolean; pathname: string }): boolean {

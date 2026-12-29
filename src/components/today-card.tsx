@@ -28,6 +28,9 @@ import { openLibraryList, openPanel } from "@/lib/ui-store";
 import { openTour } from "./tour";
 import { DailyVerse } from "./daily-verse";
 import { CalendarIcon, CloseIcon } from "./icons";
+import { useBookLabel, useT } from "@/i18n/use-t";
+import { t as tEn, type Translate } from "@/i18n";
+import type { CatalogItem } from "@/lib/schema";
 
 const library = SITE_SIDE === "library";
 const noSubscribe = () => () => {};
@@ -47,6 +50,7 @@ const versionsOf = (work: string) => getSettings().versions[work] ?? DEFAULT_VER
  */
 export function ModeSwitch() {
   const mounted = useMounted();
+  const t = useT();
   const { mode: saved } = useMode();
   const mode = mounted ? saved : null;
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -59,7 +63,7 @@ export function ModeSwitch() {
     <div className="flex flex-col items-start gap-1 sm:items-end">
     <div className="flex items-center gap-2">
       <span id="home-mode-label" className="text-sm text-muted">
-        Mode
+        {t("today.mode")}
       </span>
       <div id="home-mode-switch" role="radiogroup" aria-labelledby="home-mode-label" className="flex rounded-xl border border-line bg-raised p-0.5">
         {modes.map((m, i) => {
@@ -83,7 +87,7 @@ export function ModeSwitch() {
               }}
               className={`min-h-11 min-w-[5.5rem] rounded-[0.6rem] px-3 text-sm ${on ? "bg-panel font-semibold text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
             >
-              {m === "simple" ? "Simple" : "Advanced"}
+              {t(m === "simple" ? "today.simple" : "today.advanced")}
             </button>
           );
         })}
@@ -99,7 +103,7 @@ export function ModeSwitch() {
         tabIndex={mode === null ? -1 : undefined}
         className={`${mode === null ? "invisible" : ""} min-h-11 text-sm text-accent underline-offset-2 hover:underline`}
       >
-        {mode === "simple" ? "Take a 30-second tour" : "Take the tour"}
+        {t(mode === "simple" ? "set.tour30" : "set.tour")}
       </button>
     </div>
   );
@@ -121,6 +125,7 @@ const subscribeNote = (fn: () => void) => {
  */
 export function SimpleHeadsUp({ blocked = false }: { blocked?: boolean }) {
   const { simple } = useMode();
+  const t = useT();
   const done = useSyncExternalStore(subscribeNote, headsUpDone, () => true);
   // (blocked: Home's scriptures card is up, or was this visit; one note at a time, my-scriptures.ts homeNote)
   const show = simple && !done && !blocked;
@@ -137,12 +142,12 @@ export function SimpleHeadsUp({ blocked = false }: { blocked?: boolean }) {
   };
   return (
     <div role="note" data-one-note className="relative mb-4 rounded-xl border border-line bg-raised py-2.5 pl-3 pr-12 text-sm text-muted">
-      You&apos;re in Simple mode: just the essentials. Want every tool? Switch to Advanced anytime.
+      {t("today.simpleNote")}
       <button
         type="button"
         onClick={dismiss}
-        aria-label="Hide this note"
-        title="Hide"
+        aria-label={t("today.hideNote")}
+        title={t("home.hide")}
         className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-faint hover:bg-panel hover:text-ink"
       >
         <CloseIcon width={14} height={14} />
@@ -178,12 +183,13 @@ function useFirstPick(): BookRef & { label: string } {
 }
 
 /** "John 3", "Matthew 1–3", "Psalm 1, Psalm 2…": a plan day's chapters, short. */
-function dayLabel(refs: BookRef[]) {
+function dayLabel(refs: BookRef[], item: <T extends CatalogItem>(e: T) => T = (e) => e, t: Translate = tEn) {
   const first = refs[0];
-  const entry = findBook(first.work, first.book);
+  const found = findBook(first.work, first.book);
+  const entry = found ? item(found) : undefined;
   const sameBook = refs.every((r) => r.work === first.work && r.book === first.book);
   const run = sameBook && refs.every((r, i) => r.chapter === first.chapter + i);
-  if (refs.length === 1 || !sameBook || !run) return refs.length === 1 ? chapterTitle(entry, first.chapter, first.book) : `${chapterTitle(entry, first.chapter, first.book)} and ${refs.length - 1} more`;
+  if (refs.length === 1 || !sameBook || !run) return refs.length === 1 ? chapterTitle(entry, first.chapter, first.book) : t("today.andMore", { first: chapterTitle(entry, first.chapter, first.book), n: refs.length - 1 });
   return chapterRange(first, first.chapter, refs[refs.length - 1].chapter); // a Library book: both ends by its labels
 }
 
@@ -204,6 +210,11 @@ function PlanStep() {
   const day = days[next];
   const go = day.find((r) => !done(r)) ?? day[0];
   const note = dayNote(plan, next);
+  return <PlanStepCard plan={plan} next={next} total={days.length} day={day} go={go} note={note} />;
+}
+function PlanStepCard({ plan, next, total, day, go, note }: { plan: PlanDef; next: number; total: number; day: BookRef[]; go: BookRef; note: string | null | undefined }) {
+  const t = useT();
+  const names = useBookLabel();
   return (
     <>
     <div className="flex items-center gap-3 rounded-xl border border-accent/60 bg-accent-soft px-3 py-2">
@@ -213,13 +224,13 @@ function PlanStep() {
       <Link href={readHref(go, versionsOf(go.work))} className="min-w-0 flex-1 py-1 text-sm hover:underline">
         <span className="block truncate text-xs text-muted">{plan.name}</span>
         <span className="block font-medium text-ink">
-          Day {next + 1} of {days.length}: {dayLabel(day)}
+          {t("today.day", { n: next + 1, total, what: dayLabel(day, names.item, t) })}
         </span>
         {/* a starter plan's one-line note on the day (quiet) */}
         {note && <span className="mt-0.5 block text-xs text-muted">{note}</span>}
       </Link>
       <button type="button" onClick={() => openPanel("plans")} className="min-h-11 shrink-0 rounded-lg px-2 text-xs text-muted hover:bg-raised hover:text-ink">
-        Plan
+        {t("today.plan")}
       </button>
     </div>
     {plan.starter && starterById(plan.id) && tipsDue(plan.id, next, []) && <BeforeYouStart planId={plan.id} dayIndex={next} />}
@@ -234,9 +245,10 @@ function WeekDots() {
   const active = new Set(Object.entries(a.days).filter(([, d]) => isReadingDay(d)).map(([k]) => k));
   const dots = weekDots(active, now);
   const readToday = dots.some((d) => d.when === "today" && d.filled);
+  const t = useT();
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <ol aria-label="Days read this week" className="flex items-center gap-1.5">
+      <ol aria-label={t("today.week")} className="flex items-center gap-1.5">
         {dots.map((d) => (
           <li key={d.key} title={d.label} className="flex flex-col items-center gap-0.5">
             <span
@@ -252,7 +264,7 @@ function WeekDots() {
       </ol>
       <p className="text-sm text-muted">
         {weekLine(dots)}
-        {readToday && <span className="text-ink"> · Nice, you read today.</span>}
+        {readToday && <span className="text-ink"> · {t("today.readToday")}</span>}
       </p>
     </div>
   );
@@ -260,11 +272,14 @@ function WeekDots() {
 
 export function TodayCard({ last }: { last: BookRef | null }) {
   const mounted = useMounted();
+  const t = useT();
+  const names = useBookLabel();
   const { simple } = useMode();
   const pick = useFirstPick();
   const lastEntry = last ? findBook(last.work, last.book) : undefined;
   const start = last && lastEntry ? last : pick;
-  const startEntry = findBook(start.work, start.book);
+  const found = findBook(start.work, start.book);
+  const startEntry = found ? names.item(found) : undefined;
   const resume = !!(last && lastEntry);
   const { showProgress } = useSettings();
   const a = useActivity();
@@ -277,7 +292,7 @@ export function TodayCard({ last }: { last: BookRef | null }) {
   const back = mounted && resume && welcomeBack(active, now);
   const startHere = mounted && showStartHere({ hasLast: resume, anyPlanStarted: Object.keys(started).length > 0 || own.length > 0, library });
   return (
-    <section id="home-today" tabIndex={-1} aria-label="Today" className="space-y-3 outline-none rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
+    <section id="home-today" tabIndex={-1} aria-label={t("today.label")} className="space-y-3 outline-none rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
       {/* an active plan's Day card comes first: it is what the reader chose to do today */}
       <PlanStep />
       {!library && <DailyVerse bare versionsFor={versionsOf} />}
@@ -289,8 +304,8 @@ export function TodayCard({ last }: { last: BookRef | null }) {
         className={`${mounted ? "" : "invisible"} flex w-full items-center justify-between gap-3 rounded-xl bg-accent px-4 text-left text-accent-ink shadow-sm hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${simple ? "min-h-16 py-3" : "min-h-12 py-2"}`}
       >
         <span className="min-w-0">
-          <span className={`block font-semibold ${simple ? "text-lg" : "text-base"}`}>{resume ? "Continue reading" : `Start reading · ${pick.label}`}</span>
-          <span className="block truncate text-sm opacity-90">{resume ? (back ? `Welcome back. Pick up here · ${chapterTitle(startEntry, start.chapter, start.book)}` : chapterTitle(startEntry, start.chapter, start.book)) : "A good place to begin"}</span>
+          <span className={`block font-semibold ${simple ? "text-lg" : "text-base"}`}>{resume ? t("today.continue") : t("today.start", { what: pick.label })}</span>
+          <span className="block truncate text-sm opacity-90">{resume ? (back ? t("today.welcomeBack", { place: chapterTitle(startEntry, start.chapter, start.book) }) : chapterTitle(startEntry, start.chapter, start.book)) : t("today.goodPlace")}</span>
         </span>
         <span aria-hidden className="shrink-0 text-xl">
           →
@@ -298,14 +313,14 @@ export function TodayCard({ last }: { last: BookRef | null }) {
       </Link>
       {mounted && !resume && (
         <button type="button" onClick={openLibraryList} className="-mt-1 min-h-11 px-1 text-sm text-muted underline-offset-2 hover:text-ink hover:underline">
-          or pick another
+          {t("today.pickAnother")}
         </button>
       )}
       {startHere && <StartHereLink trads={chosen} className="-mt-1" />}
       {/* a brand-new reader: the helper can set the app up for them, asking a few questions first (nothing without a helper, or in Private mode) */}
       {startHere && (
         <AskHelperButton prefill={SET_ME_UP_PROMPT} send className="-mt-1 block min-h-11 text-left text-sm font-medium text-accent-text underline-offset-2 hover:underline">
-          Help me set up
+          {t("set.setMeUp")}
         </AskHelperButton>
       )}
       {simple && showProgress && <WeekDots />}

@@ -13,8 +13,8 @@
  */
 import { ORIGINS, SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
 
-/** What a tapped line is called: a verse, or on Library Across a passage. */
-const UNIT = SITE_SIDE === "library" ? "Passage" : "Verse";
+/** What a tapped line is called: a verse, or on Library Across a passage (the words: i18n verse.*). */
+const PASSAGE = SITE_SIDE === "library";
 import { chapterHasThemes, chapterThemesHref } from "@/lib/chapter-themes";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ASK_SERVICES, askUrl, buildAskPrompt, type AskTranslation } from "@/lib/ask-in";
@@ -46,6 +46,7 @@ import Link from "next/link";
 import { loadGoDeeperMap, mapHref } from "@/lib/lab-links";
 import { loadThemeIndex, loadThemeRefs } from "@/lib/themes";
 import { themesForVerse } from "@/lib/theme-compare";
+import { useT } from "@/i18n/use-t";
 
 export type VerseText = AskTranslation & { dir: "ltr" | "rtl"; lang: string; id?: string };
 
@@ -96,6 +97,7 @@ function MenuBody({
   onReadFrom?: (verse: string, version?: string) => void;
 }) {
   useStudy(); // re-render on changes
+  const tr = useT();
   const ai = useAiChat();
   const privateMode = usePrivate(); // no "Ask in ChatGPT / Claude" links either: they send the verse to another site
   const groups = useGroups(); // "Send to group" only for a reader in a study group (chat v2, hub 9e229ae8)
@@ -175,21 +177,21 @@ function MenuBody({
   const heading = [bookEntry?.religion.name, bookEntry?.collection.name ?? workName, reference].filter(Boolean).join(" · ");
   const quotes = () => [heading, "", ...texts.map((t) => (texts.length > 1 ? `${t.abbr} (${t.language}): “${t.text}”` : `“${t.text}” — ${t.abbr}`))];
   // copy and email: the whole message, the link inside it
-  const shareBody = () => [...quotes(), "", `Read it side by side: ${link()}`, `Shared from ${SITE_NAME} · ${SITE_HOST}`].join("\n");
+  const shareBody = () => [...quotes(), "", tr("verse.readSideBySide", { link: link() }), tr("verse.sharedFromHost", { site: SITE_NAME, host: SITE_HOST })].join("\n");
   // the share sheet: the link goes in its own url field (so Messages, WhatsApp… show the book's preview picture;
   // Skylar, Dec 23), not in the text, where it would show twice. Android puts the url after the text.
-  const shareText = () => [...quotes(), "", `Shared from ${SITE_NAME}`].join("\n");
-  const subject = `${heading} — shared from ${SITE_NAME}`;
+  const shareText = () => [...quotes(), "", tr("verse.sharedFrom", { site: SITE_NAME })].join("\n");
+  const subject = tr("verse.subject", { heading, site: SITE_NAME });
 
   const copy = async () => {
     const ok = await copyText(shareBody());
-    toast(ok ? `${UNIT} copied` : "Couldn’t copy");
+    toast(ok ? tr(PASSAGE ? "verse.passageCopied" : "verse.verseCopied") : tr("verse.copyFailed"));
   };
   const share = async () => {
     // title = the email subject in most share targets; url = the link, its own field (the preview card);
     // no share sheet: the whole message copied
     const r = await shareLink({ title: subject, text: shareText(), url: link(), copy: shareBody() });
-    if (r !== "shared") toast(r === "copied" ? `${UNIT} and link copied` : "Couldn’t copy");
+    if (r !== "shared") toast(r === "copied" ? tr(PASSAGE ? "verse.passageLinkCopied" : "verse.verseLinkCopied") : tr("verse.copyFailed"));
   };
   // Email: in the email this reader uses (Gmail, Outlook, Yahoo or the mail app), asked once (hub 90d15e23)
   const [askMail, setAskMail] = useState(false);
@@ -222,9 +224,9 @@ function MenuBody({
         })),
       });
       const how = await shareVerseImage(blob, reference.replace(/[^\w\d]+/g, "-"), subject);
-      if (how === "downloaded") toast("Picture saved to your downloads");
+      if (how === "downloaded") toast(tr("verse.pictureSaved"));
     } catch {
-      toast("Couldn’t make the picture");
+      toast(tr("verse.pictureFailed"));
     } finally {
       setDrawing(false);
     }
@@ -237,7 +239,7 @@ function MenuBody({
     // Services that can't be pre-filled (Gemini): say so here, where it is still visible on return.
     setPasteIn(url === service.home ? (copied ? service.name : `!${service.name}`) : null);
     window.open(url, "_blank", "noopener,noreferrer");
-    toast(url === service.home ? (copied ? `Prompt copied — paste it into ${service.name}` : `Open ${service.name} and ask there`) : `Opening ${service.name}…`, 6000);
+    toast(url === service.home ? (copied ? tr("verse.promptCopiedPaste", { service: service.name }) : tr("verse.openAndAsk", { service: service.name })) : tr("verse.opening", { service: service.name }), 6000);
   };
   const saveIfChanged = () => {
     if (note.trim() !== savedNote) saveNote(r, note);
@@ -285,7 +287,7 @@ function MenuBody({
       const saved = parseVersionParam(r.work, s.versions[r.work]?.join(","));
       if ((saved.length ? saved : (DEFAULT_VERSIONS[r.work] ?? [])).length < 2)
         updateSettings({ versions: { ...s.versions, [r.work]: [versions[0], ...others.slice(0, 2).map((v) => v.id)] } });
-      toast(`Advanced mode: ${reference} in several translations, side by side`, 5000);
+      toast(tr("verse.advancedCompare", { ref: reference }), 5000);
     });
 
   const groupLabel = "text-xs font-semibold uppercase tracking-wide text-faint";
@@ -314,7 +316,7 @@ function MenuBody({
             saveIfChanged();
             closeVerseMenu();
           }}
-          aria-label="Close"
+          aria-label={tr("verse.close")}
           className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-raised"
         >
           <CloseIcon />
@@ -328,14 +330,14 @@ function MenuBody({
         )}
 
         {/* Three labelled rows (owner-approved mock-up, Dec 15): MARK what you keep, UNDERSTAND it, SHARE it. */}
-        <section aria-label="Mark" className="space-y-2">
-          <h3 className={groupLabel}>Mark</h3>
-          <div role="group" aria-label="Highlight colour" className="flex items-center gap-2">
+        <section aria-label={tr("verse.mark")} className="space-y-2">
+          <h3 className={groupLabel}>{tr("verse.mark")}</h3>
+          <div role="group" aria-label={tr("verse.highlightColour")} className="flex items-center gap-2">
             {myColours.map((h) => (
               <button
                 key={h.id}
                 type="button"
-                aria-label={`${h.label} highlight`}
+                aria-label={tr("verse.colourHighlight", { colour: h.label })}
                 aria-pressed={highlight === h.id}
                 onClick={() => setHighlight(r, highlight === h.id ? null : h.id)}
                 className={`flex h-11 w-11 items-center justify-center rounded-full border-2 ${highlight === h.id ? "border-ink" : "border-transparent"}`}
@@ -345,7 +347,7 @@ function MenuBody({
             ))}
             {highlight && (
               <button type="button" onClick={() => setHighlight(r, null)} className="min-h-11 px-2 text-sm text-muted underline-offset-2 hover:underline">
-                Clear
+                {tr("verse.clear")}
               </button>
             )}
           </div>
@@ -355,11 +357,11 @@ function MenuBody({
               aria-pressed={fav}
               onClick={() => {
                 const on = toggle("favorite", r);
-                toast(on ? `★ ${reference} added to favorites` : `Removed ${reference} from favorites`);
+                toast(on ? tr("verse.favAdded", { ref: reference }) : tr("verse.favRemoved", { ref: reference }));
               }}
               className={`${pill} ${fav ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
             >
-              <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} /> {fav ? "Favorited" : "Favorite"}
+              <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} /> {tr(fav ? "verse.favorited" : "verse.favorite")}
             </button>
             <button
               type="button"
@@ -367,7 +369,7 @@ function MenuBody({
               onClick={() => toggle("later", r)}
               className={`${pill} ${later ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
             >
-              <ClockIcon width={18} height={18} /> Study later
+              <ClockIcon width={18} height={18} /> {tr("verse.later")}
             </button>
             <button
               type="button"
@@ -379,16 +381,16 @@ function MenuBody({
               }}
               className={`${pill} ${savedNote ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
             >
-              <NoteIcon /> Note
+              <NoteIcon /> {tr("verse.note")}
             </button>
           </div>
           {/* (UX study, Dec 15: newcomers couldn't tell these apart) */}
-          <p className="px-1 text-[11px] leading-snug text-faint">Favorite to keep it, Study later to come back to it, the colours to highlight.</p>
+          <p className="px-1 text-[11px] leading-snug text-faint">{tr("verse.markHint")}</p>
           {noteOpen && (
             <label className="block space-y-1">
               <span className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-faint">
-                Note
-                <span className="font-normal normal-case tracking-normal">{dirty ? "Saving…" : savedNote ? "Saved on this device" : ""}</span>
+                {tr("verse.note")}
+                <span className="font-normal normal-case tracking-normal">{dirty ? tr("verse.saving") : savedNote ? tr("verse.savedHere") : ""}</span>
               </span>
               <textarea
                 ref={noteBox}
@@ -397,15 +399,15 @@ function MenuBody({
                 onBlur={saveIfChanged}
                 autoFocus={r.focus === "note"}
                 rows={3}
-                placeholder="Write a note on this verse…"
+                placeholder={tr("verse.notePlaceholder")}
                 className="block w-full resize-y rounded-lg border border-line bg-raised px-3 py-2 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
               />
             </label>
           )}
         </section>
 
-        <section aria-label="Understand" className="space-y-2">
-          <h3 className={groupLabel}>Understand</h3>
+        <section aria-label={tr("verse.understand")} className="space-y-2">
+          <h3 className={groupLabel}>{tr("verse.understand")}</h3>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -415,9 +417,9 @@ function MenuBody({
                 openRelated({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
               }}
               className={`${pill} border-line`}
-              title="Verses close in meaning to this one, in this religion or others (found by an AI similarity model)"
+              title={tr("verse.relatedTitle")}
             >
-              <XrefIcon /> {SITE_SIDE === "library" ? "Related passages" : "Related verses"}
+              <XrefIcon /> {tr(SITE_SIDE === "library" ? "verse.relatedPassages" : "verse.relatedVerses")}
             </button>
             {simple && others.length > 0 && (
               <button
@@ -429,7 +431,7 @@ function MenuBody({
                 }}
                 className={`${pill} border-line`}
               >
-                Compare translations <AdvancedTag />
+                {tr("verse.compare")} <AdvancedTag />
               </button>
             )}
             {simple && hasInterlinear(r.work, r.book, r.chapter) && (
@@ -445,7 +447,7 @@ function MenuBody({
                 <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
                   {r.work === "quran" ? "ع" : "א"}
                 </span>{" "}
-                Original words ({r.work === "quran" ? "Arabic" : "Greek/Hebrew"}) <AdvancedTag />
+                {tr(r.work === "quran" ? "verse.originalArabic" : "verse.originalGreekHebrew")} <AdvancedTag />
               </button>
             )}
             {!simple && hasInterlinear(r.work, r.book, r.chapter) && (
@@ -457,12 +459,12 @@ function MenuBody({
                   showInterlinear({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
                 }}
                 className={`${pill} border-line`}
-                title={r.work === "quran" ? QURAN_WORDS_MENU_TITLE : "This verse word by word in Hebrew or Greek (Interlinear)"}
+                title={r.work === "quran" ? QURAN_WORDS_MENU_TITLE : tr("verse.interlinearTitle")}
               >
                 <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
                   {r.work === "quran" ? "ع" : "א"}
                 </span>{" "}
-                Original words ({r.work === "quran" ? "Arabic" : "Greek/Hebrew"})
+                {tr(r.work === "quran" ? "verse.originalArabic" : "verse.originalGreekHebrew")}
               </button>
             )}
             {hasCommentary(r.work, r.book) && (
@@ -474,11 +476,13 @@ function MenuBody({
                   showCommentary({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
                 }}
                 className={`${pill} border-line`}
-                title={`What classic commentators (${commentariesFor(r.work, r.book)
-                  .map((c) => c.author)
-                  .join(", ")}) wrote on this verse`}
+                title={tr("verse.commentaryTitle", {
+                  authors: commentariesFor(r.work, r.book)
+                    .map((c) => c.author)
+                    .join(", "),
+                })}
               >
-                <ChatIcon width={18} height={18} /> {simple ? "What do commentators say?" : "Commentary"}
+                <ChatIcon width={18} height={18} /> {tr(simple ? "verse.commentatorsSay" : "verse.commentary")}
               </button>
             )}
             {simple && features.askInExternal && !privateMode && ai.ready && (
@@ -490,9 +494,9 @@ function MenuBody({
                   closeVerseMenu();
                 }}
                 className={`${pill} border-line`}
-                title="Ask the helper about this verse"
+                title={tr("verse.askTitle")}
               >
-                <SparkIcon width={18} height={18} /> Ask
+                <SparkIcon width={18} height={18} /> {tr("verse.ask")}
               </button>
             )}
           </div>
@@ -500,13 +504,13 @@ function MenuBody({
           {simple && adv && <AdvancedAsk onSwitch={() => switchFor(adv)} onCancel={() => setAdv(null)} />}
           {!simple && features.askInExternal && !privateMode && (
             <div className="space-y-2 pt-1">
-              <span className="text-xs font-semibold uppercase tracking-wide text-faint">{ai.ready ? "Ask the helper" : "Ask in…"}</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-faint">{tr(ai.ready ? "verse.askHelper" : "verse.askIn")}</span>
               <input
                 type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 autoFocus={r.focus === "ask"}
-                placeholder="Your question (optional)"
+                placeholder={tr("verse.questionPlaceholder")}
                 className="block h-11 w-full rounded-lg border border-line bg-raised px-3 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
               />
               {ai.ready && (
@@ -519,10 +523,10 @@ function MenuBody({
                   }}
                   className={`${pill} w-full border-accent bg-accent font-medium text-accent-ink`}
                 >
-                  <SparkIcon width={18} height={18} /> Ask the helper
+                  <SparkIcon width={18} height={18} /> {tr("verse.askHelper")}
                 </button>
               )}
-              {ai.ready && <span className="block pt-1 text-xs text-faint">or open in…</span>}
+              {ai.ready && <span className="block pt-1 text-xs text-faint">{tr("verse.orOpenIn")}</span>}
               <div className="flex gap-2">
                 {ASK_SERVICES.map((s, i) => (
                   <button
@@ -532,38 +536,36 @@ function MenuBody({
                     className={`${pill} flex-col gap-0 font-medium leading-tight ${i === 0 && !ai.ready ? "border-accent bg-accent text-accent-ink" : "border-line"}`}
                   >
                     {s.name}
-                    {!s.url("x") && <span className="text-[10px] font-normal opacity-70">copy &amp; paste</span>}
+                    {!s.url("x") && <span className="text-[10px] font-normal opacity-70">{tr("verse.copyPaste")}</span>}
                   </button>
                 ))}
               </div>
               {pasteIn && (
                 <p role="status" className="rounded-lg border border-accent bg-accent-soft px-3 py-2 text-sm text-ink">
                   {pasteIn.startsWith("!") ? (
-                    <>Couldn’t copy automatically. Select the text you want and copy it, then ask in {pasteIn.slice(1)}.</>
+                    <>{tr("verse.copyManually", { service: pasteIn.slice(1) })}</>
                   ) : (
                     <>
-                      <strong>Prompt copied.</strong> {pasteIn} can’t be filled in automatically — in its message box, paste
-                      (Ctrl+V, or long-press → Paste on a phone) and send.
+                      <strong>{tr("verse.promptCopied")}</strong> {tr("verse.pasteHow", { service: pasteIn })}
                     </>
                   )}
                 </p>
               )}
               <p className="text-xs text-faint">
-                Opens the service in a new tab with the verse, every visible translation and your question (ChatGPT and Claude
-                fill it in for you). The prompt is always copied too.
+                {tr("verse.askInHint")}
               </p>
             </div>
           )}
         </section>
 
-        <section aria-label="Share" className="space-y-2">
-          <h3 className={groupLabel}>Share</h3>
+        <section aria-label={tr("verse.share")} className="space-y-2">
+          <h3 className={groupLabel}>{tr("verse.share")}</h3>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={copy} className={`${pill} border-line`}>
-              <CopyIcon width={18} height={18} /> Copy
+              <CopyIcon width={18} height={18} /> {tr("verse.copy")}
             </button>
             <button type="button" onClick={share} className={`${pill} border-line`}>
-              <LinkIcon width={18} height={18} /> Share
+              <LinkIcon width={18} height={18} /> {tr("verse.shareButton")}
             </button>
             {groups.length > 0 && !privateMode && texts[0] && (
               <button
@@ -574,14 +576,14 @@ function MenuBody({
                 }}
                 className={`${pill} border-line`}
               >
-                <UsersIcon width={18} height={18} /> {groups.length === 1 ? "Send to my group" : "Send to a group"}
+                <UsersIcon width={18} height={18} /> {tr(groups.length === 1 ? "verse.toMyGroup" : "verse.toAGroup")}
               </button>
             )}
             <button type="button" onClick={email} aria-expanded={askMail} className={`${pill} border-line`}>
-              <MailIcon width={18} height={18} /> Email
+              <MailIcon width={18} height={18} /> {tr("verse.email")}
             </button>
             <button type="button" onClick={image} disabled={drawing} className={`${pill} border-line disabled:opacity-60`}>
-              <ImageIcon width={18} height={18} /> {drawing ? "Drawing…" : "Picture"}
+              <ImageIcon width={18} height={18} /> {tr(drawing ? "verse.drawing" : "verse.picture")}
             </button>
             {onReadFrom && (
               <button
@@ -592,21 +594,21 @@ function MenuBody({
                 }}
                 className={`${pill} border-line`}
               >
-                <HeadphonesIcon width={18} height={18} /> Read aloud
+                <HeadphonesIcon width={18} height={18} /> {tr("verse.readAloud")}
               </button>
             )}
             {!askMail && savedMail && (
               <p className="col-span-full basis-full text-[11px] text-faint">
-                Email opens in {MAIL_CHOICES.find((c) => c.id === savedMail)?.label}
+                {tr("verse.emailOpensIn", { app: MAIL_CHOICES.find((c) => c.id === savedMail)?.label ?? "" })}
                 {" · "}
                 <button type="button" onClick={() => setAskMail(true)} className="underline underline-offset-2 hover:text-muted">
-                  change
+                  {tr("verse.change")}
                 </button>
               </p>
             )}
             {askMail && (
-              <div role="group" aria-label="Email with" className="col-span-full basis-full space-y-1.5 rounded-lg border border-line p-2 text-sm">
-                <p className="text-xs text-muted">Which email do you use? (Remembered on this device.)</p>
+              <div role="group" aria-label={tr("verse.emailWith")} className="col-span-full basis-full space-y-1.5 rounded-lg border border-line p-2 text-sm">
+                <p className="text-xs text-muted">{tr("verse.whichEmail")}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {MAIL_CHOICES.map((c) => (
                     <button
@@ -637,7 +639,7 @@ function MenuBody({
           }}
           className="block w-full py-1 text-center text-sm text-faint underline-offset-2 hover:text-muted hover:underline"
         >
-          Something wrong with this verse? Report it
+          {tr("verse.report") /* "Something wrong with this verse? Report it" */}
         </button>
         {themesHere && (
           <p className="flex flex-wrap items-center gap-x-4 border-t border-line px-1 pt-1 text-sm">
@@ -648,16 +650,16 @@ function MenuBody({
                 closeVerseMenu();
               }}
               className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
-              title="Themes: the themes this chapter's verses are among the strongest passages for, each across the traditions"
+              title={tr("verse.themesTitle")}
             >
-              Themes in this chapter
+              {tr("verse.themesHere") /* Themes in this chapter */}
             </Link>
           </p>
         )}
         {/* (last of all, so it can't push a button down when it arrives after the menu opens) */}
         {(lab.map || lab.echoes) && (
-          <p aria-label="In the Study lab" className={`flex flex-wrap items-center gap-x-4 px-1 pt-1 text-sm ${themesHere ? "" : "border-t border-line"}`}>
-            <span className="text-xs text-faint">In the Study lab:</span>
+          <p aria-label={tr("verse.inLab")} className={`flex flex-wrap items-center gap-x-4 px-1 pt-1 text-sm ${themesHere ? "" : "border-t border-line"}`}>
+            <span className="text-xs text-faint">{tr("verse.inLabColon")}</span>
             {lab.map && (
               <Link
                 href={lab.map}
@@ -666,9 +668,9 @@ function MenuBody({
                   closeVerseMenu();
                 }}
                 className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
-                title="Time and place: the places this chapter names, on a map"
+                title={tr("verse.mapTitle")}
               >
-                On the map
+                {tr("verse.onMap")}
               </Link>
             )}
             {lab.echoes && (
@@ -679,9 +681,9 @@ function MenuBody({
                   closeVerseMenu();
                 }}
                 className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
-                title="Echoes: where this verse is quoted, or a story it is part of told in other traditions"
+                title={tr("verse.echoesTitle")}
               >
-                Echoes
+                {tr("verse.echoes")}
               </Link>
             )}
           </p>
@@ -689,9 +691,9 @@ function MenuBody({
         {/* "This theme in other traditions": last of all, as it arrives after a ~0.6 MB load and must not push anything
             down under the finger (Fable, Dec 28); its label ties it to Understand */}
         {verseThemes.length > 0 && (
-          <p aria-label="Understand: this theme in other traditions" className={`flex animate-[chip-in_200ms_ease-out] flex-wrap items-center gap-x-3 px-1 pt-1 text-sm motion-reduce:animate-none ${themesHere || lab.map || lab.echoes ? "" : "border-t border-line"}`}>
+          <p aria-label={tr("verse.themeOtherLabel")} className={`flex animate-[chip-in_200ms_ease-out] flex-wrap items-center gap-x-3 px-1 pt-1 text-sm motion-reduce:animate-none ${themesHere || lab.map || lab.echoes ? "" : "border-t border-line"}`}>
             <span className="text-xs text-faint">
-              <span className="font-semibold uppercase tracking-wide">Understand</span> · this theme in other traditions:
+              <span className="font-semibold uppercase tracking-wide">{tr("verse.understand")}</span> · {tr("verse.themeOther")}
             </span>
             {verseThemes.map((t) => (
               <Link
@@ -702,7 +704,7 @@ function MenuBody({
                   closeVerseMenu();
                 }}
                 className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
-                title={`${t.name}: this verse beside what other traditions say on it, side by side`}
+                title={tr("verse.themeCompareTitle", { name: t.name })}
               >
                 {t.name}
               </Link>
@@ -719,6 +721,7 @@ function MenuBody({
  * (the books come from the same cache the reader uses). "See side by side" is the Advanced way.
  */
 function CompareHere({ r, list, onSideBySide }: { r: StudyRef & { verse: string }; list: { id: string; abbr: string; name: string; dir: "ltr" | "rtl"; language: string }[]; onSideBySide: () => void }) {
+  const tr = useT();
   const [got, setGot] = useState<Record<string, string | null>>({});
   const ids = list.map((v) => v.id).join(",");
   useEffect(() => {
@@ -736,16 +739,16 @@ function CompareHere({ r, list, onSideBySide }: { r: StudyRef & { verse: string 
   const have = list.filter((v) => got[v.id]);
   return (
     <div className="space-y-2 rounded-lg border border-line bg-raised/50 p-3 text-sm">
-      {!loaded && <p className="animate-pulse text-muted">Loading…</p>}
+      {!loaded && <p className="animate-pulse text-muted">{tr("verse.loading")}</p>}
       {have.map((v) => (
         <p key={v.id} dir={v.dir} lang={v.language} className="font-serif leading-snug">
           <span className="mr-1.5 font-sans text-xs font-semibold text-accent" title={v.name}>{v.abbr}</span>
           {got[v.id]}
         </p>
       ))}
-      {loaded && !have.length && <p className="text-muted">This verse isn’t in the other translations.</p>}
+      {loaded && !have.length && <p className="text-muted">{tr("verse.notInOthers")}</p>}
       <button type="button" onClick={onSideBySide} className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-accent hover:underline">
-        See side by side <AdvancedTag />
+        {tr("verse.seeSideBySide")} <AdvancedTag />
       </button>
     </div>
   );
