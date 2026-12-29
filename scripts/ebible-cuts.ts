@@ -15,6 +15,10 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   "tvn-twftw", "ikz-wbt", "lag-wbt",
   // Wave 4: poetry lines (zin, ldb, zak), Romans 1:7 (dao) and the openings of the letters (dnv, rki).
   "zin-wbt", "ldb-wbt", "zak-wbt", "dao-twftw", "dnv-twftw", "rki-twftw",
+  // Wave 5: whole Bibles with cut poetry and paragraph endings (the Biblica texts), and the speaker labels of the Song
+  // of Songs, which the VPL types into the verses (see import-ebible.ts).
+  "lug-biblica", "nya-biblica", "ckb-biblica", "hne-biblica", "ibo-biblica", "luo-biblica",
+  "nde-biblica", "sna-biblica", "kik-biblica", "gaz-biblica", "ewe-biblica", "hil-biblica",
 ]);
 
 /**

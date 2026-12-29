@@ -196,6 +196,52 @@ search for typed numbers. "Left out" means Verses Across removes it. Everything 
     CC BY-SA 4.0; the \id line of every USFM book says "Copyright World Bible Translation Center". Ask the publisher.
 21. **sce (Dongxiang), not imported: draft.** The \id line of every USFM book says "DongXiang Bible draft 2".
 
+## Underserved languages, wave 5 (17 texts shown, 7 held; 2 not imported)
+
+Found by the full compare, the leftover scans, the repeated-verse check and a search for typed numbers. "Left out" means
+Verses Across removes it. Everything else is published as the source has it.
+
+1. **The Biblica Bibles (lug, nya, ckb, hne, ibo, luo, nde, sna, kik, hil, gaz, ewe).** The plain-text file cuts the ends of verses
+   (poetry and paragraph breaks: from 3 verses in hil to 107 in kik; restored from the USFM) and types the speaker labels
+   of the Song of Songs into verses (the book is read from the USFM).
+2. **ckb (Central Kurdish), kik (Gikuyu).** The plain-text file loses words the USFM has between a chapter heading and verse 1:
+   the "Hallelujah" of PSA 136 (ckb), and the openings of 1SA 4, PRO 10 and JER 39 (kik; all restored). kik 1SA 4:1 also
+   starts with a typed "20" (left out).
+3. **gaz (Oromo).** ISA 63:7 and JER 12:12 keep USFM's line-break mark "//" (left out).
+4. **nya, ewe, gaz: numbers typed into the words**, in the publisher's USFM as well as the plain text (all left out):
+   nya LEV 1:1 starts "26"; ewe 2SA 23:14 starts "16" and OBA 1:1 has "1" before its second paragraph; gaz ISA 48:3
+   has "1" and 60:3 "2" in mid-sentence. Every bare number that opens a verse or a sentence in the other wave 5 texts
+   was read and belongs to the text.
+5. **hil (Hiligaynon).** USFM only: footnote callers "\fm ,\fm*" in PSA 4:2, 24:6, 83:8 and HAB 3:3.
+6. **haw (Hawaiian).** Digits are typed for letters: a zero for "O" at 1CH 8:16, JHN 9:40 and REV 17:15, a "1" for
+   a one-letter word at 1CO 10:21, JHN 7:8 and 8:10, and a "2" at DEU 17:1. Corrected on our copy where the word is
+   clear: "O" (the particle) for the zeros and "i" (the preposition) for the ones. DEU 17:1's "2" is left as published:
+   which word it stands for isn't clear from the text alone. 1CO 10:21 also has "hiki la oukou" for "hiki ia oukou" (as in
+   the same verse's first sentence), an l typed for an i: corrected.
+7. **epo (Esperanto).** The date 1910 is the source's.
+8. **peg (Pengo), held: verses out of place.** 2PE 3:11 has the words of 3:12, and 3:12 has both.
+9. **twi (Asante Twi), held: a verse copied.** LUK 11:42 also carries what 11:43 says.
+10. **kbq (Kamano), held: a verse copied and references typed into verses.** ACT 23:23 ends with the whole of 23:24; 375
+    verses carry chapter:verse references inside the words.
+11. **ilo (Ilocano), held: 24 verses given only as "-"**, several of them in places where the neighbouring verses do not
+    seem to carry their words (e.g. 1CH 8:19-20, 8:22-24). Psalm titles are also missing from the plain-text file.
+12. **bsj (Bangwinji), not imported: broken plain-text file.** Mark is run together into 41 blocks (the USFM has its
+    verses).
+13. **yal (Yalunka), not imported: contradictory copyright.** The copyright page gives both Creative Commons BY-NC-ND 3.0
+    and BY-SA 4.0.
+14. **ceb (Cebuano), held.** 14 verses are only "-", "_" or "."; MAT 18:10 and ROM 16:23 are misnumbered, their words
+    given under the next verse; 1CH 8:27 opens with a stray "_", and MAT 23:37 with a typed "7".
+15. **cth (Thaiphum Chin), held: words copied.** 2SA 17:7 (Hushai's answer to Absalom) opens with the opening of 17:6,
+    "Hushai ni Absalom koe a pha toteh, Absalom ni", which makes Absalom the speaker. Also has a stray control
+    character (U+0081) after PSA 11:7.
+16. **ach (Acholi), held: licence not confirmed.** The only statement found is "Public Domain" on eBible.org's own
+    pages (copyright page and details page), which name the Bible Society of Uganda as contributor; no statement from
+    the Society was found for this 2022 revision. Its USFM also numbers ZEC 4 with verses 10a and 10b out of order, and
+    PRO 12:17 and 14:5 are word for word the same (for a fluent reader, if it is taken up again).
+
+Not yet imported, needing more work: lin (Lingala), mkw (Kituba) and shr (Shi) number their verses the Hebrew or French
+way and need versification maps; kos (Kosraean) needs its own brackets told apart from the plain-text file's.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

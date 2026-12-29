@@ -1425,7 +1425,7 @@ dialog.sheet[open] {
   line-height: calc(var(--reader-leading, 1.65) + 0.1);
   word-break: keep-all; /* Korean wraps between words, like English */
 }
-/* Devanagari (Hindi, Marathi, Nepali; Ahirani, Dhanki, Holiya, Lodhi, Gowlan, Halbi, Nahali, Rana Tharu, Bhilali, Bhunjia, Mahasu Pahari, Bhadrawahi, Haryanvi and Bhattiyali from India's smaller languages) and Bengali:
+/* Devanagari (Hindi, Marathi, Nepali; Ahirani, Dhanki, Holiya, Lodhi, Gowlan, Halbi, Nahali, Rana Tharu, Bhilali, Bhunjia, Mahasu Pahari, Bhadrawahi, Haryanvi, Bhattiyali and Chhattisgarhi from India's smaller languages) and Bengali:
    matras sit above and below the line, so a little more leading. */
 .reader-text:lang(hi),
 .reader-text:lang(mr),
@@ -1443,7 +1443,8 @@ dialog.sheet[open] {
 .reader-text:lang(bfz),
 .reader-text:lang(bhd),
 .reader-text:lang(bgc),
-.reader-text:lang(bht) {
+.reader-text:lang(bht),
+.reader-text:lang(hne) {
   font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", Mangal, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.25);
@@ -1501,6 +1502,12 @@ dialog.sheet[open] {
 }
 /* Persian: the Naskh web font we already ship for Arabic (it has the Persian letters), then system fonts. */
 .reader-text:lang(fa) {
+  font-family: var(--font-arabic), "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;
+  font-size: calc(var(--reader-size) * 1.1);
+  line-height: calc(var(--reader-leading, 1.65) + 0.35);
+}
+/* Central Kurdish (Sorani) is in Arabic script with letters of its own (ڕ ڵ ۆ ێ): the same Naskh fonts as Persian. */
+.reader-text:lang(ckb) {
   font-family: var(--font-arabic), "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;
   font-size: calc(var(--reader-size) * 1.1);
   line-height: calc(var(--reader-leading, 1.65) + 0.35);
@@ -2883,7 +2890,7 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
    1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
-      and the Latin-script languages of the underserved-languages waves 1 to 4 are in Latin letters too, so they get the reader's letter spacing.
+      and the Latin-script languages of the underserved-languages waves 1 to 5 are in Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -2951,7 +2958,22 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(tgj),
 .reader-text:lang(tvt),
 .reader-text:lang(sch),
-.reader-text:lang(bgg) {
+.reader-text:lang(bgg),
+.reader-text:lang(csy),
+.reader-text:lang(taw),
+.reader-text:lang(lg),
+.reader-text:lang(ny),
+.reader-text:lang(ig),
+.reader-text:lang(luo),
+.reader-text:lang(nd),
+.reader-text:lang(sn),
+.reader-text:lang(eo),
+.reader-text:lang(haw),
+.reader-text:lang(to),
+.reader-text:lang(ki),
+.reader-text:lang(hil),
+.reader-text:lang(gaz),
+.reader-text:lang(ee) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
@@ -2962,6 +2984,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(ar),
 .reader-text :lang(fa),
 .reader-text :lang(ur),
+.reader-text :lang(ckb),
+.reader-text :lang(hne),
 .reader-text :lang(syc),
 .reader-text :lang(syr),
 .reader-text :lang(hi),

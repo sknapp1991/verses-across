@@ -148,6 +148,23 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Pathien Lekhabu Inthieng Chongtung Thar (Sakachep) | Sakachep | 2017 | The Word for the World International | **CC BY 4.0**: credit (see below) | [sch](https://ebible.org/Scriptures/details.php?id=sch) |
 | Iwo Surua Mua Wie Pha Bible (Bugun) | Bugun | 2023 | The Word for the World International | **CC BY 4.0**: credit (see below) | [bgg](https://ebible.org/Scriptures/details.php?id=bgg) |
 | भटियाली नोआ नियम (Bhattiyali) | Bhattiyali | 2022 | The Love Fellowship | **CC BY-SA 4.0**: credit + share-alike (see below) | [bht](https://ebible.org/Scriptures/details.php?id=bht) |
+| Tinaung Takluem (Siyin Chin) | Siyin Chin | 2020 | Siyin KJV Bible Team | **CC BY-SA 4.0**: credit + share-alike (see below) | [csy](https://ebible.org/Scriptures/details.php?id=csy) |
+| Jisas Klays Takaw Teplep Ne (Tai) | Tay (Tai) | 2013 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [taw](https://ebible.org/Scriptures/details.php?id=taw) |
+| Bayibuli Entukuvu (Open Luganda Contemporary Bible) | Luganda | 2014 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [lug](https://ebible.org/Scriptures/details.php?id=lug) |
+| Tsekulani Mawu a Mulungu mu Chichewa Chalero (Open God’s Word in Contemporary Chichewa) | Chichewa | 2016 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [nya](https://ebible.org/Scriptures/details.php?id=nya) |
+| وەشانی بێبەرامبەری کوردیی سۆرانیی ستاندەر (Open Kurdi Sorani Standard Version) | Central Kurdish | 2020 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ckb](https://ebible.org/Scriptures/details.php?id=ckb) |
+| सुतंतर समकालीन छत्तीसगढ़ी अनुवाद (Open Chhattisgarhi Contemporary Version) | Chhattisgarhi | 2024 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [hne](https://ebible.org/Scriptures/details.php?id=hne) |
+| Baịbụlụ Nsọ nʼIgbo Ndị Ugbu a (Open Igbo Contemporary Bible) | Igbo | 2020 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ibo](https://ebible.org/Scriptures/details.php?id=ibo) |
+| Ochiw Thuolo Motingʼo Loko Manyien (Open New Luo Translation) | Dholuo | 2020 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [luo](https://ebible.org/Scriptures/details.php?id=luo) |
+| IBhayibhili Elingcwele LesiNdebele Elifinyelelekayo (Open Ndebele Contemporary Bible) | Northern Ndebele | 2022 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [nde](https://ebible.org/Scriptures/details.php?id=nde) |
+| Bhaibheri Dzvene Rakasununguka MuChiShona Chanhasi (Open Shona Contemporary Bible) | Shona | 2018 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [sna](https://ebible.org/Scriptures/details.php?id=sna) |
+| Londona Biblio | Esperanto | 1910 | Not named by the source | Public domain | [epo](https://ebible.org/Scriptures/details.php?id=epo) |
+| Baibala Hemolele | Hawaiian | 1868 | Missionaries (not named by the source) | Public domain | [haw1868](https://ebible.org/Scriptures/details.php?id=haw1868) |
+| Ko e Tohi Tapu Kātoa (Revised West Version) | Tongan | not given (files 2025) | James Baxley | Public domain | [ton](https://ebible.org/Scriptures/details.php?id=ton) |
+| Kiugo Gĩtheru Kĩa Ngai Kĩhingũre (Open Kikuyu Holy Word of God) | Gikuyu | 2013 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [kik](https://ebible.org/Scriptures/details.php?id=kik) |
+| Libre Ang Pulong Sang Dios (Open Hiligaynon Contemporary Bible) | Hiligaynon | 2022 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [hil](https://ebible.org/Scriptures/details.php?id=hil) |
+| Kitaaba Qulqulluu, Hiikkaa Ammayyaa Banamaa Haaraa (Open New Oromo Contemporary Version) | West Central Oromo | 2022 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [gaz](https://ebible.org/Scriptures/details.php?id=gaz) |
+| Se aɖeke mebla Biblia zazã o Agbenya La (Open Ewe Contemporary Scriptures) | Ewe | 2020 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ewe](https://ebible.org/Scriptures/details.php?id=ewe) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -278,6 +295,18 @@ Matthew 18:11 (Danu, Rakhine); stray invisible control characters beside quotati
 the plain-text file loses them: cut verses in Danu (24), Rakhine (22), Zinza and Zanaki (Revelation 17:5 and 19:16), Duya
 (Revelation 2:27 and 4:8) and Daai Chin (Romans 1:7), and the "[" opening John 7:53 (Zinza, Zanaki, Tutsa Naga,
 Sakachep). The [brackets] in several of these texts are the publishers'. Vaagri Booli is in Kannada script.
+
+The Siyin Chin, Tay (Tai), Luganda, Chichewa, Central Kurdish, Chhattisgarhi, Igbo, Dholuo, Northern Ndebele, Shona,
+Esperanto, Hawaiian, Tongan, Gikuyu, Hiligaynon, West Central Oromo and Ewe rows were added on 2026-12-29 (wave 5 of the
+same push): two New Testaments (Siyin Chin and Tay) and fifteen whole Bibles. Each licence was read that day on the
+copr.htm inside the version's eBible.org USFM download: Esperanto, Hawaiian and Tongan are public domain; the other
+fourteen state Creative Commons Attribution Share-Alike 4.0. The Siyin Chin publisher says its copyright applies only in
+Myanmar and the text is public domain elsewhere. None calls itself a draft. Twelve are Biblica's (Luganda, Chichewa,
+Central Kurdish, Chhattisgarhi, Igbo, Dholuo, Northern Ndebele, Shona, Gikuyu, Hiligaynon, Oromo, Ewe): as changed copies
+they carry no Biblica trademark in their titles, and each carries the notice its own copyright page asks for. Pengo,
+Kamano, Twi, Ilocano, Cebuano, Thaiphum Chin and Acholi were checked and held back, not imported into the site;
+Bangwinji and Yalunka were not imported (docs/errata/ebible.md says why). Each catalog entry says what was changed; verses
+that eBible's plain-text file cuts short are restored from the publisher's USFM.
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

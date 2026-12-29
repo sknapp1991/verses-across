@@ -211,6 +211,39 @@ Object.assign(FIXES, {
   ],
 } satisfies typeof FIXES);
 
+// Underserved languages, wave 5.
+Object.assign(FIXES, {
+  // Words the publisher's files put between the chapter heading and verse 1, which the VPL loses.
+  "ckb-biblica": [["PSA 136:1", "ستایشی", "هەلیلویا! ستایشی"]],
+  "kik-biblica": [
+    // 1 Samuel 4:1 also starts with a typed "20".
+    ["1SA 4:1", "20 Na rĩrĩ,", "Nakĩo kiugo gĩa Samũeli gĩgĩkinya Isiraeli guothe. Na rĩrĩ,"],
+    ["PRO 10:1", "Mwana mũũgĩ", "Ici nĩ Thimo cia Solomoni: Mwana mũũgĩ"],
+    ["JER 39:1", "Mwaka-inĩ", "Narĩrĩ, itũũra rĩa Jerusalemu rĩatunyanirwo ũũ: Mwaka-inĩ"],
+  ],
+  // Verse numbers and other digits typed into the words, in the publisher's USFM too.
+  "nya-biblica": [["LEV 1:1", "26 Yehova", "Yehova"]],
+  "ewe-biblica": [
+    ["2SA 23:14", "16 David", "David"],
+    ["OBA 1:1", "kpɔ. 1 Ale", "kpɔ. Ale"],
+  ],
+  "gaz-biblica": [
+    ["ISA 48:3", "1 anis", "anis"],
+    ["ISA 60:3", "kee 2 isa", "kee isa"],
+  ],
+  // Digits typed for letters (OCR): zero for the particle "O", one for the word "i". DEU 17:1's "2" is left: the word
+  // it stands for isn't certain (docs/errata/ebible.md).
+  "haw-1868": [
+    ["1CH 8:16", "0 Mikaela", "O Mikaela"],
+    ["1CO 10:21", "pu 1 ke kiaha", "pu i ke kiaha"],
+    ["1CO 10:21", "hiki la oukou", "hiki ia oukou"],
+    ["JHN 7:8", "ano 1 keia", "ano i keia"],
+    ["JHN 8:10", "kekahi 1 hoopai", "kekahi i hoopai"],
+    ["JHN 9:40", "ia ia, 0 makou", "ia ia, O makou"],
+    ["REV 17:15", "ia'u, 0 na wai", "ia'u, O na wai"],
+  ],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.
@@ -441,11 +474,21 @@ Object.assign(SOURCE_CLEAN, {
   ],
 } satisfies typeof SOURCE_CLEAN);
 
+// Wave 5: the Oromo text leaves USFM's line-break mark "//" in two verses.
+Object.assign(SOURCE_CLEAN, {
+  "gaz-biblica": [[/\s*\/\/\s*/g, " "]],
+} satisfies typeof SOURCE_CLEAN);
+
 /**
  * Versions whose Song of Songs types the speaker labels (a heading, not Scripture) into the verses in the VPL; the USFM
  * marks them apart (\sp), so that book is read from it. Each must also be in VPL_CUTS_VERSES, which loads the USFM.
  */
-const SONG_FROM_USFM = new Set(["npi-samakalin", "asg-ldti"]);
+const SONG_FROM_USFM = new Set([
+  "npi-samakalin", "asg-ldti",
+  // Wave 5.
+  "lug-biblica", "nya-biblica", "ckb-biblica", "hne-biblica", "ibo-biblica", "luo-biblica",
+  "nde-biblica", "sna-biblica", "kik-biblica", "gaz-biblica", "ewe-biblica", "hil-biblica",
+]);
 
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */
 function usfmVerses(files: Record<string, Uint8Array>) {

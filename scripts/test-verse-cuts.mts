@@ -88,6 +88,19 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
   "dao-twftw": [["rom", 1, 7, "ja dim’yenak be se."]],
   "dnv-twftw": [["rom", 1, 7, "ကျေးဇူးတော်နဲ့ ငြိမ်းချမ်းခြင်းဟို နင်လို့နှိုက် ဆိပါစေ။"]],
   "rki-twftw": [["rom", 1, 7, "သင်ရို့အား ကျေးဇူးတော်နှင့် ငြိမ်သက်ခြင်းကို ပီးသနားတော်မူပါစီသောဝ်။"]],
+  // Wave 5: poetry and paragraph endings.
+  "lug-biblica": [["2ch", 6, 41, "bo basanyukire obulungi bwo."]],
+  "nya-biblica": [["2ch", 6, 41, "akondwere ndi kukhulupirika kwanu."]],
+  "ckb-biblica": [["2ch", 6, 41, "بە چاکە شاد بن."]],
+  "hne-biblica": [["2ch", 6, 41, "अच्छई म आनंद मनावंय।"]],
+  "ibo-biblica": [["2ch", 6, 41, "nʼihi ịdị mma gị."]],
+  "luo-biblica": [["2ch", 6, 41, "gi ilo kuom berni."]],
+  "nde-biblica": [["2ch", 6, 41, "bakho bangathokoza ngokulunga kwakho."]],
+  "sna-biblica": [["2ch", 6, 41, "venyu ngavafare mukunaka kwenyu."]],
+  "kik-biblica": [["2ch", 6, 41, "aku marokenera wega waku."]],
+  "hil-biblica": [["psa", 41, 13, "hasta san-o. Amen! Amen!"]],
+  "gaz-biblica": [["2ch", 6, 41, "gaarummaa keetti haa gammadan."]],
+  "ewe-biblica": [["2ch", 6, 41, "ɖe wò amenuveve ŋu."]],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
   // so a switch back to it fails here.
   bsb: [
@@ -163,9 +176,11 @@ const LEAKS: Record<string, RegExp> = {
   "tgj-twftw": /[\u0080-\u009f]/,
   "dnv-twftw": /နည်းဟောင်းတမျိုး|နည်းဟောင်းအဆုံးသတ်|^\[\p{Nd}+\]$/u,
   "rki-twftw": /နည်းဟောင်းအဆုံးသတ်တစ်မျိုး|နည်းဟောင်း အဆုံးသတ်|^\[\p{Nd}+\]$/u,
+  // Wave 5: a line-break mark and a control character.
+  "gaz-biblica": /\/\//,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
-for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt bwo-twftw ghn-seed iyx-wbt zin-wbt dnv-twftw ldb-wbt rki-twftw bhd-tlf zak-wbt vaa-twftw sbs-d43 mni-twftw dao-twftw tgj-twftw bgc-tlf alw-twftw tvt-twftw sch-twftw bgg-twftw bht-tlf".split(" "))
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt bwo-twftw ghn-seed iyx-wbt zin-wbt dnv-twftw ldb-wbt rki-twftw bhd-tlf zak-wbt vaa-twftw sbs-d43 mni-twftw dao-twftw tgj-twftw bgc-tlf alw-twftw tvt-twftw sch-twftw bgg-twftw bht-tlf csy-sbt taw-pbt lug-biblica nya-biblica ckb-biblica hne-biblica ibo-biblica luo-biblica nde-biblica sna-biblica epo-londona haw-1868 ton-west kik-biblica hil-biblica gaz-biblica ewe-biblica".split(" "))
   LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];
