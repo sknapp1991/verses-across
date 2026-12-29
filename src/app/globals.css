@@ -1367,7 +1367,8 @@ dialog.sheet[open] {
 .reader-text:lang(ru),
 .reader-text:lang(uk),
 .reader-text:lang(gez),
-.reader-text:lang(zh) {
+.reader-text:lang(zh),
+.reader-text:lang(ja) {
   letter-spacing: var(--reader-tracking, 0);
 }
 /* Soft contrast is a colour mix (readerInk); Strong thickens the strokes, which works for every typeface
@@ -1407,7 +1408,8 @@ dialog.sheet[open] {
 /* Scripts with no web font of ours: the system's own fonts, nothing downloaded (CJK fonts are several MB each).
    Names cover Windows, macOS/iOS and Android/Linux (Noto). :lang(zh) also matches zh-Hans / zh-Hant, so the
    Classical Chinese originals and both Chinese Bibles share it; the script-specific rules after it pick glyph forms. */
-.reader-text:lang(zh) {
+.reader-text:lang(zh),
+.reader-text:lang(ja) { /* the Kojiki original, in the same characters */
   font-family: "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
   line-height: calc(var(--reader-leading, 1.65) + 0.15);
 }

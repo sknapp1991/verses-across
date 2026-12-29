@@ -45,6 +45,8 @@ export const LANGUAGES: Language[] = [
   { code: "pi", name: "Pali", native: "Pāli", dir: "ltr" },
   { code: "sa", name: "Sanskrit", native: "संस्कृतम्", dir: "ltr" },
   { code: "zh", name: "Classical Chinese", native: "文言", dir: "ltr" },
+  // The Kojiki: Old Japanese written in Chinese characters (the Nihon Shoki, in Chinese proper, stays "zh").
+  { code: "ja", name: "Classical Japanese (in Chinese characters)", native: "上代日本語", dir: "ltr" },
   { code: "pa", name: "Punjabi (Gurmukhi)", native: "ਪੰਜਾਬੀ", dir: "ltr" },
   { code: "gez", name: "Ge'ez", native: "ግዕዝ", dir: "ltr" },
   { code: "nah", name: "Nahuatl (Classical)", native: "Nāhuatlahtōlli", dir: "ltr" },

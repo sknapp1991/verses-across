@@ -101,7 +101,7 @@ export function latestOr<T>(key: string, got: { key: string; list: T[] } | null)
 const SCRIPT_OF: Record<string, string> = {
   ru: "Cyrillic", uk: "Cyrillic", el: "Greek", he: "Hebrew", yi: "Hebrew", ar: "Arabic", fa: "Arabic", ur: "Arabic",
   hi: "Devanagari", sa: "Devanagari", bn: "Bengali", pa: "Gurmukhi", ko: "Hangul", gez: "Ethiopic",
-  zh: "Han", "zh-Hans": "Han", "zh-Hant": "Han",
+  zh: "Han", "zh-Hans": "Han", "zh-Hant": "Han", ja: "Han",
 };
 const scriptOfLanguage = (lang: string) => SCRIPT_OF[lang] ?? "Latin";
 const SCRIPT_TESTS: [string, RegExp][] = [

@@ -306,6 +306,12 @@ No AI translation of scripture needed except finishing AX.
 
 **Phase 3 - Tier 2 and depth (March onward)**
 13. Tier 2 UI + Shelf A; Shelf B into Tier 1; Persian originals for the Sufi poets; Japanese Kojiki/Nihongi originals.
+    - Dec 28: the Persian originals and the Kojiki are done. **The Nihon Shoki original is HELD** (not in the catalog;
+      `data/texts/nihongi/shoki-kanbun/` and `scripts/import-nihongi.ts` stay uncommitted). The Chinese Wikisource copy
+      has about 150 missing characters that show as blanks (e.g. 1.json:42, 11.json:28), ■ placeholders, 24 "《十三》" day
+      marks, about 80 unpaired 』, mixed brackets, a stray ":" and inserted headings. It also likely descends from the
+      J-TEXT files at kikuchi2.com, so the 95-98% match against them was not an independent check. To ship it, find a
+      clean source with a separate line of typing (or proofread against page images of a public-domain edition).
 14. Tier 3 UIs; MMS or device voices; community correction loop; SH: publish our AI translations (CC0) per
     language on the Internet Archive.
 

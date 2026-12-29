@@ -1925,6 +1925,27 @@ the output with the Internet Archive page images. All published before 1931 (pub
   texts, ebooks, and translation tables. This notice replaces any copyright notices on those files." Changed
   (`scripts/build-bsb-strongs.ts`): the tables' marks taken off; lone articles, the object marker (H853) and function
   words Strong's does not list for that number left untagged; 7 tags left out that the reader would place on the
+## Persian and Japanese originals (added Dec 28 2026, `scripts/import-persian.ts`, `scripts/import-japanese.ts`)
+
+All the works are centuries old and public domain. The typed transcriptions are Wikisource's, shared under
+**CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/); the text in `data/texts/` taken from them is
+shared under the same licence. Changed: split into chapters and verses, footnotes and wiki markup removed.
+
+- **Persian Wikisource** (https://fa.wikisource.org):
+  - `qazvini-hafez`: Divan of Hafez, ed. M. Qazvini and Q. Ghani (1941), the 495 ghazals.
+  - `forughi-khayyam`: Rubaiyat of Khayyam, ed. M. A. Foroughi and Q. Ghani (1942), 178 quatrains.
+  - `forughi-bustan`, `forughi-gulistan`: Saadi's Kolliyat, ed. M. A. Foroughi. Two typing slips in the Gulistan
+    mended against the page images.
+  - `nicholson-fa`: Masnavi Book I, ed. R. A. Nicholson (1925). Set beside Redhouse couplet for couplet by computer
+    (a sample of about 150 pairs showed one probably a place off). The wiki's pages 155-205 of the scan are not yet
+    proofread. Couplet numbers shown are Nicholson's, only where the printed fives make them certain.
+- **Chinese Wikisource** (https://zh.wikisource.org), pages marked public domain:
+  - `kojiki-kanbun`: 古事記 (712), from the Shinpukuji manuscript line; the wiki rates the text quality 75%. Cut into
+    Chamberlain's 180 sections; the preface is left out.
+- **Used for checking only, not published:** Ganjoor (https://ganjoor.net) for the Persian (about 99 in 100 sampled
+  lines or more found, differences small); Kikuchi Shinichi's J-TEXT files (http://www.kikuchi2.com) for the Kojiki
+  (校定古事記, 1911, and the 国史大系 text; 98% of characters matched in samples).
+
   wrong copy of their word.
 - **Hebrew Old Testament tags** — original work of the Open Scriptures Hebrew Bible, available at
   https://github.com/openscriptures/morphhb, used under CC BY 4.0
