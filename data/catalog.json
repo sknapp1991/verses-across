@@ -2722,6 +2722,23 @@
       "versification": "i-ching"
     },
     {
+      "id": "wilhelm-ic",
+      "work": "i-ching",
+      "abbr": "Wilhelm",
+      "name": "I Ging (Richard Wilhelm, 1924)",
+      "language": "de",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1924,
+      "translator": "Richard Wilhelm",
+      "license": "Public Domain",
+      "licenseNote": "The judgment and line texts only; the Image and Wilhelm's commentary are left out. Read from the scan by OCR and compared with the page images; some slips may remain.",
+      "attribution": "Richard Wilhelm, I Ging. Das Buch der Wandlungen (Jena: Eugen Diederichs, 1924), public domain; the judgment and line texts only (the Image and Wilhelm's commentaries are not included); from the Internet Archive scan.",
+      "sourceUrl": "https://archive.org/details/i-ging.-das-buch-der-wandlungen-richard-wilhelm-1873-1930-transl.-1924-ea-dussel",
+      "licensed": false,
+      "versification": "i-ching"
+    },
+    {
       "id": "mean-zh",
       "work": "mean",
       "abbr": "Chinese",
@@ -2964,6 +2981,23 @@
       "licenseNote": "Each verse is a stanza, labelled with Kirby's line numbers; his summary of each runo is the chapter note, and his notes are left out. The umlauts the volume 1 transcription dropped are restored in names (Väinämöinen).",
       "attribution": "Kalevala, the Land of Heroes, translated by W. F. Kirby (1907), public domain; Project Gutenberg #25953 and #33089.",
       "sourceUrl": "https://www.gutenberg.org/ebooks/25953",
+      "licensed": false,
+      "versification": "kalevala"
+    },
+    {
+      "id": "lonnrot",
+      "work": "kalevala",
+      "abbr": "Lönnrot",
+      "name": "Kalevala (Elias Lönnrot, 1849)",
+      "language": "fi",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1849,
+      "translator": "Original text (compiled by Elias Lönnrot)",
+      "license": "Public Domain",
+      "licenseNote": "The Finnish original, the New Kalevala of 1849, in the spelling of the Finnish Literature Society's 28th printing rather than 1849's. Each verse is a stretch of lines cut to match Kirby's stanza beside it and labelled with the Finnish line numbers; the cuts follow the sense, so a line can fall a stanza early or late.",
+      "attribution": "Kalevala, compiled by Elias Lönnrot (1849), public domain; the spelling of a modern printing (the Finnish Literature Society's 28th), not that of 1849; Project Gutenberg #7000.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/7000",
       "licensed": false,
       "versification": "kalevala"
     },

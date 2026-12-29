@@ -245,6 +245,22 @@ public-domain marking.
 **Zunz text.** The transcription is not fully proofread. About 110 clear slips are fixed by the importer
 (`ZUNZ_FIXES`), checked against the OCR of the 1848 printing and a word list; others are likely to remain.
 
+## Originals and translations in living languages (added 2026-12-28)
+
+More versions of works already here; all public domain. Test: `scripts/test-originals.mts`.
+
+- **Kalevala, Finnish** (`lonnrot`, `scripts/import-kalevala-fi.ts`): Elias Lönnrot's Kalevala of 1849, Project
+  Gutenberg #7000 (https://www.gutenberg.org/ebooks/7000). 50 runos, 22,795 lines, cut to Kirby's stanzas; where the
+  two line counts drift, the cut moves to the nearest sentence end (11 stanza ends differ from Kirby's numbers).
+  The importer mends five places where the file breaks lines wrongly (`LINE_FIXES`). The spelling is that of the
+  28th printing, not 1849's. Checked: 200 random lines against scans of the 1849 and 1909 printings (Internet Archive `kalevala184900hels`,
+  `kalevala00helsuoft`); 197 exact in one of them, the other 3 differ only by the scans' OCR.
+- **I Ging, German** (`wilhelm-ic`, `scripts/import-iching-de.ts`, text in `scripts/data/wilhelm-iching.txt`): Richard
+  Wilhelm (d. 1930), Jena: Diederichs, 1924 (a printing of the sixth to eighth thousand), Internet Archive
+  `i-ging.-das-buch-der-wandlungen-richard-wilhelm-1873-1930-transl.-1924-ea-dussel`. Book I's judgment and line texts
+  only (450 verses). Read from the scan's OCR, corrected, and every verse compared with the page image; small slips may
+  remain. The Projekt Gutenberg-DE transcription was not used (its terms allow private use only).
+
 ## Dhammapada (Buddhism, added Nov 2026)
 
 26 chapters (vaggas), traditional verse numbers 1–423.
