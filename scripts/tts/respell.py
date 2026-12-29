@@ -106,6 +106,12 @@ def _say(t: str, sounds: "dict[str, str]") -> str:
                   lambda m: f"[{m[0]}](/{sounds[m[0]]}/)", t)
 
 
+# Dec 28 2026 (Berean read-aloud): some Bible words in all capitals were spelled out letter by letter ("MENE" as
+# "em ee en ee", "LORDS", sometimes "JEWS" and "AM"). "LORD" and "GOD" are already said as words.
+_CAPS = {"AM": "Am", "JEWS": "Jews", "LORDS": "Lords"}
+_WALL = {"MENE": "mˈini", "TEKEL": "tˈɛkəl", "PARSIN": "pˈɑɹsɪn", "PERES": "pˈɛɹɛz"}
+
+
 def respell(t: str, work: str = "") -> str:
     # Ligatures: "Phœnician" was said "fo-nishan" and "Æschylus" "EE-shilus"; spelled out they are read properly.
     t = t.replace("œ", "oe").replace("Œ", "Oe").replace("æ", "ae").replace("Æ", "Ae")
@@ -114,6 +120,8 @@ def respell(t: str, work: str = "") -> str:
     t = re.sub(r"&c\.?(?=\s*(?:$|[\"'\u201d\u2019)]*\s+[A-Z]))", "et cetera.", t)
     t = t.replace("&c.", "et cetera,").replace("&c", "et cetera")
     t = _references(t)
+    if work == "bible":
+        t = _say(_words(t, _CAPS), _WALL)
     if work == "markandeya-purana":
         t = re.sub(r"([SsCc])['\u2019](?=[A-Za-z])(?!s\b)", lambda m: {"S": "Sh", "s": "sh", "C": "Ch", "c": "ch"}[m[1]], t)
     # Dec 23 2026 (second read-aloud run): Kokoro read dotted and accented letters (ṇ ḷ ṣ š ḫ Ḥ á) as letter names and
