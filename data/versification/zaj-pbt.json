@@ -1,0 +1,13 @@
+{
+  "$comment": "Maps zaj-pbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "gen 24:29": "gen 24:29-30",
+    "exo 19:1": "exo 19:1-2",
+    "mat 4:12": "mat 4:12-13",
+    "2co 13:13": "2co 13:13-14",
+    "gal 1:1": "gal 1:1-2",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

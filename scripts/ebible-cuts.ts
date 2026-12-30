@@ -22,6 +22,9 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   // Wave 6: poetry lines in Revelation (ekk, rhg), the openings of two letters (rhg), the title on the cross in John
   // 19:19 (row), and the speaker labels of the Song of Songs (hat, gax, mdy; see import-ebible.ts).
   "ekk-biblica", "rhg-twftw", "row-ubb", "hat-smith", "gax-twftw", "mdy-twftw",
+  // Wave 7: the ends of verses (lin), and the speaker labels of the Song of Songs
+  // (mkw, dwr, gmv; see import-ebible.ts).
+  "lin-biblica", "mkw-wbt", "dwr-twftw", "gmv-twftw",
 ]);
 
 /**

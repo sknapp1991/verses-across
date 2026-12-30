@@ -1,0 +1,29 @@
+{
+  "$comment": "Maps mfx-twftw verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "mat 2:17": "mat 2:17-18",
+    "mat 3:1": "mat 3:1-2",
+    "mat 7:28": "mat 7:28-29",
+    "mrk 12:10": "mrk 12:10-11",
+    "mrk 14:57": "mrk 14:57-58",
+    "mrk 15:42": "mrk 15:42-43",
+    "luk 20:42": "luk 20:42-43",
+    "luk 22:29": "luk 22:29-30",
+    "luk 23:44": "luk 23:44-45",
+    "luk 23:50": "luk 23:50-51",
+    "luk 24:6": "luk 24:6-7",
+    "jhn 3:14": "jhn 3:14-15",
+    "jhn 10:14": "jhn 10:14-15",
+    "jhn 12:14": "jhn 12:14-15",
+    "jhn 12:39": "jhn 12:39-40",
+    "act 1:1": "act 1:1-2",
+    "act 2:34": "act 2:34-35",
+    "phm 1:10": "phm 1:10-11",
+    "jas 1:7": "jas 1:7-8",
+    "1pe 2:2": "1pe 2:2-3",
+    "rev 1:4": "rev 1:4-5",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

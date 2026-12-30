@@ -277,6 +277,51 @@ Verses Across removes it. Everything else is published as the source has it. No 
     has the Ethiopic letters U+AB09 and U+AB0B (Ethiopic Extended-A; 22 and 97 times in the verses). The site uses the
     system's Ethiopic fonts, which may show those two letters as empty boxes. It can come back with a webfont.
 
+## Underserved languages, wave 7 (16 texts shown, 11 held)
+
+Found by the full compare, the leftover scans, the repeated-verse check, a comparison of neighbouring verses and a
+search for typed numbers. "Left out" means Verses Across removes it. Everything else is published as the source has it.
+No fluent reader has checked any of these. The Dawro, Gamo, Melo, Oyda and Yemsa texts here are the publisher's
+Latin-script editions (wave 6 held the Ethiopic-script ones for private-use characters).
+
+1. **lin (Lingala), mkw (Kituba).** The Old Testament uses Hebrew chapter and verse numbering; it is moved to the
+   English (KJV) numbering, with psalm titles joined to verse 1.
+2. **mkw, dwr (Dawro), gmv (Gamo).** The plain-text file types the speaker labels of the Song of Songs into verses (the
+   book is read from the USFM).
+3. **lin.** The plain-text file cuts off the ends of 25 verses; restored from the publisher's USFM.
+4. **mkw.** "*" after glossary words (left out; the glossary is not in the download). Speaker labels typed into JER 3:22,
+   6:11, 8:19 and 9:16 (left out).
+5. **dwr.** Footnotes typed into 2CH 3:4, ISA 37:38, ISA 66:19 and HOS 1:6, and a cross-reference typed into the title
+   of PSA 39 (left out).
+6. **gmv.** The plain-text file loses the title of PSA 60 (restored from the USFM). JER 30:19 has "ilili1sa" (left as
+   published).
+7. **sur (Mwaghavul).** JAS 3:15 has "44" typed into a sentence (left out).
+8. **Left as published:** oyd REV 14:3 "Attide144, 000" (a space missing); gqa (Ga'anda) 1CO 1:8 a backtick inside
+   "Chinm`ǝn"; slashed alternatives in plj (Polci, e.g. PHP 4:18, COL 2:23), mgj (Abureni, HEB 13:5, 13:7), mfm (Marghi
+   South, 2PE 2:22) and sur (JAS 2:5); quotation marks typed as "<<" and ">>" in plj, gyz (Geji) and sur; LUK 23:17 is
+   not in the plj or dwr text, nor MAT 18:11 in rei (Reli).
+9. **The repeated verses** in zaj, kfc, lin, mkw, dwr, gmv, mfx, oyd, jnj, plj, mfm, gyz, gqa, sur and rei were each
+   read (genealogies, parallel accounts and laws, quotations and refrains) and allowed.
+10. **gofl (Gofa), held: a verse copied over another.** NUM 15:29 repeats 15:28, in both the plain text and the USFM, so
+    the words of 15:29 (one law for the native and the stranger) are missing.
+11. **gux, guxg (two Gourmanchéma texts), held.** In gux MAT 23:16 also carries all of 23:17; in guxg LUK 2:1 carries the
+    sentence of 2:2 and a sentence of MRK 12:41 is typed twice. Both have digits or stray marks typed into words.
+12. **srponspc, srponstl (Open New Serbian, two editions), held.** 1CH 28:14 also carries words of 28:16, and ISA 36:13
+    words of 36:14.
+13. **pwr (Powari), gel (ut-Ma'in), wbq (Waddar), held: words of neighbouring verses.** pwr JHN 19:8 and LUK 21:2, and
+    wbq ACT 17:19, carry words of the next verse; gel PHP 4:8 and 4:9 carry each other's words.
+14. **cha (Chamorro), pon (Pohnpeian), held: no year.** The source states public domain but gives no year; pon also has
+    "BEGIN MISSING SOURCE" inside 2CO 1:17.
+15. **hrv (Croatian, Šarić), held.** The public-domain label of this edition is not confirmed; it also has "#" and "$"
+    marks.
+16. **dwr: a straight double quote inside words** (e.g. MAT 1:24 `gem"ishuwaappe`; 6,347 times in 5,175 verses). The
+    publisher's USFM has the same character, and also writes single apostrophes and, a few times, two apostrophes; some
+    words appear both with the double quote and with two apostrophes. Our reading, not confirmed by a Dawro reader, is
+    that it stands for a doubled apostrophe in the spelling. Left as published. Search splits words at it, as at an
+    apostrophe, in the text and in the query alike; it is not a search operator.
+17. **Credit lines.** The gqa and mgj copyright pages print "Translationand" without a space (shown as "Translation
+    and"), and gqa prints the year as "2r025" (shown as 2025).
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

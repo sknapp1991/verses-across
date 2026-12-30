@@ -182,6 +182,22 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | The New Testament in Kutu | Kutu | 2014 | Pioneer Bible Translators and The Word for the World | **CC BY-SA 4.0**: credit + share-alike (see below) | [kdc2014](https://ebible.org/Scriptures/details.php?id=kdc2014) |
 | Romani Čergaš Biblija | Vlax Romani | 2018 | Pioneers | **CC BY-SA 4.0**: credit + share-alike (see below) | [rmyChergash](https://ebible.org/Scriptures/details.php?id=rmyChergash) |
 | Romani Arli Bible | Balkan Romani | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [rmna](https://ebible.org/Scriptures/details.php?id=rmna) |
+| Bibilia ya Kizalamo | Zaramo | 2023 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [zajp](https://ebible.org/Scriptures/details.php?id=zajp) |
+| ମାପୁରୁଦି ସତ୍‌ ବାକ୍ୟ | Konda-Dora | 2020 | The Word for the World International and Konda Porja Translation Samithi, Dasamanthpur, Odisha | **CC BY-SA 4.0**: credit + share-alike (see below) | [kfcp](https://ebible.org/Scriptures/details.php?id=kfcp) |
+| Salela na bonsomi Mokanda na Bomoi (Open Lingala Contemporary Bible) | Lingala | 2002, 2020 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [lin](https://ebible.org/Scriptures/details.php?id=lin) |
+| Mambu ya Nzambi | Kituba | 2025 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [mkw](https://ebible.org/Scriptures/details.php?id=mkw) |
+| Geeshsha Mas'aafaa | Dawro | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [dwrl](https://ebible.org/Scriptures/details.php?id=dwrl) |
+| Geeshsha Mexaafa | Gamo | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [gmvl](https://ebible.org/Scriptures/details.php?id=gmvl) |
+| Oroth Caaqo | Melo | 2025 (source files; no copyright year) | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [mfxl](https://ebible.org/Scriptures/details.php?id=mfxl) |
+| Kille Caaqo | Oyda | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [oydl](https://ebible.org/Scriptures/details.php?id=oydl) |
+| Gaddo Teyya | Yemsa | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [jnjl](https://ebible.org/Scriptures/details.php?id=jnjl) |
+| Zul | Polci | 2023 | Seed Company in collaboration with Language Developers and Bible Translators Association | **CC BY-SA 4.0**: credit + share-alike (see below) | [plj](https://ebible.org/Scriptures/details.php?id=plj) |
+| Ndǝshiguˈyar Foɗǝu Ənga Thlǝr Camaˈyar | Marghi South | 2024 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [mfm](https://ebible.org/Scriptures/details.php?id=mfm) |
+| Geji New Testament Portions | Geji | 2023 | The Seed Company in collaboration with Language Developers and Bible Translators Association | **CC BY-SA 4.0**: credit + share-alike (see below) | [gyz](https://ebible.org/Scriptures/details.php?id=gyz) |
+| Ga'anda | Ga'anda | 2025 | Luke Initiative for Scripture Translation and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [gqa](https://ebible.org/Scriptures/details.php?id=gqa) |
+| Abureni NT Portions | Abureni | 2022 | Luke Initiative for Scripture Translation and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [mgj](https://ebible.org/Scriptures/details.php?id=mgj) |
+| Manji Yiljep | Mwaghavul | 2024 | Initiative for the Translation and Development of African Languages and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [sur](https://ebible.org/Scriptures/details.php?id=sur) |
+| సొత్తొ పురువురొ పవిత్రొ కొత | Reli | 2023 | The Word for the World International and Relli Translation Samiti, Vishagapatanam, Andra Pradesh | **CC BY-SA 4.0**: credit + share-alike (see below) | [rei](https://ebible.org/Scriptures/details.php?id=rei) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -334,6 +350,18 @@ Icelandic and Estonian are Biblica's: as changed copies they carry no Biblica tr
 carries Biblica's notice. Punjabi (IRV), Assamese (IRV), Setswana, Serbian (Karadžić and Daničić), Hre, Dawro, Gamo,
 Gofa, Melo, Oyda, Yemsa, Baiso, Uyghur and Beami were checked and held back, not imported into the site
 (docs/errata/ebible.md says why).
+
+The Zaramo, Konda-Dora, Lingala, Kituba, Dawro, Gamo, Melo, Oyda, Yemsa, Polci, Marghi South, Geji, Ga'anda, Abureni,
+Mwaghavul and Reli rows were added on 2026-12-29 (wave 7): four whole Bibles and twelve New Testaments or parts of one
+(Zaramo also has Genesis and Exodus; Konda-Dora 26 books, Marghi South 24, Reli 19, Mwaghavul 18, Polci and Abureni 13,
+Geji and Ga'anda 11). Each licence was read that day on the copr.htm inside the version's eBible.org download: all
+sixteen are Creative Commons Attribution Share-Alike 4.0. None calls itself a draft. The Lingala is Biblica's: as a
+changed copy it carries no Biblica trademark in its title, and it carries Biblica's notice. The Dawro, Gamo, Melo,
+Oyda and Yemsa are the publisher's Latin-script editions (wave 6 held the Ethiopic-script ones). Gofa, Gourmanchéma
+(two texts), Open New Serbian (two editions), Powari, ut-Ma'in, Waddar, Chamorro, Pohnpeian and the Croatian of Šarić
+were checked and held back, not imported into the site (docs/errata/ebible.md says why).
+The Melo copyright line gives no year: the 2025 shown is the date of eBible's source files (13 May 2025), and the
+attribution gives none.
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

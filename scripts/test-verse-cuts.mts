@@ -108,6 +108,11 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
   "hat-smith": [["sng", 1, 4, "yo renmen ou konsa.”"]],
   "gax-twftw": [["sng", 1, 4, "dhuguma si jaalatan."]],
   "mdy-twftw": [["sng", 1, 4, "ዔያታ ኔና ሃያይዲ ናሽካሢ ፒዜኬ።"]],
+  // Wave 7.
+  "lin-biblica": [["2ch", 6, 41, "basantu na Yo basepela na boboto na Yo !"], ["rev", 4, 8, "azali Bule, Bule, Bule."]],
+  "mkw-wbt": [["sng", 1, 4, "bandumba ke na kuzola nge."]],
+  "dwr-twftw": [["sng", 1, 4, "neena siik'anaw bessee yaageeddino."]],
+  "gmv-twftw": [["sng", 1, 4, "ubbay nena siiqanaas bessees» gida."]],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
   // so a switch back to it fails here.
   bsb: [
@@ -188,9 +193,13 @@ const LEAKS: Record<string, RegExp> = {
   // Wave 6: a stray asterisk and a section heading typed into a verse.
   "hat-smith": /\*/,
   "msy-pbt": /Sapta \d/,
+  // Wave 7: glossary asterisks, footnotes typed into verses, and a number typed into a sentence.
+  "mkw-wbt": /\*/,
+  "dwr-twftw": /\d+:\d+ \p{Lu}|\(1 Od\./u,
+  "sur-seed": /yil\d/,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
-for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt bwo-twftw ghn-seed iyx-wbt zin-wbt dnv-twftw ldb-wbt rki-twftw bhd-tlf zak-wbt vaa-twftw sbs-d43 mni-twftw dao-twftw tgj-twftw bgc-tlf alw-twftw tvt-twftw sch-twftw bgg-twftw bht-tlf csy-sbt taw-pbt lug-biblica nya-biblica ckb-biblica hne-biblica ibo-biblica luo-biblica nde-biblica sna-biblica epo-londona haw-1868 ton-west kik-biblica hil-biblica gaz-biblica ewe-biblica hat-smith gax-twftw msy-pbt mdy-twftw isl-biblica ekk-biblica quc-pbt nag-bcs rhg-twftw yaf-seed nkn-twftw row-ubb kxv-twftw mgh-twftw kdc-pbt rmy-pioneers rmn-twftw".split(" "))
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt bwo-twftw ghn-seed iyx-wbt zin-wbt dnv-twftw ldb-wbt rki-twftw bhd-tlf zak-wbt vaa-twftw sbs-d43 mni-twftw dao-twftw tgj-twftw bgc-tlf alw-twftw tvt-twftw sch-twftw bgg-twftw bht-tlf csy-sbt taw-pbt lug-biblica nya-biblica ckb-biblica hne-biblica ibo-biblica luo-biblica nde-biblica sna-biblica epo-londona haw-1868 ton-west kik-biblica hil-biblica gaz-biblica ewe-biblica hat-smith gax-twftw msy-pbt mdy-twftw isl-biblica ekk-biblica quc-pbt nag-bcs rhg-twftw yaf-seed nkn-twftw row-ubb kxv-twftw mgh-twftw kdc-pbt rmy-pioneers rmn-twftw zaj-pbt kfc-twftw lin-biblica mkw-wbt dwr-twftw gmv-twftw mfx-twftw oyd-twftw jnj-twftw plj-seed mfm-seed gyz-seed gqa-seed mgj-seed sur-seed rei-twftw".split(" "))
   LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];

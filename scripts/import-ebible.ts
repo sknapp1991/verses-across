@@ -252,6 +252,29 @@ Object.assign(FIXES, {
   "msy-pbt": [["MAR 6:6", " Iesus uan gavgavim suren gumazibar akazɨ, me deragha a gɨfozir pu (Sapta 6:6--8:21)", ""]],
 } satisfies typeof FIXES);
 
+// Underserved languages, wave 7.
+Object.assign(FIXES, {
+  // Speaker labels in Jeremiah (\sp), which the plain-text file types into the verses.
+  "mkw-wbt": [
+    ["JER 3:22", " Bantu ya Isayeli", ""],
+    ["JER 6:11", " Yave «Lakisa", " «Lakisa"],
+    ["JER 8:19", " Yave «Samu na yinki", " «Samu na yinki"],
+    ["JER 9:16", " Bantu «Beno yindula", " «Beno yindula"],
+  ],
+  // Footnotes, and in Psalm 39's title a cross-reference, typed into the words without footnote markers.
+  "dwr-twftw": [
+    ["2CH 3:4", " 3:4 Laatamu wad'aa: Ibraawetsuu itti s'eetanne laatamu wad'aa gee.", ""],
+    ["PSA 39:1", " (1 Od. 25:3)", ""],
+    ["ISA 37:38", " 37:38 Asiraadooni: I Ibraawetso k'aalan «Esar-Haddon» geetettee.", ""],
+    ["ISA 66:19", " 66:19 Liibiyaakko: Ibraawetsuwaan Puus'a geetettee.", ""],
+    ["HOS 1:6", " 1:6 Loruhaamo: Loruhaamo giyaawe K'arettennaano giyaawaa.", ""],
+  ],
+  // The title of Psalm 60 stands before verse 1 in the USFM, where the plain-text file loses it.
+  "gmv-twftw": [["PSA 60:1", "Abeet Xoossawu!", "Mesphexoomiyaninne Aaraamen diza deraara oletti simmidi Iyo7aabey Maxine Zullen tammanne nam7u shii Eedoome asaa wodhida wode timirtes Dawiti zammareta kaabbos, «Ciishsha» geetettiza diiththa giigson shiishshida markkateththa woosa Abeet Xoossawu!"]],
+  // A number typed into the middle of a sentence.
+  "sur-seed": [["JAM 3:15", "yil44 ", "yil "]],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.
@@ -487,6 +510,11 @@ Object.assign(SOURCE_CLEAN, {
   "gaz-biblica": [[/\s*\/\/\s*/g, " "]],
 } satisfies typeof SOURCE_CLEAN);
 
+// Wave 7: the Kituba text types "*" after words its glossary explains; the glossary is not part of the download.
+Object.assign(SOURCE_CLEAN, {
+  "mkw-wbt": [[/\*/g, ""]],
+} satisfies typeof SOURCE_CLEAN);
+
 /**
  * Versions whose Song of Songs types the speaker labels (a heading, not Scripture) into the verses in the VPL; the USFM
  * marks them apart (\sp), so that book is read from it. Each must also be in VPL_CUTS_VERSES, which loads the USFM.
@@ -498,6 +526,8 @@ const SONG_FROM_USFM = new Set([
   "nde-biblica", "sna-biblica", "kik-biblica", "gaz-biblica", "ewe-biblica", "hil-biblica",
   // Wave 6.
   "hat-smith", "gax-twftw", "mdy-twftw",
+  // Wave 7.
+  "mkw-wbt", "dwr-twftw", "gmv-twftw",
 ]);
 
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */
