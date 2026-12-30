@@ -356,6 +356,32 @@ fluent reader has checked any of these.
     "reizhder", "C'hoazh"; the "zh" spelling dates from the 20th century), and the source's public-domain label gives no
     reason, so we cannot confirm that the respelling is public domain.
 
+## Underserved languages, wave 9 (14 texts shown, 4 held)
+
+Found by the full compare, the leftover scans, the repeated-verse check, a comparison with the KJV verse grid and each
+file's `\id` lines. "Left out" means Verses Across removes it. Everything else is published as the source has it. No
+fluent reader has checked any of these.
+
+1. **wja (Waja).** A number is typed onto the start of MAT 1:1 ("21"), and a section heading, typed with "/s", onto the
+   end of PHM 1:22 (both left out). 3JN 15 is shown with 3JN 14, as in English numbering.
+2. **gdf (Guduf-Gava).** A number ("13") is typed onto the start of MRK 5:1 (left out).
+3. **cfm (Falam).** The plain-text file types the headings of the two endings of Mark into 16:8 and 16:20 (left out;
+   the publisher's "[" then opens its own verse). The shorter ending is shown as 16:21-22.
+4. **wro (Worrorra).** MRK 12:43 holds 12:43-44 and is shown joined. The source divides LUK 23:56 in two (its 57),
+   shown as one.
+5. **bla (Blackfoot).** A Cyrillic "Ӑ" is typed for the Latin "Ă" in MAT 26:63 (corrected).
+6. **mzq and pdo (Mori Atas, Padoe).** LUK 9:43 is divided into 43a and 43b by the source, shown as one verse.
+7. **Left as published:** quotation marks typed as "<<" and ">>" in wja; in gdf the brackets around MRK 9:44, 9:46 and 9:48 do not all pair; abc (Ambala Ayta)
+   has many verses joined and often expanded: the `\id` lines of its USFM files for Mark, Ephesians, Philippians, Titus
+   and Philemon (line 1 of each, e.g. `\id EPH - Ayta Ambala Retelling Version`) call it a Retelling Version; its
+   copyright page does not.
+8. **The repeated verses** flagged in these texts were each read (genealogies, parallel accounts and wording or formulas
+   the Bible itself repeats) and allowed.
+9. **hru (Hruso), held: words of another verse.** LUK 21:9 ends with the words of 21:6, three times over.
+10. **zbu (Bu), held: a sentence typed twice.** ACT 2:24 gives the same sentence twice over.
+11. **arp (Arapaho), awk (Awabakal), held: no year and no reason.** Each licence page says "Public Domain" and gives
+    neither a year of publication nor why the text is free.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

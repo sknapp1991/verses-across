@@ -1,0 +1,25 @@
+{
+  "$comment": "Maps abc-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "mrk 1:1": "mrk 1:1-2",
+    "mrk 1:4": "mrk 1:4-5",
+    "mrk 1:43": "mrk 1:43-44",
+    "mrk 2:1": "mrk 2:1-2",
+    "mrk 3:7": "mrk 3:7-8",
+    "mrk 5:7": "mrk 5:7-8",
+    "mrk 6:49": "mrk 6:49-50",
+    "mrk 7:25": "mrk 7:25-26",
+    "mrk 8:18": "mrk 8:18-19",
+    "mrk 9:12": "mrk 9:12-13",
+    "mrk 9:43": "mrk 9:43-44",
+    "mrk 9:45": "mrk 9:45-46",
+    "mrk 14:13": "mrk 14:13-14",
+    "eph 1:3": "eph 1:3-4",
+    "eph 1:7": "eph 1:7-8",
+    "eph 1:19": "eph 1:19-20",
+    "eph 5:29": "eph 5:29-30",
+    "php 3:8": "php 3:8-9",
+    "php 3:13": "php 3:13-14"
+  }
+}

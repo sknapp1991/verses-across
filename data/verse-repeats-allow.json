@@ -600,6 +600,40 @@
   ],
   "hav-seed": [
    "act 10:4~act 10:31"
+  ],
+  "wro-1943": [
+   "mrk 12:20~mrk 12:21"
+  ],
+  "gdf-seed": [
+   "mrk 4:15~mrk 4:18",
+   "mat 25:16~mat 25:17"
+  ],
+  "bwc-twftw": [
+   "mat 25:16~mat 25:17"
+  ],
+  "mzq-seed": [
+   "luk 17:26~luk 17:30"
+  ],
+  "aqk-list": [
+   "luk 10:31~luk 10:32"
+  ],
+  "pdo-seed": [
+   "luk 22:19~luk 24:30",
+   "luk 8:9~luk 9:45"
+  ],
+  "abc-wbt": [
+   "col 1:2~phm 1:25",
+   "eph 1:2~phm 1:25",
+   "phm 1:3~phm 1:25",
+   "phm 1:25~php 1:2",
+   "mrk 8:18~mrk 8:20",
+   "mrk 4:15~mrk 4:18"
+  ],
+  "bla-1890": [
+   "mat 21:36~mat 22:4"
+  ],
+  "cfm-twftw": [
+   "mrk 8:5~mrk 8:20"
   ]
  },
  "known": {

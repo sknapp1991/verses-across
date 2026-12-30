@@ -292,6 +292,27 @@ Object.assign(FIXES, {
   "ulk-1902": [["JOH 21:25", " Richard Clay & Sons, Limited, London & Bungay", ""]],
 } satisfies typeof FIXES);
 
+// Underserved languages, wave 9.
+Object.assign(FIXES, {
+  // A number typed onto the start of Matthew 1:1, and a section heading (typed with "/s") at the end of Philemon 1:22.
+  "wja-seed": [
+    ["MAT 1:1", "21Ti", "Ti"],
+    ["PHM 1:22", " /s Cima Bulus bu cwata go̱ro̱ ba", ""],
+  ],
+  // A Cyrillic "Ӑ" (U+04D0) typed for the Latin "Ă" (U+0102).
+  "bla-1890": [["MAT 26:63", "\u04d0", "\u0102"]],
+  // A number typed onto the start of Mark 5:1.
+  "gdf-seed": [["MAR 5:1", "13 A dala", "A dala"]],
+  // As in tvn-twftw: the headings of the two endings of Mark are printed inside the verse before each, and leave the
+  // publisher's "[" behind them.
+  "cfm-twftw": [
+    ["MAR 16:8", " Marka Thuthangṭha Netnak Sau 16.9–20 [", ""],
+    ["MAR 16:9", "Zarh khat", "[Zarh khat"],
+    ["MAR 16:20", " Marka Thuthangṭha Netnak Tawi 16.9–10 [", ""],
+    ["MAR 16:21", "Numi pawl", "[Numi pawl"],
+  ],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.

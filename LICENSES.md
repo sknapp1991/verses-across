@@ -212,6 +212,20 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Biblija tu limba Rrãmãnã | Aromanian | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [rup](https://ebible.org/Scriptures/details.php?id=rup) |
 | Nouveau Testament Havu | Havu | 2025 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [hav](https://ebible.org/Scriptures/details.php?id=hav) |
 | Boga New Testament Portion | Boga | 2023 | The Seed Company in collaboration with Language Developecs and Bible Translators Association | **CC BY-SA 4.0**: credit + share-alike (see below) | [bvw](https://ebible.org/Scriptures/details.php?id=bvw) |
+| Worrorra Mark & Luke | Worrorra | 1943 | Not named in the source (published by the British and Foreign Bible Society) | Public domain in Australia and the United States by eBible.org’s account (copyright expired in Australia) | [wro](https://ebible.org/Scriptures/details.php?id=wro) |
+| Waja | Waja | 2024 | The Seed Company in collaboration with Language Developers and Bible Translators Association | **CC BY-SA 4.0**: credit + share-alike (see below) | [wja](https://ebible.org/Scriptures/details.php?id=wja) |
+| Gava NT | Guduf-Gava | 2024 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [gdf](https://ebible.org/Scriptures/details.php?id=gdf) |
+| Bwile Bible Translation | Bwile | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [bwc](https://ebible.org/Scriptures/details.php?id=bwc) |
+| Alkitab Tambee | Mori Atas | 2025 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [mzq](https://ebible.org/Scriptures/details.php?id=mzq) |
+| Aninka NT Portion | Aninka | 2025 | Luke Initiative for Scripture Translation | **CC BY-SA 4.0**: credit + share-alike (see below) | [aqk](https://ebible.org/Scriptures/details.php?id=aqk) |
+| Kuturmi NT Portion | Kuturmi | 2025 | Luke Initiative for Scripture Translation and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [khj](https://ebible.org/Scriptures/details.php?id=khj) |
+| Akitab Padoe | Padoe | 2025 | Yayasan Kartidaya Sahabat Indonesia and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [pdo](https://ebible.org/Scriptures/details.php?id=pdo) |
+| Ndondehamba | Ndonde Hamba | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [njd](https://ebible.org/Scriptures/details.php?id=njd) |
+| Ayta Ambala NT Portions (Retelling Version) | Ambala Ayta | 2024 | Wycliffe Bible Translators, Inc.; translation by Translators Association of the Philippines | **CC BY-SA 4.0**: credit + share-alike (see below) | [abc](https://ebible.org/Scriptures/details.php?id=abc) |
+| ŎKHS' I TSĬN IK SĬN NI ST. MATTHEW | Blackfoot | 1890 | Rev. John William Tims | Public domain | [bla](https://ebible.org/Scriptures/details.php?id=bla) |
+| OOTECH OOCHU TAKEHNIYA TINKLES ST. MARK | Beaver | 1886 | Rev. A. C. Garrioch | Public domain | [bea](https://ebible.org/Scriptures/details.php?id=bea) |
+| भगवान ना खरला बोल | Palya Bareli | 2020 | The Word for the World International and Yisu Por Bherho Karanya Paliya Mandli, Rajpur, Barwani, MP | **CC BY 4.0**: credit (see below) | [bpx](https://ebible.org/Scriptures/details.php?id=bpx) |
+| Thukam Thar Lente Ṭon | Falam | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [cfm](https://ebible.org/Scriptures/details.php?id=cfm) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -384,6 +398,19 @@ are Creative Commons Attribution Share-Alike 4.0; the Meriam Mir Gospels of 1902
 calls itself a draft. Kapin, Taabwa (books labelled draft in the source files), Koda (references typed into the
 verses), Tichurong (words of neighbouring verses) and the Breton Gospels (public-domain label not confirmed for this
 spelling) were checked and held back, not imported into the site (docs/errata/ebible.md says why).
+
+The Worrorra, Waja, Guduf-Gava, Bwile, Mori Atas, Aninka, Kuturmi, Padoe, Ndonde Hamba, Ambala Ayta, Blackfoot, Beaver,
+Palya Bareli and Falam rows were added on 2026-12-30 (wave 9): parts of a New Testament. Each licence was read that day
+on the version's eBible.org copyright page and the copr.htm inside its download: ten are Creative Commons Attribution
+Share-Alike 4.0, Palya Bareli is Creative Commons Attribution 4.0 (**CC BY 4.0**: credit), and three are public domain,
+each on the source's own reason: Worrorra (1943), "in the Public Domain according to the laws of Australia and the
+United States of America due to copyright expiration in Australia"; Blackfoot (1890), "This C. M. S. publication by the
+British and Foreign Bible Society in 1890 is in the PUBLIC DOMAIN (not copyrighted)"; Beaver (1886), "Originally
+published in 1886 by the British and Foriegn Bible Society. This book is now in the PUBLIC DOMAIN." (the source's
+spelling). None calls itself a draft. The Ambala Ayta book files call it a Retelling Version, and the Falam source calls
+its language Lente. Hruso (a verse carries another verse's words), Bu (a sentence typed twice), Arapaho and Awabakal
+(public-domain label with no year or reason) were checked and held back, not imported into the site
+(docs/errata/ebible.md says why).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

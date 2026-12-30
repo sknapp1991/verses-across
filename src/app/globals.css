@@ -1426,7 +1426,7 @@ dialog.sheet[open] {
   line-height: calc(var(--reader-leading, 1.65) + 0.1);
   word-break: keep-all; /* Korean wraps between words, like English */
 }
-/* Devanagari (Hindi, Marathi, Nepali; Ahirani, Dhanki, Holiya, Lodhi, Gowlan, Halbi, Nahali, Rana Tharu, Bhilali, Bhunjia, Mahasu Pahari, Bhadrawahi, Haryanvi, Bhattiyali and Chhattisgarhi from India's smaller languages) and Bengali:
+/* Devanagari (Hindi, Marathi, Nepali; Ahirani, Dhanki, Holiya, Lodhi, Gowlan, Halbi, Nahali, Rana Tharu, Bhilali, Bhunjia, Mahasu Pahari, Bhadrawahi, Haryanvi, Bhattiyali, Chhattisgarhi and Palya Bareli from India's smaller languages) and Bengali:
    matras sit above and below the line, so a little more leading. */
 .reader-text:lang(hi),
 .reader-text:lang(mr),
@@ -1445,7 +1445,8 @@ dialog.sheet[open] {
 .reader-text:lang(bhd),
 .reader-text:lang(bgc),
 .reader-text:lang(bht),
-.reader-text:lang(hne) {
+.reader-text:lang(hne),
+.reader-text:lang(bpx) {
   font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", Mangal, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.25);
@@ -2894,7 +2895,7 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
    1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
-      and the Latin-script languages of the underserved-languages waves 1 to 8 are in Latin letters too, so they get the reader's letter spacing.
+      and the Latin-script languages of the underserved-languages waves 1 to 9 are in Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3020,7 +3021,20 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(xsn),
 .reader-text:lang(rup),
 .reader-text:lang(hav),
-.reader-text:lang(bvw) {
+.reader-text:lang(bvw),
+.reader-text:lang(wro),
+.reader-text:lang(wja),
+.reader-text:lang(gdf),
+.reader-text:lang(bwc),
+.reader-text:lang(mzq),
+.reader-text:lang(aqk),
+.reader-text:lang(khj),
+.reader-text:lang(pdo),
+.reader-text:lang(njd),
+.reader-text:lang(abc),
+.reader-text:lang(bla),
+.reader-text:lang(bea),
+.reader-text:lang(cfm) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
@@ -3033,6 +3047,7 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(ur),
 .reader-text :lang(ckb),
 .reader-text :lang(hne),
+.reader-text :lang(bpx),
 .reader-text :lang(syc),
 .reader-text :lang(syr),
 .reader-text :lang(hi),
