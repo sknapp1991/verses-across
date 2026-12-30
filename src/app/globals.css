@@ -1399,9 +1399,10 @@ dialog.sheet[open] {
   font-size: calc(var(--reader-size) * 1.1);
   line-height: calc(var(--reader-leading, 1.65) + 0.35);
 }
-/* Ge'ez (Meqabyan, Sinodos) and Alaba-K'abeena, written in Ethiopic letters: the system's Ethiopic fonts (Windows: Nyala/Ebrima; macOS/iOS: Kefa; Android: Noto). */
+/* Ge'ez (Meqabyan, Sinodos), Alaba-K'abeena and Maale, written in Ethiopic letters: the system's Ethiopic fonts (Windows: Nyala/Ebrima; macOS/iOS: Kefa; Android: Noto). */
 .reader-text:lang(gez),
-.reader-text:lang(alw) {
+.reader-text:lang(alw),
+.reader-text:lang(mdy) {
   font-family: "Abyssinica SIL", "Noto Serif Ethiopic", "Noto Sans Ethiopic", Nyala, Kefa, Ebrima, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.2);
@@ -1486,7 +1487,8 @@ dialog.sheet[open] {
 .reader-text:lang(juy),
 .reader-text:lang(kff),
 .reader-text:lang(dso),
-.reader-text:lang(unx) {
+.reader-text:lang(unx),
+.reader-text:lang(kxv) {
   font-family: "Noto Serif Oriya", "Noto Sans Oriya", "Noto Sans Odia", "Oriya Sangam MN", "Nirmala UI", Kalinga, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.3);
@@ -2890,7 +2892,7 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
    1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
-      and the Latin-script languages of the underserved-languages waves 1 to 5 are in Latin letters too, so they get the reader's letter spacing.
+      and the Latin-script languages of the underserved-languages waves 1 to 6 are in Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -2973,7 +2975,22 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(ki),
 .reader-text:lang(hil),
 .reader-text:lang(gaz),
-.reader-text:lang(ee) {
+.reader-text:lang(ee),
+.reader-text:lang(ht),
+.reader-text:lang(gax),
+.reader-text:lang(msy),
+.reader-text:lang(is),
+.reader-text:lang(et),
+.reader-text:lang(quc),
+.reader-text:lang(nag),
+.reader-text:lang(rhg),
+.reader-text:lang(yaf),
+.reader-text:lang(nkn),
+.reader-text:lang(row),
+.reader-text:lang(mgh),
+.reader-text:lang(kdc),
+.reader-text:lang(rmy),
+.reader-text:lang(rmn) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
@@ -3017,6 +3034,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(unx),
 .reader-text :lang(tvn),
 .reader-text :lang(alw),
+.reader-text :lang(mdy),
+.reader-text :lang(kxv),
 .reader-text :lang(bhd),
 .reader-text :lang(bgc),
 .reader-text :lang(bht),

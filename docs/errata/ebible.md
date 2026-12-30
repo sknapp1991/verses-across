@@ -242,6 +242,41 @@ Verses Across removes it. Everything else is published as the source has it.
 Not yet imported, needing more work: lin (Lingala), mkw (Kituba) and shr (Shi) number their verses the Hebrew or French
 way and need versification maps; kos (Kosraean) needs its own brackets told apart from the plain-text file's.
 
+## Underserved languages, wave 6 (17 texts shown, 14 held)
+
+Found by the full compare, the leftover scans, the repeated-verse check and a search for typed numbers. "Left out" means
+Verses Across removes it. Everything else is published as the source has it. No fluent reader has checked any of these.
+
+1. **hat (Haitian Creole), gax (Guji Oromo), mdy (Maale).** The plain-text file types the speaker labels of the Song of
+   Songs into verses (the book is read from the USFM).
+2. **ekk (Estonian), rhg (Rohingya), row (Dela-Oenale).** The plain-text file cuts off the ends of a few verses (ekk 3,
+   rhg 4, row 1: JHN 19:19); restored from the publisher's USFM.
+3. **hat.** PSA 31:17 has a stray "*" (left out). NUM 3:43 has "trèz22,273", a space missing before the number (left as
+   published).
+4. **msy (Aruamu).** The plain-text file types the section heading after MAR 6:6, with its passage range, into the verse
+   (left out). It does not carry the letter labels the publisher prints in alphabetical psalms and Lamentations.
+5. **isl (Icelandic).** In 18 letters the writer's signature ("Páll", "Pétur", "Jóhannes", "Jakob", "Júdas") is run into
+   the last verse (e.g. 1TH 5:28). Shown as published.
+6. **The repeated verses** in gax, msy, mdy, isl, quc, rhg, yaf, row, kxv, mgh, kdc, rmy and rmn were each read
+   (genealogies, parallel accounts, quotations and refrains) and allowed.
+7. **pan (Punjabi IRV), held: a verse pasted into another.** JOS 21:27 contains all of DEU 4:43.
+8. **asm (Assamese IRV), held: verses copied into their neighbours.** JER 23:39 ends with the words of 23:40; JER 22:29,
+   1KI 8:60 and EZK 16:62 likewise carry words of the neighbouring verse.
+9. **tsn (Setswana New Testament), held: verses copied.** MAT 23:38 has the words of 23:39, and LUK 23:49 those of 22:49.
+10. **srp1865 (Serbian), held: verses doubled and out of step.** NUM 13:1 repeats 12:16, 30:1 repeats 29:40 and 1SA 24:1
+    repeats 23:29; JOB 38:39-41 repeats 39:1-3 in wording unlike the rest of the translation; 17 chapters are numbered
+    differently.
+11. **hre (Hre), held.** Scripture references are typed inside verses (e.g. ROM 8:37), and verses are given only as "-"
+    (LEV 24:11, ACT 15:34).
+12. **dwr, gmv, gof, mfx, oyd, jnj (Dawro, Gamo, Gofa, Melo, Oyda, Yemsa), held: private-use characters** left in the
+    plain text (U+E230, U+E2F8, U+E318 and others), which most fonts show as empty boxes.
+13. **uig (Uyghur), held.** PSA 96:12 carries 96:13 behind a typed "13", PSA 77:2 is empty, and acrostic letter labels
+    are typed inside verses.
+14. **beo (Beami), held.** 201 verses are given only as "-", and verse numbers are typed into others (screened only).
+15. **bsw (Baiso), held: fonts.** The USFM has the private-use code points U+E2F9 and U+E2FB where eBible's plain text
+    has the Ethiopic letters U+AB09 and U+AB0B (Ethiopic Extended-A; 22 and 97 times in the verses). The site uses the
+    system's Ethiopic fonts, which may show those two letters as empty boxes. It can come back with a webfont.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

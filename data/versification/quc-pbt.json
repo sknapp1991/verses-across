@@ -1,0 +1,10 @@
+{
+  "$comment": "Maps quc-pbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "jhn 4:7": "jhn 4:7-8",
+    "jud 1:20": "jud 1:20-21",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

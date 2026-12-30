@@ -165,6 +165,23 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Libre Ang Pulong Sang Dios (Open Hiligaynon Contemporary Bible) | Hiligaynon | 2022 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [hil](https://ebible.org/Scriptures/details.php?id=hil) |
 | Kitaaba Qulqulluu, Hiikkaa Ammayyaa Banamaa Haaraa (Open New Oromo Contemporary Version) | West Central Oromo | 2022 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [gaz](https://ebible.org/Scriptures/details.php?id=gaz) |
 | Se aɖeke mebla Biblia zazã o Agbenya La (Open Ewe Contemporary Scriptures) | Ewe | 2020 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ewe](https://ebible.org/Scriptures/details.php?id=ewe) |
+| Bib Sen An | Haitian Creole | 2017-2023 | Ron Smith | **CC BY-SA 4.0**: credit + share-alike (see below) | [hatbsa](https://ebible.org/Scriptures/details.php?id=hatbsa) |
+| Kitaaba Woyyuu | Guji Oromo | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [gax](https://ebible.org/Scriptures/details.php?id=gax) |
+| Godɨn Eghaghanim: Akar Gavgavir Dɨkɨrɨzir Ghurim ko Igiam | Aruamu | 2020 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [msy2020](https://ebible.org/Scriptures/details.php?id=msy2020) |
+| ጌኤዦ ማፃኣፖ (Maale) | Maale | 2008 | The Word for the World International and The Bible Society of Ethiopia | **CC BY-SA 4.0**: credit + share-alike (see below) | [mdyeth](https://ebible.org/Scriptures/details.php?id=mdyeth) |
+| Opna Lifandi Orð Nýja testamentið | Icelandic | 1979, 1995 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [isl](https://ebible.org/Scriptures/details.php?id=isl) |
+| Vaba kasutusega Uus Testament, Pühakiri kaasaegses eesti keeles | Estonian | 2022 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [ekk](https://ebible.org/Scriptures/details.php?id=ekk) |
+| Ri Kꞌakꞌ Testamento pa tzijobꞌal Kꞌicheꞌ | Kʼicheʼ | 2022 | Pioneer Bible Translators | **CC BY 4.0**: credit (see below) | [quctt](https://ebible.org/Scriptures/details.php?id=quctt) |
+| Indian Standard Version (ISV) Nagamese | Nagamese | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [nag](https://ebible.org/Scriptures/details.php?id=nag) |
+| Kitabul Mukaddos or Injil Córif | Rohingya | 2024 | The Word for the World International and Rohingya East Asia Translation | **CC BY-SA 4.0**: credit + share-alike (see below) | [rhgc](https://ebible.org/Scriptures/details.php?id=rhgc) |
+| Yaka New Testament | Yaka (DR Congo) | 2022 | The Seed Company with Forum Communautaire des Traducteurs de la Bible et Alphabétisation | **CC BY-SA 4.0**: credit + share-alike (see below) | [yaf](https://ebible.org/Scriptures/details.php?id=yaf) |
+| Nkangala Bible Translation | Nkangala | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [nkn](https://ebible.org/Scriptures/details.php?id=nkn) |
+| Rote Dela Alkitab | Dela-Oenale | 2016 | Unit Bahasa dan Budaya and Wycliffe Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [row](https://ebible.org/Scriptures/details.php?id=row) |
+| ପୁଃନି ମେ଼ରା (Kuvi) | Kuvi | 2020 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [kxv](https://ebible.org/Scriptures/details.php?id=kxv) |
+| Makua New Testament | Makhuwa-Meetto | 2015 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [mgh2016](https://ebible.org/Scriptures/details.php?id=mgh2016) |
+| The New Testament in Kutu | Kutu | 2014 | Pioneer Bible Translators and The Word for the World | **CC BY-SA 4.0**: credit + share-alike (see below) | [kdc2014](https://ebible.org/Scriptures/details.php?id=kdc2014) |
+| Romani Čergaš Biblija | Vlax Romani | 2018 | Pioneers | **CC BY-SA 4.0**: credit + share-alike (see below) | [rmyChergash](https://ebible.org/Scriptures/details.php?id=rmyChergash) |
+| Romani Arli Bible | Balkan Romani | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [rmna](https://ebible.org/Scriptures/details.php?id=rmna) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -307,6 +324,16 @@ they carry no Biblica trademark in their titles, and each carries the notice its
 Kamano, Twi, Ilocano, Cebuano, Thaiphum Chin and Acholi were checked and held back, not imported into the site;
 Bangwinji and Yalunka were not imported (docs/errata/ebible.md says why). Each catalog entry says what was changed; verses
 that eBible's plain-text file cuts short are restored from the publisher's USFM.
+
+The Haitian Creole, Guji Oromo, Aruamu, Maale, Icelandic, Estonian, Kʼicheʼ, Nagamese, Rohingya, Yaka, Nkangala,
+Dela-Oenale, Kuvi, Makhuwa-Meetto, Kutu, Vlax Romani and Balkan Romani rows were added on 2026-12-29 (wave 6):
+four whole Bibles and thirteen New Testaments or parts of one (Yaka 22 books, Nkangala 17, Kuvi 26; Dela-Oenale also has
+Genesis). Each licence was read that day on the copr.htm inside the version's eBible.org USFM download: Kʼicheʼ is
+Creative Commons Attribution 4.0 and the other sixteen Attribution Share-Alike 4.0. None calls itself a draft. The
+Icelandic and Estonian are Biblica's: as changed copies they carry no Biblica trademark in their titles, and each
+carries Biblica's notice. Punjabi (IRV), Assamese (IRV), Setswana, Serbian (Karadžić and Daničić), Hre, Dawro, Gamo,
+Gofa, Melo, Oyda, Yemsa, Baiso, Uyghur and Beami were checked and held back, not imported into the site
+(docs/errata/ebible.md says why).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

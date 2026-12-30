@@ -244,6 +244,14 @@ Object.assign(FIXES, {
   ],
 } satisfies typeof FIXES);
 
+// Underserved languages, wave 6.
+Object.assign(FIXES, {
+  // A stray asterisk.
+  "hat-smith": [["PSA 31:17", "lanmò a.*", "lanmò a."]],
+  // The plain-text file types the section heading that follows Mark 6:6 (and its passage range) into the verse.
+  "msy-pbt": [["MAR 6:6", " Iesus uan gavgavim suren gumazibar akazɨ, me deragha a gɨfozir pu (Sapta 6:6--8:21)", ""]],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.
@@ -488,6 +496,8 @@ const SONG_FROM_USFM = new Set([
   // Wave 5.
   "lug-biblica", "nya-biblica", "ckb-biblica", "hne-biblica", "ibo-biblica", "luo-biblica",
   "nde-biblica", "sna-biblica", "kik-biblica", "gaz-biblica", "ewe-biblica", "hil-biblica",
+  // Wave 6.
+  "hat-smith", "gax-twftw", "mdy-twftw",
 ]);
 
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */
