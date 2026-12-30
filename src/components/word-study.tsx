@@ -9,10 +9,11 @@ import { selectXref } from "@/lib/ui-store";
 import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
 import Link from "next/link";
 import { findBook, getVersion } from "@/lib/catalog";
-import { derivNums, padNum, renderings, unpadNum } from "@/lib/strongs-marks";
+import { derivNums, padNum, placesOf, renderings, unpadNum } from "@/lib/strongs-marks";
+import { openFeedback } from "@/lib/feedback";
 import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
-import { aiLinked, aiNote, AI_LINKED, APPROX, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
+import { aiLinked, aiNote, AI_LINKED, APPROX, betaLinked, numsWork, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
 import { getLanguage } from "@/lib/languages";
 import { translit } from "@/lib/translit";
 import { ALPHABET_NAME, LETTER_LANGS, lettersOf } from "@/lib/alphabets";
@@ -129,7 +130,7 @@ export async function pickWord(x: number, y: number, at: { work: string; book: s
   if (!word) return;
   const pick = { ...at, word, offset };
   set({ pick, nums: null });
-  const tags = at.work === "bible" ? await loadTags(at.version, at.book) : null;
+  const tags = numsWork(at.work) ? await loadTags(at.version, at.book) : null;
   const list = tags?.[`${at.chapter}:${at.v}`];
   const tw = list ? tapWord(text, offset, spans(text, list), han, char) : { word };
   // a Chinese tap's word is the tagged word once the tags are in (one character until then)
@@ -485,7 +486,7 @@ function useRenderings(n: string, pick: WordPick) {
   const key = `${n}|${pick.version}|${pick.book}`;
   const [got, setGot] = useState<{ key: string; list: { form: string; n: number }[] } | null>(null);
   useEffect(() => {
-    if (pick.work !== "bible" || !tagFolder(pick.version, pick.book)) return;
+    if (!numsWork(pick.work) || !tagFolder(pick.version, pick.book)) return;
     let live = true;
     loadTags(pick.version, pick.book).then((t) => live && setGot({ key, list: renderings(t, n, 6) }));
     return () => {
@@ -493,6 +494,40 @@ function useRenderings(n: string, pick: WordPick) {
     };
   }, [key, n, pick.work, pick.version, pick.book]);
   return got?.key === key ? got.list : null;
+}
+
+/** Beta numbers (lib/strongs.ts BETA_LINKED): the verses of this book whose words carry this number. */
+function usePlaces(n: string, pick: WordPick) {
+  const key = `${n}|${pick.version}|${pick.book}`;
+  const on = betaLinked(pick.version, pick.book);
+  const [got, setGot] = useState<{ key: string; list: string[] } | null>(null);
+  useEffect(() => {
+    if (!on) return;
+    let live = true;
+    loadTags(pick.version, pick.book).then((t) => live && setGot({ key, list: placesOf(t, n) }));
+    return () => {
+      live = false;
+    };
+  }, [key, on, n, pick.version, pick.book]);
+  return on && got?.key === key ? got.list : null;
+}
+
+/** Beta numbers: which chapters of the book have them so far (from the tags file's keys, "2:13" → 2). */
+function useBetaChapters(pick: WordPick | null) {
+  const on = !!pick && betaLinked(pick.version, pick.book);
+  const key = pick ? `${pick.version}|${pick.book}` : "";
+  const [got, setGot] = useState<{ key: string; list: number[] } | null>(null);
+  useEffect(() => {
+    if (!on || !pick) return;
+    let live = true;
+    loadTags(pick.version, pick.book).then(
+      (t) => live && setGot({ key, list: [...new Set(Object.keys(t ?? {}).map((k) => Number(k.split(":")[0])))].sort((x, y) => x - y) }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [key, on, pick]);
+  return on && got?.key === key ? got.list : null;
 }
 
 /** A Strong's number inside text, as a button that shows that word in the card. */
@@ -527,8 +562,12 @@ function Deriv({ deriv, self }: { deriv: string; self: string }) {
 
 function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPick }) {
   const kids = useFamily(n);
-  const used = useRenderings(n, pick);
+  const beta = betaLinked(pick.version, pick.book);
+  const usedAll = useRenderings(n, pick);
+  const used = beta ? null : usedAll; // (beta: a printed word can hold several words, so the verses are listed instead)
+  const places = usePlaces(n, pick);
   const hebrew = n[0] === "H";
+  const origLang = hebrew ? "he" : n.startsWith("VA-SAN") ? "sa" : "el";
   // (an AI-linked book: the text is our AI translation, not the column's version, so it is named as itself)
   const shownId = AI_LINKED[pick.version]?.[pick.book] ?? pick.version;
   const abbr = getVersion(shownId)?.abbr ?? shownId;
@@ -540,7 +579,7 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
     <div className="text-sm">
       <p className="flex flex-wrap items-baseline gap-x-2">
         {e?.lemma && (
-          <span className="font-serif text-lg" lang={hebrew ? "he" : "el"}>
+          <span className="font-serif text-lg" lang={origLang}>
             {e.lemma}
           </span>
         )}
@@ -552,7 +591,25 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
       </p>
       {e?.gloss && <p className="mt-0.5 font-medium">{e.gloss}</p>}
       {e?.def && <p className="mt-0.5">{e.def}</p>}
-      {e?.src && <p className="mt-0.5 text-xs text-faint">{DEF_SOURCE[e.src]}</p>}
+      {e?.src && (e.src === "DCS" || e.src === "DCSVA") ? (
+        <p className="mt-0.5 text-xs text-faint">
+          Ids and links: Verses Across, free to reuse with credit (
+          <a href={BETA_RECORD} target="_blank" rel="noopener" className="underline hover:text-ink">
+            how they were made
+          </a>
+          ). Dictionary form and {e.src === "DCSVA" ? "longer meaning" : "meanings"}:{" "}
+          <a href="https://github.com/OliverHellwig/sanskrit" target="_blank" rel="noopener" className="underline hover:text-ink">
+            Digital Corpus of Sanskrit
+          </a>{" "}
+          (Oliver Hellwig),{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" className="underline hover:text-ink">
+            CC BY 4.0
+          </a>
+          , shortened.{e.src === "DCSVA" && " The short meaning above it was written by AI (Claude) for Verses Across."}
+        </p>
+      ) : (
+        e?.src && <p className="mt-0.5 text-xs text-faint">{DEF_SOURCE[e.src]}</p>
+      )}
       {kjv.text && (
         <p className="mt-0.5 text-xs text-muted">
           KJV renders it: {kjv.text}
@@ -571,6 +628,12 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
               {u.n > 1 && <span className="text-faint"> ×{u.n}</span>}
             </span>
           ))}
+        </p>
+      )}
+      {places && places.length > 0 && (
+        <p className="mt-0.5 text-xs text-muted">
+          In {bookName} {places.length === 1 ? "only here:" : `in ${places.length} verses:`}{" "}
+          <span className="text-ink">{places.join(" · ")}</span>
         </p>
       )}
       {e?.orig ? (
@@ -628,8 +691,8 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
 /** How a word number is named in the card: Strong's own, STEPBible's extension of it, or ours (lib/strongs.ts AI_LINKED). */
 const numName = (n: string) => (n.startsWith("VA-") ? `Verses Across ${n}` : extendedNum(n) ? `Extended Strong’s ${n}` : `Strong’s ${n}`);
 const numTitle = (n: string) =>
-  n.startsWith("VA-")
-    ? "Our own number for a word that Strong’s and STEPBible’s lists don’t have (free to reuse, CC0)"
+  n.startsWith("VA-SAN")
+    ? "Our own number for this Sanskrit word. Ids and links: free to reuse with credit; lemmas and meanings from the Digital Corpus of Sanskrit, CC BY 4.0"
     : extendedNum(n)
       ? "STEPBible’s extended Strong’s number, for a word Strong’s didn’t list (STEPBible.org, CC BY 4.0)"
       : "Strong’s number";
@@ -639,7 +702,12 @@ const DEF_SOURCE: Record<NonNullable<LexEntry["src"]>, string> = {
   ML: "Definition: the Middle Liddell (Liddell and Scott, 1889), as edited by STEPBible.org (Tyndale House, CC BY 4.0).",
   STEP: "Definition: STEPBible.org (Tyndale House, CC BY 4.0).",
   VA: "No dictionary entry found: a short note written by AI (Claude) for Verses Across.",
+  DCS: "Dictionary form and meaning: the Digital Corpus of Sanskrit (Oliver Hellwig, CC BY 4.0), shortened.",
+  DCSVA: "Dictionary form and longer meaning: the Digital Corpus of Sanskrit (Oliver Hellwig, CC BY 4.0). The short meaning above it was written by AI (Claude) for Verses Across.",
 };
+
+/** Where a beta text's word numbers were made and checked, in the open (the public repository's workbench). */
+const BETA_RECORD = "https://github.com/sknapp1991/verses-across/tree/main/workbench/gita-word-numbers";
 
 /** The Greek words in this verse behind the tapped word, from the AI word links (lib/strongs.ts loadLinks). */
 function useLinkedWords(pick: WordPick | null) {
@@ -676,6 +744,7 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
   const lex = useLex(s?.nums ?? null);
   const linked = useLinkedWords(s?.pick ?? null);
   const dict = useDictionary(s?.pick ?? null);
+  const betaChs = useBetaChapters(s?.pick ?? null);
   useEffect(() => {
     if (!wordMode && state?.via !== "num") closeWordStudy();
   }, [wordMode]);
@@ -691,8 +760,9 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
   if (!s) return null;
 
   const { pick, nums, via, base } = s;
-  const bible = pick.work === "bible";
-  const untagged = bible ? versions.filter((id) => !TAGGED.has(id)).map((id) => getVersion(id)?.abbr ?? id) : [];
+  const bible = numsWork(pick.work); // (the Bible, or a beta-numbered original: lib/strongs.ts BETA_LINKED)
+  const beta = betaLinked(pick.version, pick.book);
+  const untagged = bible && !beta ? versions.filter((id) => !TAGGED.has(id)).map((id) => getVersion(id)?.abbr ?? id) : [];
   const approx = APPROX.has(pick.version);
   const ai = bible && aiLinked(pick.version, pick.book);
   const lang = getVersion(pick.version)?.language ?? "en";
@@ -721,7 +791,9 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
       {(bible ? nums === null : dict === undefined) && <p className="mt-2 text-sm text-muted">Looking up…</p>}
       {bible && nums && nums.length === 0 && (
         <p className="mt-2 text-sm text-muted">
-          {tagFolder(pick.version, pick.book)
+          {beta
+            ? `No number for this word yet: word numbers for this text are a beta${betaChs?.length ? `, so far in chapter${betaChs.length > 1 ? "s" : ""} ${betaChs.join(", ")} only` : ""}.`
+            : tagFolder(pick.version, pick.book)
             ? "This word isn’t linked to a Hebrew or Greek word in this version (small words and added words often aren’t)."
             : `This version has no word links to the Hebrew and Greek. Tap the word in ${taggedNames()} to see it across versions.`}
         </p>
@@ -752,13 +824,35 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
             </p>
           )}
           {approx && <p className="text-xs text-faint">Word links in this version are machine-made and can be off by a word.</p>}
-          {ai && (
+          {ai && !beta && (
             <p className="text-xs text-faint">
               {aiNote(pick.version)} (
               <Link prefetch={false} href="/about/ai-translations#word-links" className="underline hover:text-ink">
                 see methods
               </Link>
               ).
+            </p>
+          )}
+          {beta && (
+            <p className="text-xs text-faint">
+              {aiNote(pick.version)} (
+              <a href={BETA_RECORD} target="_blank" rel="noopener" className="underline hover:text-ink">
+                how it was made
+              </a>
+              );{" "}
+              <button
+                type="button"
+                onClick={() =>
+                  openFeedback({
+                    topic: "text",
+                    message: `Word number problem: ${getVersion(pick.version)?.abbr ?? pick.version} ${pick.chapter}:${pick.v}, the word “${pick.word}” (${nums.join(", ")}). What looks wrong: `,
+                  })
+                }
+                className="inline-flex min-h-9 items-center underline hover:text-ink"
+              >
+                report a word
+              </button>
+              .
             </p>
           )}
           {untagged.length > 0 && <p className="text-xs text-faint">No word links for: {untagged.join(", ")}.</p>}

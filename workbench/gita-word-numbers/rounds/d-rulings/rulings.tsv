@@ -1,0 +1,103 @@
+at	decision	components	reason
+3:0	A	klaibya	Same word (unmanliness); our print writes v for b. Spelled as DCS so it keeps the DCS id.
+5:5	B	bhaikṣya|api|iha	Our text reads bhaikṣyam (step-0 variant), a headword of its own beside bhaikṣa; the lemma follows our word.
+6:2	B	katara|asmad	FORMAT: adjectives under their stem (katara, not katarat) and naḥ under asmad; DCS's mad is not the FORMAT stem for naḥ.
+6:4	A	yat|vā	Here yad vā is the conjunction 'or whether'; DCS's indeclinable yat fits and FORMAT is silent on the conjunction.
+6:8	B	asmad	No = naḥ 'us' (they conquer us, as Besant reads); DCS's negative 'no' is wrong for this verse.
+6:13	A	jijīviṣ	Desiderative stem with its own DCS headword (pass B noted it too); our dropped s (step-0) does not change the lemma.
+7:1	A	pracch	Same root as prach; spelled as DCS.
+7:3	A	dharma|sammuh|cetas	Same analysis; saṃmuh spelled as DCS (sammuh).
+7:5	A	as|niścitam	niścitam as adverb 'decisively' with brūhi is a sound reading with a DCS id; B's niści reads it as participle, also possible.
+8:2	A	prapaś	paś is DCS's lemma for present forms of dṛś; same verb, FORMAT silent, keep DCS.
+8:5	A	bhūmi|asapatna|ṛdh	Method change 2: DCS keeps the negated asapatna whole.
+10:4	A	senā|ubhaya|madhya	ubhaya vs ubha is the same pronoun named two ways; FORMAT silent, keep DCS.
+11:4	A	gatāsu|a|gatāsu|ca	DCS keeps the compound gatāsu whole (its own headword); B cut it into gam|asu.
+12:7	A	janādhipa	DCS keeps the compound janādhipa whole; B cut it.
+12:13	B	asmad|atas	FORMAT lists vayam under asmad; DCS's mad differs from the FORMAT rule.
+12:14	A	param	ataḥ param 'hereafter': param is the adverb (DCS indeclinable), not the adjective para.
+14:3	A	āgama|apāyin|anitya|tad|titikṣ	anitya kept whole (method change 2); titikṣ is the desiderative stem DCS lists, not the bare root tij.
+15:3	A	vyathay|etad	Causative stem with its own DCS headword; B gave the root vyath.
+15:8	A	tad|amṛta|tva	DCS cuts the abstract suffix tva; FORMAT silent, keep DCS.
+16:0	A	na|asat	DCS keeps asat 'the unreal' whole (method change 2); B split it into a|as.
+16:3	A	na|abhāva	Method change 2: DCS keeps abhāva whole.
+16:6	A	ubhaya|api	ubhaya vs ubha, same pronoun; keep DCS.
+17:6	A	vināśa|avyaya|idam	Method change 2: DCS keeps avyaya whole.
+17:8	A	kaścit|kṛ|arh	DCS lists kaścit as one word; B cut ka|cit.
+18:0	A	antavat	Same stem written two ways; keep DCS antavat.
+18:6	A	tasmāt|yudh	tasmāt is DCS's indeclinable 'therefore'; same analysis as tad, keep DCS.
+19:7	A	ubh	Same pronoun (ubha), spelled as DCS's headword.
+20:4	A	kadācid|na|idam	Same word, final d/t spelling; keep DCS.
+20:10	A	aja	Method change 2: DCS keeps aja 'unborn' whole.
+21:0	C	vid|avināśin	No DCS analysis. veda = 'knows' (vid); avināśin kept whole as DCS does for negated headwords (method change 2, like aja, avyaya).
+21:1	B	nitya	No DCS analysis; adjective 'eternal' agreeing with enam, under its stem.
+21:2	B	yad	No DCS analysis; ya(ḥ) is the relative pronoun yad.
+21:3	C	enad|aja|avyaya	No DCS analysis; enam + ajam + avyayam, with aja and avyaya whole as DCS keeps them at 20:10 and 17:6.
+21:8	A	ka	ka vs kim, the same interrogative; FORMAT lists both, keep DCS.
+21:9	A	ghātay	Causative stem 'cause to kill' with its own DCS headword; B gave han.
+21:11	A	ka	ka vs kim; keep DCS.
+22:1	B	jṝ	FORMAT: past participles used as adjectives go under their root; jīrṇa is from jṝ.
+22:10	B	jṝ|anya	Same as 22:1: jīrṇa under its root jṝ.
+23:8	A	kleday|ap	Causative stem with its own DCS headword; B gave klid.
+23:10	A	śoṣay	Causative stem with its own DCS headword; B gave śuṣ.
+24:0	B	a|chid|idam|a|dah|idam|a|klid|a|śuṣ	adāhya is the plain gerundive of dah (like acchedya from chid, aśoṣya from śuṣ in the same word); DCS's causative dāhay does not fit.
+24:5	A	sthāṇu|acala|idam	Method change 2: DCS keeps acala whole.
+25:0	A	avyakta|idam|a|cintay|idam|a|vikṛ|idam|vac	avyakta kept whole (method change 2); cintay is DCS's spelling of the class-10 root cint.
+25:1	A	tasmāt|evam	tasmāt vs tad; keep DCS.
+27:7	A	tasmāt|a|parihṛ|artha	tasmāt vs tad; keep DCS.
+28:0	A	avyakta|ādi	Method change 2: DCS keeps avyakta whole.
+28:2	B	vyañj|madhya	FORMAT: a past participle used as adjective goes under its root; vyakta is from vyañj (not a negated word, so change 2 does not apply).
+28:4	A	avyakta|nidhana|eva	Method change 2: DCS keeps avyakta whole.
+28:6	A	ka	ka vs kim; keep DCS.
+29:0	A	āścarya|vat|dṛś	DCS cuts the suffix vat; FORMAT silent, keep DCS.
+29:1	A	kaścit|enad|āścarya|vat|vad	kaścit whole and āścarya|vat as DCS has them.
+29:4	A	āścarya|vat|ca|enad|anya	āścarya|vat as DCS cuts it.
+29:10	A	kaścit	DCS lists kaścit as one word.
+30:1	A	nityam|a|vadh|idam	nityam 'ever' is the adverb here (Besant: ever invulnerable); DCS's indeclinable fits.
+30:5	A	tasmāt|sarva	tasmāt vs tad; keep DCS.
+31:0	A	svadharma|api	DCS keeps the compound svadharma whole.
+33:7	A	svadharma	DCS keeps the compound svadharma whole.
+34:0	A	akīrti	Method change 2: DCS keeps akīrti whole.
+34:4	A	tvad|avyaya	Method change 2: DCS keeps avyaya whole.
+34:5	A	sambhāvay	sambhāvita 'esteemed' is from the causative stem, which DCS lists as its own headword.
+34:6	A	ca|akīrti|maraṇa|atiric	Method change 2: DCS keeps akīrti whole.
+36:0	A	avācya|vāda|ca	Method change 2: DCS keeps avācya whole.
+36:2	A	tvad|ahita	DCS keeps ahita 'enemy' whole (method change 2); B's a|dhā is also a doubtful split.
+36:6	A	duḥkhatara	The comparative 'more painful' is DCS's own lemma; B's duḥkha drops the comparative.
+36:8	A	ka	ka vs kim; keep DCS.
+37:8	A	tasmāt|utthā	tasmāt vs tad; keep DCS.
+38:3	A	lābha|alābha	Method change 2: DCS keeps alābha whole.
+38:4	A	jaya|ajaya	Method change 2: DCS keeps ajaya whole.
+40:4	A	su|alpa|api|idam	DCS cuts su|alpa; FORMAT silent, keep DCS.
+41:4	A	hi|ananta|ca	Method change 2: DCS keeps ananta whole.
+41:5	A	buddhi|avyavasāyin	Method change 2: DCS keeps avyavasāyin whole.
+42:1	B	puṣp	FORMAT: past participles used as adjectives go under their root; puṣpita is from puṣp.
+45:4	A	nirdvaṃdva	Same word; spelled as DCS.
+45:7	A	ātmavat	Same stem; keep DCS's ātmavat.
+46:0	A	yāvat|artha	Same stem; keep DCS's yāvat.
+46:3	A	samplu|udaka	Same root; spelled as DCS.
+46:4	A	tāvat|sarva	Same stem; keep DCS's tāvat.
+47:7	A	saṅga|as|akarman	Method change 2: DCS keeps akarman whole.
+48:6	A	siddhi|asiddhi	Method change 2: DCS keeps asiddhi whole.
+48:9	A	sama|tva	DCS cuts the suffix tva; keep DCS.
+50:2	A	ubh	Same pronoun; spelled as DCS.
+50:4	A	tasmāt|yoga	tasmāt vs tad; keep DCS.
+51:8	A	gam|anāmaya	Method change 2: DCS keeps anāmaya whole.
+52:3	A	buddhi|vyatitṛ	Same root (tṝ/tṛ); spelled as DCS.
+53:5	A	samādhi|acala	Method change 2: DCS keeps acala whole.
+54:3	A	ka	ka vs kim; keep DCS.
+54:8	A	ka	ka vs kim; keep DCS.
+56:0	A	duḥkha|anudvigna|manas	Method change 2: DCS keeps anudvigna whole.
+57:1	A	sarvatra|anabhisneha|tad|tad|prāp	Method change 2: DCS keeps anabhisneha whole.
+57:2	A	śubha|aśubha	Method change 2: DCS keeps aśubha whole.
+59:4	A	rasa|varjam	varjam 'except' is the indeclinable here (except the taste); B's noun varja misreads it.
+62:0	A	dhyā	Same root (dhyai/dhyā); spelled as DCS.
+63:1	A	sammoha	Same word; spelled as DCS.
+63:2	A	sammoha|smṛti|vibhrama	Same word; spelled as DCS.
+66:1	A	buddhi|ayukta	Method change 2: DCS keeps ayukta whole.
+66:3	A	ca|ayukta	Method change 2: DCS keeps ayukta whole.
+66:6	A	ca|abhāvayat	Method change 2: DCS keeps abhāvayat whole; B's bare bhū also loses the causative.
+67:3	B	yad|manas|anu	Our print puts anu in this word (mano'nu), so it is counted here; DCS moved it to the verb in the next word. Flag for checker.
+67:4	B	vidhā	Only vidhīyate is in this word; anuvidhā would count the anu of 67:3 twice. The pair together reads anuvidhā 'follows'. Flag for checker.
+68:0	A	tasmāt|yad	tasmāt vs tad; keep DCS.
+70:0	A	āpṝ|acala|pratiṣṭhā	āpūryamāṇa is from ā-pṝ (DCS, after the ṝ fix); acala kept whole (method change 2).
+#DONE 101

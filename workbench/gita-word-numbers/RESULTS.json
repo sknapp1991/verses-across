@@ -1,0 +1,141 @@
+{
+ "text": "Bhagavad Gita chapter 2, our Devanagari (data/texts/gita/sanskrit/gita/2.json)",
+ "date": "2026-12-30",
+ "passed": true,
+ "coverage": {
+  "words": 680,
+  "withIds": 680,
+  "skipped": 0,
+  "bar": "100%, skips at most 3%",
+  "pass": true
+ },
+ "agreement": {
+  "componentsCompared": 1082,
+  "agreeing": 977,
+  "rate": 0.903,
+  "beforeEncodingFix": 0.902,
+  "wholeWordRate": 0.8597,
+  "wordsLeftOutForStep0": 10,
+  "bar": 0.85,
+  "pass": true,
+  "wholeWordSame": 576,
+  "wholeWordCompared": 670,
+  "wholeWordBeforeEncodingFix": 0.8582
+ },
+ "plants": {
+  "caught": 20,
+  "of": 20,
+  "bar": 18,
+  "pass": true
+ },
+ "fullCheck": {
+  "findings": 52,
+  "plantsAmongThem": 24,
+  "realFindings": 28,
+  "ruledYes": 26,
+  "ruledNo": 2,
+  "lemmaFixes": 2,
+  "glossFixedLemmas": 18,
+  "note": "gloss fixes applied by id after the Fable review (METHOD-CHANGES 5); 17 rulings + anuvidhā = 18 entries"
+ },
+ "dictionarySample": {
+  "items": 30,
+  "ok": 30,
+  "wrong": 0,
+  "notFound": 0,
+  "bar": "at most 2 wrong",
+  "seen": "all 30 on the 1899 scan (archive.org ASanskritEnglishDictionary)",
+  "pass": true,
+  "note": "scored on the data as it was before round h; 12 of the 30 sampled items have since had their short meaning rewritten by round h; DCS's meanings are largely Monier-Williams's wording, so the sample is partly circular"
+ },
+ "ids": {
+  "given": 471,
+  "inUse": 470,
+  "unusedKept": [
+   "VA-SAN0445 anu (moved into anuvidhā by a check ruling; ids are never reused)"
+  ],
+  "src": {
+   "DCS": 250,
+   "DCSVA": 218,
+   "VA": 3
+  }
+ },
+ "checkedByAFluentReader": false,
+ "roundH": {
+  "proposerEntriesRead": 470,
+  "proposed": {
+   "keep": 267,
+   "gloss": 201,
+   "drop": 3
+  },
+  "ruled": {
+   "yes": 195,
+   "no": 1,
+   "fix": 7,
+   "add": 2
+  },
+  "glossesRewritten": 203,
+  "defItemsDropped": 1,
+  "note": "after the Fable review (METHOD-CHANGES 7); not covered by the Monier-Williams sample"
+ },
+ "aiGlossSample": {
+  "folder": "rounds/i-mw-sample-2",
+  "seed": "gita2-mw2-ai-glosses-2026-12-30",
+  "pool": 220,
+  "items": 30,
+  "ok": 26,
+  "wrong": 4,
+  "notFound": 0,
+  "bar": "at most 2 wrong (same as the first sample); a meaning counts only if MW supports the sense the Gita uses",
+  "pass": false,
+  "wrongItems": [
+   "śrī: honorific prefix, not glory/splendour",
+   "bhāṣā: 'speech' not the sense at 2:54",
+   "avyavasāyin: MW glosses Bhag. ii.41 'inactive, negligent', not 'irresolute'",
+   "nirveda: MW has no 'weariness' (the reader's least sure call)"
+  ],
+  "seen": "all 30 on the 1899 scan"
+ },
+ "passedNote": "the frozen bar passed; round i (first strict sample of the AI-written meanings) failed 4/30; after round j re-checked all 220 against the scan, round k (new seed, 30 not drawn before) passed at the ceiling: 2 of 30 counted wrong",
+ "readyToShip": true,
+ "roundJ": {
+  "folder": "rounds/j-ai-gloss-recheck",
+  "fixedFromRoundI": 4,
+  "readers": 3,
+  "checked": 220,
+  "readerResults": {
+   "ok": 190,
+   "fix": 29,
+   "noEntry": 1
+  },
+  "ruled": {
+   "yes": 24,
+   "fix": 6,
+   "no": 0
+  },
+  "glossesChanged": 30,
+  "seen": "217 on the scan images (17 also with the page's OCR text), 3 on the page's OCR text only"
+ },
+ "roundK": {
+  "folder": "rounds/k-mw-sample-3",
+  "seed": "gita2-mw3-after-round-j-2026-12-30",
+  "pool": 190,
+  "items": 30,
+  "ok": 28,
+  "wrong": 1,
+  "notFound": 1,
+  "bar": "at most 2 wrong (not found counts as wrong); MW must support the sense the Gita uses",
+  "pass": true,
+  "atTheCeiling": true,
+  "misses": [
+   "ṛch (VA-SAN0470): 'attain; reach' fits 2:72, but MW files that sense under 4. ṛ (ṛcchati), not ṛch: the lemma is the problem",
+   "abhāvayat (VA-SAN0442): MW has no a-bhāvayat entry"
+  ],
+  "closeCalls": [
+   "tatas 'than that'",
+   "nandana 'son'",
+   "praṇaś 'perish'"
+  ],
+  "seen": "all 30 on the scan images"
+ }
+}

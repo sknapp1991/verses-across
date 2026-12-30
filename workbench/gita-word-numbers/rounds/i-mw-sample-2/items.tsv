@@ -1,0 +1,31 @@
+n	id	lemma_iast	lemma_devanagari	short_meaning	src	places
+1	VA-SAN0015	śrī	श्री	glory; splendour (honorific)	DCSVA	2:0 श्रीभगवानुवाच ; 11:0 श्रीभगवानुवाच ; 55:0 श्रीभगवानुवाच
+2	VA-SAN0397	muni	मुनि	sage; ascetic	DCSVA	56:4 स्थितधीर्मुनिरुच्यते ; 69:12 मुनेः
+3	VA-SAN0345	udapāna	उदपान	well (of water)	DCSVA	46:1 उदपाने
+4	VA-SAN0323	para	पर	supreme; intent on	DCSVA	43:1 स्वर्गपरा ; 59:6 परं ; 61:5 मत्परः
+5	VA-SAN0361	śaraṇa	शरण	refuge	DCSVA	49:5 शरणमन्विच्छ
+6	VA-SAN0320	ram	रम्	delight in; rejoice	DCSVA	42:4 वेदवादरताः
+7	VA-SAN0459	āp	आप्	attain; obtain	DCSVA	70:9 शान्तिमाप्नोति
+8	VA-SAN0401	aśubha	अशुभ	bad; unpleasant	DCSVA	57:2 शुभाशुभम्
+9	VA-SAN0301	abhikrama	अभिक्रम	effort; undertaking	DCSVA	40:0 नेहाभिक्रमनाशोऽस्ति
+10	VA-SAN0382	bhāṣā	भाषा	description; speech	DCSVA	54:4 भाषा
+11	VA-SAN0392	vigam	विगम्	go away; depart	DCSVA	56:2 विगतस्पृहः
+12	VA-SAN0314	avyavasāyin	अव्यवसायिन्	irresolute	DCSVA	41:5 बुद्धयोऽव्यवसायिनाम्
+13	VA-SAN0288	niścaya	निश्चय	resolve; determination	DCSVA	37:11 कृतनिश्चयः
+14	VA-SAN0450	niśā	निशा	night	DCSVA	69:1 निशा ; 69:10 निशा
+15	VA-SAN0416	hṛ	हृ	carry away; take	DCSVA	60:7 हरन्ति ; 67:6 हरति
+16	VA-SAN0402	abhinand	अभिनन्द्	rejoice at; welcome	DCSVA	57:3 नाभिनन्दति
+17	VA-SAN0003	tad	तद्	that; he, she, it	DCSVA	1:2 तं ; 6:14 तेऽवस्थिताः ; 7:7 तन्मे ; 10:0 तमुवाच ; 14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व ; 15:8 सोऽमृतत्वाय ; 17:2 तद्विद्धि ; 19:8 तौ ; 21:5 स ; 44:1 तयाऽपहृतचेतसाम् ; 57:1 सर्वत्रानभिस्नेहस्तत्तत्प्राप्य ; 57:6 तस्य ; 58:5 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 61:0 तानि ; 61:9 तस्य ; 62:2 सङ्गस्तेषूपजायते ; 67:5 तदस्य ; 68:4 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 69:3 तस्यां ; 69:9 सा ; 70:8 स ; 71:6 स
+18	VA-SAN0262	īdṛśa	ईदृश	such	DCSVA	32:7 युद्धमीदृशम्
+19	VA-SAN0264	saṃgrāma	संग्राम	battle; war	DCSVA	33:3 सङ्ग्रामं
+20	VA-SAN0379	vipratipad	विप्रतिपद्	be perplexed; be distracted	DCSVA	53:0 श्रुतिविप्रतिपन्ना
+21	VA-SAN0192	enad	एनद्	him; her; it	DCSVA	19:1 एनं ; 19:4 यश्चैनं ; 21:3 एनमजमव्ययम् ; 23:0 नैनं ; 23:3 नैनं ; 23:7 चैनं ; 25:2 विदित्वैनं ; 26:1 चैनं ; 26:10 नैनं ; 29:1 कश्चिदेनमाश्चर्यवद्वदति ; 29:4 आश्चर्यवच्चैनमन्यः ; 29:6 श्रुत्वाऽप्येनं ; 72:4 नैनां
+22	VA-SAN0156	uṣṇa	उष्ण	heat	DCSVA	14:2 शीतोष्णसुखदुःखदाः
+23	VA-SAN0377	nirveda	निर्वेद	indifference; weariness	DCSVA	52:6 निर्वेदं
+24	VA-SAN0434	prasāda	प्रसाद	serenity; clarity	DCSVA	64:3 प्रसादमधिगच्छति ; 65:0 प्रसादे
+25	VA-SAN0405	saṃhṛ	संहृ	withdraw; draw in	DCSVA	58:1 संहरते
+26	VA-SAN0255	kṣatriya	क्षत्रिय	member of the warrior class	DCSVA	31:5 युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य ; 32:4 क्षत्रियाः
+27	VA-SAN0299	bandha	बन्ध	bond; bondage	DCSVA	39:10 कर्मबन्धं ; 51:6 जन्मबन्धविनिर्मुक्ताः
+28	VA-SAN0188	śarīrin	शरीरिन्	embodied one	DCSVA	18:4 शरीरिणः
+29	VA-SAN0056	guru	गुरु	venerable elder; teacher	DCSVA	5:0 गुरूनहत्वा ; 5:8 गुरूनिहैव
+30	VA-SAN0414	yat	यत्	strive; endeavour	DCSVA	60:0 यततो

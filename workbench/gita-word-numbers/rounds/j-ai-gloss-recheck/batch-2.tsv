@@ -1,0 +1,75 @@
+id	lemma_iast	lemma_devanagari	short_meaning	longer_meaning_dcs	places
+VA-SAN0257	svarga	स्वर्ग	heaven	heaven; the abode of light and of the gods; heavenly bliss; Indra's heaven or paradise	32:2 स्वर्गद्वारमपावृतम् ; 37:3 स्वर्गं ; 43:1 स्वर्गपरा
+VA-SAN0259	apāvṛ	अपावृ	open; uncover	to uncover; to reveal; to open (the mouth)	32:2 स्वर्गद्वारमपावृतम्
+VA-SAN0260	sukhin	सुखिन्	happy	possessing or causing happiness or pleasure; happy; joyful; pleasant	32:3 सुखिनः
+VA-SAN0261	labh	लभ्	obtain; gain	to take; to seize; to catch; to meet with	32:6 लभन्ते
+VA-SAN0262	īdṛśa	ईदृश	such	endowed with such qualities; such	32:7 युद्धमीदृशम्
+VA-SAN0263	ced	चेद्	if	when	33:1 चेत्त्वमिमं
+VA-SAN0264	saṃgrāma	संग्राम	battle; war	an assembly of people; host; troop; army	33:3 सङ्ग्रामं
+VA-SAN0265	tatas	ततस्	then; therefore	from that; in consequence of that; for that reason; consequently	33:6 ततः ; 36:5 ततो ; 38:5 ततो
+VA-SAN0267	pāpa	पाप	sin; evil	evil; misfortune; ill-luck; trouble	33:11 पापमवाप्स्यसि ; 38:9 पापमवाप्स्यसि
+VA-SAN0269	kathay	कथय्	tell; relate	to call; to name; to tell; to designate	34:3 कथयिष्यन्ति
+VA-SAN0270	sambhāvay	सम्भावय्	esteem; honour	to cause to be born or produced; to effect; to accomplish; to make	34:5 सम्भावितस्य
+VA-SAN0272	atiric	अतिरिच्	exceed; surpass	to be left with a surplus; to surpass (in a good or bad sense with abl. or acc.); to be superior; to predominate	34:6 चाकीर्तिर्मरणादतिरिच्यते
+VA-SAN0274	raṇa	रण	battle; fight	delight; pleasure; gladness; joy	35:0 भयाद्रणादुपरतं
+VA-SAN0275	uparam	उपरम्	withdraw; cease	to cease from motion; to stop; to cease from action; to be inactive or quiet (as a quietist)	35:0 भयाद्रणादुपरतं
+VA-SAN0279	lāghava	लाघव	lightness; low esteem	swiftness; rapidity; speed; alacrity	35:10 लाघवम्
+VA-SAN0280	avācya	अवाच्य	not to be spoken	not to be addressed; not distinctly expressed; reproachable; not reproachable	36:0 अवाच्यवादांश्च
+VA-SAN0281	ahita	अहित	hostile; enemy	unfit; improper; unadvantageous; noxious	36:2 तवाहिताः
+VA-SAN0283	sāmarthya	सामर्थ्य	ability; strength	sameness of aim or object or meaning or signification; belonging or agreeing together (in aim); adequacy; accordance	36:4 सामर्थ्यं
+VA-SAN0285	nu	नु	indeed; now	now	36:7 नु
+VA-SAN0288	niścaya	निश्चय	resolve; determination	inquiry; ascertainment; fixed opinion; conviction	37:11 कृतनिश्चयः
+VA-SAN0289	lābha	लाभ	gain	meeting with; finding; obtaining; getting	38:3 लाभालाभौ
+VA-SAN0290	alābha	अलाभ	loss	non-acquirement; want; deficiency; loss (in selling goods)	38:3 लाभालाभौ
+VA-SAN0293	yuj	युज्	join; engage; be disciplined	to yoke or join or fasten or harness (horses or a chariot); to make ready; to prepare; to arrange	38:7 युज्यस्व ; 39:7 युक्तो ; 50:0 बुद्धियुक्तो ; 50:5 युज्यस्व ; 51:1 बुद्धियुक्ता ; 61:3 युक्त
+VA-SAN0294	abhidhā	अभिधा	say; declare; name	to surrender any one to; to bring upon (dat.); to put on the furniture of a horse; to cover (a country) with an army	39:1 तेऽभिहिता
+VA-SAN0295	sāṃkhya	सांख्य	Sāṃkhya; reasoned understanding	name of one of the three great divisions of Hindū philosophy	39:2 साङ्ख्ये
+VA-SAN0296	buddhi	बुद्धि	understanding; intelligence	the power of forming and retaining conceptions and general notions; intelligence; reason; intellect	39:3 बुद्धिर्योगे ; 39:6 बुद्ध्या ; 41:1 बुद्धिरेकेह ; 41:5 बुद्धयोऽव्यवसायिनाम् ; 44:3 बुद्धिः ; 49:3 बुद्धियोगाद्धनञ्जय ; 49:4 बुद्धौ ; 50:0 बुद्धियुक्तो ; 51:1 बुद्धियुक्ता ; 52:3 बुद्धिर्व्यतितरिष्यति ; 53:6 बुद्धिस्तदा ; 63:3 स्मृतिभ्रंशाद्बुद्धिनाशो ; 63:4 बुद्धिनाशात्प्रणश्यति ; 65:5 बुद्धिः ; 66:1 बुद्धिरयुक्तस्य
+VA-SAN0297	yoga	योग	yoga; discipline	the act of yoking; joining; attaching; harnessing	39:3 बुद्धिर्योगे ; 48:0 योगस्थः ; 48:10 योग ; 49:3 बुद्धियोगाद्धनञ्जय ; 50:4 तस्माद्योगाय ; 50:6 योगः ; 53:7 योगमवाप्स्यसि
+VA-SAN0299	bandha	बन्ध	bond; bondage	binding; tying; a bond; tie	39:10 कर्मबन्धं ; 51:6 जन्मबन्धविनिर्मुक्ताः
+VA-SAN0301	abhikrama	अभिक्रम	effort; undertaking	stepping near; approaching; assault; attack	40:0 नेहाभिक्रमनाशोऽस्ति
+VA-SAN0303	pratyavāya	प्रत्यवाय	adverse result; harm	decrease; diminution; reverse; contrary course	40:1 प्रत्यवायो
+VA-SAN0307	vyavasāya	व्यवसाय	resolve; determination	strenuous effort or exertion; settled determination; resolve; purpose	41:0 व्ययसायात्मिका ; 44:2 व्यवसायात्मिका
+VA-SAN0308	ātmaka	आत्मक	having the nature of	having or consisting of the nature or character of (in comp.); consisting or composed of; belonging to or forming the nature of (gen.)	41:0 व्ययसायात्मिका ; 44:2 व्यवसायात्मिका
+VA-SAN0310	kuru	कुरु	Kuru (people and their ancestor)	name of a people of India and of their country (situated near the country of the Pañcālas); = ṛtvijas (priests); = kartāras ("doers"); name of the ancestor of the Kurus	41:2 कुरुनन्दन
+VA-SAN0311	nandana	नन्दन	son; joy	a son; a frog; a kind of poisonous plant; a particular form of temple	41:2 कुरुनन्दन
+VA-SAN0312	śākhā	शाखा	branch	a branch (lit. and fig.); a limb of the body; arm or leg; a finger	41:3 बहुशाखा
+VA-SAN0314	avyavasāyin	अव्यवसायिन्	inactive; negligent	inactive; negligent; remiss	41:5 बुद्धयोऽव्यवसायिनाम्
+VA-SAN0318	vipaścit	विपश्चित्	wise; learned	inspired; wise; learned; versed in or acquainted with (comp.)	42:3 प्रवदन्त्यविपश्चितः ; 60:4 विपश्चितः
+VA-SAN0319	veda	वेद	Veda; sacred knowledge	knowledge; true or sacred knowledge or lore; knowledge of ritual; name of certain celebrated works which constitute the basis of the first period of the Hindū religion	42:4 वेदवादरताः ; 45:1 वेदा ; 46:5 वेदेषु
+VA-SAN0320	ram	रम्	delight in; rejoice	to stop; to calm; to set at rest; to delight	42:4 वेदवादरताः
+VA-SAN0322	ātman	आत्मन्	self; soul; mind	the breath; the soul; principle of life and sensation; the individual soul	43:0 कामात्मानः ; 55:5 आत्मन्येवात्मना ; 64:2 आत्मवश्यैर्विधेयात्मा
+VA-SAN0323	para	पर	supreme; intent on	far; remote; opposite; previous	43:1 स्वर्गपरा ; 59:6 परं ; 61:5 मत्परः
+VA-SAN0324	phala	फल	fruit; result	fruit (esp. of trees); the kernel or seed of a fruit; a nutmeg; the 3 myrobalans	43:2 जन्मकर्मफलप्रदाम् ; 47:2 फलेषु ; 47:5 कर्मफलहेतुर्भूर्मा ; 49:7 फलहेतवः ; 51:3 फलं
+VA-SAN0326	kriyā	क्रिया	action; rite	doing; performing; performance; occupation with (in comp.)	43:3 क्रियाविशेषबहुलां
+VA-SAN0327	viśeṣa	विशेष	special kind; variety	difference between; characteristic difference; peculiar mark; special property	43:3 क्रियाविशेषबहुलां
+VA-SAN0328	bahula	बहुल	abounding in	thick; dense; broad; abundant	43:3 क्रियाविशेषबहुलां
+VA-SAN0329	aiśvarya	ऐश्वर्य	lordship; power	the state of being a mighty lord; sovereignty; supremacy; power	43:4 भोगैश्वर्यगतिं ; 44:0 भोगैश्वर्यप्रसक्तानां
+VA-SAN0330	gati	गति	going; goal	going; moving; gait; deportment	43:4 भोगैश्वर्यगतिं
+VA-SAN0331	prati	प्रति	towards	near to; against; in opposition to; back	43:5 प्रति
+VA-SAN0332	prasañj	प्रसञ्ज्	be attached to; cling to	to hang on; to cling to; to be attached to the world; to result	44:0 भोगैश्वर्यप्रसक्तानां
+VA-SAN0334	samādhi	समाधि	concentration; absorption	putting together; joining or combining with (instr.); a joint or a particular position of the neck; union	44:4 समाधौ ; 53:5 समाधावचला ; 54:5 समाधिस्थस्य
+VA-SAN0335	vidhā	विधा	establish; govern	to distribute; to apportion; to grant; to bestow	44:6 विधीयते ; 64:2 आत्मवश्यैर्विधेयात्मा
+VA-SAN0336	traiguṇya	त्रैगुण्य	the three guṇas (qualities)	the state of consisting of 3 threads; tripleness; having the 3 Guṇas; having the 3 Guṇas	45:0 त्रैगुण्यविषया
+VA-SAN0337	viṣaya	विषय	sense object; domain	sphere (of influence or activity); dominion; kingdom; territory	45:0 त्रैगुण्यविषया ; 59:0 विषया ; 62:1 विषयान्पुंसः ; 64:1 विषयानिन्द्रियैश्चरन्
+VA-SAN0339	nirdvaṃdva	निर्द्वंद्व	free from the pairs of opposites	indifferent to the alternatives or opposite pairs (of feelings); neither glad nor sorry; not standing in mutual relation; independent (as brahman)	45:4 निर्द्वन्द्वो
+VA-SAN0340	sattva	सत्त्व	goodness (sattva); reality	being; existence; reality; true essence	45:5 नित्यसत्त्वस्थो
+VA-SAN0341	stha	स्थ	abiding in; established in	standing; staying; abiding; being situated in	45:5 नित्यसत्त्वस्थो ; 48:0 योगस्थः ; 54:5 समाधिस्थस्य
+VA-SAN0343	ātmavat	आत्मवत्	self-possessed	having a soul; self-possessed; composed; prudent	45:7 आत्मवान्
+VA-SAN0344	yāvat	यावत्	as much as	as great; as many; as frequent; as long	46:0 यावानर्थ
+VA-SAN0345	udapāna	उदपान	well (of water)	a well; name of a place	46:1 उदपाने
+VA-SAN0347	samplu	सम्प्लु	flood; overflow	to flow or stream together; to meet (as waters); to be heaped or massed together (as clouds); to founder	46:3 सम्प्लुतोदके
+VA-SAN0348	udaka	उदक	water	water; the ceremony of offering water to a dead person; ablution (as a ceremony); a particular metre	46:3 सम्प्लुतोदके
+VA-SAN0349	tāvat	तावत्	so much	so great; so much; so far; so many	46:4 तावान्सर्वेषु
+VA-SAN0350	brāhmaṇa	ब्राह्मण	brahmin; knower of Brahman	one who has divine knowledge (sometimes applied to Agni); a Brāhman; a man belonging to the 1st of the 3 twice-born classes and of the 4 original divisions of the Hindū body; a Brāhman in the second stage (between Mātra and Śrotriya)	46:6 ब्राह्मणस्य
+VA-SAN0351	adhikāra	अधिकार	right; authority	topic; paragraph or minor section; governing-rule; authority	47:0 कर्मण्येवाधिकारस्ते
+VA-SAN0354	saṅga	सङ्ग	attachment	sticking; clinging to; touch; contact with	47:7 सङ्गोऽस्त्वकर्मणि ; 48:3 सङ्गं ; 62:2 सङ्गस्तेषूपजायते ; 62:3 सङ्गात्सञ्जायते
+VA-SAN0355	akarman	अकर्मन्	inaction	absence of work; observances; improper work; crime	47:7 सङ्गोऽस्त्वकर्मणि
+VA-SAN0356	dhanaṃjaya	धनंजय	Dhanaṃjaya (name of Arjuna)	fire; a particular vital air supposed to nourish the body; Plumbago Zeylanica; name of Arjuna	48:5 धनञ्जय ; 49:3 बुद्धियोगाद्धनञ्जय
+VA-SAN0357	siddhi	सिद्धि	success	accomplishment; performance; fulfilment; complete attainment (of any object)	48:6 सिद्ध्यसिद्ध्योः
+VA-SAN0358	asiddhi	असिद्धि	failure	imperfect accomplishment; failure; (in logic) want of proof; conclusion not warranted by the premises	48:6 सिद्ध्यसिद्ध्योः
+VA-SAN0360	avara	अवर	low; inferior	below; low; mean; unimportant	49:1 ह्यवरं
+VA-SAN0361	śaraṇa	शरण	refuge	shelter; place of shelter or refuge or rest; hut; house	49:5 शरणमन्विच्छ
+VA-SAN0364	sukṛta	सुकृत	good deed	a good or righteous deed; meritorious act; virtue; a benefit	50:3 सुकृतदुष्कृते
+VA-SAN0365	duṣkṛta	दुष्कृत	evil deed	evil action; sin; guilt; a particular class of sins	50:3 सुकृतदुष्कृते
+VA-SAN0366	kauśala	कौशल	skill; cleverness	well-being; welfare; good fortune; prosperity	50:8 कौशलम्

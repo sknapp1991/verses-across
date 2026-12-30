@@ -607,10 +607,14 @@ async function pack() {
   // so AI answers keep finding Strong's own entries.
   const EXT_FILE = path.join(ROOT, "data", "lexicon", "greek-extended.json");
   const ext: Lex = (await exists(EXT_FILE)) ? JSON.parse(await readFile(EXT_FILE, "utf8")) : {};
+  // Beta word numbers on originals outside the Bible (lib/strongs.ts BETA_LINKED): the Gita's Sanskrit, VA-SAN ids with
+  // lemmas and meanings from the Digital Corpus of Sanskrit (CC BY 4.0; scripts/gita-words/run.mts merge).
+  const SAN_FILE = path.join(ROOT, "data", "lexicon", "sanskrit-va.json");
+  if (await exists(SAN_FILE)) for (const [k, e] of Object.entries(JSON.parse(await readFile(SAN_FILE, "utf8")) as Lex)) ext[k] = e;
   const shards = new Map<string, Lex>();
   for (const [k, e] of [...Object.entries(lex), ...Object.entries(ext).filter(([k]) => !lex[k])]) {
-    // (lib/strongs.ts lexiconShard: "G3056" → G15, "G20001" → G100, "VA-G0012" → VA-G0)
-    const va = /^(VA-[A-Z])(\d+)$/.exec(k);
+    // (lib/strongs.ts lexiconShard: "G3056" → G15, "G20001" → G100, "VA-G0012" → VA-G0, "VA-SAN0012" → VA-SAN0)
+    const va = /^(VA-[A-Z](?:[A-Z]{2})?)(\d+)$/.exec(k);
     const name = va ? `${va[1]}${Math.floor(parseInt(va[2], 10) / SHARD)}` : `${k[0]}${Math.floor(parseInt(k.slice(1)) / SHARD)}`;
     const s = shards.get(name) ?? {};
     s[k] = e;

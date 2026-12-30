@@ -1,0 +1,146 @@
+[
+ {
+  "n": 1,
+  "at": "38:5",
+  "kind": "lemma",
+  "before": "tatas = from that; in consequence of that",
+  "after": "yuddha = fight; war"
+ },
+ {
+  "n": 2,
+  "at": "64:1",
+  "kind": "swap",
+  "also": "64:2",
+  "before": "viṣaya = sphere (of influence or activity); dominion | indriya = sense | car = [alchemy]; [alchemy] grās karnā",
+  "after": "ātman = the breath; the soul | vaśya = to be subjected; subdued | vidhā = to distribute; to apportion | ātman = the breath; the soul"
+ },
+ {
+  "n": 3,
+  "at": "19:5",
+  "kind": "lemma",
+  "before": "man = think of",
+  "after": "han = kill; destroy"
+ },
+ {
+  "n": 4,
+  "at": "49:5",
+  "kind": "swap",
+  "also": "49:6",
+  "before": "śaraṇa = shelter; place of shelter or refuge or rest | anviṣ = to seek; to desire",
+  "after": "kṛpaṇa = pitiable; miserable"
+ },
+ {
+  "n": 5,
+  "at": "49:2",
+  "kind": "meaning",
+  "before": "karman = act; action",
+  "after": "karman = fruit (esp. of trees); the kernel or seed of a fruit"
+ },
+ {
+  "n": 6,
+  "at": "22:5",
+  "kind": "lemma",
+  "before": "grah = take",
+  "after": "nara = man"
+ },
+ {
+  "n": 7,
+  "at": "23:10",
+  "kind": "lemma",
+  "before": "śoṣay = dry",
+  "after": "māruta = wind"
+ },
+ {
+  "n": 8,
+  "at": "59:1",
+  "kind": "lemma",
+  "before": "vinivṛt = to turn back; to return",
+  "after": "nirāhāra = having no food or abstaining from it"
+ },
+ {
+  "n": 9,
+  "at": "11:4",
+  "kind": "meaning",
+  "before": "gatāsu = dead | a = not | gatāsu = dead | ca = and",
+  "after": "gatāsu = ever | a = not | gatāsu = dead | ca = and"
+ },
+ {
+  "n": 10,
+  "at": "72:1",
+  "kind": "lemma",
+  "before": "brāhma = relating to Brahma or Brahmā; holy",
+  "after": "sthiti = standing upright or firmly; not falling"
+ },
+ {
+  "n": 11,
+  "at": "37:2",
+  "kind": "lemma",
+  "before": "prāp = to attain to; to reach",
+  "after": "svarga = heaven; the abode of light and of the gods"
+ },
+ {
+  "n": 12,
+  "at": "53:4",
+  "kind": "swap",
+  "also": "53:5",
+  "before": "niścala = motionless; immovable",
+  "after": "samādhi = putting together; joining or combining with (instr.) | acala = immovable"
+ },
+ {
+  "n": 13,
+  "at": "14:0",
+  "kind": "meaning",
+  "before": "mātrā = measure (of any kind); quantity | sparśa = contact | tu = now; but",
+  "after": "mātrā = who; which | sparśa = contact | tu = now; but"
+ },
+ {
+  "n": 14,
+  "at": "20:13",
+  "kind": "meaning",
+  "before": "purāṇa = old",
+  "after": "purāṇa = know"
+ },
+ {
+  "n": 15,
+  "at": "5:8",
+  "kind": "lemma",
+  "before": "guru = guru | iha = in this world; here | eva = indeed; surely",
+  "after": "bhuj = eat; enjoy | iha = in this world; here | eva = indeed; surely"
+ },
+ {
+  "n": 16,
+  "at": "71:0",
+  "kind": "lemma",
+  "before": "vihā = take off",
+  "after": "kāma = wish"
+ },
+ {
+  "n": 17,
+  "at": "19:9",
+  "kind": "lemma",
+  "before": "na = not",
+  "after": "vijñā = know"
+ },
+ {
+  "n": 18,
+  "at": "46:5",
+  "kind": "lemma",
+  "before": "veda = knowledge; true or sacred knowledge or lore",
+  "after": "brāhmaṇa = one who has divine knowledge (sometimes applied to Agni); a Brāhman"
+ },
+ {
+  "n": 19,
+  "at": "63:3",
+  "kind": "swap",
+  "also": "63:4",
+  "before": "smṛti = remembrance; reminiscence | bhraṃśa = falling or slipping down or off; decline | buddhi = the power of forming and retaining conceptions and general notions; intelligence | nāśa = the being lost; loss",
+  "after": "buddhi = the power of forming and retaining conceptions and general notions; intelligence | nāśa = the being lost; loss | praṇaś = to be lost; to disappear"
+ },
+ {
+  "n": 20,
+  "at": "47:5",
+  "kind": "meaning",
+  "before": "karman = act; action | phala = fruit (esp. of trees); the kernel or seed of a fruit | hetu = motive; cause | bhū = exist; become | mā = not",
+  "after": "karman = sticking; clinging to | phala = fruit (esp. of trees); the kernel or seed of a fruit | hetu = motive; cause | bhū = exist; become | mā = not"
+ }
+]

@@ -34,6 +34,7 @@ import { LevelLegend, useLevelMarks } from "./reading-levels";
 import { RedLetterCtx, useRedLetter, VerseWords } from "./red-letter";
 import { numberTap, numsShownNow, setStrongsNums, StrongsCtx, StrongsHover, StrongsNote, useNumsParam, useStrongsMarks, useStrongsOn } from "./strongs-numbers";
 import { numsButtonFor, numsButtonLabel, numsName } from "@/lib/strongs-marks";
+import { BETA_VERSIONS } from "@/lib/strongs";
 import { DiffMark, OmittedMark, useOmitted } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
 import { ChapterReflection } from "./chapter-reflection";
@@ -1420,7 +1421,7 @@ function ColumnView({
               <VersionLabel version={c.version} />
               {c.shown === c.version && <VersionPlay id={c.version.id} label={c.version.abbr} />}
               {c.entry.status === "ok" && c.entry.data.note && <ShowNotesButton name={c.shown.name} />}
-              {bible && numsButtonFor(c.version.id) && <NumsButton />}
+              {(bible || BETA_VERSIONS.has(c.version.id)) && numsButtonFor(c.version.id) && <NumsButton />}
             </span>
             {c.entry.status === "error" && <ColumnError col={c} stuck={stuck && i === 0} />}
             {c.entry.status === "ok" && c.entry.gap && <GapNote col={c} />}

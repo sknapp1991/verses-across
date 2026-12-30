@@ -1,0 +1,32 @@
+n	id	lemma	result	mw_headword	page_col	seen	mw_sense_supporting	why
+1	VA-SAN0015	śrī	wrong	3. śrī f.	1098,2-3	scan	light, lustre, radiance, splendour, glory; separately: used as an honorific prefix (= 'sacred', 'holy') to names of deities	At 2:2/2:11/2:55 (śrī-bhagavān) śrī is MW's honorific prefix ('sacred, holy'), not the noun glory/splendour; the gloss gives noun senses the Gita does not use here, only tagging them '(honorific)'
+2	VA-SAN0397	muni	ok	muni m.	823,1	scan	a saint, sage, seer, ascetic, monk, devotee, hermit	2.56/2.69 the sage; both parts in MW's one sense
+3	VA-SAN0345	udapāna	ok	uda-pāna (under uda)	183,2	scan	-pāna m. n. a well, ChUp.; MBh.; Mn.; Bhag.	2.46 a well/tank; MW cites Bhag.
+4	VA-SAN0323	para	ok	para mf(ā)n.	586,1-2	scan	highest, supreme, chief (col 1); m. or n. the Supreme Being (col 2); ifc. having as the chief object, given up to, engrossed in, intent upon (col 2)	2.59 param = the Supreme; 2.43 svarga-parāḥ, 2.61 mat-paraḥ = intent on; both parts used
+5	VA-SAN0361	śaraṇa	ok	2. śaraṇa n.	1057,1	scan	shelter, place of refuge; refuge, protection, refuge with (śaraṇam gam etc., 'to seek refuge with')	2.49 śaraṇam anviccha, seek refuge
+6	VA-SAN0320	ram	ok	ram cl. 1	867,2	scan	to be glad or pleased, rejoice at, delight in, be fond of	2.42 veda-vāda-ratāḥ, delighting in the Veda's words
+7	VA-SAN0459	āp	ok	1. āp cl. 5	142,1	scan	to reach, overtake ...; to obtain, gain, take possession of	2.70 śāntim āpnoti, attains peace
+8	VA-SAN0401	aśubha	ok	a-śubha mfn.	113,3	scan	not beautiful or agreeable, disagreeable; inauspicious; bad, vicious	2.57 śubhāśubham, fair and foul (good or bad hap)
+9	VA-SAN0301	abhikrama	ok	abhi-krama m.	61,2	scan	assault, attack; overpowering; undertaking, attempt, beginning; -nāśa m. unsuccessful effort, Bhag.	2.40 abhikrama-nāśa, loss of effort/undertaking; MW cites Bhag.
+10	VA-SAN0382	bhāṣā	wrong	bhāṣā f.	755,3	scan	speech, language ...; description, definition, Bhag.	'description' passes (MW cites Bhag. for it); 'speech' is an MW sense but not the one used at 2.54 (sthita-prajñasya kā bhāṣā, 'what is the mark/description'), so the second part fails
+11	VA-SAN0392	vigam	ok	vi-√gam	956,3	scan	to go asunder ...; to go away, depart, disappear, cease; 2. vi-gata gone away, departed	2.56 vigata-spṛhaḥ, whose longing has gone away
+12	VA-SAN0314	avyavasāyin	wrong	a-vyavasāyin mfn.	112,1	scan	inactive, negligent, remiss, Bhag. ii, 41	MW glosses this very place (Bhag. ii,41) as inactive, negligent, remiss; 'irresolute' fits the Gita (Besant) but is not MW's sense, so MW does not support it
+13	VA-SAN0288	niścaya	ok	niś-caya (under niś-√2. ci)	561,1-2	scan	inquiry, ascertainment, fixed opinion, conviction ...; resolution, resolve, fixed intention, design, purpose	2.37 kṛta-niścayaḥ, resolute (having made resolve)
+14	VA-SAN0450	niśā	ok	niśā f.	560,2	scan	night, GṛŚrS.; Mn.; MBh. &c.	2.69 night
+15	VA-SAN0416	hṛ	ok	1. hṛi	1302,1	scan	to take, bear, carry ...; to take away, carry off, seize, deprive of	2.60 haranti, 2.67 harati: carry away the mind/understanding
+16	VA-SAN0402	abhinand	ok	abhi-√nand	63,3	scan	to please; to rejoice at, salute, welcome, greet, hail; to praise, applaud, approve (with na 'to refuse')	2.57 nābhinandati, neither welcomes (likes)
+17	VA-SAN0003	tad	ok	tad	434,1	scan	m. he, f. she, n. it, that, this	pronoun throughout ch. 2 (tam, sa, sā, tasya, tāni ...)
+18	VA-SAN0262	īdṛśa	ok	īdṛśa mf(ī)n.	170,2	scan	endowed with such qualities, such, ŚBr.; ChUp.; Mn; R.; Bhag.	2.32 yuddham īdṛśam, such a fight
+19	VA-SAN0264	saṃgrāma	ok	sam-grāma m.	1129,3	scan	an assembly of people, host ...; battle, war, fight, combat, conflict	2.33 saṅgrāmam, warfare
+20	VA-SAN0379	vipratipad	ok	vi-prati-√pad	975,2	scan	to go in different or opposite directions, turn here and there; to roam, wander (of the senses); to be perplexed or confounded; vi-pratipanna: perplexed, confounded, uncertain	2.53 śruti-vipratipannā, bewildered by scripture; 'distracted' read as MW's 'turn here and there', 'perplexed' is MW's own word
+21	VA-SAN0192	enad	ok	1. ena (enam, enām, enad)	232,1	scan	pronom. base for the 3rd personal pronoun ... he, she, it; this, that	2.19-29 enam = him (the Self); 2.72 enām = her (this state)
+22	VA-SAN0156	uṣṇa	ok	uṣṇa mf(ā)n.	220,1-2	scan	hot, warm ...; (as, am) m. n. heat, warmth, the hot season	2.14 śītoṣṇa, cold and heat
+23	VA-SAN0377	nirveda	wrong	2. nir-veda m. (under nir-vid)	557,3	scan	despondency, despair; complete indifference, disregard of worldly objects; loathing, disgust for	'indifference' passes (Besant: indifference); 'weariness' is not an MW sense here (MW gives despondency, loathing, disgust) and not the sense at 2.52, so the second part fails (strict reading; closest MW is loathing/despondency)
+24	VA-SAN0434	prasāda	ok	pra-sāda m.	696,3-697,1	scan	clearness, brightness, pellucidness, purity ...; calmness, tranquillity, absence of excitement; serenity of disposition	2.64-65 prasāda, serenity/peace of mind; clarity = MW clearness
+25	VA-SAN0405	saṃhṛ	ok	sam-√hṛi	1123,1	scan	to bring or draw together, compress, contract ...; to lay or draw aside, withdraw, withhold from (abl.)	2.58 saṃharate, as a tortoise draws in its limbs, withdraws the senses
+26	VA-SAN0255	kṣatriya	ok	kṣatriya mfn.	325,2	scan	(as) m. a member of the military or reigning order (which in later times constituted the second caste)	2.31-32 Kshattriya
+27	VA-SAN0299	bandha	ok	bandha m.	720,3	scan	binding, tying, a bond, tie, chain, fetter; (in phil.) mundane bondage, attachment to this world, ŚvetUp.; Bhag.	2.39 karma-bandha, 2.51 janma-bandha: bonds of action/birth
+28	VA-SAN0188	śarīrin	ok	śarīrin mfn.	1058,1	scan	having a body, embodied ...; m. an embodied being, creature; the soul, Bhag.; an embodied spirit	2.18 śarīriṇaḥ, the embodied One
+29	VA-SAN0056	guru	ok	guru mf(vī)n.	359,2	scan	venerable, respectable; m. any venerable or respectable person (father, mother, or any relative older than one's self); a spiritual parent or preceptor	2.5 gurūn: Bhishma and Drona, elders and teacher
+30	VA-SAN0414	yat	ok	2. yat cl. 1	840,3	scan	to endeavour to reach, strive after ...; to exert one's self, take pains, endeavour, make effort, persevere	2.60 yatataḥ, of one striving
+#DONE ok=26 wrong=4 not_found=0

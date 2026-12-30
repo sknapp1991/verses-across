@@ -1,0 +1,207 @@
+id	decision	gloss	drop_def	reason
+VA-SAN0001	yes	Sañjaya (the narrator)		name given as a name only
+VA-SAN0003	yes	that; he, she, it		tad is 'that'
+VA-SAN0009	yes	troubled; agitated		sense used of eyes in 2:1
+VA-SAN0014	yes	slayer of Madhu (Krishna)		epithet, not only a name
+VA-SAN0016	yes	blessed one; lord		too narrow as only Krishna
+VA-SAN0017	yes	whence; how		2:2 and 2:66 ask whence/how
+VA-SAN0020	yes	crisis; difficult time		2:2 at this crisis
+VA-SAN0023	yes	noble; honourable		anārya = ignoble
+VA-SAN0024	fix	be devoted to; practise		anārya-juṣṭa = practised by the ignoble; 'favour' is not the sense here
+VA-SAN0032	yes	indeed (emphatic particle)		with mā in 2:3
+VA-SAN0034	yes	son of Pṛthā (Arjuna)		epithet
+VA-SAN0056	yes	venerable elder; teacher		2:5 elders and teachers
+VA-SAN0058	yes	for; indeed		explanatory and emphatic particle
+VA-SAN0064	yes	even; also		main senses in ch.2
+VA-SAN0066	yes	world		not the planet
+VA-SAN0067	yes	wealth; purpose; object		2:5 wealth, 2:46 use, 2:58 sense-objects
+VA-SAN0068	yes	desire		desire is the ch.2 sense
+VA-SAN0077	yes	better; weightier		2:6 which is better
+VA-SAN0078	yes	whether (in yad vā)		defs are of another word; 2:6 yad vā
+VA-SAN0086	yes	sons of Dhṛtarāṣṭra		patronymic, not a name
+VA-SAN0087	yes	faintheartedness; pitiful weakness		kārpaṇya-doṣa in 2:7
+VA-SAN0088	yes	fault; flaw		not calamity
+VA-SAN0092	yes	duty; right way		2:7 confused about duty; 2:40 this discipline
+VA-SAN0100	yes	take refuge in; resort to		2:7 prapanna
+VA-SAN0107	yes	earth; land		not the planet name
+VA-SAN0109	yes	prosper		ṛddha prosperous
+VA-SAN0111	yes	god		Deva is a loanword
+VA-SAN0114	yes	lord of the senses (Krishna)		epithet
+VA-SAN0115	yes	thick-haired one (Arjuna)		epithet
+VA-SAN0118	yes	Govinda (Krishna)		epithet
+VA-SAN0121	yes	indeed		bīja sense not used here
+VA-SAN0124	yes	descendant of Bharata		epithet, vocative to Arjuna and Dhṛtarāṣṭra
+VA-SAN0128	yes	word; speech		not statement
+VA-SAN0135	yes	wise man; learned		not 'intellectual'
+VA-SAN0139	yes	from this; hence		2:12 ataḥ param = from now on
+VA-SAN0141	yes	embodied one; soul		2:13, 2:22, 2:30 the indweller
+VA-SAN0142	no			def 4 'as' repeats def 2; a repeat is not non-English, a note or garbled
+VA-SAN0147	yes	other; another		2:13 deha-antara another body
+VA-SAN0148	yes	attaining; obtaining		2:13 attaining another body
+VA-SAN0149	yes	steadfast; wise		the dhīra of 2:13, 2:15
+VA-SAN0151	yes	be deluded; be bewildered		not 'err'
+VA-SAN0152	fix	matter; sense element		mātrā-sparśa = contacts of the senses with matter; 'sense object' is the compound's sense, not mātrā's
+VA-SAN0154	yes	son of Kuntī (Arjuna)		epithet
+VA-SAN0155	yes	cold		adjective/noun pair with heat
+VA-SAN0156	yes	heat		adjective/noun pair with cold
+VA-SAN0163	yes	endure; bear		'want to leave' is not used here
+VA-SAN0166	yes	bull; best of		puruṣa-ṛṣabha = bull among men
+VA-SAN0172	yes	be found; exist		passive vidyate = there is
+VA-SAN0178	yes	seeing; seer		tattva-darśin = seer of truth
+VA-SAN0179	yes	perishing; perishable		a-vināśin = imperishable
+VA-SAN0180	yes	spread; pervade		tatam = pervaded (2:17)
+VA-SAN0184	yes	do; make		defs are rare senses; 2:33, 2:48 do
+VA-SAN0188	yes	embodied one		2:18 the embodied
+VA-SAN0192	fix	him; her; it		2:72 nainām is feminine
+VA-SAN0194	yes	think; regard		not 'think of'
+VA-SAN0210	yes	cast off; leave		2:22 casting off clothes, 2:71
+VA-SAN0216	yes	pass into; go to		2:22 passes into new bodies
+VA-SAN0230	yes	unmanifest		Gita sense
+VA-SAN0233	fix	but; now		atha is 'but/now'; the 'if' in 2:33 comes from ced
+VA-SAN0237	yes	birth		'reincarnation' is a gloss not a sense
+VA-SAN0238	yes	avoid; put aside		a-parihārya = unavoidable
+VA-SAN0244	yes	wonder		not 'miracle'
+VA-SAN0250	yes	one's own duty		'rights' not the sense here
+VA-SAN0251	yes	look at; consider		2:31 considering your own duty
+VA-SAN0252	yes	waver; tremble		2:31 you should not waver
+VA-SAN0253	yes	righteous; lawful		2:31, 2:33 a righteous war
+VA-SAN0255	yes	member of the warrior class		'red horse' not used
+VA-SAN0256	yes	chance		2:32 come by chance
+VA-SAN0257	yes	heaven		shorter, same sense
+VA-SAN0259	yes	open; uncover		2:32 an open door
+VA-SAN0260	yes	happy		shorter, same sense
+VA-SAN0261	yes	obtain; gain		2:32 who obtain such a war
+VA-SAN0262	yes	such		shorter, same sense
+VA-SAN0263	yes		1	def 1 is a usage note, not a meaning
+VA-SAN0264	yes	battle; war		not 'assembly of people'
+VA-SAN0265	yes	then; therefore		2:33, 2:36, 2:38
+VA-SAN0267	yes	sin; evil		2:33, 2:38 incur sin
+VA-SAN0269	yes	tell; relate		2:34 will tell of your dishonour
+VA-SAN0270	yes	esteem; honour		sambhāvita = one held in esteem
+VA-SAN0272	fix	exceed; surpass		'be worse than' is the context, not the sense
+VA-SAN0275	yes	withdraw; cease		2:35 withdrawn from battle
+VA-SAN0279	yes	lightness; low esteem		2:35 you will be held light
+VA-SAN0280	yes	not to be spoken		2:36 words not to be spoken
+VA-SAN0281	yes	hostile; enemy		2:36 your enemies
+VA-SAN0283	yes	ability; strength		2:36 your prowess
+VA-SAN0285	yes	indeed; now		2:36 kiṃ nu
+VA-SAN0288	yes	resolve; determination		2:37 kṛta-niścaya resolved
+VA-SAN0289	yes	gain		2:38 gain and loss
+VA-SAN0290	fix	loss		'non-gain' is not plain English
+VA-SAN0293	yes	join; engage; be disciplined		2:38 engage, 2:50 joined, 2:61 disciplined
+VA-SAN0295	yes	Sāṃkhya; reasoned understanding		2:39 in Sāṃkhya, not the later school only
+VA-SAN0296	yes	understanding; intelligence		main ch.2 sense
+VA-SAN0297	yes	yoga; discipline		not 'act of yoking'; 2:48, 2:50
+VA-SAN0299	yes	bond; bondage		2:39, 2:51
+VA-SAN0301	yes	effort; undertaking		2:40 no effort is lost
+VA-SAN0303	yes	adverse result; harm		2:40 no adverse result
+VA-SAN0307	yes	resolve; determination		2:41, 2:44
+VA-SAN0308	yes	having the nature of		suffix sense, shorter
+VA-SAN0311	yes	son; joy		kuru-nandana; not 'a frog'
+VA-SAN0312	yes	branch		2:41 many-branched
+VA-SAN0314	yes	irresolute		2:41 the irresolute
+VA-SAN0318	yes	wise; learned		2:42 the unwise, 2:60 wise man
+VA-SAN0319	yes	Veda; sacred knowledge		2:42, 2:45, 2:46 the Vedas
+VA-SAN0322	yes	self; soul; mind		2:43, 2:55, 2:64
+VA-SAN0323	yes	supreme; intent on		2:43, 2:59, 2:61
+VA-SAN0324	yes	fruit; result		fruit of action
+VA-SAN0326	yes	action; rite		2:43 special rites
+VA-SAN0327	yes	special kind; variety		2:43 kriyā-viśeṣa
+VA-SAN0328	yes	abounding in		2:43 full of rites
+VA-SAN0329	yes	lordship; power		2:43, 2:44
+VA-SAN0330	yes	going; goal		2:43 the goal of pleasure and power
+VA-SAN0331	yes	towards		2:43 prati
+VA-SAN0332	yes	be attached to; cling to		2:44 prasakta attached
+VA-SAN0334	yes	concentration; absorption		not 'putting together'
+VA-SAN0335	yes	establish; govern		2:44 vidhīyate, 2:64 vidheyātmā
+VA-SAN0336	fix	the three guṇas (qualities)		gloss right; def 4 is a repeat of def 3, not non-English, a note or garbled
+VA-SAN0337	yes	sense object; domain		2:45, 2:59, 2:62, 2:64
+VA-SAN0339	yes	free from the pairs of opposites		shorter, same sense
+VA-SAN0340	yes	goodness (sattva); reality		2:45 nitya-sattva-stha
+VA-SAN0341	yes	abiding in; established in		2:45, 2:48, 2:54
+VA-SAN0343	yes	self-possessed		2:45 ātmavān
+VA-SAN0344	yes	as much as		2:46 yāvān
+VA-SAN0345	yes	well (of water)		'name of a place' not used
+VA-SAN0347	yes	flood; overflow		2:46 sampluta-udaka flood
+VA-SAN0348	yes	water		ritual sense not used
+VA-SAN0349	yes	so much		2:46 tāvān
+VA-SAN0350	yes	brahmin; knower of Brahman		2:46
+VA-SAN0351	yes	right; authority		not 'topic; paragraph' (2:47)
+VA-SAN0354	yes	attachment		2:47, 2:48, 2:62
+VA-SAN0355	yes	inaction		2:47 attachment to inaction
+VA-SAN0357	yes	success		2:48 success and failure
+VA-SAN0358	yes	failure		2:48 success and failure
+VA-SAN0360	yes	low; inferior		2:49 far inferior
+VA-SAN0361	yes	refuge		2:49 seek refuge
+VA-SAN0364	yes	good deed		2:50
+VA-SAN0365	yes	evil deed		2:50
+VA-SAN0367	yes	born of; produced by		2:51 karma-ja
+VA-SAN0369	yes	set free; release		2:51 freed from the bond of birth
+VA-SAN0370	yes	state; place		2:51 the state free from ill
+VA-SAN0371	yes	free from ill; healthy		2:51 anāmaya
+VA-SAN0373	yes	delusion		2:52 moha
+VA-SAN0374	yes	thicket; tangle		'heap' not used; 2:52
+VA-SAN0377	yes	indifference; weariness		not 'despair' in 2:52
+VA-SAN0378	yes	what is heard; scripture		2:53 śruti-vipratipannā
+VA-SAN0379	yes	be perplexed; be distracted		2:53
+VA-SAN0380	yes	stand; be firm		sthita steady (2:54-56)
+VA-SAN0382	yes	description; speech		2:54 what is the description
+VA-SAN0383	yes	Keśava (Krishna)		epithet, other senses not used
+VA-SAN0384	yes	thought; understanding		sthita-dhī steady in thought
+VA-SAN0386	yes	what; how		2:54 how does he speak, sit
+VA-SAN0389	yes	mind		shorter, same sense
+VA-SAN0390	yes	be content; be satisfied		2:55 tuṣṭa
+VA-SAN0391	yes	undisturbed		shorter, same sense
+VA-SAN0392	yes	go away; depart		vigata = gone (2:56)
+VA-SAN0394	yes	go away; depart		vīta = free from (2:56)
+VA-SAN0395	yes	passion; attachment		not 'colouring or dyeing'
+VA-SAN0399	yes	unattached; without affection		2:57
+VA-SAN0400	yes	good; pleasant		2:57 good and bad
+VA-SAN0401	yes	bad; unpleasant		2:57 good and bad
+VA-SAN0402	yes	rejoice at; welcome		2:57
+VA-SAN0404	yes	be established; stand firm		2:57, 2:58, 2:61, 2:68 pratiṣṭhitā
+VA-SAN0405	yes	withdraw; draw in		2:58 withdraws the senses
+VA-SAN0409	yes	turn away; fall away		2:59 objects fall away
+VA-SAN0411	yes	taste; relish; longing		2:59 rasa-varjam, not sap
+VA-SAN0413	yes	turn back; cease		2:59 the taste ceases
+VA-SAN0415	yes	turbulent; tormenting		2:60
+VA-SAN0416	yes	carry away; take		2:60, 2:67
+VA-SAN0418	yes	restrain; control		2:61
+VA-SAN0419	yes	control; power		vaśe = under control (2:61)
+VA-SAN0420	yes	dwell on; think of		2:62
+VA-SAN0422	yes	arise; come about		2:62, 2:65
+VA-SAN0423	yes	arise from		2:62
+VA-SAN0424	yes	arise; be born		2:62
+VA-SAN0425	yes	delusion; bewilderment		2:63
+VA-SAN0426	yes	memory		2:63
+VA-SAN0427	yes	confusion; wandering		2:63 confusion of memory
+VA-SAN0428	yes	loss; failure		2:63 loss of memory
+VA-SAN0429	yes	perish; be lost		2:63
+VA-SAN0433	yes	controlled; subdued		2:64 ātma-vaśya
+VA-SAN0434	yes	serenity; clarity		2:64, 2:65
+VA-SAN0435	yes	attain; reach		2:64, 2:71
+VA-SAN0436	yes	end; loss		2:65 end of all sorrows
+VA-SAN0437	yes	be clear; be serene		prasanna (2:65)
+VA-SAN0439	yes	become firm; be steady		2:65
+VA-SAN0440	yes	undisciplined		not 'not yoked' (2:66)
+VA-SAN0441	yes	meditation; concentration		2:66 bhāvanā
+VA-SAN0442	yes	lacking concentration		2:66
+VA-SAN0449	yes	restrain; hold back		2:68 nigṛhīta
+VA-SAN0450	yes	night		'vision' not used
+VA-SAN0452	yes	self-controlled one		2:69 saṃyamī
+VA-SAN0454	yes	steadiness; firm basis		2:70 acala-pratiṣṭha
+VA-SAN0455	yes	sea; ocean		shorter, same sense
+VA-SAN0457	yes	as; just as		2:70
+VA-SAN0458	yes	so; likewise		2:70
+VA-SAN0459	yes	attain; obtain		2:70 attains peace
+VA-SAN0460	yes	desiring; desirous		not 'a lover' (2:70 kāma-kāmī)
+VA-SAN0462	yes	free from possessiveness		2:71 nirmama
+VA-SAN0464	yes	relating to Brahman; divine		2:72 brāhmī sthiti
+VA-SAN0465	yes	state; condition		2:72
+VA-SAN0467	yes	time		2:72 at the end time
+VA-SAN0468	yes	Brahman, the Absolute		'priest' is the masculine word
+VA-SAN0469	yes	extinction; release (nirvāṇa)		2:72 brahma-nirvāṇa
+VA-SAN0470	yes	attain; reach		2:72 attains nirvāṇa
+VA-SAN0013	add	speech; words		same as vacas: 2:1 spoke these words, not a formal statement
+VA-SAN0310	add	Kuru (people and their ancestor)		kuru-nandana 2:41; the kept gloss includes the unused sense ṛtvijas (priests)
+#DONE yes=195 no=1 fix=7 add=2

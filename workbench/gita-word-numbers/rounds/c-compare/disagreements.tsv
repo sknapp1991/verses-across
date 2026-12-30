@@ -1,0 +1,102 @@
+at	word	pass_a (DCS)	pass_b (Claude)	A lemmas not in B	B note
+3:0	क्लैव्यं	klaibya	klaivya	(step-0 difference: not counted)	
+5:5	भैक्ष्यमपीह	bhaikṣa|api|iha	bhaikṣya|api|iha	(step-0 difference: not counted)	
+6:2	कतरन्नो	katarat|mad	katara|asmad	katarat,mad	
+6:4	यद्वा	yat|vā	yad|vā	yat	
+6:8	नो	no	asmad	no	
+6:13	जिजीविषाम	jijīviṣ	jīv	(step-0 difference: not counted)	desiderative jijīviṣ
+7:1	पृच्छामि	pracch	prach	pracch	
+7:3	धर्मसम्मूढचेताः	dharma|sammuh|cetas	dharma|saṃmuh|cetas	sammuh	
+7:5	स्यान्निश्चितं	as|niścitam	as|niści	niścitam	
+8:2	प्रपश्यामि	prapaś	pradṛś	prapaś	
+8:5	भूमावसपत्नमृद्धं	bhūmi|asapatna|ṛdh	bhūmi|a|sapatna|ṛdh	asapatna	
+10:4	सेनयोरुभयोर्मध्ये	senā|ubhaya|madhya	senā|ubha|madhya	ubhaya	
+11:4	गतासूनगतासूंश्च	gatāsu|a|gatāsu|ca	gam|asu|a|gam|asu|ca	gatāsu,gatāsu	
+12:7	जनाधिपाः	janādhipa	jana|adhipa	janādhipa	
+12:13	वयमतः	mad|atas	asmad|atas	mad	
+12:14	परम्	param	para	param	
+14:3	आगमापायिनोऽनित्यास्तांस्तितिक्षस्व	āgama|apāyin|anitya|tad|titikṣ	āgama|apāyin|a|nitya|tad|tij	anitya,titikṣ	titikṣ is the desiderative of tij
+15:3	व्यथयन्त्येते	vyathay|etad	vyath|etad	vyathay	
+15:8	सोऽमृतत्वाय	tad|amṛta|tva	tad|amṛtatva	amṛta,tva	unsure: maybe a|mṛtatva
+16:0	नासतो	na|asat	na|a|as	asat	asat as participle of as
+16:3	नाभावो	na|abhāva	na|a|bhāva	abhāva	
+16:6	उभयोरपि	ubhaya|api	ubha|api	ubhaya	
+17:6	विनाशमव्ययस्यास्य	vināśa|avyaya|idam	vināśa|a|vyaya|idam	avyaya	
+17:8	कश्चित्कर्तुमर्हति	kaścit|kṛ|arh	ka|cit|kṛ|arh	kaścit	
+18:0	अन्तवन्त	antavat	antavant	antavat	
+18:6	तस्माद्युध्यस्व	tasmāt|yudh	tad|yudh	tasmāt	
+19:7	उभौ	ubh	ubha	ubh	
+20:4	कदाचिन्नायं	kadācid|na|idam	kadācit|na|idam	kadācid	
+20:10	अजो	aja	a|ja	aja	unsure: maybe aja unsplit
+21:0	वेदाऽविनाशिनं		vid|a|vināśin	(step-0 difference: not counted)	
+21:1	नित्यं		nitya	(step-0 difference: not counted)	
+21:2	य		yad	(step-0 difference: not counted)	
+21:3	एनमजमव्ययम्		enad|a|ja|a|vyaya	(step-0 difference: not counted)	
+21:8	कं	ka	kim	ka	
+21:9	घातयति	ghātay	han	ghātay	causative ghātay
+21:11	कम्	ka	kim	ka	
+22:1	जीर्णानि	jīrṇa	jṝ	jīrṇa	
+22:10	जीर्णान्यन्यानि	jīrṇa|anya	jṝ|anya	jīrṇa	
+23:8	क्लेदयन्त्यापो	kleday|ap	klid|ap	kleday	
+23:10	शोषयति	śoṣay	śuṣ	śoṣay	
+24:0	अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य	a|chid|idam|a|dāhay|idam|a|klid|a|śuṣ	a|chid|idam|a|dah|idam|a|klid|a|śuṣ	dāhay	
+24:5	स्थाणुरचलोऽयं	sthāṇu|acala|idam	sthāṇu|a|cala|idam	acala	
+25:0	अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते	avyakta|idam|a|cintay|idam|a|vikṛ|idam|vac	a|vyañj|idam|a|cint|idam|a|vikṛ|idam|vac	avyakta,cintay	
+25:1	तस्मादेवं	tasmāt|evam	tad|evam	tasmāt	
+27:7	तस्मादपरिहार्येऽर्थे	tasmāt|a|parihṛ|artha	tad|a|parihṛ|artha	tasmāt	
+28:0	अव्यक्तादीनि	avyakta|ādi	a|vyañj|ādi	avyakta	
+28:2	व्यक्तमध्यानि	vyakta|madhya	vyañj|madhya	vyakta	
+28:4	अव्यक्तनिधनान्येव	avyakta|nidhana|eva	a|vyañj|nidhana|eva	avyakta	
+28:6	का	ka	kim	ka	
+29:0	आश्चर्यवत्पश्यति	āścarya|vat|dṛś	āścaryavat|dṛś	āścarya,vat	
+29:1	कश्चिदेनमाश्चर्यवद्वदति	kaścit|enad|āścarya|vat|vad	ka|cit|enad|āścaryavat|vad	kaścit,āścarya,vat	
+29:4	आश्चर्यवच्चैनमन्यः	āścarya|vat|ca|enad|anya	āścaryavat|ca|enad|anya	āścarya,vat	
+29:10	कश्चित्	kaścit	ka|cit	kaścit	
+30:1	नित्यमवध्योऽयं	nityam|a|vadh|idam	nitya|a|vadh|idam	nityam	
+30:5	तस्मात्सर्वाणि	tasmāt|sarva	tad|sarva	tasmāt	
+31:0	स्वधर्ममपि	svadharma|api	sva|dharma|api	svadharma	
+33:7	स्वधर्मं	svadharma	sva|dharma	svadharma	
+34:0	अकीर्तिं	akīrti	a|kīrti	akīrti	
+34:4	तेऽव्ययाम्	tvad|avyaya	tvad|a|vyaya	avyaya	
+34:5	सम्भावितस्य	sambhāvay	saṃbhū	sambhāvay	causative participle sambhāvita
+34:6	चाकीर्तिर्मरणादतिरिच्यते	ca|akīrti|maraṇa|atiric	ca|a|kīrti|maraṇa|atiric	akīrti	
+36:0	अवाच्यवादांश्च	avācya|vāda|ca	a|vac|vāda|ca	avācya	
+36:2	तवाहिताः	tvad|ahita	tvad|a|dhā	ahita	unsure: ahita as a|hita (dhā)
+36:6	दुःखतरं	duḥkhatara	duḥkha	duḥkhatara	comparative duḥkhatara
+36:8	किम्	ka	kim	ka	
+37:8	तस्मादुत्तिष्ठ	tasmāt|utthā	tad|utthā	tasmāt	
+38:3	लाभालाभौ	lābha|alābha	lābha|a|lābha	alābha	
+38:4	जयाजयौ	jaya|ajaya	jaya|a|jaya	ajaya	
+40:4	स्वल्पमप्यस्य	su|alpa|api|idam	svalpa|api|idam	su,alpa	
+41:4	ह्यनन्ताश्च	hi|ananta|ca	hi|a|anta|ca	ananta	
+41:5	बुद्धयोऽव्यवसायिनाम्	buddhi|avyavasāyin	buddhi|a|vyavasāyin	avyavasāyin	
+42:1	पुष्पितां	puṣpita	puṣp	puṣpita	
+45:4	निर्द्वन्द्वो	nirdvaṃdva	nirdvandva	nirdvaṃdva	unsure: maybe nis|dvandva
+45:7	आत्मवान्	ātmavat	ātmavant	ātmavat	
+46:0	यावानर्थ	yāvat|artha	yāvant|artha	yāvat	
+46:3	सम्प्लुतोदके	samplu|udaka	saṃplu|udaka	samplu	
+46:4	तावान्सर्वेषु	tāvat|sarva	tāvant|sarva	tāvat	
+47:7	सङ्गोऽस्त्वकर्मणि	saṅga|as|akarman	saṅga|as|a|karman	akarman	
+48:6	सिद्ध्यसिद्ध्योः	siddhi|asiddhi	siddhi|a|siddhi	asiddhi	
+48:9	समत्वं	sama|tva	samatva	sama,tva	
+50:2	उभे	ubh	ubha	ubh	
+50:4	तस्माद्योगाय	tasmāt|yoga	tad|yoga	tasmāt	
+51:8	गच्छन्त्यनामयम्	gam|anāmaya	gam|a|āmaya	anāmaya	
+52:3	बुद्धिर्व्यतितरिष्यति	buddhi|vyatitṛ	buddhi|vyatitṝ	vyatitṛ	
+53:5	समाधावचला	samādhi|acala	samādhi|a|cala	acala	
+54:3	का	ka	kim	ka	
+54:8	किं	ka	kim	ka	
+56:0	दुःखेष्वनुद्विग्नमनाः	duḥkha|anudvigna|manas	duḥkha|a|udvij|manas	anudvigna	
+57:1	सर्वत्रानभिस्नेहस्तत्तत्प्राप्य	sarvatra|anabhisneha|tad|tad|prāp	sarvatra|a|abhisneha|tad|tad|prāp	anabhisneha	
+57:2	शुभाशुभम्	śubha|aśubha	śubha|a|śubha	aśubha	
+59:4	रसवर्जं	rasa|varjam	rasa|varja	varjam	
+62:0	ध्यायतो	dhyā	dhyai	dhyā	
+63:1	सम्मोहः	sammoha	saṃmoha	sammoha	
+63:2	सम्मोहात्स्मृतिविभ्रमः	sammoha|smṛti|vibhrama	saṃmoha|smṛti|vibhrama	sammoha	
+66:1	बुद्धिरयुक्तस्य	buddhi|ayukta	buddhi|a|yuj	ayukta	
+66:3	चायुक्तस्य	ca|ayukta	ca|a|yuj	ayukta	
+66:6	चाभावयतः	ca|abhāvayat	ca|a|bhū	abhāvayat	causative participle bhāvayat
+67:3	यन्मनोऽनु	yad|manas	yad|manas|anu		anu goes with vidhīyate (anuvidhā)
+67:4	विधीयते	anuvidhā	vidhā	anuvidhā	unsure: maybe anuvidhā with the anu of 67:3
+68:0	तस्माद्यस्य	tasmāt|yad	tad|yad	tasmāt	
+70:0	आपूर्यमाणमचलप्रतिष्ठं	āpṝ|acala|pratiṣṭhā	āpṛ|a|cala|pratiṣṭhā	āpṝ,acala	

@@ -340,7 +340,7 @@ const ctl = read("src/components/controls.tsx");
   eq(new URLSearchParams("?v=kjv,web&nums=1").get("v"), "kjv,web", "?v= still reads alongside nums");
   const rd = read("src/components/reader.tsx");
   const btn = rd.slice(rd.indexOf("function NumsButton"), rd.indexOf("function VersionLabel"));
-  ok(/\{bible && numsButtonFor\(c\.version\.id\) && <NumsButton \/>\}/.test(rd), "the header shows \"#\" only for tagged versions, in a Bible");
+  ok(/\{\(bible \|\| BETA_VERSIONS\.has\(c\.version\.id\)\) && numsButtonFor\(c\.version\.id\) && <NumsButton \/>\}/.test(rd), "the header shows \"#\" only for tagged versions, in a Bible or a beta-numbered original");
   ok(/role="columnheader"[\s\S]{0,1500}<NumsButton \/>/.test(rd), "the \"#\" sits in the column header");
   ok(/aria-pressed=\{on\}/.test(btn) && /aria-label=\{numsName\(t\)\}/.test(btn) && /title=\{tip\}/.test(btn), "\"#\": aria-pressed with one stable name, a hover tip that flips");
   eq(NUMS_NAME, "Original-word numbers", "one name everywhere");
@@ -429,7 +429,7 @@ const ctl = read("src/components/controls.tsx");
   ok(read("src/components/more-sheet.tsx").includes("<StrongsTextRow />"), "the switch in the phone's Aa sheet");
   const row = sn.slice(sn.indexOf("export function StrongsTextRow"));
   ok(!/uiMode|simple/.test(row.slice(0, row.indexOf("\n}\n"))), "the Aa switch shows in both modes");
-  ok(/ref\.work !== "bible"/.test(row) && /anyTagged\(versions\)/.test(row), "the Aa switch: Bibles only, with a note when none on screen has numbers");
+  ok(/!numsWork\(ref\.work\)/.test(row) && /anyTagged\(versions\)/.test(row), "the Aa switch: Bibles and beta-numbered originals only, with a note when none on screen has numbers");
   // the separate KJV+ row in the version picker is gone, and nothing points at it
   for (const f of ["src/components/controls.tsx", "src/components/top-bar.tsx", "src/components/more-sheet.tsx", "src/components/settings-panel.tsx", "src/components/reader.tsx"])
     ok(!/KjvPlusRow|KJV<sup/.test(read(f)), `${f}: no KJV+ row`);

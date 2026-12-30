@@ -1,0 +1,75 @@
+id	lemma_iast	lemma_devanagari	short_meaning	longer_meaning_dcs	places
+VA-SAN0001	saṃjaya	संजय	Sañjaya (the narrator)	conquest; victory; a kind of military array; name of a chief of the Yakṣas	1:0 सञ्जय ; 9:0 सञ्जय
+VA-SAN0003	tad	तद्	that; he, she, it	this	1:2 तं ; 6:14 तेऽवस्थिताः ; 7:7 तन्मे ; 10:0 तमुवाच ; 14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व ; 15:8 सोऽमृतत्वाय ; 17:2 तद्विद्धि ; 19:8 तौ ; 21:5 स ; 44:1 तयाऽपहृतचेतसाम् ; 57:1 सर्वत्रानभिस्नेहस्तत्तत्प्राप्य ; 57:6 तस्य ; 58:5 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 61:0 तानि ; 61:9 तस्य ; 62:2 सङ्गस्तेषूपजायते ; 67:5 तदस्य ; 68:4 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 69:3 तस्यां ; 69:9 सा ; 70:8 स ; 71:6 स
+VA-SAN0009	ākula	आकुल	troubled; agitated	confounded; confused; agitated; flurried	1:4 कृपयाऽऽविष्टमश्रुपूर्णाकुलेक्षणम्
+VA-SAN0013	vākya	वाक्य	speech; words	speech; saying; assertion; statement	1:6 वाक्यमुवाच
+VA-SAN0014	madhusūdana	मधुसूदन	slayer of Madhu (Krishna)	a bee; name of Viṣṇu-Kṛṣṇa; name of various scholars	1:7 मधुसूदनः ; 4:7 मधुसूदन
+VA-SAN0015	śrī	श्री	holy (honorific prefix)	light; lustre; radiance; splendour	2:0 श्रीभगवानुवाच ; 11:0 श्रीभगवानुवाच ; 55:0 श्रीभगवानुवाच
+VA-SAN0016	bhagavant	भगवन्त्	blessed one; lord	name of Kṛṣṇa; name of Śiva; name of a Buddha or a Bodhisattva or a Jina; name of Viṣṇu	2:0 श्रीभगवानुवाच ; 11:0 श्रीभगवानुवाच ; 55:0 श्रीभगवानुवाच
+VA-SAN0017	kutas	कुतस्	whence; how	from whom?; from where? whence?; whereto? in which direction?; where?	2:1 कुतस्त्वा ; 66:8 कुतः
+VA-SAN0020	viṣama	विषम	crisis; difficult time	unevenness; uneven or rough ground or place; bad road; oddness (of numbers)	2:3 विषमे
+VA-SAN0023	ārya	आर्य	noble; honourable	a respectable or honourable or faithful man; an inhabitant of Āryāvarta; one who is faithful to the religion of his country; name of the race which immigrated from Central Asia into Āryāvarta	2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन
+VA-SAN0024	juṣ	जुष्	be devoted to; practise	to be pleased or satisfied or favourable; to like; to be fond of delight in (acc. or gen.); to enjoy to like	2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन
+VA-SAN0032	sma	स्म	indeed (emphatic particle)	ever; always; indeed; certainly	3:2 स्म
+VA-SAN0034	pārtha	पार्थ	son of Pṛthā (Arjuna)	patr. of Tānva; metron. of Yudhiṣṭhira; name of a king of Kaśmīra (son of Paṅgu) and of another man; the tree Terminalia Arjuna	3:4 पार्थ ; 21:7 पार्थ ; 32:5 पार्थ ; 39:9 पार्थ ; 42:5 पार्थ ; 55:3 कामान्सर्वान्पार्थ ; 72:3 पार्थ
+VA-SAN0042	utthā	उत्था	stand up; rise	to stand up; to spring up; to rise; to raise one's self	3:8 त्यक्त्वोत्तिष्ट ; 37:8 तस्मादुत्तिष्ठ
+VA-SAN0056	guru	गुरु	venerable elder; teacher	any venerable or respectable person; a spiritual parent or preceptor (from whom a youth receives the initiatory Mantra or prayer); the chief of (gen. or in comp.); the planet Jupiter	5:0 गुरूनहत्वा ; 5:8 गुरूनिहैव
+VA-SAN0058	hi	हि	for; indeed	for; because; on account of	5:1 हि ; 8:1 हि ; 15:1 हि ; 27:1 हि ; 31:4 धर्म्याद्धि ; 41:4 ह्यनन्ताश्च ; 49:1 ह्यवरं ; 51:2 हि ; 60:1 ह्यपि ; 61:7 हि ; 65:4 ह्याशु ; 67:1 हि
+VA-SAN0064	api	अपि	even; also	also; moreover; besides; assuredly	5:5 भैक्ष्यमपीह ; 8:7 सुराणामपि ; 16:6 उभयोरपि ; 26:7 तथापि ; 29:6 श्रुत्वाऽप्येनं ; 31:0 स्वधर्ममपि ; 34:1 चापि ; 40:4 स्वल्पमप्यस्य ; 59:5 रसोऽप्यस्य ; 60:1 ह्यपि ; 72:7 स्थित्वाऽस्यामन्तकालेऽपि
+VA-SAN0066	loka	लोक	world	free or open space; room; place; scope	5:6 लोके
+VA-SAN0067	artha	अर्थ	wealth; purpose; object	aim; purpose; cause; motive	5:7 हत्वाऽर्थकामांस्तु ; 27:7 तस्मादपरिहार्येऽर्थे ; 46:0 यावानर्थ ; 58:5 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 68:4 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य
+VA-SAN0068	kāma	काम	desire	wish; desire; longing; desire for	5:7 हत्वाऽर्थकामांस्तु ; 43:0 कामात्मानः ; 55:3 कामान्सर्वान्पार्थ ; 62:4 कामः ; 62:5 कामात्क्रोधोऽभिजायते ; 70:4 तद्वत्कामा ; 70:11 कामकामी ; 71:1 कामान्यः
+VA-SAN0076	asmad	अस्मद्	we, us (the first-person plural pronoun)		6:2 कतरन्नो ; 6:8 नो ; 12:13 वयमतः
+VA-SAN0077	garīyas	गरीयस्	better; weightier	heavier; extremely heavy; greater than (abl.); more precious or valuable	6:3 गरीयो
+VA-SAN0078	yat	यत्	whether (in yad vā)	as often; how many or often; as many as (= Lat. quot); because	6:4 यद्वा
+VA-SAN0086	dhārtarāṣṭra	धार्तराष्ट्र	sons of Dhṛtarāṣṭra	a son of Dhṛtarāṣṭra; a Kuru; patr. of Duryodhana; a kind of snake	6:16 धार्तराष्ट्राः
+VA-SAN0087	kārpaṇya	कार्पण्य	faintheartedness; pitiful weakness	lowness; miserable state; depression	7:0 कार्पण्यदोषोपहतस्वभावः
+VA-SAN0088	doṣa	दोष	fault; flaw	fault; vice; deficiency; want	7:0 कार्पण्यदोषोपहतस्वभावः
+VA-SAN0092	dharma	धर्म	duty; right way	that which is established or firm; steadfast decree; statute; ordinance	7:3 धर्मसम्मूढचेताः ; 40:5 धर्मस्य
+VA-SAN0098	śiṣya	शिष्य	pupil; disciple	a pupil; scholar; passion; anger	7:8 शिष्यस्तेऽहं
+VA-SAN0100	prapad	प्रपद्	take refuge in; resort to	to fall or drop down from (abl.); to throw one's self down (at a person's feet); to go forwards; to resort to	7:12 प्रपन्नम्
+VA-SAN0107	bhūmi	भूमि	earth; land	earth; territory; country; position	8:5 भूमावसपत्नमृद्धं
+VA-SAN0109	ṛdh	ऋध्	prosper	to grow; to increase; to prosper; to succeed	8:5 भूमावसपत्नमृद्धं
+VA-SAN0111	sura	सुर	god	a god; divinity; the image of a god; an idol	8:7 सुराणामपि
+VA-SAN0114	hṛṣīkeśa	हृषीकेश	lord of the senses (Krishna)	name of the tenth month; name of a Tīrtha; name of a poet; lord of the senses (said of Manas)	9:3 हृषीकेशं ; 10:1 हृषीकेशः
+VA-SAN0115	guḍākeśa	गुडाकेश	thick-haired one (Arjuna)	the hero Arjuna; Śiva	9:4 गुडाकेशः
+VA-SAN0118	govinda	गोविन्द	Govinda (Krishna)	Kṛṣṇa (or Viṣnu); name of the 4th month; a chief herdsman; name of a prince	9:9 गोविन्दमुक्त्वा
+VA-SAN0121	ha	ह	indeed	indeed; a kind of bīja; thus	9:12 ह
+VA-SAN0124	bhārata	भारत	descendant of Bharata	actor; fire; a descendant of Bharata; name of the author of RV, V. 27	10:3 भारत ; 14:4 भारत ; 18:7 भारत ; 28:3 भारत ; 30:4 भारत
+VA-SAN0128	vacas	वचस्	word; speech	speech; voice; word; singing	10:6 वचः
+VA-SAN0135	paṇḍita	पण्डित	wise man; learned	a scholar; a learned man; teacher; philosopher	11:6 पण्डिताः
+VA-SAN0139	atas	अतस्	from this; hence	from this; than this; hence; henceforth	12:13 वयमतः
+VA-SAN0141	dehin	देहिन्	embodied one; soul	a living creature; man; the spirit; soul (enveloped in the body)	13:0 देहिनोऽस्मिन्यथा ; 22:13 देही ; 30:0 देही ; 59:3 देहिनः
+VA-SAN0147	antara	अन्तर	other; another	being in the interior; interior; near; proximate	13:6 देहान्तरप्राप्तिर्धीरस्तत्र
+VA-SAN0148	prāpti	प्राप्ति	attaining; obtaining	advent; occurrence; reach; range	13:6 देहान्तरप्राप्तिर्धीरस्तत्र
+VA-SAN0149	dhīra	धीर	steadfast; wise	steady; firm; resolute; courageous	13:6 देहान्तरप्राप्तिर्धीरस्तत्र ; 15:7 धीरं
+VA-SAN0151	muh	मुह्	be deluded; be bewildered	to become stupefied or unconscious; to be bewildered or perplexed; to err; to be mistaken	13:8 मुह्यति
+VA-SAN0152	mātrā	मात्रा	matter; sense element	measure (of any kind); quantity; duration; number	14:0 मात्रास्पर्शास्तु
+VA-SAN0154	kaunteya	कौन्तेय	son of Kuntī (Arjuna)	metron. from Kuntī; name of Yudhiṣṭhira; Bhīmasena; Arjuna	14:1 कौन्तेय ; 37:9 कौन्तेय ; 60:2 कौन्तेय
+VA-SAN0155	śīta	शीत	cold	cold; coldness; cold weather; cold water	14:2 शीतोष्णसुखदुःखदाः
+VA-SAN0156	uṣṇa	उष्ण	heat	heat; warmth; the hot season; any hot object	14:2 शीतोष्णसुखदुःखदाः
+VA-SAN0163	titikṣ	तितिक्ष्	endure; bear	to bear; to want to leave	14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व
+VA-SAN0166	ṛṣabha	ऋषभ	bull; best of	a bull (as impregnating the flock); any male animal in general; the best or most excellent of any kind or race; the second of the seven notes of the Hindū gamut	15:5 पुरुषर्षभ
+VA-SAN0172	vid	विद्	be found; exist	to find; to discover; to meet or fall in with; to obtain	16:1 विद्यते ; 16:4 विद्यते ; 31:7 विद्यते ; 40:3 विद्यते
+VA-SAN0178	darśin	दर्शिन्	seeing; seer	ifc. seeing; looking at; observing; examining	16:7 दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः
+VA-SAN0179	vināśin	विनाशिन्	perishing; perishable	perishing; undergoing transformation; (mostly ifc.) destructive; destroying	17:0 अविनाशि
+VA-SAN0180	tan	तन्	spread; pervade	to extend; to spread; to be diffused (as light) over; to shine	17:5 ततम्
+VA-SAN0184	kṛ	कृ	do; make	to make like or similar; to consider equivalent; to reduce anything to; to cause to become	17:8 कश्चित्कर्तुमर्हति ; 33:5 करिष्यसि ; 37:11 कृतनिश्चयः ; 38:2 कृत्वा ; 48:1 कुरु
+VA-SAN0188	śarīrin	शरीरिन्	embodied one	an embodied being; creature; a man; the soul	18:4 शरीरिणः
+VA-SAN0192	enad	एनद्	him; her; it	this; (anaphoric pronoun in Vedic)	19:1 एनं ; 19:4 यश्चैनं ; 21:3 एनमजमव्ययम् ; 23:0 नैनं ; 23:3 नैनं ; 23:7 चैनं ; 25:2 विदित्वैनं ; 26:1 चैनं ; 26:10 नैनं ; 29:1 कश्चिदेनमाश्चर्यवद्वदति ; 29:4 आश्चर्यवच्चैनमन्यः ; 29:6 श्रुत्वाऽप्येनं ; 72:4 नैनां
+VA-SAN0194	man	मन्	think; regard	to think; to believe; to imagine; to suppose	19:5 मन्यते ; 26:5 मन्यसे ; 35:1 मंस्यन्ते ; 35:7 बहुमतो
+VA-SAN0209	jṝ	जॄ	to grow old, decay, wear out		22:1 जीर्णानि ; 22:10 जीर्णान्यन्यानि
+VA-SAN0210	vihā	विहा	cast off; leave	to leave behind; to relinquish; to quit; to abandon	22:3 विहाय ; 22:9 विहाय ; 71:0 विहाय
+VA-SAN0216	saṃyā	संया	pass into; go to	to go or proceed together; to go; to wander; to travel	22:11 संयाति
+VA-SAN0230	avyakta	अव्यक्त	unmanifest	undeveloped; not manifest; unapparent; indistinct	25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते ; 28:0 अव्यक्तादीनि ; 28:4 अव्यक्तनिधनान्येव
+VA-SAN0233	atha	अथ	but; now	an auspicious and inceptive particle (not easily expressed in English); now; then; moreover	26:0 अथ ; 33:0 अथ
+VA-SAN0237	janman	जन्मन्	birth	birth; origin; existence; life	27:4 जन्म ; 43:2 जन्मकर्मफलप्रदाम् ; 51:6 जन्मबन्धविनिर्मुक्ताः
+VA-SAN0238	parihṛ	परिहृ	avoid; put aside	to take round; to wrap round; to put aside; to leave	27:7 तस्मादपरिहार्येऽर्थे
+VA-SAN0241	vyañj	व्यञ्ज्	manifest; display	to decorate; to anoint thoroughly; to adorn; to display	28:2 व्यक्तमध्यानि
+VA-SAN0244	āścarya	आश्चर्य	wonder	strange appearance; a wonder; miracle; marvel	29:0 आश्चर्यवत्पश्यति ; 29:1 कश्चिदेनमाश्चर्यवद्वदति ; 29:4 आश्चर्यवच्चैनमन्यः
+VA-SAN0250	svadharma	स्वधर्म	one's own duty	one's own rights; one's own duty; peculiar property; peculiarity	31:0 स्वधर्ममपि ; 33:7 स्वधर्मं
+VA-SAN0251	avekṣ	अवेक्ष्	look at; consider	to look towards; to look at; to behold; to perceive	31:1 चावेक्ष्य
+VA-SAN0252	vikamp	विकम्प्	waver; tremble	to tremble greatly; to quiver; to move about; to become changed or deformed	31:3 विकम्पितुमर्हसि
+VA-SAN0253	dharmya	धर्म्य	righteous; lawful	legal; legitimate; usual; customary	31:4 धर्म्याद्धि ; 33:2 धर्म्यं
+VA-SAN0255	kṣatriya	क्षत्रिय	member of the warrior class	a member of the military or reigning order; a red horse; name of a people	31:5 युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य ; 32:4 क्षत्रियाः
+VA-SAN0256	yadṛcchā	यदृच्छा	chance	self-will; spontaneity; accident; chance	32:0 यदृच्छया

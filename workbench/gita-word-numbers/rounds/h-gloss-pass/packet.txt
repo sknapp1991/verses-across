@@ -1,0 +1,3554 @@
+## VA-SAN0001  saṃjaya  संजय  (src DCS)
+gloss: Saṃjaya
+def 1: conquest
+def 2: victory
+def 3: a kind of military array
+def 4: name of a chief of the Yakṣas
+places: 1:0 सञ्जय ; 9:0 सञ्जय
+
+## VA-SAN0002  vac  वच्  (src DCS)
+gloss: say; call
+def 1: to speak
+def 2: to say
+def 3: to tell
+def 4: to declare
+places: 1:1 उवाच ; 1:6 वाक्यमुवाच ; 2:0 श्रीभगवानुवाच ; 4:1 उवाच ; 9:1 उवाच ; 9:2 एवमुक्त्वा ; 9:9 गोविन्दमुक्त्वा ; 10:0 तमुवाच ; 11:0 श्रीभगवानुवाच ; 18:3 नित्यस्योक्ताः ; 25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते ; 48:11 उच्यते ; 54:1 उवाच ; 55:0 श्रीभगवानुवाच ; 55:7 स्थितप्रज्ञस्तदोच्यते ; 56:4 स्थितधीर्मुनिरुच्यते
+
+## VA-SAN0003  tad  तद्  (src DCS)
+gloss: he,she,it (pers. pron.); this
+def 1: this
+places: 1:2 तं ; 6:14 तेऽवस्थिताः ; 7:7 तन्मे ; 10:0 तमुवाच ; 14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व ; 15:8 सोऽमृतत्वाय ; 17:2 तद्विद्धि ; 19:8 तौ ; 21:5 स ; 44:1 तयाऽपहृतचेतसाम् ; 57:1 सर्वत्रानभिस्नेहस्तत्तत्प्राप्य ; 57:6 तस्य ; 58:5 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 61:0 तानि ; 61:9 तस्य ; 62:2 सङ्गस्तेषूपजायते ; 67:5 तदस्य ; 68:4 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 69:3 तस्यां ; 69:9 सा ; 70:8 स ; 71:6 स
+
+## VA-SAN0004  tathā  तथा  (src DCS)
+gloss: so; thus
+def 1: in that manner
+def 2: so
+def 3: thus
+def 4: yes
+places: 1:3 तथा ; 13:5 तथा ; 22:7 तथा ; 26:7 तथापि ; 29:2 तथैव
+
+## VA-SAN0005  kṛpā  कृपा  (src DCS)
+gloss: compassion
+def 1: pity
+def 2: tenderness
+def 3: name of a river
+places: 1:4 कृपयाऽऽविष्टमश्रुपूर्णाकुलेक्षणम्
+
+## VA-SAN0006  āviś  आविश्  (src DCS)
+gloss: overwhelm
+def 1: to go or drive in or towards
+def 2: to approach
+def 3: to enter
+def 4: to take possession of
+places: 1:4 कृपयाऽऽविष्टमश्रुपूर्णाकुलेक्षणम्
+
+## VA-SAN0007  aśru  अश्रु  (src DCS)
+gloss: tear
+def 1: a tear
+places: 1:4 कृपयाऽऽविष्टमश्रुपूर्णाकुलेक्षणम्
+
+## VA-SAN0008  pṛ  पृ  (src DCS)
+gloss: fill
+def 1: to fill with air
+def 2: to blow into (acc.)
+def 3: to sate
+def 4: to cherish
+places: 1:4 कृपयाऽऽविष्टमश्रुपूर्णाकुलेक्षणम्
+
+## VA-SAN0009  ākula  आकुल  (src DCS)
+gloss: perplexed
+def 1: confounded
+def 2: confused
+def 3: agitated
+def 4: flurried
+places: 1:4 कृपयाऽऽविष्टमश्रुपूर्णाकुलेक्षणम्
+
+## VA-SAN0010  īkṣaṇa  ईक्षण  (src DCS)
+gloss: eye
+def 1: a look
+def 2: view
+def 3: aspect sight
+def 4: regarding
+places: 1:4 कृपयाऽऽविष्टमश्रुपूर्णाकुलेक्षणम्
+
+## VA-SAN0011  viṣad  विषद्  (src DCS)
+gloss: despair
+def 1: to be exhausted or dejected
+def 2: to despond
+def 3: to despair
+def 4: to sink down
+places: 1:5 विषीदन्तमिदं ; 10:5 विषीदन्तमिदं
+
+## VA-SAN0012  idam  इदम्  (src DCS)
+gloss: this
+def 1: this
+def 2: (near deictic pronoun in Vedic)
+places: 1:5 विषीदन्तमिदं ; 2:2 कश्मलमिदं ; 10:5 विषीदन्तमिदं ; 12:6 नेमे ; 13:0 देहिनोऽस्मिन्यथा ; 16:7 दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः ; 17:4 सर्वमिदं ; 17:6 विनाशमव्ययस्यास्य ; 18:1 इमे ; 19:11 नायं ; 20:4 कदाचिन्नायं ; 20:12 शाश्वतोऽयं ; 24:0 अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य ; 24:5 स्थाणुरचलोऽयं ; 25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते ; 30:1 नित्यमवध्योऽयं ; 33:1 चेत्त्वमिमं ; 39:4 त्विमां ; 40:4 स्वल्पमप्यस्य ; 42:0 यामिमां ; 58:2 चायं ; 59:5 रसोऽप्यस्य ; 65:2 हानिरस्योपजायते ; 67:5 तदस्य ; 72:7 स्थित्वाऽस्यामन्तकालेऽपि
+
+## VA-SAN0013  vākya  वाक्य  (src DCS)
+gloss: statement
+def 1: speech
+def 2: saying
+def 3: assertion
+def 4: statement
+places: 1:6 वाक्यमुवाच
+
+## VA-SAN0014  madhusūdana  मधुसूदन  (src DCS)
+gloss: Krishna
+def 1: a bee
+def 2: name of Viṣṇu-Kṛṣṇa
+def 3: name of various scholars
+places: 1:7 मधुसूदनः ; 4:7 मधुसूदन
+
+## VA-SAN0015  śrī  श्री  (src DCSVA)
+gloss: glory; splendour (honorific)
+def 1: light
+def 2: lustre
+def 3: radiance
+def 4: splendour
+places: 2:0 श्रीभगवानुवाच ; 11:0 श्रीभगवानुवाच ; 55:0 श्रीभगवानुवाच
+
+## VA-SAN0016  bhagavant  भगवन्त्  (src DCS)
+gloss: Krishna
+def 1: name of Kṛṣṇa
+def 2: name of Śiva
+def 3: name of a Buddha or a Bodhisattva or a Jina
+def 4: name of Viṣṇu
+places: 2:0 श्रीभगवानुवाच ; 11:0 श्रीभगवानुवाच ; 55:0 श्रीभगवानुवाच
+
+## VA-SAN0017  kutas  कुतस्  (src DCS)
+gloss: why
+def 1: from whom?
+def 2: from where? whence?
+def 3: whereto? in which direction?
+def 4: where?
+places: 2:1 कुतस्त्वा ; 66:8 कुतः
+
+## VA-SAN0018  tvad  त्वद्  (src DCS)
+gloss: you
+def 1: you
+places: 2:1 कुतस्त्वा ; 3:5 नैतत्त्वय्युपपद्यते ; 7:2 त्वां ; 7:8 शिष्यस्तेऽहं ; 7:11 त्वां ; 11:1 अशोच्यानन्वशोचस्त्वं ; 12:5 त्वं ; 26:8 त्वं ; 27:9 त्वं ; 30:8 त्वं ; 33:1 चेत्त्वमिमं ; 34:4 तेऽव्ययाम् ; 35:2 त्वां ; 35:6 त्वं ; 36:2 तवाहिताः ; 36:3 निन्दन्तस्तव ; 39:1 तेऽभिहिता ; 47:0 कर्मण्येवाधिकारस्ते ; 47:6 ते ; 52:1 ते ; 53:1 ते
+
+## VA-SAN0019  kaśmala  कश्मल  (src DCS)
+gloss: faintheartedness
+def 1: consternation
+def 2: stupefaction
+def 3: faintheartedness
+def 4: pusillanimity
+places: 2:2 कश्मलमिदं
+
+## VA-SAN0020  viṣama  विषम  (src DCS)
+gloss: trouble
+def 1: unevenness
+def 2: uneven or rough ground or place
+def 3: bad road
+def 4: oddness (of numbers)
+places: 2:3 विषमे
+
+## VA-SAN0021  samupasthā  समुपस्था  (src DCS)
+gloss: happen
+def 1: to stand near (at any one's service)
+def 2: to lean on (acc.)
+def 3: to go to
+def 4: to approach (acc.)
+places: 2:4 समुपस्थितम्
+
+## VA-SAN0022  an  अन्  (src DCS)
+gloss: not
+def 1: [negation before vowels]
+places: 2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन
+
+## VA-SAN0023  ārya  आर्य  (src DCS)
+gloss: Ārya
+def 1: a respectable or honourable or faithful man
+def 2: an inhabitant of Āryāvarta
+def 3: one who is faithful to the religion of his country
+def 4: name of the race which immigrated from Central Asia into Āryāvarta
+places: 2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन
+
+## VA-SAN0024  juṣ  जुष्  (src DCS)
+gloss: befit
+def 1: to be pleased or satisfied or favourable
+def 2: to like
+def 3: to be fond of delight in (acc. or gen.)
+def 4: to enjoy to like
+places: 2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन
+
+## VA-SAN0025  a  अ  (src DCS)
+gloss: not
+def 1: (ibc., negating particle)
+def 2: bad
+places: 2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन ; 5:0 गुरूनहत्वा ; 11:1 अशोच्यानन्वशोचस्त्वं ; 11:4 गतासूनगतासूंश्च ; 17:0 अविनाशि ; 18:5 अनाशिनोऽप्रमेयस्य ; 24:0 अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य ; 25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते ; 27:7 तस्मादपरिहार्येऽर्थे ; 30:1 नित्यमवध्योऽयं ; 42:3 प्रवदन्त्यविपश्चितः ; 66:7 शान्तिरशान्तस्य
+
+## VA-SAN0026  svargya  स्वर्ग्य  (src DCS)
+gloss: leading to heaven
+def 1: occupying or dwelling in heaven
+def 2: leading to heaven
+places: 2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन
+
+## VA-SAN0027  kīrti  कीर्ति  (src DCS)
+gloss: fame
+def 1: mention
+def 2: making mention of
+def 3: speech
+def 4: report
+places: 2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन ; 33:8 कीर्तिं
+
+## VA-SAN0028  kara  कर  (src DCS)
+gloss: causing
+def 1: producing
+def 2: causing
+def 3: making
+def 4: helping
+places: 2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन
+
+## VA-SAN0029  arjuna  अर्जुन  (src DCS)
+gloss: Arjuna
+def 1: a peacock
+def 2: cutaneous disease
+def 3: Terminalia arjuna Bedd.
+def 4: name of a man
+places: 2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन ; 4:0 अर्जुन ; 45:3 भवार्जुन ; 54:0 अर्जुन
+
+## VA-SAN0030  klaibya  क्लैब्य  (src DCS)
+gloss: cowardice
+def 1: impotence
+def 2: unmanliness
+def 3: weakness
+def 4: timidity
+places: 3:0 क्लैव्यं
+
+## VA-SAN0031  mā  मा  (src DCS)
+gloss: not
+def 1: not
+places: 3:1 मा ; 47:1 मा ; 47:4 मा ; 47:5 कर्मफलहेतुर्भूर्मा
+
+## VA-SAN0032  sma  स्म  (src DCS)
+gloss: ever; always
+def 1: ever
+def 2: always
+def 3: indeed
+def 4: certainly
+places: 3:2 स्म
+
+## VA-SAN0033  gam  गम्  (src DCS)
+gloss: enter (a state); go
+def 1: to go
+def 2: to move
+def 3: to approach
+def 4: to understand
+places: 3:3 गमः ; 24:4 सर्वगतः ; 51:8 गच्छन्त्यनामयम् ; 52:5 गन्तासि ; 55:4 मनोगतान्
+
+## VA-SAN0034  pārtha  पार्थ  (src DCS)
+gloss: Arjuna
+def 1: patr. of Tānva
+def 2: metron. of Yudhiṣṭhira
+def 3: name of a king of Kaśmīra (son of Paṅgu) and of another man
+def 4: the tree Terminalia Arjuna
+places: 3:4 पार्थ ; 21:7 पार्थ ; 32:5 पार्थ ; 39:9 पार्थ ; 42:5 पार्थ ; 55:3 कामान्सर्वान्पार्थ ; 72:3 पार्थ
+
+## VA-SAN0035  na  न  (src DCS)
+gloss: not
+def 1: not
+def 2: no
+def 3: nor
+def 4: neither
+places: 3:5 नैतत्त्वय्युपपद्यते ; 6:0 न ; 6:12 न ; 8:0 न ; 9:6 न ; 11:5 नानुशोचन्ति ; 12:0 न ; 12:3 नासं ; 12:4 न ; 12:6 नेमे ; 12:8 न ; 12:10 न ; 13:7 न ; 15:2 न ; 16:0 नासतो ; 16:3 नाभावो ; 17:7 न ; 19:9 न ; 19:11 नायं ; 19:13 न ; 20:0 न ; 20:4 कदाचिन्नायं ; 20:8 न ; 20:14 न ; 23:0 नैनं ; 23:3 नैनं ; 23:6 न ; 23:9 न ; 25:3 नानुशोचितुमर्हसि ; 26:10 नैनं ; 27:8 न ; 29:8 न ; 30:7 न ; 31:2 न ; 31:6 न ; 33:4 न ; 38:8 नैवं ; 40:0 नेहाभिक्रमनाशोऽस्ति ; 40:2 न ; 42:6 नान्यदस्तीति ; 44:5 न ; 57:3 नाभिनन्दति ; 57:4 न ; 66:0 नास्ति ; 66:2 न ; 66:5 न ; 70:10 न ; 72:4 नैनां
+
+## VA-SAN0036  etad  एतद्  (src DCS)
+gloss: this; he,she,it (pers. pron.)
+def 1: this
+places: 3:5 नैतत्त्वय्युपपद्यते ; 6:1 चैतद्विद्मः ; 15:3 व्यथयन्त्येते ; 39:0 एषा ; 72:0 एषा
+
+## VA-SAN0037  upapad  उपपद्  (src DCS)
+gloss: suit; befit
+def 1: to go towards or against
+def 2: to attack
+def 3: to approach
+def 4: to come to
+places: 3:5 नैतत्त्वय्युपपद्यते ; 32:1 चोपपन्नं
+
+## VA-SAN0038  kṣudra  क्षुद्र  (src DCS)
+gloss: despicable
+def 1: minute
+def 2: diminutive
+def 3: tiny
+def 4: very small
+places: 3:6 क्षुद्रं
+
+## VA-SAN0039  hṛdaya  हृदय  (src DCS)
+gloss: heart
+def 1: the heart (or region of the heart as the seat of feelings and sensations)
+def 2: soul
+def 3: mind (as the seat of mental operations)
+def 4: the heart or interior of the body
+places: 3:7 हृदयदौर्बल्यं
+
+## VA-SAN0040  daurbalya  दौर्बल्य  (src DCS)
+gloss: weakness
+def 1: weakness
+def 2: impotence
+places: 3:7 हृदयदौर्बल्यं
+
+## VA-SAN0041  tyaj  त्यज्  (src DCS)
+gloss: abandon
+def 1: to leave
+def 2: to abandon
+def 3: to quit
+def 4: to leave a place
+places: 3:8 त्यक्त्वोत्तिष्ट ; 48:4 त्यक्त्वा ; 51:4 त्यक्त्वा
+
+## VA-SAN0042  utthā  उत्था  (src DCSVA)
+gloss: stand up; rise
+def 1: to stand up
+def 2: to spring up
+def 3: to rise
+def 4: to raise one's self
+places: 3:8 त्यक्त्वोत्तिष्ट ; 37:8 तस्मादुत्तिष्ठ
+
+## VA-SAN0043  paraṃtapa  परंतप  (src DCS)
+gloss: destroying foes (said of heroes)
+def 1: destroying foes (said of heroes)
+places: 3:9 परन्तप ; 9:5 परन्तपः
+
+## VA-SAN0044  katham  कथम्  (src DCS)
+gloss: how
+def 1: how?
+places: 4:2 कथं ; 21:4 कथं
+
+## VA-SAN0045  bhīṣma  भीष्म  (src DCS)
+gloss: Bhīṣma
+def 1: = bhīṣaṇa
+def 2: death
+def 3: name of Śiva
+def 4: a Rākṣasa
+places: 4:3 भीष्ममहं
+
+## VA-SAN0046  mad  मद्  (src DCS)
+gloss: I
+def 1: I
+def 2: we
+places: 4:3 भीष्ममहं ; 7:7 तन्मे ; 7:8 शिष्यस्तेऽहं ; 7:10 मां ; 8:3 ममापनुद्याद्यच्छोकमुच्छोषणमिन्द्रियाणाम् ; 12:1 त्वेवाहं ; 61:5 मत्परः
+
+## VA-SAN0047  saṃkhya  संख्य  (src DCS)
+gloss: battle
+def 1: conflict
+def 2: battle
+def 3: war
+places: 4:4 सङ्ख्ये
+
+## VA-SAN0048  droṇa  द्रोण  (src DCS)
+gloss: Droṇa
+def 1: a lake or large piece of water of 400 poles length
+def 2: a kind of cloud from which the rain streams forth as from a bucket
+def 3: a raven or crow
+def 4: a scorpion
+places: 4:5 द्रोणं
+
+## VA-SAN0049  ca  च  (src DCS)
+gloss: and
+def 1: and
+def 2: both
+def 3: also
+def 4: moreover
+places: 4:6 च ; 6:1 चैतद्विद्मः ; 8:8 चाधिपत्यम् ; 11:2 प्रज्ञावादांश्च ; 11:4 गतासूनगतासूंश्च ; 12:9 चैव ; 19:4 यश्चैनं ; 23:7 चैनं ; 24:2 च ; 26:1 चैनं ; 27:6 च ; 29:3 चान्यः ; 29:4 आश्चर्यवच्चैनमन्यः ; 29:9 चैव ; 31:1 चावेक्ष्य ; 32:1 चोपपन्नं ; 33:9 च ; 34:1 चापि ; 34:6 चाकीर्तिर्मरणादतिरिच्यते ; 35:5 च ; 36:0 अवाच्यवादांश्च ; 41:4 ह्यनन्ताश्च ; 52:9 च ; 58:2 चायं ; 66:3 चायुक्तस्य ; 66:6 चाभावयतः
+
+## VA-SAN0050  iṣu  इषु  (src DCS)
+gloss: arrow
+def 1: (in mathematics) a versed sine
+def 2: name of a Soma ceremony
+def 3: the number five
+def 4: name of a particular constellation
+places: 4:8 इषुभिः
+
+## VA-SAN0051  pratiyudh  प्रतियुध्  (src DCS)
+gloss: fight
+def 1: to fight against
+def 2: to be a match for (acc.)
+def 3: to fight
+places: 4:9 प्रतियोत्स्यामि
+
+## VA-SAN0052  pūjā  पूजा  (src DCS)
+gloss: respect
+def 1: honour
+def 2: worship
+def 3: respect
+def 4: reverence
+places: 4:10 पूजार्हावरिसूदन
+
+## VA-SAN0053  arha  अर्ह  (src DCS)
+gloss: deserving
+def 1: meriting
+def 2: deserving
+def 3: worthy of
+def 4: being entitled to
+places: 4:10 पूजार्हावरिसूदन
+
+## VA-SAN0054  ari  अरि  (src DCS)
+gloss: enemy
+def 1: an enemy
+def 2: (in astron.) a hostile planet
+def 3: name of the sixth astrological mansion
+def 4: a species of Khadira or Mimosa
+places: 4:10 पूजार्हावरिसूदन
+
+## VA-SAN0055  sūdana  सूदन  (src DCS)
+gloss: killing
+def 1: putting in order
+def 2: killing
+def 3: destroying
+places: 4:10 पूजार्हावरिसूदन
+
+## VA-SAN0056  guru  गुरु  (src DCS)
+gloss: guru
+def 1: any venerable or respectable person
+def 2: a spiritual parent or preceptor (from whom a youth receives the initiatory Mantra or prayer)
+def 3: the chief of (gen. or in comp.)
+def 4: the planet Jupiter
+places: 5:0 गुरूनहत्वा ; 5:8 गुरूनिहैव
+
+## VA-SAN0057  han  हन्  (src DCS)
+gloss: kill; destroy
+def 1: to strike
+def 2: to beat
+def 3: to pound
+def 4: to hammer
+places: 5:0 गुरूनहत्वा ; 5:7 हत्वाऽर्थकामांस्तु ; 6:11 हत्वा ; 19:6 हतम् ; 19:12 हन्ति ; 19:14 हन्यते ; 20:15 हन्यते ; 20:16 हन्यमाने ; 21:10 हन्ति ; 37:0 हतो
+
+## VA-SAN0058  hi  हि  (src DCS)
+gloss: because
+def 1: for
+def 2: because
+def 3: on account of
+places: 5:1 हि ; 8:1 हि ; 15:1 हि ; 27:1 हि ; 31:4 धर्म्याद्धि ; 41:4 ह्यनन्ताश्च ; 49:1 ह्यवरं ; 51:2 हि ; 60:1 ह्यपि ; 61:7 हि ; 65:4 ह्याशु ; 67:1 हि
+
+## VA-SAN0059  mahat  महत्  (src DCS)
+gloss: great; large
+def 1: great
+def 2: large
+def 3: big
+def 4: huge
+places: 5:2 महानुभावान् ; 26:9 महाबाहो ; 35:3 महारथाः ; 40:7 महतो ; 68:1 महाबाहो
+
+## VA-SAN0060  anubhāva  अनुभाव  (src DCS)
+gloss: authority
+def 1: sign or indication of a feeling (bhāva) by look or gesture
+def 2: dignity
+def 3: authority
+def 4: consequence
+places: 5:2 महानुभावान्
+
+## VA-SAN0061  śreyas  श्रेयस्  (src DCS)
+gloss: better
+def 1: more splendid or beautiful
+def 2: more excellent or distinguished
+def 3: superior
+def 4: preferable
+places: 5:3 श्रेयो ; 7:4 यच्छ्रेयः ; 31:5 युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य
+
+## VA-SAN0062  bhuj  भुज्  (src DCS)
+gloss: eat; enjoy
+def 1: to enjoy
+def 2: to use
+def 3: to eat
+def 4: to consume
+places: 5:4 भोक्तुं ; 5:9 भुञ्जीय ; 37:6 भोक्ष्यसे
+
+## VA-SAN0063  bhaikṣya  भैक्ष्य  (src DCS)
+gloss: alms; food obtained as alms
+def 1: alms
+def 2: food obtained as alms
+places: 5:5 भैक्ष्यमपीह
+
+## VA-SAN0064  api  अपि  (src DCS)
+gloss: surely; even
+def 1: also
+def 2: moreover
+def 3: besides
+def 4: assuredly
+places: 5:5 भैक्ष्यमपीह ; 8:7 सुराणामपि ; 16:6 उभयोरपि ; 26:7 तथापि ; 29:6 श्रुत्वाऽप्येनं ; 31:0 स्वधर्ममपि ; 34:1 चापि ; 40:4 स्वल्पमप्यस्य ; 59:5 रसोऽप्यस्य ; 60:1 ह्यपि ; 72:7 स्थित्वाऽस्यामन्तकालेऽपि
+
+## VA-SAN0065  iha  इह  (src DCS)
+gloss: in this world; here
+def 1: in this place
+def 2: here
+def 3: to this place
+def 4: in this world
+places: 5:5 भैक्ष्यमपीह ; 5:8 गुरूनिहैव ; 40:0 नेहाभिक्रमनाशोऽस्ति ; 41:1 बुद्धिरेकेह ; 50:1 जहातीह
+
+## VA-SAN0066  loka  लोक  (src DCS)
+gloss: Earth
+def 1: free or open space
+def 2: room
+def 3: place
+def 4: scope
+places: 5:6 लोके
+
+## VA-SAN0067  artha  अर्थ  (src DCS)
+gloss: wealth; matter
+def 1: aim
+def 2: purpose
+def 3: cause
+def 4: motive
+places: 5:7 हत्वाऽर्थकामांस्तु ; 27:7 तस्मादपरिहार्येऽर्थे ; 46:0 यावानर्थ ; 58:5 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 68:4 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य
+
+## VA-SAN0068  kāma  काम  (src DCS)
+gloss: wish
+def 1: wish
+def 2: desire
+def 3: longing
+def 4: desire for
+places: 5:7 हत्वाऽर्थकामांस्तु ; 43:0 कामात्मानः ; 55:3 कामान्सर्वान्पार्थ ; 62:4 कामः ; 62:5 कामात्क्रोधोऽभिजायते ; 70:4 तद्वत्कामा ; 70:11 कामकामी ; 71:1 कामान्यः
+
+## VA-SAN0069  tu  तु  (src DCS)
+gloss: now; but
+def 1: do
+def 2: now
+def 3: then
+def 4: but
+places: 5:7 हत्वाऽर्थकामांस्तु ; 12:1 त्वेवाहं ; 14:0 मात्रास्पर्शास्तु ; 16:7 दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः ; 17:1 तु ; 39:4 त्विमां ; 64:0 रागद्वेषवियुक्तैस्तुं
+
+## VA-SAN0070  eva  एव  (src DCS)
+gloss: indeed; surely
+def 1: so
+def 2: just so
+def 3: exactly so (in the sense of the later evam)
+def 4: indeed
+places: 5:8 गुरूनिहैव ; 6:10 यानेव ; 12:1 त्वेवाहं ; 12:9 चैव ; 24:1 एव ; 28:4 अव्यक्तनिधनान्येव ; 29:2 तथैव ; 29:9 चैव ; 47:0 कर्मण्येवाधिकारस्ते ; 55:5 आत्मन्येवात्मना
+
+## VA-SAN0071  bhoga  भोग  (src DCS)
+gloss: enjoyment
+def 1: enjoyment
+def 2: eating
+def 3: feeding on
+def 4: possession
+places: 5:10 भोगान्रुधिरप्रदिग्धान् ; 43:4 भोगैश्वर्यगतिं ; 44:0 भोगैश्वर्यप्रसक्तानां
+
+## VA-SAN0072  rudhira  रुधिर  (src DCS)
+gloss: blood
+def 1: blood
+def 2: saffron
+def 3: name of a city
+places: 5:10 भोगान्रुधिरप्रदिग्धान्
+
+## VA-SAN0073  pradih  प्रदिह्  (src DCS)
+gloss: smear
+def 1: to smear over
+def 2: to besmear
+def 3: to anoint
+places: 5:10 भोगान्रुधिरप्रदिग्धान्
+
+## VA-SAN0074  vid  विद्  (src DCS)
+gloss: know
+def 1: to know
+def 2: to understand
+def 3: to learn
+def 4: to be conscious of
+places: 6:1 चैतद्विद्मः ; 17:2 तद्विद्धि ; 19:2 वेत्ति ; 21:0 वेदाऽविनाशिनं ; 25:2 विदित्वैनं ; 29:7 वेद
+
+## VA-SAN0075  katara  कतर  (src DCS)
+gloss: who (of two)?
+def 1: who (of two)?
+places: 6:2 कतरन्नो
+
+## VA-SAN0076  asmad  अस्मद्  (src VA)
+gloss: we, us (the first-person plural pronoun)
+places: 6:2 कतरन्नो ; 6:8 नो ; 12:13 वयमतः
+
+## VA-SAN0077  garīyas  गरीयस्  (src DCS)
+gloss: heavier
+def 1: heavier
+def 2: extremely heavy
+def 3: greater than (abl.)
+def 4: more precious or valuable
+places: 6:3 गरीयो
+
+## VA-SAN0078  yat  यत्  (src DCS)
+gloss: that
+def 1: as often
+def 2: how many or often
+def 3: as many as (= Lat. quot)
+def 4: because
+places: 6:4 यद्वा
+
+## VA-SAN0079  vā  वा  (src DCS)
+gloss: or
+def 1: either - or
+def 2: on the one side - on the other side
+def 3: optionally
+places: 6:4 यद्वा ; 6:7 वा ; 20:3 वा ; 20:7 वा ; 26:4 वा ; 37:1 वा ; 37:5 वा
+
+## VA-SAN0080  ji  जि  (src DCS)
+gloss: win
+def 1: to win or aquire
+def 2: to conquer (in a battle)
+def 3: to defeat
+def 4: to surpass
+places: 6:5 जयेम ; 6:9 जयेयुः ; 37:4 जित्वा
+
+## VA-SAN0081  yadi  यदि  (src DCS)
+gloss: if
+def 1: in case that
+def 2: if
+def 3: whether
+places: 6:6 यदि
+
+## VA-SAN0082  yad  यद्  (src DCS)
+gloss: who; which
+def 1: what
+def 2: which
+def 3: who
+places: 6:10 यानेव ; 7:4 यच्छ्रेयः ; 8:3 ममापनुद्याद्यच्छोकमुच्छोषणमिन्द्रियाणाम् ; 15:0 यं ; 17:3 येन ; 19:0 य ; 19:4 यश्चैनं ; 21:2 य ; 35:4 येषां ; 39:8 यया ; 42:0 यामिमां ; 57:0 यः ; 61:8 यस्येन्द्रियाणि ; 67:3 यन्मनोऽनु ; 68:0 तस्माद्यस्य ; 69:0 या ; 69:6 यस्यां ; 70:5 यं ; 71:1 कामान्यः
+
+## VA-SAN0083  jijīviṣ  जिजीविष्  (src DCS)
+gloss: wish to live
+def 1: to wish to live
+places: 6:13 जिजीविषाम
+
+## VA-SAN0084  avasthā  अवस्था  (src DCS)
+gloss: stand
+def 1: to reach down to
+def 2: to remain standing
+def 3: to be separated from
+def 4: to abide
+places: 6:14 तेऽवस्थिताः
+
+## VA-SAN0085  pramukha  प्रमुख  (src DCS)
+gloss: facing
+def 1: turning the face towards
+def 2: facing (acc.)
+def 3: first
+def 4: foremost
+places: 6:15 प्रमुखे
+
+## VA-SAN0086  dhārtarāṣṭra  धार्तराष्ट्र  (src DCS)
+gloss: Dhārtarāṣṭra
+def 1: a son of Dhṛtarāṣṭra
+def 2: a Kuru
+def 3: patr. of Duryodhana
+def 4: a kind of snake
+places: 6:16 धार्तराष्ट्राः
+
+## VA-SAN0087  kārpaṇya  कार्पण्य  (src DCS)
+gloss: misery
+def 1: lowness
+def 2: miserable state
+def 3: depression
+places: 7:0 कार्पण्यदोषोपहतस्वभावः
+
+## VA-SAN0088  doṣa  दोष  (src DCS)
+gloss: calamity
+def 1: fault
+def 2: vice
+def 3: deficiency
+def 4: want
+places: 7:0 कार्पण्यदोषोपहतस्वभावः
+
+## VA-SAN0089  upahan  उपहन्  (src DCS)
+gloss: afflict
+def 1: to beat
+def 2: to hit at
+def 3: to strike
+def 4: to touch
+places: 7:0 कार्पण्यदोषोपहतस्वभावः
+
+## VA-SAN0090  svabhāva  स्वभाव  (src DCS)
+gloss: nature
+def 1: native place
+def 2: own condition or state of being
+def 3: natural state or constitution
+def 4: innate or inherent disposition
+places: 7:0 कार्पण्यदोषोपहतस्वभावः
+
+## VA-SAN0091  pracch  प्रच्छ्  (src DCS)
+gloss: ask
+def 1: to question
+def 2: to interrogate (acc.)
+def 3: to ask after inquire about (acc.)
+def 4: to ask or interrogate any one (acc.) about anything
+places: 7:1 पृच्छामि
+
+## VA-SAN0092  dharma  धर्म  (src DCS)
+gloss: Dharma
+def 1: that which is established or firm
+def 2: steadfast decree
+def 3: statute
+def 4: ordinance
+places: 7:3 धर्मसम्मूढचेताः ; 40:5 धर्मस्य
+
+## VA-SAN0093  sammuh  सम्मुह्  (src DCS)
+gloss: confuse
+def 1: to become quite stupefied or bewildered or unconscious
+def 2: to become confused or unrecognizable (as the quarters of the sky)
+places: 7:3 धर्मसम्मूढचेताः
+
+## VA-SAN0094  cetas  चेतस्  (src DCS)
+gloss: mind
+def 1: splendour
+def 2: consciousness
+def 3: intelligence
+def 4: thinking soul
+places: 7:3 धर्मसम्मूढचेताः ; 44:1 तयाऽपहृतचेतसाम् ; 65:3 प्रसन्नचेतसो
+
+## VA-SAN0095  as  अस्  (src DCS)
+gloss: exist; be
+def 1: to be
+def 2: to live
+def 3: to exist
+def 4: to be present
+places: 7:5 स्यान्निश्चितं ; 12:3 नासं ; 16:5 सतः ; 40:0 नेहाभिक्रमनाशोऽस्ति ; 42:6 नान्यदस्तीति ; 47:7 सङ्गोऽस्त्वकर्मणि ; 66:0 नास्ति
+
+## VA-SAN0096  niścitam  निश्चितम्  (src DCS)
+gloss: surely
+def 1: certainly
+places: 7:5 स्यान्निश्चितं
+
+## VA-SAN0097  brū  ब्रू  (src DCS)
+gloss: tell
+def 1: to speak
+def 2: to say
+def 3: to tell
+def 4: to speak about any person or thing (acc. with or without prati)
+places: 7:6 ब्रूहि
+
+## VA-SAN0098  śiṣya  शिष्य  (src DCSVA)
+gloss: pupil; disciple
+def 1: a pupil
+def 2: scholar
+def 3: passion
+def 4: anger
+places: 7:8 शिष्यस्तेऽहं
+
+## VA-SAN0099  śās  शास्  (src DCS)
+gloss: teach
+def 1: to chastise
+def 2: to correct
+def 3: to censure
+def 4: to punish
+places: 7:9 शाधि
+
+## VA-SAN0100  prapad  प्रपद्  (src DCS)
+gloss: approach
+def 1: to fall or drop down from (abl.)
+def 2: to throw one's self down (at a person's feet)
+def 3: to go forwards
+def 4: to resort to
+places: 7:12 प्रपन्नम्
+
+## VA-SAN0101  prapaś  प्रपश्  (src DCS)
+gloss: see
+def 1: to see before one's eyes
+def 2: to look at
+def 3: to observe
+def 4: to behold
+places: 8:2 प्रपश्यामि
+
+## VA-SAN0102  apanud  अपनुद्  (src DCS)
+gloss: remove
+def 1: to remove
+def 2: to send away
+def 3: to drive away
+places: 8:3 ममापनुद्याद्यच्छोकमुच्छोषणमिन्द्रियाणाम्
+
+## VA-SAN0103  śoka  शोक  (src DCS)
+gloss: grief
+def 1: flame
+def 2: glow
+def 3: heat
+def 4: sorrow
+places: 8:3 ममापनुद्याद्यच्छोकमुच्छोषणमिन्द्रियाणाम्
+
+## VA-SAN0104  ucchoṣaṇa  उच्छोषण  (src DCS)
+gloss: drying
+def 1: making dry
+def 2: parching
+places: 8:3 ममापनुद्याद्यच्छोकमुच्छोषणमिन्द्रियाणाम्
+
+## VA-SAN0105  indriya  इन्द्रिय  (src DCS)
+gloss: sense
+def 1: power
+def 2: force
+def 3: the quality which belongs especially to the mighty Indra
+def 4: exhibition of power
+places: 8:3 ममापनुद्याद्यच्छोकमुच्छोषणमिन्द्रियाणाम् ; 58:5 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य ; 60:5 इन्द्रियाणि ; 61:8 यस्येन्द्रियाणि ; 64:1 विषयानिन्द्रियैश्चरन् ; 67:0 इन्द्रियाणां ; 68:4 इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य
+
+## VA-SAN0106  avāp  अवाप्  (src DCS)
+gloss: get
+def 1: to reach
+def 2: to attain
+def 3: to obtain
+def 4: to gain
+places: 8:4 अवाप्य ; 33:11 पापमवाप्स्यसि ; 38:9 पापमवाप्स्यसि ; 53:7 योगमवाप्स्यसि
+
+## VA-SAN0107  bhūmi  भूमि  (src DCS)
+gloss: Earth
+def 1: earth
+def 2: territory
+def 3: country
+def 4: position
+places: 8:5 भूमावसपत्नमृद्धं
+
+## VA-SAN0108  asapatna  असपत्न  (src DCS)
+gloss: unrivaled
+def 1: without a rival
+places: 8:5 भूमावसपत्नमृद्धं
+
+## VA-SAN0109  ṛdh  ऋध्  (src DCS)
+gloss: boom
+def 1: to grow
+def 2: to increase
+def 3: to prosper
+def 4: to succeed
+places: 8:5 भूमावसपत्नमृद्धं
+
+## VA-SAN0110  rājya  राज्य  (src DCS)
+gloss: kingdom
+def 1: royalty
+def 2: kingship
+def 3: sovereignty
+def 4: empire
+places: 8:6 राज्यं
+
+## VA-SAN0111  sura  सुर  (src DCS)
+gloss: Deva
+def 1: a god
+def 2: divinity
+def 3: the image of a god
+def 4: an idol
+places: 8:7 सुराणामपि
+
+## VA-SAN0112  ādhipatya  आधिपत्य  (src DCS)
+gloss: reign
+def 1: supremacy
+def 2: sovereignty
+def 3: power
+places: 8:8 चाधिपत्यम्
+
+## VA-SAN0113  evam  एवम्  (src DCS)
+gloss: so
+def 1: thus
+def 2: in this way
+def 3: in such a manner
+def 4: such
+places: 9:2 एवमुक्त्वा ; 25:1 तस्मादेवं ; 38:8 नैवं
+
+## VA-SAN0114  hṛṣīkeśa  हृषीकेश  (src DCS)
+gloss: Krishna
+def 1: name of the tenth month
+def 2: name of a Tīrtha
+def 3: name of a poet
+def 4: lord of the senses (said of Manas)
+places: 9:3 हृषीकेशं ; 10:1 हृषीकेशः
+
+## VA-SAN0115  guḍākeśa  गुडाकेश  (src DCS)
+gloss: Arjuna
+def 1: the hero Arjuna
+def 2: Śiva
+places: 9:4 गुडाकेशः
+
+## VA-SAN0116  yudh  युध्  (src DCS)
+gloss: fight
+def 1: to fight
+def 2: to wage war
+def 3: to fight with
+places: 9:7 योत्स्य ; 18:6 तस्माद्युध्यस्व
+
+## VA-SAN0117  iti  इति  (src DCS)
+gloss: so
+def 1: in this manner
+def 2: thus (in its original signification iti refers to something that has been said or thought)
+def 3: so
+places: 9:8 इति ; 42:6 नान्यदस्तीति
+
+## VA-SAN0118  govinda  गोविन्द  (src DCS)
+gloss: Krishna
+def 1: Kṛṣṇa (or Viṣnu)
+def 2: name of the 4th month
+def 3: a chief herdsman
+def 4: name of a prince
+places: 9:9 गोविन्दमुक्त्वा
+
+## VA-SAN0119  tūṣṇīm  तूष्णीम्  (src DCS)
+gloss: mutely
+def 1: silently
+def 2: quietly
+places: 9:10 तूष्णीं
+
+## VA-SAN0120  bhū  भू  (src DCS)
+gloss: exist; become; be
+def 1: to be
+def 2: to become
+def 3: to come into being
+def 4: to happen
+places: 9:11 बभूव ; 12:11 भविष्यामः ; 20:5 भूत्वा ; 20:6 भविता ; 35:8 भूत्वा ; 45:3 भवार्जुन ; 47:5 कर्मफलहेतुर्भूर्मा ; 48:8 भूत्वा ; 63:0 क्रोधाद्भवति
+
+## VA-SAN0121  ha  ह  (src DCS)
+gloss: indeed; a kind of bīja
+def 1: indeed
+def 2: a kind of bīja
+def 3: thus
+places: 9:12 ह
+
+## VA-SAN0122  prahas  प्रहस्  (src DCS)
+gloss: laugh
+def 1: to burst into laughter
+def 2: to laugh with (acc.)
+def 3: to laugh at
+def 4: to mock
+places: 10:2 प्रहसन्निव
+
+## VA-SAN0123  iva  इव  (src DCS)
+gloss: as it were; like
+def 1: like
+def 2: in the same manner as (in this sense = yathā)
+def 3: as it were
+def 4: as if
+places: 10:2 प्रहसन्निव ; 58:3 कूर्मोऽङ्गानीव ; 67:8 वायुर्नावमिवाम्भसि
+
+## VA-SAN0124  bhārata  भारत  (src DCS)
+gloss: Bhārata
+def 1: actor
+def 2: fire
+def 3: a descendant of Bharata
+def 4: name of the author of RV, V. 27
+places: 10:3 भारत ; 14:4 भारत ; 18:7 भारत ; 28:3 भारत ; 30:4 भारत
+
+## VA-SAN0125  senā  सेना  (src DCS)
+gloss: army
+def 1: a missile
+def 2: dart
+def 3: spear
+def 4: name of Indra's wife (or his thunderbolt so personified)
+places: 10:4 सेनयोरुभयोर्मध्ये
+
+## VA-SAN0126  ubhaya  उभय  (src DCS)
+gloss: both
+def 1: both
+def 2: of both kinds
+def 3: in both ways
+def 4: in both manners
+places: 10:4 सेनयोरुभयोर्मध्ये ; 16:6 उभयोरपि
+
+## VA-SAN0127  madhya  मध्य  (src DCS)
+gloss: midst
+def 1: the middle
+def 2: midst
+def 3: centre
+def 4: inside
+places: 10:4 सेनयोरुभयोर्मध्ये ; 28:2 व्यक्तमध्यानि
+
+## VA-SAN0128  vacas  वचस्  (src DCS)
+gloss: statement
+def 1: speech
+def 2: voice
+def 3: word
+def 4: singing
+places: 10:6 वचः
+
+## VA-SAN0129  śuc  शुच्  (src DCS)
+gloss: grieve; mourn
+def 1: to shine
+def 2: to gleam
+def 3: to glow
+def 4: to burn
+places: 11:1 अशोच्यानन्वशोचस्त्वं ; 26:11 शोचितुमर्हसि ; 27:10 शोचितुमर्हसि ; 30:9 शोचितुमर्हसि
+
+## VA-SAN0130  anuśuc  अनुशुच्  (src DCS)
+gloss: grieve; mourn
+def 1: to mourn over
+def 2: to regret
+def 3: to bewail
+places: 11:1 अशोच्यानन्वशोचस्त्वं ; 11:5 नानुशोचन्ति ; 25:3 नानुशोचितुमर्हसि
+
+## VA-SAN0131  prajñā  प्रज्ञा  (src DCS)
+gloss: wisdom
+def 1: wisdom
+def 2: intelligence
+def 3: knowledge
+def 4: discrimination
+places: 11:2 प्रज्ञावादांश्च ; 54:2 स्थितप्रज्ञस्य ; 55:7 स्थितप्रज्ञस्तदोच्यते ; 57:7 प्रज्ञा ; 58:6 प्रज्ञा ; 61:10 प्रज्ञा ; 67:7 प्रज्ञां ; 68:5 प्रज्ञा
+
+## VA-SAN0132  vāda  वाद  (src DCS)
+gloss: words
+def 1: speech
+def 2: discourse
+def 3: talk
+def 4: utterance
+places: 11:2 प्रज्ञावादांश्च ; 36:0 अवाच्यवादांश्च ; 42:4 वेदवादरताः
+
+## VA-SAN0133  bhāṣ  भाष्  (src DCS)
+gloss: speak
+def 1: to speak
+def 2: to talk
+def 3: to say
+def 4: to tell
+places: 11:3 भाषसे
+
+## VA-SAN0134  gatāsu  गतासु  (src DCS)
+gloss: dead
+def 1: one whose breath has gone
+def 2: expired
+def 3: dead
+places: 11:4 गतासूनगतासूंश्च
+
+## VA-SAN0135  paṇḍita  पण्डित  (src DCS)
+gloss: intellectual
+def 1: a scholar
+def 2: a learned man
+def 3: teacher
+def 4: philosopher
+places: 11:6 पण्डिताः
+
+## VA-SAN0136  jātu  जातु  (src DCS)
+gloss: ever
+def 1: at all
+def 2: ever
+def 3: once
+places: 12:2 जातु
+
+## VA-SAN0137  janādhipa  जनाधिप  (src DCS)
+gloss: king
+places: 12:7 जनाधिपाः
+
+## VA-SAN0138  sarva  सर्व  (src DCS)
+gloss: all; each
+def 1: whole
+def 2: entire
+def 3: all
+def 4: every
+places: 12:12 सर्वे ; 17:4 सर्वमिदं ; 24:4 सर्वगतः ; 30:3 सर्वस्य ; 30:5 तस्मात्सर्वाणि ; 46:4 तावान्सर्वेषु ; 55:3 कामान्सर्वान्पार्थ ; 61:1 सर्वाणि ; 65:1 सर्वदुःखानां ; 69:2 सर्वभूतानां ; 70:7 सर्वे ; 71:2 सर्वान्पुमांश्चरति
+
+## VA-SAN0139  atas  अतस्  (src DCS)
+gloss: now
+def 1: from this
+def 2: than this
+def 3: hence
+def 4: henceforth
+places: 12:13 वयमतः
+
+## VA-SAN0140  param  परम्  (src DCS)
+gloss: subsequently
+def 1: afterwards
+def 2: extremely
+def 3: further on
+places: 12:14 परम्
+
+## VA-SAN0141  dehin  देहिन्  (src DCS)
+gloss: man
+def 1: a living creature
+def 2: man
+def 3: the spirit
+def 4: soul (enveloped in the body)
+places: 13:0 देहिनोऽस्मिन्यथा ; 22:13 देही ; 30:0 देही ; 59:3 देहिनः
+
+## VA-SAN0142  yathā  यथा  (src DCS)
+gloss: as
+def 1: according
+def 2: as
+def 3: like
+def 4: as
+places: 13:0 देहिनोऽस्मिन्यथा ; 22:2 यथा
+
+## VA-SAN0143  deha  देह  (src DCS)
+gloss: body
+def 1: form
+def 2: shape
+def 3: mass
+def 4: bulk (as of a cloud)
+places: 13:1 देहे ; 13:6 देहान्तरप्राप्तिर्धीरस्तत्र ; 18:2 देहा ; 30:2 देहे
+
+## VA-SAN0144  kaumāra  कौमार  (src DCS)
+gloss: childhood
+def 1: childhood
+def 2: youth (from birth to the age of five)
+def 3: maidenhood (to the age of sixteen)
+def 4: name of the Varṣa ruled by Kumāra
+places: 13:2 कौमारं
+
+## VA-SAN0145  yauvana  यौवन  (src DCS)
+gloss: youth
+def 1: youth
+def 2: youthfulness
+def 3: adolescence
+def 4: puberty
+places: 13:3 यौवनं
+
+## VA-SAN0146  jarā  जरा  (src DCS)
+gloss: old age
+def 1: the act of becoming old
+def 2: old age
+def 3: digestion
+def 4: decrepitude
+places: 13:4 जरा
+
+## VA-SAN0147  antara  अन्तर  (src DCSVA)
+gloss: other; another; interior
+def 1: being in the interior
+def 2: interior
+def 3: near
+def 4: proximate
+places: 13:6 देहान्तरप्राप्तिर्धीरस्तत्र
+
+## VA-SAN0148  prāpti  प्राप्ति  (src DCS)
+gloss: advent; occurrence
+def 1: advent
+def 2: occurrence
+def 3: reach
+def 4: range
+places: 13:6 देहान्तरप्राप्तिर्धीरस्तत्र
+
+## VA-SAN0149  dhīra  धीर  (src DCS)
+gloss: composed
+def 1: steady
+def 2: firm
+def 3: resolute
+def 4: courageous
+places: 13:6 देहान्तरप्राप्तिर्धीरस्तत्र ; 15:7 धीरं
+
+## VA-SAN0150  tatra  तत्र  (src DCS)
+gloss: there
+def 1: in that place
+def 2: there (in comp.)
+def 3: thither
+def 4: to that place
+places: 13:6 देहान्तरप्राप्तिर्धीरस्तत्र ; 28:5 तत्र
+
+## VA-SAN0151  muh  मुह्  (src DCS)
+gloss: err
+def 1: to become stupefied or unconscious
+def 2: to be bewildered or perplexed
+def 3: to err
+def 4: to be mistaken
+places: 13:8 मुह्यति
+
+## VA-SAN0152  mātrā  मात्रा  (src DCS)
+gloss: measure (of any kind); quantity
+def 1: measure (of any kind)
+def 2: quantity
+def 3: duration
+def 4: number
+places: 14:0 मात्रास्पर्शास्तु
+
+## VA-SAN0153  sparśa  स्पर्श  (src DCS)
+gloss: contact
+def 1: touch
+def 2: contact (fig. applied to the beginning of an eclipse or to any astron. contact)
+def 3: (in gram.) collective name of the twenty-five consonants constituting the five classes from k to m (so-called because formed by complete contact of the organs of utterance
+def 4: (in phil.) the quality of tangibility (which constitutes the skin's viṣaya)
+places: 14:0 मात्रास्पर्शास्तु
+
+## VA-SAN0154  kaunteya  कौन्तेय  (src DCS)
+gloss: Arjuna
+def 1: metron. from Kuntī
+def 2: name of Yudhiṣṭhira
+def 3: Bhīmasena
+def 4: Arjuna
+places: 14:1 कौन्तेय ; 37:9 कौन्तेय ; 60:2 कौन्तेय
+
+## VA-SAN0155  śīta  शीत  (src DCS)
+gloss: coldness
+def 1: cold
+def 2: coldness
+def 3: cold weather
+def 4: cold water
+places: 14:2 शीतोष्णसुखदुःखदाः
+
+## VA-SAN0156  uṣṇa  उष्ण  (src DCS)
+gloss: hotness
+def 1: heat
+def 2: warmth
+def 3: the hot season
+def 4: any hot object
+places: 14:2 शीतोष्णसुखदुःखदाः
+
+## VA-SAN0157  sukha  सुख  (src DCS)
+gloss: joy; pleasure
+def 1: ease
+def 2: easiness
+def 3: comfort
+def 4: prosperity
+places: 14:2 शीतोष्णसुखदुःखदाः ; 15:6 समदुःखसुखं ; 38:0 सुखदुःखे ; 56:1 सुखेषु ; 66:9 सुखम्
+
+## VA-SAN0158  duḥkha  दुःख  (src DCS)
+gloss: suffering; pain
+def 1: uneasiness
+def 2: pain
+def 3: sorrow
+def 4: trouble
+places: 14:2 शीतोष्णसुखदुःखदाः ; 15:6 समदुःखसुखं ; 38:0 सुखदुःखे ; 56:0 दुःखेष्वनुद्विग्नमनाः ; 65:1 सर्वदुःखानां
+
+## VA-SAN0159  da  द  (src DCS)
+gloss: causing
+def 1: granting
+def 2: offering
+def 3: effecting
+def 4: producing
+places: 14:2 शीतोष्णसुखदुःखदाः
+
+## VA-SAN0160  āgama  आगम  (src DCS)
+gloss: arrival
+def 1: arrival
+def 2: coming
+def 3: approach
+def 4: origin
+places: 14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व
+
+## VA-SAN0161  apāyin  अपायिन्  (src DCS)
+gloss: vanishing
+def 1: going away
+def 2: departing
+def 3: vanishing
+def 4: perishable
+places: 14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व
+
+## VA-SAN0162  anitya  अनित्य  (src DCS)
+gloss: not everlasting; transient
+def 1: not everlasting
+def 2: transient
+def 3: occasional
+def 4: incidental
+places: 14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व
+
+## VA-SAN0163  titikṣ  तितिक्ष्  (src DCS)
+gloss: to bear; to want to leave
+def 1: to bear
+def 2: to want to leave
+places: 14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व
+
+## VA-SAN0164  vyathay  व्यथय्  (src DCS)
+gloss: afflict
+def 1: to cause to tremble or fall
+def 2: to cause to swerve from (abl.)
+def 3: to disquiet
+def 4: to frighten
+places: 15:3 व्यथयन्त्येते
+
+## VA-SAN0165  puruṣa  पुरुष  (src DCS)
+gloss: man
+def 1: a man
+def 2: male
+def 3: human being (people)
+def 4: a person
+places: 15:4 पुरुषं ; 15:5 पुरुषर्षभ ; 21:6 पुरुषः ; 60:3 पुरुषस्य
+
+## VA-SAN0166  ṛṣabha  ऋषभ  (src DCS)
+gloss: best
+def 1: a bull (as impregnating the flock)
+def 2: any male animal in general
+def 3: the best or most excellent of any kind or race
+def 4: the second of the seven notes of the Hindū gamut
+places: 15:5 पुरुषर्षभ
+
+## VA-SAN0167  sama  सम  (src DCS)
+gloss: equal
+def 1: even
+def 2: flat
+def 3: level
+def 4: parallel
+places: 15:6 समदुःखसुखं ; 38:1 समे ; 48:7 समो ; 48:9 समत्वं
+
+## VA-SAN0168  amṛta  अमृत  (src DCS)
+gloss: immortal
+def 1: not dead
+def 2: immortal
+def 3: imperishable
+def 4: beautiful
+places: 15:8 सोऽमृतत्वाय
+
+## VA-SAN0169  tva  त्व  (src DCS)
+gloss: state
+def 1: (suffix creating abstract nouns)
+places: 15:8 सोऽमृतत्वाय ; 48:9 समत्वं
+
+## VA-SAN0170  kḷp  कॢप्  (src DCS)
+gloss: befit
+def 1: to be well ordered or regulated
+def 2: to be well managed
+def 3: to succeed
+def 4: to bear suitable relation to anything
+places: 15:9 कल्पते
+
+## VA-SAN0171  asat  असत्  (src DCS)
+gloss: nonexistent
+def 1: untrue
+def 2: wrong
+def 3: bad
+def 4: not existing
+places: 16:0 नासतो
+
+## VA-SAN0172  vid  विद्  (src DCS)
+gloss: detect
+def 1: to find
+def 2: to discover
+def 3: to meet or fall in with
+def 4: to obtain
+places: 16:1 विद्यते ; 16:4 विद्यते ; 31:7 विद्यते ; 40:3 विद्यते
+
+## VA-SAN0173  bhāva  भाव  (src DCS)
+gloss: being
+def 1: becoming
+def 2: being
+def 3: existing
+def 4: occurring
+places: 16:2 भावो
+
+## VA-SAN0174  abhāva  अभाव  (src DCS)
+gloss: nonexistence
+def 1: non-existence
+def 2: nullity
+def 3: absence
+def 4: non-entity
+places: 16:3 नाभावो
+
+## VA-SAN0175  dṛś  दृश्  (src DCS)
+gloss: see
+def 1: to behold
+def 2: to look at
+def 3: to regard
+def 4: to consider
+places: 16:7 दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः ; 29:0 आश्चर्यवत्पश्यति ; 59:7 दृष्ट्वा ; 69:11 पश्यतो
+
+## VA-SAN0176  anta  अन्त  (src DCS)
+gloss: end
+def 1: end
+def 2: limit
+def 3: boundary
+def 4: term
+places: 16:7 दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः ; 72:7 स्थित्वाऽस्यामन्तकालेऽपि
+
+## VA-SAN0177  tattva  तत्त्व  (src DCS)
+gloss: truth
+def 1: true or real state
+def 2: truth
+def 3: reality
+def 4: (in phil.) a true principle
+places: 16:7 दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः
+
+## VA-SAN0178  darśin  दर्शिन्  (src DCS)
+gloss: conversant
+def 1: ifc. seeing
+def 2: looking at
+def 3: observing
+def 4: examining
+places: 16:7 दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः
+
+## VA-SAN0179  vināśin  विनाशिन्  (src DCS)
+gloss: perishing; undergoing transformation
+def 1: perishing
+def 2: undergoing transformation
+def 3: (mostly ifc.) destructive
+def 4: destroying
+places: 17:0 अविनाशि
+
+## VA-SAN0180  tan  तन्  (src DCS)
+gloss: expand; cause
+def 1: to extend
+def 2: to spread
+def 3: to be diffused (as light) over
+def 4: to shine
+places: 17:5 ततम्
+
+## VA-SAN0181  vināśa  विनाश  (src DCS)
+gloss: destruction
+def 1: utter loss
+def 2: annihilation
+def 3: perdition
+def 4: destruction
+places: 17:6 विनाशमव्ययस्यास्य
+
+## VA-SAN0182  avyaya  अव्यय  (src DCS)
+gloss: imperishable
+def 1: not liable to change
+def 2: imperishable
+def 3: undecaying
+def 4: parsimonious
+places: 17:6 विनाशमव्ययस्यास्य ; 21:3 एनमजमव्ययम् ; 34:4 तेऽव्ययाम्
+
+## VA-SAN0183  kaścit  कश्चित्  (src DCS)
+gloss: any
+def 1: someone
+def 2: something
+def 3: any
+places: 17:8 कश्चित्कर्तुमर्हति ; 29:1 कश्चिदेनमाश्चर्यवद्वदति ; 29:10 कश्चित्
+
+## VA-SAN0184  kṛ  कृ  (src DCS)
+gloss: cause
+def 1: to make like or similar
+def 2: to consider equivalent
+def 3: to reduce anything to
+def 4: to cause to become
+places: 17:8 कश्चित्कर्तुमर्हति ; 33:5 करिष्यसि ; 37:11 कृतनिश्चयः ; 38:2 कृत्वा ; 48:1 कुरु
+
+## VA-SAN0185  arh  अर्ह्  (src DCS)
+gloss: should; can
+def 1: to deserve
+def 2: to merit
+def 3: to be worthy of
+def 4: to be allowed to
+places: 17:8 कश्चित्कर्तुमर्हति ; 25:3 नानुशोचितुमर्हसि ; 26:11 शोचितुमर्हसि ; 27:10 शोचितुमर्हसि ; 30:9 शोचितुमर्हसि ; 31:3 विकम्पितुमर्हसि
+
+## VA-SAN0186  antavat  अन्तवत्  (src DCS)
+gloss: perishable
+def 1: having an end or term
+def 2: limited
+def 3: perishable
+def 4: containing a word which has the meaning of anta
+places: 18:0 अन्तवन्त
+
+## VA-SAN0187  nitya  नित्य  (src DCS)
+gloss: everlasting; continuous; changeless
+def 1: innate
+def 2: native
+def 3: one's own (opp. to araṇa)
+def 4: continual
+places: 18:3 नित्यस्योक्ताः ; 20:11 नित्यः ; 21:1 नित्यं ; 24:3 नित्यः ; 26:2 नित्यजातं ; 26:3 नित्यं ; 45:5 नित्यसत्त्वस्थो
+
+## VA-SAN0188  śarīrin  शरीरिन्  (src DCS)
+gloss: man
+def 1: an embodied being
+def 2: creature
+def 3: a man
+def 4: the soul
+places: 18:4 शरीरिणः
+
+## VA-SAN0189  nāśin  नाशिन्  (src DCS)
+gloss: perishing; perishable
+def 1: perishing
+def 2: perishable
+def 3: ifc. destroying
+def 4: removing
+places: 18:5 अनाशिनोऽप्रमेयस्य
+
+## VA-SAN0190  pramā  प्रमा  (src DCS)
+gloss: to measure; to mete out
+def 1: to measure
+def 2: to mete out
+def 3: to estimate
+def 4: to form
+places: 18:5 अनाशिनोऽप्रमेयस्य
+
+## VA-SAN0191  tasmāt  तस्मात्  (src DCS)
+gloss: therefore
+def 1: therefore
+places: 18:6 तस्माद्युध्यस्व ; 25:1 तस्मादेवं ; 27:7 तस्मादपरिहार्येऽर्थे ; 30:5 तस्मात्सर्वाणि ; 37:8 तस्मादुत्तिष्ठ ; 50:4 तस्माद्योगाय ; 68:0 तस्माद्यस्य
+
+## VA-SAN0192  enad  एनद्  (src DCS)
+gloss: this
+def 1: this
+def 2: (anaphoric pronoun in Vedic)
+places: 19:1 एनं ; 19:4 यश्चैनं ; 21:3 एनमजमव्ययम् ; 23:0 नैनं ; 23:3 नैनं ; 23:7 चैनं ; 25:2 विदित्वैनं ; 26:1 चैनं ; 26:10 नैनं ; 29:1 कश्चिदेनमाश्चर्यवद्वदति ; 29:4 आश्चर्यवच्चैनमन्यः ; 29:6 श्रुत्वाऽप्येनं ; 72:4 नैनां
+
+## VA-SAN0193  hantṛ  हन्तृ  (src DCS)
+gloss: killer
+def 1: killing
+def 2: robber
+def 3: destroyer
+places: 19:3 हन्तारं
+
+## VA-SAN0194  man  मन्  (src DCS)
+gloss: think of
+def 1: to think
+def 2: to believe
+def 3: to imagine
+def 4: to suppose
+places: 19:5 मन्यते ; 26:5 मन्यसे ; 35:1 मंस्यन्ते ; 35:7 बहुमतो
+
+## VA-SAN0195  ubh  उभ्  (src DCS)
+gloss: both
+def 1: both
+places: 19:7 उभौ ; 50:2 उभे
+
+## VA-SAN0196  vijñā  विज्ञा  (src DCS)
+gloss: know
+def 1: to distinguish
+def 2: to discern
+def 3: to observe
+def 4: to investigate
+places: 19:10 विजानीतो ; 46:7 विजानतः
+
+## VA-SAN0197  jan  जन्  (src DCS)
+gloss: be born
+def 1: to come into existence
+def 2: to grow (as plants)
+def 3: to be born as
+def 4: to be by birth or nature
+places: 20:1 जायते ; 26:2 नित्यजातं ; 27:0 जातस्य
+
+## VA-SAN0198  mṛ  मृ  (src DCS)
+gloss: die
+def 1: to die
+def 2: to decease
+def 3: to calcine
+places: 20:2 म्रियते ; 26:6 मृतम् ; 27:5 मृतस्य
+
+## VA-SAN0199  kadācid  कदाचिद्  (src DCS)
+gloss: ever
+places: 20:4 कदाचिन्नायं
+
+## VA-SAN0200  bhūyas  भूयस्  (src DCS)
+gloss: again
+def 1: again
+def 2: further
+def 3: furthermore
+def 4: in addition
+places: 20:9 भूयः
+
+## VA-SAN0201  aja  अज  (src DCS)
+gloss: unborn
+def 1: not born
+def 2: existing from all eternity
+places: 20:10 अजो ; 21:3 एनमजमव्ययम्
+
+## VA-SAN0202  śāśvata  शाश्वत  (src DCS)
+gloss: everlasting
+def 1: eternal
+def 2: constant
+def 3: perpetual
+def 4: all
+places: 20:12 शाश्वतोऽयं
+
+## VA-SAN0203  purāṇa  पुराण  (src DCS)
+gloss: old
+def 1: ancient
+def 2: old
+def 3: traditional
+places: 20:13 पुराणो
+
+## VA-SAN0204  śarīra  शरीर  (src DCS)
+gloss: body
+def 1: the body
+def 2: bodily frame
+def 3: solid parts of the body
+def 4: any solid body (opp. to udaka etc.)
+places: 20:17 शरीरे ; 22:8 शरीराणि
+
+## VA-SAN0205  avināśin  अविनाशिन्  (src DCS)
+gloss: imperishable; not decaying or putrefying
+def 1: imperishable
+def 2: not decaying or putrefying
+places: 21:0 वेदाऽविनाशिनं
+
+## VA-SAN0206  ka  क  (src DCS)
+gloss: who; what
+def 1: who?
+def 2: what?
+places: 21:8 कं ; 21:11 कम् ; 28:6 का ; 36:8 किम् ; 54:3 का ; 54:8 किं
+
+## VA-SAN0207  ghātay  घातय्  (src DCS)
+gloss: kill
+def 1: to kill
+places: 21:9 घातयति
+
+## VA-SAN0208  vāsas  वासस्  (src DCS)
+gloss: garment
+def 1: cloth
+def 2: clothes
+def 3: dress
+def 4: a garment
+places: 22:0 वासांसि
+
+## VA-SAN0209  jṝ  जॄ  (src VA)
+gloss: to grow old, decay, wear out
+places: 22:1 जीर्णानि ; 22:10 जीर्णान्यन्यानि
+
+## VA-SAN0210  vihā  विहा  (src DCS)
+gloss: take off
+def 1: to leave behind
+def 2: to relinquish
+def 3: to quit
+def 4: to abandon
+places: 22:3 विहाय ; 22:9 विहाय ; 71:0 विहाय
+
+## VA-SAN0211  nava  नव  (src DCS)
+gloss: new
+def 1: new
+def 2: fresh
+def 3: recent
+def 4: young
+places: 22:4 नवानि ; 22:12 नवानि
+
+## VA-SAN0212  grah  ग्रह्  (src DCS)
+gloss: take
+def 1: to seize
+def 2: to take (by the hand)
+def 3: to grasp
+def 4: to lay hold of
+places: 22:5 गृह्णाति
+
+## VA-SAN0213  nara  नर  (src DCS)
+gloss: man
+def 1: a man
+def 2: a male
+def 3: a person
+def 4: husband
+places: 22:6 नरोऽपराणि
+
+## VA-SAN0214  apara  अपर  (src DCS)
+gloss: other
+def 1: the other
+def 2: another
+def 3: future
+def 4: next
+places: 22:6 नरोऽपराणि
+
+## VA-SAN0215  anya  अन्य  (src DCS)
+gloss: other
+def 1: other
+def 2: another
+places: 22:10 जीर्णान्यन्यानि ; 29:3 चान्यः ; 29:4 आश्चर्यवच्चैनमन्यः ; 31:5 युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य ; 42:6 नान्यदस्तीति
+
+## VA-SAN0216  saṃyā  संया  (src DCS)
+gloss: go
+def 1: to go or proceed together
+def 2: to go
+def 3: to wander
+def 4: to travel
+places: 22:11 संयाति
+
+## VA-SAN0217  chid  छिद्  (src DCS)
+gloss: cut
+def 1: to cut off
+def 2: to amputate
+def 3: to hew
+def 4: to chop
+places: 23:1 छिन्दन्ति ; 24:0 अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य
+
+## VA-SAN0218  śastra  शस्त्र  (src DCS)
+gloss: weapon
+def 1: an instrument for cutting or wounding
+def 2: knife
+def 3: sword
+def 4: dagger
+places: 23:2 शस्त्राणि
+
+## VA-SAN0219  dah  दह्  (src DCS)
+gloss: burn
+def 1: to burn
+def 2: to roast
+def 3: to cauterise
+def 4: to destroy completely
+places: 23:4 दहति ; 24:0 अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य
+
+## VA-SAN0220  pāvaka  पावक  (src DCS)
+gloss: fire
+def 1: name of a particular Agni (in the Purāṇas said to be a son of Agni Abhimānin and Svāhā or of Antardhāna and Śikhaṇḍinī)
+def 2: fire
+def 3: a saint
+def 4: Premna Spinosa
+places: 23:5 पावकः
+
+## VA-SAN0221  kleday  क्लेदय्  (src DCS)
+gloss: moisten
+def 1: to moisten
+places: 23:8 क्लेदयन्त्यापो
+
+## VA-SAN0222  ap  अप्  (src DCS)
+gloss: water
+def 1: water
+places: 23:8 क्लेदयन्त्यापो ; 70:1 समुद्रमापः
+
+## VA-SAN0223  śoṣay  शोषय्  (src DCS)
+gloss: dry
+def 1: to make dry
+def 2: to dry up
+def 3: to wither
+def 4: to parch
+places: 23:10 शोषयति
+
+## VA-SAN0224  māruta  मारुत  (src DCS)
+gloss: wind
+def 1: name of Viṣṇu
+def 2: name of Rudra
+def 3: a son of the Maruts
+def 4: wind
+places: 23:11 मारुतः
+
+## VA-SAN0225  klid  क्लिद्  (src DCS)
+gloss: to be or become wet or damp; to rot
+def 1: to be or become wet or damp
+def 2: to rot
+def 3: to putrefy
+places: 24:0 अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य
+
+## VA-SAN0226  śuṣ  शुष्  (src DCS)
+gloss: to dry; to become dry or withered
+def 1: to dry
+def 2: to become dry or withered
+def 3: to fade
+def 4: to languish
+places: 24:0 अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य
+
+## VA-SAN0227  sthāṇu  स्थाणु  (src DCS)
+gloss: fixed
+def 1: standing firmly
+def 2: stationary
+def 3: firm
+def 4: fixed
+places: 24:5 स्थाणुरचलोऽयं
+
+## VA-SAN0228  acala  अचल  (src DCS)
+gloss: immovable
+def 1: not moving
+def 2: immovable
+def 3: firm
+places: 24:5 स्थाणुरचलोऽयं ; 53:5 समाधावचला ; 70:0 आपूर्यमाणमचलप्रतिष्ठं
+
+## VA-SAN0229  sanātana  सनातन  (src DCS)
+gloss: everlasting
+def 1: perpetual
+def 2: permanent
+def 3: everlasting
+def 4: primeval
+places: 24:6 सनातनः
+
+## VA-SAN0230  avyakta  अव्यक्त  (src DCS)
+gloss: imperceptible
+def 1: undeveloped
+def 2: not manifest
+def 3: unapparent
+def 4: indistinct
+places: 25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते ; 28:0 अव्यक्तादीनि ; 28:4 अव्यक्तनिधनान्येव
+
+## VA-SAN0231  cintay  चिन्तय्  (src DCS)
+gloss: to think; to have a thought or idea
+def 1: to think
+def 2: to have a thought or idea
+def 3: to reflect
+def 4: to consider
+places: 25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते
+
+## VA-SAN0232  vikṛ  विकृ  (src DCS)
+gloss: to make different; to transform
+def 1: to make different
+def 2: to transform
+def 3: to change the shape (or the mind)
+def 4: to cause to alter or change (esp. for the worse)
+places: 25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते
+
+## VA-SAN0233  atha  अथ  (src DCS)
+gloss: now
+def 1: an auspicious and inceptive particle (not easily expressed in English)
+def 2: now
+def 3: then
+def 4: moreover
+places: 26:0 अथ ; 33:0 अथ
+
+## VA-SAN0234  bāhu  बाहु  (src DCS)
+gloss: arm
+def 1: the arm
+def 2: the fore-arm
+def 3: the arm between the elbow and the wrist (opp. to pra-gaṇḍa)
+def 4: the whole upper extremity of the body
+places: 26:9 महाबाहो ; 68:1 महाबाहो
+
+## VA-SAN0235  dhruva  ध्रुव  (src DCS)
+gloss: certain
+def 1: fixed
+def 2: firm
+def 3: immovable
+def 4: constant
+places: 27:2 ध्रुवो ; 27:3 मृत्युर्ध्रुवं
+
+## VA-SAN0236  mṛtyu  मृत्यु  (src DCS)
+gloss: death; dying
+def 1: death
+def 2: dying
+def 3: Death personified
+def 4: the god of disease (sometimes identified with Yama or with Viṣṇu)
+places: 27:3 मृत्युर्ध्रुवं
+
+## VA-SAN0237  janman  जन्मन्  (src DCS)
+gloss: birth; reincarnation
+def 1: birth
+def 2: origin
+def 3: existence
+def 4: life
+places: 27:4 जन्म ; 43:2 जन्मकर्मफलप्रदाम् ; 51:6 जन्मबन्धविनिर्मुक्ताः
+
+## VA-SAN0238  parihṛ  परिहृ  (src DCS)
+gloss: to take round; to wrap round
+def 1: to take round
+def 2: to wrap round
+def 3: to put aside
+def 4: to leave
+places: 27:7 तस्मादपरिहार्येऽर्थे
+
+## VA-SAN0239  ādi  आदि  (src DCS)
+gloss: beginning
+def 1: beginning
+def 2: commencement
+def 3: a firstling
+def 4: first-fruits
+places: 28:0 अव्यक्तादीनि
+
+## VA-SAN0240  bhūta  भूत  (src DCS)
+gloss: being
+def 1: that which is or exists
+def 2: any living being
+def 3: a spirit (good or evil)
+def 4: the ghost of a deceased person
+places: 28:1 भूतानि ; 30:6 भूतानि ; 34:2 भूतानि ; 69:2 सर्वभूतानां ; 69:8 भूतानि
+
+## VA-SAN0241  vyañj  व्यञ्ज्  (src DCSVA)
+gloss: manifest; display
+def 1: to decorate
+def 2: to anoint thoroughly
+def 3: to adorn
+def 4: to display
+places: 28:2 व्यक्तमध्यानि
+
+## VA-SAN0242  nidhana  निधन  (src DCS)
+gloss: end
+def 1: settling down
+def 2: residence or place of residence
+def 3: domicile
+def 4: receptacle
+places: 28:4 अव्यक्तनिधनान्येव
+
+## VA-SAN0243  paridevanā  परिदेवना  (src DCS)
+gloss: lament
+def 1: complaint
+def 2: lamentation
+places: 28:7 परिदेवना
+
+## VA-SAN0244  āścarya  आश्चर्य  (src DCS)
+gloss: miracle
+def 1: strange appearance
+def 2: a wonder
+def 3: miracle
+def 4: marvel
+places: 29:0 आश्चर्यवत्पश्यति ; 29:1 कश्चिदेनमाश्चर्यवद्वदति ; 29:4 आश्चर्यवच्चैनमन्यः
+
+## VA-SAN0245  vat  वत्  (src DCS)
+gloss: like
+places: 29:0 आश्चर्यवत्पश्यति ; 29:1 कश्चिदेनमाश्चर्यवद्वदति ; 29:4 आश्चर्यवच्चैनमन्यः
+
+## VA-SAN0246  vad  वद्  (src DCS)
+gloss: to speak; to say
+def 1: to speak
+def 2: to say
+def 3: to tell
+def 4: to talk with
+places: 29:1 कश्चिदेनमाश्चर्यवद्वदति ; 36:1 बहून्वदिष्यन्ति
+
+## VA-SAN0247  śru  श्रु  (src DCS)
+gloss: hear
+def 1: to hear
+def 2: to listen to
+def 3: to study
+places: 29:5 शृणोति ; 29:6 श्रुत्वाऽप्येनं ; 39:5 शृणु ; 52:7 श्रोतव्यस्य ; 52:8 श्रुतस्य
+
+## VA-SAN0248  nityam  नित्यम्  (src DCS)
+gloss: always
+def 1: always
+places: 30:1 नित्यमवध्योऽयं
+
+## VA-SAN0249  vadh  वध्  (src DCS)
+gloss: to strike; to kill
+def 1: to strike
+def 2: to kill
+def 3: to murder
+def 4: to destroy
+places: 30:1 नित्यमवध्योऽयं
+
+## VA-SAN0250  svadharma  स्वधर्म  (src DCS)
+gloss: one's own rights; one's own duty
+def 1: one's own rights
+def 2: one's own duty
+def 3: peculiar property
+def 4: peculiarity
+places: 31:0 स्वधर्ममपि ; 33:7 स्वधर्मं
+
+## VA-SAN0251  avekṣ  अवेक्ष्  (src DCS)
+gloss: to look towards; to look at
+def 1: to look towards
+def 2: to look at
+def 3: to behold
+def 4: to perceive
+places: 31:1 चावेक्ष्य
+
+## VA-SAN0252  vikamp  विकम्प्  (src DCS)
+gloss: to tremble greatly; to quiver
+def 1: to tremble greatly
+def 2: to quiver
+def 3: to move about
+def 4: to become changed or deformed
+places: 31:3 विकम्पितुमर्हसि
+
+## VA-SAN0253  dharmya  धर्म्य  (src DCS)
+gloss: legal; legitimate
+def 1: legal
+def 2: legitimate
+def 3: usual
+def 4: customary
+places: 31:4 धर्म्याद्धि ; 33:2 धर्म्यं
+
+## VA-SAN0254  yuddha  युद्ध  (src DCS)
+gloss: fight; war
+def 1: fight
+def 2: war
+def 3: (in astron.) opposition
+def 4: conflict of the planets
+places: 31:5 युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य ; 32:7 युद्धमीदृशम् ; 37:10 युद्धाय ; 38:6 युद्धाय
+
+## VA-SAN0255  kṣatriya  क्षत्रिय  (src DCS)
+gloss: a member of the military or reigning order; a red horse
+def 1: a member of the military or reigning order
+def 2: a red horse
+def 3: name of a people
+places: 31:5 युद्धाच्छ्रेयोऽन्यत्क्षत्रियस्य ; 32:4 क्षत्रियाः
+
+## VA-SAN0256  yadṛcchā  यदृच्छा  (src DCS)
+gloss: self-will; spontaneity
+def 1: self-will
+def 2: spontaneity
+def 3: accident
+def 4: chance
+places: 32:0 यदृच्छया
+
+## VA-SAN0257  svarga  स्वर्ग  (src DCS)
+gloss: heaven; the abode of light and of the gods
+def 1: heaven
+def 2: the abode of light and of the gods
+def 3: heavenly bliss
+def 4: Indra's heaven or paradise
+places: 32:2 स्वर्गद्वारमपावृतम् ; 37:3 स्वर्गं ; 43:1 स्वर्गपरा
+
+## VA-SAN0258  dvāra  द्वार  (src DCS)
+gloss: door; gate
+def 1: door
+def 2: gate
+def 3: passage
+def 4: entrance
+places: 32:2 स्वर्गद्वारमपावृतम्
+
+## VA-SAN0259  apāvṛ  अपावृ  (src DCS)
+gloss: to uncover; to reveal
+def 1: to uncover
+def 2: to reveal
+def 3: to open (the mouth)
+places: 32:2 स्वर्गद्वारमपावृतम्
+
+## VA-SAN0260  sukhin  सुखिन्  (src DCS)
+gloss: possessing or causing happiness or pleasure; happy
+def 1: possessing or causing happiness or pleasure
+def 2: happy
+def 3: joyful
+def 4: pleasant
+places: 32:3 सुखिनः
+
+## VA-SAN0261  labh  लभ्  (src DCS)
+gloss: to take; to seize
+def 1: to take
+def 2: to seize
+def 3: to catch
+def 4: to meet with
+places: 32:6 लभन्ते
+
+## VA-SAN0262  īdṛśa  ईदृश  (src DCS)
+gloss: endowed with such qualities; such
+def 1: endowed with such qualities
+def 2: such
+places: 32:7 युद्धमीदृशम्
+
+## VA-SAN0263  ced  चेद्  (src DCSVA)
+gloss: if
+def 1: (never found at the beginning of a sentence or verse) = ca
+def 2: when
+places: 33:1 चेत्त्वमिमं
+
+## VA-SAN0264  saṃgrāma  संग्राम  (src DCS)
+gloss: an assembly of people; host
+def 1: an assembly of people
+def 2: host
+def 3: troop
+def 4: army
+places: 33:3 सङ्ग्रामं
+
+## VA-SAN0265  tatas  ततस्  (src DCS)
+gloss: from that; in consequence of that
+def 1: from that
+def 2: in consequence of that
+def 3: for that reason
+def 4: consequently
+places: 33:6 ततः ; 36:5 ततो ; 38:5 ततो
+
+## VA-SAN0266  hā  हा  (src DCS)
+gloss: to leave; to abandon
+def 1: to leave
+def 2: to abandon
+def 3: to desert
+def 4: to quit
+places: 33:10 हित्वा ; 50:1 जहातीह
+
+## VA-SAN0267  pāpa  पाप  (src DCS)
+gloss: evil; misfortune
+def 1: evil
+def 2: misfortune
+def 3: ill-luck
+def 4: trouble
+places: 33:11 पापमवाप्स्यसि ; 38:9 पापमवाप्स्यसि
+
+## VA-SAN0268  akīrti  अकीर्ति  (src DCS)
+gloss: ill-fame; disgrace
+def 1: ill-fame
+def 2: disgrace
+places: 34:0 अकीर्तिं ; 34:6 चाकीर्तिर्मरणादतिरिच्यते
+
+## VA-SAN0269  kathay  कथय्  (src DCS)
+gloss: to call; to name
+def 1: to call
+def 2: to name
+def 3: to tell
+def 4: to designate
+places: 34:3 कथयिष्यन्ति
+
+## VA-SAN0270  sambhāvay  सम्भावय्  (src DCS)
+gloss: to cause to be born or produced; to effect
+def 1: to cause to be born or produced
+def 2: to effect
+def 3: to accomplish
+def 4: to make
+places: 34:5 सम्भावितस्य
+
+## VA-SAN0271  maraṇa  मरण  (src DCS)
+gloss: the act of dying; death
+def 1: the act of dying
+def 2: death
+def 3: passing away
+def 4: cessation (as of lightning or rain)
+places: 34:6 चाकीर्तिर्मरणादतिरिच्यते
+
+## VA-SAN0272  atiric  अतिरिच्  (src DCS)
+gloss: to be left with a surplus; to surpass (in a good or bad sense with abl. or acc.)
+def 1: to be left with a surplus
+def 2: to surpass (in a good or bad sense with abl. or acc.)
+def 3: to be superior
+def 4: to predominate
+places: 34:6 चाकीर्तिर्मरणादतिरिच्यते
+
+## VA-SAN0273  bhaya  भय  (src DCS)
+gloss: fear; alarm
+def 1: fear
+def 2: alarm
+def 3: fear of
+def 4: terror
+places: 35:0 भयाद्रणादुपरतं ; 40:8 भयात् ; 56:3 वीतरागभयक्रोधः
+
+## VA-SAN0274  raṇa  रण  (src DCSVA)
+gloss: battle; fight
+def 1: delight
+def 2: pleasure
+def 3: gladness
+def 4: joy
+places: 35:0 भयाद्रणादुपरतं
+
+## VA-SAN0275  uparam  उपरम्  (src DCS)
+gloss: to cease from motion; to stop
+def 1: to cease from motion
+def 2: to stop
+def 3: to cease from action
+def 4: to be inactive or quiet (as a quietist)
+places: 35:0 भयाद्रणादुपरतं
+
+## VA-SAN0276  ratha  रथ  (src DCS)
+gloss: a chariot; car
+def 1: a chariot
+def 2: car
+def 3: esp. a two-wheeled war-chariot (lighter and swifter than the anas)
+def 4: any vehicle or equipage or carriage (applied also to the vehicles of the gods)
+places: 35:3 महारथाः
+
+## VA-SAN0277  bahu  बहु  (src DCS)
+gloss: much; many
+def 1: much
+def 2: many
+def 3: abundant
+def 4: great in quantity
+places: 35:7 बहुमतो ; 36:1 बहून्वदिष्यन्ति ; 41:3 बहुशाखा
+
+## VA-SAN0278  yā  या  (src DCS)
+gloss: to go; to move
+def 1: to go
+def 2: to move
+def 3: to set out
+def 4: to travel
+places: 35:9 यास्यसि
+
+## VA-SAN0279  lāghava  लाघव  (src DCS)
+gloss: swiftness; rapidity
+def 1: swiftness
+def 2: rapidity
+def 3: speed
+def 4: alacrity
+places: 35:10 लाघवम्
+
+## VA-SAN0280  avācya  अवाच्य  (src DCS)
+gloss: not to be addressed; not distinctly expressed
+def 1: not to be addressed
+def 2: not distinctly expressed
+def 3: reproachable
+def 4: not reproachable
+places: 36:0 अवाच्यवादांश्च
+
+## VA-SAN0281  ahita  अहित  (src DCS)
+gloss: unfit; improper
+def 1: unfit
+def 2: improper
+def 3: unadvantageous
+def 4: noxious
+places: 36:2 तवाहिताः
+
+## VA-SAN0282  nind  निन्द्  (src DCS)
+gloss: to blame; to censure
+def 1: to blame
+def 2: to censure
+def 3: to revile
+def 4: to despise
+places: 36:3 निन्दन्तस्तव
+
+## VA-SAN0283  sāmarthya  सामर्थ्य  (src DCS)
+gloss: sameness of aim or object or meaning or signification; belonging or agreeing together (in aim)
+def 1: sameness of aim or object or meaning or signification
+def 2: belonging or agreeing together (in aim)
+def 3: adequacy
+def 4: accordance
+places: 36:4 सामर्थ्यं
+
+## VA-SAN0284  duḥkhatara  दुःखतर  (src DCS)
+gloss: more difficult; worse
+def 1: more difficult
+def 2: worse
+def 3: more painful
+places: 36:6 दुःखतरं
+
+## VA-SAN0285  nu  नु  (src DCS)
+gloss: now
+def 1: now
+places: 36:7 नु
+
+## VA-SAN0286  prāp  प्राप्  (src DCS)
+gloss: to attain to; to reach
+def 1: to attain to
+def 2: to reach
+def 3: to arrive at
+def 4: to meet with
+places: 37:2 प्राप्स्यसि ; 57:1 सर्वत्रानभिस्नेहस्तत्तत्प्राप्य ; 72:5 प्राप्य
+
+## VA-SAN0287  mahī  मही  (src DCS)
+gloss: the earth; soil
+def 1: the earth
+def 2: soil
+def 3: land
+def 4: country
+places: 37:7 महीम्
+
+## VA-SAN0288  niścaya  निश्चय  (src DCS)
+gloss: inquiry; ascertainment
+def 1: inquiry
+def 2: ascertainment
+def 3: fixed opinion
+def 4: conviction
+places: 37:11 कृतनिश्चयः
+
+## VA-SAN0289  lābha  लाभ  (src DCS)
+gloss: meeting with; finding
+def 1: meeting with
+def 2: finding
+def 3: obtaining
+def 4: getting
+places: 38:3 लाभालाभौ
+
+## VA-SAN0290  alābha  अलाभ  (src DCS)
+gloss: non-acquirement; want
+def 1: non-acquirement
+def 2: want
+def 3: deficiency
+def 4: loss (in selling goods)
+places: 38:3 लाभालाभौ
+
+## VA-SAN0291  jaya  जय  (src DCS)
+gloss: conquest; victory
+def 1: conquest
+def 2: victory
+def 3: triumph
+def 4: winning
+places: 38:4 जयाजयौ
+
+## VA-SAN0292  ajaya  अजय  (src DCS)
+gloss: non-victory; defeat
+def 1: non-victory
+def 2: defeat
+def 3: name of a lexicographer
+def 4: name of a river
+places: 38:4 जयाजयौ
+
+## VA-SAN0293  yuj  युज्  (src DCS)
+gloss: to yoke or join or fasten or harness (horses or a chariot); to make ready
+def 1: to yoke or join or fasten or harness (horses or a chariot)
+def 2: to make ready
+def 3: to prepare
+def 4: to arrange
+places: 38:7 युज्यस्व ; 39:7 युक्तो ; 50:0 बुद्धियुक्तो ; 50:5 युज्यस्व ; 51:1 बुद्धियुक्ता ; 61:3 युक्त
+
+## VA-SAN0294  abhidhā  अभिधा  (src DCSVA)
+gloss: say; declare; name
+def 1: to surrender any one to
+def 2: to bring upon (dat.)
+def 3: to put on the furniture of a horse
+def 4: to cover (a country) with an army
+places: 39:1 तेऽभिहिता
+
+## VA-SAN0295  sāṃkhya  सांख्य  (src DCS)
+gloss: name of one of the three great divisions of Hindū philosophy
+def 1: name of one of the three great divisions of Hindū philosophy
+places: 39:2 साङ्ख्ये
+
+## VA-SAN0296  buddhi  बुद्धि  (src DCS)
+gloss: the power of forming and retaining conceptions and general notions; intelligence
+def 1: the power of forming and retaining conceptions and general notions
+def 2: intelligence
+def 3: reason
+def 4: intellect
+places: 39:3 बुद्धिर्योगे ; 39:6 बुद्ध्या ; 41:1 बुद्धिरेकेह ; 41:5 बुद्धयोऽव्यवसायिनाम् ; 44:3 बुद्धिः ; 49:3 बुद्धियोगाद्धनञ्जय ; 49:4 बुद्धौ ; 50:0 बुद्धियुक्तो ; 51:1 बुद्धियुक्ता ; 52:3 बुद्धिर्व्यतितरिष्यति ; 53:6 बुद्धिस्तदा ; 63:3 स्मृतिभ्रंशाद्बुद्धिनाशो ; 63:4 बुद्धिनाशात्प्रणश्यति ; 65:5 बुद्धिः ; 66:1 बुद्धिरयुक्तस्य
+
+## VA-SAN0297  yoga  योग  (src DCS)
+gloss: the act of yoking; joining
+def 1: the act of yoking
+def 2: joining
+def 3: attaching
+def 4: harnessing
+places: 39:3 बुद्धिर्योगे ; 48:0 योगस्थः ; 48:10 योग ; 49:3 बुद्धियोगाद्धनञ्जय ; 50:4 तस्माद्योगाय ; 50:6 योगः ; 53:7 योगमवाप्स्यसि
+
+## VA-SAN0298  karman  कर्मन्  (src DCS)
+gloss: act; action
+def 1: act
+def 2: action
+def 3: performance
+def 4: business
+places: 39:10 कर्मबन्धं ; 43:2 जन्मकर्मफलप्रदाम् ; 47:0 कर्मण्येवाधिकारस्ते ; 47:5 कर्मफलहेतुर्भूर्मा ; 48:2 कर्माणि ; 49:2 कर्म ; 50:7 कर्मसु ; 51:0 कर्मजं
+
+## VA-SAN0299  bandha  बन्ध  (src DCS)
+gloss: binding; tying
+def 1: binding
+def 2: tying
+def 3: a bond
+def 4: tie
+places: 39:10 कर्मबन्धं ; 51:6 जन्मबन्धविनिर्मुक्ताः
+
+## VA-SAN0300  prahā  प्रहा  (src DCS)
+gloss: to leave; to desert
+def 1: to leave
+def 2: to desert
+def 3: to quit
+def 4: to abandon
+places: 39:11 प्रहास्यसि ; 55:1 प्रजहाति
+
+## VA-SAN0301  abhikrama  अभिक्रम  (src DCS)
+gloss: stepping near; approaching
+def 1: stepping near
+def 2: approaching
+def 3: assault
+def 4: attack
+places: 40:0 नेहाभिक्रमनाशोऽस्ति
+
+## VA-SAN0302  nāśa  नाश  (src DCS)
+gloss: the being lost; loss
+def 1: the being lost
+def 2: loss
+def 3: disappearance
+def 4: destruction
+places: 40:0 नेहाभिक्रमनाशोऽस्ति ; 63:3 स्मृतिभ्रंशाद्बुद्धिनाशो ; 63:4 बुद्धिनाशात्प्रणश्यति
+
+## VA-SAN0303  pratyavāya  प्रत्यवाय  (src DCS)
+gloss: decrease; diminution
+def 1: decrease
+def 2: diminution
+def 3: reverse
+def 4: contrary course
+places: 40:1 प्रत्यवायो
+
+## VA-SAN0304  su  सु  (src DCS)
+gloss: good-; very
+def 1: good-
+def 2: very
+def 3: quite
+places: 40:4 स्वल्पमप्यस्य
+
+## VA-SAN0305  alpa  अल्प  (src DCS)
+gloss: small; minute
+def 1: small
+def 2: minute
+def 3: trifling
+def 4: little
+places: 40:4 स्वल्पमप्यस्य
+
+## VA-SAN0306  trā  त्रा  (src DCS)
+gloss: to protect; to preserve
+def 1: to protect
+def 2: to preserve
+def 3: to cherish
+def 4: to defend
+places: 40:6 त्रायते
+
+## VA-SAN0307  vyavasāya  व्यवसाय  (src DCS)
+gloss: strenuous effort or exertion; settled determination
+def 1: strenuous effort or exertion
+def 2: settled determination
+def 3: resolve
+def 4: purpose
+places: 41:0 व्ययसायात्मिका ; 44:2 व्यवसायात्मिका
+
+## VA-SAN0308  ātmaka  आत्मक  (src DCS)
+gloss: having or consisting of the nature or character of (in comp.); consisting or composed of
+def 1: having or consisting of the nature or character of (in comp.)
+def 2: consisting or composed of
+def 3: belonging to or forming the nature of (gen.)
+places: 41:0 व्ययसायात्मिका ; 44:2 व्यवसायात्मिका
+
+## VA-SAN0309  eka  एक  (src DCS)
+gloss: one; alone
+def 1: one
+def 2: alone
+def 3: happening only once
+def 4: single of its kind
+places: 41:1 बुद्धिरेकेह
+
+## VA-SAN0310  kuru  कुरु  (src DCS)
+gloss: name of a people of India and of their country (situated near the country of the Pañcālas); = ṛtvijas (priests)
+def 1: name of a people of India and of their country (situated near the country of the Pañcālas)
+def 2: = ṛtvijas (priests)
+def 3: = kartāras ("doers")
+def 4: name of the ancestor of the Kurus
+places: 41:2 कुरुनन्दन
+
+## VA-SAN0311  nandana  नन्दन  (src DCS)
+gloss: a son; a frog
+def 1: a son
+def 2: a frog
+def 3: a kind of poisonous plant
+def 4: a particular form of temple
+places: 41:2 कुरुनन्दन
+
+## VA-SAN0312  śākhā  शाखा  (src DCS)
+gloss: a branch (lit. and fig.); a limb of the body
+def 1: a branch (lit. and fig.)
+def 2: a limb of the body
+def 3: arm or leg
+def 4: a finger
+places: 41:3 बहुशाखा
+
+## VA-SAN0313  ananta  अनन्त  (src DCS)
+gloss: endless; boundless
+def 1: endless
+def 2: boundless
+def 3: eternal
+def 4: infinite
+places: 41:4 ह्यनन्ताश्च
+
+## VA-SAN0314  avyavasāyin  अव्यवसायिन्  (src DCS)
+gloss: inactive; negligent
+def 1: inactive
+def 2: negligent
+def 3: remiss
+places: 41:5 बुद्धयोऽव्यवसायिनाम्
+
+## VA-SAN0315  puṣp  पुष्प्  (src DCS)
+gloss: to flower
+def 1: to flower
+places: 42:1 पुष्पितां
+
+## VA-SAN0316  vāc  वाच्  (src DCS)
+gloss: speech; voice
+def 1: speech
+def 2: voice
+def 3: talk
+def 4: language
+places: 42:2 वाचं
+
+## VA-SAN0317  pravad  प्रवद्  (src DCS)
+gloss: to speak out; to pronounce
+def 1: to speak out
+def 2: to pronounce
+def 3: to proclaim
+def 4: to declare
+places: 42:3 प्रवदन्त्यविपश्चितः
+
+## VA-SAN0318  vipaścit  विपश्चित्  (src DCS)
+gloss: inspired; wise
+def 1: inspired
+def 2: wise
+def 3: learned
+def 4: versed in or acquainted with (comp.)
+places: 42:3 प्रवदन्त्यविपश्चितः ; 60:4 विपश्चितः
+
+## VA-SAN0319  veda  वेद  (src DCS)
+gloss: knowledge; true or sacred knowledge or lore
+def 1: knowledge
+def 2: true or sacred knowledge or lore
+def 3: knowledge of ritual
+def 4: name of certain celebrated works which constitute the basis of the first period of the Hindū religion
+places: 42:4 वेदवादरताः ; 45:1 वेदा ; 46:5 वेदेषु
+
+## VA-SAN0320  ram  रम्  (src DCSVA)
+gloss: delight in; rejoice
+def 1: to stop
+def 2: to calm
+def 3: to set at rest
+def 4: to delight
+places: 42:4 वेदवादरताः
+
+## VA-SAN0321  vādin  वादिन्  (src DCS)
+gloss: saying; discoursing
+def 1: saying
+def 2: discoursing
+def 3: speaking
+def 4: talking
+places: 42:7 वादिनः
+
+## VA-SAN0322  ātman  आत्मन्  (src DCS)
+gloss: the breath; the soul
+def 1: the breath
+def 2: the soul
+def 3: principle of life and sensation
+def 4: the individual soul
+places: 43:0 कामात्मानः ; 55:5 आत्मन्येवात्मना ; 64:2 आत्मवश्यैर्विधेयात्मा
+
+## VA-SAN0323  para  पर  (src DCSVA)
+gloss: supreme; highest; far
+def 1: far
+def 2: remote
+def 3: opposite
+def 4: previous
+places: 43:1 स्वर्गपरा ; 59:6 परं ; 61:5 मत्परः
+
+## VA-SAN0324  phala  फल  (src DCS)
+gloss: fruit (esp. of trees); the kernel or seed of a fruit
+def 1: fruit (esp. of trees)
+def 2: the kernel or seed of a fruit
+def 3: a nutmeg
+def 4: the 3 myrobalans
+places: 43:2 जन्मकर्मफलप्रदाम् ; 47:2 फलेषु ; 47:5 कर्मफलहेतुर्भूर्मा ; 49:7 फलहेतवः ; 51:3 फलं
+
+## VA-SAN0325  prada  प्रद  (src DCS)
+gloss: giving; yielding
+def 1: giving
+def 2: yielding
+def 3: offering
+def 4: granting
+places: 43:2 जन्मकर्मफलप्रदाम्
+
+## VA-SAN0326  kriyā  क्रिया  (src DCS)
+gloss: doing; performing
+def 1: doing
+def 2: performing
+def 3: performance
+def 4: occupation with (in comp.)
+places: 43:3 क्रियाविशेषबहुलां
+
+## VA-SAN0327  viśeṣa  विशेष  (src DCS)
+gloss: difference between; characteristic difference
+def 1: difference between
+def 2: characteristic difference
+def 3: peculiar mark
+def 4: special property
+places: 43:3 क्रियाविशेषबहुलां
+
+## VA-SAN0328  bahula  बहुल  (src DCS)
+gloss: thick; dense
+def 1: thick
+def 2: dense
+def 3: broad
+def 4: abundant
+places: 43:3 क्रियाविशेषबहुलां
+
+## VA-SAN0329  aiśvarya  ऐश्वर्य  (src DCS)
+gloss: the state of being a mighty lord; sovereignty
+def 1: the state of being a mighty lord
+def 2: sovereignty
+def 3: supremacy
+def 4: power
+places: 43:4 भोगैश्वर्यगतिं ; 44:0 भोगैश्वर्यप्रसक्तानां
+
+## VA-SAN0330  gati  गति  (src DCS)
+gloss: going; moving
+def 1: going
+def 2: moving
+def 3: gait
+def 4: deportment
+places: 43:4 भोगैश्वर्यगतिं
+
+## VA-SAN0331  prati  प्रति  (src DCS)
+gloss: near to; against
+def 1: near to
+def 2: against
+def 3: in opposition to
+def 4: back
+places: 43:5 प्रति
+
+## VA-SAN0332  prasañj  प्रसञ्ज्  (src DCS)
+gloss: to hang on; to cling to
+def 1: to hang on
+def 2: to cling to
+def 3: to be attached to the world
+def 4: to result
+places: 44:0 भोगैश्वर्यप्रसक्तानां
+
+## VA-SAN0333  apahṛ  अपहृ  (src DCS)
+gloss: to snatch away; to carry off
+def 1: to snatch away
+def 2: to carry off
+def 3: to plunder
+def 4: to remove
+places: 44:1 तयाऽपहृतचेतसाम्
+
+## VA-SAN0334  samādhi  समाधि  (src DCS)
+gloss: putting together; joining or combining with (instr.)
+def 1: putting together
+def 2: joining or combining with (instr.)
+def 3: a joint or a particular position of the neck
+def 4: union
+places: 44:4 समाधौ ; 53:5 समाधावचला ; 54:5 समाधिस्थस्य
+
+## VA-SAN0335  vidhā  विधा  (src DCS)
+gloss: to distribute; to apportion
+def 1: to distribute
+def 2: to apportion
+def 3: to grant
+def 4: to bestow
+places: 44:6 विधीयते ; 64:2 आत्मवश्यैर्विधेयात्मा
+
+## VA-SAN0336  traiguṇya  त्रैगुण्य  (src DCS)
+gloss: the state of consisting of 3 threads; tripleness
+def 1: the state of consisting of 3 threads
+def 2: tripleness
+def 3: having the 3 Guṇas
+def 4: having the 3 Guṇas
+places: 45:0 त्रैगुण्यविषया
+
+## VA-SAN0337  viṣaya  विषय  (src DCS)
+gloss: sphere (of influence or activity); dominion
+def 1: sphere (of influence or activity)
+def 2: dominion
+def 3: kingdom
+def 4: territory
+places: 45:0 त्रैगुण्यविषया ; 59:0 विषया ; 62:1 विषयान्पुंसः ; 64:1 विषयानिन्द्रियैश्चरन्
+
+## VA-SAN0338  nistraiguṇya  निस्त्रैगुण्य  (src DCS)
+gloss: destitute of the three Guṇas
+def 1: destitute of the three Guṇas
+places: 45:2 निस्त्रैगुण्यो
+
+## VA-SAN0339  nirdvaṃdva  निर्द्वंद्व  (src DCS)
+gloss: indifferent to the alternatives or opposite pairs (of feelings); neither glad nor sorry
+def 1: indifferent to the alternatives or opposite pairs (of feelings)
+def 2: neither glad nor sorry
+def 3: not standing in mutual relation
+def 4: independent (as brahman)
+places: 45:4 निर्द्वन्द्वो
+
+## VA-SAN0340  sattva  सत्त्व  (src DCS)
+gloss: being; existence
+def 1: being
+def 2: existence
+def 3: reality
+def 4: true essence
+places: 45:5 नित्यसत्त्वस्थो
+
+## VA-SAN0341  stha  स्थ  (src DCS)
+gloss: standing; staying
+def 1: standing
+def 2: staying
+def 3: abiding
+def 4: being situated in
+places: 45:5 नित्यसत्त्वस्थो ; 48:0 योगस्थः ; 54:5 समाधिस्थस्य
+
+## VA-SAN0342  niryogakṣema  निर्योगक्षेम  (src DCS)
+gloss: free from care or anxiety about acquisition or possession
+def 1: free from care or anxiety about acquisition or possession
+places: 45:6 निर्योगक्षेम
+
+## VA-SAN0343  ātmavat  आत्मवत्  (src DCS)
+gloss: having a soul; self-possessed
+def 1: having a soul
+def 2: self-possessed
+def 3: composed
+def 4: prudent
+places: 45:7 आत्मवान्
+
+## VA-SAN0344  yāvat  यावत्  (src DCS)
+gloss: as great; as many
+def 1: as great
+def 2: as many
+def 3: as frequent
+def 4: as long
+places: 46:0 यावानर्थ
+
+## VA-SAN0345  udapāna  उदपान  (src DCS)
+gloss: a well; name of a place
+def 1: a well
+def 2: name of a place
+places: 46:1 उदपाने
+
+## VA-SAN0346  sarvatas  सर्वतस्  (src DCS)
+gloss: from all sides; in every direction
+def 1: from all sides
+def 2: in every direction
+def 3: everywhere
+def 4: around (acc.)
+places: 46:2 सर्वतः
+
+## VA-SAN0347  samplu  सम्प्लु  (src DCS)
+gloss: to flow or stream together; to meet (as waters)
+def 1: to flow or stream together
+def 2: to meet (as waters)
+def 3: to be heaped or massed together (as clouds)
+def 4: to founder
+places: 46:3 सम्प्लुतोदके
+
+## VA-SAN0348  udaka  उदक  (src DCS)
+gloss: water; the ceremony of offering water to a dead person
+def 1: water
+def 2: the ceremony of offering water to a dead person
+def 3: ablution (as a ceremony)
+def 4: a particular metre
+places: 46:3 सम्प्लुतोदके
+
+## VA-SAN0349  tāvat  तावत्  (src DCS)
+gloss: so great; so much
+def 1: so great
+def 2: so much
+def 3: so far
+def 4: so many
+places: 46:4 तावान्सर्वेषु
+
+## VA-SAN0350  brāhmaṇa  ब्राह्मण  (src DCS)
+gloss: one who has divine knowledge (sometimes applied to Agni); a Brāhman
+def 1: one who has divine knowledge (sometimes applied to Agni)
+def 2: a Brāhman
+def 3: a man belonging to the 1st of the 3 twice-born classes and of the 4 original divisions of the Hindū body
+def 4: a Brāhman in the second stage (between Mātra and Śrotriya)
+places: 46:6 ब्राह्मणस्य
+
+## VA-SAN0351  adhikāra  अधिकार  (src DCS)
+gloss: topic; paragraph or minor section
+def 1: topic
+def 2: paragraph or minor section
+def 3: governing-rule
+def 4: authority
+places: 47:0 कर्मण्येवाधिकारस्ते
+
+## VA-SAN0352  kadācana  कदाचन  (src DCS)
+gloss: ever; sometimes
+def 1: ever
+def 2: sometimes
+def 3: at any time
+places: 47:3 कदाचन
+
+## VA-SAN0353  hetu  हेतु  (src DCS)
+gloss: motive; cause
+def 1: motive
+def 2: cause
+def 3: cause of
+def 4: reason for
+places: 47:5 कर्मफलहेतुर्भूर्मा ; 49:7 फलहेतवः
+
+## VA-SAN0354  saṅga  सङ्ग  (src DCS)
+gloss: sticking; clinging to
+def 1: sticking
+def 2: clinging to
+def 3: touch
+def 4: contact with
+places: 47:7 सङ्गोऽस्त्वकर्मणि ; 48:3 सङ्गं ; 62:2 सङ्गस्तेषूपजायते ; 62:3 सङ्गात्सञ्जायते
+
+## VA-SAN0355  akarman  अकर्मन्  (src DCS)
+gloss: absence of work; observances
+def 1: absence of work
+def 2: observances
+def 3: improper work
+def 4: crime
+places: 47:7 सङ्गोऽस्त्वकर्मणि
+
+## VA-SAN0356  dhanaṃjaya  धनंजय  (src DCSVA)
+gloss: Dhanaṃjaya (name of Arjuna)
+def 1: fire
+def 2: a particular vital air supposed to nourish the body
+def 3: Plumbago Zeylanica
+def 4: name of Arjuna
+places: 48:5 धनञ्जय ; 49:3 बुद्धियोगाद्धनञ्जय
+
+## VA-SAN0357  siddhi  सिद्धि  (src DCS)
+gloss: accomplishment; performance
+def 1: accomplishment
+def 2: performance
+def 3: fulfilment
+def 4: complete attainment (of any object)
+places: 48:6 सिद्ध्यसिद्ध्योः
+
+## VA-SAN0358  asiddhi  असिद्धि  (src DCS)
+gloss: imperfect accomplishment; failure
+def 1: imperfect accomplishment
+def 2: failure
+def 3: (in logic) want of proof
+def 4: conclusion not warranted by the premises
+places: 48:6 सिद्ध्यसिद्ध्योः
+
+## VA-SAN0359  dūra  दूर  (src DCS)
+gloss: distant; far
+def 1: distant
+def 2: far
+def 3: remote
+def 4: long (away)
+places: 49:0 दूरेण
+
+## VA-SAN0360  avara  अवर  (src DCS)
+gloss: below; low
+def 1: below
+def 2: low
+def 3: mean
+def 4: unimportant
+places: 49:1 ह्यवरं
+
+## VA-SAN0361  śaraṇa  शरण  (src DCS)
+gloss: shelter; place of shelter or refuge or rest
+def 1: shelter
+def 2: place of shelter or refuge or rest
+def 3: hut
+def 4: house
+places: 49:5 शरणमन्विच्छ
+
+## VA-SAN0362  anviṣ  अन्विष्  (src DCS)
+gloss: to seek; to desire
+def 1: to seek
+def 2: to desire
+def 3: to search
+def 4: to aim at
+places: 49:5 शरणमन्विच्छ
+
+## VA-SAN0363  kṛpaṇa  कृपण  (src DCS)
+gloss: pitiable; miserable
+def 1: pitiable
+def 2: miserable
+def 3: poor
+def 4: wretched
+places: 49:6 कृपणाः
+
+## VA-SAN0364  sukṛta  सुकृत  (src DCS)
+gloss: a good or righteous deed; meritorious act
+def 1: a good or righteous deed
+def 2: meritorious act
+def 3: virtue
+def 4: a benefit
+places: 50:3 सुकृतदुष्कृते
+
+## VA-SAN0365  duṣkṛta  दुष्कृत  (src DCS)
+gloss: evil action; sin
+def 1: evil action
+def 2: sin
+def 3: guilt
+def 4: a particular class of sins
+places: 50:3 सुकृतदुष्कृते
+
+## VA-SAN0366  kauśala  कौशल  (src DCSVA)
+gloss: skill; cleverness
+def 1: well-being
+def 2: welfare
+def 3: good fortune
+def 4: prosperity
+places: 50:8 कौशलम्
+
+## VA-SAN0367  ja  ज  (src DCS)
+gloss: ifc. born or descended from; produced or caused by
+def 1: ifc. born or descended from
+def 2: produced or caused by
+def 3: born or produced in or at or upon
+def 4: growing in
+places: 51:0 कर्मजं
+
+## VA-SAN0368  manīṣin  मनीषिन्  (src DCS)
+gloss: thoughtful; intelligent
+def 1: thoughtful
+def 2: intelligent
+def 3: wise
+def 4: sage
+places: 51:5 मनीषिणः
+
+## VA-SAN0369  vinirmuc  विनिर्मुच्  (src DCS)
+gloss: to abandon; to relinquish (the body)
+def 1: to abandon
+def 2: to relinquish (the body)
+def 3: to let loose
+def 4: to free
+places: 51:6 जन्मबन्धविनिर्मुक्ताः
+
+## VA-SAN0370  pada  पद  (src DCS)
+gloss: a step; pace
+def 1: a step
+def 2: pace
+def 3: stride
+def 4: a footstep
+places: 51:7 पदं
+
+## VA-SAN0371  anāmaya  अनामय  (src DCS)
+gloss: healthy; salubrious
+def 1: healthy
+def 2: salubrious
+places: 51:8 गच्छन्त्यनामयम्
+
+## VA-SAN0372  yadā  यदा  (src DCS)
+gloss: when; at what time
+def 1: when
+def 2: at what time
+def 3: whenever
+places: 52:0 यदा ; 53:2 यदा ; 55:2 यदा ; 58:0 यदा
+
+## VA-SAN0373  moha  मोह  (src DCS)
+gloss: loss of consciousness; bewilderment
+def 1: loss of consciousness
+def 2: bewilderment
+def 3: perplexity
+def 4: distraction
+places: 52:2 मोहकलिलं
+
+## VA-SAN0374  kalila  कलिल  (src DCS)
+gloss: a large heap; thicket
+def 1: a large heap
+def 2: thicket
+def 3: confusion
+def 4: disorder
+places: 52:2 मोहकलिलं
+
+## VA-SAN0375  vyatitṛ  व्यतितृ  (src DCS)
+gloss: to pass completely across; to overcome
+def 1: to pass completely across
+def 2: to overcome
+places: 52:3 बुद्धिर्व्यतितरिष्यति
+
+## VA-SAN0376  tadā  तदा  (src DCS)
+gloss: at that time; then
+def 1: at that time
+def 2: then
+def 3: in that case (often used redundantly)
+places: 52:4 तदा ; 53:6 बुद्धिस्तदा ; 55:7 स्थितप्रज्ञस्तदोच्यते
+
+## VA-SAN0377  nirveda  निर्वेद  (src DCS)
+gloss: despair; complete indifference
+def 1: despair
+def 2: complete indifference
+def 3: disregard of worldly objects
+def 4: loathing
+places: 52:6 निर्वेदं
+
+## VA-SAN0378  śruti  श्रुति  (src DCS)
+gloss: hearing; listening
+def 1: hearing
+def 2: listening
+def 3: the ear
+def 4: organ or power of hearing
+places: 53:0 श्रुतिविप्रतिपन्ना
+
+## VA-SAN0379  vipratipad  विप्रतिपद्  (src DCS)
+gloss: to go in different or opposite directions; to turn here and there
+def 1: to go in different or opposite directions
+def 2: to turn here and there
+def 3: to roam
+def 4: to wander (said of the senses)
+places: 53:0 श्रुतिविप्रतिपन्ना
+
+## VA-SAN0380  sthā  स्था  (src DCS)
+gloss: to stand; to station one's self
+def 1: to stand
+def 2: to station one's self
+def 3: to get upon
+def 4: to stay
+places: 53:3 स्थास्यति ; 54:2 स्थितप्रज्ञस्य ; 54:7 स्थितधीः ; 55:7 स्थितप्रज्ञस्तदोच्यते ; 56:4 स्थितधीर्मुनिरुच्यते ; 72:7 स्थित्वाऽस्यामन्तकालेऽपि
+
+## VA-SAN0381  niścala  निश्चल  (src DCS)
+gloss: motionless; immovable
+def 1: motionless
+def 2: immovable
+def 3: fixed
+def 4: steady
+places: 53:4 निश्चला
+
+## VA-SAN0382  bhāṣā  भाषा  (src DCS)
+gloss: speech; language (esp. common or vernacular speech)
+def 1: speech
+def 2: language (esp. common or vernacular speech)
+def 3: any Prākṛt dialect or a particular group of 5 of them
+def 4: description
+places: 54:4 भाषा
+
+## VA-SAN0383  keśava  केशव  (src DCS)
+gloss: name of Vishnu or Krishna; name of the month Mārgaśīrsha
+def 1: name of Vishnu or Krishna
+def 2: name of the month Mārgaśīrsha
+def 3: Rottleria tinctoria
+def 4: name of the author of a lexicon called Kalpadru
+places: 54:6 केशव
+
+## VA-SAN0384  dhī  धी  (src DCS)
+gloss: thought; religious thought
+def 1: thought
+def 2: religious thought
+def 3: reflection
+def 4: meditation
+places: 54:7 स्थितधीः ; 56:4 स्थितधीर्मुनिरुच्यते
+
+## VA-SAN0385  prabhāṣ  प्रभाष्  (src DCS)
+gloss: to speak; to tell
+def 1: to speak
+def 2: to tell
+def 3: to declare
+def 4: to disclose
+places: 54:9 प्रभाषेत
+
+## VA-SAN0386  kim  किम्  (src DCS)
+gloss: why?; what for?
+def 1: why?
+def 2: what for?
+places: 54:10 किमासीत ; 54:12 किम्
+
+## VA-SAN0387  ās  आस्  (src DCS)
+gloss: to sit; to sit down
+def 1: to sit
+def 2: to sit down
+def 3: to rest
+def 4: to lie
+places: 54:10 किमासीत ; 61:4 आसीत
+
+## VA-SAN0388  vraj  व्रज्  (src DCS)
+gloss: to go; to walk
+def 1: to go
+def 2: to walk
+def 3: to proceed
+def 4: to travel
+places: 54:11 व्रजेत
+
+## VA-SAN0389  manas  मनस्  (src DCS)
+gloss: mind (in its widest sense as applied to all the mental powers); intellect
+def 1: mind (in its widest sense as applied to all the mental powers)
+def 2: intellect
+def 3: intelligence
+def 4: understanding
+places: 55:4 मनोगतान् ; 56:0 दुःखेष्वनुद्विग्नमनाः ; 60:9 मनः ; 67:3 यन्मनोऽनु
+
+## VA-SAN0390  tuṣ  तुष्  (src DCS)
+gloss: to become calm; to be satisfied
+def 1: to become calm
+def 2: to be satisfied
+def 3: to satisfy
+def 4: to appease
+places: 55:6 तुष्टः
+
+## VA-SAN0391  anudvigna  अनुद्विग्न  (src DCS)
+gloss: free from apprehension or perplexity; easy in mind
+def 1: free from apprehension or perplexity
+def 2: easy in mind
+places: 56:0 दुःखेष्वनुद्विग्नमनाः
+
+## VA-SAN0392  vigam  विगम्  (src DCS)
+gloss: to go asunder; to sever
+def 1: to go asunder
+def 2: to sever
+def 3: to separate
+def 4: to go away
+places: 56:2 विगतस्पृहः
+
+## VA-SAN0393  spṛhā  स्पृहा  (src DCS)
+gloss: eager desire; desire
+def 1: eager desire
+def 2: desire
+def 3: covetousness
+def 4: envy
+places: 56:2 विगतस्पृहः
+
+## VA-SAN0394  vī  वी  (src DCS)
+gloss: to pass through; to traverse
+def 1: to pass through
+def 2: to traverse
+def 3: to go apart
+def 4: to diverge
+places: 56:3 वीतरागभयक्रोधः
+
+## VA-SAN0395  rāga  राग  (src DCS)
+gloss: the act of colouring or dyeing; colour
+def 1: the act of colouring or dyeing
+def 2: colour
+def 3: hue
+def 4: tint
+places: 56:3 वीतरागभयक्रोधः ; 64:0 रागद्वेषवियुक्तैस्तुं
+
+## VA-SAN0396  krodha  क्रोध  (src DCS)
+gloss: anger; wrath
+def 1: anger
+def 2: wrath
+def 3: passion
+def 4: Anger (personified as a child of Lobha and Nikṛti)
+places: 56:3 वीतरागभयक्रोधः ; 62:5 कामात्क्रोधोऽभिजायते ; 63:0 क्रोधाद्भवति
+
+## VA-SAN0397  muni  मुनि  (src DCSVA)
+gloss: sage; ascetic
+def 1: impulse
+def 2: eagerness (?)
+def 3: any one who is moved by inward impulse
+def 4: an inspired or ecstatic person
+places: 56:4 स्थितधीर्मुनिरुच्यते ; 69:12 मुनेः
+
+## VA-SAN0398  sarvatra  सर्वत्र  (src DCS)
+gloss: everywhere; in every case
+def 1: everywhere
+def 2: in every case
+def 3: always
+def 4: at all times
+places: 57:1 सर्वत्रानभिस्नेहस्तत्तत्प्राप्य
+
+## VA-SAN0399  anabhisneha  अनभिस्नेह  (src DCS)
+gloss: without affection; cold
+def 1: without affection
+def 2: cold
+def 3: unimpassioned
+places: 57:1 सर्वत्रानभिस्नेहस्तत्तत्प्राप्य
+
+## VA-SAN0400  śubha  शुभ  (src DCS)
+gloss: splendid; bright
+def 1: splendid
+def 2: bright
+def 3: beautiful
+def 4: pleasant
+places: 57:2 शुभाशुभम्
+
+## VA-SAN0401  aśubha  अशुभ  (src DCS)
+gloss: not beautiful or agreeable; disagreeable
+def 1: not beautiful or agreeable
+def 2: disagreeable
+def 3: inauspicious
+def 4: bad
+places: 57:2 शुभाशुभम्
+
+## VA-SAN0402  abhinand  अभिनन्द्  (src DCS)
+gloss: to please; to rejoice at
+def 1: to please
+def 2: to rejoice at
+def 3: to salute
+def 4: to welcome
+places: 57:3 नाभिनन्दति
+
+## VA-SAN0403  dviṣ  द्विष्  (src DCS)
+gloss: to hate; to show hatred against
+def 1: to hate
+def 2: to show hatred against
+def 3: to be hostile or unfriendly
+def 4: to be a rival or a match for
+places: 57:5 द्वेष्टि
+
+## VA-SAN0404  pratiṣṭhā  प्रतिष्ठा  (src DCS)
+gloss: to stand; to stay
+def 1: to stand
+def 2: to stay
+def 3: to abide
+def 4: to dwell
+places: 57:8 प्रतिष्ठिता ; 58:7 प्रतिष्ठिता ; 61:11 प्रतिष्ठिता ; 68:6 प्रतिष्ठिता
+
+## VA-SAN0405  saṃhṛ  संहृ  (src DCS)
+gloss: to bring or draw together; to unite
+def 1: to bring or draw together
+def 2: to unite
+def 3: to compress
+def 4: to collect
+places: 58:1 संहरते
+
+## VA-SAN0406  kūrma  कूर्म  (src DCS)
+gloss: tortoise; turtle
+def 1: tortoise
+def 2: turtle
+def 3: the earth considered as a tortoise swimming on the waters
+def 4: one of the airs of the human body
+places: 58:3 कूर्मोऽङ्गानीव
+
+## VA-SAN0407  aṅga  अङ्ग  (src DCS)
+gloss: a limb of the body; a limb
+def 1: a limb of the body
+def 2: a limb
+def 3: a member
+def 4: the body
+places: 58:3 कूर्मोऽङ्गानीव
+
+## VA-SAN0408  sarvaśas  सर्वशस्  (src DCS)
+gloss: wholly; completely
+def 1: wholly
+def 2: completely
+def 3: entirely
+def 4: thoroughly
+places: 58:4 सर्वशः ; 68:3 सर्वशः
+
+## VA-SAN0409  vinivṛt  विनिवृत्  (src DCS)
+gloss: to turn back; to return
+def 1: to turn back
+def 2: to return
+def 3: to turn away
+def 4: to desist or cease from (abl.)
+places: 59:1 विनिवर्तन्ते
+
+## VA-SAN0410  nirāhāra  निराहार  (src DCS)
+gloss: having no food or abstaining from it
+def 1: having no food or abstaining from it
+places: 59:2 निराहारस्य
+
+## VA-SAN0411  rasa  रस  (src DCS)
+gloss: the sap or juice of plants; Juice of fruit
+def 1: the sap or juice of plants
+def 2: Juice of fruit
+def 3: any liquid or fluid
+def 4: the best or finest or prime part of anything
+places: 59:4 रसवर्जं ; 59:5 रसोऽप्यस्य
+
+## VA-SAN0412  varjam  वर्जम्  (src DCS)
+gloss: (ifc.) with the exception of ...
+def 1: (ifc.) with the exception of ...
+places: 59:4 रसवर्जं
+
+## VA-SAN0413  nivṛt  निवृत्  (src DCS)
+gloss: to turn back; to stop (trans. and intrans.)
+def 1: to turn back
+def 2: to stop (trans. and intrans.)
+def 3: to return from (abl.) to
+def 4: to return into life
+places: 59:8 निवर्तते
+
+## VA-SAN0414  yat  यत्  (src DCSVA)
+gloss: strive; endeavour
+def 1: to place in order
+def 2: to marshal
+def 3: to join
+def 4: to connect
+places: 60:0 यततो
+
+## VA-SAN0415  pramāthin  प्रमाथिन्  (src DCS)
+gloss: stirring about; tearing
+def 1: stirring about
+def 2: tearing
+def 3: rending
+def 4: troubling
+places: 60:6 प्रमाथीनि
+
+## VA-SAN0416  hṛ  हृ  (src DCS)
+gloss: to take; to bear
+def 1: to take
+def 2: to bear
+def 3: to carry in or on
+def 4: to take away
+places: 60:7 हरन्ति ; 67:6 हरति
+
+## VA-SAN0417  prasabham  प्रसभम्  (src DCS)
+gloss: violently; forcibly
+def 1: violently
+def 2: forcibly
+def 3: very much
+def 4: quickly
+places: 60:8 प्रसभं
+
+## VA-SAN0418  saṃyam  संयम्  (src DCS)
+gloss: to hold together; to hold in
+def 1: to hold together
+def 2: to hold in
+def 3: to hold fast
+def 4: to restrain
+places: 61:2 संयम्य
+
+## VA-SAN0419  vaśa  वश  (src DCS)
+gloss: will; wish
+def 1: will
+def 2: wish
+def 3: desire
+def 4: authority
+places: 61:6 वशे
+
+## VA-SAN0420  dhyā  ध्या  (src DCS)
+gloss: to think of; to imagine
+def 1: to think of
+def 2: to imagine
+def 3: to contemplate
+def 4: to meditate on
+places: 62:0 ध्यायतो
+
+## VA-SAN0421  puṃs  पुंस्  (src DCS)
+gloss: a man; a male being
+def 1: a man
+def 2: a male being
+def 3: (in gram.) a masculine
+def 4: a human being
+places: 62:1 विषयान्पुंसः ; 71:2 सर्वान्पुमांश्चरति
+
+## VA-SAN0422  upajan  उपजन्  (src DCS)
+gloss: to be produced or originate in addition; to be added or put to
+def 1: to be produced or originate in addition
+def 2: to be added or put to
+def 3: to follow (as a consequence)
+def 4: to be born
+places: 62:2 सङ्गस्तेषूपजायते ; 65:2 हानिरस्योपजायते
+
+## VA-SAN0423  saṃjan  संजन्  (src DCS)
+gloss: to be born or produced together with (abl.); to be born from
+def 1: to be born or produced together with (abl.)
+def 2: to be born from
+def 3: to arise or come forth from (abl.)
+def 4: to come into existence
+places: 62:3 सङ्गात्सञ्जायते
+
+## VA-SAN0424  abhijan  अभिजन्  (src DCS)
+gloss: to be born for or to; to claim as one's birthright
+def 1: to be born for or to
+def 2: to claim as one's birthright
+def 3: to be born or produced
+def 4: to be reproduced or born again
+places: 62:5 कामात्क्रोधोऽभिजायते
+
+## VA-SAN0425  sammoha  सम्मोह  (src DCS)
+gloss: stupefaction; bewilderment
+def 1: stupefaction
+def 2: bewilderment
+def 3: confusion
+def 4: insensibility
+places: 63:1 सम्मोहः ; 63:2 सम्मोहात्स्मृतिविभ्रमः
+
+## VA-SAN0426  smṛti  स्मृति  (src DCS)
+gloss: remembrance; reminiscence
+def 1: remembrance
+def 2: reminiscence
+def 3: thinking of or upon
+def 4: calling to mind
+places: 63:2 सम्मोहात्स्मृतिविभ्रमः ; 63:3 स्मृतिभ्रंशाद्बुद्धिनाशो
+
+## VA-SAN0427  vibhrama  विभ्रम  (src DCS)
+gloss: moving to and fro; rolling or whirling about
+def 1: moving to and fro
+def 2: rolling or whirling about
+def 3: restlessness
+def 4: unsteadiness
+places: 63:2 सम्मोहात्स्मृतिविभ्रमः
+
+## VA-SAN0428  bhraṃśa  भ्रंश  (src DCS)
+gloss: falling or slipping down or off; decline
+def 1: falling or slipping down or off
+def 2: decline
+def 3: decay
+def 4: disappearance
+places: 63:3 स्मृतिभ्रंशाद्बुद्धिनाशो
+
+## VA-SAN0429  praṇaś  प्रणश्  (src DCS)
+gloss: to be lost; to disappear
+def 1: to be lost
+def 2: to disappear
+def 3: to vanish
+def 4: to flee
+places: 63:4 बुद्धिनाशात्प्रणश्यति
+
+## VA-SAN0430  dveṣa  द्वेष  (src DCS)
+gloss: hatred; dislike
+def 1: hatred
+def 2: dislike
+def 3: repugnance
+def 4: enmity to (comp.)
+places: 64:0 रागद्वेषवियुक्तैस्तुं
+
+## VA-SAN0431  viyuj  वियुज्  (src DCS)
+gloss: to disjoin; to detach
+def 1: to disjoin
+def 2: to detach
+def 3: to divide
+def 4: to separate from or deprive of
+places: 64:0 रागद्वेषवियुक्तैस्तुं
+
+## VA-SAN0432  car  चर्  (src DCSVA)
+gloss: move; go about; roam
+def 1: to observe (a vow)
+places: 64:1 विषयानिन्द्रियैश्चरन् ; 67:2 चरतां ; 71:2 सर्वान्पुमांश्चरति
+
+## VA-SAN0433  vaśya  वश्य  (src DCS)
+gloss: to be subjected; subdued
+def 1: to be subjected
+def 2: subdued
+def 3: tamed
+def 4: humbled
+places: 64:2 आत्मवश्यैर्विधेयात्मा
+
+## VA-SAN0434  prasāda  प्रसाद  (src DCS)
+gloss: clearness; brightness
+def 1: clearness
+def 2: brightness
+def 3: pellucidnees
+def 4: purity
+places: 64:3 प्रसादमधिगच्छति ; 65:0 प्रसादे
+
+## VA-SAN0435  adhigam  अधिगम्  (src DCS)
+gloss: to go up to; to approach
+def 1: to go up to
+def 2: to approach
+def 3: to overtake
+def 4: to approach for sexual intercourse
+places: 64:3 प्रसादमधिगच्छति ; 71:7 शान्तिमधिगच्छति
+
+## VA-SAN0436  hāni  हानि  (src DCS)
+gloss: abandonment; relinquishment
+def 1: abandonment
+def 2: relinquishment
+def 3: taking off
+def 4: laying aside (ornaments)
+places: 65:2 हानिरस्योपजायते
+
+## VA-SAN0437  prasad  प्रसद्  (src DCS)
+gloss: to fall into the power of (acc.); to settle down
+def 1: to fall into the power of (acc.)
+def 2: to settle down
+def 3: to grow clear and bright
+def 4: to become placid or tranquil (as the sea or sky)
+places: 65:3 प्रसन्नचेतसो
+
+## VA-SAN0438  āśu  आशु  (src DCS)
+gloss: quickly
+def 1: quickly
+places: 65:4 ह्याशु
+
+## VA-SAN0439  paryavasthā  पर्यवस्था  (src DCS)
+gloss: to become firm or steady; to fill
+def 1: to become firm or steady
+def 2: to fill
+def 3: to pervade (acc.)
+def 4: to stay
+places: 65:6 पर्यवतिष्ठते
+
+## VA-SAN0440  ayukta  अयुक्त  (src DCS)
+gloss: not yoked; not harnessed
+def 1: not yoked
+def 2: not harnessed
+def 3: not connected
+def 4: not united (as vowels)
+places: 66:1 बुद्धिरयुक्तस्य ; 66:3 चायुक्तस्य
+
+## VA-SAN0441  bhāvanā  भावना  (src DCS)
+gloss: ascertainment; feeling of devotion
+def 1: ascertainment
+def 2: feeling of devotion
+def 3: faith in
+def 4: reflection
+places: 66:4 भावना
+
+## VA-SAN0442  abhāvayat  अभावयत्  (src DCS)
+gloss: not caring about bhāvanā
+def 1: not caring about bhāvanā
+places: 66:6 चाभावयतः
+
+## VA-SAN0443  śānti  शान्ति  (src DCS)
+gloss: tranquillity; peace
+def 1: tranquillity
+def 2: peace
+def 3: quiet
+def 4: peace or calmness of mind
+places: 66:7 शान्तिरशान्तस्य ; 70:9 शान्तिमाप्नोति ; 71:7 शान्तिमधिगच्छति
+
+## VA-SAN0444  śam  शम्  (src DCSVA)
+gloss: be calm; be quiet
+def 1: to toil at
+def 2: to fatigue one's self
+def 3: to arrange
+def 4: to be quiet
+places: 66:7 शान्तिरशान्तस्य
+
+## VA-SAN0446  vāyu  वायु  (src DCS)
+gloss: wind
+def 1: wind
+def 2: air (as one of the 5 elements)
+def 3: the god of the wind
+def 4: breathing
+places: 67:8 वायुर्नावमिवाम्भसि
+
+## VA-SAN0447  nau  नौ  (src DCS)
+gloss: ship
+def 1: a ship
+def 2: boat
+def 3: vessel
+def 4: name of a particular appearance of the moon
+places: 67:8 वायुर्नावमिवाम्भसि
+
+## VA-SAN0448  ambhas  अम्भस्  (src DCS)
+gloss: body of water; water
+def 1: water
+def 2: the celestial waters
+def 3: power
+def 4: fruitfulness
+places: 67:8 वायुर्नावमिवाम्भसि
+
+## VA-SAN0449  nigrah  निग्रह्  (src DCS)
+gloss: to hold down; to lower
+def 1: to hold down
+def 2: to lower
+def 3: to depress
+def 4: to keep or hold back
+places: 68:2 निगृहीतानि
+
+## VA-SAN0450  niśā  निशा  (src DCS)
+gloss: night; a vision
+def 1: night
+def 2: a vision
+def 3: dream
+def 4: turmeric
+places: 69:1 निशा ; 69:10 निशा
+
+## VA-SAN0451  jāgṛ  जागृ  (src DCS)
+gloss: to be awake or watchful; to awake
+def 1: to be awake or watchful
+def 2: to awake
+def 3: to watch over
+def 4: to be attentive to or intent on
+places: 69:4 जागर्ति ; 69:7 जाग्रति
+
+## VA-SAN0452  saṃyamin  संयमिन्  (src DCS)
+gloss: who or what restrains or curbs or subdues; one who subdues his passions
+def 1: who or what restrains or curbs or subdues
+def 2: one who subdues his passions
+def 3: tied up (as hair)
+places: 69:5 संयमी
+
+## VA-SAN0453  āpṝ  आपॄ  (src DCS)
+gloss: to fill up; to fulfil
+def 1: to fill up
+def 2: to fulfil
+def 3: to fill
+def 4: to do any one's desire
+places: 70:0 आपूर्यमाणमचलप्रतिष्ठं
+
+## VA-SAN0454  pratiṣṭhā  प्रतिष्ठा  (src DCS)
+gloss: standing still; resting
+def 1: standing still
+def 2: resting
+def 3: remaining
+def 4: steadfastness
+places: 70:0 आपूर्यमाणमचलप्रतिष्ठं
+
+## VA-SAN0455  samudra  समुद्र  (src DCS)
+gloss: the sea; ocean (in Veda also "the aerial waters")
+def 1: the sea
+def 2: ocean (in Veda also "the aerial waters")
+def 3: name of the number four
+def 4: a large Soma vessel
+places: 70:1 समुद्रमापः
+
+## VA-SAN0456  praviś  प्रविश्  (src DCS)
+gloss: to enter; to go into
+def 1: to enter
+def 2: to go into
+def 3: to resort to (acc. or loc.)
+def 4: to marry
+places: 70:2 प्रविशन्ति ; 70:6 प्रविशन्ति
+
+## VA-SAN0457  yadvat  यद्वत्  (src DCS)
+gloss: in which way; as (correlative of tadvat and evam)
+def 1: in which way
+def 2: as (correlative of tadvat and evam)
+places: 70:3 यद्वत्
+
+## VA-SAN0458  tadvat  तद्वत्  (src DCS)
+gloss: like that; thus
+def 1: like that
+def 2: thus
+def 3: so (correlative of yadvat)
+places: 70:4 तद्वत्कामा
+
+## VA-SAN0459  āp  आप्  (src DCS)
+gloss: to reach; to overtake
+def 1: to reach
+def 2: to overtake
+def 3: to meet with
+def 4: to fall upon
+places: 70:9 शान्तिमाप्नोति
+
+## VA-SAN0460  kāmin  कामिन्  (src DCS)
+gloss: a lover; gallant
+def 1: a lover
+def 2: gallant
+def 3: anxious husband
+def 4: the ruddy goose
+places: 70:11 कामकामी
+
+## VA-SAN0461  niḥspṛha  निःस्पृह  (src DCS)
+gloss: free from desire; not longing for
+def 1: free from desire
+def 2: not longing for
+places: 71:3 निःस्पृहः
+
+## VA-SAN0462  nirmama  निर्मम  (src DCS)
+gloss: unselfish; free from all wordly connections
+def 1: unselfish
+def 2: free from all wordly connections
+def 3: indifferent to
+places: 71:4 निर्ममो
+
+## VA-SAN0463  nirahaṃkāra  निरहंकार  (src DCS)
+gloss: free from egotism; unselfish
+def 1: free from egotism
+def 2: unselfish
+def 3: humble
+places: 71:5 निरहङ्कारः
+
+## VA-SAN0464  brāhma  ब्राह्म  (src DCS)
+gloss: relating to Brahma or Brahmā; holy
+def 1: relating to Brahma or Brahmā
+def 2: holy
+def 3: sacred
+def 4: divine
+places: 72:1 ब्राह्मी
+
+## VA-SAN0465  sthiti  स्थिति  (src DCS)
+gloss: standing upright or firmly; not falling
+def 1: standing upright or firmly
+def 2: not falling
+def 3: standing
+def 4: staying
+places: 72:2 स्थितिः
+
+## VA-SAN0466  vimuh  विमुह्  (src DCS)
+gloss: to be confused; to become bewildered or stupefied
+def 1: to be confused
+def 2: to become bewildered or stupefied
+def 3: to faint away
+places: 72:6 विमुह्यति
+
+## VA-SAN0467  kāla  काल  (src DCS)
+gloss: time; the proper time or season for
+def 1: time
+def 2: the proper time or season for
+def 3: a spot
+def 4: tense
+places: 72:7 स्थित्वाऽस्यामन्तकालेऽपि
+
+## VA-SAN0468  brahman  ब्रह्मन्  (src DCSVA)
+gloss: Brahman, the Absolute; priest
+def 1: one who Prays
+def 2: a devot or religious man
+def 3: a Brāhman who is a knower of Vedic texts or spells
+def 4: one versed in sacred knowledge
+places: 72:8 ब्रह्म
+
+## VA-SAN0469  nirvāṇa  निर्वाण  (src DCS)
+gloss: blowing out; extinction
+def 1: blowing out
+def 2: extinction
+def 3: cessation
+def 4: setting
+places: 72:9 निर्वाणमृच्छति
+
+## VA-SAN0470  ṛch  ऋछ्  (src DCS)
+gloss: to go; to send
+def 1: to go
+def 2: to send
+def 3: to harm
+def 4: to set in motion
+places: 72:9 निर्वाणमृच्छति
+
+## VA-SAN0471  anuvidhā  अनुविधा  (src DCSVA)
+gloss: follow; conform to
+def 1: to greet respectfully
+def 2: to distribute
+def 3: to act accordingly to
+places: 67:4 विधीयते

@@ -1,0 +1,12 @@
+{
+ "words": 680,
+ "wordsCompared": 670,
+ "stepZeroWordsLeftOut": 10,
+ "missingInB": 0,
+ "componentsA": 1082,
+ "componentsAgreeing": 977,
+ "agreement": 0.903,
+ "wholeWordSame": 576,
+ "wholeWordAgreement": 0.8597,
+ "disagreements": 101
+}

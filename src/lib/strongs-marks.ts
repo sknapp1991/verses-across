@@ -2,7 +2,7 @@
  * KJV+ ("Original-word numbers"): the pure parts. Where each tagged word's small Strong's number goes in a verse, how
  * it is written, and the little summaries the word card shows. No DOM, no fetching: scripts/test-strongs-marks.mts.
  */
-import { spans, TAGGED, type Tag } from "./strongs";
+import { BETA_VERSIONS, spans, TAGGED, type Tag } from "./strongs";
 import { t as tEn, type Translate } from "@/i18n";
 
 /** A number after a word: `at` = the character offset just after the word, `word` = the word as printed. */
@@ -12,12 +12,12 @@ export type Mark = { at: number; nums: string[]; word: string };
  * Word numbers in the order given, each once ("G1722", "G1722" → one): Strong's ("G3056", "H430"), STEPBible's extended
  * Greek ("G20001") and our own ids for words neither has ("VA-G0012", lib/strongs.ts AI_LINKED).
  */
-export const uniqNums = (nums: string[]) => nums.filter((n, i) => /^(?:[HG]|VA-[A-Z])\d+$/.test(n) && nums.indexOf(n) === i);
+export const uniqNums = (nums: string[]) => nums.filter((n, i) => /^(?:[HG]|VA-[A-Z](?:[A-Z]{2})?)\d+$/.test(n) && nums.indexOf(n) === i);
 
 /** The superscript as printed: just the digits ("3056"), several joined with a middle dot ("1722·746"); ours as "va12". */
 export function numLabel(nums: string[]): string {
   return uniqNums(nums)
-    .map((n) => (n.startsWith("VA-") ? `va${Number(n.slice(4))}` : n.slice(1)))
+    .map((n) => (n.startsWith("VA-") ? `va${Number(n.replace(/^VA-[A-Z]+/, ""))}` : n.slice(1)))
     .join("·");
 }
 
@@ -33,7 +33,9 @@ export function numKind(nums: string[]): "H" | "G" | "HG" | "" {
 export function numsSpoken(nums: string[]): string {
   const u = uniqNums(nums);
   if (!u.length) return "";
-  return `Strong’s ${u.length === 1 ? u[0] : `${u.slice(0, -1).join(", ")} and ${u[u.length - 1]}`}`;
+  // (our own ids are not Strong's: "word number VA-SAN0005")
+  const name = u.every((n) => n.startsWith("VA-")) ? "Word number" : "Strong’s";
+  return `${name} ${u.length === 1 ? u[0] : `${u.slice(0, -1).join(", ")} and ${u[u.length - 1]}`}`;
 }
 
 /** The numbers to print in one verse: after each tagged word found in the text, in reading order. */
@@ -149,10 +151,18 @@ export const unpadNum = (n: string) => n.replace(/^([HG])0*(?=\d)/, "$1");
 /* ---------- the switch (Dec 28: the "#" in a column's header, the Aa Text panel, ?nums=) ---------- */
 
 /** Whether a column's header gets the "#" switch: only Bibles whose words carry numbers (lib/strongs.ts TAGGED). */
-export const numsButtonFor = (versionId: string) => TAGGED.has(versionId);
+export const numsButtonFor = (versionId: string) => TAGGED.has(versionId) || BETA_VERSIONS.has(versionId);
 
 /** Any of these (shown) versions carries numbers: the Aa panel's switch then says nothing more. */
-export const anyTagged = (versions: string[]) => versions.some((v) => TAGGED.has(v));
+export const anyTagged = (versions: string[]) => versions.some((v) => TAGGED.has(v) || BETA_VERSIONS.has(v));
+
+/** The verses ("2:13") of a book's tags where this number is used, in reading order (the word card's "Also in"). */
+export function placesOf(tags: Record<string, Tag[]> | null | undefined, num: string): string[] {
+  if (!tags) return [];
+  const out = Object.keys(tags).filter((k) => tags[k].some(([, ...ns]) => ns.includes(num)));
+  const n = (k: string) => k.split(":").map(Number);
+  return out.sort((a, b) => n(a)[0] - n(b)[0] || n(a)[1] - n(b)[1]);
+}
 
 /** The one name of the switch everywhere ("#" in a header, the Aa panel, Settings); aria-pressed says on or off. */
 export const NUMS_NAME = "Original-word numbers";

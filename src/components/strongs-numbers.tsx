@@ -11,7 +11,7 @@
  */
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { getSettings, updateSettings, useSettings } from "@/lib/settings";
-import { aiLinked, aiNote, APPROX, lexicon, loadTags, nextSlice, tagFolder, TAGGED, tapPad, type Tag } from "@/lib/strongs";
+import { aiLinked, aiNote, APPROX, lexicon, loadTags, nextSlice, numsWork, tagFolder, TAGGED, tapPad, type Tag } from "@/lib/strongs";
 import { anyTagged, numKind, numLabel, numsAsked, numsName, numsStep, shortGloss, taggedPhrase, withoutNums, type NumsStep, type Mark } from "@/lib/strongs-marks";
 import { getVersion } from "@/lib/catalog";
 import { getLanguage } from "@/lib/languages";
@@ -124,14 +124,14 @@ export function useNumsParam(at: string) {
 
 /** The tags of the tagged versions on screen, for this book (only while the numbers are on; the same files Words mode loads). */
 export function useStrongsMarks(work: string, book: string, versions: string[]): StrongsMarks {
-  const on = useStrongsOn() && work === "bible";
+  const on = useStrongsOn() && numsWork(work); // (the Bible, and beta-numbered originals: lib/strongs.ts BETA_LINKED)
   const list = versions.filter((v) => tagFolder(v, book)); // (AI-linked books of a column too: lib/strongs.ts AI_LINKED)
-  const key = `${book}|${list.join(",")}`;
+  const key = `${work}|${book}|${list.join(",")}`;
   const [got, setGot] = useState<{ key: string; value: StrongsMarks } | null>(null);
   useEffect(() => {
     if (!on) return;
     let live = true;
-    const [b, ids] = key.split("|");
+    const [w, b, ids] = key.split("|");
     const vs = ids ? ids.split(",") : [];
     Promise.all(vs.map((v) => loadTags(v, b).then((t) => [v, t] as const))).then((all) => {
       if (!live) return;
@@ -143,7 +143,7 @@ export function useStrongsMarks(work: string, book: string, versions: string[]):
           const folder = tagFolder(v, b);
           if (folder && folder !== v) tags.set(folder, t);
         }
-      setGot({ key, value: { work: "bible", book: b, tags } });
+      setGot({ key, value: { work: w, book: b, tags } });
     });
     return () => {
       live = false;
@@ -349,7 +349,7 @@ export function StrongsHover() {
           <span key={l.n} className="block py-0.5">
             <span className={`font-semibold ${l.n[0] === "H" ? "sn-ink-h" : "sn-ink-g"}`}>{l.n}</span>{" "}
             {l.lemma && (
-              <span className="font-serif text-sm" lang={l.n[0] === "H" ? "he" : "el"}>
+              <span className="font-serif text-sm" lang={l.n[0] === "H" ? "he" : l.n.startsWith("VA-SAN") ? "sa" : "el"}>
                 {l.lemma}
               </span>
             )}{" "}
@@ -399,7 +399,7 @@ export function StrongsTextRow() {
   const { ref, versions } = useReaderState();
   const t = useT();
   const ui = useUiLang();
-  if (SITE_SIDE === "library" || ref.work !== "bible") return null;
+  if (SITE_SIDE === "library" || !numsWork(ref.work)) return null;
   const none = !anyTagged(versions);
   return (
     <Switch

@@ -1,0 +1,30 @@
+at	decision	kind	fix	reason
+2:5	no	none		an has its own DCS entry (213304, "negation before vowels") and lemmaKey counts "an" as "a"; the only change would be a spelling of the same lemma, so per the prompt it stays (note: it leaves an and a as two ids, VA-SAN0022 and VA-SAN0025)
+7:8	yes	gloss	śiṣya = pupil; disciple	the gloss is a proper name; here (and in DCS's def) it is the common noun pupil
+56:4	yes	gloss	muni = sage; ascetic	"impulse; eagerness (?)" misleads; sthitadhīr muniḥ is the sage of steady mind (Besant: sage); DCS's def has "an inspired or ecstatic person"
+66:7	yes	gloss	śam = be calm; be quiet	aśānta is the uncalm man, set beside śānti; the gloss gives the other śam (toil); "to be quiet" is in this entry's own def; 66:7 is its only place
+67:2	yes	gloss	car = move; go about; roam	the alchemy gloss is useless here; caratām (67:2), carati (71:2) and 64:1 are moving, roaming among sense objects
+67:3	yes	lemma	yad|manas	FORMAT joins preverbs to the root: anu-vidhīyate is anu-vi-dhā -> anuvidhā, so anu leaves 67:3 and 67:4 becomes anuvidhā ("follow, conform to"); vidhā "distribute" misleads here
+69:12	yes	gloss	muni = sage; ascetic	same lemma as 56:4; muneḥ "of the sage" (Besant: sage)
+71:2	yes	gloss	car = move; go about; roam	same lemma as 67:2; carati = goes about
+72:8	yes	gloss	brahman = Brahman, the Absolute; priest	here brahma(nirvāṇa) is the neuter Absolute; the masculine "one who prays" gloss misleads; 72:8 is the lemma's only place in chapter 2, kept with a short second sense since the DCS id is the masculine entry
+2:0	yes	gloss	śrī = glory; splendour (honorific)	"mister" is badly misleading in śrī-bhagavān; DCS def gives light, radiance, splendour; the honorific prefix means glorious, blessed
+11:0	yes	gloss	śrī = glory; splendour (honorific)	same lemma as 2:0
+55:0	yes	gloss	śrī = glory; splendour (honorific)	same lemma as 2:0
+3:8	yes	gloss	utthā = stand up; rise	uttiṣṭha is "stand up!"; "be active" hides the basic sense, which DCS's def gives first
+37:8	yes	gloss	utthā = stand up; rise	same lemma as 3:8; uttiṣṭha "stand up"
+6:4	no	none		yat (VA-SAN0078) is its own DCS entry (73227), the indeclinable conjunction, kept by an earlier ruling; switching to yad is only a spelling of a lemma with its own DCS entry; gloss "that" is acceptable for yad vā "or whether"
+13:6	yes	gloss	antara = other; another; interior	dehāntara is "another body"; "interior" alone misleads; "other, another" is a standard dictionary sense of antara; 13:6 is its only place
+28:2	yes	gloss	vyañj = manifest; display	vyakta is "manifest" (Besant: manifested); "decorate; anoint" misleads; "display" is in DCS's def
+33:1	yes	gloss	ced = if	the gloss is a garbled usage note and lacks the basic sense "if" that cet has in "atha cet tvam" (but if you)
+35:0	yes	gloss	raṇa = battle; fight	raṇād uparatam is "withdrawn from battle"; "delight; pleasure" is badly misleading; battle is a main dictionary sense of raṇa; 35:0 is its only place
+39:1	yes	gloss	abhidhā = say; declare; name	abhihitā is "declared, set forth" (Besant: declared); "surrender; bring upon" misleads; 39:1 is its only place
+42:4	yes	gloss	ram = delight in; rejoice	vedavādaratāḥ is "delighting in the Veda's words"; "stop; calm" misleads; "to delight" is in DCS's def; 42:4 is its only place
+43:1	yes	gloss	para = supreme; highest; far	svargaparāḥ (heaven as highest aim), param (59:6, the Supreme) and matparaḥ (61:5, intent on me) all ask "supreme, highest"; "far" kept as the spatial sense
+48:5	yes	gloss	dhanaṃjaya = Dhanaṃjaya (name of Arjuna)	in the vocative here it is Arjuna's name (in DCS's def); "fire; vital air" is badly misleading
+49:3	yes	gloss	dhanaṃjaya = Dhanaṃjaya (name of Arjuna)	same lemma as 48:5
+50:8	yes	gloss	kauśala = skill; cleverness	yogaḥ karmasu kauśalam is "yoga is skill in action"; "well-being; welfare" is badly misleading; skill is a standard dictionary sense; 50:8 is its only place
+59:6	yes	gloss	para = supreme; highest; far	same lemma as 43:1; param dṛṣṭvā "having seen the Supreme"
+60:0	yes	gloss	yat = strive; endeavour	yatataḥ is "of the one striving"; "place in order; marshal" misleads; strive is this root's main sense; 60:0 is its only place
+61:5	yes	gloss	para = supreme; highest; far	same lemma as 43:1; matparaḥ "intent on me as supreme"
+#DONE 27 yes, 2 no

@@ -1,0 +1,472 @@
+id	translit	action	new_gloss	drop_def	reason
+VA-SAN0001	saṃjaya	gloss	Sañjaya (the narrator)		name given as a name only
+VA-SAN0002	vac	keep			
+VA-SAN0003	tad	gloss	that; he, she, it		tad is 'that'
+VA-SAN0004	tathā	keep			
+VA-SAN0005	kṛpā	keep			
+VA-SAN0006	āviś	keep			
+VA-SAN0007	aśru	keep			
+VA-SAN0008	pṛ	keep			
+VA-SAN0009	ākula	gloss	troubled; agitated		sense used of eyes in 2:1
+VA-SAN0010	īkṣaṇa	keep			
+VA-SAN0011	viṣad	keep			
+VA-SAN0012	idam	keep			
+VA-SAN0013	vākya	keep			
+VA-SAN0014	madhusūdana	gloss	slayer of Madhu (Krishna)		epithet, not only a name
+VA-SAN0015	śrī	keep			
+VA-SAN0016	bhagavant	gloss	blessed one; lord		too narrow as only Krishna
+VA-SAN0017	kutas	gloss	whence; how		2:2 and 2:66 ask whence/how
+VA-SAN0018	tvad	keep			
+VA-SAN0019	kaśmala	keep			
+VA-SAN0020	viṣama	gloss	crisis; difficult time		2:2 at this crisis
+VA-SAN0021	samupasthā	keep			
+VA-SAN0022	an	keep			
+VA-SAN0023	ārya	gloss	noble; honourable		anārya = ignoble
+VA-SAN0024	juṣ	gloss	favour; practise		anārya-juṣṭa = practised by the ignoble
+VA-SAN0025	a	keep			
+VA-SAN0026	svargya	keep			
+VA-SAN0027	kīrti	keep			
+VA-SAN0028	kara	keep			
+VA-SAN0029	arjuna	keep			
+VA-SAN0030	klaibya	keep			
+VA-SAN0031	mā	keep			
+VA-SAN0032	sma	gloss	indeed (emphatic particle)		with mā in 2:3
+VA-SAN0033	gam	keep			
+VA-SAN0034	pārtha	gloss	son of Pṛthā (Arjuna)		epithet
+VA-SAN0035	na	keep			
+VA-SAN0036	etad	keep			
+VA-SAN0037	upapad	keep			
+VA-SAN0038	kṣudra	keep			
+VA-SAN0039	hṛdaya	keep			
+VA-SAN0040	daurbalya	keep			
+VA-SAN0041	tyaj	keep			
+VA-SAN0042	utthā	keep			
+VA-SAN0043	paraṃtapa	keep			
+VA-SAN0044	katham	keep			
+VA-SAN0045	bhīṣma	keep			
+VA-SAN0046	mad	keep			
+VA-SAN0047	saṃkhya	keep			
+VA-SAN0048	droṇa	keep			
+VA-SAN0049	ca	keep			
+VA-SAN0050	iṣu	keep			
+VA-SAN0051	pratiyudh	keep			
+VA-SAN0052	pūjā	keep			
+VA-SAN0053	arha	keep			
+VA-SAN0054	ari	keep			
+VA-SAN0055	sūdana	keep			
+VA-SAN0056	guru	gloss	venerable elder; teacher		2:5 elders and teachers
+VA-SAN0057	han	keep			
+VA-SAN0058	hi	gloss	for; indeed		explanatory and emphatic particle
+VA-SAN0059	mahat	keep			
+VA-SAN0060	anubhāva	keep			
+VA-SAN0061	śreyas	keep			
+VA-SAN0062	bhuj	keep			
+VA-SAN0063	bhaikṣya	keep			
+VA-SAN0064	api	gloss	even; also		main senses in ch.2
+VA-SAN0065	iha	keep			
+VA-SAN0066	loka	gloss	world		not the planet
+VA-SAN0067	artha	gloss	wealth; purpose; object		2:5 wealth, 2:46 use, 2:58 sense-objects
+VA-SAN0068	kāma	gloss	desire		desire is the ch.2 sense
+VA-SAN0069	tu	keep			
+VA-SAN0070	eva	keep			
+VA-SAN0071	bhoga	keep			
+VA-SAN0072	rudhira	keep			
+VA-SAN0073	pradih	keep			
+VA-SAN0074	vid	keep			
+VA-SAN0075	katara	keep			
+VA-SAN0076	asmad	keep			
+VA-SAN0077	garīyas	gloss	better; weightier		2:6 which is better
+VA-SAN0078	yat	gloss	whether (in yad vā)		defs are of another word; 2:6 yad vā
+VA-SAN0079	vā	keep			
+VA-SAN0080	ji	keep			
+VA-SAN0081	yadi	keep			
+VA-SAN0082	yad	keep			
+VA-SAN0083	jijīviṣ	keep			
+VA-SAN0084	avasthā	keep			
+VA-SAN0085	pramukha	keep			
+VA-SAN0086	dhārtarāṣṭra	gloss	sons of Dhṛtarāṣṭra		patronymic, not a name
+VA-SAN0087	kārpaṇya	gloss	faintheartedness; pitiful weakness		kārpaṇya-doṣa in 2:7
+VA-SAN0088	doṣa	gloss	fault; flaw		not calamity
+VA-SAN0089	upahan	keep			
+VA-SAN0090	svabhāva	keep			
+VA-SAN0091	pracch	keep			
+VA-SAN0092	dharma	gloss	duty; right way		2:7 confused about duty; 2:40 this discipline
+VA-SAN0093	sammuh	keep			
+VA-SAN0094	cetas	keep			
+VA-SAN0095	as	keep			
+VA-SAN0096	niścitam	keep			
+VA-SAN0097	brū	keep			
+VA-SAN0098	śiṣya	keep			
+VA-SAN0099	śās	keep			
+VA-SAN0100	prapad	gloss	take refuge in; resort to		2:7 prapanna
+VA-SAN0101	prapaś	keep			
+VA-SAN0102	apanud	keep			
+VA-SAN0103	śoka	keep			
+VA-SAN0104	ucchoṣaṇa	keep			
+VA-SAN0105	indriya	keep			
+VA-SAN0106	avāp	keep			
+VA-SAN0107	bhūmi	gloss	earth; land		not the planet name
+VA-SAN0108	asapatna	keep			
+VA-SAN0109	ṛdh	gloss	prosper		ṛddha prosperous
+VA-SAN0110	rājya	keep			
+VA-SAN0111	sura	gloss	god		Deva is a loanword
+VA-SAN0112	ādhipatya	keep			
+VA-SAN0113	evam	keep			
+VA-SAN0114	hṛṣīkeśa	gloss	lord of the senses (Krishna)		epithet
+VA-SAN0115	guḍākeśa	gloss	thick-haired one (Arjuna)		epithet
+VA-SAN0116	yudh	keep			
+VA-SAN0117	iti	keep			
+VA-SAN0118	govinda	gloss	Govinda (Krishna)		epithet
+VA-SAN0119	tūṣṇīm	keep			
+VA-SAN0120	bhū	keep			
+VA-SAN0121	ha	gloss	indeed		bīja sense not used here
+VA-SAN0122	prahas	keep			
+VA-SAN0123	iva	keep			
+VA-SAN0124	bhārata	gloss	descendant of Bharata		epithet, vocative to Arjuna and Dhṛtarāṣṭra
+VA-SAN0125	senā	keep			
+VA-SAN0126	ubhaya	keep			
+VA-SAN0127	madhya	keep			
+VA-SAN0128	vacas	gloss	word; speech		not statement
+VA-SAN0129	śuc	keep			
+VA-SAN0130	anuśuc	keep			
+VA-SAN0131	prajñā	keep			
+VA-SAN0132	vāda	keep			
+VA-SAN0133	bhāṣ	keep			
+VA-SAN0134	gatāsu	keep			
+VA-SAN0135	paṇḍita	gloss	wise man; learned		not 'intellectual'
+VA-SAN0136	jātu	keep			
+VA-SAN0137	janādhipa	keep			
+VA-SAN0138	sarva	keep			
+VA-SAN0139	atas	gloss	from this; hence		2:12 ataḥ param = from now on
+VA-SAN0140	param	keep			
+VA-SAN0141	dehin	gloss	embodied one; soul		2:13, 2:22, 2:30 the indweller
+VA-SAN0142	yathā	drop		4	def 4 repeats def 2
+VA-SAN0143	deha	keep			
+VA-SAN0144	kaumāra	keep			
+VA-SAN0145	yauvana	keep			
+VA-SAN0146	jarā	keep			
+VA-SAN0147	antara	gloss	other; another		2:13 deha-antara another body
+VA-SAN0148	prāpti	gloss	attaining; obtaining		2:13 attaining another body
+VA-SAN0149	dhīra	gloss	steadfast; wise		the dhīra of 2:13, 2:15
+VA-SAN0150	tatra	keep			
+VA-SAN0151	muh	gloss	be deluded; be bewildered		not 'err'
+VA-SAN0152	mātrā	gloss	sense object; matter		mātrā-sparśa = contacts with sense objects
+VA-SAN0153	sparśa	keep			
+VA-SAN0154	kaunteya	gloss	son of Kuntī (Arjuna)		epithet
+VA-SAN0155	śīta	gloss	cold		adjective/noun pair with heat
+VA-SAN0156	uṣṇa	gloss	heat		adjective/noun pair with cold
+VA-SAN0157	sukha	keep			
+VA-SAN0158	duḥkha	keep			
+VA-SAN0159	da	keep			
+VA-SAN0160	āgama	keep			
+VA-SAN0161	apāyin	keep			
+VA-SAN0162	anitya	keep			
+VA-SAN0163	titikṣ	gloss	endure; bear		'want to leave' is not used here
+VA-SAN0164	vyathay	keep			
+VA-SAN0165	puruṣa	keep			
+VA-SAN0166	ṛṣabha	gloss	bull; best of		puruṣa-ṛṣabha = bull among men
+VA-SAN0167	sama	keep			
+VA-SAN0168	amṛta	keep			
+VA-SAN0169	tva	keep			
+VA-SAN0170	kḷp	keep			
+VA-SAN0171	asat	keep			
+VA-SAN0172	vid	gloss	be found; exist		passive vidyate = there is
+VA-SAN0173	bhāva	keep			
+VA-SAN0174	abhāva	keep			
+VA-SAN0175	dṛś	keep			
+VA-SAN0176	anta	keep			
+VA-SAN0177	tattva	keep			
+VA-SAN0178	darśin	gloss	seeing; seer		tattva-darśin = seer of truth
+VA-SAN0179	vināśin	gloss	perishing; perishable		a-vināśin = imperishable
+VA-SAN0180	tan	gloss	spread; pervade		tatam = pervaded (2:17)
+VA-SAN0181	vināśa	keep			
+VA-SAN0182	avyaya	keep			
+VA-SAN0183	kaścit	keep			
+VA-SAN0184	kṛ	gloss	do; make		defs are rare senses; 2:33, 2:48 do
+VA-SAN0185	arh	keep			
+VA-SAN0186	antavat	keep			
+VA-SAN0187	nitya	keep			
+VA-SAN0188	śarīrin	gloss	embodied one		2:18 the embodied
+VA-SAN0189	nāśin	keep			
+VA-SAN0190	pramā	keep			
+VA-SAN0191	tasmāt	keep			
+VA-SAN0192	enad	gloss	him; it		unstressed pronoun 'him/it'
+VA-SAN0193	hantṛ	keep			
+VA-SAN0194	man	gloss	think; regard		not 'think of'
+VA-SAN0195	ubh	keep			
+VA-SAN0196	vijñā	keep			
+VA-SAN0197	jan	keep			
+VA-SAN0198	mṛ	keep			
+VA-SAN0199	kadācid	keep			
+VA-SAN0200	bhūyas	keep			
+VA-SAN0201	aja	keep			
+VA-SAN0202	śāśvata	keep			
+VA-SAN0203	purāṇa	keep			
+VA-SAN0204	śarīra	keep			
+VA-SAN0205	avināśin	keep			
+VA-SAN0206	ka	keep			
+VA-SAN0207	ghātay	keep			
+VA-SAN0208	vāsas	keep			
+VA-SAN0209	jṝ	keep			
+VA-SAN0210	vihā	gloss	cast off; leave		2:22 casting off clothes, 2:71
+VA-SAN0211	nava	keep			
+VA-SAN0212	grah	keep			
+VA-SAN0213	nara	keep			
+VA-SAN0214	apara	keep			
+VA-SAN0215	anya	keep			
+VA-SAN0216	saṃyā	gloss	pass into; go to		2:22 passes into new bodies
+VA-SAN0217	chid	keep			
+VA-SAN0218	śastra	keep			
+VA-SAN0219	dah	keep			
+VA-SAN0220	pāvaka	keep			
+VA-SAN0221	kleday	keep			
+VA-SAN0222	ap	keep			
+VA-SAN0223	śoṣay	keep			
+VA-SAN0224	māruta	keep			
+VA-SAN0225	klid	keep			
+VA-SAN0226	śuṣ	keep			
+VA-SAN0227	sthāṇu	keep			
+VA-SAN0228	acala	keep			
+VA-SAN0229	sanātana	keep			
+VA-SAN0230	avyakta	gloss	unmanifest		Gita sense
+VA-SAN0231	cintay	keep			
+VA-SAN0232	vikṛ	keep			
+VA-SAN0233	atha	gloss	but if; and		2:26, 2:33 atha = but if
+VA-SAN0234	bāhu	keep			
+VA-SAN0235	dhruva	keep			
+VA-SAN0236	mṛtyu	keep			
+VA-SAN0237	janman	gloss	birth		'reincarnation' is a gloss not a sense
+VA-SAN0238	parihṛ	gloss	avoid; put aside		a-parihārya = unavoidable
+VA-SAN0239	ādi	keep			
+VA-SAN0240	bhūta	keep			
+VA-SAN0241	vyañj	keep			
+VA-SAN0242	nidhana	keep			
+VA-SAN0243	paridevanā	keep			
+VA-SAN0244	āścarya	gloss	wonder		not 'miracle'
+VA-SAN0245	vat	keep			
+VA-SAN0246	vad	keep			
+VA-SAN0247	śru	keep			
+VA-SAN0248	nityam	keep			
+VA-SAN0249	vadh	keep			
+VA-SAN0250	svadharma	gloss	one's own duty		'rights' not the sense here
+VA-SAN0251	avekṣ	gloss	look at; consider		2:31 considering your own duty
+VA-SAN0252	vikamp	gloss	waver; tremble		2:31 you should not waver
+VA-SAN0253	dharmya	gloss	righteous; lawful		2:31, 2:33 a righteous war
+VA-SAN0254	yuddha	keep			
+VA-SAN0255	kṣatriya	gloss	member of the warrior class		'red horse' not used
+VA-SAN0256	yadṛcchā	gloss	chance		2:32 come by chance
+VA-SAN0257	svarga	gloss	heaven		shorter, same sense
+VA-SAN0258	dvāra	keep			
+VA-SAN0259	apāvṛ	gloss	open; uncover		2:32 an open door
+VA-SAN0260	sukhin	gloss	happy		shorter, same sense
+VA-SAN0261	labh	gloss	obtain; gain		2:32 who obtain such a war
+VA-SAN0262	īdṛśa	gloss	such		shorter, same sense
+VA-SAN0263	ced	drop		1	def 1 is a usage note, not a meaning
+VA-SAN0264	saṃgrāma	gloss	battle; war		not 'assembly of people'
+VA-SAN0265	tatas	gloss	then; therefore		2:33, 2:36, 2:38
+VA-SAN0266	hā	keep			
+VA-SAN0267	pāpa	gloss	sin; evil		2:33, 2:38 incur sin
+VA-SAN0268	akīrti	keep			
+VA-SAN0269	kathay	gloss	tell; relate		2:34 will tell of your dishonour
+VA-SAN0270	sambhāvay	gloss	esteem; honour		sambhāvita = one held in esteem
+VA-SAN0271	maraṇa	keep			
+VA-SAN0272	atiric	gloss	exceed; be worse than		2:34 dishonour exceeds death
+VA-SAN0273	bhaya	keep			
+VA-SAN0274	raṇa	keep			
+VA-SAN0275	uparam	gloss	withdraw; cease		2:35 withdrawn from battle
+VA-SAN0276	ratha	keep			
+VA-SAN0277	bahu	keep			
+VA-SAN0278	yā	keep			
+VA-SAN0279	lāghava	gloss	lightness; low esteem		2:35 you will be held light
+VA-SAN0280	avācya	gloss	not to be spoken		2:36 words not to be spoken
+VA-SAN0281	ahita	gloss	hostile; enemy		2:36 your enemies
+VA-SAN0282	nind	keep			
+VA-SAN0283	sāmarthya	gloss	ability; strength		2:36 your prowess
+VA-SAN0284	duḥkhatara	keep			
+VA-SAN0285	nu	gloss	indeed; now		2:36 kiṃ nu
+VA-SAN0286	prāp	keep			
+VA-SAN0287	mahī	keep			
+VA-SAN0288	niścaya	gloss	resolve; determination		2:37 kṛta-niścaya resolved
+VA-SAN0289	lābha	gloss	gain		2:38 gain and loss
+VA-SAN0290	alābha	gloss	loss; non-gain		2:38 gain and loss
+VA-SAN0291	jaya	keep			
+VA-SAN0292	ajaya	keep			
+VA-SAN0293	yuj	gloss	join; engage; be disciplined		2:38 engage, 2:50 joined, 2:61 disciplined
+VA-SAN0294	abhidhā	keep			
+VA-SAN0295	sāṃkhya	gloss	Sāṃkhya; reasoned understanding		2:39 in Sāṃkhya, not the later school only
+VA-SAN0296	buddhi	gloss	understanding; intelligence		main ch.2 sense
+VA-SAN0297	yoga	gloss	yoga; discipline		not 'act of yoking'; 2:48, 2:50
+VA-SAN0298	karman	keep			
+VA-SAN0299	bandha	gloss	bond; bondage		2:39, 2:51
+VA-SAN0300	prahā	keep			
+VA-SAN0301	abhikrama	gloss	effort; undertaking		2:40 no effort is lost
+VA-SAN0302	nāśa	keep			
+VA-SAN0303	pratyavāya	gloss	adverse result; harm		2:40 no adverse result
+VA-SAN0304	su	keep			
+VA-SAN0305	alpa	keep			
+VA-SAN0306	trā	keep			
+VA-SAN0307	vyavasāya	gloss	resolve; determination		2:41, 2:44
+VA-SAN0308	ātmaka	gloss	having the nature of		suffix sense, shorter
+VA-SAN0309	eka	keep			
+VA-SAN0310	kuru	keep			
+VA-SAN0311	nandana	gloss	son; joy		kuru-nandana; not 'a frog'
+VA-SAN0312	śākhā	gloss	branch		2:41 many-branched
+VA-SAN0313	ananta	keep			
+VA-SAN0314	avyavasāyin	gloss	irresolute		2:41 the irresolute
+VA-SAN0315	puṣp	keep			
+VA-SAN0316	vāc	keep			
+VA-SAN0317	pravad	keep			
+VA-SAN0318	vipaścit	gloss	wise; learned		2:42 the unwise, 2:60 wise man
+VA-SAN0319	veda	gloss	Veda; sacred knowledge		2:42, 2:45, 2:46 the Vedas
+VA-SAN0320	ram	keep			
+VA-SAN0321	vādin	keep			
+VA-SAN0322	ātman	gloss	self; soul; mind		2:43, 2:55, 2:64
+VA-SAN0323	para	gloss	supreme; intent on		2:43, 2:59, 2:61
+VA-SAN0324	phala	gloss	fruit; result		fruit of action
+VA-SAN0325	prada	keep			
+VA-SAN0326	kriyā	gloss	action; rite		2:43 special rites
+VA-SAN0327	viśeṣa	gloss	special kind; variety		2:43 kriyā-viśeṣa
+VA-SAN0328	bahula	gloss	abounding in		2:43 full of rites
+VA-SAN0329	aiśvarya	gloss	lordship; power		2:43, 2:44
+VA-SAN0330	gati	gloss	going; goal		2:43 the goal of pleasure and power
+VA-SAN0331	prati	gloss	towards		2:43 prati
+VA-SAN0332	prasañj	gloss	be attached to; cling to		2:44 prasakta attached
+VA-SAN0333	apahṛ	keep			
+VA-SAN0334	samādhi	gloss	concentration; absorption		not 'putting together'
+VA-SAN0335	vidhā	gloss	establish; govern		2:44 vidhīyate, 2:64 vidheyātmā
+VA-SAN0336	traiguṇya	gloss+drop	the three guṇas (qualities)	4	2:45 traiguṇya-viṣayā; def 4 repeats def 3
+VA-SAN0337	viṣaya	gloss	sense object; domain		2:45, 2:59, 2:62, 2:64
+VA-SAN0338	nistraiguṇya	keep			
+VA-SAN0339	nirdvaṃdva	gloss	free from the pairs of opposites		shorter, same sense
+VA-SAN0340	sattva	gloss	goodness (sattva); reality		2:45 nitya-sattva-stha
+VA-SAN0341	stha	gloss	abiding in; established in		2:45, 2:48, 2:54
+VA-SAN0342	niryogakṣema	keep			
+VA-SAN0343	ātmavat	gloss	self-possessed		2:45 ātmavān
+VA-SAN0344	yāvat	gloss	as much as		2:46 yāvān
+VA-SAN0345	udapāna	gloss	well (of water)		'name of a place' not used
+VA-SAN0346	sarvatas	keep			
+VA-SAN0347	samplu	gloss	flood; overflow		2:46 sampluta-udaka flood
+VA-SAN0348	udaka	gloss	water		ritual sense not used
+VA-SAN0349	tāvat	gloss	so much		2:46 tāvān
+VA-SAN0350	brāhmaṇa	gloss	brahmin; knower of Brahman		2:46
+VA-SAN0351	adhikāra	gloss	right; authority		not 'topic; paragraph' (2:47)
+VA-SAN0352	kadācana	keep			
+VA-SAN0353	hetu	keep			
+VA-SAN0354	saṅga	gloss	attachment		2:47, 2:48, 2:62
+VA-SAN0355	akarman	gloss	inaction		2:47 attachment to inaction
+VA-SAN0356	dhanaṃjaya	keep			
+VA-SAN0357	siddhi	gloss	success		2:48 success and failure
+VA-SAN0358	asiddhi	gloss	failure		2:48 success and failure
+VA-SAN0359	dūra	keep			
+VA-SAN0360	avara	gloss	low; inferior		2:49 far inferior
+VA-SAN0361	śaraṇa	gloss	refuge		2:49 seek refuge
+VA-SAN0362	anviṣ	keep			
+VA-SAN0363	kṛpaṇa	keep			
+VA-SAN0364	sukṛta	gloss	good deed		2:50
+VA-SAN0365	duṣkṛta	gloss	evil deed		2:50
+VA-SAN0366	kauśala	keep			
+VA-SAN0367	ja	gloss	born of; produced by		2:51 karma-ja
+VA-SAN0368	manīṣin	keep			
+VA-SAN0369	vinirmuc	gloss	set free; release		2:51 freed from the bond of birth
+VA-SAN0370	pada	gloss	state; place		2:51 the state free from ill
+VA-SAN0371	anāmaya	gloss	free from ill; healthy		2:51 anāmaya
+VA-SAN0372	yadā	keep			
+VA-SAN0373	moha	gloss	delusion		2:52 moha
+VA-SAN0374	kalila	gloss	thicket; tangle		'heap' not used; 2:52
+VA-SAN0375	vyatitṛ	keep			
+VA-SAN0376	tadā	keep			
+VA-SAN0377	nirveda	gloss	indifference; weariness		not 'despair' in 2:52
+VA-SAN0378	śruti	gloss	what is heard; scripture		2:53 śruti-vipratipannā
+VA-SAN0379	vipratipad	gloss	be perplexed; be distracted		2:53
+VA-SAN0380	sthā	gloss	stand; be firm		sthita steady (2:54-56)
+VA-SAN0381	niścala	keep			
+VA-SAN0382	bhāṣā	gloss	description; speech		2:54 what is the description
+VA-SAN0383	keśava	gloss	Keśava (Krishna)		epithet, other senses not used
+VA-SAN0384	dhī	gloss	thought; understanding		sthita-dhī steady in thought
+VA-SAN0385	prabhāṣ	keep			
+VA-SAN0386	kim	gloss	what; how		2:54 how does he speak, sit
+VA-SAN0387	ās	keep			
+VA-SAN0388	vraj	keep			
+VA-SAN0389	manas	gloss	mind		shorter, same sense
+VA-SAN0390	tuṣ	gloss	be content; be satisfied		2:55 tuṣṭa
+VA-SAN0391	anudvigna	gloss	undisturbed		shorter, same sense
+VA-SAN0392	vigam	gloss	go away; depart		vigata = gone (2:56)
+VA-SAN0393	spṛhā	keep			
+VA-SAN0394	vī	gloss	go away; depart		vīta = free from (2:56)
+VA-SAN0395	rāga	gloss	passion; attachment		not 'colouring or dyeing'
+VA-SAN0396	krodha	keep			
+VA-SAN0397	muni	keep			
+VA-SAN0398	sarvatra	keep			
+VA-SAN0399	anabhisneha	gloss	unattached; without affection		2:57
+VA-SAN0400	śubha	gloss	good; pleasant		2:57 good and bad
+VA-SAN0401	aśubha	gloss	bad; unpleasant		2:57 good and bad
+VA-SAN0402	abhinand	gloss	rejoice at; welcome		2:57
+VA-SAN0403	dviṣ	keep			
+VA-SAN0404	pratiṣṭhā	gloss	be established; stand firm		2:57, 2:58, 2:61, 2:68 pratiṣṭhitā
+VA-SAN0405	saṃhṛ	gloss	withdraw; draw in		2:58 withdraws the senses
+VA-SAN0406	kūrma	keep			
+VA-SAN0407	aṅga	keep			
+VA-SAN0408	sarvaśas	keep			
+VA-SAN0409	vinivṛt	gloss	turn away; fall away		2:59 objects fall away
+VA-SAN0410	nirāhāra	keep			
+VA-SAN0411	rasa	gloss	taste; relish; longing		2:59 rasa-varjam, not sap
+VA-SAN0412	varjam	keep			
+VA-SAN0413	nivṛt	gloss	turn back; cease		2:59 the taste ceases
+VA-SAN0414	yat	keep			
+VA-SAN0415	pramāthin	gloss	turbulent; tormenting		2:60
+VA-SAN0416	hṛ	gloss	carry away; take		2:60, 2:67
+VA-SAN0417	prasabham	keep			
+VA-SAN0418	saṃyam	gloss	restrain; control		2:61
+VA-SAN0419	vaśa	gloss	control; power		vaśe = under control (2:61)
+VA-SAN0420	dhyā	gloss	dwell on; think of		2:62
+VA-SAN0421	puṃs	keep			
+VA-SAN0422	upajan	gloss	arise; come about		2:62, 2:65
+VA-SAN0423	saṃjan	gloss	arise from		2:62
+VA-SAN0424	abhijan	gloss	arise; be born		2:62
+VA-SAN0425	sammoha	gloss	delusion; bewilderment		2:63
+VA-SAN0426	smṛti	gloss	memory		2:63
+VA-SAN0427	vibhrama	gloss	confusion; wandering		2:63 confusion of memory
+VA-SAN0428	bhraṃśa	gloss	loss; failure		2:63 loss of memory
+VA-SAN0429	praṇaś	gloss	perish; be lost		2:63
+VA-SAN0430	dveṣa	keep			
+VA-SAN0431	viyuj	keep			
+VA-SAN0432	car	keep			
+VA-SAN0433	vaśya	gloss	controlled; subdued		2:64 ātma-vaśya
+VA-SAN0434	prasāda	gloss	serenity; clarity		2:64, 2:65
+VA-SAN0435	adhigam	gloss	attain; reach		2:64, 2:71
+VA-SAN0436	hāni	gloss	end; loss		2:65 end of all sorrows
+VA-SAN0437	prasad	gloss	be clear; be serene		prasanna (2:65)
+VA-SAN0438	āśu	keep			
+VA-SAN0439	paryavasthā	gloss	become firm; be steady		2:65
+VA-SAN0440	ayukta	gloss	undisciplined		not 'not yoked' (2:66)
+VA-SAN0441	bhāvanā	gloss	meditation; concentration		2:66 bhāvanā
+VA-SAN0442	abhāvayat	gloss	lacking concentration		2:66
+VA-SAN0443	śānti	keep			
+VA-SAN0444	śam	keep			
+VA-SAN0446	vāyu	keep			
+VA-SAN0447	nau	keep			
+VA-SAN0448	ambhas	keep			
+VA-SAN0449	nigrah	gloss	restrain; hold back		2:68 nigṛhīta
+VA-SAN0450	niśā	gloss	night		'vision' not used
+VA-SAN0451	jāgṛ	keep			
+VA-SAN0452	saṃyamin	gloss	self-controlled one		2:69 saṃyamī
+VA-SAN0453	āpṝ	keep			
+VA-SAN0454	pratiṣṭhā	gloss	steadiness; firm basis		2:70 acala-pratiṣṭha
+VA-SAN0455	samudra	gloss	sea; ocean		shorter, same sense
+VA-SAN0456	praviś	keep			
+VA-SAN0457	yadvat	gloss	as; just as		2:70
+VA-SAN0458	tadvat	gloss	so; likewise		2:70
+VA-SAN0459	āp	gloss	attain; obtain		2:70 attains peace
+VA-SAN0460	kāmin	gloss	desiring; desirous		not 'a lover' (2:70 kāma-kāmī)
+VA-SAN0461	niḥspṛha	keep			
+VA-SAN0462	nirmama	gloss	free from possessiveness		2:71 nirmama
+VA-SAN0463	nirahaṃkāra	keep			
+VA-SAN0464	brāhma	gloss	relating to Brahman; divine		2:72 brāhmī sthiti
+VA-SAN0465	sthiti	gloss	state; condition		2:72
+VA-SAN0466	vimuh	keep			
+VA-SAN0467	kāla	gloss	time		2:72 at the end time
+VA-SAN0468	brahman	gloss	Brahman, the Absolute		'priest' is the masculine word
+VA-SAN0469	nirvāṇa	gloss	extinction; release (nirvāṇa)		2:72 brahma-nirvāṇa
+VA-SAN0470	ṛch	gloss	attain; reach		2:72 attains nirvāṇa
+VA-SAN0471	anuvidhā	keep			
+#DONE 470 keep=267 gloss=201 drop=3

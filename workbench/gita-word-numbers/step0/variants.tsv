@@ -1,0 +1,8 @@
+at	ours	dcs	kind	what we think
+3:0	क्लैव्यं (klaivyaṃ)	klaibyam	spelling variant	b/v written alike in many Devanagari prints; the same word (klaibya, unmanliness)
+3:8	त्यक्त्वोत्तिष्ट (…uttiṣṭa)	tyaktvā uttiṣṭha	likely typo in our text	उत्तिष्ठ (ṭh) is the verb form; our text has ट (ṭ). Worth an errata check against the Besant scan
+5:5	भैक्ष्यमपीह (bhaikṣyam…)	bhaikṣamapīha	reading	bhaikṣya and bhaikṣa are both "alms"; prints differ
+6:13	जिजीविषाम (jijīviṣāma)	jijīviṣāmaste (jijīviṣāmaḥ te)	reading or typo	most prints read जिजीविषामस्ते; ours drops the s. Same lemma (jijīviṣ)
+21:0-21:3	वेदाऽविनाशिनं नित्यं य एनमजमव्ययम्	(not in the DCS file)	missing in DCS	the first half of 2:21 has no DCS sentence (its treebank layer skips sentence 230722); these 4 words get lemmas from pass B and the ruling only
+41:0	व्ययसायात्मिका (vyayasāya…)	vyavasāyātmikā	likely typo in our text	व्यवसाय (v) is the word; our text has य. Worth an errata check
+64:0	रागद्वेषवियुक्तैस्तुं (…tuṃ)	rāgadveṣaviyuktaistu	likely typo in our text	a stray anusvara on तु. Worth an errata check

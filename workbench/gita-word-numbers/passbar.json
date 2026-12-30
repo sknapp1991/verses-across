@@ -1,0 +1,40 @@
+{
+  "about": "The pass bar for the Bhagavad Gita chapter 2 word numbers. Frozen 2026-12-30 (UTC) before any tagging, alignment or check ran. Never moved after results are seen. If any line fails, the data is not wired into the site and the failure is reported as it is.",
+  "frozen": "2026-12-30T20:20:00Z",
+  "scope": "Bhagavad Gita chapter 2, our Devanagari text (data/texts/gita/sanskrit/gita/2.json), 72 verses, every surface word (FORMAT.md).",
+  "coverage": {
+    "rule": "Every surface word carries at least one VA-SAN id, or an explicit skip reason from the allowed list.",
+    "allowedSkips": ["variant: our word has no counterpart in the DCS edition and the ruling found no lemma it could be given"],
+    "maxSkippedShare": 0.03
+  },
+  "agreement": {
+    "what": "Pass A (the DCS annotation, mapped onto our words by script) against pass B (Claude, from our Devanagari only, never shown DCS): for each pass-A component, does pass B give the same lemma (lemmaKey, FORMAT.md) somewhere in the same surface word? Words in a step-0 variant are left out and counted apart.",
+    "min": 0.85,
+    "alsoReported": "whole-word agreement (same lemmas in the same order); no bar on it"
+  },
+  "plants": {
+    "seed": "gita2-plants-2026-12-30",
+    "kinds": { "lemma": 7, "meaning": 5, "drop": 4, "swap": 4 },
+    "rules": {
+      "lemma": "the word's first component gets the lemma, id and meaning of the first component of the next surface word in the verse with a different lemma (else the previous one)",
+      "meaning": "the word's first component keeps its lemma and id, but shows the meaning of the first lemma 5 or more words later in the chapter (wrapping) that differs from it",
+      "drop": "the word loses its last component; a one-component word gets a 'lemma' plant instead",
+      "swap": "the word's whole component list is swapped with the next word's in the verse (else the previous word's); caught if either word is flagged"
+    },
+    "where": "in the copy the full checker reads; the checker is not told how many there are or what kinds",
+    "minCaught": 18,
+    "of": 20,
+    "keyOutsideRepo": "~/.gita-word-plants/gita-2/key.json until scoring; its SHA-256 is in plants/key.sha256; published as plants/key.json after scoring"
+  },
+  "fullCheck": "Every surface word of the chapter is read by a checker that tagged none of it (Claude, a fresh helper), from our Devanagari and IAST only. Every finding that is not a plant is ruled yes or no by a ruler (another fresh Claude helper) with a reason; yes rulings are applied before the sample is drawn.",
+  "dictionarySample": {
+    "seed": "gita2-mw-2026-12-30",
+    "size": 30,
+    "draw": "30 distinct surface words drawn with the seed from the final tags; in a word with several components, the component is drawn with the same seed stream",
+    "dictionary": "Monier-Williams, A Sanskrit-English Dictionary (Oxford, 1899), a public-domain page scan read online (archive.org), read only; Cologne's digital MW (CC BY-NC-SA) may be used only to find the page, never copied",
+    "eachItem": "lemma is the MW headword (or MW lists this word's form under it) AND the short meaning is one MW gives for it; cite page and column; tag what was seen (scan image, or page text only)",
+    "maxWrong": 2,
+    "notFoundCountsAsWrong": true
+  },
+  "label": "Wherever shown: 'AI-built, beta: not checked by a fluent reader; report a word'. Never on by default: only behind the existing original-word numbers switch."
+}
