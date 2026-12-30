@@ -1,0 +1,7 @@
+{
+  "$comment": "Maps idc-seed verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "luk 23:50": "luk 23:50-51"
+  }
+}

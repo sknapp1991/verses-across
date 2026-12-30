@@ -322,6 +322,40 @@ Latin-script editions (wave 6 held the Ethiopic-script ones for private-use char
 17. **Credit lines.** The gqa and mgj copyright pages print "Translationand" without a space (shown as "Translation
     and"), and gqa prints the year as "2r025" (shown as 2025).
 
+## Underserved languages, wave 8 (14 texts shown, 5 held)
+
+Found by the full compare, the leftover scans, the repeated-verse check, a comparison with the KJV verse grid and each
+file's `\id` lines. "Left out" means Verses Across removes it. Everything else is published as the source has it. No
+fluent reader has checked any of these.
+
+1. **six (Somau Garia).** The plain-text file types section headings into 1TH 4:1, 2TH 1:1 and 3:1, PHM 1, 1JO 1:1
+   and 3:11, 2JO 1 and 3JO 1 (left out). 3JO 15 is shown with 3JO 14, as in English numbering (rup too).
+2. **ulk (Meriam Mir).** The printer's line is typed onto the end of JHN 21:25 (left out).
+3. **puu (Punu).** The plain-text file cuts off the ends of 11 verses; restored from the publisher's USFM. ACT 19:40
+   holds 19:40-41 and is shown joined.
+4. **nce (Yale).** Genesis has chapters 37 and 39 to 50 only (the source skips 38); the other chapters say so.
+   MRK 6:6, LUK 9:43, ACT 8:1 and 9:19 are each divided in two by the source and shown together. The square brackets
+   at MRK 2:14 are how eBible's plain text marks words the USFM tags as added by the translators (kept). The translation often expands a verse at length.
+5. **jum (Jumjum).** MAT 17:21, 18:11 and 23:14 are not in the source.
+6. **Left as published:** numbers in parentheses that explain number words or amounts in nce, puu and bvw (e.g. nce
+   LUK 19:13, ACT 23:13); in glw (Glavda) the brackets around some passages
+   open at the end of the verse before (e.g. MRK 7:15-16 and Mark 16); the bvw copyright line spells "Developecs"
+   (kept in the credit).
+7. **The repeated verses** flagged in these texts were each read against the KJV (genealogies, parallel accounts,
+   quotations, and wording or formulas the Bible itself repeats) and allowed.
+8. **tbx (Kapin), held: draft.** The `\id` lines of Mark, Luke and John say "draft"; cross-references are also typed
+   into MAT 5:21, 5:27, 19:4, 19:5, 22:37 and 22:39.
+9. **tap (Taabwa), held: draft.** The `\id` lines of Ezra, Nehemiah, Proverbs, Joel, Amos and Obadiah say "FIRST
+    DRAFT"; the plain text also cuts off JOL 3:20.
+10. **cdz (Koda, Bengali script), held.** About 70 scripture references are typed inside verses, many of them
+    malformed or unclosed.
+11. **tcn (Tichurong), held: words of neighbouring verses.** ACT 21:21 ends in the middle of a word and 21:22 begins
+    with the rest of it; 21:20 already has the same sentence in other words, and what belongs in 21:22 appears to be
+    missing.
+12. **br (Breton, the Gospels of 1827), held: the label is not confirmed.** The file is in modern spelling (e.g.
+    "reizhder", "C'hoazh"; the "zh" spelling dates from the 20th century), and the source's public-domain label gives no
+    reason, so we cannot confirm that the respelling is public domain.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

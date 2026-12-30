@@ -1,0 +1,28 @@
+{
+  "$comment": "Maps six-pbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "luk 1:77": "luk 1:77-78",
+    "luk 6:3": "luk 6:3-4",
+    "luk 8:38": "luk 8:38-39",
+    "luk 16:20": "luk 16:20-21",
+    "luk 17:35": "luk 17:35-36",
+    "luk 23:16": "luk 23:16-17",
+    "act 1:24": "act 1:24-25",
+    "act 8:36": "act 8:36-37",
+    "act 10:45": "act 10:45-46",
+    "act 15:17": "act 15:17-18",
+    "act 15:33": "act 15:33-34",
+    "act 24:6": "act 24:6-8",
+    "act 26:17": "act 26:17-18",
+    "act 27:16": "act 27:16-17",
+    "act 28:28": "act 28:28-29",
+    "eph 2:4": "eph 2:4-5",
+    "eph 3:18": "eph 3:18-19",
+    "eph 4:20": "eph 4:20-21",
+    "php 2:15": "php 2:15-16",
+    "col 1:4": "col 1:4-6",
+    "1jn 3:19": "1jn 3:19-20",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

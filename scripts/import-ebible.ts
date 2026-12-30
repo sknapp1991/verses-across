@@ -275,6 +275,23 @@ Object.assign(FIXES, {
   "sur-seed": [["JAM 3:15", "yil44 ", "yil "]],
 } satisfies typeof FIXES);
 
+// Underserved languages, wave 8.
+Object.assign(FIXES, {
+  // Section headings (the USFM's \ms1 and \mr lines) that the plain-text file types into the verse after them.
+  "six-pbt": [
+    ["1TH 4:1", "Nini Tesalonaika ninipo asinaku kapia sokiteria ninipo ekinikoma sokisokixepina 4—5 ", ""],
+    ["2TH 1:1", "Kokaipapu Asau sewai putawopina 1—2 ", ""],
+    ["2TH 3:1", "Tesalonaika apimie ouyetutua apimi atineri kutunikepineri 3 ", ""],
+    ["PHM 1:1", "Pilemonipo aipu saina apue ximi xoworina xurise Yesusupo apu sayati Polue Pilemoni xosa xiyeri xesawotai ", ""],
+    ["1JO 1:1", "Sini memeremu xosa texepuna ukumu xosaupo apimi kini weinikitikiri xoreisikexeni 1.1—3.10 ", ""],
+    ["1JO 3:11", "Sini kirenikirenie kireu xiri xosikienikepu 3.11—5.21 ", ""],
+    ["2JO 1:1", "Sini Xoiteupo kunani kutu sokisoki tinuku apimie xetau xonuxonu kuna uteiwoteneaire sosopa epixepu ", ""],
+    ["3JO 1:1", "Sini Xoiteupo saina teteneai apimini kutu tianikepu ", ""],
+  ],
+  // The printer's line of the 1902 book, typed onto the end of John (the USFM marks it apart, \pc).
+  "ulk-1902": [["JOH 21:25", " Richard Clay & Sons, Limited, London & Bungay", ""]],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.

@@ -1,0 +1,15 @@
+{
+  "$comment": "Maps stw-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "mrk 8:8": "mrk 8:8-9",
+    "mrk 15:42": "mrk 15:42-43",
+    "mrk 16:3": "mrk 16:3-4",
+    "luk 1:54": "luk 1:54-55",
+    "luk 1:73": "luk 1:73-74",
+    "luk 2:36": "luk 2:36-37",
+    "luk 23:44": "luk 23:44-45",
+    "luk 23:50": "luk 23:50-51",
+    "jhn 10:14": "jhn 10:14-15"
+  }
+}

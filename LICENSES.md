@@ -198,6 +198,20 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Abureni NT Portions | Abureni | 2022 | Luke Initiative for Scripture Translation and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [mgj](https://ebible.org/Scriptures/details.php?id=mgj) |
 | Manji Yiljep | Mwaghavul | 2024 | Initiative for the Translation and Development of African Languages and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [sur](https://ebible.org/Scriptures/details.php?id=sur) |
 | సొత్తొ పురువురొ పవిత్రొ కొత | Reli | 2023 | The Word for the World International and Relli Translation Samiti, Vishagapatanam, Andra Pradesh | **CC BY-SA 4.0**: credit + share-alike (see below) | [rei](https://ebible.org/Scriptures/details.php?id=rei) |
+| Glavda NT Portion | Glavda | 2024 | Luke Initiative for Scripture Translation | **CC BY-SA 4.0**: credit + share-alike (see below) | [glwl](https://ebible.org/Scriptures/details.php?id=glwl) |
+| Bondei Bible Version | Bondei | 2025 | The Word for the World International and Bondei Language translation | **CC BY-SA 4.0**: credit + share-alike (see below) | [bou](https://ebible.org/Scriptures/details.php?id=bou) |
+| Ajigha NT Portion | Ajiya | 2025 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [idc](https://ebible.org/Scriptures/details.php?id=idc) |
+| Meriam Mir Bible | Meriam Mir | 1902 | Not named in the source (published by the British and Foreign Bible Society) | Public domain | [ulk1902](https://ebible.org/Scriptures/details.php?id=ulk1902) |
+| Pwapwior we e Santus | Satawalese | 2024 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [stw](https://ebible.org/Scriptures/details.php?id=stw) |
+| Ëhwati Gali | Yale | 2022 | Wycliffe Bible Translators, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [nce](https://ebible.org/Scriptures/details.php?id=nce) |
+| Xoiteupo Kuna | Somau Garia | 2024 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [six](https://ebible.org/Scriptures/details.php?id=six) |
+| Yamap | Yamap | 2025 | SIL Papua New Guinea | **CC BY-SA 4.0**: credit + share-alike (see below) | [ymp](https://ebible.org/Scriptures/details.php?id=ymp) |
+| Meeŋka Jooŋ | Jumjum | 2023 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [jum](https://ebible.org/Scriptures/details.php?id=jum) |
+| Mbembu Nzambi o Ipunu | Punu | 2025 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [puu](https://ebible.org/Scriptures/details.php?id=puu) |
+| Sanga Language Project | Sanga | 2022 | Luke Initiative for Scripture Translation | **CC BY-SA 4.0**: credit + share-alike (see below) | [xsn](https://ebible.org/Scriptures/details.php?id=xsn) |
+| Biblija tu limba Rrãmãnã | Aromanian | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [rup](https://ebible.org/Scriptures/details.php?id=rup) |
+| Nouveau Testament Havu | Havu | 2025 | The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [hav](https://ebible.org/Scriptures/details.php?id=hav) |
+| Boga New Testament Portion | Boga | 2023 | The Seed Company in collaboration with Language Developecs and Bible Translators Association | **CC BY-SA 4.0**: credit + share-alike (see below) | [bvw](https://ebible.org/Scriptures/details.php?id=bvw) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -362,6 +376,14 @@ Oyda and Yemsa are the publisher's Latin-script editions (wave 6 held the Ethiop
 were checked and held back, not imported into the site (docs/errata/ebible.md says why).
 The Melo copyright line gives no year: the 2025 shown is the date of eBible's source files (13 May 2025), and the
 attribution gives none.
+
+The Glavda, Bondei, Ajiya, Meriam Mir, Satawalese, Yale, Somau Garia, Yamap, Jumjum, Punu, Sanga, Aromanian, Havu
+and Boga rows were added on 2026-12-30 (wave 8): parts of a New Testament (Yale also has Genesis 37 and 39-50, and
+Jumjum has Genesis). Each licence was read that day on the copr.htm inside the version's eBible.org download: thirteen
+are Creative Commons Attribution Share-Alike 4.0; the Meriam Mir Gospels of 1902 are stated to be public domain. None
+calls itself a draft. Kapin, Taabwa (books labelled draft in the source files), Koda (references typed into the
+verses), Tichurong (words of neighbouring verses) and the Breton Gospels (public-domain label not confirmed for this
+spelling) were checked and held back, not imported into the site (docs/errata/ebible.md says why).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

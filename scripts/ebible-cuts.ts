@@ -25,6 +25,8 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   // Wave 7: the ends of verses (lin), and the speaker labels of the Song of Songs
   // (mkw, dwr, gmv; see import-ebible.ts).
   "lin-biblica", "mkw-wbt", "dwr-twftw", "gmv-twftw",
+  // Wave 8: speech and sayings at the ends of verses (Luke, James).
+  "puu-seed",
 ]);
 
 /**

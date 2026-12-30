@@ -540,6 +540,66 @@
   ],
   "rei-twftw": [
    "2co 12:2~2co 12:4"
+  ],
+  "glw-list": [
+   "1co 15:13~1co 15:14",
+   "mrk 7:15~mrk 7:18",
+   "mat 13:36~mat 15:15"
+  ],
+  "bou-twftw": [
+   "luk 19:17~luk 19:19",
+   "mrk 12:21~mrk 12:22"
+  ],
+  "idc-seed": [
+   "mat 12:33~mat 7:17"
+  ],
+  "ulk-1902": [
+   "luk 6:21~luk 6:25"
+  ],
+  "stw-wbt": [
+   "mat 27:28~mat 27:31"
+  ],
+  "nce-wbt": [
+   "act 13:25~mrk 1:7",
+   "act 10:4~act 10:31",
+   "luk 12:37~luk 12:38",
+   "gen 46:18~gen 46:22",
+   "gen 41:25~gen 41:28",
+   "gen 49:32~gen 50:13",
+   "luk 22:34~luk 22:61"
+  ],
+  "six-pbt": [
+   "luk 16:17~luk 21:33",
+   "luk 22:34~luk 22:61",
+   "act 10:4~act 10:31"
+  ],
+  "ymp-seed": [
+   "mrk 9:16~mrk 9:33"
+  ],
+  "jum-pbt": [
+   "mat 15:23~mat 27:14",
+   "mat 16:12~mat 17:13",
+   "gen 25:7~gen 5:5",
+   "gen 25:7~gen 5:8",
+   "gen 25:7~gen 5:11",
+   "gen 25:7~gen 5:14",
+   "gen 25:7~gen 5:17",
+   "gen 25:7~gen 5:20",
+   "gen 25:7~gen 5:27",
+   "gen 25:7~gen 5:31",
+   "gen 5:5~gen 5:23",
+   "gen 5:14~gen 5:23",
+   "gen 5:23~gen 5:31",
+   "gen 24:62~gen 25:11"
+  ],
+  "xsn-list": [
+   "luk 22:1~luk 22:8",
+   "luk 22:1~luk 22:11",
+   "luk 22:1~luk 22:15",
+   "luk 22:1~luk 23:17"
+  ],
+  "hav-seed": [
+   "act 10:4~act 10:31"
   ]
  },
  "known": {

@@ -106,11 +106,11 @@ const dir = path.join(ROOT, "data", "texts", "bible", versionId);
 const idx = JSON.parse(await readFile(path.join(dir, "index.json"), "utf8")) as { verseCounts: Record<string, number[]> };
 type V = { v: string; t: string; n?: string; to?: string; cont?: string };
 const imported = new Map<string, { ch: number; v: V }[]>();
-for (const [book, counts] of Object.entries(idx.verseCounts)) {
+for (const book of Object.keys(idx.verseCounts)) {
   const list: { ch: number; v: V }[] = [];
-  for (let c = 1; c <= counts.length; c++) {
+  // By the files there are: a portion's chapters need not start at 1 (Yale's Genesis is chapters 37-50).
+  for (const c of (await readdir(path.join(dir, book))).filter((f) => /^\d+\.json$/.test(f)).map((f) => parseInt(f)).sort((a, b) => a - b)) {
     const f = path.join(dir, book, `${c}.json`);
-    if (!existsSync(f)) continue;
     for (const v of (JSON.parse(await readFile(f, "utf8")) as { verses: V[] }).verses) if (!v.cont) list.push({ ch: c, v });
   }
   imported.set(book, list);
