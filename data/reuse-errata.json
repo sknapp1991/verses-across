@@ -151,6 +151,7 @@
  "us-1928": {"file":"justus-anglican.md","scope":"source"},
  "utr-itdal": {"file":"ebible.md","scope":"version"},
  "vid-pbt": {"file":"ebible.md","scope":"version"},
+ "vie-biblica": {"file":"ebible.md","scope":"version"},
  "werner": {"file":"sacred-texts.md","scope":"source"},
  "westcott": {"file":"wikisource.md","scope":"source"},
  "whiston": {"file":"gutenberg.md","scope":"version"},

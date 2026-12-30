@@ -696,6 +696,8 @@ const SONG_FROM_USFM = new Set([
   "mkw-wbt", "dwr-twftw", "gmv-twftw",
   // Wave 11.
   "ceb-biblica", "cek-2019",
+  // Vietnamese (Biblica).
+  "vie-biblica",
 ]);
 
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */

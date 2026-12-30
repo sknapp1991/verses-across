@@ -121,6 +121,14 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
     ["jol", 3, 21, "Nagpuyo ang Ginoo sa Zion."],
   ],
   "cek-2019": [["sng", 2, 10, "angthawk ah loe, angzo ah."]],
+  // Vietnamese (Biblica): poetry lines and the ends of verses the VPL cuts, and the Song of Songs read from the USFM
+  // without the speaker labels the VPL types in.
+  "vie-biblica": [
+    ["2ch", 6, 41, "vui mừng vì các việc nhân từ Chúa thực hiện."],
+    ["deu", 28, 18, "Việc chăn nuôi gia súc của anh em sẽ bị nguyền rủa."],
+    ["dan", 4, 3, "quyền bính Ngài tồn tại mãi mãi."],
+    ["sng", 1, 4, "Họ say mê chàng lắm!"],
+  ],
   // Wave 8.
   "puu-seed": [["luk", 8, 10, "ne batsiwulu, baghotsiyise.”»"], ["jas", 2, 26, "anane yitu ayighane bisalu yifwile wandi."]],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
@@ -230,9 +238,11 @@ const LEAKS: Record<string, RegExp> = {
   "cek-2019": /^\d+ /,
   // Door43, first batch: Latin letters and alignment markup (rml, all Cyrillic).
   "rml-rbs": /[A-Za-z\\|]/,
+  // Vietnamese (Biblica): the Song of Songs' speaker labels, as the VPL types them into the verses.
+  "vie-biblica": /Thiếu Nữ|Chàng Trai/,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
-for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt bwo-twftw ghn-seed iyx-wbt zin-wbt dnv-twftw ldb-wbt rki-twftw bhd-tlf zak-wbt vaa-twftw sbs-d43 mni-twftw dao-twftw tgj-twftw bgc-tlf alw-twftw tvt-twftw sch-twftw bgg-twftw bht-tlf csy-sbt taw-pbt lug-biblica nya-biblica ckb-biblica hne-biblica ibo-biblica luo-biblica nde-biblica sna-biblica epo-londona haw-1868 ton-west kik-biblica hil-biblica gaz-biblica ewe-biblica hat-smith gax-twftw msy-pbt mdy-twftw isl-biblica ekk-biblica quc-pbt nag-bcs rhg-twftw yaf-seed nkn-twftw row-ubb kxv-twftw mgh-twftw kdc-pbt rmy-pioneers rmn-twftw zaj-pbt kfc-twftw lin-biblica mkw-wbt dwr-twftw gmv-twftw mfx-twftw oyd-twftw jnj-twftw plj-seed mfm-seed gyz-seed gqa-seed mgj-seed sur-seed rei-twftw glw-list bou-twftw idc-seed ulk-1902 stw-wbt nce-wbt six-pbt ymp-seed jum-pbt puu-seed xsn-list rup-twftw hav-seed bvw-seed wro-1943 wja-seed gdf-seed bwc-twftw mzq-seed aqk-list khj-list pdo-seed njd-twftw abc-wbt bla-1890 bea-1886 bpx-twftw cfm-twftw pll-twftw anh-pbt kqa-pbt buj-twftw pub-twftw omb-pbt dji-wbt mey-pbt yij-wbt tsw-ldti kdl-ldti bswl-twftw krh-itdal hrv-biblica gof-twftw ceb-biblica cek-2019 ron-1924".split(" "))
+for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt bwo-twftw ghn-seed iyx-wbt zin-wbt dnv-twftw ldb-wbt rki-twftw bhd-tlf zak-wbt vaa-twftw sbs-d43 mni-twftw dao-twftw tgj-twftw bgc-tlf alw-twftw tvt-twftw sch-twftw bgg-twftw bht-tlf csy-sbt taw-pbt lug-biblica nya-biblica ckb-biblica hne-biblica ibo-biblica luo-biblica nde-biblica sna-biblica epo-londona haw-1868 ton-west kik-biblica hil-biblica gaz-biblica ewe-biblica hat-smith gax-twftw msy-pbt mdy-twftw isl-biblica ekk-biblica quc-pbt nag-bcs rhg-twftw yaf-seed nkn-twftw row-ubb kxv-twftw mgh-twftw kdc-pbt rmy-pioneers rmn-twftw zaj-pbt kfc-twftw lin-biblica mkw-wbt dwr-twftw gmv-twftw mfx-twftw oyd-twftw jnj-twftw plj-seed mfm-seed gyz-seed gqa-seed mgj-seed sur-seed rei-twftw glw-list bou-twftw idc-seed ulk-1902 stw-wbt nce-wbt six-pbt ymp-seed jum-pbt puu-seed xsn-list rup-twftw hav-seed bvw-seed wro-1943 wja-seed gdf-seed bwc-twftw mzq-seed aqk-list khj-list pdo-seed njd-twftw abc-wbt bla-1890 bea-1886 bpx-twftw cfm-twftw pll-twftw anh-pbt kqa-pbt buj-twftw pub-twftw omb-pbt dji-wbt mey-pbt yij-wbt tsw-ldti kdl-ldti bswl-twftw krh-itdal hrv-biblica gof-twftw ceb-biblica cek-2019 ron-1924 vie-biblica".split(" "))
   LEAKS[id] = LEAKS[id] ? new RegExp(`${LEAKS[id].source}|=`, LEAKS[id].flags) : /=/;
 for (const [id, re] of Object.entries(LEAKS)) {
   const bad: string[] = [];

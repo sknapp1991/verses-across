@@ -245,6 +245,7 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Asang Khongca Bible (2019) | Eastern Khumi Chin | 2019 | Not named in the source (translators’ names withheld for their safety) | Public domain outside Myanmar by eBible.org’s account; copyright may apply in Myanmar | [cekak](https://ebible.org/Scriptures/details.php?id=cekak) |
 | Библия Думитру Корнилеску 1924 (БДК) | Romanian (Cyrillic script) | 1924 | Dumitru Cornilescu (translator) | Public domain by eBible.org’s account (copyright expired) | [ron1924](https://ebible.org/Scriptures/details.php?id=ron1924) |
 | RusskaRoma Holy Bible | Baltic Romani | 2025 | Devlesko Drom Church | **CC BY-SA 4.0**: credit + share-alike (see below) | [rm_ol/rml_rbs v11](https://git.door43.org/rm_ol/rml_rbs/src/tag/v11) |
+| Thiên Ban Kinh Thánh Hiện Đại (Open Vietnamese Contemporary Bible) | Vietnamese | 1982, 1987, 1994, 2005, 2015 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [vieovcb](https://ebible.org/Scriptures/details.php?id=vieovcb) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -473,6 +474,12 @@ copied over others, Leviticus 16 garbled), the Banjar trial New Testament (bahtr
 for word the same text as the publisher's Kubu trial New Testament), the Central Sentani trial New Testament (its only
 release is called a pre-test release) and an older, mostly empty Baltic Romani repository (DevleskoDrom/rml_rhb) were
 checked and held back, not imported into the site (docs/errata/ebible.md says why).
+
+The second Vietnamese row (Biblica's Open Vietnamese Contemporary Bible, the whole Bible) was added on 2026-12-30. Its
+licence was read that day on the copr.htm inside the version's eBible.org download: Creative Commons Attribution
+Share-Alike 4.0. As a changed copy it carries no Biblica trademark in its title, and it carries the notice its copyright
+page asks for ("The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible."). It does
+not call itself a draft, and it is never gap-filled.
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

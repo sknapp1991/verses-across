@@ -528,6 +528,24 @@ LICENSE.md and release notes. "Left out" means Verses Across removes it. No flue
    verse numbers (Genesis has words in 49 of 1,533 verses); only Ruth, 1 Timothy, Titus and 3 John are whole. The newer
    rm_ol/rml_rbs (above) is the same translation, from the same church, with eleven whole books.
 
+## Vietnamese, Biblica's Open Vietnamese Contemporary Bible (1 text shown)
+
+Found by the full compare with the publisher's USFM, the leftover scan, the repeated-verse check, a comparison with the
+KJV verse grid, a scan for characters outside the Latin script, and each file's `\id` lines and copyright page. "Left
+out" means Verses Across removes it. Everything else is published as the source has it. No fluent reader has checked it.
+
+1. **vieovcb (Vietnamese, Thiên Ban Kinh Thánh Hiện Đại; Biblica's Open Vietnamese Contemporary Bible).** The
+   plain-text file cuts off the ends of 8 verses (poetry lines in DEU 28:3-6 and 28:18, 2CH 6:41-42 and DAN 4:3); they
+   are read whole from the USFM. It also types the speaker labels of the Song of Songs (a heading, not Scripture) into
+   SNG 1:4, 5:1, 6:13 and 8:5; that book is read from the USFM, which marks them apart. Numbering moved to the English
+   verse: 3 John 15 to 14 and Revelation 12:18 to 13:1, each read against the KJV. MRK 7:16, 9:44, 9:46, 11:26, LUK
+   23:17 and JHN 5:4 are given only in footnotes (as found in some manuscripts) and ACT 8:37 and 28:29 not at all; they
+   show as missing. The 17 repeated verses flagged were each read (parallel accounts, quotations, greetings and laws
+   worded alike, as in Exodus 21:28-29 and Leviticus 11:26-27) and allowed; none runs into its neighbour. The four very
+   long verses flagged (ROM 8:3, EPH 3:6, 2PE 1:19, JUD 1:25) are fuller renderings, published as they are. The numbers
+   in the leftover scan (GEN 32:15, NUM 31:33-45, EZR 2:67 and others) are the translation's own figures. Every `\id`
+   line names the 2015 edition; none calls it a draft.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

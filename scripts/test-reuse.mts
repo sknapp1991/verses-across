@@ -95,7 +95,7 @@ for (const v of catalog.versions) {
   if (NAME_RULE[v.id]) ok(r.terms.includes(NAME_RULE[v.id]), `${v.id}: name rule in the terms`);
   ok(r.formats.includes("usfm") === (v.work === "bible"), `${v.id}: USFM for Bibles only`);
 }
-ok(catalog.versions.filter((v) => requiredNotice(v)).length === 30, `30 versions carry a required notice (got ${catalog.versions.filter((v) => requiredNotice(v)).length})`);
+ok(catalog.versions.filter((v) => requiredNotice(v)).length === 31, `31 versions carry a required notice (got ${catalog.versions.filter((v) => requiredNotice(v)).length})`);
 for (const v of catalog.versions.filter((x) => /transcription CC BY-SA 4\.0/.test(x.license))) {
   const r = reuseOf(v);
   ok(r.ok && r.kind === "sa" && r.credit.includes("CC BY-SA 4.0") && r.credit.includes("https://creativecommons.org/licenses/by-sa/4.0/"), `${v.id}: transcription keeps BY-SA name and link`);

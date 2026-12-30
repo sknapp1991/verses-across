@@ -244,6 +244,17 @@ export default function ReusePage() {
         <p>
           You don&rsquo;t need to ask us, and you don&rsquo;t need to tell us. But if you build something, we&rsquo;d be glad to hear about it.
         </p>
+        <p>
+          Others are sharing this way too. Most of our Bibles come from{" "}
+          <a href="https://ebible.org" {...ext}>
+            eBible.org
+          </a>{" "}
+          and{" "}
+          <a href="https://door43.org" {...ext}>
+            Door43
+          </a>
+          , which share their texts openly too.
+        </p>
       </InfoSection>
 
       <InfoSection id="mistakes" title="Found a mistake?" plain>

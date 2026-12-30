@@ -30,6 +30,9 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   // Wave 11: poetry lines and the openings of the letters (ceb), and the speaker labels of the Song of Songs (ceb, cek;
   // see import-ebible.ts).
   "ceb-biblica", "cek-2019",
+  // Vietnamese (Biblica): poetry lines and the ends of verses (Deuteronomy 28, 2 Chronicles 6:41-42, Daniel 4:3), and the
+  // speaker labels of the Song of Songs (see import-ebible.ts).
+  "vie-biblica",
 ]);
 
 /**
