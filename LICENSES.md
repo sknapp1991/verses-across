@@ -238,6 +238,12 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Tsishingini (tsw) OT | Tsishingini | 2025 | Language Development and Translation Initiative (LDTI) and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [tsw](https://ebible.org/Scriptures/details.php?id=tsw) |
 | Tsikimba OT | Tsikimba | 2025 | Language Development and Translation Initiative (LDTI) and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [kdl](https://ebible.org/Scriptures/details.php?id=kdl) |
 | Ammato Oɂusub | Baiso | not given | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [bswl](https://ebible.org/Scriptures/details.php?id=bswl) |
+| Akurumi NT Portion | Kurama | 2025 | ITDAL and The Seed Company (contributor: The Nigeria Bible Translation Trust) | **CC BY-SA 4.0**: credit + share-alike (see below) | [krh](https://ebible.org/Scriptures/details.php?id=krh) |
+| Open Knjiga O Kristu | Croatian | 1982, 1992, 2000 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [hrvbib](https://ebible.org/Scriptures/details.php?id=hrvbib) |
+| Gofa New Testament | Gofa | 2011–2013 | The Word for the World International | **CC BY 4.0**: credit (see below) | [gofwftw](https://ebible.org/Scriptures/details.php?id=gofwftw) |
+| Open Ang Pulong sa Dios | Cebuano | 2009, 2010, 2014, 2024 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [cebocb](https://ebible.org/Scriptures/details.php?id=cebocb) |
+| Asang Khongca Bible (2019) | Eastern Khumi Chin | 2019 | Not named in the source (translators’ names withheld for their safety) | Public domain outside Myanmar by eBible.org’s account; copyright may apply in Myanmar | [cekak](https://ebible.org/Scriptures/details.php?id=cekak) |
+| Библия Думитру Корнилеску 1924 (БДК) | Romanian (Cyrillic script) | 1924 | Dumitru Cornilescu (translator) | Public domain by eBible.org’s account (copyright expired) | [ron1924](https://ebible.org/Scriptures/details.php?id=ron1924) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -266,8 +272,9 @@ second copy) and three stray "#" removed; the Dutch second verse numbers, the Da
 the Norwegian file's "$1" leftovers, Judson's Western-digit verse numbers and one gloss (Psalm 113:9), the Finnish
 file's brackets around supplied words and the Nepali Song of Songs' speaker labels are left out.
 Not added: Japanese and Thai "Freedom Bible" files (the publisher calls both drafts), the Japanese 1965 New Testament
-(public domain in Japan by eBible.org's account; its status in the United States is unclear), Swedish, Greek, Amharic
-and a Latin-script Cornilescu Romanian (nothing on eBible.org under a licence we can use).
+(public domain in Japan by eBible.org's account; its status in the United States is unclear; checked again and still
+held on 2026-12-30, wave 11), Swedish, Greek, Amharic and a Latin-script Cornilescu Romanian (nothing on eBible.org under
+a licence we can use). Cornilescu's translation is now in, in eBible.org's Cyrillic-letter edition (wave 11, below).
 
 The Vidunda, Ahirani, Dhanki, Holiya and Lodhi rows were added on 2026-12-29, the first of a push for languages with
 little or no other Bible online (docs/underserved-languages-survey.md). Each licence was read that day on the version's
@@ -434,6 +441,26 @@ and the attribution gives none. Coptic (two texts),
 Narrinyeri and Guugu Yimidhirr (public-domain label with no year or reason), Kuuk Thayorre and the Afrikaans Freedom
 Bible (their pages say the translation is not finished) were checked and held back, not imported into the site
 (docs/errata/ebible.md says why).
+
+The Kurama, Croatian, Gofa, Cebuano, Eastern Khumi Chin and Romanian (Cyrillic script) rows were added on 2026-12-30
+(wave 11): part of a New Testament, two New Testaments and three whole Bibles. Each licence was read that day on the
+copr.htm inside the version's eBible.org download. Kurama, Croatian and Cebuano are Creative Commons Attribution
+Share-Alike 4.0; Gofa is Creative Commons Attribution 4.0 (**CC BY 4.0**: credit). The Kurama credit names its
+contributor, The Nigeria Bible Translation Trust, as its copyright page does. The Croatian and Cebuano are Biblica's: as
+changed copies they carry no Biblica trademark in their titles, and each carries the notice its own copyright page asks
+for ("The original work by Biblica, Inc. is available…" for the Croatian, "The original Work by its copyright holders is
+available…" for the Cebuano); the Croatian is a free, meaning-for-meaning rendering (its own files call it the Croatian
+Living New Testament), and the catalog says so. Two are public domain by eBible.org's account, each on the source's own
+reason: Cornilescu's Romanian of 1924, in eBible.org's Cyrillic-letter edition (copyright expired; its status outside
+the United States is not confirmed), and the Eastern Khumi Chin Bible (published in Myanmar, which had not signed the
+international copyright treaties: public domain outside Myanmar, where copyright may apply). None of the six calls itself
+a draft. The Japanese 1965 New Testament (US status still unclear, as above), the Matu Chin Standard Bible (no publisher,
+translator or year named; its foreword is by Global Bible Initiative, which supplied translation software, and that
+organisation's own pages say nothing of this Bible or its licence), Akuapem Twi, Shi, Sanskrit (a verse carries the
+words of the next), Kosraean (its public-domain label contradicts its own front matter), Lithuanian (its front matter
+calls it a preliminary version), the Daničić-Karadžić Serbian in Cyrillic, the newer-alphabet Pohnpeian (public-domain
+label with no year or reason), and the Bau and Gamilaraay story books (not Bible text) were checked and held back, not
+imported into the site (docs/errata/ebible.md says why).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

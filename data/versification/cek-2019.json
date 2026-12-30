@@ -1,0 +1,29 @@
+{
+  "$comment": "Maps cek-2019 verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "1ch 1:2": "1ch 1:2-4",
+    "est 9:7": "est 9:7-10",
+    "job 10:20": "job 10:20-21",
+    "job 38:37": "job 38:37-38",
+    "psa 17:8": "psa 17:8-9",
+    "psa 94:12": "psa 94:12-13",
+    "psa 132:2": "psa 132:2-5",
+    "pro 2:12": "pro 2:12-13",
+    "pro 26:18": "pro 26:18-19",
+    "isa 10:1": "isa 10:1-2",
+    "isa 14:5": "isa 14:5-6",
+    "jer 27:19": "jer 27:19-21",
+    "mat 2:17": "mat 2:17-18",
+    "mat 21:4": "mat 21:4-5",
+    "luk 1:74": "luk 1:74-75",
+    "luk 22:29": "luk 22:29-30",
+    "luk 24:6": "luk 24:6-7",
+    "jhn 4:1": "jhn 4:1-2",
+    "act 1:24": "act 1:24-25",
+    "act 2:34": "act 2:34-35",
+    "act 15:20": "act 15:20-21",
+    "phm 1:4": "phm 1:4-5"
+  }
+}

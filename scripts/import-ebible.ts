@@ -351,6 +351,71 @@ Object.assign(FIXES, {
   ],
 } satisfies typeof FIXES);
 
+// Underserved languages, wave 11.
+Object.assign(FIXES, {
+  // A "[" left at the end of the verse before the one it opens.
+  "ceb-biblica": [
+    ["MAT 17:20", "[", ""],
+    ["MAT 17:21", "Apan kini ng", "[Apan kini ng"],
+    ["MAT 18:10", " [", ""],
+    ["MAT 18:11", "Kay ang Anak", "[Kay ang Anak"],
+    ["MAT 21:43", "[", ""],
+    ["MAT 21:44", "Si bisan kin", "[Si bisan kin"],
+    ["MAT 23:13", " [", ""],
+    ["MAT 23:14", "Alaot kamong", "[Alaot kamong"],
+    ["MAR 7:15", " [", ""],
+    ["MAR 7:16", "Angay mamina", "[Angay mamina"],
+    ["MAR 9:43", " [", ""],
+    ["MAR 9:44", "Ang mga ulod", "[Ang mga ulod"],
+    ["MAR 9:45", " [", ""],
+    ["MAR 9:46", "Ang mga ulod", "[Ang mga ulod"],
+    ["MAR 11:25", "[", ""],
+    ["MAR 11:26", "Kay kon dili", "[Kay kon dili"],
+    ["MAR 15:27", " [", ""],
+    ["MAR 15:28", "Sa ingon nii", "[Sa ingon nii"],
+    ["MAR 16:8", " [", ""],
+    ["MAR 16:9", "Sayo kaayo s", "[Sayo kaayo s"],
+    ["LUK 17:35", "[", ""],
+    ["LUK 17:36", "Ug kon aduna", "[Ug kon aduna"],
+    ["LUK 22:42", " [", ""],
+    ["LUK 22:43", "Nagpakita ka", "[Nagpakita ka"],
+    ["LUK 23:16", " [", ""],
+    ["LUK 23:17", "Sa matag Pis", "[Sa matag Pis"],
+    ["LUK 23:33", " [", ""],
+    ["LUK 23:34", "Miingon si J", "[Miingon si J"],
+    ["JOH 5:3", " [", ""],
+    ["JOH 5:4", "Naghulat sil", "[Naghulat sil"],
+    ["JOH 7:52", " [", ""],
+    ["JOH 7:53", "Pagkahuman n", "[Pagkahuman n"],
+    ["ACT 8:36", " [", ""],
+    ["ACT 8:37", "Mitubag si F", "[Mitubag si F"],
+    ["ACT 15:33", " [", ""],
+    ["ACT 15:34", "Apan si Sila", "[Apan si Sila"],
+    ["ACT 28:28", " [", ""],
+    ["ACT 28:29", "Pagsulti nia", "[Pagsulti nia"],
+    ["ROM 16:23", " [", ""],
+    ["ROM 16:24", "Hinaut pa ng", "[Hinaut pa ng"],
+    // The square brackets eBible's plain-text file puts around words the publisher marks as supplied (\add).
+    ["LUK 1:76", "[Unya miingon si Zacarias sa iyang anak,]", "Unya miingon si Zacarias sa iyang anak,"],
+  ],
+  "gof-twftw": [
+    ["ROM 16:23", " [", ""],
+    ["ROM 16:24", "Nu Godaa Yes", "[Nu Godaa Yes"],
+    ["1CO 1:15", " [", ""],
+    ["1CO 1:16", "Qassi Isxifa", "[Qassi Isxifa"],
+  ],
+  // A verse number typed at the start of the verse's own words.
+  "cek-2019": [
+    ["NUM 3:14", "14 Angraeng", "Angraeng"],
+    ["NUM 11:1", "1 Kaminawk", "Kaminawk"],
+    ["2KI 11:1", "1 Ahaziah", "Ahaziah"],
+    ["2CH 14:1", "1 Abijah", "Abijah"],
+    ["JER 14:1", "1 Khokhahaih", "Khokhahaih"],
+    ["EZE 1:1", "1 Saning", "Saning"],
+    ["EZE 47:1", "1 To pacoengah", "To pacoengah"],
+  ],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.
@@ -604,6 +669,8 @@ const SONG_FROM_USFM = new Set([
   "hat-smith", "gax-twftw", "mdy-twftw",
   // Wave 7.
   "mkw-wbt", "dwr-twftw", "gmv-twftw",
+  // Wave 11.
+  "ceb-biblica", "cek-2019",
 ]);
 
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */

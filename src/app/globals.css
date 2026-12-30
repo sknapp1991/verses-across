@@ -1422,6 +1422,11 @@ dialog.sheet[open] {
 .reader-text:lang(zh-Hant) {
   font-family: "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", "Microsoft JhengHei", serif;
 }
+/* Kurama (wave 11) writes a raised plus with a Canadian-syllabics character (U+1429) and three modifier letters
+   (U+02C2, U+02C3, U+A78A) that the reading fonts lack: fonts that have them, so they don't show as boxes. */
+.reader-text:lang(krh) {
+  font-family: var(--reader-font, var(--font-serif)), "Noto Serif", "Times New Roman", Arial, Gadugi, "Euphemia UCAS", "Noto Sans Canadian Aboriginal", serif;
+}
 .reader-text:lang(ko) {
   font-family: "Noto Serif KR", "Noto Serif CJK KR", "Source Han Serif K", "AppleMyungjo", "Batang", "Malgun Gothic", "Apple SD Gothic Neo", serif;
   line-height: calc(var(--reader-leading, 1.65) + 0.1);
@@ -2897,7 +2902,7 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
    1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
-      and the Latin-script languages of the underserved-languages waves 1 to 10 are in Latin letters too, so they get the reader's letter spacing.
+      and the Latin-script languages of the underserved-languages waves 1 to 11 are in Latin letters too (Romanian in Cyrillic letters, wave 11, too), so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3046,7 +3051,13 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(yij),
 .reader-text:lang(tsw),
 .reader-text:lang(kdl),
-.reader-text:lang(bsw) {
+.reader-text:lang(bsw),
+.reader-text:lang(krh),
+.reader-text:lang(hr),
+.reader-text:lang(gof),
+.reader-text:lang(ceb),
+.reader-text:lang(cek),
+.reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),

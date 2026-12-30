@@ -414,6 +414,65 @@ fluent reader has checked any of these.
 11. **buj (Basa-Gurmana), left as published:** quotation marks typed as "<<" and ">>" (for example in MAT 1:20 and
     1:23).
 
+## Underserved languages, wave 11 (6 texts shown, 15 held)
+
+Found by the full compare, the leftover scans, the repeated-verse check, a comparison with the KJV verse grid, a scan for
+words mixing two scripts, each file's `\id` lines and front matter, and a check of the reading font's characters. "Left
+out" means Verses Across removes it. Everything else is published as the source has it. No fluent reader has checked any
+of these.
+
+1. **cek (Eastern Khumi Chin; eBible id cekak).** A verse number is typed at the start of NUM 3:14 ("14") and of NUM
+   11:1, 2KI 11:1, 2CH 14:1, JER 14:1, EZK 1:1 and 47:1 ("1") (left out).
+2. **ceb (Cebuano; eBible id cebocb).** A "[" stands at the end of the verse before the one it opens, in 20 places
+   (MAT 17:20, 18:10, 21:43, 23:13; MRK 7:15, 9:43, 9:45, 11:25, 15:27, 16:8; LUK 17:35, 22:42, 23:16, 23:33; JHN 5:3,
+   7:52; ACT 8:36, 15:33, 28:28; ROM 16:23): each is moved to the start of the verse it opens. The plain-text file puts
+   square brackets around the opening words of LUK 1:76, which the publisher's USFM marks as supplied (`\add`); the
+   brackets are left out, as in the USFM. The plain-text file cuts off the ends of 68 verses (poetry lines, the
+   openings of the letters, "Amen"); they are read whole from the USFM.
+3. **gof (Gofa, Latin script; eBible id gofwftw).** A "[" stands at the end of ROM 16:23 and 1CO 1:15; each is moved to
+   the verse it opens. Left as published: JHN 7:53 is given inside 8:1 (shown as 7:53-8:1); the figure 7 is used as a
+   letter (the glottal stop) throughout.
+4. **ceb, cek (Cebuano, Eastern Khumi Chin).** The plain-text file types the speaker labels of the Song
+   of Songs (a heading, not Scripture) into the verses; that book is read from the publisher's USFM, which marks them
+   apart.
+5. **krh (Kurama).** Left as published: the marks ˂ (U+02C2), ˃ (U+02C3), ꞊ (U+A78A) and a raised plus written with the
+   Canadian-syllabics character ᐩ (U+1429), used throughout at the start of words (599 times), and quotations typed as
+   "<<" and ">>". The site's reading fonts lack these four characters; the Kurama text names fonts that have them
+   (globals.css), so they don't show as empty boxes.
+6. **Numbering moved to the English verse:** 3 John 15 to 14 (krh, hrv, gof, ceb, cek), Revelation 12:18 to 13:1
+   (gof, ceb), and 2 Corinthians 13:12-13 to 13:12-14 (hrv, ceb: the source's 13:12 holds English 13:12-13 and its
+   13:13 is English 13:14). Each was read against the KJV verse by verse.
+7. **The repeated verses** flagged in these texts were each read (parallel accounts, quotations and wording the Bible
+   itself repeats) and allowed. The very long verses flagged were read too: joined verses or fuller renderings.
+8. **twi (Akuapem Twi), held: a verse copied.** LUK 11:42 also carries what 11:43 says, as in the Asante Twi held
+    earlier.
+9. **shr (Shi), held.** Editors' notes are typed as verses (GEN 44:35, "I did not find verse 35 here…"; 2CH 14:15-23,
+    nine lines saying nothing is there; EZK 21:1a); HOS 8:8-14 and PSA 116:10-19 are missing; EZK 20:45-49 is given and
+    then again as 21:1-5. It also numbers the Old Testament the Hebrew way and carries the deuterocanon.
+10. **sandev (Sanskrit New Testament, Devanagari), held: a verse carries the next.** JHN 19:10 opens with a typed "१॰"
+    and ends with a damaged copy of 19:11 ("ईश्वरेणादŸां…"); 19:11 follows whole. MAT 6:6 and 7:25 end with a Latin "l" for
+    the danda "।".
+11. **kos (Kosraean), held: licence not credible.** The page says public domain "because the copyright has expired",
+    but the front matter says this edition was made from the NRSV, the Good News Bible, Biblia Hebraica Stuttgartensia
+    (1977) and the UBS Greek New Testament (third corrected edition, 1983): too recent for an expired copyright.
+12. **lit (Lithuanian, Believers' Heritage Translation), held: a draft.** Its front matter calls it a preliminary
+    version, often corrected and awaiting thorough editing; it has selected verses of most books.
+13. **ronbl (Romanian, Biblia Liberă), jpnm (Japanese Freedom Bible), thafb (Thai Freedom Bible), tdx (Tandroy
+    Malagasy), held: drafts** by their own pages.
+14. **srp1868 (Serbian, Daničić-Karadžić, Cyrillic), pon-pdn (Pohnpeian, old translation in the new alphabet), held: no
+    year and no reason** for the "Public Domain" label (and pon-pdn's spelling is modernised).
+15. **bbd (Bau), kld (Gamilaraay), held: not Bible text.** Both are story books; kld's "Public Domain" also gives no year
+    or reason.
+16. **jpn1965 (Japanese New Testament, 1965), held: status in the United States unclear.** Public domain in Japan by
+    eBible.org's account (copyright expired on 31 December 2015, and a statement abandoning it is cited); nothing found
+    settles its status elsewhere, as LICENSES.md already said when it was first left out.
+17. **hltmcsb (Matu Chin Standard Bible), held: licence not traceable to a rights holder.** eBible.org's page says public
+    domain outside Myanmar and CC BY-SA 4.0 inside it, but names no publisher, translator or year. Its foreword
+    (FRT01) is by Global Bible Initiative, which supplied the translators' software; Global Bible Initiative's own site
+    says nothing of this Bible or its licence. Also to fix if taken up: the USFM tags words with Strong's numbers
+    (`|strong="H7892"`), which the importer's USFM reader would need to drop (the plain-text file is clean), and the
+    deuterocanon (2 Esdras 7:35 has the verse numbers "[36}", "[37]"… typed into it) is unchecked.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

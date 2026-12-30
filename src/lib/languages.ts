@@ -224,6 +224,13 @@ export const LANGUAGES: Language[] = [
   { code: "tsw", name: "Tsishingini", native: "Tsishingini", dir: "ltr" },
   { code: "kdl", name: "Tsikimba", native: "Tsikimba", dir: "ltr" },
   { code: "bsw", name: "Baiso", native: "Baiso", dir: "ltr" },
+  // Wave 11: New Testaments, part of one, and whole Bibles. Romanian in Cyrillic letters is "ro-Cyrl".
+  { code: "krh", name: "Kurama", native: "Kurama", dir: "ltr" },
+  { code: "hr", name: "Croatian", native: "Hrvatski", dir: "ltr" },
+  { code: "gof", name: "Gofa", native: "Goofa", dir: "ltr" },
+  { code: "ceb", name: "Cebuano", native: "Cebuano", dir: "ltr" },
+  { code: "cek", name: "Eastern Khumi Chin", native: "Asang Khongca", dir: "ltr" },
+  { code: "ro-Cyrl", name: "Romanian (Cyrillic script)", native: "Romanian (Cyrillic script)", dir: "ltr" },
   { code: "vi", name: "Vietnamese", native: "Tiếng Việt", dir: "ltr" },
   { code: "id", name: "Indonesian", native: "Bahasa Indonesia", dir: "ltr" },
   { code: "tl", name: "Tagalog", native: "Tagalog", dir: "ltr" },

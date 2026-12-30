@@ -27,6 +27,9 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   "lin-biblica", "mkw-wbt", "dwr-twftw", "gmv-twftw",
   // Wave 8: speech and sayings at the ends of verses (Luke, James).
   "puu-seed",
+  // Wave 11: poetry lines and the openings of the letters (ceb), and the speaker labels of the Song of Songs (ceb, cek;
+  // see import-ebible.ts).
+  "ceb-biblica", "cek-2019",
 ]);
 
 /**
