@@ -392,6 +392,12 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <Link href="/about" onClick={() => closePanel("settings")} className={btn}>
           {t("set.aboutPrivacy")}
         </Link>
+        {/* (Dec 29) the newcomers' page: which version, where to begin (src/app/start); Verses Across only */}
+        {SITE_SIDE !== "library" && (
+          <Link href="/start" onClick={() => closePanel("settings")} className={`${btn} col-span-2`}>
+            {t("home.start")}
+          </Link>
+        )}
         <Link href="/whats-new" onClick={() => closePanel("settings")} className={`${btn} col-span-2`}>
           {t("set.whatsNew")}
         </Link>

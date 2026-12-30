@@ -51,6 +51,7 @@ const LINKS: { href: string; title: string; text: string }[] = library
     ]
   : [
       { href: readHref(start), title: "Start reading", text: `${startTitle}, or pick any scripture from the list: the Bible, Quran, Torah, Gita and more.` },
+      { href: "/start", title: "New here? Start here", text: "Which version is easiest to read, where to begin, and how to keep going, for the Bible and the other scriptures here." },
       { href: DIRECTORY_PATH, title: DIRECTORY_NAME, text: "Every tradition and every book on the site, from the Bible and the Quran to the Pali Canon and the Avesta." },
       { href: "/themes", title: "Themes", text: "Big themes across the scriptures, with the passages that speak to them." },
       { href: "/bible-history", title: "How the Bible came to be", text: "How the books were written, chosen and argued over." },

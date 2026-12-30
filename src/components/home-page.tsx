@@ -27,6 +27,7 @@
 import Link from "next/link";
 import { hasHub, hubPath } from "@/lib/tradition-hubs";
 import { START_HERE_PATH } from "@/lib/tradition-doorways";
+import { START_PATH } from "@/lib/start-guide";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { FROM_HOME, HOME_RETURN } from "./page-chrome";
 import { DEFAULT_VERSIONS, catalog, chapterTitle, findBook, readHref, serverReadHref, type BookRef } from "@/lib/catalog";
@@ -542,6 +543,12 @@ export function HomePage() {
           <section aria-labelledby="home-more" className="mt-8 md:mt-10" style={tone(TONES.more)}>
             <SectionHead id="home-more" title={t("home.more")} note={t(library ? "home.moreNote.library" : "home.moreNote")} />
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              {/* (Dec 29) "New here? Start here": which version, where to begin, how to keep going (src/app/start) */}
+              {!library && (
+                <Row icon={<BookIcon width={16} height={16} />} title={t("home.start")} href={START_PATH}>
+                  {t("home.startLine")}
+                </Row>
+              )}
               <Row icon={<LibraryIcon width={16} height={16} />} title={DIRECTORY_NAME} href={DIRECTORY_PATH}>
                 {library ? t("home.everyBook", { site: SITE_NAME }) : t("home.everyTradition")}
               </Row>

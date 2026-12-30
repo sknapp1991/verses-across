@@ -22,6 +22,7 @@ import mercy from "../../data/study-paths/mercy.json";
 import water from "../../data/study-paths/water.json";
 import kabbalah from "../../data/study-paths/kabbalah.json";
 import jonathanAndDavid from "../../data/study-paths/jonathan-and-david.json";
+import firstWeekBible from "../../data/study-paths/first-week-bible.json";
 // the plants along the trails and their short lessons (hub 1f114941)
 import floraFile from "../../data/study-paths/flora.json";
 // the calm paths (below: CALM_PATH_FILES): Hard days, /hard-days
@@ -55,7 +56,7 @@ export const floraOf = (p: Pick<StudyPath, "flora">): string[] => (p.flora ?? FL
  */
 
 /** Every path file by id (the files' shape is checked by scripts/check-study-paths.mts, not by the compiler). */
-export const PATH_FILES: Record<string, StudyPath> = { creation, word, mercy, water, kabbalah, "jonathan-and-david": jonathanAndDavid } as unknown as Record<string, StudyPath>;
+export const PATH_FILES: Record<string, StudyPath> = { creation, word, mercy, water, kabbalah, "jonathan-and-david": jonathanAndDavid, "first-week-bible": firstWeekBible } as unknown as Record<string, StudyPath>;
 /** The order on the map (data/study-paths/index.json). */
 export const PATH_ORDER: string[] = pathOrder;
 

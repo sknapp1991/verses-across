@@ -53,6 +53,13 @@ export default function TraditionsPage() {
             New to a tradition? Each of these is a short way in, drawn from its own texts: what it holds, how it is practised, and where
             to start reading.
           </p>
+          <p className="max-w-3xl text-sm">
+            New to reading scripture?{" "}
+            <Link href="/start" prefetch={false} className="font-medium text-accent-text underline underline-offset-2 hover:text-ink">
+              Which version to read, where to begin, and how to keep going
+            </Link>
+            .
+          </p>
         </header>
         <TraditionDoorwayGrid articles={PUBLISHED} detail />
         {/* each tradition's own page (/traditions/<id>, src/app/traditions/[id]): its overview, timeline, key passages and every text */}

@@ -18,6 +18,7 @@ import { findRefs } from "@/lib/refs";
 import { loadChapterServer } from "@/lib/seo";
 import { TraditionNav } from "@/components/tradition-nav";
 import { doorwayHref, doorwayOfTradition, START_HERE_PATH } from "@/lib/tradition-doorways";
+import { GUIDE_TRADS, startHref } from "@/lib/start-guide";
 import { BackLink, PageChrome } from "@/components/page-chrome";
 import { SITE_SIDE } from "@/lib/site";
 import { doorwayPath, doorwaysOf } from "@/lib/restricted-doorways";
@@ -467,6 +468,15 @@ export async function TraditionLanding({
                 </li>
               ))}
             </ul>
+            {/* (Dec 29) the newcomers' guide for this tradition's main text: which version, where to begin (src/app/start) */}
+            {GUIDE_TRADS.has(page.id) && SITE_SIDE === "scriptures" && (
+              <p className="mt-3 text-sm">
+                New to reading it?{" "}
+                <Link href={startHref(page.id)} prefetch={false} className="font-medium underline underline-offset-2 hover:text-ink" style={{ color: "var(--tc, var(--accent))" }}>
+                  Which version to read, where to begin, and how to keep going
+                </Link>
+              </p>
+            )}
           </section>
 
           {children}

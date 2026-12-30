@@ -1,0 +1,59 @@
+{
+  "id": "first-week-bible",
+  "title": "A first week with the Bible",
+  "blurb": "Seven short lessons for someone new to the Bible, or coming back to it: a Gospel, stories Jesus told, the Sermon on the Mount, the first page of Genesis, two psalms, a chapter of Proverbs and the opening of John. Each has a short note on what you are reading and one question.",
+  "length": { "weeks": 1, "days": 7 },
+  "weeks": [
+    {
+      "title": "A first week",
+      "group": "Which of these seven readings would you most like to talk over with someone, and why?",
+      "days": [
+        {
+          "title": "Start with Mark",
+          "readings": [{ "work": "bible", "book": "mrk", "chapter": 1 }],
+          "note": "Mark is the shortest of the four Gospels, the accounts of Jesus' life. Its first chapter moves fast: John the Baptist, Jesus' baptism, the first fishermen asked to follow him, and a busy day of healing in Capernaum. Read it like a story. You don't need to catch every detail the first time.",
+          "question": "Which moment in this chapter would you most want to ask someone about?"
+        },
+        {
+          "title": "Stories Jesus told",
+          "readings": [{ "work": "bible", "book": "luk", "chapter": 15 }],
+          "note": "Some people grumble that Jesus eats with sinners (15:1-2), and he answers with three stories: a lost sheep, a lost coin and a lost son. Each one ends with something found and a celebration. The third has an older brother in it too, so notice how that story ends.",
+          "question": "Which person in the third story is easiest for you to understand, and which is hardest?"
+        },
+        {
+          "title": "The Sermon on the Mount",
+          "readings": [{ "work": "bible", "book": "mat", "chapter": 5 }],
+          "note": "The start of the longest block of Jesus' teaching in Matthew (chapters 5 to 7). It opens with a run of short blessings, then turns to anger, keeping your word, and love for enemies.",
+          "question": "Which line here would be hardest for you to live out?"
+        },
+        {
+          "title": "In the beginning",
+          "readings": [{ "work": "bible", "book": "gen", "chapter": 1 }],
+          "note": "The Bible's first page: creation told in days, each ending with evening and morning, and people made in God's image. Genesis 2 tells the beginning again in a different way. Read it as the opening of a long story; the big questions people bring to it can wait.",
+          "question": "What does this chapter say about people, and what does it say about the world they live in?"
+        },
+        {
+          "title": "Prayers and songs",
+          "readings": [
+            { "work": "bible", "book": "psa", "chapter": 23 },
+            { "work": "bible", "book": "psa", "chapter": 139 }
+          ],
+          "note": "The Psalms are 150 songs and prayers: some glad, some angry, some grieving. Psalm 23 pictures being looked after by a shepherd. Psalm 139 is about being fully known. Many readers keep to a psalm a day.",
+          "question": "If you wrote one line of your own psalm today, what would it say?"
+        },
+        {
+          "title": "Wisdom for ordinary days",
+          "readings": [{ "work": "bible", "book": "pro", "chapter": 3 }],
+          "note": "Proverbs gathers short sayings about work, money, words, friendship and trust. Chapter 3 is written as a parent's advice to a son, on trust, generosity and wisdom. Its 31 chapters make a month of short readings.",
+          "question": "Which saying here fits something in your own week?"
+        },
+        {
+          "title": "Another Gospel, another voice",
+          "readings": [{ "work": "bible", "book": "jhn", "chapter": 1 }],
+          "note": "John tells the story of Jesus in a slower, more reflective voice than Mark. His first chapter opens with the Word that was there in the beginning, an echo of Genesis 1, and ends with the first people who followed Jesus bringing a brother and a friend along to come and see. Next, if you like, the letters: Philippians is a short, warm one.",
+          "question": "Mark and John begin very differently. Which way in suits you better, and why?"
+        }
+      ]
+    }
+  ]
+}

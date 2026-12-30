@@ -79,6 +79,8 @@ export const fr: Partial<Record<keyof typeof en, string>> = {
   "home.historyLine": "Comment les livres ont été écrits et choisis.",
   "home.differ": "Pourquoi les Bibles diffèrent",
   "home.differLine": "Où les traductions se séparent, et pourquoi.",
+  "home.start": "Nouveau ici\u00a0? Commencez ici",
+  "home.startLine": "Quelle version lire, par où commencer et comment continuer.",
   "home.footer": "À propos de {site} et avis",
   "home.about": "À propos de {site}",
   "home.deeper": "Aller plus loin",

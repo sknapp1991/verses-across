@@ -17,10 +17,10 @@ import { CloseIcon } from "./icons";
 import { tNow } from "@/i18n/use-t";
 
 const versionsOf = (work: string) => getSettings().versions[work] ?? DEFAULT_VERSIONS[work] ?? [];
-const hrefOfFirst = (s: Starter) => readHref(starterDays(s)[0].refs[0], versionsOf(s.work));
+export const hrefOfFirst = (s: Starter) => readHref(starterDays(s)[0].refs[0], versionsOf(s.work));
 
 /** Starts the plan (unless it already is) and says so; the link it sits on then opens Day 1. */
-function begin(s: Starter) {
+export function begin(s: Starter) {
   if (!getStartedPlans()[s.id]) {
     startPlan(s.id);
     toast(tNow("toast.started", { name: s.name }));
