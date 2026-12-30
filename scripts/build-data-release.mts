@@ -3,7 +3,8 @@
  * third-party texts. It builds and checks; it publishes nothing.
  *
  *   npx tsx scripts/build-data-release.mts   → data/raw/release/ (git-ignored):
- *     strongs-tags.zip, versification.zip, ai-translations.zip, translation-notes.zip, SHA256SUMS, RELEASE_NOTES.md
+ *     strongs-tags.zip, versification.zip, ai-translations.zip, translation-notes.zip, word-links.zip, SHA256SUMS,
+ *     RELEASE_NOTES.md
  *
  * Each zip has a README.md (licences) and FILES.tsv (one line per file). The run fails on a file without a licence,
  * an NC / ND licence, personal details, or a zip of 2 GiB or more. Licences follow LICENSES.md and
@@ -71,7 +72,7 @@ const OWN = (name: string): Row => ({
  * alternative per line in data/raw/release-private-patterns.txt (git-ignored); the build stops if it is missing.
  * The repository's own address is the one allowed use of the account name.
  */
-const PRIVATE_FILE = path.join(ROOT, "data", "raw", "release-private-patterns.txt"); // German "Knappen" is in the Luther tags: match the surname as a whole word
+const PRIVATE_FILE = path.join(ROOT, "data", "raw", "release-private-patterns.txt"); // match each name as a whole word: some appear inside ordinary words of the tagged texts
 const privateNames = (await readFile(PRIVATE_FILE, "utf8").catch(() => {
   throw new Error(`${PRIVATE_FILE} is missing: it lists the personal names the release must not contain`);
 }))
@@ -169,7 +170,8 @@ async function strongs() {
   const rows: Row[] = [];
   for (const t of TAGS) {
     const dir = path.join(ROOT, "data", "strongs", t.id);
-    const files = (await sorted(dir)).filter((f) => f.endsWith(".json"));
+    // (the Greek column's books with AI word links, data/strongs/greek/1ma.json and .links.json, go in word-links.zip)
+    const files = (await sorted(dir)).filter((f) => f.endsWith(".json") && !f.endsWith(".links.json") && !(t.id === "greek" && WORD_LINK_BOOKS.has(f.slice(0, -5))));
     if (files.length !== (t.id === "greek" ? 27 : t.id === "hebrew" ? 39 : 66)) throw new Error(`${t.id}: ${files.length} books`);
     for (const f of files) entries.set(`${t.id}/${f}`, await readFile(path.join(dir, f)));
     if (!ALIGNED.has(t.id)) {
@@ -211,6 +213,72 @@ In our alignments only the Strong's numbers come from this data, matched by comp
 
 Report errors at ${ISSUES}`;
   return zip("strongs-tags.zip", readme, rows, entries);
+}
+
+// ------------------------------------------------------------------ word links (word numbers for our AI translations)
+
+/** Books with AI word links (data/wordlinks/<version>/<book>.json; scripts/wordlinks/run.mts, docs/word-numbers-plan.md). */
+const WL_DIR = path.join(ROOT, "data", "wordlinks");
+const WORD_LINK_VERSIONS = (await readdir(WL_DIR)).sort(num);
+const WORD_LINK_BOOKS = new Set<string>();
+for (const v of WORD_LINK_VERSIONS) for (const f of await readdir(path.join(WL_DIR, v))) if (/^[a-z0-9]+\.json$/.test(f)) WORD_LINK_BOOKS.add(f.slice(0, -5));
+const STEP_CREDIT =
+  "STEPBible's TBESG (Translators Brief lexicon of Extended Strongs for Greek) by Tyndale House, Cambridge, and STEPBible.org (https://STEPBible.github.io/STEPBible-Data), CC BY 4.0: definitions from Abbott-Smith (1922), the Middle Liddell (1889) or STEPBible's own, as edited by STEPBible; our changes: HTML and verse-link markup removed, the (AS) / (ML) source tags kept as a field, sense letters folded into the base number with each sense listed";
+const WL_LICENSE = `${CC0} (our links, lemmas and VA-G numbers) + ${BY} (STEPBible's extended numbers, G6000 and up; credit required)`;
+
+async function wordLinks() {
+  const entries: Entries = new Map();
+  const list: { version: string; book: string; verses: number; result: string }[] = [];
+  if (WORD_LINK_VERSIONS.includes("greek")) throw new Error("data/wordlinks/greek would clash with the greek/ folder");
+  for (const v of WORD_LINK_VERSIONS)
+    for (const f of (await sorted(path.join(WL_DIR, v))).filter((x) => x.endsWith(".json"))) {
+      // a held language keeps only its check results in the repository (no link file): not released
+      if (f.endsWith(".check.json") && !(await readdir(path.join(WL_DIR, v))).includes(f.replace(/\.check\.json$/, ".json"))) continue;
+      entries.set(`${v}/${f}`, await readFile(path.join(WL_DIR, v, f)));
+      if (f.endsWith(".check.json")) continue;
+      const lf = await json(path.join(WL_DIR, v, f));
+      const c = await json(path.join(WL_DIR, v, f.replace(/\.json$/, ".check.json")));
+      const last = c.rounds[c.rounds.length - 1];
+      if (!last?.pass) throw new Error(`${v}/${f}: its last sample did not pass; a held language is not released`);
+      list.push({ version: v, book: lf.book, verses: Object.keys(lf.verses).length, result: c.rounds.map((r: { round: string; wrong: number; n: number; pass: boolean }) => `${/^final\d*$/.test(r.round) ? "" : "added check, a new sample: "}${r.wrong} in ${r.n} (${r.pass ? "pass" : "fail"})`).join(", then ") });
+    }
+  for (const b of WORD_LINK_BOOKS) entries.set(`greek/${b}.json`, await readFile(path.join(ROOT, "data", "strongs", "greek", `${b}.json`)));
+  // the lexicon entries the links use that Strong's lacks: STEPBible's (CC BY 4.0) and ours (CC0), in two files
+  const ext: Record<string, { src?: string }> = await json(path.join(ROOT, "data", "lexicon", "greek-extended.json"));
+  entries.set("lexicon/step-extended.json", JSON.stringify(Object.fromEntries(Object.entries(ext).filter(([, e]) => e.src !== "VA")), null, 1) + "\n");
+  entries.set("lexicon/va-greek.json", JSON.stringify(Object.fromEntries(Object.entries(ext).filter(([, e]) => e.src === "VA")), null, 1) + "\n");
+  const rows: Row[] = [
+    { files: "`<version>/<book>.json` (link files)", match: /^[a-z0-9-]+-ai-[a-z0-9-]+\/[a-z0-9]+\.json$/, license: WL_LICENSE, source: "Our work (Verses Across), made by AI and checked by AI. The Greek words as printed are Brenton's Septuagint (public domain); the translated text is our CC0 AI translation." },
+    { files: "`<version>/<book>.check.json`", match: /^[a-z0-9-]+\/[a-z0-9]+\.check\.json$/, license: CC0, source: "Our work: the check results (no answer keys)." },
+    { files: "`greek/<book>.json`", match: /^greek\/[a-z0-9]+\.json$/, license: WL_LICENSE, source: "Our work: the same Greek analysis as Strong's-style tags of Brenton's Greek (public domain)." },
+    { files: "`lexicon/step-extended.json`", match: /^lexicon\/step-extended\.json$/, license: BY, source: STEP_CREDIT },
+    { files: "`lexicon/va-greek.json`", match: /^lexicon\/va-greek\.json$/, license: CC0, source: "Our work: our own numbers (VA-G) with a one-line note written by AI." },
+  ];
+  const readme = `# Word links (word numbers) for our AI translations, ${TAG}
+
+Which Greek word each word of our AI translations renders, with that Greek word's dictionary form (lemma) and a number:
+Strong's where the word has one, STEPBible's extended Strong's numbers (G6000 and up) where it has one, our own VA-G
+numbers for the rest. **Made by AI and checked by AI (all Claude, one model family); no person who reads Greek has
+checked them.** How they were made and checked, with each book's frozen pass bar and every round's result:
+${AI_PAGE}#word-links and docs/wordlinks-<version>-<book>.md in ${REPO}.
+
+| Translation | Book | Verses | Random 100-verse samples: confirmed wrong links |
+|---|---|---|---|
+${list.map((x) => `| ${version(x.version).name} | ${x.book} | ${x.verses} | ${x.result} |`).join("\n")}
+
+Link file shape (\`<version>/<book>.json\`): per verse, \`src\` lists every Greek word as \`[as printed, lemma, number]\`
+and \`l\` the links as \`[Greek word index, then start, end character offsets in the translated verse, ...]\`. \`h\` and \`sh\`
+are short hashes of the translated and Greek verse texts the links were made on. All languages of a book share one Greek
+analysis. \`greek/<book>.json\` gives that analysis as tags of the Greek text, \`[["word", "G3960"], ...]\`.
+
+${SCOPE}.
+
+## STEPBible attribution
+
+The numbers above G5624 and the entries in \`lexicon/step-extended.json\` come from ${STEP_CREDIT}.
+
+Report errors at ${ISSUES}`;
+  return { ...(await zip("word-links.zip", readme, rows, entries)), list };
 }
 
 // ------------------------------------------------------------------ versification maps
@@ -413,18 +481,19 @@ Report errors at ${ISSUES}`;
 // ------------------------------------------------------------------ run
 
 await mkdir(OUT, { recursive: true });
-for (const f of ["strongs-tags.zip", "versification.zip", "ai-translations.zip", "translation-notes.zip", "SHA256SUMS", "RELEASE_NOTES.md"])
+for (const f of ["strongs-tags.zip", "versification.zip", "ai-translations.zip", "translation-notes.zip", "word-links.zip", "SHA256SUMS", "RELEASE_NOTES.md"])
   await rm(path.join(OUT, f), { force: true });
 
 const tags = await strongs();
 const maps = await versification();
 const ai = await aiTranslations();
 const tn = await translationNotes();
-const assets = [tags, maps, ai, tn];
+const wl = await wordLinks();
+const assets = [tags, maps, ai, tn, wl];
 
 const notes = `# Open data, ${TAG}
 
-The first data release from Verses Across (https://versesacross.com). Four zips, each with a README giving the licence
+The first data release from Verses Across (https://versesacross.com). Five zips, each with a README giving the licence
 of every file, and SHA256SUMS to check the downloads.
 
 ## strongs-tags.zip
@@ -473,6 +542,22 @@ translator.** Licence follows the translation: CC0 1.0, or CC BY-SA 4.0 where th
 | Translation | Notes | Licence |
 |---|---|---|
 ${tn.list.map((a) => `| ${a.name} | ${a.notes.toLocaleString("en-US")} | ${a.license} |`).join("\n")}
+
+## word-links.zip
+
+Word links (word numbers) for ${wl.list.length} of our AI translations' books: each word linked to the Greek word it renders, with
+that word's dictionary form and a number (Strong's, STEPBible's extended numbers, or ours). **Made by AI and checked by
+AI (Claude, one model family); no person who reads Greek has checked them.** Each book passed a pass bar written down before
+any check: ${AI_PAGE}#word-links. The Spanish file changed after its own final sample: 11 Greek words in it now carry the
+number for Judah (the land) instead of a town's, a change made in the French check (3 ruled, 8 made to match them without
+a ruling); the Spanish was not sampled again. All languages of a book share one Greek analysis.
+
+| Translation | Book | Random 100-verse samples: confirmed wrong links |
+|---|---|---|
+${wl.list.map((x) => `| ${version(x.version).name} | ${x.book} | ${x.result} |`).join("\n")}
+
+Our links, lemmas and VA-G numbers: CC0 1.0. STEPBible's extended numbers and their entries: CC BY 4.0 (credit
+STEPBible.org / Tyndale House, as the zip's README says).
 
 ## Licences
 

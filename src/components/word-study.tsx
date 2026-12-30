@@ -12,7 +12,7 @@ import { findBook, getVersion } from "@/lib/catalog";
 import { derivNums, padNum, renderings, unpadNum } from "@/lib/strongs-marks";
 import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
-import { aiLinked, AI_LINKED, APPROX, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
+import { aiLinked, aiNote, AI_LINKED, APPROX, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
 import { getLanguage } from "@/lib/languages";
 import { translit } from "@/lib/translit";
 import { ALPHABET_NAME, LETTER_LANGS, lettersOf } from "@/lib/alphabets";
@@ -754,7 +754,7 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
           {approx && <p className="text-xs text-faint">Word links in this version are machine-made and can be off by a word.</p>}
           {ai && (
             <p className="text-xs text-faint">
-              AI-made, AI-checked word links; no person has checked them yet (
+              {aiNote(pick.version)} (
               <Link prefetch={false} href="/about/ai-translations#word-links" className="underline hover:text-ink">
                 see methods
               </Link>

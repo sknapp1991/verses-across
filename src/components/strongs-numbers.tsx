@@ -11,7 +11,7 @@
  */
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { getSettings, updateSettings, useSettings } from "@/lib/settings";
-import { aiLinked, APPROX, lexicon, loadTags, nextSlice, tagFolder, TAGGED, tapPad, type Tag } from "@/lib/strongs";
+import { aiLinked, aiNote, APPROX, lexicon, loadTags, nextSlice, tagFolder, TAGGED, tapPad, type Tag } from "@/lib/strongs";
 import { anyTagged, numKind, numLabel, numsAsked, numsName, numsStep, shortGloss, taggedPhrase, withoutNums, type NumsStep, type Mark } from "@/lib/strongs-marks";
 import { getVersion } from "@/lib/catalog";
 import { getLanguage } from "@/lib/languages";
@@ -271,7 +271,7 @@ export function numberTap(p: { x: number; y: number }, at: { work: string; book:
 
 /* ---------- the hover tip (desktop) ---------- */
 
-type Tip = { x: number; top: number; bottom: number; nums: string[]; approx: string | null; ai: boolean; lines: { n: string; lemma: string; translit: string; gloss: string }[] | null };
+type Tip = { x: number; top: number; bottom: number; nums: string[]; approx: string | null; ai: string | null; lines: { n: string; lemma: string; translit: string; gloss: string }[] | null };
 let tip: Tip | null = null;
 const tipSubs = new Set<(t: Tip | null) => void>();
 const setTip = (t: Tip | null) => {
@@ -307,7 +307,7 @@ export function StrongsHover() {
         const r = el.getBoundingClientRect();
         const ver = el.closest<HTMLElement>("[data-ver]")?.dataset.ver ?? "";
         const approx = APPROX.has(ver) ? (getVersion(ver)?.abbr ?? ver) : null;
-        const base = { x: r.left + r.width / 2, top: r.top, bottom: r.bottom, nums, approx, ai: aiLinked(ver, book) };
+        const base = { x: r.left + r.width / 2, top: r.top, bottom: r.bottom, nums, approx, ai: aiLinked(ver, book) ? aiNote(ver) : null };
         setTip({ ...base, lines: null });
         Promise.all(nums.map(async (n) => ({ n, e: await lexicon(n) }))).then((list) => {
           if (cur !== el) return;
@@ -359,7 +359,7 @@ export function StrongsHover() {
         ))
       )}
       {t.approx && <span className="mt-1 block text-[11px] text-faint">≈ {t.approx}&rsquo;s numbers are matched by machine and can be off by a word.</span>}
-      {t.ai && <span className="mt-1 block text-[11px] text-faint">AI-made, AI-checked word links; no person has checked them yet</span>}
+      {t.ai && <span className="mt-1 block text-[11px] text-faint">{t.ai}</span>}
       <span className="mt-1 block text-[11px] text-faint">Click for the full entry</span>
     </div>
   );

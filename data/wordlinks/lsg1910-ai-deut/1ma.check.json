@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "version": "lsg1910-ai-deut",
+ "book": "1ma",
+ "bar": {
+  "frozenAt": "2026-12-30T01:52:30.670Z",
+  "plants": 40,
+  "plantCatchMin": 0.9,
+  "finalN": 100,
+  "finalMaxWrong": 2
+ },
+ "plants": {
+  "caught": 40,
+  "of": 40
+ },
+ "rounds": [
+  {
+   "round": "final",
+   "flagged": 14,
+   "wrong": 8,
+   "n": 100,
+   "pass": false,
+   "at": "2026-12-30T02:14:32.135Z"
+  },
+  {
+   "round": "final2",
+   "flagged": 34,
+   "wrong": 13,
+   "n": 100,
+   "pass": false,
+   "at": "2026-12-30T02:29:30.551Z"
+  }
+ ],
+ "record": "docs/wordlinks-lsg1910-ai-deut-1ma.md"
+}

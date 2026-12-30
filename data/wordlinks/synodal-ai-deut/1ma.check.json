@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "version": "synodal-ai-deut",
+ "book": "1ma",
+ "bar": {
+  "frozenAt": "2026-12-30T03:35:44.348Z",
+  "plants": 40,
+  "plantCatchMin": 0.9,
+  "finalN": 100,
+  "finalMaxWrong": 2
+ },
+ "plants": {
+  "caught": 40,
+  "of": 40
+ },
+ "rounds": [
+  {
+   "round": "final",
+   "flagged": 0,
+   "wrong": 0,
+   "n": 100,
+   "pass": true,
+   "at": "2026-12-30T03:54:37.402Z"
+  },
+  {
+   "round": "final-strict",
+   "flagged": 18,
+   "wrong": 4,
+   "n": 100,
+   "pass": false,
+   "at": "2026-12-30T04:04:07.302Z"
+  }
+ ],
+ "record": "docs/wordlinks-synodal-ai-deut-1ma.md"
+}

@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "version": "luther1912-ai-deut",
+ "book": "1ma",
+ "bar": {
+  "frozenAt": "2026-12-30T02:31:31.549Z",
+  "plants": 40,
+  "plantCatchMin": 0.9,
+  "finalN": 100,
+  "finalMaxWrong": 2
+ },
+ "plants": {
+  "caught": 39,
+  "of": 40
+ },
+ "rounds": [
+  {
+   "round": "final",
+   "flagged": 7,
+   "wrong": 3,
+   "n": 100,
+   "pass": false,
+   "at": "2026-12-30T02:56:01.557Z"
+  },
+  {
+   "round": "final2",
+   "flagged": 12,
+   "wrong": 0,
+   "n": 100,
+   "pass": true,
+   "at": "2026-12-30T03:10:06.945Z"
+  }
+ ],
+ "record": "docs/wordlinks-luther1912-ai-deut-1ma.md"
+}

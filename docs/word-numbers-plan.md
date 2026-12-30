@@ -119,6 +119,30 @@ later numbers it, ours stays and the entry notes STEP's number.
   thirds of the Spanish effort each.
 - Classical Chinese: Mencius is small (a quarter of 1 Maccabees); the Huainanzi is large.
 
+## The other Deuterocanon languages, 1 Maccabees (Dec 30)
+
+Each language reuses the Spanish links' Greek analysis (one Greek analysis per book: `run.mts apply` writes a changed
+lemma to every language's file, and `test-wordlinks` fails if they differ) and adds only its own alignment, checked
+to its own bar, frozen before its aligners ran, with the same numbers as the Spanish. Records:
+`docs/wordlinks-<version>-1ma.md`.
+
+- French (`lsg1910-ai-deut`): Sonnet aligners; samples failed twice (8, then 13 wrong in 100): **held**, not shown, not
+  released. What remained was mostly small words (which "et" goes with which καί, the parts of "ne ... personne").
+- German (`luther1912-ai-deut`): Opus aligners; round 1 sample 3 wrong (FAIL), round 2 sample 0: shown.
+- Italian (`diodati-ai-deut`): Opus aligners; round 1 sample 0: shown.
+- Russian (`synodal-ai-deut`): Opus aligners; round 1 sample 0 (a second reader of the same sample also 0), but both
+  readers took about a minute and listed nothing; a check added after a review (a new sample, a reader told to be
+  strict and list borderline cases) confirmed 4: **held**, not shown, not released.
+- What we learned: stronger aligners (Opus) left far fewer faults than Sonnet aligners (the French full check found 166
+  problems, the German 32 plus script items, the Italian 12, the Russian 20); a script sweep for small-word kinds (`run.mts sweep`)
+  costs nothing, but its items were almost all rejected; and one reviewer sees well under all of what is there: two
+  readers of the same German sample confirmed 3 and 1, with no overlap. The bar's single-reader sample is a floor, not
+  a measurement of the real rate. Readers also differ in how much they write down: for the Russian, two fast readers not asked
+  to list borderline cases found nothing in one sample, and a reader asked to list them found 4 confirmed faults in a
+  new sample.
+- The Greek column's own 1 Maccabees now carries these numbers too (`data/strongs/greek/1ma.json`, built by
+  `run.mts build`; `build-strongs --extract` deletes that folder, so rerun the wordlinks build after it).
+
 ## What can't be done honestly (now)
 
 - Ge'ez, as above, until a licensed lemmatised source or a human reader is found.

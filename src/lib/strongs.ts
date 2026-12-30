@@ -64,11 +64,18 @@ export const APPROX = new Set(["web", "asv", "bbe", "lsg1910", "diodati", "synod
  * AI-made word links (scripts/wordlinks/run.mts, docs/word-numbers-plan.md, Dec 29): a column's version and book → the
  * folder of its links, which is the AI gap filler whose text that column shows (lib/catalog.ts gapFillFor; the reader's
  * column keeps the column's id, "rvr1909"; its verses' data-ver and the card use the filler's, "rvr1909-ai-deut"). Each word of the AI translation is linked to the Greek
- * word it renders (lemma + number) by Claude aligners from the Greek and Spanish only, then checked to a frozen bar
- * (docs/wordlinks-rvr1909-ai-deut-1ma.md). Numbers: Strong's where the word has one, STEPBible's extended Greek numbers
- * (G6000+, G20000+) where it has one, our own VA-G ids for the rest. Pilot: 1 Maccabees in Spanish.
+ * word it renders (lemma + number) by Claude aligners from the Greek and that language only, then checked to a frozen bar
+ * (docs/wordlinks-<version>-1ma.md). Numbers: Strong's where the word has one, STEPBible's extended Greek numbers
+ * (G6000+, G20000+) where it has one, our own VA-G ids for the rest. 1 Maccabees in Spanish (pilot), German and Italian (French and Russian held); every
+ * language of a book shares one Greek analysis (lemmas + numbers). A language is added here only when it passed.
  */
-export const AI_LINKED: Record<string, Record<string, string>> = { rvr1909: { "1ma": "rvr1909-ai-deut" } };
+export const AI_LINKED: Record<string, Record<string, string>> = {
+  rvr1909: { "1ma": "rvr1909-ai-deut" },
+  // Dec 30: German and Italian passed their own frozen bars (docs/wordlinks-<version>-1ma.md); French failed twice and
+  // Russian failed a check added after its pass (a new sample, a stricter reader): both are held
+  luther1912: { "1ma": "luther1912-ai-deut" },
+  diodati: { "1ma": "diodati-ai-deut" },
+};
 /**
  * The same links seen from the filler's side: the reader draws a filled book's verses under the filler's own id
  * (data-ver="rvr1909-ai-deut", reader.tsx c.shown), so every lookup below accepts either id.
@@ -83,8 +90,17 @@ export function tagFolder(version: string, book: string): string | null {
   if (AI_FOLDER_BOOKS[version]?.has(book)) return version;
   return TAGGED.has(version) ? version : null;
 }
+/**
+ * The Greek column's own numbers in a book the AI links cover (data/strongs/greek/1ma.json, built by run.mts from the
+ * same Greek analysis): each Greek word's dictionary form and number were given by AI and checked by AI, so the card
+ * and the tip say so there too.
+ */
+export const AI_SOURCE: Record<string, Set<string>> = { greek: new Set(["1ma"]) };
 /** Are this column's word links in this book AI-made (and checked)? Then the card and the tip say so. */
-export const aiLinked = (version: string, book: string) => !!AI_LINKED[version]?.[book] || !!AI_FOLDER_BOOKS[version]?.has(book);
+export const aiLinked = (version: string, book: string) => !!AI_LINKED[version]?.[book] || !!AI_FOLDER_BOOKS[version]?.has(book) || !!AI_SOURCE[version]?.has(book);
+/** What the card and the tip say under AI-made links (aiLinked): a translation's links, or the Greek column's numbers. */
+export const aiNote = (version: string) =>
+  AI_SOURCE[version] ? "AI-given dictionary forms and numbers, AI-checked; no person has checked them yet" : "AI-made, AI-checked word links; no person has checked them yet";
 
 /** [surface words, ...Strong's numbers] in reading order. */
 export type Tag = [string, ...string[]];

@@ -163,3 +163,20 @@ were still running (their first file is 23:13, the last 23:23). It was frozen be
 before any check ran (the first check packet is 23:31). And the two samples' results were scored again later (to fix
 how a ruling that touches a second word is counted); the results file keeps each ruling's own time (23:43 and 23:59).
 <!-- /wordlinks:timeline -->
+
+<!-- wordlinks:later -->
+## Later changes to the shared Greek analysis (Dec 30)
+
+The French, German, Italian and Russian links of this book reuse this file's Greek words, lemmas and numbers, and their
+checks read the lemmas again. A lemma changed there is changed here too (`run.mts apply` writes it to every link file of
+the book), so the Spanish links changed after their own check:
+- 11 places: Ἰούδα in "the land / cities / men of Judah" now has the lemma Ἰούδας (G2455, Judah), not Ἰουδά (G2448,
+  Strong's town of the Levites). 3 by the French pass-2 rulers (12:52, 13:1, 13:12, matching 12:4 and 12:46), 8 by the
+  coordinator to match them (1:29, 1:44, 1:51, 1:54, 2:6, 2:18, 3:8, 14:4), which no ruler ruled. Record:
+  `docs/wordlinks-lsg1910-ai-deut-1ma.md`. No Spanish link moved; only the number on those 11 Greek words. These
+  changes came after the Spanish final sample, and the Spanish was not sampled again.
+- So the counts above are now 1,716 lemmas on 1,709 numbers (1,225 Strong's, 264 STEP extended, 220 ours).
+- The Greek column's own 1 Maccabees now shows these numbers on its Greek words (`data/strongs/greek/1ma.json` and
+  `1ma.links.json`, built by `run.mts build` from this file); its card says the dictionary forms and numbers are
+  AI-given and AI-checked.
+<!-- /wordlinks:later -->

@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "version": "diodati-ai-deut",
+ "book": "1ma",
+ "bar": {
+  "frozenAt": "2026-12-30T03:10:49.157Z",
+  "plants": 40,
+  "plantCatchMin": 0.9,
+  "finalN": 100,
+  "finalMaxWrong": 2
+ },
+ "plants": {
+  "caught": 39,
+  "of": 40
+ },
+ "rounds": [
+  {
+   "round": "final",
+   "flagged": 12,
+   "wrong": 0,
+   "n": 100,
+   "pass": true,
+   "at": "2026-12-30T03:35:09.758Z"
+  }
+ ],
+ "record": "docs/wordlinks-diodati-ai-deut-1ma.md"
+}

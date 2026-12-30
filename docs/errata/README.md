@@ -37,6 +37,7 @@ texts, which keep their own licenses.
 | [lacuscurtius.md](lacuscurtius.md) | LacusCurtius | no |
 | [internet-classics-archive.md](internet-classics-archive.md) | classics.mit.edu | no |
 | ebible.md | eBible.org | kept separately |
+| [ebible-grcbrent.md](ebible-grcbrent.md) | eBible.org: Brenton's Septuagint Greek (1 Maccabees) | no |
 
 Not sources with anything to report: Internet Archive OCR (machine reading, no errata route). We found no recorded
 corrections to Open Scriptures' data, Tanzil, hadith-api or the Berean tables. SuttaCentral: nothing is sent.

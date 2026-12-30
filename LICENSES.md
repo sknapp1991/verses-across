@@ -480,8 +480,9 @@ translation's own words (the Bíblia Livre, CC BY 4.0), those words keep that tr
   Tyndale House, Cambridge (https://github.com/STEPBible/STEPBible-Data), CC BY 4.0, credited on the pages that
   use it. Strong's Hebrew and Greek dictionaries (1890) via Open Scriptures, public domain. Word journeys'
   "Across traditions" quotes only texts already listed in this file (`docs/word-journeys-v2.md`).
-- **Word links (word numbers) for our AI translations** (`docs/word-numbers-plan.md`; pilot: 1 Maccabees in the
-  Spanish AI Deuterocanon): the links, our own word ids (VA-G0001...) and their short notes are AI-made by us, CC0 1.0.
+- **Word links (word numbers) for our AI translations** (`docs/word-numbers-plan.md`; so far
+  1 Maccabees in the Spanish, German and Italian AI Deuterocanon, and the numbers on Brenton's Greek of that book; the
+  French and Russian were checked and held, not shipped): the links, our own word ids (VA-G0001...) and their short notes are AI-made by us, CC0 1.0.
   Numbers above Strong's G5624 and their entries come from STEPBible's TBESG (Translators Brief lexicon of Extended
   Strongs for Greek) by Tyndale House, Cambridge, and STEPBible.org (https://STEPBible.github.io/STEPBible-Data),
   CC BY 4.0. As its header says, G6000-G6090 are the NASB's extra numbers and G6100-G9979 come from the Apostolic

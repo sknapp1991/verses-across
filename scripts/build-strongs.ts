@@ -574,7 +574,8 @@ async function extract() {
     "  NOW re-run the realignment, or WEB/ASV/LSG go back to eBible's shifted tags:\n" +
       "    npx tsx scripts/realign-strongs.ts web && npx tsx scripts/realign-strongs.ts asv && npx tsx scripts/realign-strongs.ts lsg1910\n" +
       "    npx tsx scripts/build-bsb-strongs.ts   (the BSB's own tables; its folder is kept, re-run if the lexicon changed)\n" +
-      "    npx tsx scripts/test-strongs-key.mts",
+      "    npx tsx scripts/test-strongs-key.mts\n" +
+      "    npx tsx scripts/wordlinks/run.mts build   (data/strongs/greek/1ma.json: the Greek column's AI word numbers; test-wordlinks fails without it)",
   );
 }
 

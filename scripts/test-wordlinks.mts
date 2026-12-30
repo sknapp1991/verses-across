@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bookVerses, hash8, ID_RE, tokens, validate, verseTags, type LinkFile } from "./wordlinks/lib.mjs";
-import { aiLinked, AI_LINKED, extendedNum, lexiconShard, linkedWords, spans, tagFolder, TAGGED, type LexEntry, type Tag, type VerseLinks } from "../src/lib/strongs";
+import { aiLinked, aiNote, AI_LINKED, AI_SOURCE, extendedNum, lexiconShard, linkedWords, spans, tagFolder, TAGGED, type LexEntry, type Tag, type VerseLinks } from "../src/lib/strongs";
 import { numKind, numLabel, uniqNums, verseMarks } from "../src/lib/strongs-marks";
 import { gapFillFor } from "../src/lib/catalog";
 
@@ -38,13 +38,28 @@ ok(ID_RE.test("VA-G0001") && ID_RE.test("G20001") && !ID_RE.test("VA-G1") && !ID
 eq(tagFolder("rvr1909", "1ma"), "rvr1909-ai-deut", "rvr1909's 1 Maccabees column reads the AI links");
 eq(tagFolder("rvr1909", "tob"), "rvr1909", "a gap book without links: as before (no file there, so no numbers)");
 eq(tagFolder("rvr1909", "gen"), "rvr1909", "the RVR's own books unchanged");
-eq(tagFolder("lsg1910", "1ma"), "lsg1910", "other gap fillers: no AI links yet, as before");
+eq(tagFolder("lsg1910", "tob"), "lsg1910", "a gap book of another column without links: as before");
 ok(!existsSync(path.join(root, "data/strongs/lsg1910/1ma.json")) && !existsSync(path.join(root, "data/strongs/rvr1909/tob.json")), "the human versions have no files for books they lack");
 ok(aiLinked("rvr1909", "1ma") && !aiLinked("rvr1909", "gen"), "aiLinked");
 for (const [col, books] of Object.entries(AI_LINKED)) {
   ok(TAGGED.has(col), `${col}: an AI-linked column is a tagged version (it gets the "#" switch)`);
-  for (const [book, folder] of Object.entries(books)) eq(gapFillFor(col, book)?.id, folder, `${col} ${book}: the links' folder is the gap filler the column shows`);
+  for (const [book, folder] of Object.entries(books)) {
+    eq(gapFillFor(col, book)?.id, folder, `${col} ${book}: the links' folder is the gap filler the column shows`);
+    // the reader draws a filled book's verses under the filler's own id (data-ver="lsg1910-ai-deut"): every lookup must
+    // work under either id (the bug fixed in 5c8191eae: no numbers, and the card could not open)
+    for (const id of [col, folder]) {
+      eq(tagFolder(id, book), folder, `${id} ${book}: tags looked up in the links' folder`);
+      ok(aiLinked(id, book), `${id} ${book}: marked AI-linked (card and tip say so)`);
+      eq(aiNote(id), "AI-made, AI-checked word links; no person has checked them yet", `${id}: the translations' note`);
+    }
+    for (const f of [`${book}.json`, `${book}.links.json`]) ok(existsSync(path.join(root, "data", "strongs", folder, f)), `${folder}/${f}: built, so the reader's fetch finds it`);
+    ok(existsSync(path.join(root, "data", "wordlinks", folder, `${book}.json`)), `${folder} ${book}: a link file stands behind the column`);
+  }
 }
+// every link file is in the reader (a link file not in AI_LINKED is a language that has not passed: it must not exist)
+for (const v of existsSync(path.join(root, "data", "wordlinks")) ? readdirSync(path.join(root, "data", "wordlinks")) : [])
+  for (const b of readdirSync(path.join(root, "data", "wordlinks", v)).filter((x) => /^[a-z0-9]+\.json$/.test(x)).map((x) => x.slice(0, -5)))
+    ok(Object.values(AI_LINKED).some((m) => m[b] === v), `data/wordlinks/${v}/${b}.json: shown in the reader (AI_LINKED), so it passed its bar`);
 
 /* ---- the committed link files ---- */
 const strongs = json<Record<string, LexEntry>>("data/lexicon/strongs.json");
@@ -60,7 +75,7 @@ for (const [id, e] of Object.entries(ext)) {
 const dir = path.join(root, "data", "wordlinks");
 const versions = existsSync(dir) ? readdirSync(dir) : [];
 ok(versions.length > 0, "there are link files");
-let sample: { f: LinkFile; target: Map<string, string>; source: Map<string, string> } | null = null;
+let sample = null as { f: LinkFile; target: Map<string, string>; source: Map<string, string> } | null;
 for (const version of versions)
   for (const file of readdirSync(path.join(dir, version)).filter((x) => !x.endsWith(".check.json"))) {
     const f = json<LinkFile>(`data/wordlinks/${version}/${file}`);
@@ -80,7 +95,28 @@ for (const version of versions)
     const errs = validate(f, target, source, known);
     ok(errs.length === 0, `${version}/${file}: ${errs.length} problems, e.g. ${errs.slice(0, 5).join("; ")}`);
     ok(Object.keys(f.verses).length === target.size, `${version}/${file}: every verse aligned (${Object.keys(f.verses).length} of ${target.size})`);
-    sample ??= { f, target, source };
+    if (!sample || version === "rvr1909-ai-deut") sample = { f, target, source }; // (the Spanish pilot: the word tests below are Spanish)
+    if (version === "luther1912-ai-deut" && f.book === "1ma") {
+      // a German word through the same path: 1 Macc 1:1 "geschlagen" (in "geschlagen hatte") renders πατάσσω
+      const t = target.get("1:1")!;
+      const { tags, src } = verseTags(t, "de", f.verses["1:1"]);
+      const got = linkedWords(t, tags, { g: f.verses["1:1"].src, t: src }, t.indexOf("geschlagen") + 2).map((x) => x[1]);
+      ok(got.includes("πατάσσω"), `German 1 Macc 1:1 "geschlagen" → πατάσσω (got ${got.join(",")})`);
+    }
+    if (version === "diodati-ai-deut" && f.book === "1ma") {
+      // an Italian word through the same path: 1 Macc 1:1 "percosso" (in "ebbe percosso") renders πατάσσω
+      const t = target.get("1:1")!;
+      const { tags, src } = verseTags(t, "it", f.verses["1:1"]);
+      const got = linkedWords(t, tags, { g: f.verses["1:1"].src, t: src }, t.indexOf("percosso") + 2).map((x) => x[1]);
+      ok(got.includes("πατάσσω"), `Italian 1 Macc 1:1 "percosso" → πατάσσω (got ${got.join(",")})`);
+    }
+    if (version === "synodal-ai-deut" && f.book === "1ma") {
+      // a Russian (Cyrillic) word through the same path: 1 Macc 1:1 "поразил" renders πατάσσω
+      const t = target.get("1:1")!;
+      const { tags, src } = verseTags(t, "ru", f.verses["1:1"]);
+      const got = linkedWords(t, tags, { g: f.verses["1:1"].src, t: src }, t.indexOf("поразил") + 2).map((x) => x[1]);
+      ok(got.includes("πατάσσω"), `Russian 1 Macc 1:1 "поразил" → πατάσσω (got ${got.join(",")})`);
+    }
     // the reader's files are built from this one and up to date
     const tagsFile = `data/strongs/${version}/${f.book}.json`;
     const linksFile = `data/strongs/${version}/${f.book}.links.json`;
@@ -107,6 +143,35 @@ for (const version of versions)
     ok(verses >= Object.keys(f.verses).length * 0.99, `${version}/${f.book}: tags for nearly every verse (${verses})`);
     ok(numbered === words, `${version}/${f.book}: every source word has a number (${numbered} of ${words})`);
     console.log(`${version}/${f.book}: ${Object.keys(f.verses).length} verses, ${words} source words, ${numbered} numbered, ${linked} linked (${((linked / words) * 100).toFixed(1)}%), ${total} tags`);
+  }
+
+/* ---- the Greek column's own numbers (lib/strongs.ts AI_SOURCE), from the shared Greek analysis ---- */
+for (const [ver, books] of Object.entries(AI_SOURCE))
+  for (const book of books) {
+    eq(tagFolder(ver, book), ver, `${ver} ${book}: its own folder`);
+    ok(aiLinked(ver, book) && /AI-given dictionary forms/.test(aiNote(ver)), `${ver} ${book}: the card says the forms are AI-given`);
+    const linkFiles = versions.filter((v) => existsSync(path.join(root, "data", "wordlinks", v, `${book}.json`)));
+    ok(linkFiles.length > 0, `${ver} ${book}: there is a Greek analysis to take the numbers from`);
+    if (!linkFiles.length) continue;
+    const base = json<LinkFile>(`data/wordlinks/${linkFiles[0]}/${book}.json`);
+    const gtags = json<Record<string, Tag[]>>(`data/strongs/${ver}/${book}.json`);
+    const glinks = json<Record<string, VerseLinks>>(`data/strongs/${ver}/${book}.links.json`);
+    const gtext = bookVerses(ver, book);
+    let n = 0, placed = 0;
+    for (const [k, v] of Object.entries(base.verses)) {
+      const want = v.src.filter((s) => s[2]).map((s) => [s[0], s[2]]);
+      eq(gtags[k], want, `${ver} ${book} ${k}: Greek tags = the analysis (run.mts build)`);
+      eq(glinks[k]?.g, v.src, `${ver} ${book} ${k}: the card's source words`);
+      n += want.length;
+      placed += spans(gtext.get(k) ?? "", gtags[k] ?? []).length;
+    }
+    eq(placed, n, `${ver} ${book}: every Greek tag is found in the Greek text`);
+    // one Greek analysis per book: every language's link file has the same lemmas and numbers
+    for (const v of linkFiles.slice(1)) {
+      const g = json<LinkFile>(`data/wordlinks/${v}/${book}.json`);
+      const diff = Object.keys(base.verses).filter((k) => JSON.stringify(g.verses[k]?.src) !== JSON.stringify(base.verses[k].src));
+      ok(diff.length === 0, `${v}/${book}: the same Greek analysis as ${linkFiles[0]} (differs in ${diff.slice(0, 5).join(" ")})`);
+    }
   }
 
 /* ---- linkedWords on a real verse: "herido" in 1 Macc 1:1 renders πατάσσω ---- */
