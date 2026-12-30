@@ -581,6 +581,13 @@ export function HomePage() {
                   {t("home.about", { site: SITE_NAME })}
                 </Link>
               </li>
+              {/* what anyone may take to build their own (src/app/reuse; the owner, Dec 30) */}
+              <li>
+                <Link href="/reuse" prefetch={false} data-hm-target="" className={FOOT}>
+                  <BookIcon width={15} height={15} aria-hidden />
+                  {t("home.reuse")}
+                </Link>
+              </li>
               <li>
                 <button type="button" onClick={() => openFeedback()} data-hm-target="" className={FOOT}>
                   <MailIcon width={15} height={15} aria-hidden />

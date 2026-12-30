@@ -1819,6 +1819,11 @@ function Attribution({ versions }: { versions: Version[] }) {
               </Link>
             </>
           )}
+          {/* downloads, licence and the credit to copy (src/app/reuse/[version]; the owner, Dec 30) */}
+          {" · "}
+          <Link href={`/reuse/${v.id}`} prefetch={false} className="underline underline-offset-2 hover:text-muted">
+            Reuse this text
+          </Link>
         </p>
       ))}
       {versions[0]?.work === "bible" && <p>Verse numbers follow the English (KJV) system so versions line up; a version’s own number is shown where it differs.</p>}

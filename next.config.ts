@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/read/:work", headers: cache },
       { source: "/read/:work/:book", headers: cache },
+      // (Dec 30) a version's "Reuse this text" page (src/app/reuse/[version]): changes only with a deploy too
+      { source: "/reuse/:version", headers: cache },
     ];
   },
   allowedDevOrigins:["192.168.*.*", "10.*.*.*", "172.16.*.*"],

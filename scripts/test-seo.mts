@@ -52,6 +52,7 @@ function oldSitemap(side: Side): string[] {
   if (side === "scriptures") urls.push(`${SITE}/differences`, `${SITE}/bible-history`);
   if (side === "scriptures") urls.push(`${SITE}/about/ai-translations`); // (Dec 29) the AI translations' methods page
   if (side === "scriptures") urls.push(`${SITE}/start`); // (Dec 29) "New here? Start here"
+  urls.push(`${SITE}/reuse`); // (Dec 30) "Take it and build your own", both sites
   if (side === "scriptures")
     articles.filter((a) => a.status === "published").forEach((a, i) => urls.push(...(i ? [] : [`${SITE}/articles`]), `${SITE}/articles/${a.slug}`));
   urls.push(...themes.filter((t) => ((t as { side?: string }).side ?? "scriptures") === side).map((t) => `${SITE}/themes/${t.id}`));

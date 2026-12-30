@@ -83,6 +83,7 @@ export const fr: Partial<Record<keyof typeof en, string>> = {
   "home.startLine": "Quelle version lire, par où commencer et comment continuer.",
   "home.footer": "À propos de {site} et avis",
   "home.about": "À propos de {site}",
+  "home.reuse": "Créez le vôtre",
   "home.deeper": "Aller plus loin",
   "home.deeperNote": "Essais, outils d’étude et thèmes\u00a0: trois façons de regarder les textes de plus près.",
   "home.deep.articles.title": "Articles",

@@ -98,6 +98,13 @@ export default function AboutPage() {
             The names Verses Across&trade; and Library Across&trade; and their logos are trademarks and are not covered by that license. If you
             share a modified version, please give it its own name and logo.
           </p>
+          <p>
+            Want to build your own? Take the texts, our data and the code:{" "}
+            <Link href="/reuse" className={a}>
+              what you can take, and how to credit it
+            </Link>
+            .
+          </p>
         </Section>
 
         <Section title="The texts and recordings">

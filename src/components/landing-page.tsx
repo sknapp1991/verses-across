@@ -148,6 +148,12 @@ function Versions({ versions, counts, of }: { versions: readonly Version[]; coun
           </p>
           {/* (not licenseNote: some hold notes for us, not readers. The same credits as the reader's "Sources & credits".) */}
           <VersionAuthenticity id={v.id} />
+          {/* downloads, licence and the credit to copy, on the version's own reuse page (src/app/reuse/[version]; the owner, Dec 30) */}
+          <p className="text-xs">
+            <Link href={`/reuse/${v.id}`} prefetch={false} className={a}>
+              Reuse this text
+            </Link>
+          </p>
         </li>
       ))}
     </ul>
