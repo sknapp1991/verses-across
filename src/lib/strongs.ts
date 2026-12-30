@@ -63,20 +63,28 @@ export const APPROX = new Set(["web", "asv", "bbe", "lsg1910", "diodati", "synod
 /**
  * AI-made word links (scripts/wordlinks/run.mts, docs/word-numbers-plan.md, Dec 29): a column's version and book → the
  * folder of its links, which is the AI gap filler whose text that column shows (lib/catalog.ts gapFillFor; the reader's
- * column, data-ver and the card keep the column's id, "rvr1909"). Each word of the AI translation is linked to the Greek
+ * column keeps the column's id, "rvr1909"; its verses' data-ver and the card use the filler's, "rvr1909-ai-deut"). Each word of the AI translation is linked to the Greek
  * word it renders (lemma + number) by Claude aligners from the Greek and Spanish only, then checked to a frozen bar
  * (docs/wordlinks-rvr1909-ai-deut-1ma.md). Numbers: Strong's where the word has one, STEPBible's extended Greek numbers
  * (G6000+, G20000+) where it has one, our own VA-G ids for the rest. Pilot: 1 Maccabees in Spanish.
  */
 export const AI_LINKED: Record<string, Record<string, string>> = { rvr1909: { "1ma": "rvr1909-ai-deut" } };
+/**
+ * The same links seen from the filler's side: the reader draws a filled book's verses under the filler's own id
+ * (data-ver="rvr1909-ai-deut", reader.tsx c.shown), so every lookup below accepts either id.
+ */
+const AI_FOLDER_BOOKS: Record<string, Set<string>> = {};
+for (const books of Object.values(AI_LINKED))
+  for (const [book, folder] of Object.entries(books)) (AI_FOLDER_BOOKS[folder] ??= new Set()).add(book);
 /** The folder whose tags this column's book uses: an AI-linked filler, else the version itself when TAGGED, else none. */
 export function tagFolder(version: string, book: string): string | null {
   const ai = AI_LINKED[version]?.[book];
   if (ai) return ai;
+  if (AI_FOLDER_BOOKS[version]?.has(book)) return version;
   return TAGGED.has(version) ? version : null;
 }
 /** Are this column's word links in this book AI-made (and checked)? Then the card and the tip say so. */
-export const aiLinked = (version: string, book: string) => !!AI_LINKED[version]?.[book];
+export const aiLinked = (version: string, book: string) => !!AI_LINKED[version]?.[book] || !!AI_FOLDER_BOOKS[version]?.has(book);
 
 /** [surface words, ...Strong's numbers] in reading order. */
 export type Tag = [string, ...string[]];
@@ -140,7 +148,7 @@ export async function lexicon(num: string): Promise<LexEntry | null> {
 export type VerseLinks = { g: [string, string, string][]; t: number[][] };
 const linkCache = new Map<string, Promise<Record<string, VerseLinks> | null>>();
 export function loadLinks(version: string, book: string): Promise<Record<string, VerseLinks> | null> {
-  const folder = AI_LINKED[version]?.[book];
+  const folder = aiLinked(version, book) ? tagFolder(version, book) : null;
   if (!folder) return Promise.resolve(null);
   const k = `${folder}/${book}`;
   if (!linkCache.has(k))

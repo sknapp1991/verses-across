@@ -136,7 +136,13 @@ export function useStrongsMarks(work: string, book: string, versions: string[]):
     Promise.all(vs.map((v) => loadTags(v, b).then((t) => [v, t] as const))).then((all) => {
       if (!live) return;
       const tags = new Map<string, BookTags>();
-      for (const [v, t] of all) if (t) tags.set(v, t);
+      for (const [v, t] of all)
+        if (t) {
+          tags.set(v, t);
+          // A filled book's verses are drawn under the filler's id (data-ver, reader.tsx c.shown): file them there too.
+          const folder = tagFolder(v, b);
+          if (folder && folder !== v) tags.set(folder, t);
+        }
       setGot({ key, value: { work: "bible", book: b, tags } });
     });
     return () => {
