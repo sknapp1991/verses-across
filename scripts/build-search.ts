@@ -12,18 +12,72 @@
  * chapters → verses exactly as stored in the packed book files.
  */
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { availableParallelism } from "node:os";
 import path from "node:path";
+import { isMainThread, parentPort, Worker } from "node:worker_threads";
 import { booksOfWork, catalog, DEFAULT_VERSIONS, sideOfWork } from "../src/lib/catalog";
-import { indexWords, shardFile, words, type SearchMeta, type SearchShard } from "../src/lib/search-text";
+import { SITE_SIDE } from "../src/lib/site";
+import { normalizeWord, RAW_WORD, shardFile, wordForms, type SearchMeta, type SearchShard } from "../src/lib/search-text";
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "data", "texts");
-const OUT = path.join(ROOT, "public", "search");
+const OUT = process.env.SEARCH_OUT || path.join(ROOT, "public", "search"); // SEARCH_OUT: another folder (timing and byte-compare tests)
 const SHARD_BYTES = 150_000;
 const LIT_ONE_FILE = 2_000_000;
 const LIBRARY_SHARD_BYTES = 400_000;
 
 type Chapter = { verses: { v: string; t: string }[] };
+
+/*
+ * The same words as search-text.ts's indexWords() and words(), with each distinct word normalised once (Dec 30: the
+ * normalising regexes, run again for every "the" and "and", were ~200 s of the ~6 min this script took). The results
+ * are the same arrays in the same order, so the files written are byte-identical. Cleared now and then to cap memory.
+ */
+const formsMemo = new Map<string, string[]>();
+const normMemo = new Map<string, string>();
+const MEMO_MAX = 2_000_000;
+function indexWordsMemo(text: string): string[] {
+  if (formsMemo.size > MEMO_MAX) formsMemo.clear();
+  const out: string[] = [];
+  // (match(): the same words as matchAll(), as plain strings, much faster over millions of verses)
+  for (const raw of text.match(RAW_WORD) ?? []) {
+    let f = formsMemo.get(raw);
+    if (f === undefined) formsMemo.set(raw, (f = wordForms(raw)));
+    for (const w of f) out.push(w);
+  }
+  return out;
+}
+function wordsMemo(text: string): string[] {
+  if (normMemo.size > MEMO_MAX) normMemo.clear();
+  const out: string[] = [];
+  for (const raw of text.match(RAW_WORD) ?? []) {
+    let w = normMemo.get(raw);
+    if (w === undefined) normMemo.set(raw, (w = normalizeWord(raw)));
+    if (w) out.push(w);
+  }
+  return out;
+}
+
+/**
+ * A book's chapter files 1..n in order, up to 64 read at a time (the reads were ~75 s of waiting when made one by one);
+ * undefined where a chapter is missing or not valid JSON, as the old one-by-one try/catch had it. Any other read error
+ * (too many open files, a disk error) stops the build rather than quietly leaving chapters out of the index.
+ */
+async function readChapters(dir: string, n: number): Promise<(Chapter | undefined)[]> {
+  const out: (Chapter | undefined)[] = [];
+  for (let first = 1; first <= n; first += 64) {
+    const batch = Array.from({ length: Math.min(64, n - first + 1) }, (_, i) =>
+      readFile(path.join(dir, `${first + i}.json`), "utf8")
+        .then((s) => JSON.parse(s) as Chapter)
+        .catch((e: NodeJS.ErrnoException) => {
+          if (e?.code === "ENOENT" || e instanceof SyntaxError) return undefined;
+          throw e;
+        }),
+    );
+    out.push(...(await Promise.all(batch)));
+  }
+  return out;
+}
 
 async function exists(p: string) {
   try {
@@ -101,11 +155,8 @@ async function buildVersion(work: string, version: string) {
     const dir = path.join(SRC, work, version, b.id);
     if (!(await exists(dir))) continue;
     const counts: (number | string[])[] = [];
-    for (let ch = 1; ch <= b.chapters!; ch++) {
-      let c: Chapter;
-      try {
-        c = JSON.parse(await readFile(path.join(dir, `${ch}.json`), "utf8"));
-      } catch {
+    for (const c of await readChapters(dir, b.chapters!)) {
+      if (!c) {
         counts.push(0);
         continue;
       }
@@ -113,9 +164,11 @@ async function buildVersion(work: string, version: string) {
       counts.push(regular ? c.verses.length : c.verses.map((x) => x.v));
       for (const v of c.verses) {
         // (indexWords: words() plus the Uthmani dagger-alif alternates, so "هذا" and "الكتاب" both find the Qur'an)
-        for (const w of new Set(indexWords(v.t))) {
-          const list = postings.get(w) ?? postings.set(w, []).get(w)!;
-          list.push(ordinal);
+        // (each word once per verse: a list that already ends with this verse is skipped, as a Set did before)
+        for (const w of indexWordsMemo(v.t)) {
+          const list = postings.get(w);
+          if (!list) postings.set(w, [ordinal]);
+          else if (list[list.length - 1] !== ordinal) list.push(ordinal);
         }
         ordinal++;
       }
@@ -188,16 +241,20 @@ async function buildLibrary() {
   let ordinal = 0;
   for (const [work, book, title, chapters, dir] of sources) {
     books.push([work, book, title, chapters]);
-    for (let ch = 1; ch <= chapters; ch++, ordinal++) {
-      let c: Chapter;
-      try {
-        c = JSON.parse(await readFile(path.join(dir, `${ch}.json`), "utf8"));
-      } catch {
+    for (const c of await readChapters(dir, chapters)) {
+      if (!c) {
+        ordinal++;
         continue;
       }
-      const seen = new Set<string>();
-      for (const v of c.verses) for (const w of words(v.t)) if (w.length >= 2 && !/^\d+$/.test(w)) seen.add(w);
-      for (const w of seen) (postings.get(w) ?? postings.set(w, []).get(w)!).push(ordinal);
+      // (each word once per chapter, in first-seen order, as the Set this used to fill)
+      for (const v of c.verses)
+        for (const w of wordsMemo(v.t)) {
+          if (w.length < 2 || /^\d+$/.test(w)) continue;
+          const list = postings.get(w);
+          if (!list) postings.set(w, [ordinal]);
+          else if (list[list.length - 1] !== ordinal) list.push(ordinal);
+        }
+      ordinal++;
     }
   }
   const common: string[] = [];
@@ -266,24 +323,81 @@ async function main() {
     return;
   }
   await rm(OUT, { recursive: true, force: true });
+  const t0 = Date.now();
+  // On Cloudflare's build machines (WORKERS_CI, or PRUNE_SITE=1 as scripts/prune-site.mts) only this site's indexes
+  // are made: prune-site would delete the other site's right after (the same test as its own, so public/search ends
+  // up the same), and Library Across's ~1,000 books took most of Verses Across's build time (Dec 30).
+  const siteOnly = !!(process.env.WORKERS_CI || process.env.PRUNE_SITE);
+  const known = new Set(catalog.works.map((w) => w.id));
+  const otherSite = (work: string) => siteOnly && known.has(work) && sideOfWork(work) !== SITE_SIDE;
+  const versions: { work: string; id: string }[] = [];
+  for (const v of catalog.versions) if (!otherSite(v.work) && (await exists(path.join(SRC, v.work, v.id)))) versions.push({ work: v.work, id: v.id });
+  if (new Set(versions.map((v) => v.id)).size !== versions.length) throw new Error("build-search: two versions share an id (they would share a folder)");
+
+  // Each version's index is made on its own, so they are shared out to worker threads (one per CPU, at most 4; the
+  // Workers Builds machine has 4) while this thread makes the Library's index. Same files as one by one.
+  // SEARCH_THREADS=0 (or 1) builds them one by one on this thread.
+  const threads = Math.min(4, Number(process.env.SEARCH_THREADS ?? availableParallelism()));
+  const results = new Array<VersionResult | undefined>(versions.length);
+  let next = 0;
+  const runWorker = () =>
+    new Promise<void>((resolve, reject) => {
+      const worker = new Worker(__filename);
+      let done = false;
+      const give = () => {
+        if (next >= versions.length) {
+          done = true;
+          return void worker.terminate().then(() => resolve(), reject);
+        }
+        const i = next++;
+        worker.postMessage({ i, ...versions[i] });
+      };
+      worker.on("message", (m: { i: number; r?: VersionResult; error?: string }) => {
+        // (a worker that failed sends its error here, so the message and stack are printed before the build stops)
+        if (m.error !== undefined) return reject(new Error(`build-search: ${versions[m.i].id} failed in a worker thread:\n${m.error}`));
+        results[m.i] = m.r;
+        give();
+      });
+      worker.on("error", reject);
+      worker.on("exit", (code) => done || reject(new Error(`build-search: a worker thread stopped (exit ${code})`)));
+      give();
+    });
+  const sequential = async () => {
+    for (let i = next; i < versions.length; i = ++next) results[i] = await buildVersion(versions[i].work, versions[i].id);
+  };
+  const lib = siteOnly && SITE_SIDE !== "library" ? undefined : buildLibrary();
+  await Promise.all([lib, ...(threads > 1 ? Array.from({ length: threads }, runWorker) : [sequential()])]);
   let files = 0;
   let bytes = 0;
   {
-    const r = await buildLibrary();
-    files += r.files;
-    bytes += r.bytes;
+    const r = await lib;
+    if (r) {
+      files += r.files;
+      bytes += r.bytes;
+    }
   }
-  for (const v of catalog.versions) {
-    if (!(await exists(path.join(SRC, v.work, v.id)))) continue;
-    const r = await buildVersion(v.work, v.id);
+  for (const [i, v] of versions.entries()) {
+    const r = results[i]!;
     files += r.files;
     bytes += r.bytes;
     console.log(`  ${v.id.padEnd(11)} ${String(r.words).padStart(7)} words  ${String(r.verses).padStart(6)} verses  ${r.files} files`);
   }
-  console.log(`build-search: ${files} files, ${(bytes / 1e6).toFixed(1)} MB → public/search`);
+  const skipped = siteOnly ? ` (this site's only: ${versions.length} versions${lib ? " + the Library's index" : ""})` : "";
+  console.log(`build-search: ${files} files, ${(bytes / 1e6).toFixed(1)} MB → public/search in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${threads > 1 ? `${threads} threads` : "one thread"}${skipped}`);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+type VersionResult = Awaited<ReturnType<typeof buildVersion>>;
+
+if (isMainThread)
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+// A worker thread (main() above): make each version's index it is given, and say when it's done.
+else
+  parentPort!.on("message", (m: { i: number; work: string; id: string }) =>
+    buildVersion(m.work, m.id).then(
+      (r) => parentPort!.postMessage({ i: m.i, r }),
+      (e) => parentPort!.postMessage({ i: m.i, error: e instanceof Error ? (e.stack ?? e.message) : String(e) }),
+    ),
+  );

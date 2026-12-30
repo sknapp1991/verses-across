@@ -63,4 +63,19 @@ if (SITE_SIDE === "library" && !process.env.PRUNE_PUBLIC) {
   }
 }
 
+// Guard (Dec 30): build-search now makes only this site's indexes on these builds, reading the same NEXT_PUBLIC_SITE
+// (src/lib/site.ts) at prebuild as this script does here. If the two ever disagree, stop the build rather than ship a
+// site with no search: Library Across must have its all-books index, Verses Across its Bible indexes and not the Library's.
+{
+  const search = join(PUBLIC, "search");
+  const missing =
+    SITE_SIDE === "library"
+      ? !existsSync(join(search, "_library", "meta.json"))
+      : !existsSync(join(search, "kjv", "meta.json")) || existsSync(join(search, "_library"));
+  if (missing) {
+    console.error(`prune-site: ${SITE_NAME} build, but public/search does not hold this site's indexes (${SITE_SIDE === "library" ? "no _library" : "no kjv, or a _library left over"}); was NEXT_PUBLIC_SITE the same during prebuild?`);
+    process.exit(1);
+  }
+}
+
 console.log(`prune-site: ${SITE_NAME} build, removed ${removed} folders of the other site's books${branded ? `, ${branded} logo files in place` : ""}`);

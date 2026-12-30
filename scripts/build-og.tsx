@@ -11,6 +11,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { booksOfWork, catalog, sideOfWork } from "../src/lib/catalog";
+import { SITE_SIDE } from "../src/lib/site";
 import { seoVersions } from "../src/lib/seo-shared";
 
 const ROOT = path.resolve(__dirname, "..");
@@ -23,6 +24,10 @@ const ACCENT = "#b45309";
 const BG = "#fbfaf7";
 
 async function main() {
+  // A Library Across build on Cloudflare (WORKERS_CI, or PRUNE_SITE=1): every picture here is a Verses Across book's,
+  // and scripts/prune-site.mts deletes them all right after, so none are made (Dec 30, build time). No stamp is
+  // written either, so a later Verses Across build on the same folder still makes them.
+  if ((process.env.WORKERS_CI || process.env.PRUNE_SITE) && SITE_SIDE === "library") return console.log("og: skipped (Library Across build: its books use the Library's own preview picture)");
   const script = await readFile(__filename, "utf8");
   const stamp = createHash("sha1").update(JSON.stringify(catalog)).update(script).digest("hex");
   if (existsSync(STAMP) && (await readFile(STAMP, "utf8")) === stamp) return console.log("og: up to date");

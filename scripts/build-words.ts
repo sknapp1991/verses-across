@@ -23,7 +23,7 @@ import { shardFile, WORD_LANGS, type WordEntry, type WordShard, type WordsMeta }
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "data", "words");
-const OUT = path.join(ROOT, "public", "words");
+const OUT = process.env.WORDS_OUT || path.join(ROOT, "public", "words"); // WORDS_OUT: another folder (timing and byte-compare tests)
 const SHARD_BYTES = 320_000;
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
@@ -164,6 +164,8 @@ async function main() {
     if (!existsSync(file)) continue;
     const src: Src = JSON.parse(await readFile(file, "utf8"));
     const freq: Record<string, number> = JSON.parse(await readFile(path.join(SRC, `freq-${lang}.json`), "utf8"));
+    // (counted once: Object.keys(freq) inside the loop below cost ~2 minutes a build, Dec 30)
+    const hasFreq = Object.keys(freq).length > 0;
     for (const [k, e] of Object.entries(src.w)) {
       const nameOnly = e.pos.length > 0 && e.pos.every((p) => p === "name");
       if (e.arch) {
@@ -171,7 +173,7 @@ async function main() {
         delete e.arch;
       } else if (lang === "en" && has(cefr, k)) e.level = cefr[k];
       // (no frequency data, as for Arabic so far: no level, rather than "hard" for every word)
-      else if (!nameOnly && e.defs.length && Object.keys(freq).length) {
+      else if (!nameOnly && e.defs.length && hasFreq) {
         e.level = estimate(has(freq, k) ? freq[k] : undefined, cut);
         e.est = 1;
       }
