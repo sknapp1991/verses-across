@@ -12,9 +12,9 @@
  * groups-section.tsx), and a removed member reads on without the message box.
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { deleteMyLine, ensureWhisperKeys, loadChat, sendChat, takenBackSince, type ChatLine } from "@/lib/group-chat";
+import { deleteMyLine, ensureWhisperKeys, loadChat, loadTakenBack, sendChat, takenBackSince, type ChatLine } from "@/lib/group-chat";
 import { getGroups, reportChatMessage, type Member, type MyGroup } from "@/lib/groups";
-import { buildMessageReport, lineView, readSafety, safetyVersion, setHidden, setMuted, subscribeSafety } from "@/lib/group-safety";
+import { buildMessageReport, lineView, readDismissed, readSafety, safetyVersion, setDismissed, setHidden, setMuted, subscribeSafety } from "@/lib/group-safety";
 import { GROUP_NORMS, LISTING, MESSAGE_REPORT_REASONS } from "@/lib/open-groups";
 import { Modal } from "./modal";
 import { CloseIcon } from "./icons";
@@ -78,6 +78,11 @@ const FAST = 5_000;
 export function useGroupSafety(code: string) {
   const v = useSyncExternalStore(subscribeSafety, safetyVersion, () => -1);
   return v < 0 ? { muted: [], hidden: [] } : readSafety(code);
+}
+/** (Dec 29) This group's dismissed "took back a message" lines (on this device only). */
+function useDismissed(code: string): string[] {
+  const v = useSyncExternalStore(subscribeSafety, safetyVersion, () => -1);
+  return v < 0 ? [] : readDismissed(code);
 }
 
 /**
@@ -217,9 +222,10 @@ function ReportMessage({ g, line, name, muted, onClose }: { g: MyGroup; line: Ch
         setErr(null);
         try {
           const me = getGroups().find((x) => x.code === g.code) ?? g;
-          // (Dec 29) the hash of its sealed bytes: a message its sender took back can still be reported with it
+          // (Dec 29) the hash of its sealed bytes: a message its sender took back can still be reported with it; one known
+          // only from the server's record (the chat was reopened) goes by its id alone
           const ctHash = line.ct ? hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(line.ct))) : undefined;
-          await reportChatMessage(me, buildMessageReport({ msgId: line.id, reason, note, includeText: include, text: line.text, ctHash }));
+          await reportChatMessage(me, buildMessageReport({ msgId: line.id, reason, note, includeText: include && !line.record, text: line.text, ctHash, record: line.record }));
           setSent(true);
         } catch (x) {
           setErr((x as Error).message);
@@ -228,9 +234,16 @@ function ReportMessage({ g, line, name, muted, onClose }: { g: MyGroup; line: Ch
       }}
     >
       {head("Report this message")}
-      <p className="line-clamp-3 rounded-lg bg-raised px-3 py-2 text-xs text-muted">
-        <span className="font-semibold text-ink">{line.whisper ? `${name} whispered` : name}:</span> {line.text}
-      </p>
+      {line.record ? (
+        <p className="rounded-lg bg-raised px-3 py-2 text-xs text-muted">
+          <span className="font-semibold text-ink">{name}</span> took back {line.whisper ? "a whisper to you" : "a message"} sent {time(line.at)}. Its words
+          aren&rsquo;t kept, so they can&rsquo;t be sent.
+        </p>
+      ) : (
+        <p className="line-clamp-3 rounded-lg bg-raised px-3 py-2 text-xs text-muted">
+          <span className="font-semibold text-ink">{line.whisper ? `${name} whispered` : name}:</span> {line.text}
+        </p>
+      )}
       {/* real radio buttons drawn as pills (Fable, Dec 22): arrow keys move between them, as with any radio group */}
       <fieldset className="flex flex-wrap gap-2">
         <legend className="sr-only">What&apos;s wrong?</legend>
@@ -245,6 +258,7 @@ function ReportMessage({ g, line, name, muted, onClose }: { g: MyGroup; line: Ch
           </label>
         ))}
       </fieldset>
+      {!line.record && (
       <label className="flex items-start gap-2">
         <input type="checkbox" checked={include} onChange={(e) => setInclude(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
         <span>
@@ -252,6 +266,7 @@ function ReportMessage({ g, line, name, muted, onClose }: { g: MyGroup; line: Ch
           <span className="block text-xs text-faint">The chat is sealed, so the team can&rsquo;t read it. Only this one message goes, and only if you tick this.</span>
         </span>
       </label>
+      )}
       <textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
@@ -262,7 +277,12 @@ function ReportMessage({ g, line, name, muted, onClose }: { g: MyGroup; line: Ch
         className="w-full rounded-lg border border-line bg-raised px-3 py-2 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
       />
       <p className="text-xs text-faint">
-        The team sees the reason, your note, and the message&rsquo;s words if you send them. They don&rsquo;t see your name. In a whisper or a small group,
+        {line.record
+          ? "The team sees your reason, your note, and which member sent it."
+          : line.takenBack
+            ? <>The team sees your reason, your note, which member sent it, and the message&rsquo;s words if you send them.</>
+            : <>The team sees the reason, your note, and the message&rsquo;s words if you send them.</>}{" "}
+        They don&rsquo;t see your name. In a whisper or a small group,
         the other person may guess who reported.
       </p>
       {err && (
@@ -318,6 +338,8 @@ export function GroupChat({
   // (Dec 29, Fable) others' messages that vanished from the server while this chat was open (their sender took them
   // back): still shown as a line with Report…, so taking a message back can't be used to dodge a report. This visit only.
   const takenBack = useRef(new Map<string, ChatLine>());
+  // (Dec 29, Fable follow-up) and those taken back before this visit, from the server's records (once per opening)
+  const dismissed = useDismissed(g.code);
   const lastLines = useRef<ChatLine[]>([]);
   const [lines, setLines] = useState<ChatLine[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -385,6 +407,24 @@ export function GroupChat({
       window.clearTimeout(t);
     };
   }, [poll]);
+
+  // (Dec 29, Fable follow-up) once when the chat opens: messages taken back that concern me, so closing the app doesn't
+  // end the chance to report one (a line with Report… and Dismiss). Quietly nothing if it fails (Private mode, offline).
+  useEffect(() => {
+    let live = true;
+    const me = getGroups().find((x) => x.code === g.code);
+    if (!me) return;
+    void loadTakenBack(me)
+      .then((recs) => {
+        if (!live) return;
+        for (const r of recs) if (!takenBack.current.has(r.id) && !lastLines.current.some((l) => l.id === r.id)) takenBack.current.set(r.id, r);
+        if (count.current >= 0) setLines([...lastLines.current, ...takenBack.current.values()].sort((a, b) => a.at - b.at));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [g.code]);
 
   // keep the newest line in view, unless the reader has scrolled up to read earlier ones
   const nearBottom = useRef(true);
@@ -549,15 +589,26 @@ export function GroupChat({
                 </button>
               </p>
             );
-          if (l.takenBack)
+          if (l.takenBack) {
+            if (dismissed.includes(l.id)) return null;
             return (
               <p key={l.id} className="text-xs text-faint">
-                {nameOf(l.from)} took back a message ·{" "}
-                <button type="button" id={ids(l).more} onClick={() => setReporting(l)} className="underline underline-offset-2 hover:text-muted">
+                {nameOf(l.from)} took back {l.whisper ? "a whisper" : "a message"} <span className="text-[11px]">({time(l.at)})</span> ·{" "}
+                <button type="button" id={ids(l).more} onClick={() => setReporting(l)} className="min-h-9 underline underline-offset-2 hover:text-muted">
                   Report…
+                </button>{" "}
+                ·{" "}
+                <button
+                  type="button"
+                  onClick={() => setDismissed(g.code, l.id)}
+                  aria-label={`Dismiss: ${nameOf(l.from)} took back a message`}
+                  className="min-h-9 underline underline-offset-2 hover:text-muted"
+                >
+                  Dismiss
                 </button>
               </p>
             );
+          }
           if (shown === "muted" && !revealed.includes(l.id))
             return (
               <p key={l.id} className="text-xs text-faint">
@@ -753,7 +804,8 @@ export function GroupChat({
           reports it to the team; the group&rsquo;s leader and co-leaders can also remove its sender from the group. Someone you
           muted who comes back under a new name would need muting again. A note sent from a verse (Send to a group, under
           your note) shows as a card; its sender can take it back with its ⋯, which removes it from the chat, though anyone
-          who already saw it may have read it. Someone whose chat was open when it was taken back can still report it.
+          who already saw it may have read it. Anyone who could see it can still report it for 90 days: their chat shows that it
+          was taken back (never its words) until they dismiss that line.
           {g.noWhispers && " Whispers are off for you in this group (Settings), so others can’t whisper you here."}
         </p>
       </details>

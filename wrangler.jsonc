@@ -38,7 +38,9 @@
     { "name": "STATS_LIMIT", "namespace_id": "1004", "simple": { "limit": 30, "period": 60 } },
     // Testers' chat (src/app/api/chat): at most 10 messages a minute per visitor
     { "name": "CHAT_LIMIT", "namespace_id": "1005", "simple": { "limit": 10, "period": 60 } },
-    // The open groups directory (src/app/api/groups/open): at most 20 lists, 20 joins and 20 reports a minute per visitor
+    // The open groups directory (src/app/api/groups/open): at most 20 lists, 20 joins and 20 reports a minute per visitor;
+    // also, per network, 20 chat posts and 20 take-backs a minute in study groups (keys chatpost: and takeback:). A
+    // shared network (a church's Wi-Fi) shares one count.
     // (joins are also capped per listing per hour in the database: LISTING.joinsPerHour in src/lib/open-groups.ts)
     { "name": "DIRECTORY_LIMIT", "namespace_id": "1006", "simple": { "limit": 20, "period": 60 } }
   ],

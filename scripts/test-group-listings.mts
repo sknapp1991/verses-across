@@ -17,6 +17,9 @@
  *  - (Dec 23, step 4) a moved group's listing waits an hour for the leader's app, then goes; the listing follows the group
  *    to its new code (proof of both codes and both places, only the move that stood, reports kept, never a hidden one,
  *    and a group that came from a hidden one can't be listed fresh)
+ *  - (Dec 29, follow-up) a taken-back message reported after reopening the chat: the member's list (GET chat/gone: who it
+ *    concerns, no words or fingerprint, newest 50), a report by the record's id alone (no words), the sender's member
+ *    number kept with it and pruned with it; posts capped per member an hour and per network; a report outlives eviction
  *  - the CREATE statements agree in the site, the hub and data/groups/listings.sql
  */
 import { DatabaseSync } from "node:sqlite";
@@ -26,6 +29,7 @@ import { cleanText, hasLinkOrEmail, publicTextProblem, SPAM_WORDS } from "../src
 import { LISTING } from "../src/lib/open-groups";
 import { sha256hex, type Bucket } from "../src/lib/sync-server";
 import {
+  chatPostLimited,
   cleanListing,
   deleteListing,
   dropReason,
@@ -50,7 +54,8 @@ import {
   type ListingsEnv,
 } from "../src/lib/group-listings-server";
 import { booksOfWork, catalog, sideOfWork } from "../src/lib/catalog";
-import { deleteChat, postChat, putCard, putMeta, rolesAction } from "../src/lib/group-server";
+import { deleteChat, listTakenBack, postChat, putCard, putMeta, rolesAction } from "../src/lib/group-server";
+import { CHAT_KEEP, CHAT_POSTS_NEW_MEMBER, CHAT_POSTS_PER_HOUR, TAKEN_BACK_LIST_MAX } from "../src/lib/open-groups";
 import { followListing, keepListing, leaderFollowPlan, MOVE_RECORDS_KEY, saveMoveRecord, takeMoveRecord } from "../src/lib/group-listing-follow";
 
 let pass = 0;
@@ -608,6 +613,206 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
   await del(G.keys[0], String((p3.body?.msg as { id?: string })?.id));
   const after = await readGone();
   check("took back: old records are pruned at the next take-back, fresh ones kept", !after.some((t) => t.id === "ffffffff-old") && after.some((t) => t.id === id));
+}
+
+/* ---- 10c3. (Dec 29, Fable follow-up) a taken-back message, reported after the chat was closed and reopened ---- */
+{
+  const G = await makeGroup(4);
+  const [owner, sender, reader, late] = G.ids;
+  const ct = btoa("sealed-words-" + "k".repeat(30));
+  const post = async (key: string, body: Record<string, unknown>) =>
+    String(((await J(await postChat(req(`/api/group/${G.gid}/chat`, { method: "POST", key, body: JSON.stringify(body) }), G.gid, bucket))).body?.msg as { id?: string })?.id);
+  const del = async (key: string, id: string, at = Date.now()) => J(await deleteChat(req(`/api/group/${G.gid}/chat?id=${id}`, { method: "DELETE", key }), G.gid, bucket, at));
+  const list = async (key: string, at = Date.now()) => J(await listTakenBack(req(`/api/group/${G.gid}/chat/gone`, { key }), G.gid, bucket, at));
+  const goneOf = (x: { body: Record<string, unknown> | null }) => (x.body?.gone ?? []) as Record<string, unknown>[];
+  const T = Date.now();
+  // the late member joined (by the roles) after the first take-back
+  await bucket.put(`group/${G.gid}/roles`, bytes(JSON.stringify({ owner, mods: {}, joined: { [owner]: 1, [sender]: 1, [reader]: 1, [late]: T + 60_000 }, at: now })));
+  const m1 = await post(G.keys[1], { ct });
+  const w1 = await post(G.keys[1], { ct, to: reader });
+  const w2 = await post(G.keys[1], { ct, to: owner });
+  await del(G.keys[1], m1, T);
+  await del(G.keys[1], w1, T + 1);
+  await del(G.keys[1], w2, T + 2);
+  let x = await list(G.keys[2]);
+  let g = goneOf(x);
+  check("gone list: a member gets the take-backs that concern them, newest first", x.status === 200 && g.map((t) => t.id).join() === [w1, m1].join(), JSON.stringify(x.body));
+  check("gone list: a whisper only to its recipient (marked), not someone else's", g.find((t) => t.id === w1)?.whisper === true && !g.some((t) => t.id === w2));
+  check("gone list: no words and no fingerprint, only id, sender, sent and taken-back times", g.every((t) => Object.keys(t).filter((k) => k !== "whisper").sort().join() === "deletedAt,from,id,sentAt") && !JSON.stringify(x.body).includes(ct) && !JSON.stringify(x.body).includes(await sha256hex(ct)) && g[1].from === sender && g[1].deletedAt === T);
+  g = goneOf(await list(G.keys[1]));
+  check("gone list: never the sender's own", g.length === 0);
+  g = goneOf(await list(G.keys[0]));
+  check("gone list: the other whisper goes to its own recipient", g.map((t) => t.id).join() === [w2, m1].join());
+  g = goneOf(await list(G.keys[3]));
+  check("gone list: not to someone who joined after it was taken back", g.length === 0);
+  x = await list(secret());
+  check("gone list: someone not in the group is refused (403)", x.status === 403);
+  x = await J(await listTakenBack(req(`/api/group/${G.gid}/chat/gone`, {}), G.gid, bucket));
+  check("gone list: no key, refused", x.status === 403);
+  check("gone list: after 90 days, nothing", goneOf(await list(G.keys[2], T + 91 * 86_400_000)).length === 0);
+
+  // a report by the record's id alone
+  const rows = () => db.raw.prepare("SELECT * FROM group_message_reports WHERE gid = ?").all(G.gid) as Record<string, unknown>[];
+  const senders = () => db.raw.prepare("SELECT * FROM group_message_report_senders").all() as Record<string, unknown>[];
+  const report = (key: string, msg: string, body: Record<string, unknown>, ip: string, e: ListingsEnv = env) =>
+    reportMessage(req(`/api/group/${G.gid}/chat/report`, { method: "POST", ip, key, body: JSON.stringify({ reason: "harassment", note: "after reopening", msg, ...body }) }), G.gid, e).then(J);
+  x = await report(G.keys[2], m1, {}, "198.51.100.70");
+  check("by id: without rec or a hash, still gone (404)", x.status === 404 && rows().length === 0);
+  x = await report(G.keys[2], m1, { rec: true, text: "words I claim" }, "198.51.100.71");
+  let r = rows();
+  check("by id: stored, with the record's fingerprint, and no words", x.status === 200 && x.body?.stored === true && r.length === 1 && r[0].ct_hash === (await sha256hex(ct)) && r[0].text === null && r[0].note === "after reopening", JSON.stringify(x.body));
+  check("by id: the sender's member number kept with the report", senders().some((s) => s.report === r[0].id && s.sender === sender));
+  x = await report(G.keys[2], m1, { rec: true }, "198.51.100.72");
+  check("by id: still one report per member per message", x.status === 200 && x.body?.stored === false && rows().length === 1 && senders().filter((s) => s.report === r[0].id).length === 1);
+  x = await report(G.keys[1], m1, { rec: true }, "198.51.100.73");
+  check("by id: never the sender's own", x.status !== 200 && rows().length === 1);
+  x = await report(G.keys[0], w1, { rec: true }, "198.51.100.74");
+  check("by id: a whisper not to them can't be reported", x.status !== 200 && rows().length === 1);
+  x = await report(G.keys[2], w1, { rec: true }, "198.51.100.75");
+  check("by id: a whisper's recipient can", x.status === 200 && x.body?.stored === true && rows().find((q) => q.msg === w1)?.whisper === 1);
+  x = await report(G.keys[3], m1, { rec: true }, "198.51.100.76");
+  check("by id: not someone who joined after it was taken back", x.status !== 200 && rows().length === 2);
+  x = await report(G.keys[0], m1, { rec: true }, "198.51.100.77", { ...env, now: () => T + 91 * 86_400_000 });
+  check("by id: after 90 days the record is gone (404)", x.status === 404);
+  // the proof-by-hash path keeps the sender too
+  x = await report(G.keys[0], m1, { cth: await sha256hex(ct) }, "198.51.100.78");
+  r = rows();
+  const m1Rows = r.filter((q) => q.msg === m1);
+  check("by hash: a taken-back message's report keeps the sender too", x.status === 200 && x.body?.stored === true && m1Rows.length === 2 && m1Rows.every((q) => senders().some((s) => s.report === q.id && s.sender === sender)));
+  // a message still in the chat: no sender row
+  const live = await post(G.keys[1], { ct });
+  x = await report(G.keys[2], live, {}, "198.51.100.79");
+  const liveRow = rows().find((q) => q.msg === live);
+  check("a message still in the chat: no sender kept (as before)", x.status === 200 && !!liveRow && !senders().some((s) => s.report === liveRow.id));
+  const before = senders().length;
+  await pruneListings(db, now + (LISTING.reportKeepDays + 1) * 86_400_000);
+  check("the sender rows go with their reports", rows().length === 0 && senders().length < before && !senders().some((s) => [m1, w1].includes(String(s.report))));
+  // at most 50, newest first
+  const G2 = await makeGroup(2);
+  await bucket.put(`group/${G2.gid}/roles`, bytes(JSON.stringify({ owner: G2.ids[0], mods: {}, joined: { [G2.ids[0]]: 1, [G2.ids[1]]: 1 }, at: now })));
+  await bucket.put(`groupchat-gone/${G2.gid}`, bytes(JSON.stringify({ v: 1, gone: Array.from({ length: 70 }, (_, i) => ({ id: `abcdef${String(i).padStart(2, "0")}`, from: G2.ids[0], at: T - 1000, h: "0".repeat(64), del: T + i })) })));
+  g = goneOf(await J(await listTakenBack(req(`/api/group/${G2.gid}/chat/gone`, { key: G2.keys[1] }), G2.gid, bucket, T + 100)));
+  check(`gone list: at most ${TAKEN_BACK_LIST_MAX}, the newest`, g.length === TAKEN_BACK_LIST_MAX && g[0].id === "abcdef69" && g[49].id === "abcdef20");
+  // a removed member still gets the list (they still read and may report)
+  await bucket.delete(`group/${G2.gid}/${G2.ids[1]}`);
+  x = await J(await listTakenBack(req(`/api/group/${G2.gid}/chat/gone`, { key: G2.keys[1] }), G2.gid, bucket, T + 100));
+  check("gone list: no card and not removed: refused", x.status === 403);
+  await bucket.put(`group/${G2.gid}/roles`, bytes(JSON.stringify({ owner: G2.ids[0], mods: {}, joined: { [G2.ids[0]]: 1, [G2.ids[1]]: 1 }, at: now, removed: { [G2.ids[1]]: now } })));
+  x = await J(await listTakenBack(req(`/api/group/${G2.gid}/chat/gone`, { key: G2.keys[1] }), G2.gid, bucket, T + 100));
+  check("gone list: a removed member still gets it", x.status === 200 && goneOf(x).length === TAKEN_BACK_LIST_MAX);
+  const chatRoute = readFileSync(new URL("../src/app/api/group/[gid]/chat/route.ts", import.meta.url), "utf8");
+  check("the chat GET (every poll) never opens the records' object", !/readTombstones|groupchat-gone|goneKey/.test(chatRoute));
+}
+
+/* ---- 10c4. (Dec 29, Fable follow-up) posts per member an hour, and per network; a filed report outlives eviction ---- */
+{
+  const G = await makeGroup(3);
+  const ct = btoa("p".repeat(40));
+  const T = Date.now();
+  // members of long standing (the new-member cap is tested below)
+  const flooders = Array.from({ length: 6 }, secret);
+  const fids = await Promise.all(flooders.map(sha256hex));
+  await bucket.put(`group/${G.gid}/roles`, bytes(JSON.stringify({ owner: G.ids[0], mods: {}, joined: Object.fromEntries([...G.ids, ...fids].map((id) => [id, 1])), at: now })));
+  const say = async (key: string, at: number) => J(await postChat(req(`/api/group/${G.gid}/chat`, { method: "POST", key, body: JSON.stringify({ ct }) }), G.gid, bucket, at));
+  const codes: number[] = [];
+  for (let i = 0; i <= CHAT_POSTS_PER_HOUR; i++) codes.push((await say(G.keys[1], T + i * 1000)).status);
+  const msgs = async () => (JSON.parse(new TextDecoder().decode(await (await bucket.get(`groupchat/${G.gid}`))!.arrayBuffer())) as { msgs: { id: string; from: string }[] }).msgs;
+  const last = await J(await postChat(req(`/api/group/${G.gid}/chat`, { method: "POST", key: G.keys[1], body: JSON.stringify({ ct }) }), G.gid, bucket, T + 61_000));
+  check(`posts: ${CHAT_POSTS_PER_HOUR} in an hour are fine, the next is refused (429) with a plain message`, codes.slice(0, CHAT_POSTS_PER_HOUR).every((c) => c === 200) && codes[CHAT_POSTS_PER_HOUR] === 429 && last.status === 429 && /in the last hour/.test(String(last.body?.error)), codes.join());
+  check("posts: …and nothing refused was added", (await msgs()).filter((m) => m.from === G.ids[1]).length === CHAT_POSTS_PER_HOUR);
+  check("posts: someone else in the group isn't held up", (await say(G.keys[2], T + 62_000)).status === 200);
+  check("posts: an hour after the first, one more is allowed", (await say(G.keys[1], T + 3_600_000 + 1000)).status === 200);
+  // per network: the route's helper on the directory's limiter (20 a minute), under its own key
+  const seen: string[] = [];
+  const lim = { limit: async ({ key }: { key: string }) => (seen.push(key), { success: seen.filter((k) => k === key).length <= 20 }) };
+  const res: boolean[] = [];
+  for (let i = 0; i < 21; i++) res.push(await chatPostLimited(req(`/api/group/${G.gid}/chat`, { method: "POST", ip: "198.51.100.90" }), { DIRECTORY_LIMIT: lim }));
+  check("posts per network: 20 pass, the 21st is limited", res.slice(0, 20).every((v) => !v) && res[20] === true);
+  check("posts per network: its own key, one per network", seen[0].startsWith("chatpost:") && new Set(seen).size === 1);
+  const routeSrc = readFileSync(new URL("../src/app/api/group/[gid]/chat/route.ts", import.meta.url), "utf8");
+  check("the POST route checks the network before posting", /chatPostLimited\(request, listingsEnv\(\)\)[\s\S]*return postChat/.test(routeSrc));
+  // a report already filed keeps its own copy when its message is pushed out of the 300
+  const target = (await msgs()).find((m) => m.from === G.ids[1])!.id;
+  const rep = await reportMessage(req(`/api/group/${G.gid}/chat/report`, { method: "POST", ip: "198.51.100.91", key: G.keys[0], body: JSON.stringify({ reason: "spam", note: "", msg: target, text: "the junk" }) }), G.gid, env).then(J);
+  for (const k of flooders) await bucket.put(`group/${G.gid}/${await sha256hex(k)}`, bytes("x".repeat(40)));
+  let t = T + 2 * 3_600_000;
+  for (const k of flooders) for (let i = 0; i < CHAT_POSTS_PER_HOUR; i++) await say(k, t++);
+  const after = await msgs();
+  const row = db.raw.prepare("SELECT * FROM group_message_reports WHERE gid = ? AND msg = ?").get(G.gid, target) as Record<string, unknown> | undefined;
+  check("eviction: the log still keeps 300, the reported message pushed out", after.length === CHAT_KEEP && !after.some((m) => m.id === target));
+  check("eviction: the report already filed keeps its own copy (fingerprint, the ticked words)", rep.status === 200 && row?.ct_hash === (await sha256hex(ct)) && row?.text === "the junk");
+}
+
+/* ---- 10c5. (Fable, Dec 29, review of the follow-up) join times: a lost race, a claim, new members ---- */
+{
+  const ct = btoa("j".repeat(40));
+  const T = Date.now();
+  const post = async (gid: string, key: string, body: Record<string, unknown>, at = Date.now()) =>
+    J(await postChat(req(`/api/group/${gid}/chat`, { method: "POST", key, body: JSON.stringify(body) }), gid, bucket, at));
+  const idOf = (x: { body: Record<string, unknown> | null }) => String((x.body?.msg as { id?: string })?.id);
+  const del = async (gid: string, key: string, id: string) => J(await deleteChat(req(`/api/group/${gid}/chat?id=${id}`, { method: "DELETE", key }), gid, bucket));
+  const list = async (gid: string, key: string) => ((await J(await listTakenBack(req(`/api/group/${gid}/chat/gone`, { key }), gid, bucket))).body?.gone ?? []) as Record<string, unknown>[];
+  const report = (gid: string, key: string, msg: string, ip: string) =>
+    reportMessage(req(`/api/group/${gid}/chat/report`, { method: "POST", ip, key, body: JSON.stringify({ reason: "harassment", note: "", msg, rec: true }) }), gid, env).then(J);
+
+  // (1) roles but no join time for this member: no records, no report by id (never "anyone")
+  const A = await makeGroup(3);
+  await bucket.put(`group/${A.gid}/roles`, bytes(JSON.stringify({ owner: A.ids[0], mods: {}, joined: { [A.ids[0]]: 1, [A.ids[1]]: 1 }, at: now })));
+  const a1 = idOf(await post(A.gid, A.keys[1], { ct }));
+  await del(A.gid, A.keys[1], a1);
+  check("join time missing in a group with roles: no records listed", (await list(A.gid, A.keys[2])).length === 0 && (await list(A.gid, A.keys[0])).length === 1);
+  check("…and no report by id", (await report(A.gid, A.keys[2], a1, "198.51.100.120")).status === 404);
+  // putCard writes the join time even when another write to the roles lands first (compare-and-set, retried)
+  const newcomer = secret();
+  const nid = await sha256hex(newcomer);
+  const put0 = bucket.put.bind(bucket);
+  let raced = 0;
+  (bucket as { put: typeof put0 }).put = async (key, value, opts) => {
+    if (key === `group/${A.gid}/roles` && opts?.onlyIf && raced < 2) {
+      raced++;
+      await put0(key, (await (await bucket.get(key))!.arrayBuffer()) as ArrayBuffer); // someone else's write: a new etag
+    }
+    return put0(key, value, opts);
+  };
+  const pc = await J(await putCard(req(`/api/group/${A.gid}/${nid}`, { method: "PUT", key: newcomer, body: "z".repeat(40) }), A.gid, nid, bucket));
+  (bucket as { put: typeof put0 }).put = put0;
+  const rolesA = JSON.parse(new TextDecoder().decode(await (await bucket.get(`group/${A.gid}/roles`))!.arrayBuffer())) as { joined: Record<string, number> };
+  check("a newcomer racing two other roles writes still gets a join time", pc.status === 200 && raced === 2 && typeof rolesA.joined[nid] === "number");
+  // a member whose first join write was lost gets one at their next card write
+  await J(await putCard(req(`/api/group/${A.gid}/${A.ids[2]}`, { method: "PUT", key: A.keys[2], body: "z".repeat(40) }), A.gid, A.ids[2], bucket));
+  const rolesA2 = JSON.parse(new TextDecoder().decode(await (await bucket.get(`group/${A.gid}/roles`))!.arrayBuffer())) as { joined: Record<string, number> };
+  check("a member with no join time gets one at their next card write (then: after the record, so still not listed)", typeof rolesA2.joined[A.ids[2]] === "number" && (await list(A.gid, A.keys[2])).length === 0);
+
+  // (2) a group from before roles: the sender takes a message back, then claims the group; the record stays visible
+  const B = await makeGroup(3);
+  await bucket.delete(`group/${B.gid}/roles`);
+  const b1 = idOf(await post(B.gid, B.keys[1], { ct }));
+  await del(B.gid, B.keys[1], b1);
+  check("no roles: anyone in the group gets the record", (await list(B.gid, B.keys[2])).some((t) => t.id === b1));
+  const cl = await J(await rolesAction(req(`/api/group/${B.gid}/roles`, { method: "POST", key: B.keys[1], body: JSON.stringify({ action: "claim" }) }), B.gid, bucket, T + 1000));
+  check("the sender claims the group", cl.status === 200);
+  check("…and the record is still listed for the others (claim-time joins are 'before', not 'now')", (await list(B.gid, B.keys[2])).some((t) => t.id === b1) && (await list(B.gid, B.keys[0])).some((t) => t.id === b1));
+  check("…and still reportable by id", (await report(B.gid, B.keys[2], b1, "198.51.100.121")).body?.stored === true);
+
+  // (4) a new member (joined under an hour ago): a lower cap; an older one isn't held to it
+  const C = await makeGroup(3);
+  await bucket.put(`group/${C.gid}/roles`, bytes(JSON.stringify({ owner: C.ids[0], mods: {}, joined: { [C.ids[0]]: 1, [C.ids[1]]: T - 60_000 }, at: now })));
+  const codes: number[] = [];
+  for (let i = 0; i <= CHAT_POSTS_NEW_MEMBER; i++) codes.push((await post(C.gid, C.keys[1], { ct }, T + i)).status);
+  const last = await post(C.gid, C.keys[1], { ct }, T + 100);
+  check(`new member: ${CHAT_POSTS_NEW_MEMBER} posts in the first hour, then 429 with a plain message`, codes.slice(0, CHAT_POSTS_NEW_MEMBER).every((c) => c === 200) && codes[CHAT_POSTS_NEW_MEMBER] === 429 && /New members can send up to/.test(String(last.body?.error)), codes.join());
+  const nojoin: number[] = [];
+  for (let i = 0; i <= CHAT_POSTS_NEW_MEMBER; i++) nojoin.push((await post(C.gid, C.keys[2], { ct }, T + 200 + i)).status);
+  check("new member: no join time in a group with roles counts as new", nojoin[CHAT_POSTS_NEW_MEMBER] === 429 && nojoin[CHAT_POSTS_NEW_MEMBER - 1] === 200);
+  check("new member: an hour after joining, the normal cap applies", (await post(C.gid, C.keys[1], { ct }, T + 3_600_000)).status === 200);
+  const old: number[] = [];
+  for (let i = 0; i < CHAT_POSTS_NEW_MEMBER + 5; i++) old.push((await post(C.gid, C.keys[0], { ct }, T + 300 + i)).status);
+  check("a member of long standing isn't held to the new-member cap", old.every((c) => c === 200));
+  const D = await makeGroup(2);
+  await bucket.delete(`group/${D.gid}/roles`);
+  const dcodes: number[] = [];
+  for (let i = 0; i < CHAT_POSTS_NEW_MEMBER + 5; i++) dcodes.push((await post(D.gid, D.keys[1], { ct }, T + i)).status);
+  check("a group from before roles (no join times): only the per-member cap", dcodes.every((c) => c === 200));
 }
 
 /* ---- 10d. (Dec 23, step 2; Fable) a group that moved to a new code leaves the directory ---- */

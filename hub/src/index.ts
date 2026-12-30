@@ -1122,6 +1122,7 @@ const LISTINGS_DDL = [
   "CREATE TABLE IF NOT EXISTS group_message_reports (id TEXT PRIMARY KEY, gid TEXT NOT NULL, msg TEXT NOT NULL, ct_hash TEXT NOT NULL, whisper INTEGER NOT NULL DEFAULT 0, received TEXT NOT NULL, reason TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', text TEXT, who TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new')",
   "CREATE INDEX IF NOT EXISTS group_message_reports_new ON group_message_reports (status, received)",
   "CREATE UNIQUE INDEX IF NOT EXISTS group_message_reports_who ON group_message_reports (gid, msg, who)",
+  "CREATE TABLE IF NOT EXISTS group_message_report_senders (report TEXT PRIMARY KEY, sender TEXT NOT NULL)",
 ];
 let listingsReady: Promise<unknown> | null = null;
 const ensureListings = (env: Env) =>
@@ -1141,9 +1142,11 @@ async function listListings(env: Env) {
   ).all();
   // (Dec 22) reported chat messages: the group's listing name when it's listed, else "a private group"; never the gid
   // or who. `group_open` counts the open reports in the same group (reports, not people: `who` includes the message),
-  // so a pattern shows without the id.
+  // so a pattern shows without the id. (Dec 29, Fable) A report of a message its sender took back also has the sender's
+  // member number (group_message_report_senders): only its first 8 characters go to the page, and `sender_open` counts
+  // the open reports of that same sender, so repeated abuse by one member can be linked.
   const { results: messageReports } = await env.SITE_DB.prepare(
-    "SELECT r.id, r.received, r.reason, r.note, r.text, r.whisper, l.name AS listing, l.lid AS lid, (SELECT COUNT(*) FROM group_message_reports o WHERE o.gid = r.gid AND o.status = 'new') AS group_open FROM group_message_reports r LEFT JOIN group_listings l ON l.gid = r.gid WHERE r.status = 'new' ORDER BY r.received DESC LIMIT 300",
+    "SELECT r.id, r.received, r.reason, r.note, r.text, r.whisper, l.name AS listing, l.lid AS lid, (SELECT COUNT(*) FROM group_message_reports o WHERE o.gid = r.gid AND o.status = 'new') AS group_open, substr(s.sender, 1, 8) AS sender, (SELECT COUNT(*) FROM group_message_report_senders s2 JOIN group_message_reports o2 ON o2.id = s2.report WHERE s2.sender = s.sender AND o2.status = 'new') AS sender_open FROM group_message_reports r LEFT JOIN group_listings l ON l.gid = r.gid LEFT JOIN group_message_report_senders s ON s.report = r.id WHERE r.status = 'new' ORDER BY r.received DESC LIMIT 300",
   ).all();
   const waiting = listings.filter((l) => l.status === "review" || Number(l.reports) > 0).length + messageReports.length;
   // the rules the page explains, from the site's LISTING (src/lib/open-groups.ts)

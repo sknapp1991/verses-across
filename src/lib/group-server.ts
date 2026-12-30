@@ -45,7 +45,7 @@ import {
   removeProblem,
   unremoveProblem,
 } from "./group-removal";
-import { CHAT_KEEP, CHAT_MAX_AGE, MSG_ID, TAKE_BACKS_PER_DAY, TAKE_BACKS_PER_GROUP } from "./open-groups";
+import { CHAT_KEEP, CHAT_MAX_AGE, CHAT_POSTS_NEW_MEMBER, CHAT_POSTS_PER_HOUR, MSG_ID, TAKE_BACKS_PER_DAY, TAKE_BACKS_PER_GROUP, TAKEN_BACK_LIST_MAX } from "./open-groups";
 
 const AWAY = 30 * 86_400_000;
 const bare = (etag: string) => etag.replace(/^W\//, "").replace(/"/g, "");
@@ -126,7 +126,12 @@ async function cardCheck(request: Request, gid: string, member: string) {
   return `group/${gid}/${member}`;
 }
 
-/** PUT: write my card (a removed id is refused). A new member is noted in `joined`, for takeovers. */
+/**
+ * PUT: write my card (a removed id is refused). A new member is noted in `joined`, for takeovers, for which take-back
+ * records concern them (recordFor) and for the new-member post cap (postChat). (Fable, Dec 29) That write is retried
+ * until it lands (compare-and-set), and made on any PUT while the id has no entry, not only the first, so a newcomer
+ * racing other writes can't end up without one.
+ */
 export async function putCard(request: Request, gid: string, member: string, bucket: Bucket): Promise<Response> {
   const key = await cardCheck(request, gid, member);
   if (key instanceof Response) return key;
@@ -139,11 +144,15 @@ export async function putCard(request: Request, gid: string, member: string, buc
     const { objects } = await bucket.list({ prefix: `group/${gid}/`, limit: 60 });
     const people = objects.filter((o) => HEX64.test(o.key.slice(`group/${gid}/`.length))).length;
     if (people >= 50) return json({ error: "This group is full (50 people)." }, 409);
-    // a new member: when they joined, for who takes over a group whose owner is away
-    if (r && !(member in r.roles.joined)) {
-      const roles = { ...r.roles, joined: { ...r.roles.joined, [member]: Date.now() } };
-      await bucket.put(`group/${gid}/roles`, new TextEncoder().encode(JSON.stringify(roles)).buffer as ArrayBuffer, { onlyIf: { etagMatches: bare(r.etag) } });
-    }
+  }
+  // a member with no join time yet (new, or a first write that lost a race): now, retried until it lands
+  for (let cur = r, attempt = 0; cur && !(member in cur.roles.joined); attempt++) {
+    if (attempt >= 8) return json({ error: "Busy. Try again." }, 409);
+    const roles = { ...cur.roles, joined: { ...cur.roles.joined, [member]: Date.now() } };
+    if (await bucket.put(`group/${gid}/roles`, enc(roles), { onlyIf: { etagMatches: bare(cur.etag) } })) break;
+    cur = await readRoles(bucket, gid);
+    if (isRemoved(cur?.roles, member)) return removedReply();
+    if (cur?.roles.moved) return movedReply();
   }
   await bucket.put(key, data);
   // (Fable, Dec 23) a removal that landed while this request was reading the body: the card mustn't stay
@@ -170,8 +179,10 @@ export type ChatMsg = { id: string; from: string; to?: string; at: number; ct: s
  * whisper), when, a SHA-256 of its sealed bytes and when it was taken back. Kept CHAT_MAX_AGE after that, so a member who
  * already had the message can still report it (src/lib/group-listings-server.ts reportMessage): their app sends the
  * same hash, which proves the message existed from that sender. (Fable, Dec 29, round 3) Kept in their own object,
- * `groupchat-gone/<gid>` (goneKey), so the chat's reads and posts never carry them: only a take-back and a report read
- * it. Never sent to apps.
+ * `groupchat-gone/<gid>` (goneKey), so the chat's reads and posts never carry them: only a take-back, a report and
+ * (Dec 29, follow-up) GET chat/gone read it. That one sends a member, when their chat opens, the records that concern
+ * them, without the hash (listTakenBack), so they can report a taken-back message after reopening the app: by its id
+ * alone (reportMessage `rec`).
  */
 export type ChatTombstone = { id: string; from: string; to?: string; at: number; h: string; del: number };
 type Log = { v: 1; msgs: ChatMsg[] };
@@ -195,6 +206,20 @@ export async function readTombstones(bucket: Pick<Bucket, "get">, gid: string, n
 export const liveTombstones = (log: { gone?: unknown }, now = Date.now()): ChatTombstone[] =>
   (Array.isArray(log.gone) ? (log.gone as ChatTombstone[]) : []).filter((t) => t && typeof t.id === "string" && typeof t.h === "string" && typeof t.del === "number" && t.del >= now - CHAT_MAX_AGE);
 export { CHAT_KEEP, CHAT_MAX_AGE };
+/**
+ * (Dec 29, follow-up) Whether a take-back record concerns member `me`, i.e. they could have seen the message: not their
+ * own; a whisper only if it was to them; and only if the group's roles say they joined before it was taken back. (Fable,
+ * Dec 29) A group with roles but no join time for them: no (putCard always writes one, so a missing one is a lost race,
+ * never "anyone"). Only a group with no roles at all (from before roles: no join times) counts anyone in it. Join times
+ * written by a claim are 0, "before anything" (rolesAction claim), so claiming a group can't hide earlier records.
+ * Used for the list (listTakenBack) and for a report by id.
+ */
+export const recordFor = (t: ChatTombstone, me: string, roles?: Pick<Roles, "joined"> | null) => {
+  if (t.from === me || (t.to && t.to !== me)) return false;
+  if (!roles) return true;
+  const j = roles.joined?.[me];
+  return typeof j === "number" && j <= t.del;
+};
 const B64 = /^[A-Za-z0-9+/=]{24,8000}$/;
 /** The stored log; a damaged one counts as empty (rather than blocking the chat for good). */
 export const parseLog = async (obj: { arrayBuffer(): Promise<ArrayBuffer> }): Promise<Log> => {
@@ -206,8 +231,20 @@ export const parseLog = async (obj: { arrayBuffer(): Promise<ArrayBuffer> }): Pr
   }
 };
 
-/** Add a message: { ct, to? }. Only a member whose card is in the group, and never a removed id. */
-export async function postChat(request: Request, gid: string, bucket: Bucket): Promise<Response> {
+/**
+ * Add a message: { ct, to? }. Only a member whose card is in the group, and never a removed id.
+ * (Dec 29, Fable follow-up) At most CHAT_POSTS_PER_HOUR per member in any 60 minutes, and CHAT_POSTS_NEW_MEMBER while
+ * the member joined under an hour ago, counted from the log itself (429 after), so one member can't push the group's
+ * other messages out of the CHAT_KEEP kept by posting junk; the route also limits each network to 20 a minute
+ * (chatPostLimited). The 300 cap itself is unchanged.
+ * The real bound, plainly: member ids are free and a group holds 50 cards, so this slows a flood, it doesn't stop one.
+ * From one network: 20 a minute (1,200 an hour). From many networks: a fresh id 20 in its first hour (49 free seats:
+ * about 980), an older one 60 an hour. Someone with 5 ids over an hour old, or 15 fresh ones, can still push out the
+ * 300 within the hour. What stays: reports already filed (below), and leaders removing members. A message already reported isn't lost when it's
+ * pushed out: the report keeps its own copy (the fingerprint, and the words only if the reporter ticked the box).
+ * (Known: a member's own messages pushed out by others, or taken back, no longer count; both only lower the count.)
+ */
+export async function postChat(request: Request, gid: string, bucket: Bucket, now = Date.now()): Promise<Response> {
   if (!HEX64.test(gid)) return json({ error: "Not found" }, 404);
   const secret = request.headers.get("x-member-key") ?? "";
   if (secret.length < 32) return json({ error: "Not allowed" }, 403);
@@ -217,6 +254,10 @@ export async function postChat(request: Request, gid: string, bucket: Bucket): P
   if (roles?.moved) return movedReply();
   // only someone whose card is in the group
   if (!(await bucket.head(`group/${gid}/${from}`))) return json({ error: "Join the group to chat." }, 403);
+  // (Fable, Dec 29) a member who joined under an hour ago (by the roles; none there yet counts as new) has a lower cap.
+  // A group from before roles has no join times: only the per-member and per-network caps apply there.
+  const joinedAt = roles?.joined?.[from];
+  const isNew = !!roles && !(typeof joinedAt === "number" && joinedAt <= now - 3_600_000);
   let input: { ct?: unknown; to?: unknown };
   if (Number(request.headers.get("content-length") ?? 0) > 9000) return json({ error: "That message is too long." }, 413);
   try {
@@ -228,13 +269,17 @@ export async function postChat(request: Request, gid: string, bucket: Bucket): P
   }
   if (typeof input.ct !== "string" || !B64.test(input.ct)) return json({ error: "Bad request" }, 400);
   if (input.to !== undefined && (typeof input.to !== "string" || !HEX64.test(input.to))) return json({ error: "Bad request" }, 400);
-  const msg: ChatMsg = { id: crypto.randomUUID().slice(0, 12), from, at: Date.now(), ct: input.ct, ...(input.to ? { to: input.to as string } : {}) };
+  const msg: ChatMsg = { id: crypto.randomUUID().slice(0, 12), from, at: now, ct: input.ct, ...(input.to ? { to: input.to as string } : {}) };
   const key = `groupchat/${gid}`;
   // Append with optimistic locking: if someone else wrote first, read again and retry.
   for (let attempt = 0; attempt < 5; attempt++) {
     const obj = await bucket.get(key);
     const log: Log = obj ? await parseLog(obj) : { v: 1, msgs: [] };
-    const cutoff = Date.now() - CHAT_MAX_AGE;
+    const mine = log.msgs.filter((m) => m.from === from && m.at > now - 3_600_000).length;
+    if (isNew && mine >= CHAT_POSTS_NEW_MEMBER)
+      return json({ error: `New members can send up to ${CHAT_POSTS_NEW_MEMBER} messages in their first hour. Please wait a little, then try again.` }, 429);
+    if (mine >= CHAT_POSTS_PER_HOUR) return json({ error: "You’ve sent a lot of messages in the last hour. Please wait a little, then try again." }, 429);
+    const cutoff = now - CHAT_MAX_AGE;
     log.msgs = [...log.msgs.filter((m) => m.at >= cutoff), msg].slice(-CHAT_KEEP);
     const data = new TextEncoder().encode(JSON.stringify(log)).buffer as ArrayBuffer;
     if (!obj) {
@@ -298,6 +343,34 @@ export async function deleteChat(request: Request, gid: string, bucket: Bucket, 
   return json({ error: "Busy. Try again." }, 409);
 }
 
+/* ---------------- GET /api/group/<gid>/chat/gone ---------------- */
+
+/** One take-back record as a member's app gets it: no words and no fingerprint. */
+export type TakenBackRef = { id: string; from: string; sentAt: number; deletedAt: number; whisper?: true };
+
+/**
+ * (Dec 29, Fable follow-up) The messages taken back in the last 90 days that concern the caller (recordFor: not their
+ * own, a whisper only if to them, not from before they joined), newest TAKEN_BACK_LIST_MAX first, so their app can show
+ * "<name> took back a message · Report…" after the chat is reopened. x-member-key; only someone whose card is in the
+ * group, or who was removed from it (they still read the chat, and can report). The app calls this once when the chat
+ * opens, not on every check: it is the only chat read that opens the records' object.
+ */
+export async function listTakenBack(request: Request, gid: string, bucket: Bucket, now = Date.now()): Promise<Response> {
+  if (!HEX64.test(gid)) return json({ error: "Not found" }, 404);
+  const secret = request.headers.get("x-member-key") ?? "";
+  if (secret.length < 32) return json({ error: "Not allowed" }, 403);
+  const me = await sha256hex(secret);
+  const roles = (await readRoles(bucket, gid))?.roles ?? null;
+  if (!(await bucket.head(`group/${gid}/${me}`)) && !isRemoved(roles, me)) return json({ error: "Open the group again, then try." }, 403);
+  const { list } = await readTombstones(bucket, gid, now);
+  const gone: TakenBackRef[] = list
+    .filter((t) => recordFor(t, me, roles))
+    .sort((a, b) => b.del - a.del)
+    .slice(0, TAKEN_BACK_LIST_MAX)
+    .map((t) => ({ id: t.id, from: t.from, sentAt: t.at, deletedAt: t.del, ...(t.to ? { whisper: true as const } : {}) }));
+  return json({ gone });
+}
+
 /* ---------------- POST /api/group/<gid>/roles ---------------- */
 
 // (the same 30 days and next-in-line rule as myRole() in src/lib/groups.ts, which shows the Take over button)
@@ -327,7 +400,10 @@ export async function rolesAction(request: Request, gid: string, bucket: Bucket,
 
   if (b.action === "claim") {
     if (cur) return json({ error: "This group already has a leader." }, 409);
-    const res = await write({ owner: me, mods: {}, joined: Object.fromEntries([...all.keys()].map((id) => [id, now])), at: now });
+    // (Fable, Dec 29) the members here now joined at some unknown time before the claim: 0, "before anything", never
+    // "now" (that would let a sender take a message back, then claim, and hide its record from everyone: recordFor).
+    // The takeover order among them is unchanged (they all tie, as they did with "now").
+    const res = await write({ owner: me, mods: {}, joined: Object.fromEntries([...all.keys()].map((id) => [id, 0])), at: now });
     // two claims at once: both wrote; only the one whose write stands is the owner
     const after = await readRoles(bucket, gid);
     if (after?.roles.owner !== me) return json({ error: "Someone else became the group leader just now." }, 409);

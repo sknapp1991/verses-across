@@ -31,6 +31,8 @@ export type ChatLine = {
   ct?: string;
   /** (Dec 29) gone from the server while this chat was open: its sender took it back (shown as a line, still reportable). */
   takenBack?: boolean;
+  /** (Dec 29, follow-up) known only from the server's take-back record (GET chat/gone): no words or sealed bytes here. */
+  record?: boolean;
 };
 type Raw = { id: string; from: string; to?: string; at: number; ct: string };
 /** A message as the server listed it (id and time only). */
@@ -188,6 +190,27 @@ export async function deleteMyLine(g: Pick<MyGroup, "code" | "secret">, id: stri
   const res = await fetch(`/api/group/${k.id}/chat?id=${encodeURIComponent(id)}`, { method: "DELETE", headers: { "x-member-key": g.secret } });
   if (!res.ok) return (await res.json().catch(() => null))?.error ?? "Couldn’t take it back.";
   return null;
+}
+
+/**
+ * (Dec 29, Fable follow-up) The messages taken back in the last 90 days that concern me (the server's records: no words),
+ * as "took back a message" lines, so I can still report one after the chat was closed and reopened. Asked once when the
+ * chat opens (not on every check). Like every group request, paused in Private mode (keysFor throws). Whispers to me are
+ * left out when I don't accept whispers in this group, as they are in the chat.
+ */
+export async function loadTakenBack(g: MyGroup): Promise<ChatLine[]> {
+  const k = await keysFor(g.code);
+  const res = await fetch(`/api/group/${k.id}/chat/gone`, { cache: "no-store", headers: { "x-member-key": g.secret } });
+  if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? "Couldn’t load the chat.");
+  const data = (await res.json().catch(() => null)) as { gone?: unknown } | null;
+  const me = await memberId(g.secret);
+  const out: ChatLine[] = [];
+  for (const r of Array.isArray(data?.gone) ? (data.gone as Record<string, unknown>[]) : []) {
+    if (!r || typeof r.id !== "string" || typeof r.from !== "string" || typeof r.sentAt !== "number" || r.from === me) continue;
+    if (r.whisper === true && g.noWhispers) continue;
+    out.push({ id: r.id, from: r.from, at: r.sentAt, text: "", mine: false, takenBack: true, record: true, ...(r.whisper === true ? { whisper: { to: me } } : {}) });
+  }
+  return out;
 }
 
 /**

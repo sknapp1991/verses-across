@@ -34,7 +34,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { HEX64, json, sha256hex, type Bucket } from "./sync-server";
 import { MOVING_PREFIX, readRoles, rolesMv } from "./group-roles-server";
 import { isRemoved, MOVE_RELIST_GRACE_MS, MOVED_SERVER_TEXT } from "./group-removal";
-import { readTombstones } from "./group-server";
+import { readTombstones, recordFor } from "./group-server";
 import { catalog, findBook, sideOfWork } from "./catalog";
 import { LIBRARY_SHELVES, SITE_SIDE, type Side } from "./site";
 import { cleanText, publicTextProblem } from "./text-guard";
@@ -77,6 +77,9 @@ export const LISTINGS_DDL = [
   "CREATE TABLE IF NOT EXISTS group_message_reports (id TEXT PRIMARY KEY, gid TEXT NOT NULL, msg TEXT NOT NULL, ct_hash TEXT NOT NULL, whisper INTEGER NOT NULL DEFAULT 0, received TEXT NOT NULL, reason TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', text TEXT, who TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new')",
   "CREATE INDEX IF NOT EXISTS group_message_reports_new ON group_message_reports (status, received)",
   "CREATE UNIQUE INDEX IF NOT EXISTS group_message_reports_who ON group_message_reports (gid, msg, who)",
+  // (Dec 29, Fable follow-up) a report of a message its sender took back: that sender's anonymous member number, from
+  // the take-back record (which ages out after 90 days), kept as long as the report is (see reportMessage)
+  "CREATE TABLE IF NOT EXISTS group_message_report_senders (report TEXT PRIMARY KEY, sender TEXT NOT NULL)",
 ];
 
 let ready: Promise<unknown> | null = null;
@@ -208,6 +211,13 @@ const tooMany = () => json({ error: "Too many requests. Please wait a minute." }
  * and per-group caps in group-server.ts deleteChat: the same limiter and key style as the directory's (20 a minute).
  */
 export const takeBackLimited = (request: Request, env: ListingsEnv) => limited(env.DIRECTORY_LIMIT, `takeback:${personOf(request)}`);
+/**
+ * (Dec 29, Fable follow-up) Chat posts (POST /api/group/<gid>/chat) per network: the same limiter (20 a minute), on top
+ * of the per-member cap in group-server.ts postChat (CHAT_POSTS_PER_HOUR), since member ids are free to make.
+ */
+// (A shared network, such as a church's or a school's Wi-Fi, or a phone carrier's shared address, shares one count: a
+// whole room chatting at once could meet it. Left at 20 a minute on purpose; the app shows the plain 429 message.)
+export const chatPostLimited = (request: Request, env: ListingsEnv) => limited(env.DIRECTORY_LIMIT, `chatpost:${personOf(request)}`);
 
 /**
  * A request body as text, at most `max` bytes: refused while reading (no content-length needed), so a huge body is
@@ -272,6 +282,7 @@ export async function pruneListings(db: D1, now: number) {
   await db.batch([
     db.prepare("DELETE FROM group_listing_reports WHERE received < ?").bind(iso(now - LISTING.reportKeepDays * 86_400_000)),
     db.prepare("DELETE FROM group_message_reports WHERE received < ?").bind(iso(now - LISTING.reportKeepDays * 86_400_000)),
+    db.prepare("DELETE FROM group_message_report_senders WHERE report NOT IN (SELECT id FROM group_message_reports)"),
     // (and each listing's count of open reports again, after the old ones went)
     db.prepare("UPDATE group_listings SET reports = (SELECT COUNT(*) FROM group_listing_reports r WHERE r.lid = group_listings.lid AND r.status = 'new') WHERE reports > 0"),
     db.prepare("DELETE FROM group_listing_joins WHERE at < ?").bind(iso(now - LISTING.joinKeepMin * 60_000)),
@@ -735,10 +746,16 @@ const MSG_REASONS = new Set<string>(MESSAGE_REPORT_REASONS.map((r) => r.id));
  * network (the about page says so). The member key itself isn't stored. Only a message in the group's log can be
  * reported; a whisper only by the one it was sent to; never one's own. (Dec 29) Or one its sender took back, by a member
  * whose app still had it: `cth` (the SHA-256 of its sealed bytes) must match the tombstone (group-server.ts deleteChat).
- * The row doesn't store the sender's member number (the About page lists what a report keeps; the team's action is on
- * the group, and a group's leader removes a member from their own app): while the message or its tombstone is kept,
- * gid + msg leads to it. Reports (LISTING.reportKeepDays from `received`) and tombstones (90 days from the take-back)
- * age separately, so a report can outlive the record of who sent the message.
+ * (Dec 29, Fable follow-up) Or by the record's id alone (`rec: true`, no words, no hash), by a member the record concerns
+ * (group-server.ts recordFor: not the sender, a whisper only by its recipient, only someone who joined before it was
+ * taken back); their app lists those records when the chat opens (GET chat/gone), so closing the app doesn't end the chance
+ * to report. A report of a taken-back message (either way) also keeps its sender's member number, from the record, in
+ * group_message_report_senders (pruned with the report), since the record ages out after 90 days; the hub shows the team
+ * a short form of it, so repeated reports of one member's taken-back messages can be linked. A report of a message
+ * still in the chat doesn't store the sender (the About page lists what a report keeps; the team's action is on the
+ * group, and a group's leader removes a member from their own app): while the message is kept, gid + msg leads to it.
+ * Every report keeps its own copy (the fingerprint, and the words only if ticked), so a message pushed out of the
+ * 300 later doesn't erase a report already filed.
  */
 export async function reportMessage(request: Request, gid: string, env: ListingsEnv): Promise<Response> {
   try {
@@ -767,20 +784,34 @@ export async function reportMessage(request: Request, gid: string, env: Listings
     // (Dec 29, Fable) taken back by its sender (a shared note): its tombstone, when the reporter's app proves it had the
     // message by sending the SHA-256 of the same sealed bytes
     const cth = typeof b.cth === "string" && HEX64.test(b.cth) ? b.cth : null;
-    const dead = live || !cth ? undefined : (await readTombstones(env.SYNC, gid, clock(env))).list.find((t) => t.id === msg && t.h === cth);
+    // (Dec 29, Fable follow-up) or by the record's id alone, by a member it concerns (after reopening the chat)
+    const rec = !cth && b.rec === true;
+    const roles = rec && !live ? ((await readRoles(env.SYNC, gid))?.roles ?? null) : null;
+    const dead =
+      live || (!cth && !rec)
+        ? undefined
+        : (await readTombstones(env.SYNC, gid, clock(env))).list.find((t) => t.id === msg && (cth ? t.h === cth : recordFor(t, me, roles)));
     const m = live ? { from: live.from, to: live.to, h: await sha256hex(String(live.ct)) } : dead ? { from: dead.from, to: dead.to, h: dead.h } : null;
     if (!m) return gone();
     if (m.from === me || (m.to && m.to !== me)) return json({ error: "That message can't be reported from here." }, 403);
     const db = env.STATS_DB;
     await ensureListings(db);
     const reason = typeof b.reason === "string" && MSG_REASONS.has(b.reason) ? b.reason : "other";
-    const text = typeof b.text === "string" && b.text.trim() ? cleanText(b.text, MESSAGE_TEXT_MAX, true) : null;
+    // (a report by the record's id alone carries no words: the reporter's app no longer has the message)
+    const text = !rec && typeof b.text === "string" && b.text.trim() ? cleanText(b.text, MESSAGE_TEXT_MAX, true) : null;
     const who = await sha256hex(`${me}|${gid}:${msg}|${await saltOf(db)}`);
     const now = clock(env);
-    const res = await db
+    const id = randomHex(8);
+    const add = db
       .prepare("INSERT OR IGNORE INTO group_message_reports (id, gid, msg, ct_hash, whisper, received, reason, note, text, who, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')")
-      .bind(randomHex(8), gid, msg, m.h, m.to ? 1 : 0, iso(now), reason, cleanText(b.note, LISTING.note, true), text, who)
-      .run();
+      .bind(id, gid, msg, m.h, m.to ? 1 : 0, iso(now), reason, cleanText(b.note, LISTING.note, true), text, who);
+    // (Dec 29, Fable follow-up) taken back: its sender's member number too, only with a report this request added
+    const [res] = dead
+      ? await db.batch([
+          add,
+          db.prepare("INSERT OR IGNORE INTO group_message_report_senders (report, sender) SELECT ?, ? WHERE EXISTS (SELECT 1 FROM group_message_reports WHERE id = ?)").bind(id, dead.from, id),
+        ])
+      : [await add.run()];
     if (Math.random() < 0.1) await pruneListings(db, now).catch(() => {}); // (now and then)
     return json({ ok: true, stored: !!res.meta?.changes });
   } catch (e) {

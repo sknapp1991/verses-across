@@ -86,3 +86,9 @@ CREATE TABLE IF NOT EXISTS group_message_reports (
 );
 CREATE INDEX IF NOT EXISTS group_message_reports_new ON group_message_reports (status, received);
 CREATE UNIQUE INDEX IF NOT EXISTS group_message_reports_who ON group_message_reports (gid, msg, who);
+-- (Dec 29) a report of a message its sender took back: that sender's anonymous member number, from the take-back record
+-- (which ages out after 90 days); deleted with its report. Reports of messages still in the chat have no row here.
+CREATE TABLE IF NOT EXISTS group_message_report_senders (
+  report TEXT PRIMARY KEY,             -- group_message_reports.id
+  sender TEXT NOT NULL                 -- the sender's member id (SHA-256 of a secret only their device holds)
+);

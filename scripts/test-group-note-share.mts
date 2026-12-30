@@ -41,7 +41,7 @@ g.window = { location: { origin: ORIGIN }, addEventListener: () => {}, removeEve
 const NS = await import("../src/lib/note-share");
 const { sha256hex } = await import("../src/lib/sync-server");
 type Bucket = import("../src/lib/sync-server").Bucket;
-const { postChat, deleteChat, parseLog } = await import("../src/lib/group-server");
+const { postChat, deleteChat, parseLog, listTakenBack } = await import("../src/lib/group-server");
 const { deriveKeys, newCode, seal, open, fromBase64 } = await import("../src/lib/secret-code");
 
 let pass = 0;
@@ -169,6 +169,8 @@ check("an empty group chat: nothing to take back, fine", (await deleteChat(new R
 // fetch goes to the real handlers on the in-memory bucket
 g.fetch = async (input: string, init?: RequestInit) => {
   const u = new URL(String(input), ORIGIN);
+  const gm = /^\/api\/group\/([a-f0-9]{64})\/chat\/gone$/.exec(u.pathname);
+  if (gm) return listTakenBack(new Request(u, init), gm[1], bucket);
   const m = /^\/api\/group\/([a-f0-9]{64})\/chat$/.exec(u.pathname);
   if (!m) return new Response("{}", { status: 404 });
   const req = new Request(u, init);
@@ -227,6 +229,39 @@ setAny.updateSettings?.({ privateMode: true });
 e = await GS.takeBackNote(codeA, again.msg);
 check("in Private mode a shared note can still be taken back (it only removes)", e === null && !(await log()).some((m) => m.id === again.msg), String(e));
 setAny.updateSettings?.({ privateMode: false });
+
+/* ---- (Dec 29, Fable follow-up) after reopening the chat: the app gets the records, reports by id, dismisses ---- */
+{
+  const SG = await import("../src/lib/group-safety");
+  // Ann shares a note, Ben's chat isn't open, Ann takes it back: Ben opens the chat later
+  e = await GS.sendNoteToGroup(codeA, noteId, n1);
+  const s1 = NS.sharesOf(noteId, [codeA])[0];
+  e = await GS.takeBackNote(codeA, s1.msg);
+  check("reopen: the note was shared and taken back", e === null, String(e));
+  const recs = await GC.loadTakenBack(benView);
+  const rec = recs.find((l) => l.id === s1.msg);
+  check("reopen: Ben's app lists it as taken back by Ann, from the server's record, with no words", !!rec && rec.from === ann.id && rec.takenBack === true && rec.record === true && rec.text === "" && !rec.ct);
+  check("reopen: Ann's own app doesn't list her own take-backs", !(await GC.loadTakenBack(annGroup as never)).some((l) => l.id === s1.msg));
+  const body = SG.buildMessageReport({ msgId: rec!.id, reason: "harassment", note: "", includeText: true, text: "anything", record: true });
+  check("reopen: the report goes by id alone (rec), no words, no hash", body.rec === true && !("text" in body) && !("cth" in body));
+  const withHash = SG.buildMessageReport({ msgId: "x1234567", reason: "spam", note: "", includeText: false, text: "", ctHash: "a".repeat(64), record: true });
+  check("a line whose bytes the app has goes by hash, not rec", withHash.cth === "a".repeat(64) && !("rec" in withHash));
+  // Private mode: the list isn't asked for
+  setAny.updateSettings?.({ privateMode: true });
+  let threw = "";
+  await GC.loadTakenBack(benView).catch((x) => (threw = (x as Error).message));
+  check("reopen: in Private mode the list isn't fetched", /Private mode/.test(threw), threw);
+  setAny.updateSettings?.({ privateMode: false });
+  // Dismiss: on this device only, kept with mutes, cleared on leaving
+  SG.setMuted(codeA, "m-x", true);
+  SG.setDismissed(codeA, s1.msg);
+  check("dismissed: kept for this group", SG.readDismissed(codeA).includes(s1.msg) && SG.readDismissed("other").length === 0);
+  SG.setHidden(codeA, "h1", true);
+  check("dismissed: a mute or hide later doesn't drop it", SG.readDismissed(codeA).includes(s1.msg) && SG.readSafety(codeA).muted.includes("m-x"));
+  check("dismissed: readSafety's shape is unchanged", JSON.stringify(Object.keys(SG.readSafety(codeA)).sort()) === JSON.stringify(["hidden", "muted"]));
+  SG.clearGroupSafety(codeA);
+  check("dismissed: cleared on leaving the group", SG.readDismissed(codeA).length === 0);
+}
 
 /* ---- (Fable round 2, 1) the "took back a message" line, worked out by the app ---- */
 {
@@ -384,13 +419,18 @@ setAny.updateSettings?.({ privateMode: false });
 {
   const { readFileSync } = await import("node:fs");
   const about = readFileSync(new URL("../src/app/about/page.tsx", import.meta.url), "utf8").replace(/\s+/g, " ").replace(/&rsquo;/g, "’");
-  check("About: reportable only while the chat that showed it is open (the app keeps no copy)", about.includes("still report it while the chat that showed it is open"));
+  check(
+    "About: reportable after reopening, by whoever could see it, with the list and the sender's number said",
+    about.includes("That lets anyone who was in the group when it was taken back (someone removed from the group too; for a whisper, only the person it was sent to) still report it, even after closing the app: when they open the chat, it shows the newest 50 of these records that concern them (who took it back and when it was sent, never its words) until they dismiss them, and a report of a taken-back message also keeps the sender’s anonymous member number;") &&
+      !about.includes("while the chat that showed it is open"),
+  );
   check("About: what the record holds, and no words", about.includes("when it was sent and taken back, the sender’s anonymous member number, a whisper’s recipient, and a fingerprint of it") && about.includes("a record of it without its words for 90 days"));
   check("About: ignored after 90 days, removed at the group's next write", about.includes("after 90 days the record is ignored, and it is removed the next time anyone in the group takes a message back"));
   check("About: the record lists the message's id, and take-backs can be refused", about.includes("the message’s id, when it was sent and taken back") && about.includes("taking back is limited to 20 messages a day per person and 20 a minute per network, and can be refused for up to 90 days if a group has had very many messages taken back"));
   check("About: Private mode names the two requests that still go", about.includes("except two requests that only remove something: leaving a study group, and taking back a note you shared to one"));
   const chatSrc = readFileSync(new URL("../src/components/group-chat.tsx", import.meta.url), "utf8") + readFileSync(new URL("../src/lib/group-chat.ts", import.meta.url), "utf8");
-  check("the chat keeps no copy of lines on the device (so About's 'while open' is the whole truth)", !/localStorage|indexedDB/.test(chatSrc));
+  check("the chat keeps no copy of lines on the device (only dismissed ids, in group-safety.ts)", !/localStorage|indexedDB/.test(chatSrc));
+  check("the chat's help line says the same", chatSrc.includes("Anyone who could see it can still report it for 90 days"));
 }
 
 /* ---- this device's Shared list ---- */

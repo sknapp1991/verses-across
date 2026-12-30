@@ -884,6 +884,8 @@ async function showApprovals() {
     const card = h("div.card", {},
       h("div.row", {}, h("span.status.s-Question", {}, x.whisper ? "Whisper" : "Message"), h("b.grow", {}, x.listing ? "In " + x.listing : "In a private group (not in the directory)")),
       h("div.faint", { style: "margin-top:4px" }, x.reason + " · " + when(x.received) + (x.group_open > 1 ? " · " + x.group_open + " open reports in this group" : "")),
+      // (Dec 29) a message its sender took back: which member sent it (a short form of their anonymous member number)
+      x.sender ? h("div.faint", { style: "margin-top:4px" }, "Sender: member #" + x.sender + " (taken back)" + (x.sender_open > 1 ? " · " + x.sender_open + " open reports of this member" : "")) : null,
       x.text ? h("div.pre", { style: "margin-top:6px" }, "Words as the reporter sent them (can't be checked): " + x.text) : h("div.faint", { style: "margin-top:6px" }, "The reporter didn't send the words (the chat is sealed; the server can't read it)."),
       x.note ? h("div.pre.faint", { style: "margin-top:6px" }, "Note: " + x.note) : null);
     if (ME.approver) {

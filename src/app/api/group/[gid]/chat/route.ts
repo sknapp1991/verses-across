@@ -8,13 +8,14 @@
  *                  Only a member of the group can post: x-member-key is the secret whose SHA-256 is their member
  *                  id, and their card must be in the group.
  *   DELETE ?id=…   (Dec 29) take back one of my own messages (a shared note): x-member-key as for POST
+ *   GET  /gone     (Dec 29) the messages taken back that concern me, without their words (chat/gone/route.ts)
  *
  * The log keeps the newest 300 messages from the last 90 days. (Dec 23) A member removed by the leader or a co-leader
  * can still read, but can't post (src/lib/group-server.ts postChat).
  */
 import { HEX64, json, syncBucket } from "@/lib/sync-server";
 import { CHAT_MAX_AGE, deleteChat, parseLog, postChat } from "@/lib/group-server";
-import { listingsEnv, takeBackLimited } from "@/lib/group-listings-server";
+import { chatPostLimited, listingsEnv, takeBackLimited } from "@/lib/group-listings-server";
 
 type Ctx = { params: Promise<{ gid: string }> };
 export type { ChatMsg } from "@/lib/group-server";
@@ -39,11 +40,15 @@ export async function GET(request: Request, ctx: Ctx) {
   return json({ etag: obj.httpEtag, msgs: (await parseLog(obj)).msgs.filter((m) => m.at >= cutoff) });
 }
 
-/** (Dec 23) the handler is in src/lib/group-server.ts; a removed member's id is refused there. Rate limit first. */
+/**
+ * (Dec 23) the handler is in src/lib/group-server.ts; a removed member's id is refused there. Rate limit first.
+ * (Dec 29, Fable follow-up) then posts per network (20 a minute); postChat counts posts per member (60 an hour).
+ */
 export async function POST(request: Request, ctx: Ctx) {
   const { gid } = await ctx.params;
   const bucket = await syncBucket(request);
   if (bucket instanceof Response) return bucket;
+  if (await chatPostLimited(request, listingsEnv())) return json({ error: "Too many messages from your network just now. Please wait a minute." }, 429);
   return postChat(request, gid, bucket);
 }
 

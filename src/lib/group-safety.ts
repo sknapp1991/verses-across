@@ -9,12 +9,15 @@ import { MESSAGE_REPORT_REASONS, MESSAGE_TEXT_MAX, LISTING, type MessageReportRe
 export const SAFETY_KEY = "va-group-safety:v1";
 /** Per group (by code): muted member ids, hidden message ids. */
 export type GroupSafety = { muted: string[]; hidden: string[] };
-type All = Record<string, Partial<GroupSafety>>;
+/** (Dec 29) Stored per group beside them: the taken-back messages whose "took back a message" line was dismissed. */
+type All = Record<string, Partial<GroupSafety> & { gone?: string[] }>;
 export type SafetyStore = Pick<Storage, "getItem" | "setItem">;
 
 /** At most this many per group (the oldest go first); the chat keeps 300 messages, so hidden ids beyond that are stale. */
 export const MAX_MUTED = 200;
 export const MAX_HIDDEN = 400;
+/** (Dec 29) Dismissed take-back lines kept per group (the server lists at most 50 at a time, from the last 90 days). */
+export const MAX_DISMISSED = 200;
 
 const EMPTY: GroupSafety = { muted: [], hidden: [] };
 const local = (): SafetyStore | null => {
@@ -72,10 +75,12 @@ export function subscribeSafety(l: () => void) {
   };
 }
 
-function write(code: string, next: GroupSafety, store: SafetyStore | null) {
+/** `gone` left out: the group's dismissed take-back lines stay as they were. */
+function write(code: string, next: GroupSafety & { gone?: string[] }, store: SafetyStore | null) {
   const all = readAll(store);
-  if (!next.muted.length && !next.hidden.length) delete all[code];
-  else all[code] = { muted: next.muted.slice(-MAX_MUTED), hidden: next.hidden.slice(-MAX_HIDDEN) };
+  const gone = next.gone ?? strings(all[code]?.gone, MAX_DISMISSED);
+  if (!next.muted.length && !next.hidden.length && !gone.length) delete all[code];
+  else all[code] = { muted: next.muted.slice(-MAX_MUTED), hidden: next.hidden.slice(-MAX_HIDDEN), ...(gone.length ? { gone: gone.slice(-MAX_DISMISSED) } : {}) };
   memory.set(store, all);
   try {
     store?.setItem(SAFETY_KEY, JSON.stringify(all));
@@ -99,9 +104,20 @@ export function setHidden(code: string, msgId: string, on: boolean, store: Safet
   write(code, { ...s, hidden: toggle(s.hidden, msgId, on) }, store);
 }
 
-/** Forget a group's mutes and hidden messages (leaving the group, Dec 22). */
+/**
+ * (Dec 29, Fable follow-up) The taken-back messages whose "took back a message · Report…" line this device dismissed
+ * (on this device only, like mutes; never sent anywhere).
+ */
+export function readDismissed(code: string, store: SafetyStore | null = local()): string[] {
+  return strings(readAll(store)[code]?.gone, MAX_DISMISSED);
+}
+export function setDismissed(code: string, msgId: string, store: SafetyStore | null = local()) {
+  write(code, { ...readSafety(code, store), gone: toggle(readDismissed(code, store), msgId, true) }, store);
+}
+
+/** Forget a group's mutes, hidden messages and dismissed take-back lines (leaving the group, Dec 22). */
 export function clearGroupSafety(code: string, store: SafetyStore | null = local()) {
-  if (readAll(store)[code]) write(code, { muted: [], hidden: [] }, store);
+  if (readAll(store)[code]) write(code, { muted: [], hidden: [], gone: [] }, store);
 }
 
 /** How a chat line shows: as it is, folded because its sender is muted, or folded because I hid it. */
@@ -115,14 +131,16 @@ export function lineView(s: GroupSafety, line: { id: string; from: string; mine:
 /** What the report of one message sends (POST /api/group/<gid>/chat/report, src/lib/group-listings-server.ts). */
 /** `cth` (Dec 29): the SHA-256 (hex) of the message's sealed bytes as this device got them: a message its sender took
  * back can still be reported with it (the server matches it to the message's tombstone). */
-export type MessageReport = { msg: string; reason: MessageReportReason; note: string; text?: string; cth?: string };
+/** `rec` (Dec 29, follow-up): a message its sender took back, reported by the id of the server's record alone (no words
+ * and no hash: this device no longer has it, e.g. the chat was reopened); the server checks the record concerns them. */
+export type MessageReport = { msg: string; reason: MessageReportReason; note: string; text?: string; cth?: string; rec?: true };
 const REASON_IDS = new Set<string>(MESSAGE_REPORT_REASONS.map((r) => r.id));
 
 /**
  * The report's body. The message's words go only when the reader ticked "include" (the server can't read the chat);
  * nothing about the reader or the sender is in it (the member key in the header only proves membership).
  */
-export function buildMessageReport(o: { msgId: string; reason: string; note: string; includeText: boolean; text: string; ctHash?: string }): MessageReport {
+export function buildMessageReport(o: { msgId: string; reason: string; note: string; includeText: boolean; text: string; ctHash?: string; record?: boolean }): MessageReport {
   const report: MessageReport = {
     msg: o.msgId,
     reason: (REASON_IDS.has(o.reason) ? o.reason : "other") as MessageReportReason,
@@ -130,5 +148,9 @@ export function buildMessageReport(o: { msgId: string; reason: string; note: str
   };
   if (o.includeText && o.text.trim()) report.text = o.text.slice(0, MESSAGE_TEXT_MAX);
   if (o.ctHash && /^[a-f0-9]{64}$/.test(o.ctHash)) report.cth = o.ctHash;
+  else if (o.record) {
+    report.rec = true;
+    delete report.text; // (a record has no words here to send)
+  }
   return report;
 }

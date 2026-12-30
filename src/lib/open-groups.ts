@@ -84,6 +84,16 @@ export const TAKE_BACKS_PER_DAY = 20;
 /** (Fable, Dec 29, round 3) Take-back records kept per group at most (member ids are free, so the per-sender cap alone
  * doesn't bound them); more are refused until old ones pass 90 days. */
 export const TAKE_BACKS_PER_GROUP = 2000;
+/** (Dec 29, Fable follow-up) Take-back records one member is shown when their chat opens (the newest; GET chat/gone). */
+export const TAKEN_BACK_LIST_MAX = 50;
+/**
+ * (Dec 29, Fable follow-up) Chat posts per member per group in any 60 minutes, at most (counted from the log itself), so
+ * one member can't push everyone else's messages out of the 300 kept by posting junk. A network is also limited to 20
+ * posts a minute (group-listings-server.ts chatPostLimited).
+ */
+export const CHAT_POSTS_PER_HOUR = 60;
+/** (Fable, Dec 29) A member who joined under an hour ago: at most this many posts in that hour (ids are free to make). */
+export const CHAT_POSTS_NEW_MEMBER = 20;
 
 /**
  * The group norms (Dec 22, rec. 6: posted norms cut harassment and help newcomers join in, Matias 2019): shown at the top
