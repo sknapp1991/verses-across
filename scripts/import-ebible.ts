@@ -3,7 +3,8 @@
  *
  *   npx tsx scripts/import-ebible.ts <versionId> [--force]
  *
- * The version must exist in data/catalog.json with an `import` block ({ provider: "ebible", id }).
+ * The version must exist in data/catalog.json with an `import` block ({ provider: "ebible", id }; or a Door43 repo at a
+ * release tag, { provider: "door43", repo, ref, commit }: scripts/door43.ts reads its USFM into the same VPL lines).
  * Downloads are cached in data/raw/ (git-ignored); --force re-downloads.
  * Verify the licence on the eBible details page BEFORE adding a version to the catalog.
  */
@@ -13,6 +14,7 @@ import path from "node:path";
 import { unzipSync, strFromU8 } from "fflate";
 import { catalogSchema, chapterSchema, type Chapter } from "../src/lib/schema";
 import { VPL_CUTS_VERSES, VPL_MENDED } from "./ebible-cuts";
+import { door43Files, door43Lines } from "./door43";
 
 const ROOT = path.resolve(__dirname, "..");
 const RAW_DIR = path.join(ROOT, "data", "raw");
@@ -416,6 +418,23 @@ Object.assign(FIXES, {
   ],
 } satisfies typeof FIXES);
 
+// Door43 (scripts/door43.ts), the first batch: the Baltic Romani RusskaRoma Holy Bible. The Plateau Malagasy ULB is held
+// (not in the catalog; docs/errata/ebible.md); its fixes stay here for if it returns.
+Object.assign(FIXES, {
+  "plt-ulb": [
+    ["PSA 11:1", "Davida. 1Yaveh", "Davida. Yaveh"], // a verse number typed after the psalm's title
+    ["PSA 23:1", "Davida. 1Yaveh", "Davida. Yaveh"],
+    ["PSA 18:1", "hoe: 1\"", "hoe: \""],
+    ["PSA 36:12", "nolavoan'ix=zy", "nolavoan'izy"], // typing debris inside a word
+    ["JER 32:16", " ^dia", " dia"], // a stray caret
+  ],
+  // A Latin C or c inside two Cyrillic words, made Cyrillic.
+  "rml-rbs": [
+    ["2JN 1:7", "\u0043аво́", "\u0421аво́"],
+    ["RUT 2:19", "Манушэ́\u0063", "Манушэ́\u0441"],
+  ],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.
@@ -656,6 +675,12 @@ Object.assign(SOURCE_CLEAN, {
   "mkw-wbt": [[/\*/g, ""]],
 } satisfies typeof SOURCE_CLEAN);
 
+// Door43, the first batch (held, not in the catalog): the Plateau Malagasy ULB types "_" (or "__") where its English model, the ULB, has a dash
+// (1 Peter 3:20 "olona vitsy _ fanahy valo _ tamin'ny", "a few people—eight souls—were"); two zero-width spaces go too.
+Object.assign(SOURCE_CLEAN, {
+  "plt-ulb": [[/_+/g, "—"], [/\u200b/g, ""]],
+} satisfies typeof SOURCE_CLEAN);
+
 /**
  * Versions whose Song of Songs types the speaker labels (a heading, not Scripture) into the verses in the VPL; the USFM
  * marks them apart (\sp), so that book is read from it. Each must also be in VPL_CUTS_VERSES, which loads the USFM.
@@ -804,6 +829,10 @@ async function main() {
   // 1–2. Download (cached), unzip, read each source's VPL lines
   await mkdir(RAW_DIR, { recursive: true });
   const lines: string[] = imp.provider === "bsb" ? await bsbLines(force, flags.includes("--new-printing")) : [];
+  if (imp.provider === "door43") {
+    if (!imp.repo || !imp.ref || !imp.commit) throw new Error(`version "${versionId}": a door43 import needs "repo", "ref" and "commit"`);
+    lines.push(...door43Lines(await door43Files(RAW_DIR, { repo: imp.repo, ref: imp.ref, commit: imp.commit }, force)));
+  }
   for (const part of parts) {
     const zipPath = path.join(RAW_DIR, `${part.id}_vpl.zip`);
     const mended = VPL_MENDED[part.id];

@@ -473,6 +473,61 @@ of these.
     (`|strong="H7892"`), which the importer's USFM reader would need to drop (the plain-text file is clean), and the
     deuterocanon (2 Esdras 7:35 has the verse numbers "[36}", "[37]"… typed into it) is unchecked.
 
+## Door43, first batch (1 text shown, 5 held)
+
+The first texts read from Door43 (git.door43.org) instead of eBible.org, by `scripts/door43.ts`: each from one release
+tag's archive, whose zip names the commit it was made from (checked against the catalog by the importer and the import
+check). Found by the full compare against the same archive (`scripts/check-ebible-import.mts`, which now reads Door43
+archives and drops alignment markup), the leftover scan, the repeated-verse check, a scan for characters outside each
+text's script, a comparison of verse lengths with the WEB chapter by chapter, and each repository's manifest,
+LICENSE.md and release notes. "Left out" means Verses Across removes it. No fluent reader has checked any of these.
+
+1. **rml (Baltic Romani, RusskaRoma Holy Bible; rm_ol/rml_rbs, tag v11, commit
+   c83365b5fa15fc9aa1ad5adf355ae06324540f0c).** An aligned Bible: every word is wrapped in `\zaln-s`/`\zaln-e` and `\w`
+   markup with Strong's numbers and Greek or Hebrew lemmas, all left out. A Latin "C" in 2JN 1:7 ("Cаво́") and a Latin
+   "c" in RUT 2:19 ("Манушэ́c") are made Cyrillic. Left as published: a space before the ";" ending EZR 8:19 and no
+   space after the "–" before "дуйдэша́" (both so in the USFM: `\zaln-e\* ; ` and `–\zaln-s`); some Russian words (for
+   example "Приве́тствуют", 3JN 1:15). The 11 books are whole (57 chapters, every verse). The dialect is the one its
+   publisher calls Халадытка Рома ("Kaladytka Roma" in the README, "Khaladytka Roma" in the v11 release notes).
+2. **Numbering moved to the English verse:** 3 John 15 to 14 (rml), read against the KJV.
+3. **plt (Plateau Malagasy ULB; Door43-Catalog/plt_ulb, tag v7.2, commit 20cdd75b388e256fe4b018fc4f31c15fa87e2383),
+   held: whole sentences stand in the neighbouring verse.** The English ULB it was made from (Door43-Catalog/en_ulb)
+   keeps 2KI 10:25's "So they killed them with the edge of the sword… went into the inner room of the house of Baal" in
+   10:25, where plt has them in 10:26; and LUK 8:52's "Do not weep; she is not dead but asleep" in 8:52, where plt has
+   them in 8:53. Similar whole-sentence shifts are in GEN 35:28-29, 2CO 4:13-14, DEU 12:3-4, HEB 3:10-11, EZR 7:21-22
+   and 1CH 2:48-49 (found by verse length; there may be more, e.g. 1CH 8:21-22, NUM 14:36-37, NUM 31:42-46). A verse
+   carrying its neighbour's words is held. **A return would need** a full verse-by-verse compare against en_ulb (not
+   only the verse-length scan), and every shifted pair joined in the versification map (as "2ki 10:25-26"). Also to
+   apply then (prepared in import-ebible.ts and the held map in data/raw/held/): the source types "_" or "__" where the
+   English ULB has a dash, 193 places (227 underscore characters; 1PE 3:20 "olona vitsy _ fanahy valo _ tamin'ny rano",
+   "a few people—eight souls—were saved through water"), to show as "—"; verse numbers typed into PSA 11:1 and 23:1
+   ("Davida. 1Yaveh") and 18:1 ("hoe: 1\""); "x=" inside a word in PSA 36:12 ("nolavoan'ix=zy"); a "^" in JER 32:16;
+   two zero-width spaces (1JN 3:17, ACT 13:11). Psalm titles: 86 psalms write the title as a paragraph before verse 1,
+   others inside verse 1; PSA 61, 70 and 76 number the title as verse 1 (verse 1 in slot 2, with verse 2 in 70 and 76;
+   61's slot 3 holds verses 2-3), mapped to 61:1, 61:2-3, 70:1-2 and 76:1-2. Its own joins (1CH 6:78-79, PSA 68:12-13,
+   DAN 4:28-29), 3 John 15 and Revelation 12:18 (to 14 and 13:1), and the 16 verses many manuscripts lack, left empty
+   (MAT 17:21, 18:11, 23:14; MRK 7:16, 9:44, 9:46, 11:26, 15:28; LUK 17:36, 23:17; JHN 5:4; ACT 8:37, 15:34, 24:7,
+   28:29; ROM 16:24), were already handled. Licence CC BY-SA 4.0 (LICENSE.md asks for the credit "Original work
+   available at https://door43.org/."); credit Door43 World Missions Community.
+4. **am (Amharic ULB; Door43-Catalog/am_ulb, tag v7.2, commit ed66a69a5a0ef5ae70a0962cfc1f351fd9b8a733), held: verses
+   copied over others.** PSA 11:3 and 11:4 hold 11:1-2 again (11:3-4's own words are not in the file); EXO 32:17 opens
+   with the end of 32:16, LEV 9:7 ends with all of 9:8 (after a typed "8"), and LUK 1:46 opens with all of 1:45 (then
+   "46."). LEV 16 is garbled throughout: letters of the ወ-series are typed as Latin-1 signs (¨ ¬ ª « and a soft hyphen,
+   as in "¨ደ" for "ወደ" and "መስªዕት" for "መስዋዕት"), the debris of a font conversion. To fix if taken up: also footnotes
+   typed into JHN 7:53 and MAT 18:10; verse numbers typed at the start of 1CH 26:1, LUK 11:21, 11:32, 11:52, MAT 19:15
+   and 25:38; stray "|", "`", "r", "l", "a" and full-width ？！）、 in single verses; a private-use quotation mark
+   (U+F0B2) in MRK 7:37 and 15:2-4; "/" giving two alternative words in 2CH and MRK 10:34.
+5. **bjn (Banjar; bahtraku/PB-Banjar-Edisi-Percobaan, tag v1.1, commit b788fc48b9d354a162739fab069da0df0929910d), held:
+   not the language its name says.** Every verse of its 27 books is word for word the same as the same publisher's Kubu trial New
+   Testament (bahtraku/PB-Kubu-Edisi-Percobaan, commit 57d0dbc3586ab0027778dcdd6b92e0b4fc7b4633); the text reads as a
+   Malay variety of Sumatra ("Ake", "hopi"), not Banjar. Also a trial edition ("Edisi Percobaan") by its own title.
+6. **set (Central Sentani, Nolobhu; bahtraku/PB-Sentani-Tengah-Nolobhu-Edisi-Percobaan, tag v0.1, commit
+   204ab2d0f35f7af53d83f1bac155b0b333c53811), held: a pre-release.** Its only release is titled "Pre Test Release", and
+   it is a trial edition by its own title; MRK 1:2 has a cross-reference ("Maleakhi 3:1") typed into the verse.
+7. **rml, older repository (DevleskoDrom/rml_rhb, tag v3.2), not used.** Its manifest lists 67 books, but most are empty
+   verse numbers (Genesis has words in 49 of 1,533 verses); only Ruth, 1 Timothy, Titus and 3 John are whole. The newer
+   rm_ol/rml_rbs (above) is the same translation, from the same church, with eleven whole books.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

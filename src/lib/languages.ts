@@ -231,6 +231,8 @@ export const LANGUAGES: Language[] = [
   { code: "ceb", name: "Cebuano", native: "Cebuano", dir: "ltr" },
   { code: "cek", name: "Eastern Khumi Chin", native: "Asang Khongca", dir: "ltr" },
   { code: "ro-Cyrl", name: "Romanian (Cyrillic script)", native: "Romanian (Cyrillic script)", dir: "ltr" },
+  // Door43, the first batch: eleven books of Baltic Romani (rml), in Cyrillic letters.
+  { code: "rml", name: "Baltic Romani", native: "Baltic Romani", dir: "ltr" },
   { code: "vi", name: "Vietnamese", native: "Tiếng Việt", dir: "ltr" },
   { code: "id", name: "Indonesian", native: "Bahasa Indonesia", dir: "ltr" },
   { code: "tl", name: "Tagalog", native: "Tagalog", dir: "ltr" },

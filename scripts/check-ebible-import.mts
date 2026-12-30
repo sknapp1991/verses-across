@@ -4,7 +4,8 @@
  *   npx tsx scripts/check-ebible-import.mts <versionId> [--spot 200] [--seed 1] [--propose-map]
  *
  * 1. Full compare: every book of data/texts/bible/<versionId> (all its verses, in order) against the same book read
- *    from <ebibleId>_usfm.zip with this script's own USFM reader (not the importer's). Whitespace, pilcrows and
+ *    from <ebibleId>_usfm.zip (for a Door43 version: the tag's archive in data/raw/door43/) with this script's own USFM
+ *    reader (not the importer's). Whitespace, pilcrows and
  *    direction marks are ignored; any other difference is printed with its place, and the run fails.
  * 2. Verse slots: every USFM verse with text must land in exactly one cell (after the versification map); a mismatch
  *    fails, and so does a USFM book the import lacks (unless the catalog has no such book or the part excludes it).
@@ -22,6 +23,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { unzipSync, strFromU8 } from "fflate";
+import { zipComment } from "./door43";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const RAW = path.join(ROOT, "data", "raw");
@@ -43,7 +45,17 @@ if (version.import.parts?.length > 1) console.warn("  several parts: only the fi
 const partCollection: string | undefined = version.import.parts?.[0]?.collection;
 
 /* ---- USFM, read independently of the importer ---- */
-const zipPath = path.join(RAW, `${ebibleId}_usfm.zip`);
+// A Door43 version is compared with the same tag's archive the importer cached (scripts/door43.ts checks its commit).
+const door43 = version.import.provider === "door43";
+const zipPath = door43
+  ? path.join(RAW, "door43", `${String(version.import.repo).replace("/", "_")}@${version.import.ref}.zip`)
+  : path.join(RAW, `${ebibleId}_usfm.zip`);
+if (door43 && !existsSync(zipPath)) throw new Error(`${zipPath}: not found; run scripts/import-ebible.ts ${versionId} first`);
+if (door43) {
+  // The archive must still be the commit the catalog pins (its zip comment names it), as the importer checks.
+  const commit = zipComment(new Uint8Array(await readFile(zipPath)));
+  if (commit !== version.import.commit) throw new Error(`${zipPath}: commit "${commit}", the catalog pins ${version.import.commit}`);
+}
 if (!existsSync(zipPath)) {
   const url = `https://ebible.org/Scriptures/${ebibleId}_usfm.zip`;
   console.log(`Downloading ${url}`);
@@ -65,6 +77,7 @@ for (const [name, data] of Object.entries(unzipSync(new Uint8Array(await readFil
     .replace(/\\fig\s[\s\S]*?\\fig\*/g, " ")
     .replace(/\\(va|vp|ca|cp)\s[\s\S]*?\\\1\*/g, " ") // alternate and published numbers
     .replace(/\/\//g, " ") // USFM's optional line break
+    .replace(/\\zaln-s\s?[^\\]*?\\\*|\\zaln-e\\\*/g, "") // Door43 aligned Bibles: alignment milestones around the words
     .replace(/\|[^\\|]*?(?=\\\+?w\*)/g, ""); // word attributes: \w word|strong="..."\w*
   const lines = src.split(/\r?\n/);
   const kept: string[] = [];
@@ -176,6 +189,18 @@ for (const [book, list] of imported) {
     }
     let found = false;
     for (let k = 1; k <= 600 && !found; k++) {
+      // A few characters changed for others (a letter swapped for its look-alike, "__" for a dash): up to 4 on each side.
+      for (let ka = 1; ka <= Math.min(k, 4) && !found && k <= 4; ka++) {
+        const kb = ka === k ? Math.min(k, 4) : k;
+        for (const [x, y] of ka === kb ? [[ka, kb]] : [[ka, kb], [kb, ka]])
+          if (!found && a.slice(i + x, i + x + 6) === b.slice(j + y, j + y + 6)) {
+            diffs.push(`${book} ${verseAt(i)} changed: ${b.slice(j, j + y)} -> ${a.slice(i, i + x)}`);
+            i += x;
+            j += y;
+            found = true;
+          }
+      }
+      if (found) break;
       if (b.slice(j + k, j + k + K) === a.slice(i, i + K)) {
         diffs.push(`${book} ${usfmVerseAt(j)} removed: ${b.slice(j, j + k)}`);
         j += k;

@@ -244,6 +244,7 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Open Ang Pulong sa Dios | Cebuano | 2009, 2010, 2014, 2024 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [cebocb](https://ebible.org/Scriptures/details.php?id=cebocb) |
 | Asang Khongca Bible (2019) | Eastern Khumi Chin | 2019 | Not named in the source (translators’ names withheld for their safety) | Public domain outside Myanmar by eBible.org’s account; copyright may apply in Myanmar | [cekak](https://ebible.org/Scriptures/details.php?id=cekak) |
 | Библия Думитру Корнилеску 1924 (БДК) | Romanian (Cyrillic script) | 1924 | Dumitru Cornilescu (translator) | Public domain by eBible.org’s account (copyright expired) | [ron1924](https://ebible.org/Scriptures/details.php?id=ron1924) |
+| RusskaRoma Holy Bible | Baltic Romani | 2025 | Devlesko Drom Church | **CC BY-SA 4.0**: credit + share-alike (see below) | [rm_ol/rml_rbs v11](https://git.door43.org/rm_ol/rml_rbs/src/tag/v11) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -461,6 +462,17 @@ words of the next), Kosraean (its public-domain label contradicts its own front 
 calls it a preliminary version), the Daničić-Karadžić Serbian in Cyrillic, the newer-alphabet Pohnpeian (public-domain
 label with no year or reason), and the Bau and Gamilaraay story books (not Bible text) were checked and held back, not
 imported into the site (docs/errata/ebible.md says why).
+
+The Baltic Romani row was added on 2026-12-30, the first text taken from Door43 (git.door43.org, unfoldingWord's
+catalogue) rather than eBible.org: eleven whole books. It is imported from one release tag, and the commit that tag
+names is in the catalog, so a moved tag stops the import. Its licence was read that day in the repository's own
+LICENSE.md and manifest (Creative Commons Attribution Share-Alike 4.0); the credit is the manifest's creator, Devlesko
+Drom Church. It does not call itself a draft. The Plateau Malagasy ULB (Door43-Catalog/plt_ulb v7.2: whole sentences
+stand in the neighbouring verse where its English model has them), the Amharic ULB (Door43-Catalog/am_ulb v7.2: verses
+copied over others, Leviticus 16 garbled), the Banjar trial New Testament (bahtraku/PB-Banjar-Edisi-Percobaan v1.1: word
+for word the same text as the publisher's Kubu trial New Testament), the Central Sentani trial New Testament (its only
+release is called a pre-test release) and an older, mostly empty Baltic Romani repository (DevleskoDrom/rml_rhb) were
+checked and held back, not imported into the site (docs/errata/ebible.md says why).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

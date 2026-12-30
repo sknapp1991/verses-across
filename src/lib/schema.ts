@@ -44,8 +44,15 @@ export const versionSchema = z.object({
   fillsGap: z.object({ of: idSchema, books: z.array(idSchema).min(1), offer: z.string().min(1), note: z.string().min(1) }).optional(),
   import: z
     .object({
-      /** "bsb": the Berean Standard Bible's own plain-text file (eBible's copy is an older edition). */
-      provider: z.enum(["ebible", "bsb"]),
+      /**
+       * "bsb": the Berean Standard Bible's own plain-text file (eBible's copy is an older edition). "door43": a repo's
+       * USFM on git.door43.org at one release tag (scripts/door43.ts), with `repo`, `ref` and `commit`.
+       */
+      provider: z.enum(["ebible", "bsb", "door43"]),
+      /** Door43: "owner/name", the release tag, and the commit that tag names (a moved tag fails the import). */
+      repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/).optional(),
+      ref: z.string().min(1).optional(),
+      commit: z.string().regex(/^[0-9a-f]{40}$/).optional(),
       /** eBible translation id for a whole-Bible source… */
       id: z.string().min(1).optional(),
       /** …or one source per collection, e.g. [{id:"grcbrent",collection:"ot"},{id:"grctr",collection:"nt"}] */
@@ -112,7 +119,7 @@ export const religionSchema = z.object({
     .optional(),
   /**
    * Where a layer's row sits when it shouldn't come after all of Scripture: the id of the Scripture shelf it follows
-   * (Christianity, Skylar Dec 2: the deuterocanon and the Ethiopian canon between the Old and New Testaments, where
+   * (Christianity, the owner, Dec 2: the deuterocanon and the Ethiopian canon between the Old and New Testaments, where
    * Catholic and Orthodox Bibles put them).
    */
   layerAfter: z

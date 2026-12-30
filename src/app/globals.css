@@ -2903,6 +2903,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
    1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
       and the Latin-script languages of the underserved-languages waves 1 to 11 are in Latin letters too (Romanian in Cyrillic letters, wave 11, too), so they get the reader's letter spacing.
+      Baltic Romani (rml, Door43, first batch) is left out: it marks stress with a combining
+      accent over nearly every word, which letter spacing can pull off its letter, as with Hebrew's points.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
