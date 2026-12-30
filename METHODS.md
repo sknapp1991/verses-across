@@ -17,12 +17,24 @@ switch). The notes are in [data/translation-notes/](data/translation-notes/).
 Separately, on 14 Bibles that are **not** AI translations (66-book canon), you can see the Hebrew or
 Greek word behind a translated word, with its Strong's dictionary definition: KJV, ASV, WEB, BSB, BBE, Louis Segond
 1910, Luther 1912, Reina-Valera 1909, Diodati, the Russian Synodal, Bíblia Livre, Chinese Union (simplified), and the
-Hebrew and Greek texts themselves. **The AI translations do not have this.** Some of those word tags come from
+Hebrew and Greek texts themselves. Our AI translations mostly do not have this yet (one pilot, below). Some of those word tags come from
 publishers or earlier projects. Those for WEB, ASV, BBE, Segond, Diodati, Synodal, Bíblia Livre and the Chinese Union
 are our own machine alignment. It can be off by a word. It was scored against
 [answer keys](scripts/strongs-answer-key.json) that were written by AI or copied from the KJV's own tags, and not
 reviewed by a person. See "Word study data" in
 [LICENSES.md](LICENSES.md).
+
+**Word links for an AI translation (pilot, December 29).** In our Spanish AI translation of 1 Maccabees, about 95% of
+the words (95.1% of the Spanish words; 94.0% of the 18,378 Greek words) are linked to the Greek word they translate,
+from Brenton's Septuagint, with a dictionary form, a number and a definition: Strong's numbers where the word has one
+(1,226), STEPBible's extended numbers (264; CC BY 4.0), and our own VA-G numbers (220, mostly names; their short
+definitions are written by AI). With the # switch on, a number follows each linked word; a tap on it opens the card.
+These links are AI-made and AI-checked, one model family; no person has checked them. Against a bar frozen before any
+check, the checkers caught 40 of 40 planted wrong links; the first 100-verse sample failed (7 wrong links), every verse
+was read again, and the second sample passed (1 wrong). Rulers differ at the edges, and a stricter count (3 to 5) would
+have failed the bar. Record: [docs/wordlinks-rvr1909-ai-deut-1ma.md](docs/wordlinks-rvr1909-ai-deut-1ma.md); data:
+[data/wordlinks/](data/wordlinks/); plan for the other texts: [docs/word-numbers-plan.md](docs/word-numbers-plan.md);
+on the site: [versesacross.com/about/ai-translations#word-links](https://versesacross.com/about/ai-translations#word-links).
 
 ## What is AI-made
 
