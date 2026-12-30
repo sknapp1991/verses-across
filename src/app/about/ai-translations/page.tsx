@@ -163,7 +163,7 @@ export default function AiTranslationsPage() {
           before translating and its rules are on record; &ldquo;Thin&rdquo; means only a short policy is on record.{" "}
           <strong className="text-ink">Checked:</strong> &ldquo;Every verse&rdquo; means every verse was read again
           against the source by a reviewer who had not translated it; &ldquo;(plant bar missed)&rdquo; means the reviewers
-          caught fewer of the planted test errors than the 90% set beforehand; &ldquo;Sample&rdquo; means only part was. Our
+          caught fewer of the planted test errors than the 90% set beforehand; &ldquo;Sample&rdquo; means only part was, or that every verse was read but the final random sample has not yet passed the bar set beforehand. Our
           records name the translator as Claude; the work log adds which Claude model only for the Italian and Russian
           Deuterocanon (an Opus helper ran each) and the Huainanzi.
         </p>

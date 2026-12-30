@@ -42,15 +42,21 @@ type Kinds = Record<string, number>;
 type CheckRecord = {
   verses: number;
   priorChecked?: number;
-  fullCheck?: { verses: number; batches?: number; plants?: number; caught?: number; fixes: Kinds };
+  /** minor: fixes a ruler marked "MINOR" (a particle or nuance that does not change what is said), counted apart from fixes */
+  fullCheck?: { verses: number; batches?: number; plants?: number; caught?: number; fixes: Kinds; minor?: number; coord?: number };
   xfam?: { model?: string; mode?: string; verses?: number; flags?: number; falseAlarms?: number; fixes: Kinds; status?: string };
   slant?: { verses?: number; findings?: number; fixes: Kinds };
-  final?: { n?: number; errors?: number; pass?: boolean; fixes: Kinds };
-  rounds?: { round: number; verses?: number; batches?: number; fixes: Kinds; final?: { n?: number; errors?: number; pass?: boolean; fixes: Kinds } }[];
+  /** coord: fixes the coordinating session added itself (not proposed by a reviewer), counted in fixes/errors */
+  final?: { n?: number; errors?: number; pass?: boolean; fixes: Kinds; minor?: number; coord?: number };
+  rounds?: { round: number; verses?: number; batches?: number; sampleOnly?: boolean; fixes: Kinds; minor?: number; coord?: number; final?: { n?: number; errors?: number; pass?: boolean; fixes: Kinds; minor?: number; coord?: number } }[];
 };
 const CHECK_RECORDS = CHECKS as unknown as Record<string, CheckRecord>;
 const fmt = (n: number) => n.toLocaleString("en-US");
 const total = (k?: Kinds) => Object.values(k ?? {}).reduce((a, b) => a + b, 0);
+/** ", and 2 more fixes ruled MINOR (...)" when the record counts MINOR fixes apart */
+/** " (22 of them added by the coordinator ...)" when the record counts such fixes */
+const coordWords = (c?: number) => (c ? ` (${c} of them added by the coordinator, not proposed by a reviewer; the record says why)` : "");
+const minorWords = (m?: number) => (m ? `, and ${m} more fix${m === 1 ? "" : "es"} ruled MINOR (a particle or nuance that does not change what is said)` : "");
 const kinds = (k?: Kinds) =>
   Object.entries(k ?? {})
     .sort((a, b) => b[1] - a[1])
@@ -75,7 +81,7 @@ export function secondPassNote(id: string, sourceName: string): string {
     out.push(
       `Second pass (December 29, 2026): ${r.priorChecked ? `the other ${fmt(f.verses)} verses` : `every verse (${fmt(f.verses)})`}, read against the ${sourceName} by ${f.batches} fresh Claude reviewers.` +
         (f.plants ? ` To test them, ${f.plants} errors were planted first (dropped negations, changed numbers and names, left-out clauses); ${f.caught} were caught. ${plantsMet(f) ? "Planted errors are easier to spot than real ones, so this shows the reviewers read every verse, not that they catch every subtle slip." : `That is below the 90% set before the check, even after the batches that missed one were read again by new reviewers, so subtle real slips may remain.`}` : "") +
-        ` ${n ? `${n} real error${n === 1 ? "" : "s"} fixed (${kinds(f.fixes)})` : "No real errors found"}.`,
+        ` ${n ? `${n} real error${n === 1 ? "" : "s"} fixed (${kinds(f.fixes)})${coordWords(f.coord)}` : "No real errors found"}${minorWords(f.minor)}.`,
     );
   }
   if (r.xfam?.status === "done") {
@@ -96,13 +102,15 @@ export function secondPassNote(id: string, sourceName: string): string {
     out.push(`Slant check: ${fmt(r.slant.verses)} disputed or doctrine-sensitive verses read only for theological, political or cultural tilt: ${n ? `${n} change${n === 1 ? "" : "s"}${n > (r.slant.verses ?? 0) ? ", most of them one word carried through the whole text once the check had ruled on it" : ""}` : "none needed a change"}.`);
   }
   if (r.final?.n && r.final.errors !== undefined) {
-    out.push(`${sampleWords(r.final.n, r.verses, "A final random sample of")}, read by a new reviewer: ${r.final.errors} error${r.final.errors === 1 ? "" : "s"}${r.final.errors ? ", fixed" : ""}${r.final.pass === false ? ", more than the 2 allowed, so every verse was read again" : ""}.`);
+    out.push(`${sampleWords(r.final.n, r.verses, "A final random sample of")}, read by a new reviewer: ${r.final.errors} error${r.final.errors === 1 ? "" : "s"}${coordWords(r.final.coord)}${r.final.errors ? ", fixed" : ""}${r.final.pass === false ? ", more than the 2 allowed, so every verse was read again" : ""}${minorWords(r.final.minor)}.`);
   }
   for (const k of r.rounds ?? []) {
     const n = total(k.fixes);
-    let t = `Full pass ${k.round}: every verse read again by ${k.batches ?? "new"} fresh reviewers; ${n ? `${n} more error${n === 1 ? "" : "s"} fixed (${kinds(k.fixes)})` : "no more errors found"}.`;
+    let t = k.sampleOnly
+      ? `Round ${k.round}: no further full pass.`
+      : `Full pass ${k.round}: every verse read again by ${k.batches ?? "new"} fresh reviewers; ${n ? `${n} more error${n === 1 ? "" : "s"} fixed (${kinds(k.fixes)})${coordWords(k.coord)}` : "no more errors found"}${minorWords(k.minor)}.`;
     if (k.final?.n && k.final.errors !== undefined)
-      t += ` ${sampleWords(k.final.n, r.verses, "A new random sample of")}: ${k.final.errors} error${k.final.errors === 1 ? "" : "s"}${k.final.errors ? ", fixed" : ""}${k.final.pass === false ? ", still more than the 2 allowed" : ", within the bar"}.`;
+      t += ` ${sampleWords(k.final.n, r.verses, "A new random sample of")}: ${k.final.errors} error${k.final.errors === 1 ? "" : "s"}${coordWords(k.final.coord)}${k.final.errors ? ", fixed" : ""}${k.final.pass === false ? ", still more than the 2 allowed" : ", within the bar"}${minorWords(k.final.minor)}.`;
     out.push(t);
   }
   return out.join(" ");
@@ -111,7 +119,9 @@ export function secondPassNote(id: string, sourceName: string): string {
 /** Every verse read against the source by now (an earlier pass + this one, with the final sample done)? */
 function everyVerse(id: string): boolean {
   const r = CHECK_RECORDS[id];
-  return !!(r?.fullCheck && r.final?.errors !== undefined && (r.priorChecked ?? 0) + r.fullCheck.verses >= r.verses);
+  // the last final sample (after any further full passes) must have passed the frozen bar
+  const last = r?.rounds?.length ? r.rounds[r.rounds.length - 1].final : r?.final;
+  return !!(r?.fullCheck && last?.pass === true && (r.priorChecked ?? 0) + r.fullCheck.verses >= r.verses);
 }
 
 const DEUT_LIMITS =
@@ -259,8 +269,8 @@ const ROWS: AiTranslationRow[] = [
     spec: "Thin",
     specNote: "The rules are recorded only in brief: translate from the Arabic alone, without using the copyrighted English translations; shorten the chain of narrators; summarise repeated reports.",
     check: "Sample",
-    checkNote: "About 190 of the 413 hadith reviewed against the Arabic: no change of meaning recorded; Malik's narrator links fixed (recorded in the commit that added it).",
-    limits: "Book 1 only of each collection (its first 50 hadith where book 1 is longer). The chain of narrators (isnad) is shortened to the narrator who reports the saying; the full chain is in the Arabic. Not a scholarly translation. A full verse-by-verse check is still to do.",
+    checkNote: "When it was added, about 190 of the 413 hadith were reviewed against the Arabic: no change of meaning recorded; Malik's narrator links fixed (recorded in the commit that added it).",
+    limits: "Book 1 only of each collection (its first 50 hadith where book 1 is longer). The chain of narrators (isnad) is shortened to the narrator who reports the saying; the full chain is in the Arabic. Not a scholarly translation. Whether taqwa is rendered \"be mindful of\" or \"fear\" is an open question, not yet made consistent (see the record). Every report was read against the Arabic twice by Claude reviewers (Dec 29-30: 5 reviewers in the first full check, 15 in the second; fast AI reads, each reviewer's whole run between about half a minute and two and a quarter minutes), but no final sample has passed the bar set before the check: round 1 had 3 meaning errors; round 2 was ruled 1 but its ruler did not apply the bracket rule the full pass used, and counted the same way it had 14; round 3 (a new sample, with the rule given word for word) had 52, nearly all English words the Arabic only implies, left without brackets. Those were fixed, but only in the 200 reports of that sample: the other 213 were not read again with the bracket rule given word for word, so they likely hold more such words. Of the fixes counted under full pass 2, 22 are changes the coordinator applied after the rulers had ruled no, to apply the bracket rule the same way everywhere, and 2 were added after a later review; the 13 coordinator changes in the round-2 sample are what turned its 1 error into 14. The label stays \"Sample\" until a check passes. Read by AI reviewers only; no fluent human has approved it.",
     licence: "On this site only: not offered for reuse elsewhere",
     record: { label: "Second-pass record", path: "docs/hadith-second-pass.md" },
   },
@@ -380,7 +390,7 @@ export const WORD_LINKS: WordLinksRow[] = [
     id: "rvr1909-ai-deut-1ma",
     title: "1 Maccabees in our Spanish Deuterocanon (in the Reina-Valera 1909 column), linked to Brenton's Greek",
     made:
-      "December 29, 2026 (US Eastern time; 23:11 to 23:59 UTC on December 29; fixes after review from 00:07 UTC on December 30). Every Greek word (18,378) was given its dictionary form and a number, and linked to the Spanish words that render it, by Claude helpers (Sonnet) working from the Greek and Spanish only; a Claude Opus helper ruled on the 256 dictionary forms not found by exact lookup in either lexicon (32 of them were there under another spelling). Numbers: Strong's where the word has one (1,226 dictionary words), STEPBible's extended Strong's numbers for words Strong's lacks (264), our own VA-G numbers for the rest (220, mostly names). 94% of the Greek words and 95% of the Spanish words are linked; the rest (mostly articles and small words) are left unlinked rather than forced.",
+      "December 29, 2026 (US Eastern time; 23:11 to 23:59 UTC on December 29; fixes after review from 00:07 UTC on December 30). Every Greek word (18,378) was given its dictionary form and a number, and linked to the Spanish words that render it, by Claude helpers (Sonnet) working from the Greek and Spanish only; a Claude Opus helper ruled on the 256 dictionary forms not found by exact lookup in either lexicon (32 of them were there under another spelling). Numbers: Strong's where the word has one (1,225 dictionary words since a December 30 correction: 11 places where Ἰούδα means the land or people of Judah were moved from Strong's G2448, a town, to G2455, Judah), STEPBible's extended Strong's numbers for words Strong's lacks (264), our own VA-G numbers for the rest (220, mostly names). 94% of the Greek words and 95% of the Spanish words are linked; the rest (mostly articles and small words) are left unlinked rather than forced.",
     check:
       "Checked to a pass bar written down before any check. Round 1: fresh checkers reading every verse caught all 40 of 40 planted wrong links (bar: 36); they also found 34 real problems, of which a ruler confirmed 31 (fixed) and rejected 3. A random 100-verse sample then found 7 wrong links (bar: at most 2): FAIL. Round 2: every verse was read again by new checkers (no planted errors this round), and a script listed every Spanish \"á\" linked to a word that looked like a Greek direct object; of the 331 items ruled, 118 came from that script and 213 from the checkers; 221 were confirmed and fixed, mostly an \"á\" that only marks a direct object. A new random 100 verses then found 1 wrong link: PASS, fixed. The margin is thin: the round-2 ruler accepted a few edge cases (Spanish words added for sense, grouped with a Greek word) that a stricter count would call wrong; counted that way the sample would have had 3 to 5 and FAILED the bar.",
     limits:

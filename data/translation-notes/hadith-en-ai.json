@@ -2,9 +2,93 @@
  "schema": 2,
  "version": "hadith-en-ai",
  "work": "hadith",
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "about": "Translator's notes for an AI translation: real choices only (variants, corrections, rulings, notes on the source), taken from the logs kept in the repo. AI-made; no human translator has checked them.",
  "notes": [
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "I am to you like a father",
+   "earlier": "",
+   "alternatives": [
+    "I am to you only like a father"
+   ],
+   "why": "It was proposed to add “only” for innama. The text was kept because innama here stresses the comparison with a father, and “only like” could sound like “merely”.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "",
+   "chosen": "Yes, but it was forbidden only",
+   "earlier": "",
+   "alternatives": [
+    "Yes, it was forbidden only"
+   ],
+   "why": "It was proposed to remove “but” from bala innama nuhiya. It was kept because the Arabic affirms and then restricts, and English needs a contrast word to carry that.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "",
+   "chosen": "on two bricks",
+   "earlier": "squatting on two bricks",
+   "alternatives": [],
+   "why": "The Arabic has only ala labinatayn, “on two bricks”. It has no word for “squatting”, so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "",
+   "chosen": "go out [together] to relieve",
+   "earlier": "go out together to relieve",
+   "alternatives": [],
+   "why": "The Arabic has no word for \"together\"; the dual only implies it, so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "",
+   "chosen": "a connected chain [to the Prophet]",
+   "earlier": "a connected chain to the Prophet",
+   "alternatives": [],
+   "why": "\"To the Prophet\" is not in the Arabic (lam yusnidhu illa Ikrima), so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
   {
    "book": "abudawud",
    "chapter": 1,
@@ -20,6 +104,704 @@
    "kind": "correction",
    "stage": "review",
    "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "",
+   "chosen": "went about carrying tales",
+   "earlier": "went about spreading slander",
+   "alternatives": [],
+   "why": "The Arabic yamshi bil-namima means carrying tales: namima is passing on talk to cause trouble, not slander, which is false statements. The text now says “went about carrying tales”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "",
+   "chosen": "one on this [grave] and one on that",
+   "earlier": "one on this grave and one on that",
+   "alternatives": [],
+   "why": "The Arabic only implies \"grave\", so it is now in square brackets to mark it as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "",
+   "chosen": "Perhaps it [the punishment] will be lightened for them",
+   "earlier": "Perhaps their punishment will be lightened",
+   "alternatives": [],
+   "why": "The Arabic does not say \"punishment\": la'allahu yukhaffafu 'anhuma has only an unnamed \"it\" being lightened \"for them\". \"The punishment\" is now in square brackets as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "",
+   "chosen": "but he called me [back] until",
+   "earlier": "but he called me back until",
+   "alternatives": [],
+   "why": "The Arabic fa-da'ani means \"called me\"; \"back\" is only implied, so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "",
+   "chosen": "as Abu Hurayra had",
+   "earlier": "as long as Abu Hurayra had",
+   "alternatives": [],
+   "why": "The Arabic kama sahibahu Abu Hurayra means “just as Abu Hurayra kept company with him”. “As long as” added a length of time that is not stated, so the text now says “as Abu Hurayra had”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "",
+   "chosen": "governor of the lower land [Lower Egypt]",
+   "earlier": "governor of Lower Egypt",
+   "alternatives": [],
+   "why": "The Arabic asfal al-ard means “the lowest part of the land” and does not name Egypt. The text now says “the lower land”, with “[Lower Egypt]” in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "",
+   "chosen": "[The Prophet] relieved himself",
+   "earlier": "The Prophet relieved himself",
+   "alternatives": [],
+   "why": "The Arabic fa-qada hajatahu has only “he”; the name is supplied by the translator. It is now in brackets: “[The Prophet] relieved himself”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "48",
+   "verses": [
+    "48"
+   ],
+   "source": "",
+   "chosen": "he was commanded to use",
+   "earlier": "he was commanded instead to use",
+   "alternatives": [],
+   "why": "The Arabic umira bil-siwak li-kulli salat has no word for “instead”, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "abudawud",
+   "chapter": 1,
+   "verse": "49",
+   "verses": [
+    "49"
+   ],
+   "source": "",
+   "chosen": "that is, he was retching",
+   "earlier": "as if retching",
+   "alternatives": [],
+   "why": "The Arabic ya'ni yatahawwa' means “meaning he was retching”. It states this rather than comparing, so the text now says “that is, he was retching” instead of “as if retching”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "I have taken in what was said",
+   "earlier": "",
+   "alternatives": [
+    "I have taken in from it what he said"
+   ],
+   "why": "It was proposed to say “I have taken in from it what he said” for wa'aytu 'anhu ma qala. The text was kept because the passive keeps the meaning, and the proposed wording is awkward and no more accurate.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "I have taken in what was said",
+   "earlier": "",
+   "alternatives": [
+    "I have taken in what he said"
+   ],
+   "why": "It was proposed to say “what he said”. “What was said” was kept because it keeps the sense and does not misstate who spoke or what was retained.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "Then, before long, Waraqa died",
+   "earlier": "But soon afterwards Waraqa died",
+   "alternatives": [],
+   "why": "The Arabic thumma lam yanshab begins with “then”, which shows sequence, not contrast. The text now says “Then, before long” instead of “But soon afterwards”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "This is the [same] keeper of secrets",
+   "earlier": "This is the same keeper of secrets",
+   "alternatives": [],
+   "why": "The Arabic hadha al-namus says \"this is the keeper of secrets\", so \"same\" is now in square brackets as only implied.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "",
+   "chosen": "said in his account [that the Prophet said]:",
+   "earlier": "said in his account that the Prophet said:",
+   "alternatives": [],
+   "why": "The Arabic fa-qala fi hadithihi does not name the Prophet. The supplied words are now in brackets: “[that the Prophet said]”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "",
+   "chosen": "to gather it for you in your heart",
+   "earlier": "",
+   "alternatives": [
+    "to gather it for you in your breast"
+   ],
+   "why": "It was proposed to say “breast” rather than “heart” for sadr. “Heart” was kept because sadr here means the seat of memory and “heart” is an established English equivalent.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "The Messenger of Allah (peace be upon him) was more generous",
+   "earlier": "",
+   "alternatives": [
+    "Indeed, the Messenger of Allah (peace be upon him) was more generous"
+   ],
+   "why": "It was proposed to add “Indeed” for the emphatic fa-la-. The text was kept because the sentence's comparison already carries the emphasis.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "The Messenger of Allah (peace be upon him) was more generous",
+   "earlier": "",
+   "alternatives": [
+    "Indeed, the Messenger of Allah (peace be upon him) was more generous"
+   ],
+   "why": "It was proposed to add \"Indeed\" for the emphatic la- in fa-la-rasul Allah. The text was kept: it is a small emphasis word, and leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "he would not refrain from lying to people and then lie about Allah",
+   "earlier": "he would not stop lying to people only to lie about Allah",
+   "alternatives": [],
+   "why": "The Arabic lam yakun li-yadhara al-kadhib ala al-nas wa-yakdhiba ala Allah means that someone who kept from lying to people would not then lie about Allah. “Stop lying to people” read as if he had been lying to them, so the text now says “he would not refrain from lying to people and then lie about Allah”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "from the [noble] lineage of their people",
+   "earlier": "from the noble lineage of their people",
+   "alternatives": [],
+   "why": "The Arabic fi nasabi qawmiha has no word for “noble”, so it is now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "whether anyone among you had said this, and",
+   "earlier": "whether anyone among you had said this before, and",
+   "alternatives": [],
+   "why": "The Arabic hal qala ahadun minkum hadha al-qawl has no word for “before” in this clause, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "I said: if someone",
+   "earlier": "I said to myself: if someone",
+   "alternatives": [],
+   "why": "The Arabic fa-qultu means “I said”; “to myself” had been added without brackets, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "brought Islam upon me",
+   "earlier": "brought Islam into my heart",
+   "alternatives": [],
+   "why": "The Arabic adkhala Allahu 'alayya al-Islam says Islam was brought “upon me” and does not mention the heart, so the text now says “brought Islam upon me”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "We are [now] in a truce",
+   "earlier": "We are now in a truce",
+   "alternatives": [],
+   "why": "The Arabic wa-nahnu minhu fi mudda only implies \"now\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "[even] the king of the Banu al-Asfar",
+   "earlier": "even the king of the Banu al-Asfar",
+   "alternatives": [],
+   "why": "The Arabic only implies \"even\" through its emphasis, so it is now in square brackets to mark it as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "They came to him while he was in Aelia",
+   "earlier": "",
+   "alternatives": [
+    "They came to him while they were in Aelia"
+   ],
+   "why": "It was proposed to say “they” for wa-hum bi-Iliya'. “He” was kept because it gives the same place (Heraclius was there with his court), while “they” would sound like the caravan.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "The first thing he asked me was",
+   "earlier": "",
+   "alternatives": [
+    "Then the first thing he asked me was"
+   ],
+   "why": "It was proposed to add “Then” for thumma. The text was kept because thumma here only links the story, and leaving it out changes nothing said.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "I would wash his feet",
+   "earlier": "",
+   "alternatives": [
+    "I would wash his foot"
+   ],
+   "why": "It was proposed to say “foot”, since qadamihi is singular. “Feet” was kept because the singular here is general and “wash his feet” is standard English.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "…your kingdom to stand firm? Then pledge allegiance to this prophet.\"",
+   "earlier": "",
+   "alternatives": [
+    "…your kingdom to stand firm, and so to pledge allegiance to this prophet?\""
+   ],
+   "why": "It was proposed to make pledging allegiance part of the question. The text was kept because fa-tubayi'u states what would follow, and “Then pledge allegiance to this prophet” renders that fairly.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "8",
+   "verses": [
+    "8",
+    "9"
+   ],
+   "source": "",
+   "chosen": "in retreat (i'tikaf)",
+   "earlier": "in retreat (i'tikaf) in the mosque",
+   "alternatives": [],
+   "why": "The Arabic wa-huwa mu'takif does not say “in the mosque”, which had been added without brackets, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "was [still] in her room",
+   "earlier": "was still in her room",
+   "alternatives": [],
+   "why": "The Arabic wa-l-shamsu fi hujratiha only implies \"still\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "",
+   "chosen": "was kept busy from it [the night prayer] and delayed it",
+   "earlier": "was kept busy and delayed it [the night prayer]",
+   "alternatives": [],
+   "why": "The Arabic shughila 'anha includes \"from it\", which had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "",
+   "chosen": "Ata spread his fingers apart a little for me",
+   "earlier": "Ata spread his fingers apart a little",
+   "alternatives": [],
+   "why": "The Arabic fa-baddada li 'Ata' includes li, \"for me\", which had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "",
+   "chosen": "Ata spread his fingers apart a little",
+   "earlier": "",
+   "alternatives": [
+    "Ata spread his fingers apart a little for me"
+   ],
+   "why": "It was proposed to add “for me” from fa-baddada li 'Ata'. The text was kept because it is already clear that Ata is showing the narrator.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "",
+   "chosen": "delay the prayer until it has risen high",
+   "earlier": "delay the prayer until it has risen",
+   "alternatives": [],
+   "why": "The Arabic hatta tartafi' means until it rises up high, not merely “has risen”. The text now says “until it has risen high”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "23",
+   "verses": [
+    "23",
+    "26"
+   ],
+   "source": "",
+   "chosen": "they would draw lots [for it].",
+   "earlier": "they would draw lots for it.",
+   "alternatives": [],
+   "why": "The Arabic la-stahamu only implies \"for it\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "",
+   "chosen": "to draw lots [for it],",
+   "earlier": "to draw lots for it,",
+   "alternatives": [],
+   "why": "The Arabic yastahimu only implies \"for it\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "to draw lots [for it],",
+   "earlier": "to draw lots for it,",
+   "alternatives": [],
+   "why": "The Arabic only implies \"for it\", so in both places those words are now in square brackets to mark them as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "they would draw lots [for it].",
+   "earlier": "they would draw lots for it.",
+   "alternatives": [],
+   "why": "The Arabic only implies \"for it\", so in both places those words are now in square brackets to mark them as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "",
+   "chosen": "leave [parts of] Medina empty",
+   "earlier": "leave parts of Medina empty",
+   "alternatives": [],
+   "why": "The Arabic an yu'ru al-Madina has no words for “parts of”, so they are now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "Shall I tell you how the Messenger",
+   "earlier": "Shall I show you how the Messenger",
+   "alternatives": [],
+   "why": "The Arabic ala unabbi'ukum means “shall I tell or inform you”, not “show you”, so the text now says “Shall I tell you”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "he would sit [briefly] in the third",
+   "earlier": "",
+   "alternatives": [
+    "he would sit in the third"
+   ],
+   "why": "It was proposed to remove “[briefly]”, because the Arabic kana yaq'udu fi al-thalitha wa-l-rabi'a has no such word. It was kept because the square brackets mark it as added, and it does not misstate the act: the report itself describes short pauses in this prayer, and the sitting meant is the brief one.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/check-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "",
+   "chosen": "used to pray in the prayer",
+   "earlier": "",
+   "alternatives": [
+    "used to supplicate in the prayer"
+   ],
+   "why": "It was proposed to say \"supplicate\" for yad'u, to keep it distinct from the ritual prayer. The text was kept: \"pray\" is a standard English word for this calling on God.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
   },
   {
    "book": "bukhari",
@@ -56,6 +838,38 @@
   {
    "book": "bukhari",
    "chapter": 1,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "",
+   "chosen": "came to me [the next] morning",
+   "earlier": "came to me the next morning",
+   "alternatives": [],
+   "why": "The Arabic ghada only implies \"the next\", so those words are now in square brackets to mark them as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "",
+   "chosen": "Allah guided us [to it]",
+   "earlier": "Allah guided us to it",
+   "alternatives": [],
+   "why": "The Arabic fa-hadana Allah only implies \"to it\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
    "verse": "32",
    "verses": [
     "32"
@@ -65,6 +879,153 @@
    "earlier": "the Sudanese",
    "alternatives": [],
    "why": "The Arabic al-Sudan here means black people (the Abyssinians, Banu Arfida, of Bukhari, book 1, no. 15), not the modern nationality. The text now says “the black men”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "",
+   "chosen": "turned his face [away]",
+   "earlier": "turned his face away",
+   "alternatives": [],
+   "why": "The Arabic wa-hawwala wajhahu says \"and turned his face\"; \"away\" is not in it, so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "",
+   "chosen": "was covered with his garment",
+   "earlier": "was lying covered with his garment",
+   "alternatives": [],
+   "why": "The Arabic mutaghashshin bi-thawbihi means covered or wrapped in his garment and does not say he was lying down, so “lying” was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38",
+    "39"
+   ],
+   "source": "",
+   "chosen": "came asking her [for something]",
+   "earlier": "came to ask her for something",
+   "alternatives": [],
+   "why": "The Arabic ja'at tas'aluha means she came asking her and does not say “for something”. Those words are now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "",
+   "chosen": "do this when he was in a hurry [on a journey]",
+   "earlier": "do this when he was in a hurry on a journey",
+   "alternatives": [],
+   "why": "The Arabic idha a'jalahu al-sayr in Salim's words has no words for “on a journey”, so they are now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "",
+   "chosen": "pray when he was in a hurry [on a journey]",
+   "earlier": "pray when he was in a hurry on a journey",
+   "alternatives": [],
+   "why": "The Arabic idha a'jalahu al-sayr in Ibn Umar's words has no words for “on a journey”, so they are now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "",
+   "chosen": "in a hurry [on a journey], delay the sunset prayer and",
+   "earlier": "in a hurry on a journey, delay the sunset prayer and",
+   "alternatives": [],
+   "why": "The Arabic idha a'jalahu al-sayr in Abdullah's words has no words for “on a journey”, so they are now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "",
+   "chosen": "Ibn Umar [once] delayed",
+   "earlier": "Ibn Umar once delayed",
+   "alternatives": [],
+   "why": "The Arabic has no word for \"once\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "حتى يقيم العشاء",
+   "chosen": "before the call to stand for the night prayer was given",
+   "earlier": "",
+   "alternatives": [
+    "before he had the call to stand for the night prayer given"
+   ],
+   "why": "It was proposed to say that the Prophet had the call given (hatta yuqima al-'isha'). The passive wording was kept because it does not misstate the event; it only leaves the one who had it given unstated.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "42",
+   "verses": [
+    "42"
+   ],
+   "source": "",
+   "chosen": "walled [with stone] like",
+   "earlier": "walled with stone like",
+   "alternatives": [],
+   "why": "The Arabic says it was cased like the casing of a well and only implies \"with stone\", so those words are marked as added in square brackets.",
    "kind": "correction",
    "stage": "review",
    "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
@@ -88,6 +1049,38 @@
   {
    "book": "bukhari",
    "chapter": 1,
+   "verse": "44",
+   "verses": [
+    "44"
+   ],
+   "source": "",
+   "chosen": "two came to me",
+   "earlier": "two men came to me",
+   "alternatives": [],
+   "why": "The Arabic ithnayn atayani says “two came to me” and has no word for “men”, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "45",
+   "verses": [
+    "45"
+   ],
+   "source": "",
+   "chosen": "I did not go in to the Prophet",
+   "earlier": "I did not go in to see the Prophet",
+   "alternatives": [],
+   "why": "The Arabic la adkhulu 'ala al-nabi says \"I would not go in to the Prophet\" and has no words for \"to see\", so they were removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
    "verse": "47",
    "verses": [
     "47"
@@ -100,6 +1093,416 @@
    "kind": "correction",
    "stage": "review",
    "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "47",
+   "verses": [
+    "47"
+   ],
+   "source": "أُحِبُّ أَنْ أُصَلِّيَ فِيهِ",
+   "chosen": "the place where I would like to pray",
+   "earlier": "the place where I would like [him] to pray",
+   "alternatives": [],
+   "why": "The Arabic uhibbu an usalliya fihi means “I would like to pray in it”. The added “[him]” changed who prays, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "47",
+   "verses": [
+    "47"
+   ],
+   "source": "فإن الله قد حرم على النار",
+   "chosen": "said: \"For Allah has forbidden the Fire",
+   "earlier": "said: \"Allah has forbidden the Fire",
+   "alternatives": [],
+   "why": "The Arabic fa-inna Allah qad harrama 'ala al-nar begins with fa-inna (“for”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "47",
+   "verses": [
+    "47"
+   ],
+   "source": "",
+   "chosen": "came to me [the next] morning",
+   "earlier": "came to me the next morning",
+   "alternatives": [],
+   "why": "The Arabic fa-ghada 'alayya means \"came to me in the morning\" and only implies \"the next\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "47",
+   "verses": [
+    "47"
+   ],
+   "source": "",
+   "chosen": "asked permission [to enter] and I gave it",
+   "earlier": "asked permission to enter and I gave it",
+   "alternatives": [],
+   "why": "The Arabic only implies \"to enter\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "49",
+   "verses": [
+    "49"
+   ],
+   "source": "",
+   "chosen": "May my father [be your ransom]",
+   "earlier": "May my father be your ransom",
+   "alternatives": [],
+   "why": "The Arabic bi-abi anta says \"with my father, you\"; the idiom only implies \"be your ransom\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "49",
+   "verses": [
+    "49"
+   ],
+   "source": "",
+   "chosen": "spoke to no one until he came in to Aisha",
+   "earlier": "",
+   "alternatives": [
+    "spoke to no one until he dismounted [again] and came in to Aisha"
+   ],
+   "why": "It was proposed to add \"dismounted [again]\" for a second nazala. The text was kept: that word looks like a slip in the source, and he was already on foot in the mosque.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "49",
+   "verses": [
+    "49"
+   ],
+   "source": "",
+   "chosen": "a striped Yemeni cloak",
+   "earlier": "",
+   "alternatives": [
+    "a striped [Yemeni] cloak"
+   ],
+   "why": "It was proposed to mark \"Yemeni\" as added. The text was kept because the Arabic hibara itself means a striped Yemeni cloth.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "bukhari",
+   "chapter": 1,
+   "verse": "50",
+   "verses": [
+    "50"
+   ],
+   "source": "فَوَعَظَهُنَّ",
+   "chosen": "So he exhorted them",
+   "earlier": "So he taught them",
+   "alternatives": [],
+   "why": "The Arabic fa-wa'azahunna means he admonished or exhorted them, not that he taught them. The text now says “So he exhorted them”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "فإنما هلك من كان قبلكم",
+   "chosen": "For those before you were destroyed only",
+   "earlier": "Those before you were destroyed only",
+   "alternatives": [],
+   "why": "The Arabic fa-innama halaka man kana qablakum uses fa-innama (“for ... only”) to give the reason for “leave me be”. “For” had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "عَلَى مِثْلِ الْبَيْضَاءِ",
+   "chosen": "I have left you on something like the white [path]",
+   "earlier": "I have left you on something like a clear white path",
+   "alternatives": [],
+   "why": "The Arabic 'ala mithli al-bayda' says “the white one”; “clear” and “path” are not in it. The text now says “the white [path]”, with the supplied noun in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "5",
+   "verses": [
+    "5"
+   ],
+   "source": "عَلَى مِثْلِ الْبَيْضَاءِ",
+   "chosen": "He left us, by Allah, on something like the white [path]",
+   "earlier": "He left us, by Allah, on something like a clear white path",
+   "alternatives": [],
+   "why": "The Arabic 'ala mithli al-bayda' says “the white one”; “clear” and “path” are not in it. The text now says “the white [path]”, with the supplied noun in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "يَغْرِسُ",
+   "chosen": "to plant plantings in this religion",
+   "earlier": "to plant new plants in this religion",
+   "alternatives": [],
+   "why": "The Arabic yaghrisu ... gharsan speaks of planting plantings and has no word for “new”, so the text now says “to plant plantings”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "",
+   "chosen": "do not follow [other] paths",
+   "earlier": "do not follow other paths",
+   "alternatives": [],
+   "why": "The Arabic wa-la tattabi'u al-subula says \"do not follow the paths\"; \"other\" is not in it, so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "",
+   "chosen": "for they will scatter you away",
+   "earlier": "",
+   "alternatives": [
+    "lest they scatter you away"
+   ],
+   "why": "It was proposed to say \"lest they scatter you\" for fa-tafarraqa bikum. The text was kept: \"for they will scatter you\" keeps the same sense, that following them scatters you.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "اسْقِ يَا زُبَيْرُ",
+   "chosen": "\"Water [your land], Zubayr,",
+   "earlier": "\"Water your land, Zubayr,",
+   "alternatives": [],
+   "why": "The Arabic isqi ya Zubayr does not say “your land”, so those words are now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "15",
+   "verses": [
+    "15"
+   ],
+   "source": "يَا زُبَيْرُ اسْقِ",
+   "chosen": "\"Zubayr, water [your land],",
+   "earlier": "\"Zubayr, water your land,",
+   "alternatives": [],
+   "why": "The Arabic ya Zubayr isqi does not say “your land”, so those words are now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "لاَ أُسَاكِنْكَ بِأَرْضٍ",
+   "chosen": "I will not live with you in a land where",
+   "earlier": "I will not live in a land where",
+   "alternatives": [],
+   "why": "The Arabic la usakinuka bi-ardin means “I will not live with you in a land”. The words “with you” had been left out and were restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "لَئِنْ أَخْرَجَنِي اللَّهُ",
+   "chosen": "If Allah brings me out [of here],",
+   "earlier": "If Allah brings me out of here,",
+   "alternatives": [],
+   "why": "The Arabic la'in akhrajani Allah does not say “of here”, so those words are now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "",
+   "chosen": "\"Tell us [something] from",
+   "earlier": "\"Tell us something from",
+   "alternatives": [],
+   "why": "The Arabic has no word for \"something\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "إنما كنا نحفظ الحديث والحديث يحفظ",
+   "chosen": "We used to memorize hadith only when",
+   "earlier": "We used to memorize hadith, when",
+   "alternatives": [],
+   "why": "The Arabic innama kunna nahfazu al-hadith uses innama (“only”) to limit this to the time when hadith was memorized from the Prophet. “Only” had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "both the wild [camel] and the tame one",
+   "earlier": "both the wild camel and the tame one",
+   "alternatives": [],
+   "why": "The Arabic al-sa'b wa-l-dhalul means \"the unruly and the docile\" and has no word for \"camel\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "",
+   "chosen": "your partner [in that].",
+   "earlier": "your partner in that.",
+   "alternatives": [],
+   "why": "The Arabic thumma ana sharikukum says \"I am your partner\" and only implies \"in that\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "35",
+   "verses": [
+    "35"
+   ],
+   "source": "فَمَنْ قَالَ عَلَىَّ",
+   "chosen": "So whoever speaks about me, let him",
+   "earlier": "Whoever speaks about me, let him",
+   "alternatives": [],
+   "why": "The Arabic fa-man qala 'alayya begins with fa (“so”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "أَمَا إِنِّي لَمْ أُفَارِقْهُ",
+   "chosen": "He said: \"I have not left his side",
+   "earlier": "",
+   "alternatives": [
+    "He said: \"As for me, I have not left his side"
+   ],
+   "why": "It was proposed to add “As for me” for ama. The text was kept because ama only draws attention, and leaving it out does not change the meaning.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "أَمَا إِنِّي لَمْ أُفَارِقْهُ",
+   "chosen": "He said: \"I have not left his side",
+   "earlier": "",
+   "alternatives": [
+    "He said: \"Indeed, I have not left his side"
+   ],
+   "why": "It was proposed to add “Indeed” for ama inni. The text was kept because the statement says the same thing without it.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
   },
   {
    "book": "ibnmajah",
@@ -115,6 +1518,674 @@
    "why": "The Arabic wa-huwa yura annahu kadhib means that he thinks or suspects it is a lie. “Is aware” turned suspicion into knowledge and narrowed the warning, so the text now says “while he thinks that it is a lie”.",
    "kind": "correction",
    "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "42",
+   "verses": [
+    "42"
+   ],
+   "source": "",
+   "chosen": "the caliphs who are upright and rightly guided",
+   "earlier": "the caliphs who are rightly guided",
+   "alternatives": [],
+   "why": "The Arabic al-khulafa' al-rashidin al-mahdiyyin describes the caliphs with two words, rashidin (upright) and mahdiyyin (rightly guided). Only one had been translated, so the text now says “the caliphs who are upright and rightly guided”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "42",
+   "verses": [
+    "42"
+   ],
+   "source": "مَوْعِظَةً بَلِيغَةً",
+   "chosen": "gave us an eloquent exhortation",
+   "earlier": "gave us a moving exhortation",
+   "alternatives": [],
+   "why": "The Arabic maw'izatan balighatan means an eloquent, far-reaching exhortation, not a “moving” one; its moving effect comes in the next clause.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "42",
+   "verses": [
+    "42"
+   ],
+   "source": "",
+   "chosen": "After me you will see",
+   "earlier": "",
+   "alternatives": [
+    "And after me you will see"
+   ],
+   "why": "It was proposed to add \"And\" for the wa that opens the sentence. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "تَرَكْتُكُمْ عَلَى الْبَيْضَاءِ",
+   "chosen": "I have left you on the white [way]",
+   "earlier": "I have left you on a clear white path",
+   "alternatives": [],
+   "why": "The Arabic taraktukum 'ala al-bayda' means “on the white one”; “clear” and “path” are not in it and were unbracketed. The text now says “the white [way]”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ",
+   "chosen": "the caliphs who are upright and rightly guided",
+   "earlier": "the caliphs who are rightly guided",
+   "alternatives": [],
+   "why": "The Arabic al-khulafa' al-rashidin al-mahdiyyin describes the caliphs with two words, and one had been left out. The text now says “upright and rightly guided”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "فَإِنَّمَا الْمُؤْمِنُ كَالْجَمَلِ",
+   "chosen": "For the believer is only like a camel",
+   "earlier": "The believer is like a camel",
+   "alternatives": [],
+   "why": "The Arabic fa-innama al-mu'min kal-jamal includes fa-innama (“for ... only”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "44",
+   "verses": [
+    "44"
+   ],
+   "source": "مَوْعِظَةً بَلِيغَةً",
+   "chosen": "gave us an eloquent exhortation",
+   "earlier": "gave us a moving exhortation",
+   "alternatives": [],
+   "why": "The Arabic maw'izatan balighatan means an eloquent, far-reaching exhortation, not a “moving” one, so the text now says “eloquent”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "45",
+   "verses": [
+    "45"
+   ],
+   "source": "",
+   "chosen": "it falls on me and is my responsibility",
+   "earlier": "",
+   "alternatives": [
+    "it is on me and [comes] to me"
+   ],
+   "why": "It was proposed to follow fa-'alayya wa-ilayya more literally, \"it is on me and [comes] to me\". The text was kept: it gives the debt falling on the speaker and the sense that the dependents' care comes to him, interpretive but not wrong.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "فَوْقَ ثَلاَثٍ",
+   "chosen": "for more than three [days]",
+   "earlier": "for more than three days",
+   "alternatives": [],
+   "why": "The Arabic fawqa thalathin has no word for “days”, so it is now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "فَإِنَّ الْكَذِبَ يَهْدِي",
+   "chosen": "For lying leads to wickedness",
+   "earlier": "Lying leads to wickedness",
+   "alternatives": [],
+   "why": "The Arabic fa-inna al-kadhib yahdi begins with fa-inna (“for”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "Do not let the time grow long for you",
+   "earlier": "Do not let the time seem long to you",
+   "alternatives": [],
+   "why": "The Arabic la yatulanna 'alaykum al-amad means \"let not the time grow long for you\"; \"seem\" is not in it, so the text now says \"grow long\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "promise his child [something] and then",
+   "earlier": "promise his child something and then",
+   "alternatives": [],
+   "why": "The Arabic names nothing that is promised, so \"something\" is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "أَلاَ وَإِيَّاكُمْ",
+   "chosen": "Beware of newly invented matters, for",
+   "earlier": "",
+   "alternatives": [
+    "Lo, beware of newly invented matters, for"
+   ],
+   "why": "It was proposed to add “Lo” for the attention word ala. The text was kept because leaving it out does not change the meaning, adding it at only one of its seven places would be inconsistent, and “Lo” is archaic.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "كَذَّابًا",
+   "chosen": "as a liar.\"",
+   "earlier": "",
+   "alternatives": [
+    "as a great liar.\""
+   ],
+   "why": "It was proposed to say “a great liar” for kadhdhab. “A liar” was kept because it is the usual rendering here, and “goes on lying until” already carries the intensity.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "The best speech is",
+   "earlier": "",
+   "alternatives": [
+    "So the best speech is"
+   ],
+   "why": "It was proposed to add \"So\" for the Arabic fa. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "Beware of newly invented matters",
+   "earlier": "",
+   "alternatives": [
+    "Lo, beware of newly invented matters"
+   ],
+   "why": "It was proposed to add \"Lo\" for the attention word ala. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "What is coming is near",
+   "earlier": "",
+   "alternatives": [
+    "Lo, what is coming is near"
+   ],
+   "why": "It was proposed to add \"Lo\" for the Arabic ala. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "The wretched one is",
+   "earlier": "",
+   "alternatives": [
+    "Lo, the wretched one is"
+   ],
+   "why": "It was proposed to add \"Lo\" for the Arabic ala. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "Fighting a believer is",
+   "earlier": "",
+   "alternatives": [
+    "Lo, fighting a believer is"
+   ],
+   "why": "It was proposed to add \"Lo\" for the Arabic ala. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "Beware of lying",
+   "earlier": "",
+   "alternatives": [
+    "Lo, beware of lying"
+   ],
+   "why": "It was proposed to add \"Lo\" for the Arabic ala. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "A servant goes on lying",
+   "earlier": "",
+   "alternatives": [
+    "Lo, a servant goes on lying"
+   ],
+   "why": "It was proposed to add \"Lo\" for the Arabic ala wa-inna. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "ibnmajah",
+   "chapter": 1,
+   "verse": "50",
+   "verses": [
+    "50"
+   ],
+   "source": "",
+   "chosen": "the deeds of a man of innovation",
+   "earlier": "",
+   "alternatives": [
+    "the deed[s] of a man of innovation"
+   ],
+   "why": "It was proposed to mark that 'amal is singular by writing \"deed[s]\". The text was kept: 'amal works as a collective noun for a person's work or deeds.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "was [still] in her room",
+   "earlier": "was still in her room",
+   "alternatives": [],
+   "why": "The Arabic only implies \"still\", so it is now in square brackets to mark it as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "before it had climbed [out of it]",
+   "earlier": "before it had climbed out of it",
+   "alternatives": [],
+   "why": "The Arabic qabla an tazhara means \"before it rose\" or \"appeared\"; \"out of it\" is not in it, so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "",
+   "chosen": "the women would leave wrapped",
+   "earlier": "the women would go home wrapped",
+   "alternatives": [],
+   "why": "The Arabic fa-yansarifu al-nisa' means \"the women would depart\" and has no word for \"home\", so the text now says \"leave\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "فَمَنْ حَفِظَهَا",
+   "chosen": "So whoever guards it and keeps to it",
+   "earlier": "Whoever guards it and keeps to it",
+   "alternatives": [],
+   "why": "The Arabic fa-man hafizaha begins with fa (“so”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "ظِلُّ أَحَدِكُمْ",
+   "chosen": "until a man's shadow is as long as he is",
+   "earlier": "",
+   "alternatives": [
+    "until the shadow of one of you is as long as he is"
+   ],
+   "why": "It was proposed to say “the shadow of one of you” for zill ahadikum. “A man's shadow” was kept because the phrase is general and says the same thing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "",
+   "chosen": "as long [before sunset] as it takes",
+   "earlier": "as long before sunset as it takes",
+   "alternatives": [],
+   "why": "The Arabic qadra ma yasiru al-rakibu thalathata farasikh (as long as it takes a rider to travel three farsakhs) has no word for sunset. The words “before sunset” are an explanation, so they are now in square brackets to mark them as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "",
+   "chosen": "late in the day [bi-'ashiyy: once the sun has passed its height].",
+   "earlier": "late, [after midday].",
+   "alternatives": [],
+   "why": "The Arabic bi-'ashiyy names the part of the day after the sun has passed its height; the earlier gloss \"[after midday]\" was vague, so the text now says \"late in the day\" and explains the word in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "",
+   "chosen": "came out and prayed the Friday prayer",
+   "earlier": "came out and led the Friday prayer",
+   "alternatives": [],
+   "why": "The Arabic wa-salla al-jumu'a says \"and prayed the Friday prayer\" and does not say \"led\", so the text now says \"prayed\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "",
+   "chosen": "[this is] the father of Abu Suhayl [speaking]",
+   "earlier": "this is the father of Abu Suhayl speaking",
+   "alternatives": [],
+   "why": "The Arabic says \"Malik said: the father of Abu Suhayl\"; \"this is\" and \"speaking\" are added, so they are marked with square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "",
+   "chosen": "Then we would return after",
+   "earlier": "Then we would go home after",
+   "alternatives": [],
+   "why": "The Arabic thumma narji'u means \"then we would return\" and has no word for \"home\", so the text now says \"return\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "",
+   "chosen": "take the forenoon rest",
+   "earlier": "take the midday rest",
+   "alternatives": [],
+   "why": "The Arabic al-daha' means the forenoon, which \"midday\" lost: the nap usually taken in the forenoon was taken after the Friday prayer. The text now says \"forenoon rest\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "إِنَّمَا يَقْضِي مِثْلَ الَّذِي كَانَ عَلَيْهِ",
+   "chosen": "he is only making up what was due from him",
+   "earlier": "",
+   "alternatives": [
+    "he is only making up the like of what was due from him"
+   ],
+   "why": "It was proposed to add “the like of” for mithla. The text was kept because “making up what was due from him” already says the same thing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "malik",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "",
+   "chosen": "was startled",
+   "earlier": "woke with a start",
+   "alternatives": [],
+   "why": "The Arabic fa-fazi'a means \"was alarmed\" or \"startled\" and says nothing about waking, so the text now says \"was startled\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "وَأَنَّ الأَمْرَ أُنُفٌ",
+   "chosen": "that the matter starts afresh [and is not decreed beforehand]",
+   "earlier": "that everything happens anew, without being decreed beforehand",
+   "alternatives": [],
+   "why": "The Arabic wa-anna al-amr unuf means “the matter is new, fresh”. “Everything” and an unbracketed explanation were not in it, so the text now says “the matter starts afresh”, with the explanation in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "مِثْلَ أُحُدٍ ذَهَبًا",
+   "chosen": "gold as much as [Mount] Uhud",
+   "earlier": "gold as much as Mount Uhud",
+   "alternatives": [],
+   "why": "The Arabic mithla Uhudin dhahaban names only Uhud, so “Mount” is now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "بَيْنَمَا نَحْنُ عِنْدَ رَسُولِ اللَّهِ",
+   "chosen": "while we were with the Messenger",
+   "earlier": "while we were sitting with the Messenger",
+   "alternatives": [],
+   "why": "The Arabic baynama nahnu 'inda rasuli Llah means “while we were with” him and does not say “sitting”, so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "",
+   "chosen": "He sat down by the Prophet",
+   "earlier": "He sat down facing the Prophet",
+   "alternatives": [],
+   "why": "The Arabic jalasa ila al-nabi means \"sat down by\" or \"at the Prophet\" and does not say \"facing\", so the text now reads \"by the Prophet\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "",
+   "chosen": "and confirming what he said",
+   "earlier": "and then confirming what he said",
+   "alternatives": [],
+   "why": "The Arabic yas'aluhu wa-yusaddiquhu means \"he asks him and confirms him\" and has no \"then\", so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
    "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
   },
   {
@@ -152,6 +2223,54 @@
   {
    "book": "muslim",
    "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "بَارِزًا لِلنَّاسِ",
+   "chosen": "was out among the people",
+   "earlier": "was sitting out among the people",
+   "alternatives": [],
+   "why": "The Arabic barizan lil-nas means out in view of the people and does not say “sitting”, so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "20",
+   "verses": [
+    "20"
+   ],
+   "source": "فَإِنَّكَ إِنْ لاَ تَرَاهُ فَإِنَّهُ يَرَاكَ",
+   "chosen": "for if you do not see Him",
+   "earlier": "for even if you do not see Him",
+   "alternatives": [],
+   "why": "The Arabic fa-innaka in la tarahu fa-innahu yaraka has a plain “if”; “even” had been added, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "إِذَا وَلَدَتِ الأَمَةُ بَعْلَهَا",
+   "chosen": "gives birth to her ba'l [another word for master],\"",
+   "earlier": "gives birth to her master,\"",
+   "alternatives": [],
+   "why": "The Arabic idha waladati al-amatu ba'laha uses ba'l (husband or lord), not rabb (master) as in Muslim 1:20. Saying only “her master” hid the very difference in wording that “except that” points to, so the text now says “her ba'l (another word for master)”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
    "verse": "22",
    "verses": [
     "22"
@@ -161,6 +2280,224 @@
    "earlier": "believe in predestination, all of it",
    "alternatives": [],
    "why": "The Arabic al-qadar kullih means “the decree, all of it”, and the same term is “the decree” in Muslim, book 1, no. 16. “Predestination” brought in a theological school's term, so the text now says “the decree”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "فَإِنَّكَ إِنْ لاَ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ",
+   "chosen": "for if you do not see Him",
+   "earlier": "for even if you do not see Him",
+   "alternatives": [],
+   "why": "The Arabic fa-innaka in la takun tarahu fa-innahu yaraka has a plain “if”; “even” had been added, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "22",
+   "verses": [
+    "22"
+   ],
+   "source": "وَسَأُحَدِّثُكَ",
+   "chosen": "But I will tell you about its signs",
+   "earlier": "",
+   "alternatives": [
+    "And I will tell you about its signs"
+   ],
+   "why": "It was proposed to say “And” for wa. “But” was kept because wa can carry a contrast after “knows no more than the one asking”.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "",
+   "chosen": "Five prayers in the day and night",
+   "earlier": "Five prayers in each day and night",
+   "alternatives": [],
+   "why": "The Arabic fi l-yawm wa-l-layla means \"in the day and the night\" and has no word for \"each\", so the text now says \"the day and night\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "فَكَانَ يُعْجِبُنَا أَنْ يَجِيءَ الرَّجُلُ",
+   "chosen": "so it used to please us when a sensible man from the desert people would come and ask him while we listened.",
+   "earlier": "so we were delighted when a sensible man from the desert people came and asked him while we listened.",
+   "alternatives": [],
+   "why": "The Arabic fa-kana yu'jibuna an yaji'a al-rajul describes what used to please them, not something that happened once. Told as a single event, it doubled the next sentence, where a man comes, so the text now says “it used to please us when a sensible man from the desert people would come”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "",
+   "chosen": "claimed to us that you say Allah has sent you",
+   "earlier": "claimed that you say Allah has sent you",
+   "alternatives": [],
+   "why": "The Arabic fa-za'ama lana means \"claimed to us\"; \"to us\" had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "فَمَنْ خَلَقَ الأَرْضَ",
+   "chosen": "He said: \"Who created the earth?\"",
+   "earlier": "",
+   "alternatives": [
+    "He said: \"Then who created the earth?\""
+   ],
+   "why": "It was proposed to add “Then” for fa. The text was kept because English can drop the repeated “then” in a run of questions with nothing lost.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "فَمَنْ نَصَبَ هَذِهِ الْجِبَالَ",
+   "chosen": "He said: \"Who set up these mountains",
+   "earlier": "",
+   "alternatives": [
+    "He said: \"Then who set up these mountains"
+   ],
+   "why": "It was proposed to add “Then” for fa. The text was kept because English can drop the repeated “then” in a run of questions with nothing lost.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "",
+   "chosen": "He said: \"Worship Allah and associate",
+   "earlier": "",
+   "alternatives": [
+    "He said: \"You worship Allah, associating"
+   ],
+   "why": "It was proposed to render the answer as statements (“You worship Allah”) rather than commands. The text was kept because the answer works as instruction, and the commands do not change what is said.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "",
+   "chosen": "if I pray the prescribed prayers,",
+   "earlier": "",
+   "alternatives": [
+    "if I pray the prescribed prayer,"
+   ],
+   "why": "It was proposed to say “prayer” in the singular for al-maktubata. “Prayers” was kept because the singular here means the prescribed prayer as a class.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "",
+   "chosen": "so we cannot reach you except",
+   "earlier": "and we cannot reach you except",
+   "alternatives": [],
+   "why": "The Arabic fa-la nakhlusu ilayka uses fa to mark that this follows from Mudar standing between them. The text now says “so” instead of a plain “and”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "",
+   "chosen": "those behind us",
+   "earlier": "those we left behind us",
+   "alternatives": [],
+   "why": "The Arabic man wara'ana means “those behind us” and has no word for “left”, so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "",
+   "chosen": "the hollowed-out stump and the tar-coated vessel",
+   "earlier": "the hollowed-out stump and the pitch-coated vessel",
+   "alternatives": [],
+   "why": "The Arabic al-muqayyar is the same word rendered “tar-coated vessel” elsewhere, while “pitch-coated” renders a different word, al-muzaffat. The text now says “tar-coated” to keep the two apart.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "",
+   "chosen": "counted one [on his fingers].",
+   "earlier": "counted one on his fingers.",
+   "alternatives": [],
+   "why": "The Arabic 'aqada wahidatan says \"counted one\" and only implies \"on his fingers\", so those words are marked as added in square brackets.",
    "kind": "correction",
    "stage": "review",
    "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
@@ -182,6 +2519,374 @@
    "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
   },
   {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "39",
+   "verses": [
+    "39"
+   ],
+   "source": "",
+   "chosen": "tell those behind us",
+   "earlier": "tell those we left behind us",
+   "alternatives": [],
+   "why": "The Arabic nukhbir bihi man wara'ana speaks of “those behind us” and has no word for “left”, so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "39",
+   "verses": [
+    "39"
+   ],
+   "source": "",
+   "chosen": "tell it to [those] behind you",
+   "earlier": "tell it to those behind you",
+   "alternatives": [],
+   "why": "The Arabic has no word for \"those\" here, so it is marked as added in square brackets, which also keeps it distinct from the other reported wording that does say \"whoever\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "39",
+   "verses": [
+    "39"
+   ],
+   "source": "",
+   "chosen": "He commanded them four things and forbade",
+   "earlier": "",
+   "alternatives": [
+    "He [Ibn Abbas] said: He commanded them four things and forbade"
+   ],
+   "why": "It was proposed to add “He [Ibn Abbas] said” for qala. The text was kept because this translation shortens such narrator links, and nothing said is changed.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "",
+   "chosen": "Keep to [the skins] that are tied at the mouth",
+   "earlier": "Keep to the skins that are tied at the mouth",
+   "alternatives": [],
+   "why": "The Arabic wa-'alaykum bil-muka refers to the vessel tied at the mouth; “skins” is the translator's word, so it is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "",
+   "chosen": "the palm trunk with its middle hollowed out",
+   "earlier": "",
+   "alternatives": [
+    "the [palm] trunk with its middle hollowed out"
+   ],
+   "why": "It was proposed to mark \"palm\" as added. The text was kept because al-jidh' means the trunk of a palm.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "43",
+   "verses": [
+    "43"
+   ],
+   "source": "",
+   "chosen": "that are tied at the mouth",
+   "earlier": "",
+   "alternatives": [
+    "that are tied [at the mouth]"
+   ],
+   "why": "It was proposed to mark \"at the mouth\" as added. The text was kept because al-muka means skins tied at the mouth with a string.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "take it from them, but guard",
+   "earlier": "",
+   "alternatives": [
+    "take it from them, and guard"
+   ],
+   "why": "It was proposed to say “and” for wa. “But” was kept because it marks the contrast in context: take from them, yet avoid their best property.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "47",
+   "verses": [
+    "47"
+   ],
+   "source": "",
+   "chosen": "withheld from me [even] a camel's",
+   "earlier": "withheld from me even a camel's",
+   "alternatives": [],
+   "why": "The Arabic law mana'uni 'iqalan (\"withheld a hobbling-cord\") only implies \"even\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "muslim",
+   "chapter": 1,
+   "verse": "60",
+   "verses": [
+    "60"
+   ],
+   "source": "بَعْضِ حَمَائِلِهِمْ",
+   "chosen": "some of their pack camels",
+   "earlier": "some of their riding camels",
+   "alternatives": [],
+   "why": "The Arabic hama'ilihim means their load-carrying camels, not riding camels. The text now says “pack camels”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "",
+   "chosen": "and then Mu'adh ibn Jabal followed him",
+   "earlier": "and then sent Mu'adh ibn Jabal after him",
+   "alternatives": [],
+   "why": "The vowelled Arabic on disk, thumma ardafahu Mu'adhu, makes Mu'adh the subject (\"then Mu'adh followed him\"); the earlier English read it the other way, with the Prophet sending him. This reading is uncertain: the ruling noted that common published translations take it as the earlier English did.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "عِنْدَ كُلِّ صَلاَةٍ",
+   "chosen": "the tooth-stick at every prayer",
+   "earlier": "the tooth-stick before every prayer",
+   "alternatives": [],
+   "why": "The Arabic 'inda kulli salatin means “at every prayer”; “before” narrowed the sense, so the text now says “at”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "ordered them [to use] the tooth-stick",
+   "earlier": "ordered them to use the tooth-stick",
+   "alternatives": [],
+   "why": "The Arabic says \"ordered them with the tooth-stick\" and only implies \"to use\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "",
+   "chosen": "but he called me",
+   "earlier": "",
+   "alternatives": [
+    "and he called me"
+   ],
+   "why": "It was proposed to say “and he called me” for fa-da'ani. “But” was kept because it marks the contrast between moving away and being called.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "عَلَى لَبِنَتَيْنِ",
+   "chosen": "on two bricks",
+   "earlier": "squatting on two bricks",
+   "alternatives": [],
+   "why": "The Arabic ala labinatayn means “on two bricks” and has no word for “squatting”, so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "مَا أَصَابَ صَاحِبُ بَنِي إِسْرَائِيلَ",
+   "chosen": "what befell the companion of the Children of Israel",
+   "earlier": "what befell a man of the Children of Israel",
+   "alternatives": [],
+   "why": "The Arabic ma asaba sahibu bani Isra'il points to a particular man, the companion of the Children of Israel, later called “their companion”. The text now says “the companion” instead of “a man”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "30",
+   "verses": [
+    "30"
+   ],
+   "source": "",
+   "chosen": "Their companion forbade them [from doing so]",
+   "earlier": "Their companion forbade them from doing so",
+   "alternatives": [],
+   "why": "The Arabic fa-nahahum sahibuhum says \"their companion forbade them\"; \"from doing so\" is not in it, so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "",
+   "chosen": "for anything great",
+   "earlier": "for something hard to avoid",
+   "alternatives": [],
+   "why": "The Arabic wa-ma yu'adhdhabani fi kabir is the same as in Abu Dawud 1:20, and fi kabir means “in a great or major matter”. The text now says “for anything great” instead of “for something hard to avoid”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "لَعَلَّهُ يُخَفَّفُ عَنْهُمَا",
+   "chosen": "Perhaps [the punishment] will be lightened for them",
+   "earlier": "Perhaps their punishment will be lightened",
+   "alternatives": [],
+   "why": "The Arabic la'allahu yukhaffafu 'anhuma has no word for “punishment”, so “[the punishment]” is now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "",
+   "chosen": "one on this [grave] and one on that",
+   "earlier": "one on this grave and one on that",
+   "alternatives": [],
+   "why": "The Arabic 'ala hadha wahidan says \"one on this\" and only implies \"grave\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "أَمَّا هَذَا فَكَانَ",
+   "chosen": "This one did not keep himself",
+   "earlier": "",
+   "alternatives": [
+    "As for this one, he did not keep himself"
+   ],
+   "why": "It was proposed to add “As for” for amma. The text was kept because “This one ... and this one” already carries the contrast.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "وَأَمَّا هَذَا فَإِنَّهُ كَانَ",
+   "chosen": "and this one went about",
+   "earlier": "",
+   "alternatives": [
+    "and as for this one, he went about"
+   ],
+   "why": "It was proposed to add “as for” for amma. The text was kept because “This one ... and this one” already carries the contrast, and the emphatic inna adds nothing the English lacks.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "",
+   "chosen": "spreading slander",
+   "earlier": "",
+   "alternatives": [
+    "spreading tales"
+   ],
+   "why": "It was proposed to say “spreading tales” for yamshi bil-namima. “Spreading slander” was kept because standard dictionaries give both slander and tale-bearing for namima.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
    "book": "nasai",
    "chapter": 1,
    "verse": "33",
@@ -196,6 +2901,302 @@
    "kind": "correction",
    "stage": "ruling",
    "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "34",
+   "verses": [
+    "34"
+   ],
+   "source": "فِي جُحْرٍ",
+   "chosen": "urinate into a hole",
+   "earlier": "urinate into a hole in the ground",
+   "alternatives": [],
+   "why": "The Arabic fi juhrin means into a hole or burrow and does not say “in the ground”, so those words were removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "40",
+   "verses": [
+    "40"
+   ],
+   "source": "إِنَّمَا أَنَا لَكُمْ مِثْلُ الْوَالِدِ",
+   "chosen": "I am to you only like a father",
+   "earlier": "I am to you like a father",
+   "alternatives": [],
+   "why": "The Arabic innama ana lakum mithlu al-walid includes innama (“only”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "40",
+   "verses": [
+    "40"
+   ],
+   "source": "",
+   "chosen": "command [the use of] three stones",
+   "earlier": "command the use of three stones",
+   "alternatives": [],
+   "why": "The Arabic ya'muru bi-thalathati ahjar says \"commanded three stones\" and has no words for \"the use of\", so they are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "لَيُعَلِّمُكُمْ حَتَّى الْخِرَاءَةَ",
+   "chosen": "teaches you even how",
+   "earlier": "teaches you everything, even how",
+   "alternatives": [],
+   "why": "The Arabic la-yu'allimukum hatta al-khira'ata has no word for “everything”, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "فَإِنِّي أَسْتَحْيِيهِمْ مِنْهُ",
+   "chosen": "for I feel shy before them about it",
+   "earlier": "for I am too shy to tell them myself",
+   "alternatives": [],
+   "why": "The Arabic fa-inni astahyihim minhu means she feels shy before them about it. “To tell them myself” was an added interpretation, so the text now says “I feel shy before them about it”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "47",
+   "verses": [
+    "47"
+   ],
+   "source": "فِي إِنَائِهِ",
+   "chosen": "breathe into the vessel",
+   "earlier": "",
+   "alternatives": [
+    "breathe into his vessel"
+   ],
+   "why": "It was proposed to say “his vessel” for ina'ihi. The text was kept because English normally uses “the” here and nothing is lost.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "nasai",
+   "chapter": 1,
+   "verse": "49",
+   "verses": [
+    "49"
+   ],
+   "source": "يُعَلِّمُكُمُ الْخِرَاءَةَ",
+   "chosen": "teaches you how to relieve yourselves",
+   "earlier": "teaches you even how to relieve yourselves",
+   "alternatives": [],
+   "why": "The Arabic yu'allimukum al-khira'ata has no hatta (“even”) here, so “even” was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "1",
+   "verses": [
+    "1"
+   ],
+   "source": "أَصَحُّ الْكُتُبِ الْمُصَنَّفَةِ",
+   "chosen": "the soundest of the compiled books",
+   "earlier": "the soundest books ever compiled",
+   "alternatives": [],
+   "why": "The Arabic asahhu al-kutubi al-musannafa means “the soundest of the compiled books” and has no word for “ever”, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "",
+   "chosen": "He sat down by the Prophet",
+   "earlier": "He sat down facing the Prophet",
+   "alternatives": [],
+   "why": "The Arabic jalasa ila al-nabi means \"sat down by\" or \"at the Prophet\" and does not say \"facing\", so the text now reads \"by the Prophet\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "2",
+   "verses": [
+    "2"
+   ],
+   "source": "فَإِنَّهُ يَرَاك",
+   "chosen": "He sees you.",
+   "earlier": "",
+   "alternatives": [
+    "truly He sees you."
+   ],
+   "why": "It was proposed to add “truly” for the emphatic fa-inna. The text was kept because leaving it out does not change the meaning.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "built on five [things]",
+   "earlier": "built on five things",
+   "alternatives": [],
+   "why": "The Arabic buniya al-islam 'ala khams says \"on five\" with no word for \"things\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "فَوَاَللَّهِ",
+   "chosen": "So by Allah, other than whom",
+   "earlier": "By Allah, other than whom",
+   "alternatives": [],
+   "why": "The Arabic fa-wa-Llahi begins with fa (“so”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "إنَّ أَحَدَكُمْ لَيَعْمَلُ",
+   "chosen": "one of you does the deeds of the people of Paradise",
+   "earlier": "one of you may do the deeds of the people of Paradise",
+   "alternatives": [],
+   "why": "The Arabic inna ahadakum la-ya'malu is an emphatic statement that one of you does these deeds, not that he “may”. The text now says “does”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "وَإِنَّ أَحَدَكُمْ لَيَعْمَلُ",
+   "chosen": "one of you does the deeds of the…",
+   "earlier": "one of you may do the deeds of the…",
+   "alternatives": [],
+   "why": "The Arabic wa-inna ahadakum la-ya'malu is an emphatic statement that one of you does these deeds, not that he “may”. The text now says “does”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "4",
+   "verses": [
+    "4"
+   ],
+   "source": "",
+   "chosen": "and he is commanded with four words",
+   "earlier": "",
+   "alternatives": [
+    "and he [the angel] is commanded with four words"
+   ],
+   "why": "It was proposed to add “[the angel]” after “he”, to make clear who is commanded. The text was kept because the angel remains the subject of the sentence.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "grazes [his flock] around",
+   "earlier": "grazes his flock around",
+   "alternatives": [],
+   "why": "The Arabic ka-l-ra'i yar'a says \"grazes\" and only implies \"his flock\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "فَإِنَّمَا أَهْلَكَ",
+   "chosen": "For what destroyed those before you",
+   "earlier": "What destroyed those before you",
+   "alternatives": [],
+   "why": "The Arabic fa-innama ahlaka begins with fa (“for”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "10",
+   "verses": [
+    "10"
+   ],
+   "source": "فَقَالَ تَعَالَى",
+   "chosen": "for the Exalted said",
+   "earlier": "",
+   "alternatives": [
+    "and the Exalted said"
+   ],
+   "why": "It was proposed to say “and” rather than “for” with fa-qala. “For” was kept because it fairly renders an explanatory fa introducing what was commanded, and “and” is no more accurate.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
   },
   {
    "book": "nawawi",
@@ -234,6 +3235,332 @@
   {
    "book": "nawawi",
    "chapter": 1,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "كُنْت خَلْفَ رَسُولِ اللَّهِ",
+   "chosen": "One day I was behind",
+   "earlier": "One day I was riding behind",
+   "alternatives": [],
+   "why": "The Arabic kunt khalfa rasuli Llah means “I was behind the Messenger of Allah”. It does not say “riding”, which brought in a detail from other versions or commentary, so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "",
+   "chosen": "if the [whole] community gathered",
+   "earlier": "if the whole community gathered",
+   "alternatives": [],
+   "why": "The Arabic law ijtama'at al-umma says \"the community\" and only implies \"whole\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "",
+   "chosen": "Keep Allah in mind and He will keep you",
+   "earlier": "",
+   "alternatives": [
+    "Guard [the commands of] Allah and He will guard you"
+   ],
+   "why": "It was proposed to say “Guard [the commands of] Allah and He will guard you”. “Keep Allah in mind and He will keep you” was kept as an accepted rendering that keeps the wordplay, and the proposal changed only one of three places.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "",
+   "chosen": "that I will not ask anyone",
+   "earlier": "that I will not need to ask anyone",
+   "alternatives": [],
+   "why": "The Arabic la as'alu 'anhu ahadan ghayrak means “I will not ask”; “need to” had been added, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "",
+   "chosen": "between the heavens and the earth",
+   "earlier": "",
+   "alternatives": [
+    "between the heaven and the earth"
+   ],
+   "why": "It was proposed to say “the heaven”, since al-sama' is singular. “The heavens” was kept because it is the normal English for this general term, and “the heaven” reads as an error.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "were [all] as devout",
+   "earlier": "were all as devout",
+   "alternatives": [],
+   "why": "The Arabic only implies \"all\", so it is now in square brackets to mark it as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "were [all] as wicked",
+   "earlier": "were all as wicked",
+   "alternatives": [],
+   "why": "The Arabic only implies \"all\", so it is now in square brackets to mark it as added.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "stood on one plain",
+   "earlier": "stood together on one plain",
+   "alternatives": [],
+   "why": "The Arabic qamu fi sa'id wahid says \"stood on one plain\" and has no word for \"together\", so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "and then repay you in full for them",
+   "earlier": "and then repay you in full",
+   "alternatives": [],
+   "why": "The Arabic thumma uwaffikum iyyaha includes \"them\" (the deeds), which had been left out and is now restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "",
+   "chosen": "the intimacy of each of you [with his wife]",
+   "earlier": "the intimacy of each of you with his wife",
+   "alternatives": [],
+   "why": "The Arabic wa-fi bud'i ahadikum sadaqa does not say “with his wife”, so those words are now in brackets as an explanation.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "",
+   "chosen": "would he bear a sin for it?",
+   "earlier": "would he not bear a sin for it?",
+   "alternatives": [],
+   "why": "The Arabic a-kana 'alayhi wizrun is a plain question with no “not” in it, so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "",
+   "chosen": "have taken [all] the rewards",
+   "earlier": "have taken all the rewards",
+   "alternatives": [],
+   "why": "The Arabic bi-l-ujur only implies \"all\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "28",
+   "verses": [
+    "28"
+   ],
+   "source": "",
+   "chosen": "For whoever of you lives on will see",
+   "earlier": "Whoever of you lives on will see",
+   "alternatives": [],
+   "why": "The Arabic fa-innahu man ya'ish minkum fa-sa-yara begins with fa-inna (“for”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "",
+   "chosen": "on their noses) other than",
+   "earlier": "on their noses) into the Fire other than",
+   "alternatives": [],
+   "why": "The Arabic of this report does not say “into the Fire”, so those words were removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "",
+   "chosen": "worship Allah without associating",
+   "earlier": "",
+   "alternatives": [
+    "[It is that] you worship Allah without associating"
+   ],
+   "why": "It was proposed to render these verbs as statements (“you worship”) rather than commands. The text was kept because they carry the force of commands here.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "32",
+   "verses": [
+    "32"
+   ],
+   "source": "",
+   "chosen": "It has routes",
+   "earlier": "It has several routes",
+   "alternatives": [],
+   "why": "The Arabic wa lahu turuq says \"it has routes\" and does not say \"several\", so that word was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "",
+   "chosen": "the proof is on the claimant",
+   "earlier": "the burden of proof is on the claimant",
+   "alternatives": [],
+   "why": "The Arabic al-bayyina 'ala al-mudda'i says \"the proof is on the claimant\" and has no words for \"burden of\", so they were removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "35",
+   "verses": [
+    "35"
+   ],
+   "source": "",
+   "chosen": "Servants of Allah, be brothers.",
+   "earlier": "Be servants of Allah, brothers.",
+   "alternatives": [],
+   "why": "In the Arabic wa-kunu 'ibada Allahi ikhwanan, “servants of Allah” is the form of address and “brothers” is what they are told to be. The text now says “Servants of Allah, be brothers.”",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "",
+   "chosen": "covers a Muslim's [faults], Allah will cover his [faults]",
+   "earlier": "covers a Muslim's faults, Allah will cover his faults",
+   "alternatives": [],
+   "why": "The Arabic man satara musliman satarahu Allah has no word for “faults”, so it is now in brackets both times.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "",
+   "chosen": "Allah helps the servant",
+   "earlier": "Allah helps His servant",
+   "alternatives": [],
+   "why": "The Arabic al-'abd means \"the servant\" and only implies \"His\", so the text now reads \"the servant\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "nawawi",
+   "chapter": 1,
    "verse": "41",
    "verses": [
     "41"
@@ -243,6 +3570,1272 @@
    "earlier": "None of you truly believes",
    "alternatives": [],
    "why": "The Arabic la yu'minu ahadukum means “none of you believes”. “Truly” read in the commentators' view that only complete faith is denied, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "and disbelieves in the stars",
+   "earlier": "",
+   "alternatives": [
+    "and disbelieves in the star"
+   ],
+   "why": "It was proposed to say “the star”, since al-kawkab is singular. “The stars” was kept because the word is collective here, meaning the rain-stars, and “the star” would mislead.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "3",
+   "verses": [
+    "3"
+   ],
+   "source": "",
+   "chosen": "Me and believes in the stars",
+   "earlier": "",
+   "alternatives": [
+    "Me and believes in the star"
+   ],
+   "why": "It was proposed to say “the star”, since al-kawkab is singular. “The stars” was kept because the word is collective here.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "martyr. He will be brought, and [Allah] will make",
+   "earlier": "martyr. He will be brought, and Allah will make",
+   "alternatives": [],
+   "why": "The Arabic fa-'arrafahu ni'amahu does not name who does this, so the supplied “Allah” is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "recited the Quran. He will be brought, and [Allah] will make",
+   "earlier": "recited the Quran. He will be brought, and Allah will make",
+   "alternatives": [],
+   "why": "The Arabic fa-'arrafahu ni'amahu does not name who does this, so the supplied “Allah” is now in brackets in both places.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "every kind of wealth. He will be brought, and [Allah] will make",
+   "earlier": "every kind of wealth. He will be brought, and Allah will make",
+   "alternatives": [],
+   "why": "The Arabic fa-'arrafahu ni'amahu does not name who does this, so the supplied “Allah” is now in brackets in both places.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "…he will be ordered [away] and dragged on his…",
+   "earlier": "…he will be ordered away and dragged on his…",
+   "alternatives": [],
+   "why": "The Arabic thumma umira bihi fa-suhiba says orders were given about him and he was dragged; \"away\" is not in it, so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "…he will be ordered [away] and dragged on his…",
+   "earlier": "…he will be ordered away and dragged on his…",
+   "alternatives": [],
+   "why": "The Arabic thumma umira bihi fa-suhiba has no word for \"away\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "in which You love [money] to be spent",
+   "earlier": "in which You love money to be spent",
+   "alternatives": [],
+   "why": "The Arabic tuhibbu an yunfaqa fiha has no word for \"money\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "You lie. You fought",
+   "earlier": "",
+   "alternatives": [
+    "You lie. Rather, you fought"
+   ],
+   "why": "It was proposed to add \"Rather\" for wa-lakinna. The text was kept: the contrast already comes through after \"You lie.\"",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "it would be said: He is brave",
+   "earlier": "",
+   "alternatives": [
+    "it would be said: [He is] brave"
+   ],
+   "why": "It was proposed to mark \"He is\" as added, since the Arabic has only \"brave\". The text was kept because English needs those words to make the sentence.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "You lie. You acquired",
+   "earlier": "",
+   "alternatives": [
+    "You lie. Rather, you acquired"
+   ],
+   "why": "It was proposed to add \"Rather\" for wa-lakinna. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "it would be said: He is learned",
+   "earlier": "",
+   "alternatives": [
+    "it would be said: [He is] learned"
+   ],
+   "why": "It was proposed to mark \"He is\" as added, since the Arabic has only \"learned\". The text was kept because English needs those words to make the sentence.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "6",
+   "verses": [
+    "6"
+   ],
+   "source": "",
+   "chosen": "You lie. You did it",
+   "earlier": "",
+   "alternatives": [
+    "You lie. Rather, you did it"
+   ],
+   "why": "It was proposed to add \"Rather\" for wa-lakinna. The text was kept, since leaving it out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "He gives the call to prayer and gives the iqama for the prayer",
+   "earlier": "He calls the adhan and keeps up the prayer",
+   "alternatives": [],
+   "why": "Here the Arabic yuqimu al-salat comes right after the call to prayer, so it means giving the iqama, the second call said just before the prayer begins. The text now says \"gives the iqama for the prayer\" instead of \"keeps up the prayer\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "يَخَافُ مِنِّي",
+   "chosen": ", fearing Me.",
+   "earlier": ", out of fear of Me.",
+   "alternatives": [],
+   "why": "The Arabic yakhafu minni is a separate clause, “he fears Me”. “Out of fear of Me” made it the reason for the call to prayer, which is not stated, so the text now says “fearing Me”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "on the top of a mountain crag",
+   "earlier": "on a mountain peak",
+   "alternatives": [],
+   "why": "The Arabic fi ra's shaziyyat al-jabal means \"on the top of a mountain crag\"; the jutting crag (shaziyya) had been lost and is now in the text.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "رَاعِي غَنَمٍ",
+   "chosen": "a shepherd on",
+   "earlier": "",
+   "alternatives": [
+    "a shepherd of sheep on"
+   ],
+   "why": "It was proposed to say “a shepherd of sheep” for ra'i ghanam. “A shepherd” was kept because it already says this.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "يُقِيمُ الصَّلَاةَ",
+   "chosen": "gives the iqama for the prayer",
+   "earlier": "",
+   "alternatives": [
+    "establishes the prayer"
+   ],
+   "why": "It was proposed to say “establishes the prayer” for yuqimu al-salat. “Gives the iqama for the prayer” was kept because it follows the call to prayer here, so it means the second call said just before the prayer begins.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "7",
+   "verses": [
+    "7"
+   ],
+   "source": "",
+   "chosen": "gives the iqama for the prayer",
+   "earlier": "",
+   "alternatives": [
+    "establishes the prayer"
+   ],
+   "why": "It was proposed that this might read “establishes the prayer”. “Gives the iqama” was kept because this is a shepherd giving the call to prayer and then the iqama, not a command to pray as a duty.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "إِنَّا نَكُونُ وَرَاءَ الْإِمَامِ",
+   "chosen": "We are [sometimes] behind the imam",
+   "earlier": "We are sometimes behind the imam",
+   "alternatives": [],
+   "why": "The Arabic inna nakunu wara'a al-imam has no word for “sometimes”, so it is now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "8",
+   "verses": [
+    "8"
+   ],
+   "source": "الْمَغْضُوبِ عَلَيْهِمْ",
+   "chosen": "those who earn anger",
+   "earlier": "",
+   "alternatives": [
+    "those who have incurred anger"
+   ],
+   "why": "It was proposed to say “those who have incurred anger”, since the Arabic is passive. “Those who earn anger” was kept as a standard rendering of this Fatiha phrase.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "مِنْ تَطَوُّعٍ",
+   "chosen": "any voluntary [prayers]",
+   "earlier": "any voluntary prayers",
+   "alternatives": [],
+   "why": "The Arabic min tatawwu'in means any voluntary act and does not say “prayers”, so that word is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "9",
+   "verses": [
+    "9"
+   ],
+   "source": "مِنْ فَرِيضَتِهِ",
+   "chosen": "from his obligatory [prayers]",
+   "earlier": "from his obligatory prayers",
+   "alternatives": [],
+   "why": "The Arabic min faridatihi says “his obligatory” duty, in the singular, and does not say “prayers”, so that word is now in brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "قَالَ",
+   "chosen": "difficulty. Allah said:",
+   "earlier": "",
+   "alternatives": [
+    "difficulty.\" He said: \"Allah said:"
+   ],
+   "why": "It was proposed to add “He said:” before “Allah said”. The text was kept because it only repeats that the Prophet is speaking, and the reported words are unchanged.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "قَالَ قَالَ اللَّهُ",
+   "chosen": "in difficulty. Allah said:",
+   "earlier": "",
+   "alternatives": [
+    "in difficulty. He said: Allah said:"
+   ],
+   "why": "It was proposed to add “He said” before “Allah said”. The text was kept because this translation shortens such narrator links, and nothing said is changed.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "ثُمَّ يَنْظُرُ عَنْ شِمَالِهِ",
+   "chosen": "then look to his left",
+   "earlier": "and look to his left",
+   "alternatives": [],
+   "why": "The Arabic thumma yanzuru 'an shimalihi begins with thumma (“then”), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "13",
+   "verses": [
+    "13"
+   ],
+   "source": "",
+   "chosen": "only a little [time] will pass over you before",
+   "earlier": "only a little time will pass before",
+   "alternatives": [],
+   "why": "The Arabic has no word for \"time\", so it is marked as added in square brackets, and 'alayka (\"upon you\"), which had been left out, is restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "14",
+   "verses": [
+    "14"
+   ],
+   "source": "فَإِذَا انْصَرَفُوا",
+   "chosen": "When they depart",
+   "earlier": "When the people disperse",
+   "alternatives": [],
+   "why": "The Arabic fa-idha insarafu means “when they depart”. “The people” was an unbracketed reading of who departs, so the text now says “they”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "16",
+   "verses": [
+    "16"
+   ],
+   "source": "",
+   "chosen": "the Mighty and Majestic, that he said:",
+   "earlier": "the Mighty and Majestic, that He said:",
+   "alternatives": [],
+   "why": "In this Arabic the Prophet is the one speaking, reporting from his Lord, and Allah is mentioned in the third person. The text therefore now says “he said”, not “He said”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "were [all] as devout",
+   "earlier": "were all as devout",
+   "alternatives": [],
+   "why": "The Arabic kanu 'ala atqa means \"were as devout\" and only implies \"all\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "were [all] as wicked",
+   "earlier": "were all as wicked",
+   "alternatives": [],
+   "why": "The Arabic kanu 'ala afjar means \"were as wicked\" and only implies \"all\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "stood on one plain",
+   "earlier": "stood together on one plain",
+   "alternatives": [],
+   "why": "The Arabic qamu fi sa'idin wahid says \"stood on one plain\" and has no word for \"together\", which was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "17",
+   "verses": [
+    "17"
+   ],
+   "source": "",
+   "chosen": "then repay you in full for them. So",
+   "earlier": "then repay you in full. So",
+   "alternatives": [],
+   "why": "The Arabic thumma uwaffikum iyyaha means \"then repay you in full for them\" (the deeds), as in Nawawi 1:24, which has the same words; \"for them\" had been left out.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "أَمَا إِنَّكَ لَوْ سَقَيْتَهُ",
+   "chosen": "drink. If you had given him",
+   "earlier": "",
+   "alternatives": [
+    "drink. Indeed, if you had given him"
+   ],
+   "why": "It was proposed to add “Indeed” for ama. The text was kept because the sentence says the same thing without it.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "الْكِبْرِيَاءُ",
+   "chosen": "Pride is My cloak",
+   "earlier": "",
+   "alternatives": [
+    "Grandeur is My cloak"
+   ],
+   "why": "It was proposed to say “Grandeur” for al-kibriya'. “Pride is My cloak” was kept as a standard rendering that fits the point that pride belongs to Allah alone.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "",
+   "chosen": "gave [his word] in My name",
+   "earlier": "gave his word in My name",
+   "alternatives": [],
+   "why": "The Arabic a'ta bi says \"gave by Me\" and only implies \"his word\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "21",
+   "verses": [
+    "21"
+   ],
+   "source": "",
+   "chosen": "got [the work] in full from him",
+   "earlier": "got the full work from him",
+   "alternatives": [],
+   "why": "The Arabic fa-stawfa minhu means \"took in full from him\" and has no word for \"work\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "25",
+   "verses": [
+    "25"
+   ],
+   "source": "مَا تَرَدَّدْتُ",
+   "chosen": "I do not hesitate over",
+   "earlier": "",
+   "alternatives": [
+    "I have not hesitated over"
+   ],
+   "why": "It was proposed to say “I have not hesitated” for ma taraddadtu. “I do not hesitate” was kept because this is a general statement, and it matches the clause that follows.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "What [more] could we desire",
+   "earlier": "What more could we desire",
+   "alternatives": [],
+   "why": "The Arabic ayya shay'in nashtahi only implies \"more\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "We asked about that, and he said",
+   "earlier": "",
+   "alternatives": [
+    "We did ask about that, and he said"
+   ],
+   "why": "It was proposed to say \"We did ask\" for the emphatic ama inna qad. The text was kept, since leaving the emphasis out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "ثُمَّ احْتَسَبَهُ",
+   "chosen": "and then he seeks [his reward] with Me for it",
+   "earlier": "and he bears it patiently for My sake",
+   "alternatives": [],
+   "why": "The Arabic thumma ihtasabahu means that he then counts it toward a reward with Allah, not that he bears it patiently, which is a different verb. The text now says “and then he seeks [his reward] with Me for it”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "يَتَأَلَّى عَلَيَّ",
+   "chosen": "swears about Me",
+   "earlier": "swears by Me",
+   "alternatives": [],
+   "why": "The Arabic yata'alla 'alayya means to swear an oath about Me, presuming upon Me, not to swear “by Me”. The text now says “about Me”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "31",
+   "verses": [
+    "31"
+   ],
+   "source": "فَإِنِّي قَدْ غَفَرْتُ",
+   "chosen": "? For I have forgiven",
+   "earlier": "? I have forgiven",
+   "alternatives": [],
+   "why": "The Arabic fa-inni qad ghafartu begins with “for” (fa-inni), which had been left out and was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "33",
+   "verses": [
+    "33"
+   ],
+   "source": "",
+   "chosen": "the Mighty and Majestic, that he said:",
+   "earlier": "the Mighty and Majestic, that He said:",
+   "alternatives": [],
+   "why": "Here the Prophet is the one narrating from his Lord, and Allah's own words come later, introduced by fa-qala tabaraka wa ta'ala (“then He, blessed and exalted, said”). The text therefore now says “he said”, not “He said”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "35",
+   "verses": [
+    "35"
+   ],
+   "source": "",
+   "chosen": "And He continues so until the dawn shines",
+   "earlier": "And so it continues until the dawn shines",
+   "alternatives": [],
+   "why": "In the Arabic fa-la yazalu kadhalika the subject is \"He\", the Lord of this hadith, not an impersonal \"it\". The text now says \"He continues so\".",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "",
+   "chosen": "His word and His spirit",
+   "earlier": "His word and a spirit from Him",
+   "alternatives": [],
+   "why": "The Arabic kalimat Allah wa-ruhuhu means “the word of Allah and His spirit”. “A spirit from Him” follows the Qur'an's wording (ruh minhu), which is not what this text says, so it now says “His word and His spirit”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "36",
+   "verses": [
+    "36"
+   ],
+   "source": "",
+   "chosen": "If only we sought intercession with our Lord",
+   "earlier": "If only we could find someone to intercede for us with our Lord",
+   "alternatives": [],
+   "why": "The Arabic law istashfa'na ila rabbina means \"if only we sought intercession with our Lord\"; \"find someone\" had been added, so the text now follows the Arabic.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "qudsi",
+   "chapter": 1,
+   "verse": "40",
+   "verses": [
+    "40"
+   ],
+   "source": "",
+   "chosen": "and [all] good is in Your hands",
+   "earlier": "and all good is in Your hands",
+   "alternatives": [],
+   "why": "The Arabic wa-l-khayru only implies \"all\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "11",
+   "verses": [
+    "11"
+   ],
+   "source": "رقيت يوما على بيت حفصة",
+   "chosen": "climbed up onto [the roof of] Hafsa's house",
+   "earlier": "climbed up onto the roof of Hafsa's house",
+   "alternatives": [],
+   "why": "The Arabic says “on Hafsa's house” and has no word for “roof”, so “[the roof of]” is now in brackets as an addition.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "12",
+   "verses": [
+    "12"
+   ],
+   "source": "إن من الجفاء أن تبول وأنت قائم",
+   "chosen": "\"It is part of coarseness to urinate while standing.\"",
+   "earlier": "\"It is coarse to urinate while standing.\"",
+   "alternatives": [],
+   "why": "The Arabic inna min al-jafa' an tabula wa-anta qa'im means it is part of coarseness for you to urinate while standing. The text now says “part of coarseness”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "",
+   "chosen": "for they are the food of your…",
+   "earlier": "",
+   "alternatives": [
+    "for that is the food of your…"
+   ],
+   "why": "It was proposed to say “that is” for the singular fa-innahu. “They are” was kept because the pronoun covers dung and bones together, and English naturally says “they”.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "18",
+   "verses": [
+    "18"
+   ],
+   "source": "",
+   "chosen": "for they are the food of your brothers among the jinn.\" Isma'il",
+   "earlier": "",
+   "alternatives": [
+    "for that is the food of your brothers among the jinn.\" Isma'il"
+   ],
+   "why": "It was proposed to say “that is” for the singular fa-innahu. “They are” was kept because the pronoun covers dung and bones together, and English naturally says “they”.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "",
+   "chosen": "them; for the Messenger",
+   "earlier": "them; the Messenger",
+   "alternatives": [],
+   "why": "The Arabic fa-inna rasul Allah kana yaf'aluhu gives a reason: “for the Messenger of Allah used to do it”. The word giving the reason had been dropped, so “for” was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "",
+   "chosen": "for I feel shy before them",
+   "earlier": "for I feel too shy to tell them",
+   "alternatives": [],
+   "why": "The Arabic fa-inni astahyihim means “I feel shy of them” and does not say “to tell them”, so those words were removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "19",
+   "verses": [
+    "19"
+   ],
+   "source": "",
+   "chosen": "is enough in their view, for they considered",
+   "earlier": "is enough in their view; they considered",
+   "alternatives": [],
+   "why": "The Arabic fa-innahum istahabbu begins with “for” (fa-inna), which gives the reason and had been left out. It was restored.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "23",
+   "verses": [
+    "23"
+   ],
+   "source": "",
+   "chosen": "until a third of the night [had passed]",
+   "earlier": "until a third of the night had passed",
+   "alternatives": [],
+   "why": "The Arabic ila thuluthi al-layl says \"until a third of the night\" and only implies \"had passed\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "24",
+   "verses": [
+    "24"
+   ],
+   "source": "",
+   "chosen": "poured [water] over it",
+   "earlier": "poured water over it",
+   "alternatives": [],
+   "why": "The Arabic hatta yufrigha 'alayha says \"until he pours over it\" with no word for \"water\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "blow [the water] out of your nose",
+   "earlier": "blow the water out of your nose",
+   "alternatives": [],
+   "why": "The Arabic fa-ntathir only implies \"the water\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "[the bath after] major impurity (janaba)",
+   "earlier": "the bath after major impurity (janaba)",
+   "alternatives": [],
+   "why": "The Arabic says only \"janaba\" (major impurity); \"the bath after\" is not in it, so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "neither in ablution nor after major impurity",
+   "earlier": "",
+   "alternatives": [
+    "neither in ablution nor in major impurity"
+   ],
+   "why": "It was proposed to say \"in major impurity\" for fi l-janaba. The text was kept: \"after\" is a choice of preposition for the same case and adds no new fact.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "27",
+   "verses": [
+    "27"
+   ],
+   "source": "",
+   "chosen": "in ablution or after major impurity, does",
+   "earlier": "",
+   "alternatives": [
+    "in ablution or in major impurity, does"
+   ],
+   "why": "It was proposed to say \"in major impurity\" instead of \"after\". The text was kept: \"after\" is a choice of preposition for the same case and misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "",
+   "chosen": "Why shouldn't I? I saw",
+   "earlier": "",
+   "alternatives": [
+    "What would stop me, when I have seen"
+   ],
+   "why": "It was proposed to say “What would stop me, when I have seen” for wa-ma yamna'uni wa-laqad ra'aytu. “Why shouldn't I? I saw” was kept as an idiomatic equivalent with the same meaning.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "29",
+   "verses": [
+    "29"
+   ],
+   "source": "",
+   "chosen": "I saw the Messenger",
+   "earlier": "",
+   "alternatives": [
+    "I have certainly seen the Messenger"
+   ],
+   "why": "It was proposed to say \"I have certainly seen\" for the emphatic wa-laqad. The text was kept, since leaving the emphasis out misstates nothing.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/final3-findings.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "",
+   "chosen": "run [water] between",
+   "earlier": "run water between",
+   "alternatives": [],
+   "why": "The Arabic khallilu bayna means \"pass between\" and only implies \"water\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "",
+   "chosen": "one runs [water] between one's toes",
+   "earlier": "one runs water between one's toes",
+   "alternatives": [],
+   "why": "The Arabic has no word for \"water\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "38",
+   "verses": [
+    "38"
+   ],
+   "source": "",
+   "chosen": "He runs [water] between the fingers",
+   "earlier": "He runs water between the fingers",
+   "alternatives": [],
+   "why": "The Arabic yukhallilu asabi' yadayhi wa-rijlayhi has no word for \"water\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "39",
+   "verses": [
+    "39"
+   ],
+   "source": "",
+   "chosen": "run [water] between",
+   "earlier": "run water between",
+   "alternatives": [],
+   "why": "The Arabic khallil bayna means \"pass between\" and only implies \"water\", so it is marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "40",
+   "verses": [
+    "40"
+   ],
+   "source": "",
+   "chosen": "he rubbed his toes",
+   "earlier": "he rubbed between his toes",
+   "alternatives": [],
+   "why": "The Arabic dalaka asabi'a rijlayhi bi-khinsirihi means he rubbed his toes with his little finger and has no word for “between”, so it was removed.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "41",
+   "verses": [
+    "41"
+   ],
+   "source": "",
+   "chosen": "Ibn Jaz' al-Zubaydi",
+   "earlier": "Ibn Jaz al-Zubaydi",
+   "alternatives": [],
+   "why": "The Arabic name Jaz' ends in a hamza, and the translation marks this sound in other names. The text now says “Jaz'”.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "44",
+   "verses": [
+    "44"
+   ],
+   "source": "",
+   "chosen": "performed ablution [washing each part] three times",
+   "earlier": "performed ablution washing each part three times",
+   "alternatives": [],
+   "why": "The Arabic tawadda'a thalathan thalathan only implies \"washing each part\", so those words are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "44",
+   "verses": [
+    "44"
+   ],
+   "source": "",
+   "chosen": "ablution is valid [washing each part] once",
+   "earlier": "ablution is valid washing each part once",
+   "alternatives": [],
+   "why": "The Arabic yujzi' marratan marratan has no words for \"washing each part\", so they are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "44",
+   "verses": [
+    "44"
+   ],
+   "source": "",
+   "chosen": "a man who is afflicted [with doubts]",
+   "earlier": "",
+   "alternatives": [
+    "a man who is afflicted"
+   ],
+   "why": "It was proposed to remove “[with doubts]”, because the Arabic rajul mubtala says only “a man who is afflicted”. It was kept because the square brackets mark it as added by the translator, not part of the source, and it matches the usual understanding of the affliction here (intrusive doubts).",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/check-findings.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "",
+   "chosen": "performed ablution [washing each part] once",
+   "earlier": "performed ablution washing each part once",
+   "alternatives": [],
+   "why": "The Arabic tawadda'a marratan marratan has no words for \"washing each part\", so they are marked as added in square brackets.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "46",
+   "verses": [
+    "46"
+   ],
+   "source": "نحو رواية وكيع",
+   "chosen": "like Waki''s version, and Sharik made many mistakes.",
+   "earlier": "",
+   "alternatives": [
+    "like Waki''s version. Sharik made many mistakes."
+   ],
+   "why": "It was proposed to start a new sentence at “Sharik made many mistakes”. The text was kept because the clause joined by wa- can be read as part of the reason, and the same two facts are stated either way.",
+   "kind": "ruling",
+   "stage": "ruling",
+   "from": "docs/translation-logs/hadith-en-ai/pass2-findings.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "49",
+   "verses": [
+    "49"
+   ],
+   "source": "",
+   "chosen": "Whenever he finished purifying himself",
+   "earlier": "When he finished purifying himself",
+   "alternatives": [],
+   "why": "The Arabic kana idha faragha describes a habit, “whenever he finished”, not a single occasion, and the text now says so.",
+   "kind": "correction",
+   "stage": "review",
+   "from": "docs/translation-logs/hadith-en-ai/applied.tsv"
+  },
+  {
+   "book": "tirmidhi",
+   "chapter": 1,
+   "verse": "50",
+   "verses": [
+    "50"
+   ],
+   "source": "",
+   "chosen": "sprinkle [some water]",
+   "earlier": "sprinkle some water",
+   "alternatives": [],
+   "why": "The Arabic intadaha means \"sprinkle\" and only implies \"some water\", so those words are marked as added in square brackets.",
    "kind": "correction",
    "stage": "review",
    "from": "docs/translation-logs/hadith-en-ai/applied.tsv"

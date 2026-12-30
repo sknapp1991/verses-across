@@ -47,6 +47,8 @@ export type Text = {
   referenceName?: string;
   /** Write fixes to the source-of-truth files, then rebuild the site's data. Throws if this text can't be fixed here. */
   apply?(changes: Change[]): void;
+  /** A house rule on supplied words, given word for word to rulers (rule stage), where the text has one. */
+  bracketRule?: string;
   /** Words in the source that mark doctrine-sensitive verses (slant stage), and named verses always included. */
   slantTerms?: RegExp;
   slantVerses?: string[];
@@ -382,6 +384,9 @@ export const TEXTS: Record<string, Text> = {
     slantTerms: /الله|النبي|رسول|الجنة|النار|كافر|كفر|يهود|نصار|جهاد|شرك|قتل|المرأة|نساء|الإيمان|الإسلام|ملائكة|الشيطان/,
     slantVerses: [],
     brief: { status: "thin", note: "the rules are recorded only in brief, in the commit that added it" },
+    // Dec 30: the full pass counted unbracketed supplied words as errors and a sample ruler did not; one rule for both
+    bracketRule:
+      'words the English adds that the Arabic does not say, even if the Arabic implies them, must be in square brackets; added words NOT in brackets are a counted error (rule "yes", kind addition, never MINOR) unless they are purely grammatical (an article, a pronoun subject English needs, "to"/"of" a construction needs). Two examples from this text: "came to me the next morning" for fa-ghada \'alayya is an error and should be "came to me [the next] morning"; "grazes his flock around" for ka-l-ra\'i yar\'a is an error and should be "grazes [his flock] around".',
     load: () => jsonPairs("hadith", "hadith-en-ai", "hadith-ar"),
     apply(changes) {
       // the English exists only as built JSON (import-hadith.ts leaves it alone)

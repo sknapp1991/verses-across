@@ -356,11 +356,31 @@
  },
  "hadith-en-ai": {
   "version": "hadith-en-ai",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "brief": "thin",
   "verses": 413,
-  "bar": "Pass bar, frozen 2026-12-29 18:36 UTC, before any check of this pass ran (this pass: the cross-family and slant checks only; read against the source before this pass: about 190 of the 413 reports, a sample) [wording corrected Dec 29: it first said \"on a text already read in full\", which was wrong; the criteria below are unchanged]: every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted; if the confirmed errors exceed 1% of the verses, the text gets another full verse-by-verse pass. The bar is not moved after results are seen.",
+  "bar": "Pass bar, frozen 2026-12-30 01:48 UTC, before any check of this pass ran: (1) the full-check reviewers catch at least 90% of ~40 planted errors (if fewer, the batches with a missed plant are read again by new reviewers); (2) a fresh reviewer's random sample of 200 verses finds at most 2 meaning errors (1%) (if more, another full pass); (3) every flag of the cross-family pass and of the slant check is ruled on by a Claude reviewer, and every confirmed error is fixed and counted. The bar is not moved after results are seen.",
   "priorChecked": 0,
+  "fullCheck": {
+   "verses": 413,
+   "batches": 5,
+   "plants": 40,
+   "caught": 39,
+   "caughtByKind": {
+    "omission": "7/8",
+    "name": "8/8",
+    "number": "8/8",
+    "negation": "12/12",
+    "person": "4/4"
+   },
+   "fixes": {
+    "meaning": 5,
+    "addition": 3,
+    "person": 2
+   },
+   "minor": 1,
+   "coord": 3
+  },
   "xfam": {
    "model": "gemma4:12b",
    "mode": "check",
@@ -385,7 +405,63 @@
     "style": 3
    }
   },
-  "rounds": []
+  "final": {
+   "n": 200,
+   "errors": 3,
+   "pass": false,
+   "fixes": {
+    "omission": 1,
+    "addition": 1,
+    "meaning": 1
+   },
+   "minor": 3
+  },
+  "rounds": [
+   {
+    "round": 2,
+    "verses": 413,
+    "batches": 15,
+    "fixes": {
+     "grammar": 2,
+     "meaning": 17,
+     "addition": 77,
+     "style": 2,
+     "person": 2,
+     "omission": 2,
+     "name": 1
+    },
+    "minor": 17,
+    "coord": 24,
+    "final": {
+     "n": 200,
+     "errors": 14,
+     "pass": false,
+     "fixes": {
+      "meaning": 1,
+      "addition": 13
+     },
+     "minor": 3,
+     "coord": 13
+    }
+   },
+   {
+    "round": 3,
+    "sampleOnly": true,
+    "fixes": {},
+    "final": {
+     "n": 200,
+     "errors": 52,
+     "pass": false,
+     "fixes": {
+      "addition": 46,
+      "meaning": 3,
+      "omission": 2,
+      "person": 1
+     },
+     "minor": 4
+    }
+   }
+  ]
  },
  "lsg1910-ai-deut": {
   "version": "lsg1910-ai-deut",

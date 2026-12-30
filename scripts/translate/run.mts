@@ -687,7 +687,12 @@ did not propose these changes: you decide each one.
 Read first: ${T.conventions}. Policy: translate what the source on disk says; where the source has an evident slip, the
 translation keeps the sense and a chapter note (already listed in the record) says what the source has: such verses
 are decisions, not errors. Don't rule for taste: "yes" only if the current TR misstates the source (or breaks the
-stated register clearly) and the new text is right and fits the sentence.${sib.length ? "\nOTHER lines are the same verse in our other languages' versions (already fully checked), for comparison only." : ""}
+stated register clearly) and the new text is right and fits the sentence.
+MINOR (the frozen bar's words): a ruler may mark a confirmed fix "MINOR" (a particle or nuance that does not change
+what is said). Only such a fix may be marked: begin its why with "MINOR:". A left-out word that carries content
+(a noun, verb, adjective; not a particle such as "for", "then", "so", "indeed"), a left-out clause, words added
+without brackets, or anything that changes what is said is not MINOR. MINOR fixes are still applied; they are
+counted apart from meaning errors.${T.bracketRule ? `\nThe bracket rule (house rule): ${T.bracketRule}` : ""}${sib.length ? "\nOTHER lines are the same verse in our other languages' versions (already fully checked), for comparison only." : ""}
 
 Packet: ${rel(path.join(dir, "RULE-packet.txt"))} (${body.length} proposals, numbered).
 Write ${rel(rp)}, one line per proposal, TAB-separated:  <number>\\t<yes|no>\\t<one line why>
@@ -986,15 +991,21 @@ function stageNotes() {
   const logs = exportLogs();
   const raw: RawNote[] = [...dataNotes(), ...docNotes()];
   const stageName: Record<string, string> = { check: "review", final: "review", slant: "review", xfam: "ruling", pass2: "review", final2: "review", pass3: "review", final3: "review" };
-  for (const r of tsvRows(path.join(DIR, "applied.tsv"))) {
-    const [stg, , part, id, kind, old, nw, reason = ""] = r;
-    if (NOT_A_CHOICE.test(kind)) continue;
+  const appliedRows = tsvRows(path.join(DIR, "applied.tsv"));
+  appliedRows.forEach((r, i) => {
+    const [stg, , part, id, kind, old, reason0 = ""] = [r[0], r[1], r[2], r[3], r[4], r[5], r[7]];
+    let nw = r[6];
+    const reason = reason0;
+    if (NOT_A_CHOICE.test(kind)) return;
+    // a later applied fix in the same verse may have changed these words (hadith, Dec 30: Muslim 1:21's gloss was put
+    // in brackets afterwards): carry the later fixes into the quoted words, so the note is not lost
+    for (const later of appliedRows.slice(i + 1)) if (later[2] === part && later[3] === id && nw.includes(later[5])) nw = nw.replace(later[5], () => later[6]);
     const ref = refOf(part, id);
     // the ruler's note joins the reason when it says something a reader needs (a possible slip, a literal choice)
     const rn = (r[9] ?? "").trim();
     const why = /slip|misprint|literal|note|uncertain|unsure/i.test(rn) ? `${kind}: ${reason} || ruling: ${rn}` : `${kind}: ${reason}`;
     if (ref) raw.push({ ...ref, source: scriptRuns(reason)[0] ?? "", chosen: nw, earlier: old, alternatives: [], why, kind: "correction", stage: stageName[stg] ?? "review", from: `docs/translation-logs/${version}/applied.tsv` });
-  }
+  });
   for (const stg of ["check", "xfam", "slant", "final", "pass2", "final2", "pass3", "final3"]) {
     for (const r of tsvRows(path.join(DIR, stg, "candidates.tsv")).slice(1)) {
       if (!/^no\b/i.test((r[8] ?? "").trim()) || !(r[9] ?? "").trim()) continue;
@@ -1071,11 +1082,17 @@ Append to ${rel(wp)} one line per id: <id>\\t<plain why>. End with #DONE <count>
 function stageReport() {
   const s = state.stages;
   const applied = tsvRows(path.join(DIR, "applied.tsv"));
+  // a fix the ruler marked "MINOR:" (a particle or nuance that does not change what is said) is counted apart, as
+  // `minor`, not among the fixes (hadith, Dec 30: the methods page must not call a MINOR fix a real error)
+  const isMinor = (r: string[]) => /^minor\b/i.test((r[9] ?? "").trim());
   const by = (stage: string) => {
     const m: Record<string, number> = {};
-    for (const r of applied.filter((r) => r[0] === stage)) m[r[4]] = (m[r[4]] ?? 0) + 1;
+    for (const r of applied.filter((r) => r[0] === stage && !isMinor(r))) m[r[4]] = (m[r[4]] ?? 0) + 1;
     return m;
   };
+  const minorOf = (stage: string) => applied.filter((r) => r[0] === stage && isMinor(r)).length || undefined;
+  // fixes the coordinating session added itself (reviewer "coord"), not proposed by a reviewer: counted so the page can say so
+  const coordOf = (stage: string) => applied.filter((r) => r[0] === stage && r[1] === "coord" && !isMinor(r)).length || undefined;
   const U = units();
   const rec = {
     version,
@@ -1084,17 +1101,22 @@ function stageReport() {
     verses: U.length,
     bar: state.bar?.text,
     priorChecked: s.check?.prior ?? 0,
-    fullCheck: s.check ? { verses: s.check.verses, batches: (s.check.batches as string[] | undefined)?.length, plants: s.check.plants, caught: s.check.caught, caughtByKind: s.check.caughtByKind, fixes: by("check") } : undefined,
+    fullCheck: s.check ? { verses: s.check.verses, batches: (s.check.batches as string[] | undefined)?.length, plants: s.check.plants, caught: s.check.caught, caughtByKind: s.check.caughtByKind, fixes: by("check"), minor: minorOf("check"), coord: coordOf("check") } : undefined,
     xfam: s.xfam ? { model: s.xfam.model ?? (s.xfam as { why?: string }).why, mode: s.xfam.mode, verses: s.xfam.verses, flags: s.xfam.flags, falseAlarms: s.xfam.ruledOk, fixes: by("xfam"), status: s.xfam.status } : undefined,
     slant: s.slant ? { verses: s.slant.verses, findings: s.slant.candidates, fixes: by("slant") } : undefined,
-    final: s.final ? { n: s.final.n, errors: s.final.errors, pass: s.final.pass, fixes: by("final") } : undefined,
+    final: s.final ? { n: s.final.n, errors: s.final.errors, pass: s.final.pass, fixes: by("final"), minor: minorOf("final"), coord: coordOf("final") } : undefined,
     // further rounds, run only because a final sample failed the frozen bar: every verse read again, then a new sample
-    rounds: [2, 3].filter((n) => s[`pass${n}`]).map((n) => ({
+    // a round may be a new sample only, with no further full pass (hadith, Dec 30: round 3, after round 2's sample was
+    // re-counted under the bracket rule): then it has no verses/batches of its own
+    rounds: [2, 3].filter((n) => s[`pass${n}`] || s[`final${n}`]).map((n) => ({
       round: n,
-      verses: s[`pass${n}`].verses,
-      batches: (s[`pass${n}`].batches as string[] | undefined)?.length,
+      verses: s[`pass${n}`]?.verses,
+      batches: (s[`pass${n}`]?.batches as string[] | undefined)?.length,
+      sampleOnly: s[`pass${n}`] ? undefined : true,
       fixes: by(`pass${n}`),
-      final: s[`final${n}`] ? { n: s[`final${n}`].n, errors: s[`final${n}`].errors, pass: s[`final${n}`].pass, fixes: by(`final${n}`) } : undefined,
+      minor: minorOf(`pass${n}`),
+      coord: coordOf(`pass${n}`),
+      final: s[`final${n}`] ? { n: s[`final${n}`].n, errors: s[`final${n}`].errors, pass: s[`final${n}`].pass, fixes: by(`final${n}`), minor: minorOf(`final${n}`), coord: coordOf(`final${n}`) } : undefined,
     })),
   };
   const jp = path.join(ROOT, "src", "lib", "ai-translation-checks.json");

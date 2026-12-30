@@ -7,7 +7,7 @@ The short public version is at <https://versesacross.com/about/ai-translations>.
 
 An AI-translated verse can carry a translator's note: what we chose, why, and, where the logs have them, the source
 words, the earlier draft and other renderings. Notes exist only where there was a real choice or correction, not on
-every verse. There are 1,320 notes, covering 1,353 verse references, across the 13 texts. (The message of the
+every verse. There are 1,597 notes, covering 1,633 verse references, across the 13 texts. (The message of the
 commit that added them says "1,353 notes"; 1,353 is the count of verse references, not of notes.)
 They were written by AI from the working logs, and no human translator has checked them.
 
@@ -85,7 +85,8 @@ applied afterwards. The advance brief could not.
 2. **Translation** from the source listed above. Where that source is itself a translation (French or Spanish), the
    result is a translation of a translation.
 3. **Full review.** A fresh Claude reviewer, not the translator, reads each verse against the source.
-   **The hadith has not had this.**
+   The hadith had it last, twice (evening of December 29, US Eastern; December 30 UTC), but its final samples
+   failed the bar, so it is still listed as a sample.
 4. **Planted errors.** To test the reviewers, about 40 errors (dropped negations, changed numbers and names, cut
    clauses, changed persons) are hidden in the copy they read. The pass mark is 90%. Planted errors are easier to find
    than real ones, so a high score shows the reviewers read the text, not that they miss nothing. Not every text had
@@ -133,7 +134,7 @@ may line up. Step 5 helps, but it is a small local model and does not replace a 
 | Mencius | 259 | Yes | 39/40 | no second reading recorded |
 | Popol Vuh | 160 | Yes, three times | 39/40 (first reading) | no second reading recorded |
 | Huainanzi | 819 | Yes | **33/40: below the bar** | no verse-by-verse check recorded |
-| Hadith | 413 | **No: a sample** | not tested | about 190 of 413 reports read |
+| Hadith | 413 | Yes, twice (Dec 29-30), but no final sample passed: **still "Sample"** | 39/40 | about 190 of 413 reports read |
 
 The first Spanish record gives 791 verses. That total includes a check of names across the Maccabees; only 665 were
 read in full, so the December 29 pass read the other 3,417.
@@ -157,7 +158,7 @@ errors. "Final sample" counts confirmed meaning errors.
 | Mencius | all / 73 / 1 | 47 | 2 in 200 (passed) |
 | Popol Vuh | all / 54 / 1 | 367 | **8 (failed), 8 (failed), 1 (passed)** |
 | Huainanzi | random 300 / 147 / 2 | 54 | 2 in 200 (passed) |
-| Hadith | all / 102 / 2 | 19 | not run |
+| Hadith | all / 102 / 2 | 229 | **3, 14 and 52 (all failed)**; 3, 3 and 4 more ruled MINOR |
 
 ### What went wrong, and what is still open
 
@@ -167,12 +168,25 @@ errors. "Final sample" counts confirmed meaning errors.
 - **Popol Vuh** failed the final sample twice. It passed after every paragraph had been read a third time. Its first
   draft needed many corrections. In that last round the coordinator gave the ruler its own wording of "meaning error",
   then withdrew it before the ruler started.
-- **Hadith** is still a sample. A full check with planted errors and a final sample is still to do. The chains of
-  narrators are shortened and repeated reports summarised.
+- **Hadith** had its full check last, with its own bar frozen first, and **has not passed it**; the methods page
+  keeps "Sample". Round 1: every report read against the Arabic by 5 reviewers (69-102 reports each; 39 of 40
+  planted errors caught); the final sample had **3 meaning errors** (we first scored it 1 and a pass, by taking the
+  ruler's MINOR labels as given; a review found two were not "a particle or nuance"). Round 2: every report read
+  again by 15 reviewers (7-35 each); the new sample was ruled 1 error, but its ruler let pass English words the
+  Arabic only implies, which the full pass had counted as errors; counted the same way it had **14**. Round 3, a new
+  sample only, with that bracket rule given to reviewers and ruler word for word: **52**, nearly all such
+  unbracketed words. Those were fixed (229 changes in all), but only in the reports each sample held: the other
+  213 reports were not read again with the bracket rule given word for word, and likely hold more such words. No
+  sample has met the bar. These were fast AI reads:
+  each reviewer's whole run took between about half a minute and two and a quarter minutes. Taqwa is still rendered
+  several ways ("be mindful of", "fear", "beware", "guard against"); that is an open question, listed in the record,
+  not decided. The chains of narrators are shortened and repeated reports summarised.
 - **Meqabyan and Sinodos** rest on Claude reading Ge'ez, with no outside check.
 - **The final-sample bar** counts meaning errors. Grammar, style, and fixes a ruler marked "MINOR" are not counted
-  (they are still fixed). That judgment is Claude's. The exact rule is in the pipeline code, not in the bar's wording,
-  and you can re-judge it from the findings files.
+  (they are still fixed). That judgment is Claude's. For the texts checked on December 29 the exact rule is in the
+  pipeline code, not in the bar's wording; the hadith's full-check bar states it ("a particle or nuance that does not
+  change what is said"), and its rule prompts, published beside its findings, give the rulers those words. You can
+  re-judge every ruling from the findings files.
 - **Zero errors in a sample of 200** puts the remaining rate at about 1.5% or less (95% confidence), for errors that
   reviewer can see. It does not mean there are none.
 
