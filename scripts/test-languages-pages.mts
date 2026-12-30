@@ -10,13 +10,16 @@
  *  - "Start reading" opens a chapter with no verses in that version, or a book the version doesn't have;
  *  - a title says "Bible" without a Bible on the page, or "scripture" at all;
  *  - the sitemap lacks /languages or a language page (both sites), or lists one twice;
- *  - the pages are noindex, aren't built ahead of time, or the cache headers / trace exclusion are missing.
+ *  - data/language-scopes.json (what the pages show) isn't what the files say now (scripts/build-language-scopes.mts);
+ *  - the pages are noindex, aren't built ahead of time, read files while building, or the cache headers are missing.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { booksOfWork, catalog, sideOfWork } from "../src/lib/catalog";
 import { countLine, describeScope, hasBible, languageDescription, languagePages, languageTitle, nativeShown, pageSlugOf, type Coverage } from "../src/lib/language-pages";
-import { bibleSummary, bookIsWhole, coverageOf, versionScope } from "../src/lib/language-scope-server";
+import { bookIsWhole, computeVersionScope, coverageOf } from "../src/lib/language-scope-server";
+import { bibleSummary, packScope, versionScope } from "../src/lib/language-scopes";
+import { buildLanguageScopes, languageScopesJson } from "./build-language-scopes.mjs";
 import { LANGUAGES } from "../src/lib/languages";
 import { sitemapParts } from "../src/lib/sitemap-parts";
 import { SITE } from "../src/lib/seo-shared";
@@ -127,11 +130,32 @@ const NT = bible.filter((b) => b.collection.id === "nt").map((b) => b.id);
   // a version with no text folder fails, not quietly says nothing
   let threw = false;
   try {
-    versionScope({ work: "bible", id: "no-such-version" });
+    computeVersionScope({ work: "bible", id: "no-such-version" });
   } catch {
     threw = true;
   }
-  check("missing text folder fails the build", threw, true);
+  check("missing text folder fails the scopes script", threw, true);
+  let threw2 = false;
+  try {
+    versionScope({ work: "bible", id: "no-such-version" });
+  } catch {
+    threw2 = true;
+  }
+  check("a version missing from the scopes file fails the build", threw2, true);
+}
+
+/* ---- data/language-scopes.json is current ---- */
+{
+  const t0 = Date.now();
+  const fresh = buildLanguageScopes();
+  const ms = Date.now() - t0;
+  const file = readFileSync("data/language-scopes.json", "utf8").replace(/\r\n/g, "\n");
+  const stored = JSON.parse(file) as Record<string, unknown>;
+  check("scopes file: same versions", { missing: Object.keys(fresh).filter((k) => !(k in stored)), extra: Object.keys(stored).filter((k) => !(k in fresh)) }, { missing: [], extra: [] });
+  check("scopes file: same scopes (else run npx tsx scripts/build-language-scopes.mts)", Object.keys(fresh).filter((k) => JSON.stringify(fresh[k]) !== JSON.stringify(stored[k])).slice(0, 10), []);
+  check("scopes file: written by the script", file === languageScopesJson(fresh), true);
+  check("pack round-trips", JSON.stringify(packScope(versionScope({ work: "bible", id: "dji-wbt" }))), JSON.stringify(stored["dji-wbt"]));
+  console.log(`scopes worked out from the files in ${ms} ms`);
 }
 
 /* ---- scope: every real version ---- */
@@ -142,7 +166,7 @@ const NT = bible.filter((b) => b.collection.id === "nt").map((b) => b.id);
   for (const v of shown.filter((x) => sideOfWork(x.work) === "scriptures")) {
     const s = versionScope(v);
     const has = coverageOf(v);
-    if (!s.known) bad.push(`${v.id}: files not found`);
+    if (!has) bad.push(`${v.id}: files not found`);
     const fullOf = (ids: string[]) => !!has && ids.every((id) => has.get(id)?.full === true);
     if (/Whole Bible/.test(s.line) || s.whole === "bible") {
       whole++;
@@ -195,7 +219,8 @@ for (const side of SIDES) {
   check("reuse link only when offered", /reuse=\{reuse\.ok\}/.test(page) && /\{reuse && \(/.test(page), true);
   const cfg = readFileSync("next.config.ts", "utf8");
   check("cache headers", /source: "\/languages"/.test(cfg) && /source: "\/languages\/:code"/.test(cfg), true);
-  check("data/texts kept out of the trace", /"\/languages\/\\\\\[code\\\\\]": \["\.\/data\/texts\/\*\*"\]/.test(cfg), true);
+  // no file reads while next build renders them (that ran the Workers build out of time, Dec 30)
+  check("pages read no files", /language-scope-server|node:fs|from "fs"|readFile|data\/texts/.test(index + page + readFileSync("src/lib/language-scopes.ts", "utf8").replace(/^\s*(\/\*\*|\*).*$/gm, "")), false);
   // Safari 15.6
   const css = index + page;
   check("Safari 15.6: no :has, color-mix, .at(, structuredClone, lookbehind, /NN colours", [/:has\(/, /color-mix/, /\.at\(/, /structuredClone/, /\(\?<[=!]/, /(bg|text|border)-[a-z-]+\/\d{2}\b/].filter((r) => r.test(css)).map(String), []);

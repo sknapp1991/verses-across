@@ -5,7 +5,7 @@ import { BackLink, PageChrome } from "@/components/page-chrome";
 import { catalog, isLiteratureWork, serverReadHref } from "@/lib/catalog";
 import { versionYear, workName } from "@/lib/landing";
 import { languageDescription, languagePages, languageTitle, LANGUAGES_PATH, nativeShown, scriptLabel, scriptNote } from "@/lib/language-pages";
-import { bibleSummary, versionScope } from "@/lib/language-scope-server";
+import { bibleSummary, versionScope } from "@/lib/language-scopes";
 import { pageMetadata } from "@/lib/page-meta";
 import { reuseOf } from "@/lib/reuse";
 import type { Version } from "@/lib/schema";
@@ -14,10 +14,10 @@ import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 /**
  * /languages/<code> (Dec 30, the owner's yes): every version in one language on this site, across works, so someone
  * searching for the Bible (or another text) in their own language finds it. Each version: its name, what it covers
- * (src/lib/language-pages.ts describeScope, from its text files: language-scope-server.ts), its licence in a line,
+ * (src/lib/language-pages.ts describeScope; worked out ahead of time: language-scopes.ts), its licence in a line,
  * "Start reading" and, where we may pass it on, "Reuse this text". A language written in two scripts gets a section
- * per script. Built ahead of time (every language of this site; any other code is a 404): it reads data/texts while
- * next build runs, never on the Worker.
+ * per script. Built ahead of time (every language of this site; any other code is a 404) from the catalog and
+ * data/language-scopes.json (scripts/build-language-scopes.mts): no text files are read while it builds.
  */
 type Props = { params: Promise<{ code: string }> };
 

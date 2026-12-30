@@ -8,8 +8,7 @@ const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_BUILD: (process.env.WORKERS_CI_COMMIT_SHA ?? "local").slice(0, 9) },
   // Theme pages read public/themes/<id>.json from disk while prerendering (src/lib/themes-server.ts); the Worker
   // never reads them that way, so keep them out of the server trace. (Route keys are globs: [id] is escaped.)
-  // The language pages read data/texts while prerendering (src/lib/language-scope-server.ts): the same, for data/texts.
-  outputFileTracingExcludes: { "/themes/\\[id\\]": ["./public/themes/**"], "/languages/\\[code\\]": ["./data/texts/**"] },
+  outputFileTracingExcludes: { "/themes/\\[id\\]": ["./public/themes/**"] },
   // The works' and books' own pages (/read/bible, /read/bible/jhn; src/app/read/(landing)) are rendered per request
   // but change only with a deploy: shared caches may keep them an hour. Exactly one or two segments after /read, so
   // never a chapter (/read/bible/jhn/3) or the app's /read. (OpenNext gives next.config headers priority over the

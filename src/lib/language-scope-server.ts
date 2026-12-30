@@ -1,21 +1,22 @@
 /**
- * What each version covers, read from its text files on disk (data/texts/<work>/<version>/) while next build renders
- * the language pages (src/app/languages/[code]/page.tsx; built ahead of time, never on the Worker). Words for it:
- * language-pages.ts describeScope.
+ * What each version covers, read from its text files on disk (data/texts/<work>/<version>/) by
+ * scripts/build-language-scopes.mts into data/language-scopes.json, which the language pages read (language-scopes.ts).
+ * Never imported by a page: reading data/texts inside next build made the Workers build run out of time (Dec 30).
+ * Words for it: language-pages.ts describeScope.
  *
  *  - A version with a verse index (index.json "verseCounts": every Bible) has a book when any of its chapters has
- *    verses, and has it whole when as many chapters have verses as the catalog gives the book.
+ *    verses, and has it whole when every chapter has verses and its verse count is close enough to the grid (bookIsWhole).
  *  - Any other version: the books it has a folder for (whether each chapter has text isn't known: describeScope then
  *    says "has text in", never "whole").
  *  - "Start reading" opens the first chapter of the start book that has verses (an empty chapter's file says
  *    "verses":[] with a note, as Djinang's Luke 1 does).
  *
- * Node only (fs); scripts/test-languages-pages.mts uses it too.
+ * Node only (fs): the build script and scripts/test-languages-pages.mts (which checks the JSON is current).
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { booksOfWork, findBook, isLiteratureWork } from "./catalog";
-import { bibleReach, describeScope, startBook, type BibleReach, type Coverage, type LanguagePage, type Scope } from "./language-pages";
+import { describeScope, startBook, type Coverage, type Scope } from "./language-pages";
 import type { Version } from "./schema";
 import { PASSAGES } from "./omitted-verses";
 import marks from "../../data/bible-differences-marks.json";
@@ -104,20 +105,12 @@ export function firstChapterWithText(v: Pick<Version, "work" | "id">, book: stri
 
 export type VersionScope = Scope & { start: { book: string; chapter: number } | null; known: boolean };
 
-/** A version's scope line and where to start reading it. */
-export function versionScope(v: Pick<Version, "work" | "id">): VersionScope {
+/** A version's scope line and where to start reading it, from its files (scripts/build-language-scopes.mts). */
+export function computeVersionScope(v: Pick<Version, "work" | "id">): VersionScope {
   const has = coverageOf(v);
   // a version with no text folder would be listed with nothing said about it: fail the build (and the test) instead
   if (!has) throw new Error(`[language-scope] data/texts/${v.work}/${v.id} not found: the language page can't say what it covers.`);
   const scope = describeScope(v, has);
   const book = startBook(v, has, scope);
   return { ...scope, start: book ? { book, chapter: firstChapterWithText(v, book) } : null, known: !!has };
-}
-
-/** A language page's Bibles: how far the best one reaches (the title's "Bible" or "Bible portions") and its scope line. */
-export function bibleSummary(p: Pick<LanguagePage, "versions">): { reach: BibleReach; best: Scope | undefined } {
-  const scopes = p.versions.filter((v) => v.work === "bible").map((v) => versionScope(v));
-  const rank = (s: Scope) => (s.whole === "bible" ? 0 : s.whole === "nt" ? 1 : s.whole === "ot" ? 2 : 3);
-  const best = [...scopes].sort((a, b) => rank(a) - rank(b))[0];
-  return { reach: bibleReach(scopes), best };
 }
