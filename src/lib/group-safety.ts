@@ -113,19 +113,22 @@ export function lineView(s: GroupSafety, line: { id: string; from: string; mine:
 }
 
 /** What the report of one message sends (POST /api/group/<gid>/chat/report, src/lib/group-listings-server.ts). */
-export type MessageReport = { msg: string; reason: MessageReportReason; note: string; text?: string };
+/** `cth` (Dec 29): the SHA-256 (hex) of the message's sealed bytes as this device got them: a message its sender took
+ * back can still be reported with it (the server matches it to the message's tombstone). */
+export type MessageReport = { msg: string; reason: MessageReportReason; note: string; text?: string; cth?: string };
 const REASON_IDS = new Set<string>(MESSAGE_REPORT_REASONS.map((r) => r.id));
 
 /**
  * The report's body. The message's words go only when the reader ticked "include" (the server can't read the chat);
  * nothing about the reader or the sender is in it (the member key in the header only proves membership).
  */
-export function buildMessageReport(o: { msgId: string; reason: string; note: string; includeText: boolean; text: string }): MessageReport {
+export function buildMessageReport(o: { msgId: string; reason: string; note: string; includeText: boolean; text: string; ctHash?: string }): MessageReport {
   const report: MessageReport = {
     msg: o.msgId,
     reason: (REASON_IDS.has(o.reason) ? o.reason : "other") as MessageReportReason,
     note: o.note.trim().slice(0, LISTING.note),
   };
   if (o.includeText && o.text.trim()) report.text = o.text.slice(0, MESSAGE_TEXT_MAX);
+  if (o.ctHash && /^[a-f0-9]{64}$/.test(o.ctHash)) report.cth = o.ctHash;
   return report;
 }

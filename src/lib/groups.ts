@@ -234,6 +234,8 @@ const keysAlways = (code: string) => {
   if (!p) keyCache.set(code, (p = deriveKeys(code, "group")));
   return p;
 };
+/** (Dec 29) The same, for taking back a shared note (group-chat.ts deleteMyLine): it only removes. */
+export const groupKeysAlways = (code: string) => keysAlways(code);
 export const memberId = async (secret: string) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret)));
 
 /** My card for a group, from what this device knows and what I chose to share. */

@@ -10,6 +10,8 @@
 import { useSyncExternalStore } from "react";
 import { getGroups } from "./groups";
 import { openPanel } from "./ui-store";
+import { deleteMyLine, postToGroup } from "./group-chat";
+import { addShare, dropShare, noteMessage, type NoteShare } from "./note-share";
 
 export type VerseShare = { label: string; text: string; href: string };
 
@@ -79,4 +81,31 @@ export function shareVerseToGroup(v: VerseShare) {
   const groups = getGroups();
   if (groups.length === 1) openGroupChat(groups[0].code);
   else openPanel("groups");
+}
+
+/* ---- a study note sent to a group (Dec 29: shared study notes, src/lib/note-share.ts) ---- */
+
+/**
+ * Send a note into one group's chat as a note card (sealed with the group's key, like any message), and remember it
+ * here so the note shows "Shared to <group>". Only ever called from a tap on Send under the note.
+ */
+export async function sendNoteToGroup(code: string, noteId: string, n: NoteShare): Promise<string | null> {
+  const g = getGroups().find((x) => x.code === code);
+  if (!g) return "You’re not in that group any more.";
+  const r = await postToGroup(g, noteMessage(n)).catch((e) => ({ error: (e as Error).message || "Couldn’t send." }));
+  if ("error" in r) return r.error;
+  addShare(noteId, { code, msg: r.id, at: Date.now(), text: n.text.trim() });
+  return null;
+}
+
+/** Take a sent note back out of the group's chat (and forget it here). Null when done; else an error to show. */
+export async function takeBackNote(code: string, msg: string): Promise<string | null> {
+  const g = getGroups().find((x) => x.code === code);
+  if (!g) {
+    dropShare(msg);
+    return "You’re not in that group any more, so it can’t be taken back from here.";
+  }
+  const e = await deleteMyLine(g, msg).catch((x) => (x as Error).message || "Couldn’t take it back.");
+  if (!e) dropShare(msg);
+  return e;
 }

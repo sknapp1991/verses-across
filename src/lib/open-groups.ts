@@ -74,6 +74,16 @@ export type MessageReportReason = (typeof MESSAGE_REPORT_REASONS)[number]["id"];
 export const MESSAGE_TEXT_MAX = 1000;
 /** A chat message id as the chat route makes it (12 characters of a UUID). */
 export const MSG_ID = /^[0-9a-f-]{8,40}$/;
+/** How long chat messages are shown (and a taken-back message's tombstone kept): 90 days. (Dec 29: shared here so the
+ * server, group-server.ts, and the app, note-share.ts, use the same number.) */
+export const CHAT_MAX_AGE = 90 * 86400_000;
+/** The chat log keeps its newest this many messages (group-server.ts postChat; the app tells a trim from a take-back by it). */
+export const CHAT_KEEP = 300;
+/** (Dec 29, Fable) Take-backs per sender per group per day, at most: so a sender can't flood out records of what they took back. */
+export const TAKE_BACKS_PER_DAY = 20;
+/** (Fable, Dec 29, round 3) Take-back records kept per group at most (member ids are free, so the per-sender cap alone
+ * doesn't bound them); more are refused until old ones pass 90 days. */
+export const TAKE_BACKS_PER_GROUP = 2000;
 
 /**
  * The group norms (Dec 22, rec. 6: posted norms cut harassment and help newcomers join in, Matias 2019): shown at the top

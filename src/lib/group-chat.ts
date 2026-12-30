@@ -8,8 +8,9 @@
  * whispers that reach me anyway (an old app, or someone ignoring it) aren't shown here.
  * See src/app/api/group/[gid]/chat/route.ts.
  */
-import { getGroups, keysFor, memberId, updateMyGroup, type Member, type MyGroup } from "./groups";
+import { getGroups, groupKeysAlways, keysFor, memberId, updateMyGroup, type Member, type MyGroup } from "./groups";
 import { fromBase64, open, seal } from "./secret-code";
+import { CHAT_KEEP, CHAT_MAX_AGE, MESSAGE_TEXT_MAX } from "./open-groups";
 
 const toB64 = (b: Uint8Array) => {
   let s = "";
@@ -26,10 +27,17 @@ export type ChatLine = {
   whisper?: { to: string };
   /** Sent by me and stored on the server (✓). */
   mine: boolean;
+  /** (Dec 29) its sealed bytes as stored: a report of a message its sender later took back proves it with their hash. */
+  ct?: string;
+  /** (Dec 29) gone from the server while this chat was open: its sender took it back (shown as a line, still reportable). */
+  takenBack?: boolean;
 };
 type Raw = { id: string; from: string; to?: string; at: number; ct: string };
+/** A message as the server listed it (id and time only). */
+export type RawRef = { id: string; at: number };
 
-const MAX = 1000;
+/** The longest message (open-groups.ts; note-share.ts noteMessage fits a note in it). */
+const MAX = MESSAGE_TEXT_MAX;
 
 const making = new Map<string, Promise<MyGroup | null>>();
 /** This device's whisper key pair for the group (made once, kept with the group). Null if the group was left. */
@@ -68,7 +76,7 @@ function whisperKey(g: MyGroup, theirPub: JsonWebKey): Promise<CryptoKey> {
 }
 
 /** The chat since `etag` (null = changed, with every line I can read), or "same". */
-export async function loadChat(g: MyGroup, members: Member[], etag: string | null): Promise<{ etag: string | null; lines: ChatLine[]; stale: boolean } | "same"> {
+export async function loadChat(g: MyGroup, members: Member[], etag: string | null): Promise<{ etag: string | null; lines: ChatLine[]; stale: boolean; raw: RawRef[] } | "same"> {
   const k = await keysFor(g.code);
   const res = await fetch(`/api/group/${k.id}/chat${etag ? `?etag=${encodeURIComponent(etag)}` : ""}`, { cache: "no-store" });
   if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? "Couldn’t load the chat.");
@@ -93,16 +101,17 @@ export async function loadChat(g: MyGroup, members: Member[], etag: string | nul
           continue;
         }
         const v = await open<{ t: string }>(await whisperKey(g, other.pub), fromBase64(m.ct));
-        lines.push({ id: m.id, from: m.from, at: m.at, text: v.t, whisper: { to: m.to }, mine: m.from === me });
+        lines.push({ id: m.id, from: m.from, at: m.at, text: v.t, whisper: { to: m.to }, mine: m.from === me, ct: m.ct });
       } else {
         const v = await open<{ t: string }>(k.key, fromBase64(m.ct));
-        lines.push({ id: m.id, from: m.from, at: m.at, text: v.t, mine: m.from === me });
+        lines.push({ id: m.id, from: m.from, at: m.at, text: v.t, mine: m.from === me, ct: m.ct });
       }
     } catch {
       /* not readable here (an old key, or someone who left): skip */
     }
   }
-  return { etag: data.etag, lines, stale };
+  // raw: every message the server sent, readable here or not (see takenBackSince)
+  return { etag: data.etag, lines, stale, raw: data.msgs.map((m) => ({ id: m.id, at: m.at })) };
 }
 
 /**
@@ -149,4 +158,48 @@ export async function sendChat(g: MyGroup, members: Member[], input: string): Pr
   });
   if (!res.ok) return (await res.json().catch(() => null))?.error ?? "Couldn’t send.";
   return null;
+}
+
+/**
+ * (Dec 29, shared study notes) Post one line to the whole group (never a whisper), sealed with the group's key like any
+ * other message, and get back the id the server gave it, so the sender can take it back later (src/lib/group-share.ts
+ * sendNoteToGroup). Lines starting with "/" are refused here too.
+ */
+export async function postToGroup(g: MyGroup, text: string): Promise<{ id: string } | { error: string }> {
+  const t = text.trim();
+  if (!t) return { error: "Nothing to send." };
+  if (t.startsWith("/")) return { error: "That can’t be sent." };
+  if (t.length > MAX) return { error: `That’s too long (${MAX} letters at most).` };
+  const k = await keysFor(g.code);
+  const res = await fetch(`/api/group/${k.id}/chat`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-member-key": g.secret },
+    body: JSON.stringify({ ct: toB64(await seal(k.key, { t })) }),
+  });
+  const data = (await res.json().catch(() => null)) as { msg?: { id?: string }; error?: string } | null;
+  if (!res.ok || !data?.msg?.id) return { error: data?.error ?? "Couldn’t send." };
+  return { id: data.msg.id };
+}
+
+/** (Dec 29) Take back one of my own lines (a shared note). Null when it's gone from the chat; else an error to show. */
+export async function deleteMyLine(g: Pick<MyGroup, "code" | "secret">, id: string): Promise<string | null> {
+  // (Fable, Dec 29) works in Private mode too, as leaving a group does: it only removes, and carries nothing about the reader
+  const k = await groupKeysAlways(g.code);
+  const res = await fetch(`/api/group/${k.id}/chat?id=${encodeURIComponent(id)}`, { method: "DELETE", headers: { "x-member-key": g.secret } });
+  if (!res.ok) return (await res.json().catch(() => null))?.error ?? "Couldn’t take it back.";
+  return null;
+}
+
+/**
+ * (Dec 29, Fable) Others' lines shown last time that are gone now because their sender took them back (shown as "took
+ * back a message · Report…" for the rest of the visit). Judged by the server's own list (`raw`, readable here or not), so
+ * a whisper that can't be opened any more isn't counted. Not a take-back: my own lines, lines past 90 days, and, only
+ * when the log was full (CHAT_KEEP, so the server may have trimmed its oldest), lines no newer than the oldest left.
+ */
+export function takenBackSince(prev: readonly ChatLine[], raw: readonly RawRef[], now = Date.now()): ChatLine[] {
+  const ids = new Set(raw.map((m) => m.id));
+  const oldest = raw.length ? Math.min(...raw.map((m) => m.at)) : Infinity;
+  return prev
+    .filter((l) => !l.mine && !l.takenBack && !ids.has(l.id) && l.at >= now - CHAT_MAX_AGE && !(raw.length >= CHAT_KEEP && l.at <= oldest))
+    .map((l) => ({ ...l, takenBack: true }));
 }

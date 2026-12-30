@@ -50,7 +50,7 @@ import {
   type ListingsEnv,
 } from "../src/lib/group-listings-server";
 import { booksOfWork, catalog, sideOfWork } from "../src/lib/catalog";
-import { putCard, putMeta, rolesAction } from "../src/lib/group-server";
+import { deleteChat, postChat, putCard, putMeta, rolesAction } from "../src/lib/group-server";
 import { followListing, keepListing, leaderFollowPlan, MOVE_RECORDS_KEY, saveMoveRecord, takeMoveRecord } from "../src/lib/group-listing-follow";
 
 let pass = 0;
@@ -552,6 +552,62 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
   await bucket.put(`group/${G.gid}/roles`, bytes(JSON.stringify({ owner, mods: {}, joined: {}, at: now })));
   x = await send(G.keys[2], "eeeeeeee-444", "198.51.100.46");
   check("no card and not removed (left, or let back in before reopening): told to open the group again", x.status === 403 && /Open the group again/.test(String(x.body?.error)));
+}
+
+/* ---- 10c2. (Dec 29, Fable) a message its sender took back (a shared note) can still be reported ---- */
+{
+  const G = await makeGroup(3);
+  const [, sender] = G.ids;
+  const ct = btoa("sealed-harassing-words-" + "z".repeat(30));
+  const post = async (key: string, body: Record<string, unknown>) =>
+    J(await postChat(req(`/api/group/${G.gid}/chat`, { method: "POST", key, body: JSON.stringify(body) }), G.gid, bucket));
+  const del = async (key: string, id: string) => J(await deleteChat(req(`/api/group/${G.gid}/chat?id=${id}`, { method: "DELETE", key }), G.gid, bucket));
+  const p = await post(G.keys[1], { ct });
+  const id = String((p.body?.msg as { id?: string })?.id);
+  // the reader's app read it: it has the sealed bytes
+  const readLog = async () => JSON.parse(new TextDecoder().decode(await (await bucket.get(`groupchat/${G.gid}`))!.arrayBuffer())) as { msgs: { id: string; ct: string }[]; gone?: Record<string, unknown>[] };
+  const had = (await readLog()).msgs.find((m) => m.id === id)!.ct;
+  const x0 = await del(G.keys[1], id);
+  check("took back: the sender's delete works", x0.status === 200 && !(await readLog()).msgs.some((m) => m.id === id));
+  const readGone = async () => ((JSON.parse(new TextDecoder().decode(await (await bucket.get(`groupchat-gone/${G.gid}`))!.arrayBuffer())) as { gone?: Record<string, unknown>[] }).gone ?? []);
+  const tomb = await readGone();
+  check("took back: the record is in its own object, not in the chat log", !("gone" in (await readLog())));
+  check("took back: a tombstone with no content (id, sender, times, hash)", tomb.length === 1 && tomb[0].id === id && tomb[0].from === sender && tomb[0].h === (await sha256hex(ct)) && !JSON.stringify(tomb).includes(ct) && Object.keys(tomb[0]).sort().join() === "at,del,from,h,id");
+  const rows = () => db.raw.prepare("SELECT * FROM group_message_reports WHERE gid = ?").all(G.gid) as Record<string, unknown>[];
+  const send = (key: string, body: Record<string, unknown>, ip: string) =>
+    reportMessage(req(`/api/group/${G.gid}/chat/report`, { method: "POST", ip, key, body: JSON.stringify({ reason: "harassment", note: "", msg: id, ...body }) }), G.gid, env).then(J);
+  let x = await send(G.keys[2], {}, "198.51.100.60");
+  check("took back: without proof it's gone (404)", x.status === 404 && rows().length === 0);
+  x = await send(G.keys[2], { cth: await sha256hex("something else entirely") }, "198.51.100.61");
+  check("took back: a wrong hash is refused (404)", x.status === 404 && rows().length === 0);
+  x = await send(G.keys[2], { cth: await sha256hex(had), text: "the words I saw" }, "198.51.100.62");
+  const r = rows();
+  check("took back: the report still lands with the hash of what the reader had", x.status === 200 && x.body?.stored === true && r.length === 1 && r[0].ct_hash === (await sha256hex(ct)) && r[0].text === "the words I saw");
+  x = await send(G.keys[1], { cth: await sha256hex(had) }, "198.51.100.63");
+  check("took back: the sender can't report their own (it's theirs, by the tombstone)", x.status === 403 && rows().length === 1);
+  // the tombstone names the sender, so moderation knows who: same as for a live message
+  check("took back: the tombstone keeps the right sender", tomb[0].from === sender);
+  // a whisper taken back: still only its recipient can report it
+  const w = await post(G.keys[1], { ct, to: G.ids[2] });
+  const wid = String((w.body?.msg as { id?: string })?.id);
+  await del(G.keys[1], wid);
+  x = await reportMessage(req(`/api/group/${G.gid}/chat/report`, { method: "POST", ip: "198.51.100.64", key: G.keys[0], body: JSON.stringify({ reason: "harassment", note: "", msg: wid, cth: await sha256hex(ct) }) }), G.gid, env).then(J);
+  check("took back: a whisper only by the one it was sent to", x.status === 403);
+  x = await reportMessage(req(`/api/group/${G.gid}/chat/report`, { method: "POST", ip: "198.51.100.65", key: G.keys[2], body: JSON.stringify({ reason: "harassment", note: "", msg: wid, cth: await sha256hex(ct) }) }), G.gid, env).then(J);
+  check("took back: …and its recipient can", x.status === 200 && x.body?.stored === true);
+  // after 90 days the tombstone no longer counts
+  const later: ListingsEnv = { ...env, now: () => Date.now() + 91 * 86_400_000 };
+  const p2 = await post(G.keys[1], { ct });
+  const id2 = String((p2.body?.msg as { id?: string })?.id);
+  await del(G.keys[1], id2);
+  x = await reportMessage(req(`/api/group/${G.gid}/chat/report`, { method: "POST", ip: "198.51.100.66", key: G.keys[0], body: JSON.stringify({ reason: "harassment", note: "", msg: id2, cth: await sha256hex(ct) }) }), G.gid, later).then(J);
+  check("took back: after 90 days its tombstone is gone too (404)", x.status === 404);
+  // the next take-back prunes records older than 90 days; fresh ones stay
+  await bucket.put(`groupchat-gone/${G.gid}`, bytes(JSON.stringify({ v: 1, gone: [...(await readGone()), { id: "ffffffff-old", from: sender, at: 1, h: "0".repeat(64), del: Date.now() - 91 * 86_400_000 }] })));
+  const p3 = await post(G.keys[0], { ct });
+  await del(G.keys[0], String((p3.body?.msg as { id?: string })?.id));
+  const after = await readGone();
+  check("took back: old records are pruned at the next take-back, fresh ones kept", !after.some((t) => t.id === "ffffffff-old") && after.some((t) => t.id === id));
 }
 
 /* ---- 10d. (Dec 23, step 2; Fable) a group that moved to a new code leaves the directory ---- */

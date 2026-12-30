@@ -34,6 +34,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { HEX64, json, sha256hex, type Bucket } from "./sync-server";
 import { MOVING_PREFIX, readRoles, rolesMv } from "./group-roles-server";
 import { isRemoved, MOVE_RELIST_GRACE_MS, MOVED_SERVER_TEXT } from "./group-removal";
+import { readTombstones } from "./group-server";
 import { catalog, findBook, sideOfWork } from "./catalog";
 import { LIBRARY_SHELVES, SITE_SIDE, type Side } from "./site";
 import { cleanText, publicTextProblem } from "./text-guard";
@@ -202,6 +203,11 @@ async function limited(limiter: Limiter | undefined, key: string) {
   return !!limiter && !(await limiter.limit({ key }).catch(() => ({ success: true }))).success; // (fails open: see the top)
 }
 const tooMany = () => json({ error: "Too many requests. Please wait a minute." }, 429);
+/**
+ * (Fable, Dec 29, round 3) Take-backs (DELETE /api/group/<gid>/chat) counted per network too, on top of the per-sender
+ * and per-group caps in group-server.ts deleteChat: the same limiter and key style as the directory's (20 a minute).
+ */
+export const takeBackLimited = (request: Request, env: ListingsEnv) => limited(env.DIRECTORY_LIMIT, `takeback:${personOf(request)}`);
 
 /**
  * A request body as text, at most `max` bytes: refused while reading (no content-length needed), so a huge body is
@@ -727,7 +733,12 @@ const MSG_REASONS = new Set<string>(MESSAGE_REPORT_REASONS.map((r) => r.id));
  * sealed bytes (proof the message existed, without its words), whether it was a whisper, the reason, the note, the
  * words if given, and `who` = SHA-256(member id | gid:msg | salt): one report per member per message, whatever their
  * network (the about page says so). The member key itself isn't stored. Only a message in the group's log can be
- * reported; a whisper only by the one it was sent to; never one's own.
+ * reported; a whisper only by the one it was sent to; never one's own. (Dec 29) Or one its sender took back, by a member
+ * whose app still had it: `cth` (the SHA-256 of its sealed bytes) must match the tombstone (group-server.ts deleteChat).
+ * The row doesn't store the sender's member number (the About page lists what a report keeps; the team's action is on
+ * the group, and a group's leader removes a member from their own app): while the message or its tombstone is kept,
+ * gid + msg leads to it. Reports (LISTING.reportKeepDays from `received`) and tombstones (90 days from the take-back)
+ * age separately, so a report can outlive the record of who sent the message.
  */
 export async function reportMessage(request: Request, gid: string, env: ListingsEnv): Promise<Response> {
   try {
@@ -750,8 +761,14 @@ export async function reportMessage(request: Request, gid: string, env: Listings
     if (!msg) return gone();
     const log = await env.SYNC.get(`groupchat/${gid}`);
     if (!log) return gone();
-    const msgs = (JSON.parse(new TextDecoder().decode(await log.arrayBuffer())) as { msgs?: { id: string; from: string; to?: string; ct: string }[] }).msgs ?? [];
-    const m = msgs.find((x) => x && x.id === msg);
+    const parsed = JSON.parse(new TextDecoder().decode(await log.arrayBuffer())) as { msgs?: { id: string; from: string; to?: string; ct: string }[] };
+    const msgs = parsed.msgs ?? [];
+    const live = msgs.find((x) => x && x.id === msg);
+    // (Dec 29, Fable) taken back by its sender (a shared note): its tombstone, when the reporter's app proves it had the
+    // message by sending the SHA-256 of the same sealed bytes
+    const cth = typeof b.cth === "string" && HEX64.test(b.cth) ? b.cth : null;
+    const dead = live || !cth ? undefined : (await readTombstones(env.SYNC, gid, clock(env))).list.find((t) => t.id === msg && t.h === cth);
+    const m = live ? { from: live.from, to: live.to, h: await sha256hex(String(live.ct)) } : dead ? { from: dead.from, to: dead.to, h: dead.h } : null;
     if (!m) return gone();
     if (m.from === me || (m.to && m.to !== me)) return json({ error: "That message can't be reported from here." }, 403);
     const db = env.STATS_DB;
@@ -762,7 +779,7 @@ export async function reportMessage(request: Request, gid: string, env: Listings
     const now = clock(env);
     const res = await db
       .prepare("INSERT OR IGNORE INTO group_message_reports (id, gid, msg, ct_hash, whisper, received, reason, note, text, who, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')")
-      .bind(randomHex(8), gid, msg, await sha256hex(String(m.ct)), m.to ? 1 : 0, iso(now), reason, cleanText(b.note, LISTING.note, true), text, who)
+      .bind(randomHex(8), gid, msg, m.h, m.to ? 1 : 0, iso(now), reason, cleanText(b.note, LISTING.note, true), text, who)
       .run();
     if (Math.random() < 0.1) await pruneListings(db, now).catch(() => {}); // (now and then)
     return json({ ok: true, stored: !!res.meta?.changes });

@@ -25,7 +25,7 @@ import { setMode } from "@/lib/mode";
 import { openRelated, XrefIcon } from "./xref-panel";
 import { AdvancedAsk, AdvancedTag } from "./advanced-ask";
 import { features } from "@/lib/features";
-import { getItem, highlightColours, saveNote, setHighlight, toggle, useStudy, type StudyRef } from "@/lib/study";
+import { getItem, highlightColours, itemId, saveNote, setHighlight, toggle, useStudy, type StudyRef } from "@/lib/study";
 import { closeVerseMenu, toast, useUi } from "@/lib/ui-store";
 import { openFeedback } from "@/lib/feedback";
 import { MAIL_CHOICES, mailWith, openEmail, setMailWith } from "@/lib/email-with";
@@ -35,6 +35,7 @@ import { renderVerseImage, shareVerseImage } from "@/lib/verse-image";
 import { ChatIcon, CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, NoteIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
 import { useGroups } from "@/lib/groups";
 import { shareVerseToGroup } from "@/lib/group-share";
+import { NoteShare } from "./note-share";
 import { copyLink, shareLink } from "@/lib/share-link";
 import { Modal } from "./modal";
 import { usePrivate } from "@/lib/privacy";
@@ -404,6 +405,8 @@ function MenuBody({
               />
             </label>
           )}
+          {/* (Dec 29) shared study notes: "Send to a group" (only in a group), and "Shared to <group>" with Take back */}
+          {noteOpen && <NoteShare noteId={itemId("note", r)} note={note} label={reference} href={link()} beforeSend={saveIfChanged} />}
         </section>
 
         <section aria-label={tr("verse.understand")} className="space-y-2">

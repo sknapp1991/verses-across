@@ -45,6 +45,7 @@ import {
   removeProblem,
   unremoveProblem,
 } from "./group-removal";
+import { CHAT_KEEP, CHAT_MAX_AGE, MSG_ID, TAKE_BACKS_PER_DAY, TAKE_BACKS_PER_GROUP } from "./open-groups";
 
 const AWAY = 30 * 86_400_000;
 const bare = (etag: string) => etag.replace(/^W\//, "").replace(/"/g, "");
@@ -164,9 +165,36 @@ export async function deleteCard(request: Request, gid: string, member: string, 
 /* ---------------- POST /api/group/<gid>/chat ---------------- */
 
 export type ChatMsg = { id: string; from: string; to?: string; at: number; ct: string };
+/**
+ * (Dec 29, Fable) A message its sender took back (deleteChat): no content, only who sent it (and to whom, for a
+ * whisper), when, a SHA-256 of its sealed bytes and when it was taken back. Kept CHAT_MAX_AGE after that, so a member who
+ * already had the message can still report it (src/lib/group-listings-server.ts reportMessage): their app sends the
+ * same hash, which proves the message existed from that sender. (Fable, Dec 29, round 3) Kept in their own object,
+ * `groupchat-gone/<gid>` (goneKey), so the chat's reads and posts never carry them: only a take-back and a report read
+ * it. Never sent to apps.
+ */
+export type ChatTombstone = { id: string; from: string; to?: string; at: number; h: string; del: number };
 type Log = { v: 1; msgs: ChatMsg[] };
-export const CHAT_KEEP = 300;
-export const CHAT_MAX_AGE = 90 * 86400_000;
+type Gone = { v: 1; gone: ChatTombstone[] };
+export const goneKey = (gid: string) => `groupchat-gone/${gid}`;
+/** The tombstones still kept for a group (none when its object is missing or damaged). */
+export async function readTombstones(bucket: Pick<Bucket, "get">, gid: string, now = Date.now()): Promise<{ list: ChatTombstone[]; etag: string | null }> {
+  const obj = await bucket.get(goneKey(gid));
+  if (!obj) return { list: [], etag: null };
+  try {
+    return { list: liveTombstones(JSON.parse(new TextDecoder().decode(await obj.arrayBuffer())) as Gone, now), etag: obj.httpEtag };
+  } catch {
+    return { list: [], etag: obj.httpEtag };
+  }
+}
+/**
+ * The tombstones still kept (taken back within CHAT_MAX_AGE). (Fable, Dec 29) None is ever pushed out by count, so no
+ * one's later take-backs can evict another record; their number is bounded instead by TAKE_BACKS_PER_DAY per sender
+ * and TAKE_BACKS_PER_GROUP per group (deleteChat), and per network by the route (takeBackLimited).
+ */
+export const liveTombstones = (log: { gone?: unknown }, now = Date.now()): ChatTombstone[] =>
+  (Array.isArray(log.gone) ? (log.gone as ChatTombstone[]) : []).filter((t) => t && typeof t.id === "string" && typeof t.h === "string" && typeof t.del === "number" && t.del >= now - CHAT_MAX_AGE);
+export { CHAT_KEEP, CHAT_MAX_AGE };
 const B64 = /^[A-Za-z0-9+/=]{24,8000}$/;
 /** The stored log; a damaged one counts as empty (rather than blocking the chat for good). */
 export const parseLog = async (obj: { arrayBuffer(): Promise<ArrayBuffer> }): Promise<Log> => {
@@ -216,6 +244,56 @@ export async function postChat(request: Request, gid: string, bucket: Bucket): P
     }
     const r = await bucket.put(key, data, { onlyIf: { etagMatches: bare(obj.httpEtag) } });
     if (r) return json({ ok: true, msg, etag: r.httpEtag });
+  }
+  return json({ error: "Busy. Try again." }, 409);
+}
+
+/* ---------------- DELETE /api/group/<gid>/chat?id=… ---------------- */
+
+/**
+ * (Dec 29, shared study notes) Take back one of my own messages: the app offers it for a note sent to the group (a
+ * note card), so the sharer can unshare. The server can't tell a note from any other message (they're sealed), so
+ * the rule is only "your own": the message's `from` must be the SHA-256 of x-member-key. Allowed for a removed id and
+ * in a group that moved (it only removes). Gone already (aged out, or taken back on another device) counts as done.
+ * The words go; a content-free tombstone stays 90 days (ChatTombstone) so the message can still be reported. At most
+ * TAKE_BACKS_PER_DAY a day per sender and TAKE_BACKS_PER_GROUP kept per group (429 after), and no tombstone is ever
+ * pushed out. (The route also counts take-backs per network: group-listings-server.ts takeBackLimited.)
+ */
+export async function deleteChat(request: Request, gid: string, bucket: Bucket, now = Date.now()): Promise<Response> {
+  if (!HEX64.test(gid)) return json({ error: "Not found" }, 404);
+  const secret = request.headers.get("x-member-key") ?? "";
+  if (secret.length < 32) return json({ error: "Not allowed" }, 403);
+  const id = new URL(request.url).searchParams.get("id") ?? "";
+  if (!MSG_ID.test(id)) return json({ error: "Bad request" }, 400);
+  const from = await sha256hex(secret);
+  const key = `groupchat/${gid}`;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const obj = await bucket.get(key);
+    if (!obj) return json({ ok: true, gone: true });
+    const log = await parseLog(obj);
+    const msg = log.msgs.find((m) => m.id === id);
+    if (!msg) return json({ ok: true, gone: true });
+    if (msg.from !== from) return json({ error: "You can only take back your own message." }, 403);
+    // (Fable, Dec 29) the record first, in its own object: at most TAKE_BACKS_PER_DAY a day per sender, and at most
+    // TAKE_BACKS_PER_GROUP kept in a group (member ids are free to make): refused beyond either, nothing ever evicted
+    const { list, etag } = await readTombstones(bucket, gid, now);
+    if (!list.some((t) => t.id === id)) {
+      if (list.filter((t) => t.from === from && t.del > now - 86_400_000).length >= TAKE_BACKS_PER_DAY)
+        return json({ error: "You’ve taken back a lot of messages today. Please try again tomorrow." }, 429);
+      if (list.length >= TAKE_BACKS_PER_GROUP) return json({ error: "Too many messages have been taken back in this group lately. Please try again later." }, 429);
+      const t: ChatTombstone = { id: msg.id, from: msg.from, ...(msg.to ? { to: msg.to } : {}), at: msg.at, h: await sha256hex(String(msg.ct)), del: now };
+      const data = enc({ v: 1, gone: [...list, t] } satisfies Gone);
+      const w = etag ? await bucket.put(goneKey(gid), data, { onlyIf: { etagMatches: bare(etag) } }) : (await bucket.head(goneKey(gid))) ? null : await bucket.put(goneKey(gid), data);
+      if (!w) continue; // someone else's take-back landed first: read both again
+      // (Fable, Dec 29, round 4) the very first record has no etag to match, and the bucket can't put "only if absent":
+      // two first take-backs at once could each create the object, and the last would win. Read it back; if mine isn't
+      // there, go round again (the list now has theirs, with an etag, so mine is added after it).
+      if (!etag && !(await readTombstones(bucket, gid, now)).list.some((t) => t.id === id)) continue;
+    }
+    // then the words go (if this write loses a race, the loop finds the record already there and only retries this)
+    log.msgs = log.msgs.filter((m) => m.id !== id);
+    const r = await bucket.put(key, enc(log), { onlyIf: { etagMatches: bare(obj.httpEtag) } });
+    if (r) return json({ ok: true, etag: r.httpEtag });
   }
   return json({ error: "Busy. Try again." }, 409);
 }

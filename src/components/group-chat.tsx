@@ -12,7 +12,7 @@
  * groups-section.tsx), and a removed member reads on without the message box.
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ensureWhisperKeys, loadChat, sendChat, type ChatLine } from "@/lib/group-chat";
+import { deleteMyLine, ensureWhisperKeys, loadChat, sendChat, takenBackSince, type ChatLine } from "@/lib/group-chat";
 import { getGroups, reportChatMessage, type Member, type MyGroup } from "@/lib/groups";
 import { buildMessageReport, lineView, readSafety, safetyVersion, setHidden, setMuted, subscribeSafety } from "@/lib/group-safety";
 import { GROUP_NORMS, LISTING, MESSAGE_REPORT_REASONS } from "@/lib/open-groups";
@@ -20,7 +20,29 @@ import { Modal } from "./modal";
 import { CloseIcon } from "./icons";
 import { markChatSeen } from "@/lib/group-unread";
 import { parseVerseMessage, setPendingVerse, usePendingVerse, verseMessage } from "@/lib/group-share";
+import { dropShare, isNoteMessage, parseNoteMessage } from "@/lib/note-share";
+import { hex } from "@/lib/secret-code";
 import Link from "next/link";
+
+/** (Dec 29) A study note someone sent from the verse menu (src/lib/note-share.ts): the verse, then their words. */
+function NoteCard({ text }: { text: string }) {
+  const n = parseNoteMessage(text);
+  if (!n) return <span className="text-ink">{text}</span>;
+  const body = (
+    <>
+      <span className="block text-xs font-semibold text-accent">📝 Note on {n.label}</span>
+      <span className="mt-0.5 block whitespace-pre-line text-[15px] leading-snug text-ink">{n.text}</span>
+    </>
+  );
+  return n.path ? (
+    <Link href={n.path} className="mt-1 block rounded-lg border-l-2 border-accent bg-raised px-3 py-2 hover:bg-panel">
+      {body}
+      <span className="mt-1 block text-[11px] text-faint">Open the passage →</span>
+    </Link>
+  ) : (
+    <span className="mt-1 block rounded-lg border-l-2 border-accent bg-raised px-3 py-2">{body}</span>
+  );
+}
 
 /** A verse sent from the verse menu (chat v2, hub 9e229ae8): a card; tap it and you're at that passage. */
 function VerseCard({ text }: { text: string }) {
@@ -195,7 +217,9 @@ function ReportMessage({ g, line, name, muted, onClose }: { g: MyGroup; line: Ch
         setErr(null);
         try {
           const me = getGroups().find((x) => x.code === g.code) ?? g;
-          await reportChatMessage(me, buildMessageReport({ msgId: line.id, reason, note, includeText: include, text: line.text }));
+          // (Dec 29) the hash of its sealed bytes: a message its sender took back can still be reported with it
+          const ctHash = line.ct ? hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(line.ct))) : undefined;
+          await reportChatMessage(me, buildMessageReport({ msgId: line.id, reason, note, includeText: include, text: line.text, ctHash }));
           setSent(true);
         } catch (x) {
           setErr((x as Error).message);
@@ -287,6 +311,14 @@ export function GroupChat({
   // muted members' messages opened with "Show" (this time only), and the message being reported
   const [revealed, setRevealed] = useState<string[]>([]);
   const [reporting, setReporting] = useState<ChatLine | null>(null);
+  // (Dec 29) my own note card being taken back (asked first, inline under it)
+  const [takingBack, setTakingBack] = useState<string | null>(null);
+  const [takeBusy, setTakeBusy] = useState(false);
+  const takeLock = useRef(false); // (a double tap sends one request)
+  // (Dec 29, Fable) others' messages that vanished from the server while this chat was open (their sender took them
+  // back): still shown as a line with Report…, so taking a message back can't be used to dodge a report. This visit only.
+  const takenBack = useRef(new Map<string, ChatLine>());
+  const lastLines = useRef<ChatLine[]>([]);
   const [lines, setLines] = useState<ChatLine[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -318,7 +350,10 @@ export function GroupChat({
         if (count.current >= 0 && r.lines.length !== count.current) busyUntil.current = Date.now() + 60_000;
         count.current = r.lines.length;
         etag.current = r.etag;
-        setLines(r.lines);
+        // gone since the last look, but not by age or the 300-message trim: taken back by its sender
+        for (const l of takenBackSince(lastLines.current, r.raw)) takenBack.current.set(l.id, l);
+        lastLines.current = r.lines;
+        setLines([...r.lines, ...takenBack.current.values()].sort((a, b) => a.at - b.at));
         // shown: nothing up to the newest line is unread any more (the unread dot, hub a92da77c)
         if (r.lines.length) markChatSeen(g.code, Math.max(...r.lines.map((l) => l.at)));
         // someone new, or a whisper key we don't have yet: reload the group's list (at most every 20 s)
@@ -514,6 +549,15 @@ export function GroupChat({
                 </button>
               </p>
             );
+          if (l.takenBack)
+            return (
+              <p key={l.id} className="text-xs text-faint">
+                {nameOf(l.from)} took back a message ·{" "}
+                <button type="button" id={ids(l).more} onClick={() => setReporting(l)} className="underline underline-offset-2 hover:text-muted">
+                  Report…
+                </button>
+              </p>
+            );
           if (shown === "muted" && !revealed.includes(l.id))
             return (
               <p key={l.id} className="text-xs text-faint">
@@ -553,7 +597,13 @@ export function GroupChat({
                 </span>
               )}
               <span className={l.whisper ? "" : "text-faint"}>: </span>
-              {l.text.startsWith("📖 ") && !l.whisper ? <VerseCard text={l.text} /> : <span className={l.whisper ? "" : "text-ink"}>{l.text}</span>}
+              {l.text.startsWith("📖 ") && !l.whisper ? (
+                <VerseCard text={l.text} />
+              ) : isNoteMessage(l.text) && !l.whisper ? (
+                <NoteCard text={l.text} />
+              ) : (
+                <span className={l.whisper ? "" : "text-ink"}>{l.text}</span>
+              )}
               <span className="ml-1.5 whitespace-nowrap text-[11px] text-faint">
                 {time(l.at)}
                 {l.mine && (
@@ -565,6 +615,48 @@ export function GroupChat({
               </span>
               {/* hide, mute, report: someone else's message only */}
               {!l.mine && <MessageMenu id={ids(l).more} label={`More for ${nameOf(l.from)}'s message`} items={menuFor(l, nameOf(l.from))} />}
+              {/* (Dec 29) my own shared note: I can take it back (other messages of mine stay as they are) */}
+              {l.mine && !l.whisper && isNoteMessage(l.text) && takingBack !== l.id && (
+                <MessageMenu id={ids(l).more} label="More for your note" items={[{ label: "Take this note back…", onSelect: () => setTakingBack(l.id) }]} />
+              )}
+              {takingBack === l.id && (
+                <span role="alert" className="mt-1 block text-xs leading-snug text-muted">
+                  Take this note out of the chat? Anyone who already saw it may have read it.{" "}
+                  <button
+                    type="button"
+                    disabled={takeBusy}
+                    onClick={async () => {
+                      if (takeLock.current) return;
+                      takeLock.current = true;
+                      setTakeBusy(true);
+                      const e = await deleteMyLine(g, l.id).catch((x) => (x as Error).message || "Couldn’t take it back.");
+                      takeLock.current = false;
+                      setTakeBusy(false);
+                      setTakingBack(null);
+                      if (e) return setErr(e);
+                      dropShare(l.id);
+                      setErr(null);
+                      busyUntil.current = Date.now() + 60_000;
+                      await poll();
+                    }}
+                    className="min-h-9 font-semibold text-accent underline underline-offset-2"
+                  >
+                    {takeBusy ? "One moment…" : "Take it back"}
+                  </button>{" "}
+                  ·{" "}
+                  <button
+                    type="button"
+                    disabled={takeBusy}
+                    onClick={() => {
+                      setTakingBack(null);
+                      focusSoon(ids(l).more);
+                    }}
+                    className="min-h-9 underline underline-offset-2 hover:text-ink"
+                  >
+                    Keep it there
+                  </button>
+                </span>
+              )}
             </div>
           );
         })}
@@ -659,7 +751,9 @@ export function GroupChat({
           next name. Anyone with this group&rsquo;s code can read the chat; a whisper only the two of you. Messages stay
           after someone leaves. The ⋯ on a message hides it, mutes its sender (only on this device; they aren&rsquo;t told) or
           reports it to the team; the group&rsquo;s leader and co-leaders can also remove its sender from the group. Someone you
-          muted who comes back under a new name would need muting again.
+          muted who comes back under a new name would need muting again. A note sent from a verse (Send to a group, under
+          your note) shows as a card; its sender can take it back with its ⋯, which removes it from the chat, though anyone
+          who already saw it may have read it. Someone whose chat was open when it was taken back can still report it.
           {g.noWhispers && " Whispers are off for you in this group (Settings), so others can’t whisper you here."}
         </p>
       </details>

@@ -9,7 +9,8 @@
  * - the feedback form (src/components/feedback-dialog.tsx): shows the email address to copy instead;
  * - the anonymous reading counts (src/lib/count.ts): not sent;
  * - sync (src/lib/sync.ts) and study groups (src/lib/groups.ts): paused (joining or reporting an open group too;
- *   browsing the open groups directory sends nothing about the reader, so it carries on);
+ *   browsing the open groups directory sends nothing about the reader, so it carries on; nor do leaving a group and
+ *   taking back a note shared to a group (Dec 29, src/lib/group-chat.ts deleteMyLine): they only remove, so they work);
  * - the Android testers' chat on /testers (src/components/testers-chat.tsx): off.
  * Downloading texts and audio sends nothing about the reader, so it carries on.
  */

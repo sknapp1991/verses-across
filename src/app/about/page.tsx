@@ -195,7 +195,7 @@ export default function AboutPage() {
             <li>
               <strong className="text-ink">Private mode.</strong> Apart from the anonymous totals below, nothing is collected unless you send it
               (for example a feedback report or a question to the helper). To switch even that off, turn on Private mode (Settings, from the menu ☰ on a phone or Display options on a computer, then Privacy): the helper, the
-              feedback form, the anonymous counts, {LIB ? "sync and study groups" : "sync, study groups, the daily verse notification and the testers’ chat"} stop, and nothing leaves your device.
+              feedback form, the anonymous counts, {LIB ? "sync and study groups" : "sync, study groups, the daily verse notification and the testers’ chat"} stop, and nothing leaves your device, except two requests that only remove something: leaving a study group, and taking back a note you shared to one. Each sends the group&rsquo;s id, your member key for that group and, for a take-back, the message&rsquo;s id; like any request, it also reaches our server with your IP address.
             </li>
             <li>
               When you open or hover over a name in one of the helper&rsquo;s answers (a person or place in blue), your browser asks Wikipedia for
@@ -251,7 +251,7 @@ export default function AboutPage() {
               (it shows none older than 90 days and removes them the next time someone writes; a group that moved to a new code
               takes no more messages, so its old chat stays stored, still unreadable to us, though never shown past 90 days), can&rsquo;t read any of
               them, and sees only when each was sent, by which anonymous member number, and to whom a whisper goes.
-              Messages stay after you leave a group. If you report a message, we keep the reason, your note, and the
+              Messages stay after you leave a group. A note you send to a group (Send to a group, under a note) is a chat message like the others, encrypted the same way; you can take it back, which deletes its words from the server, though anyone who already saw it may have read it (taking back is limited to 20 messages a day per person and 20 a minute per network, and can be refused for up to 90 days if a group has had very many messages taken back). We then keep a record of it without its words for 90 days: the message&rsquo;s id, when it was sent and taken back, the sender&rsquo;s anonymous member number, a whisper&rsquo;s recipient, and a fingerprint of it. That lets someone who saw it still report it while the chat that showed it is open; after 90 days the record is ignored, and it is removed the next time anyone in the group takes a message back. A report of it keeps its words only if the reporter ticked the box, for 90 days from the report (reports and these records age separately). If you report a message, we keep the reason, your note, and the
               message&rsquo;s words only if you tick the box, for 90 days, with a scrambled form of your member number so each
               person counts once.
             </li>
@@ -308,7 +308,7 @@ export default function AboutPage() {
                 privacy@versesacross.com
               </a>{" "}
               with roughly what you sent and when, and we&rsquo;ll delete it within 30 days. Your locked sync copy (with your study groups):
-              delete it yourself in My Study → Sync. Kept only for a set time, then deleted automatically:{!LIB && " testers’ chat posts after 30 days and"} reports
+              delete it yourself in My Study → Sync. A note you shared to a group: take it back from the note or from its ⋯ menu in the chat. Kept only for a set time, then deleted automatically:{!LIB && " testers’ chat posts after 30 days and"} reports
               of a group message after 90 days; group chat messages, which we can&rsquo;t read, stop being shown after 90 days. Helper
               conversations are never stored. The anonymous counts can&rsquo;t be deleted for one person, because nothing in them points to you;
               Private mode stops them.

@@ -18,6 +18,7 @@ import { openSyncDialog, syncSummary } from "./sync-dialog";
 import { useSync } from "@/lib/sync";
 import { useReaderState } from "./use-reader-state";
 import { PanelHeader } from "./panel-header";
+import { NoteSharedLine } from "./note-share";
 import { ArticlesStudyTab } from "./articles-study-tab";
 import { OTHER_NAME, SITE_SIDE } from "@/lib/site";
 import { fromOtherSite, inScope, setStudyScope, useStudyScope } from "@/lib/study-scope";
@@ -404,6 +405,7 @@ function Row({ item, onNavigate }: { item: Entry; onNavigate?: () => void }) {
           </span>
         )}
         {item.kind === "note" && <span className="mt-0.5 block whitespace-pre-line text-sm">{item.text}</span>}
+        {item.kind === "note" && <NoteSharedLine noteId={item.id} />}
         {item.verse && text && (
           <span className="mt-0.5 line-clamp-2 block rounded-sm font-serif text-sm text-muted" style={bg ? { background: bg } : undefined}>
             {text}
