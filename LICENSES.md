@@ -429,6 +429,13 @@ translation's own words (the Bíblia Livre, CC BY 4.0), those words keep that tr
   the Greek and does not reproduce it), shown the same way in its column. Second pass on every verse, plus a final
   random sample, in `docs/gap-fill-deut-ru.md`.
 
+## Reading plans (added Dec 29 2026)
+
+- **M'Cheyne's Bible in a year**: Robert Murray M'Cheyne, *Daily Bread: a calendar for reading through the Word of God
+  in a year* (1842), public domain. Day-by-day table transcribed from willswire/mcheyne (github.com/willswire/mcheyne,
+  Apache-2.0), checked against speric/mcheyne-api and a scan of the 1878 printing in Bonar's *Memoir and Remains*
+  (archive.org: memoirremainsofr00bona). Sources and checks: `docs/reading-plans.md`.
+
 ## Notes and flags
 
 - **KJV in the United Kingdom:** letters patent give Cambridge University Press, Oxford University Press

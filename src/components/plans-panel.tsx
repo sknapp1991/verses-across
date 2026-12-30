@@ -13,6 +13,9 @@ import {
   dayNote,
   isOwnPlan,
   planDays,
+  catchUp,
+  pickUpPlan,
+  planRows,
   planStanding,
   PLANS,
   STARTER_PLANS,
@@ -40,8 +43,10 @@ import { PanelHeader } from "./panel-header";
 import { noteBookPlanDays, planDone, setPlanTick } from "@/lib/book-plan-progress";
 import { stopAsks } from "@/lib/book-plans";
 import { tNow } from "@/i18n/use-t";
+import type { PlanRef } from "@/lib/reading-plans";
 
-const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
+// (a day that reads only part of a chapter, M'Cheyne's Psalm 119: "Psalm 119:1–24")
+const label = (r: PlanRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book) + (r.part ? `:${r.part}` : "");
 
 export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
   const [tab, setTab] = useState<GuidedTab>("foryou"); // opens on "For you"; each tab keeps its own look
@@ -102,27 +107,50 @@ function PlansTab({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function PlanRows({ plans, onStart }: { plans: PlanDef[]; onStart: (p: PlanDef) => void }) {
+  const start = (p: PlanDef) => {
+    startPlan(p.id);
+    onStart(p);
+    toast(tNow("toast.started", { name: p.name }));
+  };
+  const button = (p: PlanDef) => (
+    <button
+      type="button"
+      onClick={() => start(p)}
+      aria-label={`Start ${p.name}`}
+      className="min-h-10 shrink-0 rounded-lg border border-accent px-3 text-sm font-medium text-accent hover:bg-accent-soft"
+    >
+      Start
+    </button>
+  );
   return (
     <ul className="divide-y divide-line/70">
-      {plans.map((p) => (
-        <li key={p.id} className="flex items-center gap-3 px-2 py-2.5">
-          <span className="min-w-0 flex-1">
-            <span className="block font-medium">{p.name}</span>
-            <span className="block text-xs text-muted">{p.blurb}</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              startPlan(p.id);
-              onStart(p);
-              toast(tNow("toast.started", { name: p.name }));
-            }}
-            className="min-h-10 shrink-0 rounded-lg border border-accent px-3 text-sm font-medium text-accent hover:bg-accent-soft"
-          >
-            Start
-          </button>
-        </li>
-      ))}
+      {planRows(plans).map((row) =>
+        Array.isArray(row) ? (
+          // one title, a choice of order under it (each with its own Start)
+          <li key={row[0].group?.id} className="px-2 py-2.5">
+            <span className="block font-medium">{row[0].group?.title}</span>
+            <ul className="mt-1 space-y-2">
+              {row.map((p) => (
+                <li key={p.id} className="flex items-center gap-3">
+                  <span className="min-w-0 flex-1 border-l-2 border-line pl-2.5">
+                    <span className="block text-sm text-ink">{p.group?.choice}</span>
+                    <span className="block text-xs text-muted">{p.blurb}</span>
+                  </span>
+                  {button(p)}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li key={row.id} className="flex items-center gap-3 px-2 py-2.5">
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium">{row.name}</span>
+              <span className="block text-xs text-muted">{row.blurb}</span>
+            </span>
+            {button(row)}
+          </li>
+        ),
+      )}
     </ul>
   );
 }
@@ -209,6 +237,12 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
       <div className="border-t border-line px-3 pb-2 pt-1">
       {today ? (
         <>
+          {plan.order && (
+            <p className="mt-1.5 text-xs text-faint">
+              Order: {plan.order}
+              {plan.repeats && ". A chapter that comes up twice is ticked each time, counting from the day you started."}
+            </p>
+          )}
           {dayNote(plan, next) && <p className="mt-1.5 text-sm text-muted">{dayNote(plan, next)}</p>}
           <ul className="mt-1.5 space-y-1">
             {today.map((r) => {
@@ -233,6 +267,23 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
           <button type="button" onClick={markDay} className="mt-2 min-h-9 w-full rounded-lg border border-line text-sm hover:border-faint">
             Mark day {next + 1} as read
           </button>
+          {/* missed days: read on from here whenever, or make this day today's (the plan's last day moves later with it) */}
+          {behind > 0 && !plan.bookPlan && (
+            <p className="mt-2 text-xs text-muted">
+              {catchUp(next).before}{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  pickUpPlan(plan.id, next);
+                  toast(catchUp(next).done);
+                }}
+                className="min-h-10 font-semibold text-accent underline-offset-2 hover:underline"
+              >
+                {catchUp(next).button}
+              </button>{" "}
+              {catchUp(next).after}
+            </p>
+          )}
         </>
       ) : null}
       {/* Only while it still applies (gone once anything else is ticked or unticked). */}

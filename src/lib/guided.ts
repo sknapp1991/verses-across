@@ -17,6 +17,7 @@ export const PLAN_WORK: Record<string, string> = {
   "psalms-30": "bible",
   "nt-90": "bible",
   "bible-365": "bible",
+  "mcheyne-365": "bible",
   "torah-50": "tanakh",
   "quran-30": "quran",
   "gita-18": "gita",

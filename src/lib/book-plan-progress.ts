@@ -13,8 +13,9 @@ import { dayKey, getActivity, useActivity } from "./activity";
 import { bookPlanDef, bookPlanId, planDayStart, readSince } from "./book-plans";
 import type { BookRef } from "./catalog";
 import { notePlanDay } from "./depth";
-import { planDays, planStanding, useStartedPlans, type PlanDef } from "./plans";
-import { getItem, markForPlan, toggle, untickSince, useStudy } from "./study";
+import { getStartedPlans, planDays, planStanding, useStartedPlans, type PlanDef } from "./plans";
+import { repeatDone, type PlanRef } from "./reading-plans";
+import { getItem, markForPlan, toggle, untickOnceSince, untickSince, useStudy } from "./study";
 
 const isStudied = (r: BookRef) => !!getItem("studied", r);
 
@@ -24,12 +25,24 @@ const sinceOf = (plan: Pick<PlanDef, "since">, start: number) => (typeof plan.si
 /**
  * Is a chapter read for this plan? Built-in and own plans: its "studied" tick, whenever made. A book plan: ticked,
  * studied again or ticked for a plan at or after the plan's `since` (book-plans.ts readSince), so a book can be read
- * again with a new plan.
+ * again with a new plan. A plan whose chapters come up more than once (M'Cheyne): ticked as many times since the plan
+ * began as this is the chapter's time in the plan (reading-plans.ts repeatDone), so the second reading of John 3 isn't
+ * done by the first.
  */
-export function planDone(plan: Pick<PlanDef, "bookPlan" | "since">, start: number): (r: BookRef) => boolean {
+export function planDone(plan: Pick<PlanDef, "bookPlan" | "since"> & Partial<Pick<PlanDef, "id" | "repeats">>, start: number): (r: BookRef) => boolean {
+  if (plan.repeats) {
+    const since = repeatSince(plan, start);
+    return (r) => repeatDone(getItem("studied", r), r as PlanRef, since);
+  }
   if (!plan.bookPlan) return isStudied;
   const since = sinceOf(plan, start);
   return (r) => readSince(getItem("studied", r), since);
+}
+
+/** A plan whose chapters come up more than once (M'Cheyne): its ticks count from its entry's `since` (plans.ts startPlan), else midnight of its start day. */
+function repeatSince(plan: Partial<Pick<PlanDef, "id">>, start: number): number {
+  const s = plan.id ? getStartedPlans()[plan.id]?.since : undefined;
+  return typeof s === "number" ? s : planDayStart(start);
 }
 
 /**
@@ -37,9 +50,11 @@ export function planDone(plan: Pick<PlanDef, "bookPlan" | "since">, start: numbe
  * (study.ts markForPlan: not a re-read, no extra XP); an untick takes back only what was ticked since the plan began
  * (earlier studies stay). Other plans: the plain toggle.
  */
-export async function setPlanTick(plan: Pick<PlanDef, "bookPlan" | "since">, start: number, r: BookRef, on: boolean): Promise<void> {
+export async function setPlanTick(plan: Pick<PlanDef, "bookPlan" | "since"> & Partial<Pick<PlanDef, "id" | "repeats">>, start: number, r: BookRef, on: boolean): Promise<void> {
   const done = planDone(plan, start)(r);
   if (done === on) return;
+  // a chapter that comes up again (M'Cheyne): one more plan tick, or take back the latest one since the plan began
+  if (plan.repeats) return on ? markForPlan(r) : untickOnceSince(r, repeatSince(plan, start));
   if (!plan.bookPlan) return void toggle("studied", r);
   if (on) await markForPlan(r);
   else await untickSince(r, sinceOf(plan, start));

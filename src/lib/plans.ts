@@ -12,7 +12,8 @@ import { SITE_SIDE, type Side } from "./site";
 import { touch } from "./stamps";
 import { dayIndex } from "./local-day";
 import { STARTERS, starterDays } from "./starter-plans";
-import { bookPlanDefs, bookPlanEntry, bookPlanId, isBookPlanId, type StartMode } from "./book-plans";
+import { bookPlanDefs, bookPlanEntry, bookPlanId, isBookPlanId, planDayStart, type StartMode } from "./book-plans";
+import { mcheyneDays, pickUpStart } from "./reading-plans";
 
 /** side: the site the plan's texts are on (each site offers only its own plans; scriptures when left out). */
 /** `fixedDays`: the reader's own plan, already split into days (with a note each); planDays uses it as it is. */
@@ -34,12 +35,23 @@ export type PlanDef = {
   /** A book plan's ticks count from this time (book-plans.ts bookPlanEntry), and its XP days from `paced`. */
   since?: number;
   paced?: number;
+  /** A built-in plan already split into days (M'Cheyne's calendar): stopped, never deleted, like the starters. */
+  builtIn?: boolean;
+  /**
+   * Its chapters come up more than once (M'Cheyne: the New Testament and Psalms twice, long chapters split): each time
+   * counts only when ticked again since the plan began (reading-plans.ts repeatDone; book-plan-progress.ts planDone).
+   */
+  repeats?: boolean;
+  /** The order the plan reads in, in a few words (shown on the plan: the Bible-in-a-year plans differ only in this). */
+  order?: string;
+  /** Plans offered together as choices of one row in the Plans list ("The Bible in a year"). */
+  group?: { id: string; title: string; choice: string };
 };
 
 /** A day's one-line note (starter plans and the reader's own), or null. */
 export const dayNote = (p: Pick<PlanDef, "fixedDays">, i: number): string | null => p.fixedDays?.[i]?.note?.trim() || null;
 /** The reader's own plan (made with the helper), as opposed to a built-in one: only these are deleted rather than stopped. */
-export const isOwnPlan = (p: Pick<PlanDef, "fixedDays" | "starter" | "bookPlan">) => !!p.fixedDays && !p.starter && !p.bookPlan;
+export const isOwnPlan = (p: Pick<PlanDef, "fixedDays" | "starter" | "bookPlan" | "builtIn">) => !!p.fixedDays && !p.starter && !p.bookPlan && !p.builtIn;
 
 const QURAN_VERSES = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]; // prettier-ignore
 
@@ -55,7 +67,28 @@ export const ALL_PLANS: PlanDef[] = [
   { id: "gospels-30", name: "The Gospels in 30 days", blurb: "Matthew, Mark, Luke and John — about 3 chapters a day.", days: 30, chapters: () => chaptersOf("bible", (b) => ["mat", "mrk", "luk", "jhn"].includes(b.id)) },
   { id: "psalms-30", name: "Psalms in 30 days", blurb: "5 psalms a day.", days: 30, chapters: () => chaptersOf("bible", (b) => b.id === "psa") },
   { id: "nt-90", name: "New Testament in 90 days", blurb: "About 3 chapters a day.", days: 90, chapters: () => chaptersOf("bible", (b) => b.collection.id === "nt") },
-  { id: "bible-365", name: "The Bible in a year", blurb: "Old and New Testaments — about 3 chapters a day.", days: 365, chapters: () => chaptersOf("bible", (b) => b.collection.id === "ot" || b.collection.id === "nt") },
+  // The Bible in a year, two ways (offered as one row with a choice: plans-panel.tsx). bible-365's id and days are unchanged (started plans keep their progress).
+  {
+    id: "bible-365",
+    name: "The Bible in a year",
+    blurb: "Genesis to Revelation in order, about 3 chapters a day.",
+    days: 365,
+    chapters: () => chaptersOf("bible", (b) => b.collection.id === "ot" || b.collection.id === "nt"),
+    order: "Bible order, Genesis to Revelation",
+    group: { id: "bible-year", title: "The Bible in a year", choice: "In Bible order" },
+  },
+  {
+    id: "mcheyne-365",
+    name: "M'Cheyne's Bible in a year",
+    blurb: "Robert Murray M'Cheyne's 1842 calendar: four readings a day from different parts of the Bible. The Old Testament once, the New Testament and Psalms twice.",
+    days: 365,
+    chapters: () => mcheyneDays().flatMap((d) => d.refs),
+    fixedDays: mcheyneDays(),
+    builtIn: true,
+    repeats: true,
+    order: "M'Cheyne's 1842 calendar, four places in the Bible at once",
+    group: { id: "bible-year", title: "The Bible in a year", choice: "M'Cheyne's calendar (4 readings a day)" },
+  },
   { id: "torah-50", name: "The Torah in 50 days", blurb: "Genesis to Deuteronomy, about 4 chapters a day.", days: 50, chapters: () => chaptersOf("tanakh", (b) => b.collection.id === "torah") },
   {
     id: "quran-30",
@@ -80,6 +113,28 @@ export const ALL_PLANS: PlanDef[] = [
 export const PLANS: PlanDef[] = ALL_PLANS.filter((p) => (p.side ?? "scriptures") === SITE_SIDE);
 /** The starters, for the Plans list's "New here? Start here" part (empty on Library Across). */
 export const STARTER_PLANS: PlanDef[] = PLANS.filter((p) => p.starter);
+
+/** The Plans list's rows: plans that share a group ("The Bible in a year") are one row with a choice each, when more than one of them is offered. */
+export function planRows(plans: PlanDef[]): (PlanDef | PlanDef[])[] {
+  const rows: (PlanDef | PlanDef[])[] = [];
+  for (const p of plans) {
+    const g = p.group ? plans.filter((q) => q.group?.id === p.group?.id) : [];
+    if (g.length < 2) rows.push(p);
+    else if (g[0] === p) rows.push(g);
+  }
+  return rows;
+}
+
+/**
+ * The words for days missed (Plans panel, under the day's readings): never a count of failure, just the two ways on:
+ * read on from the first day not read, or "pick up where you left off" (pickUpPlan) to make it today's. `next` is 0-based.
+ */
+export const catchUp = (next: number) => ({
+  before: `Missed a day or a few? That’s fine: read on from day ${next + 1} when you can, or`,
+  button: "pick up where you left off",
+  after: "to make it today’s reading.",
+  done: `Day ${next + 1} is today’s reading now.`,
+});
 
 /** Split chapters into `days` readings, balancing by weight (verse counts) when given. */
 export function planDays(p: PlanDef): BookRef[][] {
@@ -139,7 +194,20 @@ export function useStartedPlans(): Started {
     () => EMPTY,
   );
 }
-export const startPlan = (id: string) => write({ ...read(), [id]: { start: Date.now() } });
+/** Start a plan today (day 1 is today). A plan whose chapters come up more than once keeps `since`: its ticks count from midnight today (reading-plans.ts). */
+export const startPlan = (id: string, now = Date.now()) =>
+  write({ ...read(), [id]: ALL_PLANS.some((p) => p.id === id && p.repeats) ? { start: now, since: planDayStart(now) } : { start: now } });
+/**
+ * "Pick up where I left off": move a started plan's start so `next` (0-based, its first day not read) is today. Nothing
+ * read is lost (ticks are the chapters' own; `since` is kept, or set from the old start for a plan that repeats).
+ */
+export function pickUpPlan(id: string, next: number, now = Date.now()) {
+  const old = read()[id];
+  if (!old) return;
+  const entry: StartedEntry = { ...old, start: pickUpStart(next, now) };
+  if (ALL_PLANS.some((p) => p.id === id && p.repeats) && typeof old.since !== "number") entry.since = planDayStart(old.start);
+  write({ ...read(), [id]: entry });
+}
 /**
  * Start "Read this book in N days" (book-plans.ts) with its split (chapters per day). `mode` (book-plans.ts
  * bookPlanEntry): "first" counts from midnight today, "again" (read it again, start over) from now, "pace" keeps the

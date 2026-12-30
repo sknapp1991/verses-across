@@ -310,6 +310,24 @@ export function untickSince(r: StudyRef, since: number): Promise<void> {
 }
 
 /**
+ * Take back one tick made on or after `since` (a plan whose chapters come up more than once, M'Cheyne:
+ * book-plan-progress.ts setPlanTick): the latest plan tick (planAt), else the latest "studied again", else the mark
+ * itself when it was made then and is the only one. Taken-back times are remembered as undone, so sync doesn't bring them back.
+ */
+export function untickOnceSince(r: StudyRef, since: number): Promise<void> {
+  const old = getItem("studied", r);
+  if (!old) return Promise.resolve();
+  const lastFrom = (xs: number[] | undefined) => (xs ?? []).filter((t) => t >= since).sort((a, b) => a - b).pop();
+  const field: "planAt" | "again" | null = lastFrom(old.planAt) !== undefined ? "planAt" : lastFrom(old.again) !== undefined ? "again" : null;
+  if (!field) return old.createdAt >= since && !old.again?.length && !old.planAt?.length ? write(null, old.id) : Promise.resolve();
+  const gone = lastFrom(old[field]) as number;
+  const kept = (old[field] ?? []).filter((t) => t !== gone);
+  const { [field]: _drop, ...rest } = old;
+  void _drop;
+  return write({ ...rest, ...(kept.length ? { [field]: kept } : {}), againUndone: [...(old.againUndone ?? []), gone].slice(-200), updatedAt: Date.now() });
+}
+
+/**
  * Tick a chapter for a "Read in N days" plan (book-plan-progress.ts setPlanTick): a new "studied" mark, or, when it
  * was studied before, the time in `planAt` (not a re-read: no "studied again" XP, so one tap on a day can't run it up).
  */
