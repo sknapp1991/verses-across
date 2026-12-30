@@ -42,6 +42,14 @@ export const versionSchema = z.object({
    * reader offers it in `of`'s column only where `of` has no such book, with a note saying what it is.
    */
   fillsGap: z.object({ of: idSchema, books: z.array(idSchema).min(1), offer: z.string().min(1), note: z.string().min(1) }).optional(),
+  /**
+   * Shown exactly as published (docs/shown-as-published.md; the owner, Dec 30): a text whose licence allows no changes
+   * (ND) and/or no commercial use (NC). Its words and punctuation are never cleaned up (the importer refuses any fix for
+   * it), known faults are only logged in docs/errata, it is never offered as a site download (src/lib/reuse.ts; the repository holds its files under its own licence), and readers
+   * see a "Shown as published" note. The value is the licence kind and must agree with `license`
+   * (scripts/validate-data.ts): "nc-nd" CC BY-NC-ND, "nd" CC BY-ND, "nc" CC BY-NC.
+   */
+  asPublished: z.enum(["nc-nd", "nd", "nc"]).optional(),
   import: z
     .object({
       /**

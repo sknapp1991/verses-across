@@ -2904,7 +2904,9 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
    1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
       and the Latin-script languages of the underserved-languages waves 1 to 11 are in Latin letters too (Romanian in Cyrillic letters, wave 11, too), so they get the reader's letter spacing.
       Baltic Romani (rml, Door43, first batch) is left out: it marks stress with a combining
-      accent over nearly every word, which letter spacing can pull off its letter, as with Hebrew's points.
+      accent over nearly every word, which letter spacing can pull off its letter, as with Hebrew's points. So is Chuj
+      (cac, shown as published), which writes n̈ with a combining diaeresis; the other Latin-script Bibles shown as
+      published (so, az, gub, ho, nch, gun, meu, ksd, nhw, agr) get it.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3059,6 +3061,16 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(gof),
 .reader-text:lang(ceb),
 .reader-text:lang(cek),
+.reader-text:lang(so),
+.reader-text:lang(az),
+.reader-text:lang(gub),
+.reader-text:lang(ho),
+.reader-text:lang(nch),
+.reader-text:lang(gun),
+.reader-text:lang(meu),
+.reader-text:lang(ksd),
+.reader-text:lang(nhw),
+.reader-text:lang(agr),
 .reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }
@@ -3269,3 +3281,28 @@ html[data-mood="on"] .book-mood-pic { background-image: var(--mood-head-sm); }
   .th-cmp-go:hover .th-chip-go, .th-cmp-go:focus-visible .th-chip-go, .th-deep-link:hover .th-chip-go, .th-deep-link:focus-visible .th-chip-go { transform: none; }
 }
 /* ===== end Compare on a theme ===== */
+
+/* ===== Languages' own names (src/app/languages, Dec 30) =====
+   A language's own name beside its English one (.lang-name, with its lang attribute): the same font stacks the
+   reading text uses for that script (.reader-text:lang(...) above), the font family only, so the name sits at the
+   line's own size. Codes by the script their native name is written in (src/lib/languages.ts). */
+.lang-name:lang(he), .lang-name:lang(yi) { font-family: var(--font-hebrew), "SBL Hebrew", "Ezra SIL", serif; }
+.lang-name:lang(ar), .lang-name:lang(fa), .lang-name:lang(ckb), .lang-name:lang(mey) { font-family: var(--font-arabic), "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif; }
+.lang-name:lang(ur) { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", var(--font-arabic), "Noto Naskh Arabic", serif; }
+.lang-name:lang(el) { font-family: var(--font-greek), var(--font-serif); }
+.lang-name:lang(gez), .lang-name:lang(alw), .lang-name:lang(mdy) { font-family: "Abyssinica SIL", "Noto Serif Ethiopic", "Noto Sans Ethiopic", Nyala, Kefa, Ebrima, serif; }
+.lang-name:lang(zh), .lang-name:lang(ja) { font-family: "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", "Noto Serif CJK SC", "Songti SC", SimSun, serif; }
+.lang-name:lang(zh-Hans) { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", SimSun, "NSimSun", "Microsoft YaHei", serif; }
+.lang-name:lang(zh-Hant) { font-family: "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", "Microsoft JhengHei", serif; }
+.lang-name:lang(ko) { font-family: "Noto Serif KR", "Noto Serif CJK KR", "Source Han Serif K", "AppleMyungjo", "Batang", "Malgun Gothic", "Apple SD Gothic Neo", serif; }
+.lang-name:lang(hi), .lang-name:lang(mr), .lang-name:lang(ne), .lang-name:lang(sa), .lang-name:lang(ahr), .lang-name:lang(bfz), .lang-name:lang(bhd), .lang-name:lang(bgc), .lang-name:lang(bht), .lang-name:lang(hne) { font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", Mangal, serif; }
+.lang-name:lang(bn) { font-family: "Noto Serif Bengali", "Noto Sans Bengali", "Kohinoor Bangla", "Bangla Sangam MN", "Nirmala UI", Vrinda, serif; }
+.lang-name:lang(pa) { font-family: "Noto Sans Gurmukhi", "Gurmukhi MN", "Nirmala UI", Raavi, sans-serif; }
+.lang-name:lang(gu) { font-family: "Noto Serif Gujarati", "Noto Sans Gujarati", "Gujarati Sangam MN", "Nirmala UI", Shruti, serif; }
+.lang-name:lang(or), .lang-name:lang(bdv), .lang-name:lang(dso) { font-family: "Noto Serif Oriya", "Noto Sans Oriya", "Noto Sans Odia", "Oriya Sangam MN", "Nirmala UI", Kalinga, serif; }
+.lang-name:lang(ta) { font-family: "Noto Serif Tamil", "Noto Sans Tamil", "Tamil Sangam MN", "Nirmala UI", Latha, serif; }
+.lang-name:lang(te) { font-family: "Noto Serif Telugu", "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", "Nirmala UI", Gautami, serif; }
+.lang-name:lang(kn) { font-family: "Noto Serif Kannada", "Noto Sans Kannada", "Kannada Sangam MN", "Nirmala UI", Tunga, serif; }
+.lang-name:lang(ml) { font-family: "Noto Serif Malayalam", "Noto Sans Malayalam", "Malayalam Sangam MN", "Nirmala UI", Kartika, serif; }
+.lang-name:lang(my), .lang-name:lang(tvn), .lang-name:lang(dnv), .lang-name:lang(rki) { font-family: "Noto Serif Myanmar", "Noto Sans Myanmar", "Myanmar Sangam MN", "Myanmar Text", Padauk, serif; }
+/* ===== end Languages' own names ===== */

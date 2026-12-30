@@ -90,6 +90,11 @@ def main():
     a = ap.parse_args()
 
     info = version_info(a.version)
+    # Texts shown as published (NC/ND licences, docs/shown-as-published.md): whether rendered audio counts as a format
+    # change or a performance isn't settled, so none is made for them.
+    lic = info.get("license", "")
+    if info.get("asPublished") or re.search(r"\bNC\b|\bND\b|-NC|-ND|non-?commercial|NoDerivatives|No Derivatives", lic, re.I):
+        raise SystemExit(f"{a.version}: {lic} (shown as published): no rendered audio for it; see docs/shown-as-published.md")
     rate = RATE
     if a.voice.startswith("piper:"):
         from piper import PiperVoice

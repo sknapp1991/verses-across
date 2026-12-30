@@ -36,7 +36,7 @@ import { getSettings, useSettings } from "@/lib/settings";
 import { OTHER_NAME, OTHER_ORIGIN, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { openFeedback } from "@/lib/feedback";
 import { openPanel } from "@/lib/ui-store";
-import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LibraryIcon, MailIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
+import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LanguagesIcon, LibraryIcon, MailIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
 import { readToday, useGroups, useLastGroupView, type MyGroup } from "@/lib/groups";
 import { useMode } from "@/lib/mode";
 import { ModeSwitch, SimpleHeadsUp, TodayCard } from "./today-card";
@@ -586,6 +586,13 @@ export function HomePage() {
                 <Link href="/reuse" prefetch={false} data-hm-target="" className={FOOT}>
                   <BookIcon width={15} height={15} aria-hidden />
                   {t("home.reuse")}
+                </Link>
+              </li>
+              {/* every language we carry, each with its own page (src/app/languages; the owner, Dec 30) */}
+              <li>
+                <Link href="/languages" prefetch={false} data-hm-target="" className={FOOT}>
+                  <LanguagesIcon width={15} height={15} aria-hidden />
+                  {t("home.languages")}
                 </Link>
               </li>
               <li>

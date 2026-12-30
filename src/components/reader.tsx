@@ -68,6 +68,7 @@ import { StudyPathBar } from "./study-path-bar";
 import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
+import { AS_PUBLISHED_LABEL, asPublishedNote } from "@/lib/as-published";
 import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood, useMoodKeep } from "./book-mood";
 import { useBookLabel, useT, useUiLang } from "@/i18n/use-t";
 import { languageLabel, type MsgKey, type Translate } from "@/i18n";
@@ -1824,6 +1825,13 @@ function Attribution({ versions }: { versions: Version[] }) {
           <Link href={`/reuse/${v.id}`} prefetch={false} className="underline underline-offset-2 hover:text-muted">
             Reuse this text
           </Link>
+          {/* a text whose licence allows no changes: shown word for word (src/lib/as-published.ts) */}
+          {v.asPublished && (
+            <>
+              <br />
+              <span className="font-semibold">{AS_PUBLISHED_LABEL}.</span> {asPublishedNote(v)}
+            </>
+          )}
         </p>
       ))}
       {versions[0]?.work === "bible" && <p>Verse numbers follow the English (KJV) system so versions line up; a version’s own number is shown where it differs.</p>}

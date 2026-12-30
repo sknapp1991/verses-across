@@ -33,6 +33,9 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   // Vietnamese (Biblica): poetry lines and the ends of verses (Deuteronomy 28, 2 Chronicles 6:41-42, Daniel 4:3), and the
   // speaker labels of the Song of Songs (see import-ebible.ts).
   "vie-biblica",
+  // Shown as published (docs/shown-as-published.md), the pilot: read from the USFM only for the speaker labels the VPL
+  // types into the Song of Songs (see import-ebible.ts), never to change words.
+  "som-sim", "aze-ibt", "cac-sbg", "gub-wbt",
 ]);
 
 /**

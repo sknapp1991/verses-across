@@ -43,7 +43,9 @@ open source under the same license.
 The **scripture texts and recordings** are not ours and are not covered by this license. Each one is
 public domain, shared under an open licence, or free to use on a non-commercial site like this one (a few are
 non-commercial only, used with permission, or have no formal licence). Each is listed in `LICENSES.md` or
-`data/catalog.json`.
+`data/catalog.json`. The files in `data/texts` keep their own licences, not the code's: some (marked `asPublished` in
+the catalog, see `docs/shown-as-published.md`) may be shared only unchanged, with credit and not for profit. If you
+take a text from this repository, follow its own licence; for those, better to get them from their source.
 
 **Name and logo:** "Verses Across" and the Verses Across logo are not covered by the license. If you share
 a modified version, please give it a different name and logo, so nobody mistakes it for this project.

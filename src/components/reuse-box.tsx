@@ -7,7 +7,7 @@
  * buttons run script.
  */
 import type { Version } from "@/lib/schema";
-import { errataOf, FORMAT_LABEL, reuseHref, reuseOf } from "@/lib/reuse";
+import { errataOf, FORMAT_LABEL, licenceUrl, reuseHref, reuseOf } from "@/lib/reuse";
 import { SITE_ORIGIN } from "@/lib/site";
 import { CopyTextButton } from "./copy-text-button";
 
@@ -66,12 +66,43 @@ export function ReuseBox({ v }: { v: Version }) {
             )}
           </>
         ) : (
-          <p>
-            {r.why}{" "}
-            <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer" className={a}>
-              Its source
-            </a>
-          </p>
+          <>
+            <p>
+              {r.why}{" "}
+              <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer" className={a}>
+                Its source
+              </a>
+            </p>
+            {/* shown as published: its licence (linked, as CC asks) and its credit; the faults we found are logged, not
+                fixed (docs/shown-as-published.md) */}
+            {v.asPublished && (
+              <>
+                <p>
+                  <span className="text-ink">Licence:</span>{" "}
+                  {licenceUrl(v.license) ? (
+                    <a href={licenceUrl(v.license)!} target="_blank" rel="noopener noreferrer" className={a}>
+                      {v.license}
+                    </a>
+                  ) : (
+                    v.license
+                  )}
+                  .
+                </p>
+                {v.attribution && (
+                  <p>
+                    <span className="text-ink">Credit:</span> {v.attribution}
+                  </p>
+                )}
+              </>
+            )}
+            {v.asPublished && errata && (
+              <p>
+                <a href={errata.href} target="_blank" rel="noopener noreferrer" className={a}>
+                  {errata.scope === "version" ? "Faults we found in this text (left as published)" : "Errors we logged in texts from this source"}
+                </a>
+              </p>
+            )}
+          </>
         )}
       </div>
   );

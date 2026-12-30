@@ -31,6 +31,7 @@ import { hubArticles, hubDescription, hubImage, hubJsonLd, hubMetadata, hubStudy
 import { TRADITION_PAGE_IDS } from "../src/lib/tradition-ids";
 import { TRADITION_PAGES } from "../src/lib/traditions";
 import { traditionPageHref } from "../src/lib/directory";
+import { languagePages } from "../src/lib/language-pages";
 
 let failed = 0;
 let passed = 0;
@@ -53,6 +54,7 @@ function oldSitemap(side: Side): string[] {
   if (side === "scriptures") urls.push(`${SITE}/about/ai-translations`); // (Dec 29) the AI translations' methods page
   if (side === "scriptures") urls.push(`${SITE}/start`); // (Dec 29) "New here? Start here"
   urls.push(`${SITE}/reuse`); // (Dec 30) "Take it and build your own", both sites
+  urls.push(`${SITE}/languages`, ...languagePages(side).map((p) => `${SITE}/languages/${p.slug}`)); // (Dec 30) the languages' pages, both sites
   if (side === "scriptures")
     articles.filter((a) => a.status === "published").forEach((a, i) => urls.push(...(i ? [] : [`${SITE}/articles`]), `${SITE}/articles/${a.slug}`));
   urls.push(...themes.filter((t) => ((t as { side?: string }).side ?? "scriptures") === side).map((t) => `${SITE}/themes/${t.id}`));

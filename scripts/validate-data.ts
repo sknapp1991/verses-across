@@ -23,7 +23,21 @@ async function main() {
     ids.add(v.id);
     if (!catalog.works.some((w) => w.id === v.work)) errors.push(`version ${v.id}: unknown work ${v.work}`);
     if (v.licensed) errors.push(`version ${v.id}: licensed versions are not allowed yet`);
+    // Shown as published (docs/shown-as-published.md): the flag names the licence kind, and every no-changes licence
+    // carries the flag (the importer then refuses any cleanup for it, and it is never offered for download).
+    const nd = /\bBY-NC-ND\b|\bBY-ND\b|NoDerivatives|No Derivatives/i.test(v.license);
+    const ncOnly = /\bBY-NC(?!-ND)\b/i.test(v.license);
+    const kind = /\bBY-NC-ND\b/i.test(v.license) ? "nc-nd" : nd ? "nd" : ncOnly ? "nc" : null;
+    if (nd && !v.asPublished) errors.push(`version ${v.id}: a no-changes licence (${v.license}) needs "asPublished"`);
+    if (v.asPublished && v.asPublished !== kind)
+      errors.push(`version ${v.id}: asPublished "${v.asPublished}" doesn't match its licence "${v.license}" (expected ${kind ?? "no flag"})`);
+    if (v.asPublished && v.kind !== "native") errors.push(`version ${v.id}: asPublished is for publishers' texts`);
+    if (v.asPublished && !/^https:\/\//.test(v.sourceUrl)) errors.push(`version ${v.id}: asPublished needs a source link`);
   }
+  // Our AI gap fillers are shown in another version's column: never in a text shown as published.
+  for (const v of catalog.versions)
+    if (v.fillsGap && catalog.versions.find((x) => x.id === v.fillsGap!.of)?.asPublished)
+      errors.push(`version ${v.id}: fills gaps in ${v.fillsGap.of}, which is shown as published`);
 
   // "Authenticity disputed" (src/lib/authenticity.ts): the label and its note come together, the note is one or two
   // plain sentences (the schema caps it at 300 characters), and a version isn't labelled again when its work already is.

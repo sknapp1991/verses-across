@@ -42,6 +42,8 @@ for (const v of MINE) {
 }
 /** Every version not offered for reuse, both sites (the repository holds them all). */
 const HELD = catalog.versions.filter((v) => !reuseOf(v).ok);
+/** Of those, the ones shown exactly as published (NC/ND licences; docs/shown-as-published.md), named apart. */
+const SHOWN = HELD.filter((v) => v.asPublished);
 const n = (x: number) => x.toLocaleString("en-US");
 
 /**
@@ -78,12 +80,13 @@ export default function ReusePage() {
         <p>
           The texts are the publishers&rsquo; and translators&rsquo; work, shown as published. We only fix transcription errors, apply a
           book&rsquo;s own printed errata and remove stray marks, and each fix is written down. Bibles are lined up on one verse grid so versions
-          sit side by side; where a version numbers a verse its own way, the downloads keep its own number too.
+          sit side by side; where a version numbers a verse its own way, the downloads keep its own number too. A text whose licence allows
+          no changes gets no fixes at all: it carries a &ldquo;Shown as published&rdquo; note, and any fault we notice is listed, not changed.
         </p>
         {!LIB && (
         <p>
-          The few that can&rsquo;t be passed on are shared for non-commercial use only, shared without a formal licence, allowed only
-          exactly as published, kept on this site (one AI translation), or of a public-domain status we haven&rsquo;t been able to confirm.
+          The ones that can&rsquo;t be passed on are shared for non-commercial use only, or allowed only unchanged (texts under a no-changes
+          licence are shown here exactly as published), shared without a formal licence, kept on this site (one AI translation), or of a public-domain status we haven&rsquo;t been able to confirm.
           Their page says which and points to the source.
         </p>
         )}
@@ -107,9 +110,17 @@ export default function ReusePage() {
           .
         </p>
         <p>
-          The repository also holds the texts we don&rsquo;t offer for reuse; their own terms still apply to them, so leave them out of what
-          you share: {HELD.map((v) => `${v.name} (${v.id})`).join("; ")}.
+          The repository also holds the texts we don&rsquo;t offer for reuse here. Every file in data/texts keeps its own licence (not the
+          code&rsquo;s AGPL), and those terms still apply to them, so leave them out of what you share unless you follow them:{" "}
+          {HELD.filter((v) => !v.asPublished).map((v) => `${v.name} (${v.id})`).join("; ")}.
         </p>
+        {SHOWN.length > 0 && (
+          <p>
+            And these, shown here exactly as published under licences that allow sharing only unchanged, with credit and not for profit
+            (their source is the better place to get them, and their own terms apply to any copy):{" "}
+            {SHOWN.map((v) => `${v.name} (${v.id}, ${v.license})`).join("; ")}.
+          </p>
+        )}
       </InfoSection>
 
       {!LIB && (

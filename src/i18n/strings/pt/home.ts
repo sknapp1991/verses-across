@@ -84,6 +84,7 @@ export const pt: Partial<Record<keyof typeof en, string>> = {
   "home.footer": "Sobre o {site} e comentários",
   "home.about": "Sobre o {site}",
   "home.reuse": "Crie o seu",
+  "home.languages": "Idiomas",
   "home.deeper": "Ir mais fundo",
   "home.deeperNote": "Textos, ferramentas de estudo e temas: três jeitos de olhar os textos mais de perto.",
   "home.deep.articles.title": "Artigos",

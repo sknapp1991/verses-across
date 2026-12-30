@@ -181,7 +181,9 @@ export async function getPassage(input: ToolInput<"get_passage">, ctx: ToolCtx):
       .filter((v) => v.t && !v.cont && inRange(v.v, input.verses))
       .map((v) => `${v.v} ${v.t}`)
       .join(" ");
-    lines.push(`${abbr(id)} (${getLanguage(getVersion(id)?.language ?? "en").name}): ${text ? cut(text, budget) : "(no such verses)"}`);
+    // a text shown as published (NC/ND licence, docs/shown-as-published.md): word for word or not at all (prompt.ts)
+    const asPub = getVersion(id)?.asPublished ? " [shown as published: quote exactly, never reword, paraphrase or translate]" : "";
+    lines.push(`${abbr(id)} (${getLanguage(getVersion(id)?.language ?? "en").name})${asPub}: ${text ? cut(text, budget) : "(no such verses)"}`);
     if (text) read.push(id);
   }
   const disputed = authenticityLineForAI(ref.work, ids.slice(0, 3), ref.book);

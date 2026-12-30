@@ -105,6 +105,13 @@ export default function AboutPage() {
             </Link>
             .
           </p>
+          <p>
+            Looking for a text in your own language? Every language here has its own page, with what each version covers and where to start:{" "}
+            <Link href="/languages" className={a}>
+              all the languages
+            </Link>
+            .
+          </p>
         </Section>
 
         <Section title="The texts and recordings">

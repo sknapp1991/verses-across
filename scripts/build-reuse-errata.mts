@@ -34,8 +34,9 @@ export function buildReuseErrata(): Record<string, ErrataEntry> {
   // (not passing mentions, and not "**ada, lga.** No source problems found")
   const ebibleIds = new Set<string>();
   for (const line of read("ebible.md").split("\n")) {
-    const h = /^## ([a-z0-9]+(?:, [a-z0-9]+)*):/.exec(line);
-    const item = /^\d+\. \*\*([a-z0-9]+(?:, [a-z0-9]+)*)[ .(]/.exec(line);
+    // (eBible ids may hold capitals: "gubBl", "nchBl")
+    const h = /^## ([A-Za-z0-9]+(?:, [A-Za-z0-9]+)*):/.exec(line);
+    const item = /^\d+\. \*\*([A-Za-z0-9]+(?:, [A-Za-z0-9]+)*)[ .(]/.exec(line);
     const m = h ?? (item && !/no source problems/i.test(line) ? item : null);
     if (m) for (const id of m[1].split(", ")) ebibleIds.add(id);
   }

@@ -35,7 +35,11 @@ const APP = process.env.SHORTS_APP || "https://versesacross.com"; // the real re
 const W = 540, H = 960, SCALE = 2; // CSS px x2 = 1080x1920
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Texts shown as published (NC/ND licences, docs/shown-as-published.md) never go into social videos. */
+const NC_ND = /\bNC\b|\bND\b|-NC\b|-ND\b|non-?commercial|NoDerivatives|No Derivatives/i;
 const text = (work, version, book, ch, v) => {
+  const meta = catalog.versions.find((x) => x.work === work && x.id === version);
+  if (meta?.asPublished || NC_ND.test(meta?.license ?? "")) throw new Error(`${version}: ${meta.license}, shown as published: not for social videos (docs/shown-as-published.md)`);
   const j = JSON.parse(readFileSync(path.join(ROOT, "public", "texts", work, version, `${book}.json`), "utf8"));
   const t = j.chapters[String(ch)]?.verses.find((x) => x.v === String(v))?.t;
   if (!t) throw new Error(`missing ${work}/${version}/${book} ${ch}:${v}`);

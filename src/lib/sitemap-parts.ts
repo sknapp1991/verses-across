@@ -1,7 +1,7 @@
 /**
  * The sitemap, in parts (docs/seo-plan.md plan #11 / 1.7): /sitemap.xml is an index (src/app/sitemap.xml/route.ts)
  * of /sitemap/<id>.xml files (src/app/sitemap/[part]/route.ts; plain route handlers, not the sitemap.ts convention, which claims /sitemap.xml): "pages" (home, the directory, About and the other pages),
- * "articles", "themes", "lab" (the public Study lab), and one per tradition (shelf, on Library Across) holding the tradition's own page
+ * "articles", "themes", "lab" (the public Study lab), "languages" (/languages and each language's page), and one per tradition (shelf, on Library Across) holding the tradition's own page
  * (/traditions/<id>, Verses Across), its works' and books' own pages
  * (/read/bible, /read/bible/jhn: src/lib/landing.ts) and its chapters. Search Console then shows
  * indexed counts per part (which traditions Google reads), and the 50,000-addresses-per-file limit is far off.
@@ -26,13 +26,14 @@ import { stubTarget } from "./stub-chapters";
 import { DOORWAYS, doorwayPath } from "./restricted-doorways";
 import { isTraditionDoorway, START_HERE_PATH } from "./tradition-doorways";
 import { hubIds, hubPath } from "./tradition-hubs";
+import { languagePages, languagePath, LANGUAGES_PATH } from "./language-pages";
 
 export type SitemapEntry = { url: string; lastModified?: string; priority?: number };
 export type SitemapPart = { id: string; entries: SitemapEntry[] };
 
 const articles = articleIndex as ArticleSummary[];
 /** Part ids that aren't traditions (a tradition with one of these ids would clash: the test checks). */
-export const PAGE_PARTS = ["pages", "articles", "themes", "lab"] as const;
+export const PAGE_PARTS = ["pages", "articles", "themes", "lab", "languages"] as const;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const newest = (entries: SitemapEntry[]) =>
@@ -110,6 +111,12 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
         ]
       : [];
 
+  // (Dec 30) the languages: /languages and each language's own page (src/lib/language-pages.ts), both sites
+  const languageEntries: SitemapEntry[] = [
+    { url: `${origin}${LANGUAGES_PATH}`, priority: 0.6 },
+    ...languagePages(side).map((p) => ({ url: `${origin}${languagePath(p.slug)}`, priority: 0.6 })),
+  ];
+
   // The works' and books' own pages (src/lib/landing.ts), then the chapters, by the tradition (shelf) each book is first
   // shelved under (a work's page: its first book's).
   const byTradition = new Map<string, SitemapEntry[]>();
@@ -141,5 +148,5 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
   // in the catalog's order of traditions
   const traditionParts = catalog.religions.filter((r) => byTradition.get(r.id)?.length).map((r) => ({ id: r.id, entries: byTradition.get(r.id)! }));
 
-  return [{ id: "pages", entries: pages }, { id: "articles", entries: articleEntries }, { id: "themes", entries: themeEntries }, { id: "lab", entries: labEntries }, ...traditionParts].filter((p) => p.entries.length > 0);
+  return [{ id: "pages", entries: pages }, { id: "articles", entries: articleEntries }, { id: "themes", entries: themeEntries }, { id: "lab", entries: labEntries }, { id: "languages", entries: languageEntries }, ...traditionParts].filter((p) => p.entries.length > 0);
 }

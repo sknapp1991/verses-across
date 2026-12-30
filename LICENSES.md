@@ -10,7 +10,9 @@ first checked on the eBible.org details page and catalog on 2026-11-03.
 and Eliyahu Touger's English Mishneh Torah (Moznaim), all via Sefaria, are **CC BY-NC**. That is fine
 because Verses Across is free, with no ads and no purchases. If that ever changes, these texts must be
 removed or licensed first. The Bahá'í writings and Julio Cortés's Spanish Quran (from Tanzil) are also for
-non-commercial use only, and Khalsa's Guru Granth Sahib translation has no formal licence (see below).
+non-commercial use only, and Khalsa's Guru Granth Sahib translation has no formal licence (see below). Since 2026-12-30
+some Bibles under CC BY-NC-ND are carried too, shown exactly as published (docs/shown-as-published.md; the rows marked
+so below), on the same condition.
 
 These licences cover the texts only. The app's own code is under the AGPL (see `LICENSE` and `README.md`).
 
@@ -246,6 +248,17 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Библия Думитру Корнилеску 1924 (БДК) | Romanian (Cyrillic script) | 1924 | Dumitru Cornilescu (translator) | Public domain by eBible.org’s account (copyright expired) | [ron1924](https://ebible.org/Scriptures/details.php?id=ron1924) |
 | RusskaRoma Holy Bible | Baltic Romani | 2025 | Devlesko Drom Church | **CC BY-SA 4.0**: credit + share-alike (see below) | [rm_ol/rml_rbs v11](https://git.door43.org/rm_ol/rml_rbs/src/tag/v11) |
 | Thiên Ban Kinh Thánh Hiện Đại (Open Vietnamese Contemporary Bible) | Vietnamese | 1982, 1987, 1994, 2005, 2015 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike (see below) | [vieovcb](https://ebible.org/Scriptures/details.php?id=vieovcb) |
+| Buk Baibel long tokples Motu | Motu | 1959-1973 | Bible Society of Papua New Guinea | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [meu](https://ebible.org/Scriptures/details.php?id=meu) |
+| A BUK TABU A MAULANA KUNUBU ma A KALAMANA KUNUBU | Kuanua | 1882-1983 | Bible Society of Papua New Guinea | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ksd](https://ebible.org/Scriptures/details.php?id=ksd) |
+| Icamanal toteco; Santa Bíblia | Western Huasteca Nahuatl | 2005 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [nhwBl](https://ebible.org/Scriptures/details.php?id=nhwBl) |
+| Awajún [Aguaruna] | Awajún | 2008, 2020 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [agr](https://ebible.org/Scriptures/details.php?id=agr) |
+| Kitaabka Quduuska Ah | Somali | 1979, 2008 | SIM International | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [som](https://ebible.org/Scriptures/details.php?id=som) |
+| Azərbaycan dilində Müqəddəs Kitab | Azerbaijani | 2008 | Institute for Bible Translation (contributor: Bible Society of Azerbaijan) | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [azb](https://ebible.org/Scriptures/details.php?id=azb) |
+| A Ch'an Biblia D'a Chuj San Mateo | Chuj | 2007 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cac](https://ebible.org/Scriptures/details.php?id=cac) |
+| Tupàn ze'eg | Guajajára | 2007 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [gubBl](https://ebible.org/Scriptures/details.php?id=gubBl) |
+| Buka Helaga | Hiri Motu | 1964, 1982, 1994 | The Bible Society of Papua New Guinea | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [hmo](https://ebible.org/Scriptures/details.php?id=hmo) |
+| Icamanal toteco; Santa Biblia | Central Huasteca Nahuatl | 2005 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [nchBl](https://ebible.org/Scriptures/details.php?id=nchBl) |
+| Nhanderuete ayvu iky'a e'ỹ va'e | Mbyá Guaraní | 2004 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [gun](https://ebible.org/Scriptures/details.php?id=gun) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -480,6 +493,28 @@ licence was read that day on the copr.htm inside the version's eBible.org downlo
 Share-Alike 4.0. As a changed copy it carries no Biblica trademark in its title, and it carries the notice its copyright
 page asks for ("The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible."). It does
 not call itself a draft, and it is never gap-filled.
+
+**Shown as published (CC BY-NC-ND 4.0), the pilot.** The eleven rows from Buk Baibel long tokples Motu down were added on
+2026-12-30 under the owner's new rule for texts that may be shared only unchanged and not for profit
+(docs/shown-as-published.md). Each licence was read that day on the version's eBible.org copyright page and again on the
+copr.htm inside its USFM download: Creative Commons Attribution-Noncommercial-No Derivatives 4.0; the Wycliffe and SIM
+pages also carry an older statement of the same licence (version 3.0) that adds "you have permission to port the text to
+different file formats, as long as you do not change any of the text or punctuation". Many of those pages also say
+"All rights reserved" beside the copyright line: that is the usual copyright notice, and the same page then grants the
+Creative Commons licence, which is what lets anyone share the text on its terms; rights it doesn't grant stay reserved.
+The Mbyá Guaraní page names only the New Testament ("New Testament in Guaraní, Mbyá"), so only the New Testament is
+shown, though eBible.org's download also holds Old Testament books. None calls itself a draft, and no
+page adds terms beyond the licence (pages that do, such as the Canadian Bible Society's "personal use only, up to 500
+verses", are not taken). We change nothing in their words or punctuation: the importer refuses any cleanup for them
+(`asPublished` in data/catalog.json), faults are only listed in docs/errata/ebible.md, footnotes, cross-references,
+headings (and the Song of Songs' speaker labels) are left out as for every Bible here, and verses are lined up on the
+KJV grid with each text's own numbers shown. Each is credited with its copyright line and a link to its copyright page,
+shown with a "Shown as published" note, never gap-filled and not offered as a download on the site: /reuse sends people
+to eBible.org. The repository's data/texts does hold their files, under their own licence (not the code's AGPL): anyone
+taking them from there must share them only unchanged, with credit and not for profit. This rests on Verses Across staying free, with no ads and no purchases; if that ever changes, these texts
+must be removed or licensed first. Held back (docs/errata/ebible.md says why): the Baatonum, Boko and Kilivila Bibles
+(verses printed out of number order), Sunwar (cross-references typed into about 12,000 verses), Huli (its Deuterocanon
+needs a verse map), Kankanaey (partial Old Testament chapters) and Huallaga Quechua (words the plain-text file drops).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

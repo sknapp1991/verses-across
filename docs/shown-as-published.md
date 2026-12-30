@@ -1,0 +1,162 @@
+# Shown as published: texts we may show but not change or pass on
+
+Decided by the owner on 2026-12-30 (his words: "I have already promised the site stays free and ad-free... I understand
+using some stuff that we cant share and pointing to the people where we got it from"). Until then, texts under a
+non-commercial (NC) or no-derivatives (ND) licence stayed out of Verses Across. From now on they may come in on these
+terms:
+
+1. **Shown as published.** Their words and punctuation are never cleaned up. Not a typo, not a stray mark, not a
+   bracket in the wrong verse. (Footnotes, headings and speaker labels are left out, and verses are lined up on our
+   grid with their own numbers shown, as for every Bible here; see below.)
+2. **Credited, with a link to the source** (the copyright line, the licence with a link to it, and the source's own
+   copyright page).
+3. **Not offered as packaged downloads on the site.** Their /reuse page says why and sends people to the source, under
+   the source's own terms. The public repository does carry their files (in data/texts, as it carries other restricted
+   texts) under their own licences, not the code's AGPL; the licence allows that kind of unchanged, credited,
+   non-commercial sharing. Anyone who takes them from the repository must follow each text's licence (non-commercial, no
+   changes, credit), and is better off getting them from the source. /reuse names them, from the catalog.
+4. **Faults are listed, not fixed** (docs/errata/ebible.md), and readers see a "Shown as published" note.
+
+This is not legal advice. It is how we read the licences and Creative Commons' own explanations of them. Where we are
+unsure, it says so.
+
+## What "non-commercial" means
+
+Creative Commons' licence text (CC BY-NC-ND 4.0, section 1) defines it:
+
+> "NonCommercial means not primarily intended for or directed towards commercial advantage or monetary compensation."
+
+Creative Commons' FAQ adds, in its own words: whether a use is commercial depends on the use and its purpose, not on
+who is using it ("If you are a nonprofit or charitable organization", your use can still be commercial, and a company's
+use can be non-commercial); "Charging for access may not be permitted with NC-licensed material"; and "CC cannot advise
+you on what is and is not commercial use."
+
+**Why Verses Across fits.** It is free, has no ads, no purchases, no paid tier, no account and no paywall, in the browser
+and in the Play app. Nothing is sold, and no one is charged to read. That the site's operator is a small company does not
+by itself make the use commercial, by the FAQ's reasoning above.
+
+**What would break it** (any of these means NC texts must come down first, or be licensed):
+
+- ads of any kind, sponsored placements or affiliate links on pages that show them;
+- charging for access: a paid app, a subscription, in-app purchases, "premium" features;
+- selling copies: print editions, PDFs, data, an API;
+- using them in the site's social posts if those accounts earn money (monetised video, paid promotion);
+- using the site to sell something else (for example, a page with NC texts that advertises the operator's paid apps).
+
+**Asking for support, honestly.** A "support us" button is not a sale, and CC's FAQ doesn't address donations. But money
+coming in "in connection with" the site can be argued to make it "directed towards monetary compensation", and the
+site's code already says so (src/lib/support.ts: SUPPORT_URL is empty by the owner's decision of 2026-12-29, partly for
+this reason, and a company asking for gifts may need to register as a charity solicitor). Keep it off while NC texts are
+carried, or ask a lawyer first. We are not lawyers.
+
+## What "no derivatives" forbids us
+
+eBible.org's copyright pages put it in plain words: "You do not change any of the words or punctuation of the
+Scriptures." For us that means **no cleanups at all** for these texts:
+
+- no fixing of typos or stray characters (the importer's FIXES and SOURCE_CLEAN);
+- no moving a bracket to the verse it opens;
+- no removing a verse number typed into the words;
+- no splitting, renumbering or patching verses (SPLITS, RENUMBER, data/source-patches);
+- no stripping of brackets (stripBrackets);
+- no AI gap filler shown in their column, and no AI translation made from them.
+
+`scripts/import-ebible.ts` refuses to import a version marked `asPublished` if any of these exists for it, and
+`scripts/test-reuse.mts` checks that again for every such version.
+
+**What we think is format, not a change.** CC BY-NC-ND 4.0 section 2(a)(4) lets anyone use the work "in all media and
+formats" and make the technical changes needed for that, and says "simply making modifications authorized by this
+Section 2(a)(4) never produces Adapted Material." CC's FAQ: "CC licenses grant permission to use the licensed material
+in any media or format regardless of the format... This is true even if you have applied a NoDerivatives license to your
+work." The Wycliffe and SIM pages go further: "you have permission to port the text to different file formats, as long
+as you do not change any of the text or punctuation of the Bible." On that ground we treat these as format:
+
+- reading the publisher's file into one verse per row, and collapsing line breaks and spaces;
+- lining verses up on the KJV verse grid: verses the publisher gives together are shown together, and words it numbers
+  differently (3 John 15, Revelation 12:18) are shown under the English number, **with its own number beside them**;
+- reading a verse or a book from the publisher's own USFM where eBible.org's plain-text file cuts a verse short or types
+  a heading into it (the Song of Songs' speaker labels). That brings the text closer to what was published, not further.
+
+**What we leave out**, as for every Bible here: footnotes, cross-references, section headings, book introductions, and
+pictures. eBible's pages allow sharing "this Bible translation or extracts from it", so we read this as an extract, not a
+change. **Where we're unsure:**
+
+- whether leaving out a footnote marked inside a verse counts as a change under the licence (we think not: it is the
+  same as quoting the verse without its footnote, which every Bible quotation does);
+- whether lining verses up on the KJV grid counts as a change: joined verses shown as one cell, and words the source
+  numbers differently (3 John 15, Revelation 12:18, Psalm 47:10) shown under the English number, with the source's own
+  number beside them. We think it is layout, the words and their order unchanged, but CC's definition of Adapted
+  Material includes "arranged", so we're not certain;
+- whether showing verses in number order counts as rearranging when the publisher prints some out of order (Isaiah
+  38:21-22 after 38:6 in two SIM Bibles). We don't know, so those texts are **held** until the owner decides;
+- whether read-aloud audio we render ahead of time (rather than the reader's own device voice) is format or a
+  performance. Don't make pre-rendered audio for these texts until that's settled;
+- whether Ask AI's explanations or rewordings of a verse could count as an adaptation. Made for one reader on request,
+  we think not; saved, shared or published as a text, they would be. (Not checked in the helper's code for this rule.)
+
+## Known faults
+
+A text shown as published keeps its faults. When the checks find one (a verse that runs into its neighbour, a garbled
+verse, a stray mark), it is:
+
+- written in docs/errata/ebible.md, under the text's eBible id, with the verse and what is wrong;
+- named in the version's licence note in data/catalog.json ("Known faults, left as published: ...");
+- linked from its /reuse page ("Faults we found in this text (left as published)");
+- allowed in data/verse-repeats-allow.json under "known" if the repeated-verse check flags it, so the check passes but
+  the fault stays on record.
+
+Best next step for a real fault: tell the publisher (the copyright page names them), and re-import when they fix it.
+
+## What a reader sees
+
+Under Sources & credits in the reader, on the work's page and on /reuse: the copyright line, the licence (linked to
+Creative Commons), a link to the copyright page and source, and:
+
+> **Shown as published.** Its licence (CC BY-NC-ND 4.0) allows sharing it only unchanged and not for profit, so its words
+> and punctuation are as eBible.org has them, without our usual fixes. As with every Bible here, footnotes, headings and
+> speaker labels are left out, and its verses are lined up on our verse grid with its own numbers shown. Faults we
+> notice are listed, not changed.
+
+The /reuse page for the version says it is not offered and why, and links to the source.
+
+## Which licences are acceptable
+
+From the survey of all 1,568 eBible.org copyright pages (docs/ebible-texts-licences.csv), re-read for this rule on
+2026-12-30:
+
+| Copyright page | Texts | OK to show as published? |
+|---|---|---|
+| CC BY-NC-ND 4.0, eBible.org's standard wording | 356 | **Yes** |
+| CC BY-NC-ND 4.0 plus an older Wycliffe or SIM statement of CC BY-NC-ND 3.0 that also allows porting "to different file formats" | 385 | **Yes** (the extra statement only helps) |
+| CC BY-ND 4.0 (commercial use allowed, no changes) | 87 | **Yes**, flagged `nd` (we use it non-commercially anyway) |
+| Both CC BY-NC-ND 3.0 and CC BY-ND 4.0 on one page (acrNNT, acrTNT, apwNT, tbzsim) | 4 | Probably: we'd meet both. Held until read one by one |
+| CC BY-NC-ND 4.0 plus Bible Society terms: "for personal use only", up to 500 verses, "Prior written permission must be obtained for any other use" (alqALGNT, dgrDOGNT, micMIQNT, Canadian Bible Society) | 3 | **No**: those terms conflict with showing the whole text |
+| Custom non-commercial terms: amh (Bible Society of Ethiopia), ukr1996 (allowed only "for the exclusive purpose of propagating the gospel"), sparvg, spav1602p (Spanish; their own conditions) | 4 | **No**, not without permission: the terms add conditions we can't promise (a purpose test; print-price limits) |
+| Pages that contradict themselves (bel, beln, mri, mri2012, indayt; wolmbs: "No Derivatives" in the title, "adapt" and "non-commercial" in the list) | 6 | **No** until the publisher says which licence it means |
+| "All rights reserved" with no licence (including 237 "WBT Verbatim") | 268 | **No**: no permission to show at all. A request to Wycliffe could cover most of them |
+| Any text its own page or `\id` line calls a draft | | **No**: a draft is still held, whatever the licence |
+
+Before importing one: read its copyright page and the copr.htm inside its USFM download, quote the licence exactly in
+the catalog, and skip it if the page adds any condition we can't meet.
+
+## In the code
+
+- `data/catalog.json`: `"asPublished": "nc-nd" | "nd" | "nc"` (the licence kind). `scripts/validate-data.ts` fails if a
+  no-derivatives licence lacks it, if it doesn't match the licence, or if an AI gap filler points at such a version.
+- `scripts/import-ebible.ts`: `cleanupsOf(id)` lists any cleanup for a version; the import stops if a version shown as
+  published has one.
+- `src/lib/reuse.ts`: no site download (the flag, or NC/ND words in the licence, deny it), with the reason and the source.
+  `src/app/reuse/page.tsx` lists them by name, from the catalog, in its note on the repository zip.
+- `src/lib/as-published.ts`: the reader's note. Shown in `reader.tsx` (Sources & credits), `landing-page.tsx` (the
+  work's version list) and `reuse-box.tsx` (with the licence link and credit).
+- `scripts/test-reuse.mts`: every NC/ND version denied; every shown-as-published version has no cleanup, a reader note,
+  the copyright line, the licence link and the copyright page in its credit; controls that make each gate fail.
+
+## The pilot (2026-12-30)
+
+Eleven texts in languages Verses Across didn't have, each the only text in its language on eBible.org: whole Bibles in
+Somali, Azerbaijani, Chuj, Guajajára, Hiri Motu, Central and Western Huasteca Nahuatl, Motu and Kuanua; the New
+Testament in Mbyá Guaraní (its copyright page names only the New Testament, so the Old Testament books in eBible.org's
+download are left out); and the New Testament with 30 Old Testament books, some in selected chapters, in Awajún. Every book of each is identical to the publisher's USFM (whitespace ignored); 200 random verses each
+match. Seven more were held (Baatonum, Boko, Kilivila, Sunwar, Huli, Kankanaey, Huallaga Quechua): docs/errata/ebible.md
+says why. No fluent reader has checked any of them.

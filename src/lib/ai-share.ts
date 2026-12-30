@@ -55,8 +55,13 @@ const withoutModelSources = (t: string) =>
 const MAX_REFS = 15;
 const MAX_VERSES = 8; // per passage
 
+/** A version shown as published (NC/ND licence, docs/shown-as-published.md): never written into a share. */
+const asPublished = (id: string | undefined) => !!id && !!getVersion(id)?.asPublished;
+
 async function passageText(r: FoundRef, versionsHere: string[], workHere?: string) {
-  const id = (r.ref.work === workHere ? versionsHere[0] : undefined) ?? defaultVersionIds(r.ref.work)[0];
+  // the reader's first version, unless it is shown as published: then the work's default (which never is)
+  const here = r.ref.work === workHere ? versionsHere.find((v) => !asPublished(v)) : undefined;
+  const id = here ?? defaultVersionIds(r.ref.work).find((v) => !asPublished(v));
   if (!id) return null;
   try {
     const book = await fetchBook(r.ref.work, id, r.ref.book);
@@ -75,8 +80,46 @@ async function passageText(r: FoundRef, versionsHere: string[], workHere?: strin
   }
 }
 
+/** Letters only, lower case: to spot a verse quoted inside an answer whatever its punctuation and spacing. */
+const bare = (s: string) => s.toLowerCase().replace(/[^\p{L}]/gu, "");
+
+/**
+ * The versions shown as published (src/lib/as-published.ts) that an answer quotes: a verse of at least 30 letters, from a
+ * passage the answer names, found inside it. Such an answer isn't shared: an AI answer may have reworded part of it,
+ * and these texts may be passed on only exactly as published.
+ */
+async function quotesShownAsPublished(answer: string, versionsHere: string[], workHere?: string): Promise<string[]> {
+  const ids = versionsHere.filter(asPublished);
+  if (!ids.length) return [];
+  const text = bare(answer);
+  const found = new Set<string>();
+  for (const r of findRefs(stripEntities(answer), workHere).slice(0, MAX_REFS))
+    for (const id of ids) {
+      if (found.has(id) || r.ref.work !== workHere) continue;
+      try {
+        const book = await fetchBook(r.ref.work, id, r.ref.book);
+        for (const x of book.chapters[String(r.ref.chapter)]?.verses ?? []) {
+          const b = bare(x.t ?? "");
+          if (b.length >= 30 && text.includes(b.slice(0, 30))) found.add(id);
+        }
+      } catch {
+        /* not in this version */
+      }
+    }
+  return [...found];
+}
+
 export async function buildShareText(pairs: SharePair[], opts: { versionsHere: string[]; workHere?: string; reference?: string }) {
   const parts: string[] = [];
+  // an answer quoting a text shown as published is left out, with a pointer to read it on the site (docs/shown-as-published.md)
+  pairs = await Promise.all(
+    pairs.map(async (p) => {
+      const ids = await quotesShownAsPublished(p.answer, opts.versionsHere, opts.workHere);
+      if (!ids.length) return p;
+      const names = ids.map((id) => getVersion(id)?.abbr ?? id).join(", ");
+      return { ...p, answer: `(This answer quotes ${names}, which may be shared only exactly as its publisher published it, so it isn't copied here. Read it on ${SITE_HOST}.)`, sources: p.sources };
+    }),
+  );
   if (opts.reference) parts.push(`From my study of ${opts.reference} on ${SITE_NAME}`);
   for (const p of pairs) {
     if (p.question) parts.push(`Q${p.ref ? ` (${p.ref})` : ""}: ${p.question.replace(/^\[About [^\]]*\]\s*/, "")}`);

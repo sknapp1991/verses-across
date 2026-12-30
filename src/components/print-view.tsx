@@ -11,6 +11,7 @@ import { fetchBook, releaseBook } from "@/lib/chapter-store";
 import { bookLandingPath, shelvesOf, versionYear, workLandingPath, workName } from "@/lib/landing";
 import { getLanguage } from "@/lib/languages";
 import { bookAnchor, bookHtml, disputedNotes, formatSelection, LARGE_BYTES, licenseUrl, publicNote } from "@/lib/print-book";
+import { AS_PUBLISHED_LABEL, asPublishedNote } from "@/lib/as-published";
 import { itemName } from "@/lib/print-title";
 import { SITE_HOST, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
 import type { Version } from "@/lib/schema";
@@ -274,6 +275,12 @@ export function PrintView({ sel, items, bytes, tooBig, choices }: Props) {
                 <p>Licence: {v.license}</p>
                 {licenseUrl(v.license) && <p className="break-all">{licenseUrl(v.license)}</p>}
                 {publicNote(v.licenseNote) && <p>{publicNote(v.licenseNote)}</p>}
+                {/* shown as published (NC/ND licence): the note travels with a printed copy too */}
+                {v.asPublished && (
+                  <p>
+                    {AS_PUBLISHED_LABEL}. {asPublishedNote(v)} Not for sale.
+                  </p>
+                )}
                 {v.attribution && <p>{v.attribution}</p>}
                 <p className="break-all">Source: {v.sourceUrl}</p>
                 {[WORK_NOTES[v.work], ...disputedNotes(v, resolved.filter((r) => r.version === v).flatMap((r) => r.books))]

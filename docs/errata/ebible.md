@@ -546,6 +546,57 @@ out" means Verses Across removes it. Everything else is published as the source 
    in the leftover scan (GEN 32:15, NUM 31:33-45, EZR 2:67 and others) are the translation's own figures. Every `\id`
    line names the 2015 edition; none calls it a draft.
 
+## Shown as published, the pilot (11 texts shown, 7 held)
+
+These texts are under CC BY-NC-ND 4.0, which allows no changes, so nothing below was fixed: every fault is listed and
+left as published (docs/shown-as-published.md). Found by the full compare with the publisher's USFM (every book of all
+11 identical, whitespace ignored), a spot check of 200 verses each, the leftover scan, the repeated-verse check (no runs
+of repeats in any of them; every single repeat in a verse next to its neighbour was read) and a comparison with the KJV
+verse grid. "Left out" means Verses Across leaves it out (footnotes, cross-references, headings); no words are. No
+fluent reader has checked any of these.
+
+1. **som, azb, cac, gubBl (Somali, Azerbaijani, Chuj, Guajajára).** The plain-text file types the speaker labels of
+   the Song of Songs (a heading, not Scripture) into the verses; that book is read from the publisher's USFM, which marks
+   them apart (left out, as headings are). No other source problems found. azb: eBible.org files this text under South
+   Azerbaijani (azb), but it is written in the Latin alphabet of the Republic of Azerbaijan; shown under Azerbaijani (az).
+2. **gubBl (Guajajára).** JHN 2:24 also carries the words of 2:25, after a typed "25", so they appear twice (left as
+   published). The figures at the start of verses in Genesis 5, 11 and elsewhere are the translation's own numbers.
+3. **hmo (Hiri Motu).** 1CO 13:13 is garbled after its first words: "Vadaeni, inai gau toi idia noho haniaa: bddm, bn
+   iaaeang aoanranh aa oa aoa. onm ee ooaiguab aoa. ***** ⌞%???⌟" (left as published; the USFM has it too). Braces
+   around words in NEH 11:4, 11:7, 11:10, 11:15, 11:19 and DAN 5:25-28 are the source's own marks.
+4. **meu (Motu).** A "=" inside or before a word in 15 verses (GEN 16:13 "ha=eregumu", GEN 41:26 and 47:18 "l=agani",
+   EXO 24:4, 26:25, 28:3, 40:23, DEU 13:17 and 15:5 at the start, 2SA 6:17, ISA 3:21-22, 28:22, ACT 17:5, REV 8:4); a
+   figure 0 where the letter O seems meant at the start of DEU 30:15 and MRK 12:37; "*****" at the end of 29 verses of
+   the Song of Songs (perhaps marking a change of speaker). All left as published.
+5. **ksd (Kuanua).** A lone "*" in EXO 20:18, NUM 7:13, 7:89, ISA 38:12, MAT 19:27, MRK 10:40 and 1TI 6:9, and a "`" in
+   1CO 3:10 ("pal`i"). Left as published.
+6. **agr (Awajún).** ACT 13:2 opens with the figure "28", whose meaning is unclear (left as published).
+7. **nchBl, nhwBl, gun (Central and Western Huasteca Nahuatl, Mbyá Guaraní).** No source problems found. The two
+   Nahuatl texts divide Psalm 47:9 into two verses (shown together with 47:9). gun: eBible.org's download also holds
+   Old Testament books (its files call it "Guaraní Mbyá Bible"), but the copyright page names only the "New Testament
+   in Guaraní, Mbyá" (© 2004), so only the New Testament is shown until that is clear.
+8. **Every one:** 3 John 15 (where the source has it) is shown with 14 and Revelation 12:18 with 13:1, as in English
+   numbering; verses the source gives together are shown together. The source's own numbers are shown beside them.
+
+**Held, not imported** (each is CC BY-NC-ND 4.0 and could be shown, but not yet without a change or a doubt):
+
+- **bba, bqcsim (Baatonum, Boko; SIM)** and **kij (Kilivila).** The publisher prints some verses out of number order
+  (ISA 38:21-22 after 38:6 in both SIM texts; ZEC 4:10b before 4:6 in Kilivila, with a note saying so; Baatonum also
+  numbers part of ZEC 4:10 as "10b"). The reader shows verses
+  in number order, which would rearrange them; whether that counts as a change under a no-changes licence is not
+  settled, so they wait. Kilivila also types a speaker label ("Eliu") into JOB 32:6.
+- **suzBl (Sunwar).** About 12,000 verses carry cross-references typed into the words ("… भजन संग्रह ३३:९; हिब्रू ११:३" in
+  GEN 1:3), as published in the USFM too. They can't be taken out under this licence, and shown as they are they read
+  as part of the text.
+- **hui (Huli, with the Deuterocanon).** Its Sirach and Baruch number some chapters past the English grid (SIR 33, 35,
+  36, 41; BAR 3), and Greek Esther, the Letter of Jeremiah and the Prayer of Azariah have no place in the catalog yet:
+  it needs a reviewed verse map first.
+- **kne (Kankanaey).** Its Old Testament is partial chapter by chapter (13,152 empty verse slots), with summaries in
+  brackets ("(27:1-22)"); the plain-text file also drops words the USFM has at JER 27:1 and EZK 2:1.
+- **qub (Huallaga Quechua).** The plain-text file drops words the publisher prints before verse 1 (PRO 7, ISA 29 "Tayta
+  Dios niran:") and types the acrostic letter names (Álef, Bet…) into Psalms 25, 34, 111, 112 and 119 and the speaker
+  labels into the Song of Songs; it needs those books read from the USFM, with the lines before verse 1 kept.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

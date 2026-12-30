@@ -1,0 +1,17 @@
+{
+  "$comment": "Maps meu-bspng verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14",
+    "deu 19:8": "deu 19:8-9",
+    "1ch 16:12": "1ch 16:12-13",
+    "job 38:6": "job 38:6-7",
+    "psa 63:5": "psa 63:5-6",
+    "psa 105:5": "psa 105:5-6",
+    "pro 26:18": "pro 26:18-19",
+    "ecc 4:13": "ecc 4:13-14",
+    "isa 65:6": "isa 65:6-7",
+    "ezk 39:26": "ezk 39:26-27",
+    "2co 1:13": "2co 1:13-14"
+  }
+}

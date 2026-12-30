@@ -10,6 +10,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { dailyOnDay } from "../src/lib/daily";
 
+const catalog = JSON.parse(readFileSync(path.join(path.resolve(import.meta.dirname, ".."), "data", "catalog.json"), "utf8"));
+
 const ROOT = path.resolve(import.meta.dirname, "..");
 const FILE = path.resolve(process.argv[2] ?? path.join(ROOT, "data", "social", "votd-2026-12-28-to-2027-01-10.json"));
 type Row = { date: string; reference: string; passageId: string; version: string; shortQuote: string; shareUrl: string };
@@ -23,6 +25,11 @@ rows.forEach((r, i) => {
   if (i > 0 && day(r.date) !== day(rows[i - 1].date) + 1) errors.push("date does not follow the previous row");
   const d = dailyOnDay(day(r.date));
   if (r.passageId !== `${d.work}/${d.book}/${d.chapter}:${d.verse}`) errors.push("not the daily list's passage for this date");
+  // texts shown as published (NC/ND licences, docs/shown-as-published.md) never go into social posts
+  const meta = (catalog.versions as { id: string; license: string; asPublished?: string }[]).find((v) => v.id === r.version);
+  if (!meta) errors.push(`version ${r.version} not in the catalog`);
+  else if (meta.asPublished || /\bNC\b|\bND\b|-NC\b|-ND\b|non-?commercial|NoDerivatives|No Derivatives/i.test(meta.license))
+    throw new Error(`${r.date}: ${r.version} (${meta.license}) is shown as published: not for social posts (docs/shown-as-published.md)`);
   const file = JSON.parse(readFileSync(path.join(ROOT, "data", "texts", d.work, r.version, d.book, `${d.chapter}.json`), "utf8"));
   const text: string = file.verses.find((v: { v: string }) => v.v === d.verse)?.t ?? "";
   const quote = r.shortQuote.replace(/…$/, "");

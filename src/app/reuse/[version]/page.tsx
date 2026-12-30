@@ -6,6 +6,7 @@ import { ReuseBox } from "@/components/reuse-box";
 import { getVersion, sideOfWork } from "@/lib/catalog";
 import { workLandingPath, workName, versionYear } from "@/lib/landing";
 import { getLanguage } from "@/lib/languages";
+import { languagePathOf } from "@/lib/language-pages";
 import { pageMetadata } from "@/lib/page-meta";
 import { reuseOf } from "@/lib/reuse";
 import { SITE_SIDE } from "@/lib/site";
@@ -57,7 +58,11 @@ export default async function ReuseVersionPage({ params }: Props) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">Reuse this text</p>
           <h1 className="font-serif text-3xl font-semibold leading-tight text-ink">{v.name}</h1>
           <p className="text-sm">
-            {v.abbr} · {getLanguage(v.language).name} · {versionYear(v)}
+            {v.abbr} ·{" "}
+            <Link href={languagePathOf(v)} prefetch={false} className={a}>
+              {getLanguage(v.language).name}
+            </Link>{" "}
+            · {versionYear(v)}
             {v.kind === "ai" ? " · AI translation" : ""} · {workName(v.work)}
             {work && (
               <>

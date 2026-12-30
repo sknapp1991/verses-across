@@ -9,6 +9,7 @@
  * Verify the licence on the eBible details page BEFORE adding a version to the catalog.
  */
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { mkdir, readFile, rm, stat, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 import { unzipSync, strFromU8 } from "fflate";
@@ -698,6 +699,8 @@ const SONG_FROM_USFM = new Set([
   "ceb-biblica", "cek-2019",
   // Vietnamese (Biblica).
   "vie-biblica",
+  // Shown as published (docs/shown-as-published.md), the pilot.
+  "som-sim", "aze-ibt", "cac-sbg", "gub-wbt",
 ]);
 
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */
@@ -802,6 +805,26 @@ function cleanText(raw: string, stripBrackets: boolean) {
   return t.replace(/[^\S\u3000]+/g, " ").trim();
 }
 
+/**
+ * The cleanups this importer would apply to a version's words: typo fixes, source-apparatus removal, verse splits and
+ * renumbering, restored passages, stripped brackets. A version shown as published (catalog "asPublished", for licences
+ * that allow no changes: docs/shown-as-published.md) must have none, and the import stops if it has any. Not counted:
+ * whitespace and pilcrows (layout), reading a verse's whole words from the publisher's own USFM where the plain-text
+ * file cuts them short (VPL_CUTS_VERSES), Song of Songs speaker labels the USFM marks as headings (SONG_FROM_USFM),
+ * footnotes and headings left out, and the versification map (which verse number the words are shown under; the
+ * version's own number is kept beside it).
+ */
+export function cleanupsOf(id: string, imp?: { stripBrackets?: boolean }): string[] {
+  const out: string[] = [];
+  if (FIXES[id]?.length) out.push(`FIXES (${FIXES[id].length})`);
+  if (SOURCE_CLEAN[id]?.length) out.push(`SOURCE_CLEAN (${SOURCE_CLEAN[id].length})`);
+  if (SPLITS[id]?.length) out.push(`SPLITS (${SPLITS[id].length})`);
+  if (RENUMBER[id]?.length) out.push(`RENUMBER (${RENUMBER[id].length})`);
+  if (existsSync(path.join(ROOT, "data", "source-patches", `${id}.json`))) out.push("source patch (data/source-patches)");
+  if (imp?.stripBrackets) out.push("stripBrackets");
+  return out;
+}
+
 async function main() {
   const [versionId, ...flags] = process.argv.slice(2);
   if (!versionId) throw new Error("usage: tsx scripts/import-ebible.ts <versionId> [--force]");
@@ -812,6 +835,11 @@ async function main() {
   if (!version) throw new Error(`version "${versionId}" not in data/catalog.json`);
   if (!version.import) throw new Error(`version "${versionId}" has no import block`);
   const imp = version.import;
+  if (version.asPublished) {
+    const found = cleanupsOf(version.id, imp);
+    if (found.length) throw new Error(`${version.id} is shown as published (${version.asPublished}): no cleanups allowed, found ${found.join(", ")}`);
+    console.log(`  shown as published (${version.asPublished}): no cleanups`);
+  }
   // One eBible source for the whole Bible, or one per testament (e.g. Greek: LXX OT + TR NT).
   const parts = imp.parts ?? (imp.id ? [{ id: imp.id, collection: undefined }] : []);
   if (!parts.length && imp.provider === "ebible") throw new Error(`version "${versionId}": import needs "id" or "parts"`);
@@ -923,6 +951,8 @@ async function main() {
     }
     if (SONG_FROM_USFM.has(version.id) && code === "SOL" && whole !== undefined) src = whole;
     for (const [re, to] of SOURCE_CLEAN[version.id] ?? []) src = typeof to === "string" ? src.replace(re, to) : src.replace(re, to);
+    // cleanText drops pilcrows (a layout mark); a text shown as published must have none to drop, so nothing is lost
+    if (version.asPublished && /\u00b6/.test(src)) throw new Error(`${version.id} ${code} ${chS}:${v}: a pilcrow in a text shown as published`);
     let t = cleanText(src, !!version.import.stripBrackets);
     for (const [ref, from, to] of FIXES[version.id] ?? [])
       if (ref === `${code} ${chS}:${v}`) {
@@ -1106,7 +1136,9 @@ async function main() {
   if (missing.length) console.warn(`  MISSING books: ${missing.join(" ")}`);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Run only as a script (scripts/test-reuse.mts imports cleanupsOf).
+if (require.main === module)
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });

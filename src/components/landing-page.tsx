@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import { serverReadHref, versionsForWork, type BookEntry } from "@/lib/catalog";
 import { directoryHref, DIRECTORY_NAME, DIRECTORY_PATH, traditionPageHref } from "@/lib/directory";
 import { getLanguage } from "@/lib/languages";
+import { languagePathOf } from "@/lib/language-pages";
 import {
   chapterCount,
   chapterLabel,
@@ -30,6 +31,7 @@ import { jsonLdHtml, pageMetadata, SITE_IMAGE } from "@/lib/page-meta";
 import { ogImagePath } from "@/lib/seo-shared";
 import { versionAuthenticity, workAuthenticity, workPageAuthenticity } from "@/lib/authenticity";
 import { AuthenticityLabel } from "./authenticity-label";
+import { AS_PUBLISHED_LABEL, asPublishedNote } from "@/lib/as-published";
 import { bookByline } from "@/lib/book-match";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import type { Version } from "@/lib/schema";
@@ -136,7 +138,11 @@ function Versions({ versions, counts, of }: { versions: readonly Version[]; coun
       {versions.map((v) => (
         <li key={v.id}>
           <p>
-            <span className="font-semibold text-ink">{v.abbr}</span> · {v.name} · {getLanguage(v.language).name}
+            <span className="font-semibold text-ink">{v.abbr}</span> · {v.name} ·{" "}
+            {/* its language's own page (src/app/languages; Dec 30) */}
+            <Link href={languagePathOf(v)} prefetch={false} className={a}>
+              {getLanguage(v.language).name}
+            </Link>
             {v.kind === "ai" ? " · AI translation" : ""}
             {counts && counts[v.id] !== undefined && counts[v.id] < of ? ` · ${counts[v.id]} of ${of} books` : ""}
           </p>
@@ -148,6 +154,11 @@ function Versions({ versions, counts, of }: { versions: readonly Version[]; coun
           </p>
           {/* (not licenseNote: some hold notes for us, not readers. The same credits as the reader's "Sources & credits".) */}
           <VersionAuthenticity id={v.id} />
+          {v.asPublished && (
+            <p className="text-xs text-faint">
+              <span className="font-semibold">{AS_PUBLISHED_LABEL}.</span> {asPublishedNote(v)}
+            </p>
+          )}
           {/* downloads, licence and the credit to copy, on the version's own reuse page (src/app/reuse/[version]; the owner, Dec 30) */}
           <p className="text-xs">
             <Link href={`/reuse/${v.id}`} prefetch={false} className={a}>

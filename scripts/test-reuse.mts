@@ -19,6 +19,9 @@ import { booksOfWork, catalog, getVersion } from "../src/lib/catalog";
 import { reuseOf, licenceUrl, errataOf, NAME_RULE, PD_WHERE, requiredNotice, unversionedCC, usOnly } from "../src/lib/reuse";
 import { jsonBook, jsonHead, JSON_TAIL, textBook, textHeader, usfmBook, usfmCode, usfmFileName, usfmUnsafe, zipEnd, zipEntry, type ExportBook, type ExportMeta, type PackedBook, type PackedVerse, type ZipRecord } from "../src/lib/reuse-export";
 import { buildReuseErrata } from "./build-reuse-errata.mjs";
+import { cleanupsOf } from "./import-ebible";
+import { asPublishedNote } from "../src/lib/as-published";
+import type { Version } from "../src/lib/schema";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 let passed = 0;
@@ -32,9 +35,57 @@ function ok(cond: unknown, name: string) {
 }
 
 /* ---- which versions offer a copy ---- */
-const DENIED = ["bahai-aqdas", "bahai-hw", "cortes", "davidson", "hadith-en-ai", "khalsa", "midrash-he", "ron-1924", "tanzil", "touger"];
+const DENIED = [
+  "bahai-aqdas", "bahai-hw", "cortes", "davidson", "hadith-en-ai", "khalsa", "midrash-he", "ron-1924", "tanzil", "touger",
+  // shown as published (CC BY-NC-ND 4.0; docs/shown-as-published.md)
+  "agr-wbt", "aze-ibt", "cac-sbg", "gub-wbt", "gun-wbt", "hmo-bspng", "ksd-bspng", "meu-bspng", "nch-wbt", "nhw-wbt", "som-sim",
+].sort();
 const denied = catalog.versions.filter((v) => !reuseOf(v).ok).map((v) => v.id).sort();
 ok(JSON.stringify(denied) === JSON.stringify(DENIED), `denied list: ${denied.join(", ")}`);
+
+/*
+ * Shown as published (docs/shown-as-published.md): a text under a non-commercial or no-changes licence is never offered,
+ * whatever else is true of it; each one carries the "asPublished" flag, the importer has no cleanup for it, and its
+ * reader note and reuse page say why and point to the source.
+ */
+const NC_OR_ND = /\bNC\b|\bND\b|non-?commercial|NoDerivatives|No Derivatives|no changes|verbatim/i;
+for (const v of catalog.versions)
+  if (NC_OR_ND.test(v.license) || v.asPublished) ok(!reuseOf(v).ok, `${v.id}: non-commercial / no-changes licence never offered`);
+const SHOWN = catalog.versions.filter((v) => v.asPublished);
+for (const v of SHOWN) {
+  const r = reuseOf(v);
+  ok(!r.ok && r.why.includes(new URL(v.sourceUrl).host.replace(/^www\./, "")) && r.why.includes(v.license), `${v.id}: shown as published, its reason names the licence and the source`);
+  ok(/\bBY-NC-ND\b|\bBY-ND\b|\bBY-NC\b/.test(v.license), `${v.id}: shown as published under a CC NC/ND licence (${v.license})`);
+  ok(cleanupsOf(v.id, v.import).length === 0, `${v.id}: the importer has no cleanup for a text shown as published (${cleanupsOf(v.id, v.import).join(", ")})`);
+  ok(!!asPublishedNote(v) && /words and punctuation are as .* without our usual fixes.*left out.*own numbers shown/.test(asPublishedNote(v)!), `${v.id}: reader note`);
+  ok(!catalog.versions.some((x) => x.fillsGap?.of === v.id), `${v.id}: no AI gap filler in its column`);
+  // CC 4.0 section 3(a)(1): the copyright notice, the licence with a link to it, and a link to the source
+  ok(!!v.attribution && /copyright ©/i.test(v.attribution) && v.attribution.includes(licenceUrl(v.license) ?? "(no licence link)") && /https:\/\/ebible\.org\/[^/]+\/copr\.htm/.test(v.attribution), `${v.id}: credit has the copyright line, the licence link and the copyright page`);
+}
+console.log(`  shown as published: ${SHOWN.length} versions`);
+// controls: the gates must be able to fail
+{
+  const kjvV = getVersion("kjv")!;
+  const fake = (o: Partial<Version>) => ({ ...kjvV, ...o }) as Version;
+  ok(!reuseOf(fake({ asPublished: "nc-nd", license: "CC BY-NC-ND 4.0" })).ok, "control: a flagged NC-ND text is not offered");
+  ok(!reuseOf(fake({ license: "CC BY-ND 4.0" })).ok, "control: an unflagged BY-ND text is not offered");
+  ok(!reuseOf(fake({ license: "CC BY-NC 4.0" })).ok, "control: a BY-NC text is not offered");
+  ok(!reuseOf(fake({ asPublished: "nd", license: "Public Domain" })).ok, "control: the flag alone denies");
+  ok(reuseOf(kjvV).ok && asPublishedNote(kjvV) === null, "control: the KJV is offered, with no as-published note");
+  ok(cleanupsOf("ceb-biblica").length > 0 && cleanupsOf("mya-judson").length >= 3, "control: cleanupsOf finds FIXES, SOURCE_CLEAN, RENUMBER, patches");
+  ok(cleanupsOf("kjv", { stripBrackets: true }).includes("stripBrackets"), "control: cleanupsOf finds stripBrackets");
+  // the importer itself refuses: its guard is in main, before anything is read
+  const src = readFileSync(join(ROOT, "scripts", "import-ebible.ts"), "utf8");
+  ok(/if \(version\.asPublished\) \{\s*const found = cleanupsOf\(version\.id, imp\);\s*if \(found\.length\) throw/.test(src), "importer: refuses cleanups for a text shown as published");
+  // the other ways a text could leave the site changed or for money: each has its guard
+  const has = (f: string, re: RegExp) => re.test(readFileSync(join(ROOT, f), "utf8"));
+  ok(has("scripts/tts/generate.py", /asPublished[\s\S]{0,200}raise SystemExit/), "guard: no rendered audio for a text shown as published");
+  ok(has("scripts/make-shorts.mjs", /meta\?\.asPublished \|\| NC_ND\.test/), "guard: make-shorts refuses NC/ND texts");
+  ok(has("scripts/check-votd-social.mts", /meta\.asPublished \|\|/), "guard: VOTD social rows refuse NC/ND texts");
+  ok(has("src/lib/helper/server-tools.ts", /asPublished \? " \[shown as published: quote exactly/), "guard: get_passage marks texts shown as published");
+  ok(has("src/lib/helper/prompt.ts", /"shown as published"[^\n]*never reword, paraphrase/), "guard: the helper's prompt says quote exactly or not at all");
+  ok(has("src/lib/ai-share.ts", /quotesShownAsPublished/), "guard: AI shares leave out answers quoting them");
+}
 
 /**
  * Words in a public-domain version's licence, note or credit that may limit it to some countries or cast doubt on it.
@@ -104,6 +155,8 @@ ok(licenceUrl("CC BY-SA 4.0") === "https://creativecommons.org/licenses/by-sa/4.
 ok(licenceUrl("CC BY 3.0") === "https://creativecommons.org/licenses/by/3.0/", "licence link: BY 3.0");
 ok(licenceUrl("CC BY") === "https://creativecommons.org/licenses/", "licence link: unversioned CC BY goes to the list");
 ok(licenceUrl("Public Domain") === null, "licence link: none for public domain");
+ok(licenceUrl("CC BY-NC-ND 4.0") === "https://creativecommons.org/licenses/by-nc-nd/4.0/", "licence link: BY-NC-ND 4.0");
+ok(licenceUrl("CC BY-ND 4.0") === "https://creativecommons.org/licenses/by-nd/4.0/", "licence link: BY-ND 4.0");
 const kjv = reuseOf(getVersion("kjv")!);
 ok(kjv.ok && kjv.kind === "pd" && /United Kingdom/.test(kjv.terms), "KJV: public domain outside the UK");
 const web = reuseOf(getVersion("web")!);

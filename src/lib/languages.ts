@@ -233,6 +233,20 @@ export const LANGUAGES: Language[] = [
   { code: "ro-Cyrl", name: "Romanian (Cyrillic script)", native: "Romanian (Cyrillic script)", dir: "ltr" },
   // Door43, the first batch: eleven books of Baltic Romani (rml), in Cyrillic letters.
   { code: "rml", name: "Baltic Romani", native: "Baltic Romani", dir: "ltr" },
+  // Shown as published (CC BY-NC-ND, docs/shown-as-published.md), the pilot: whole Bibles. `native` is the name the
+  // source itself uses where it gives one (Somali "Soomaali" and Azerbaijani "Azərbaycan dili" are the languages' own
+  // standard names), otherwise the English name repeated.
+  { code: "so", name: "Somali", native: "Soomaali", dir: "ltr" },
+  { code: "az", name: "Azerbaijani", native: "Azərbaycan dili", dir: "ltr" },
+  { code: "cac", name: "Chuj", native: "Chuj", dir: "ltr" },
+  { code: "gub", name: "Guajajára", native: "Guajajára", dir: "ltr" },
+  { code: "ho", name: "Hiri Motu", native: "Hiri Motu", dir: "ltr" },
+  { code: "nch", name: "Central Huasteca Nahuatl", native: "Central Huasteca Nahuatl", dir: "ltr" },
+  { code: "gun", name: "Mbyá Guaraní", native: "Mbyá Guaraní", dir: "ltr" },
+  { code: "meu", name: "Motu", native: "Motu", dir: "ltr" },
+  { code: "ksd", name: "Kuanua", native: "Kuanua", dir: "ltr" },
+  { code: "nhw", name: "Western Huasteca Nahuatl", native: "Western Huasteca Nahuatl", dir: "ltr" },
+  { code: "agr", name: "Awajún", native: "Awajún", dir: "ltr" },
   { code: "vi", name: "Vietnamese", native: "Tiếng Việt", dir: "ltr" },
   { code: "id", name: "Indonesian", native: "Bahasa Indonesia", dir: "ltr" },
   { code: "tl", name: "Tagalog", native: "Tagalog", dir: "ltr" },

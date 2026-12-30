@@ -13,6 +13,7 @@
  * public-domain version's notes for words of a country limit or doubt and fails on any not sorted here.
  */
 import type { Version } from "./schema";
+import { AS_PUBLISHED_TERMS, sourceSite } from "./as-published";
 import errata from "../../data/reuse-errata.json";
 
 export const REPO = "https://github.com/sknapp1991/verses-across";
@@ -77,11 +78,13 @@ export type Reuse =
   | { ok: false; why: string };
 
 const OK_LICENCE = /^(public domain|cc0|cc by(-sa)?(\s|$))/i;
-const NC = /\bNC\b|non-commercial/i;
+const NC = /\bNC\b|non-commercial|noncommercial/i;
+/** No changes allowed: never offered, whatever else the licence says. */
+const ND = /\bND\b|NoDerivatives|No Derivatives|no changes|verbatim/i;
 
 /** The Creative Commons deed for "CC BY 4.0", "CC BY-SA 3.0", "CC0 1.0"; CC's licence list when no version is named. */
 export function licenceUrl(licence: string): string | null {
-  const cc = /CC (BY(?:-SA)?) (\d\.\d)/i.exec(licence);
+  const cc = /CC (BY(?:-NC)?(?:-SA|-ND)?) (\d\.\d)/i.exec(licence);
   if (cc) return `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`;
   if (/\bCC0\b/i.test(licence)) return "https://creativecommons.org/publicdomain/zero/1.0/";
   if (/\bCC BY(-SA)?\b/i.test(licence)) return "https://creativecommons.org/licenses/";
@@ -113,6 +116,8 @@ const stop = (s: string) => `${s.trim().replace(/[.\s]+$/, "")}.`;
 
 /** Why a version has no copy to take, in plain words. */
 function whyNot(v: Version): string {
+  if (v.asPublished)
+    return `This text is shown here exactly as published, under a licence (${v.license}) that ${AS_PUBLISHED_TERMS[v.asPublished]}, so we don’t hand out copies of it. Get it from ${sourceSite(v)}, under its own terms.`;
   if (PD_HELD[v.id]) return PD_HELD[v.id];
   if (VERBATIM_HELD[v.id]) return VERBATIM_HELD[v.id];
   if (/site only|not offered for reuse/i.test(v.license)) return "This translation is shown on this site only and isn’t offered for reuse elsewhere.";
@@ -124,7 +129,7 @@ function whyNot(v: Version): string {
 }
 
 export function reuseOf(v: Version, siteOrigin = "https://versesacross.com"): Reuse {
-  if (!OK_LICENCE.test(v.license.trim()) || NC.test(v.license) || PD_HELD[v.id] || VERBATIM_HELD[v.id]) return { ok: false, why: whyNot(v) };
+  if (v.asPublished || ND.test(v.license) || !OK_LICENCE.test(v.license.trim()) || NC.test(v.license) || PD_HELD[v.id] || VERBATIM_HELD[v.id]) return { ok: false, why: whyNot(v) };
   const kind = /BY-SA/i.test(v.license) ? "sa" : /\bCC BY\b/i.test(v.license) ? "by" : "pd";
   const url = licenceUrl(v.license);
   const site = /libraryacross/.test(siteOrigin) ? "Library Across" : "Verses Across";
