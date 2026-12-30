@@ -60,6 +60,24 @@ export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "bsb", "lsg1910", "di
 /** Machine-aligned tags: often right, sometimes off by a word. */
 export const APPROX = new Set(["web", "asv", "bbe", "lsg1910", "diodati", "synodal", "blivre", "cuv-s"]);
 
+/**
+ * AI-made word links (scripts/wordlinks/run.mts, docs/word-numbers-plan.md, Dec 29): a column's version and book → the
+ * folder of its links, which is the AI gap filler whose text that column shows (lib/catalog.ts gapFillFor; the reader's
+ * column, data-ver and the card keep the column's id, "rvr1909"). Each word of the AI translation is linked to the Greek
+ * word it renders (lemma + number) by Claude aligners from the Greek and Spanish only, then checked to a frozen bar
+ * (docs/wordlinks-rvr1909-ai-deut-1ma.md). Numbers: Strong's where the word has one, STEPBible's extended Greek numbers
+ * (G6000+, G20000+) where it has one, our own VA-G ids for the rest. Pilot: 1 Maccabees in Spanish.
+ */
+export const AI_LINKED: Record<string, Record<string, string>> = { rvr1909: { "1ma": "rvr1909-ai-deut" } };
+/** The folder whose tags this column's book uses: an AI-linked filler, else the version itself when TAGGED, else none. */
+export function tagFolder(version: string, book: string): string | null {
+  const ai = AI_LINKED[version]?.[book];
+  if (ai) return ai;
+  return TAGGED.has(version) ? version : null;
+}
+/** Are this column's word links in this book AI-made (and checked)? Then the card and the tip say so. */
+export const aiLinked = (version: string, book: string) => !!AI_LINKED[version]?.[book];
+
 /** [surface words, ...Strong's numbers] in reading order. */
 export type Tag = [string, ...string[]];
 type BookTags = Record<string, Tag[]>; // "ch:v" → tags
@@ -74,16 +92,30 @@ export type LexEntry = {
   count?: number;
   verses?: number;
   orig?: number;
+  /** Extended entries (data/lexicon/greek-extended.json): a short English gloss, and where the definition comes from:
+   *  "AS" Abbott-Smith (1922), "ML" Middle Liddell (1889), "STEP" STEPBible's editors, all via STEPBible.org's TBESG
+   *  (CC BY 4.0); "VA" a short note written by AI (Claude) for Verses Across where no dictionary entry was found. */
+  gloss?: string;
+  src?: "AS" | "ML" | "STEP" | "VA";
 };
+
+/** Where a word's lexicon entry lives: "G3056" → G15, "G20001" → G100, "VA-G0012" → VA-G0 (scripts/build-strongs.ts pack). */
+export function lexiconShard(num: string): string | null {
+  const m = /^([GH]|VA-[A-Z])(\d+)$/.exec(num);
+  return m ? `${m[1]}${Math.floor(Number(m[2]) / 200)}` : null;
+}
+/** Not one of Strong's own numbers: STEPBible's extended Greek (above G5624) or ours (VA-). */
+export const extendedNum = (num: string) => num.startsWith("VA-") || (num[0] === "G" && Number(num.slice(1)) > 5624);
 
 const tagCache = new Map<string, Promise<BookTags | null>>();
 export function loadTags(version: string, book: string): Promise<BookTags | null> {
-  if (!TAGGED.has(version)) return Promise.resolve(null);
-  const k = `${version}/${book}`;
+  const folder = tagFolder(version, book);
+  if (!folder) return Promise.resolve(null);
+  const k = `${folder}/${book}`;
   if (!tagCache.has(k))
     tagCache.set(
       k,
-      fetch(`/strongs/${version}/${book}.json`)
+      fetch(`/strongs/${folder}/${book}.json`)
         .then((r) => (r.ok ? (r.json() as Promise<BookTags>) : null))
         .catch(() => null),
     );
@@ -92,9 +124,8 @@ export function loadTags(version: string, book: string): Promise<BookTags | null
 
 const lexCache = new Map<string, Promise<Record<string, LexEntry>>>();
 export async function lexicon(num: string): Promise<LexEntry | null> {
-  const m = /^([GH])(\d+)$/.exec(num);
-  if (!m) return null;
-  const shard = `${m[1]}${Math.floor(Number(m[2]) / 200)}`;
+  const shard = lexiconShard(num);
+  if (!shard) return null;
   if (!lexCache.has(shard))
     lexCache.set(
       shard,
@@ -103,6 +134,42 @@ export async function lexicon(num: string): Promise<LexEntry | null> {
         .catch(() => ({})),
     );
   return (await lexCache.get(shard)!)[num] ?? null;
+}
+
+/** One verse's AI word links for the card: the source words ([as printed, lemma, number]) and, for each tag in order, which of them it renders. */
+export type VerseLinks = { g: [string, string, string][]; t: number[][] };
+const linkCache = new Map<string, Promise<Record<string, VerseLinks> | null>>();
+export function loadLinks(version: string, book: string): Promise<Record<string, VerseLinks> | null> {
+  const folder = AI_LINKED[version]?.[book];
+  if (!folder) return Promise.resolve(null);
+  const k = `${folder}/${book}`;
+  if (!linkCache.has(k))
+    linkCache.set(
+      k,
+      fetch(`/strongs/${folder}/${book}.links.json`)
+        .then((r) => (r.ok ? (r.json() as Promise<Record<string, VerseLinks>>) : null))
+        .catch(() => null),
+    );
+  return linkCache.get(k)!;
+}
+
+/**
+ * The source words behind the tag at `offset` in this verse (a tapped word, or a number's place: just after its word),
+ * as [as printed, lemma, number]; [] when none. Tags are placed the way spans() places them, keeping each one's index.
+ */
+export function linkedWords(text: string, tags: Tag[] | undefined, links: VerseLinks | undefined, offset: number): [string, string, string][] {
+  if (!tags || !links) return [];
+  const lower = text.toLowerCase();
+  let pos = 0;
+  for (let i = 0; i < tags.length; i++) {
+    const surface = tags[i][0];
+    if (!surface) continue;
+    const at = findWhole(text, lower, surface, pos);
+    if (at < 0) continue;
+    pos = at + surface.length;
+    if (at <= offset && offset <= pos) return (links.t[i] ?? []).map((j) => links.g[j]).filter(Boolean);
+  }
+  return [];
 }
 
 export type Span = { start: number; end: number; nums: string[] };

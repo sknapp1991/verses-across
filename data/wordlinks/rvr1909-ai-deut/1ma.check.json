@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "version": "rvr1909-ai-deut",
+ "book": "1ma",
+ "bar": {
+  "frozenAt": "2026-12-29T23:12:05.007Z",
+  "plants": 40,
+  "plantCatchMin": 0.9,
+  "finalN": 100,
+  "finalMaxWrong": 2
+ },
+ "plants": {
+  "caught": 40,
+  "of": 40
+ },
+ "rounds": [
+  {
+   "round": "final",
+   "flagged": 11,
+   "wrong": 7,
+   "n": 100,
+   "pass": false,
+   "at": "2026-12-29T23:43:17.093Z"
+  },
+  {
+   "round": "final2",
+   "flagged": 27,
+   "wrong": 1,
+   "n": 100,
+   "pass": true,
+   "at": "2026-12-29T23:59:29.808Z"
+  }
+ ],
+ "record": "docs/wordlinks-rvr1909-ai-deut-1ma.md"
+}

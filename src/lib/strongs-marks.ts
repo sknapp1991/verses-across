@@ -8,21 +8,24 @@ import { t as tEn, type Translate } from "@/i18n";
 /** A number after a word: `at` = the character offset just after the word, `word` = the word as printed. */
 export type Mark = { at: number; nums: string[]; word: string };
 
-/** Strong's numbers in the order given, each once ("G1722", "G1722" → one). */
-export const uniqNums = (nums: string[]) => nums.filter((n, i) => /^[HG]\d+$/.test(n) && nums.indexOf(n) === i);
+/**
+ * Word numbers in the order given, each once ("G1722", "G1722" → one): Strong's ("G3056", "H430"), STEPBible's extended
+ * Greek ("G20001") and our own ids for words neither has ("VA-G0012", lib/strongs.ts AI_LINKED).
+ */
+export const uniqNums = (nums: string[]) => nums.filter((n, i) => /^(?:[HG]|VA-[A-Z])\d+$/.test(n) && nums.indexOf(n) === i);
 
-/** The superscript as printed: just the digits ("3056"), several joined with a middle dot ("1722·746"). */
+/** The superscript as printed: just the digits ("3056"), several joined with a middle dot ("1722·746"); ours as "va12". */
 export function numLabel(nums: string[]): string {
   return uniqNums(nums)
-    .map((n) => n.slice(1))
+    .map((n) => (n.startsWith("VA-") ? `va${Number(n.slice(4))}` : n.slice(1)))
     .join("·");
 }
 
 /** "H", "G", or "HG" when a word carries both (the tint of the number). */
 export function numKind(nums: string[]): "H" | "G" | "HG" | "" {
   const u = uniqNums(nums);
-  const h = u.some((n) => n[0] === "H");
-  const g = u.some((n) => n[0] === "G");
+  const h = u.some((n) => n[0] === "H" || n.startsWith("VA-H"));
+  const g = u.some((n) => n[0] === "G" || n.startsWith("VA-G"));
   return h && g ? "HG" : h ? "H" : g ? "G" : "";
 }
 

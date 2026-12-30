@@ -343,7 +343,7 @@ Not taken: the Korean Bible of 1910 (public domain, but eBible.org's copy is dam
 neighbours in brackets, and some repeated or out of order), and the Tamil and Telugu Easy-to-Read Versions (not
 redistributable).
 
-## Our AI translations: licence (Dec 22 2026, Skylar's decision)
+## Our AI translations: licence (Dec 22 2026, the owner's decision)
 
 Our AI translations made from public-domain sources are released under **CC0 1.0**
 (https://creativecommons.org/publicdomain/zero/1.0/): no rights reserved, so anyone may use them for anything. We ask,
@@ -446,6 +446,16 @@ translation's own words (the Bíblia Livre, CC BY 4.0), those words keep that tr
   Tyndale House, Cambridge (https://github.com/STEPBible/STEPBible-Data), CC BY 4.0, credited on the pages that
   use it. Strong's Hebrew and Greek dictionaries (1890) via Open Scriptures, public domain. Word journeys'
   "Across traditions" quotes only texts already listed in this file (`docs/word-journeys-v2.md`).
+- **Word links (word numbers) for our AI translations** (`docs/word-numbers-plan.md`; pilot: 1 Maccabees in the
+  Spanish AI Deuterocanon): the links, our own word ids (VA-G0001...) and their short notes are AI-made by us, CC0 1.0.
+  Numbers above Strong's G5624 and their entries come from STEPBible's TBESG (Translators Brief lexicon of Extended
+  Strongs for Greek) by Tyndale House, Cambridge, and STEPBible.org (https://STEPBible.github.io/STEPBible-Data),
+  CC BY 4.0. As its header says, G6000-G6090 are the NASB's extra numbers and G6100-G9979 come from the Apostolic
+  Bible project's Septuagint numbering; we also use some of its numbers from G20000 up (42 entries). Its definitions are Abbott-Smith's Manual Greek Lexicon of the New Testament
+  (1922), the Middle Liddell (1889), or STEPBible's own short definitions (96 of the entries we use), as edited by
+  STEPBible. Our changes: HTML and verse-link markup removed, the (AS) / (ML) source tags taken out of the text and
+  kept as a field, and STEP's sense letters (G6202G, G6202H) folded into the base number, with each sense listed in
+  the entry (`data/lexicon/greek-extended.json`).
 
 ## Apocrypha & Deuterocanon (added Nov 2026)
 
@@ -1666,7 +1676,7 @@ Adepts that come before the poem, and his footnotes.
 
 R. Campbell Thompson, The Epic of Gilgamish (London: Luzac, 1928; public domain in the US as published before
 1931, and Thompson died in 1941), from the Internet Sacred Text Archive's transcription
-(archive.sacred-texts.com/ane/eog/; its 15 pages read at a gentle pace, as its robots.txt allows; Skylar OK'd
+(archive.sacred-texts.com/ane/eog/; its 15 pages read at a gentle pace, as its robots.txt allows; the owner OK'd
 Sacred Texts as a source on Nov 22). One chapter per tablet; verse = paragraph, Thompson's lines kept, with his
 square brackets for restored words and his notes on the gaps; the first verse of each column is labelled with
 it ("col. II"), and his small centred sub-headings open the passage they head. Left out: his preface,
@@ -2008,7 +2018,7 @@ downloads are kept private (git-ignored).
 
 ## Batch A texts (added Dec 1 2026, `scripts/import-batch-a.ts`, `import-quran-pd.ts`, `import-summa.ts`, `import-ia-batch-a.ts`)
 
-Downloaded with Skylar's OK from Project Gutenberg's mirror (gutenberg.pglaf.org), the Internet Archive and
+Downloaded with the owner's OK from Project Gutenberg's mirror (gutenberg.pglaf.org), the Internet Archive and
 avesta.org. All public domain in the US (published before 1931) unless noted. Translators' introductions, notes and
 footnote markers are left out; each version's note in `data/catalog.json` says how it is divided.
 
@@ -2073,7 +2083,7 @@ Held back (imported, not on the site): the Orphic Hymns (Taylor 1792; the scan's
 
 ## Batch B texts (added Dec 3 2026)
 
-Downloaded with Skylar's OK (batch B of `docs/texts-to-add.md`) from the CrossWire Bible Society, the Internet
+Downloaded with the owner's OK (batch B of `docs/texts-to-add.md`) from the CrossWire Bible Society, the Internet
 Archive, Wikisource (MediaWiki API, one request every few seconds) and GitHub. All public domain in the US (published
 before 1931) unless noted.
 
@@ -2169,7 +2179,7 @@ gives permission: `CCEL_PERMISSION` in `src/lib/commentary.ts` switches them on,
 
 ## Batch C texts (added Dec 2026)
 
-Downloaded with Skylar's OK (batch C of `docs/texts-to-add.md`) from the Internet Archive (`scripts/ia-batch-c-sources.ts`,
+Downloaded with the owner's OK (batch C of `docs/texts-to-add.md`) from the Internet Archive (`scripts/ia-batch-c-sources.ts`,
 the archive's OCR text layer) and avesta.org. Imported by `scripts/import-ia-batch-c.ts`, checked by
 `scripts/check-ia-batch-c.ts` (every 8-word window of the output looked up in the download) and by comparing pages of
 the output with the Internet Archive page images. All published before 1931 (public domain in the US) unless noted.

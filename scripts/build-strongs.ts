@@ -601,9 +601,16 @@ async function pack() {
     }
   }
   const lex: Lex = JSON.parse(await readFile(LEX_FILE, "utf8"));
+  // Word links (scripts/wordlinks, docs/word-numbers-plan.md): STEPBible's extended Greek numbers (G6000+, G20000+) and
+  // our own minted ids (VA-G0001) for the words those links use. Shown in the word card; kept out of index.json below,
+  // so AI answers keep finding Strong's own entries.
+  const EXT_FILE = path.join(ROOT, "data", "lexicon", "greek-extended.json");
+  const ext: Lex = (await exists(EXT_FILE)) ? JSON.parse(await readFile(EXT_FILE, "utf8")) : {};
   const shards = new Map<string, Lex>();
-  for (const [k, e] of Object.entries(lex)) {
-    const name = `${k[0]}${Math.floor(parseInt(k.slice(1)) / SHARD)}`;
+  for (const [k, e] of [...Object.entries(lex), ...Object.entries(ext).filter(([k]) => !lex[k])]) {
+    // (lib/strongs.ts lexiconShard: "G3056" → G15, "G20001" → G100, "VA-G0012" → VA-G0)
+    const va = /^(VA-[A-Z])(\d+)$/.exec(k);
+    const name = va ? `${va[1]}${Math.floor(parseInt(va[2], 10) / SHARD)}` : `${k[0]}${Math.floor(parseInt(k.slice(1)) / SHARD)}`;
     const s = shards.get(name) ?? {};
     s[k] = e;
     shards.set(name, s);

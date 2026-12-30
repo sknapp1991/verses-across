@@ -368,3 +368,23 @@ export const CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/";
 export const CC0_SCOPE = "This covers only our corrections, not the underlying texts, which keep their own licenses.";
 /** Corrections to a share-alike transcription stay share-alike (LICENSES.md: the Huainanzi's Chinese). */
 export const SHARE_ALIKE_NOTE = "Our corrections to texts we share under a share-alike licence (such as the Huainanzi's Chinese and the Persian and Japanese originals from Wikisource) stay under that licence.";
+
+/**
+ * AI-made word links (word numbers: tap a word or its small number for the Greek behind it, its dictionary form and a
+ * definition), docs/word-numbers-plan.md. Not translations, so not rows of the table above; the methods page lists them
+ * in their own section (#word-links), which the word card links to. Numbers from the record (record.path).
+ */
+export type WordLinksRow = { id: string; title: string; made: string; check: string; limits: string; record: { label: string; path: string } };
+export const WORD_LINKS: WordLinksRow[] = [
+  {
+    id: "rvr1909-ai-deut-1ma",
+    title: "1 Maccabees in our Spanish Deuterocanon (in the Reina-Valera 1909 column), linked to Brenton's Greek",
+    made:
+      "December 29, 2026 (US Eastern time; 23:11 to 23:59 UTC on December 29; fixes after review from 00:07 UTC on December 30). Every Greek word (18,378) was given its dictionary form and a number, and linked to the Spanish words that render it, by Claude helpers (Sonnet) working from the Greek and Spanish only; a Claude Opus helper ruled on the 256 dictionary forms not found by exact lookup in either lexicon (32 of them were there under another spelling). Numbers: Strong's where the word has one (1,226 dictionary words), STEPBible's extended Strong's numbers for words Strong's lacks (264), our own VA-G numbers for the rest (220, mostly names). 94% of the Greek words and 95% of the Spanish words are linked; the rest (mostly articles and small words) are left unlinked rather than forced.",
+    check:
+      "Checked to a pass bar written down before any check. Round 1: fresh checkers reading every verse caught all 40 of 40 planted wrong links (bar: 36); they also found 34 real problems, of which a ruler confirmed 31 (fixed) and rejected 3. A random 100-verse sample then found 7 wrong links (bar: at most 2): FAIL. Round 2: every verse was read again by new checkers (no planted errors this round), and a script listed every Spanish \"á\" linked to a word that looked like a Greek direct object; of the 331 items ruled, 118 came from that script and 213 from the checkers; 221 were confirmed and fixed, mostly an \"á\" that only marks a direct object. A new random 100 verses then found 1 wrong link: PASS, fixed. The margin is thin: the round-2 ruler accepted a few edge cases (Spanish words added for sense, grouped with a Greek word) that a stricter count would call wrong; counted that way the sample would have had 3 to 5 and FAILED the bar.",
+    limits:
+      "AI-made and AI-checked (all Claude, one model family); no person who reads Greek has checked them. The Greek dictionary forms are given by AI: the scholarly word-by-word analyses of the Septuagint we know of are not openly licensed, so we did not use them. Planted errors are easier to see than real ones. One number per word: where STEPBible splits a number into senses with a letter (G6202G, G6202H), we use the base number, and the entry lists each sense. Definitions: Strong's (1890), or Abbott-Smith (1922), the Middle Liddell (1889) or STEPBible's own short definitions, as edited by STEPBible.org (CC BY 4.0); our own numbers carry a one-line note written by AI.",
+    record: { label: "Word links record", path: "docs/wordlinks-rvr1909-ai-deut-1ma.md" },
+  },
+];

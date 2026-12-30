@@ -12,7 +12,7 @@ import { findBook, getVersion } from "@/lib/catalog";
 import { derivNums, padNum, renderings, unpadNum } from "@/lib/strongs-marks";
 import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
-import { APPROX, codePointBefore, codePointSpan, derivText, HAN, kjvRenderings, lexicon, loadTags, spans, TAGGED, tapWord, type LexEntry } from "@/lib/strongs";
+import { aiLinked, AI_LINKED, APPROX, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
 import { getLanguage } from "@/lib/languages";
 import { translit } from "@/lib/translit";
 import { ALPHABET_NAME, LETTER_LANGS, lettersOf } from "@/lib/alphabets";
@@ -162,7 +162,7 @@ function useMatchHighlights(scroller: RefObject<HTMLDivElement | null>, rowsKey:
       for (const el of sc.querySelectorAll<HTMLElement>("[data-text]")) {
         const version = el.closest<HTMLElement>("[data-ver]")?.dataset.ver;
         const v = el.closest<HTMLElement>("[data-v]")?.dataset.v;
-        if (!version || !v || !TAGGED.has(version)) continue;
+        if (!version || !v || !tagFolder(version, pick.book)) continue;
         const tags = await loadTags(version, pick.book);
         const list = tags?.[`${pick.chapter}:${v}`];
         if (!list) continue;
@@ -465,6 +465,10 @@ function useFamily(n: string) {
   const [got, setGot] = useState<{ n: string; kids: Kin[] } | null>(null);
   useEffect(() => {
     let live = true;
+    if (extendedNum(n)) {
+      setGot({ n, kids: [] }); // (word families know Strong's own numbers only)
+      return;
+    }
     childrenOf(padNum(n)).then(
       (kids) => live && setGot({ n, kids }),
       () => live && setGot({ n, kids: [] }),
@@ -481,7 +485,7 @@ function useRenderings(n: string, pick: WordPick) {
   const key = `${n}|${pick.version}|${pick.book}`;
   const [got, setGot] = useState<{ key: string; list: { form: string; n: number }[] } | null>(null);
   useEffect(() => {
-    if (pick.work !== "bible" || !TAGGED.has(pick.version)) return;
+    if (pick.work !== "bible" || !tagFolder(pick.version, pick.book)) return;
     let live = true;
     loadTags(pick.version, pick.book).then((t) => live && setGot({ key, list: renderings(t, n, 6) }));
     return () => {
@@ -525,7 +529,9 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
   const kids = useFamily(n);
   const used = useRenderings(n, pick);
   const hebrew = n[0] === "H";
-  const abbr = getVersion(pick.version)?.abbr ?? pick.version;
+  // (an AI-linked book: the text is our AI translation, not the column's version, so it is named as itself)
+  const shownId = AI_LINKED[pick.version]?.[pick.book] ?? pick.version;
+  const abbr = getVersion(shownId)?.abbr ?? shownId;
   const bookName = findBook(pick.work, pick.book)?.name.split(" · ")[0] ?? pick.book;
   const roots = derivNums(e?.deriv, n);
   const deriv = derivText(e?.deriv);
@@ -540,9 +546,13 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
         )}
         {e?.translit && <span className="italic text-muted">{e.translit}</span>}
         {e?.pron && <span className="text-xs text-faint" title="How Strong’s dictionary spells out the sound">({e.pron})</span>}
-        <span className={`text-xs font-semibold ${hebrew ? "sn-ink-h" : "sn-ink-g"}`}>Strong’s {n}</span>
+        <span className={`text-xs font-semibold ${hebrew ? "sn-ink-h" : "sn-ink-g"}`} title={numTitle(n)}>
+          {numName(n)}
+        </span>
       </p>
+      {e?.gloss && <p className="mt-0.5 font-medium">{e.gloss}</p>}
       {e?.def && <p className="mt-0.5">{e.def}</p>}
+      {e?.src && <p className="mt-0.5 text-xs text-faint">{DEF_SOURCE[e.src]}</p>}
       {kjv.text && (
         <p className="mt-0.5 text-xs text-muted">
           KJV renders it: {kjv.text}
@@ -604,13 +614,51 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
           </div>
         </div>
       )}
+      {!extendedNum(n) && (
       <p className="mt-1.5 text-xs">
         <Link prefetch={false} href={`/word-journeys?w=${n}`} className="inline-flex min-h-9 items-center gap-1 font-medium text-accent hover:underline">
           Every place it’s used <span aria-hidden>→</span>
         </Link>
       </p>
+      )}
     </div>
   );
+}
+
+/** How a word number is named in the card: Strong's own, STEPBible's extension of it, or ours (lib/strongs.ts AI_LINKED). */
+const numName = (n: string) => (n.startsWith("VA-") ? `Verses Across ${n}` : extendedNum(n) ? `Extended Strong’s ${n}` : `Strong’s ${n}`);
+const numTitle = (n: string) =>
+  n.startsWith("VA-")
+    ? "Our own number for a word that Strong’s and STEPBible’s lists don’t have (free to reuse, CC0)"
+    : extendedNum(n)
+      ? "STEPBible’s extended Strong’s number, for a word Strong’s didn’t list (STEPBible.org, CC BY 4.0)"
+      : "Strong’s number";
+/** Where an extended entry's definition comes from (data/lexicon/greek-extended.json src). */
+const DEF_SOURCE: Record<NonNullable<LexEntry["src"]>, string> = {
+  AS: "Definition: Abbott-Smith, Manual Greek Lexicon of the New Testament (1922), as edited by STEPBible.org (Tyndale House, CC BY 4.0).",
+  ML: "Definition: the Middle Liddell (Liddell and Scott, 1889), as edited by STEPBible.org (Tyndale House, CC BY 4.0).",
+  STEP: "Definition: STEPBible.org (Tyndale House, CC BY 4.0).",
+  VA: "No dictionary entry found: a short note written by AI (Claude) for Verses Across.",
+};
+
+/** The Greek words in this verse behind the tapped word, from the AI word links (lib/strongs.ts loadLinks). */
+function useLinkedWords(pick: WordPick | null) {
+  const on = !!pick && pick.work === "bible" && aiLinked(pick.version, pick.book);
+  const [got, setGot] = useState<{ pick: WordPick; words: [string, string, string][] } | null>(null);
+  useEffect(() => {
+    if (!on || !pick) return;
+    let live = true;
+    Promise.all([loadTags(pick.version, pick.book), loadLinks(pick.version, pick.book)]).then(([tags, links]) => {
+      if (!live) return;
+      const k = `${pick.chapter}:${pick.v}`;
+      const el = document.querySelector<HTMLElement>(`[data-v="${CSS.escape(pick.v)}"] [data-ver="${CSS.escape(pick.version)}"] [data-text]`);
+      setGot({ pick, words: linkedWords(el?.textContent ?? "", tags?.[k], links?.[k], pick.offset) });
+    });
+    return () => {
+      live = false;
+    };
+  }, [pick, on]);
+  return on && got?.pick === pick ? got.words : null;
 }
 
 /** The tagged versions by name, for the "no word links" note (lib/strongs.ts TAGGED). */
@@ -626,6 +674,7 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
   useMatchHighlights(scroller, rowsKey);
   usePulseNumbers(scroller, rowsKey);
   const lex = useLex(s?.nums ?? null);
+  const linked = useLinkedWords(s?.pick ?? null);
   const dict = useDictionary(s?.pick ?? null);
   useEffect(() => {
     if (!wordMode && state?.via !== "num") closeWordStudy();
@@ -645,6 +694,7 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
   const bible = pick.work === "bible";
   const untagged = bible ? versions.filter((id) => !TAGGED.has(id)).map((id) => getVersion(id)?.abbr ?? id) : [];
   const approx = APPROX.has(pick.version);
+  const ai = bible && aiLinked(pick.version, pick.book);
   const lang = getVersion(pick.version)?.language ?? "en";
   /** The English (or other language) dictionary entry; after: below the original word, with a rule above it. */
   const english = (after: boolean) => (
@@ -671,9 +721,23 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
       {(bible ? nums === null : dict === undefined) && <p className="mt-2 text-sm text-muted">Looking up…</p>}
       {bible && nums && nums.length === 0 && (
         <p className="mt-2 text-sm text-muted">
-          {TAGGED.has(pick.version)
+          {tagFolder(pick.version, pick.book)
             ? "This word isn’t linked to a Hebrew or Greek word in this version (small words and added words often aren’t)."
             : `This version has no word links to the Hebrew and Greek. Tap the word in ${taggedNames()} to see it across versions.`}
+        </p>
+      )}
+      {ai && nums && nums.length > 0 && !base && linked && linked.length > 0 && (
+        <p className="mt-2 text-sm">
+          <span className="text-muted">In this verse’s Greek: </span>
+          {linked.map(([w, lemma], i) => (
+            <span key={`${i}:${w}`}>
+              {i > 0 && " · "}
+              <span className="font-serif text-base" lang="el">
+                {w}
+              </span>
+              {lemma && w !== lemma && <span className="text-muted"> (from {lemma})</span>}
+            </span>
+          ))}
         </p>
       )}
       {bible && nums && nums.length > 0 && (
@@ -688,6 +752,15 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
             </p>
           )}
           {approx && <p className="text-xs text-faint">Word links in this version are machine-made and can be off by a word.</p>}
+          {ai && (
+            <p className="text-xs text-faint">
+              AI-made, AI-checked word links; no person has checked them yet (
+              <Link prefetch={false} href="/about/ai-translations#word-links" className="underline hover:text-ink">
+                see methods
+              </Link>
+              ).
+            </p>
+          )}
           {untagged.length > 0 && <p className="text-xs text-faint">No word links for: {untagged.join(", ")}.</p>}
         </div>
       )}

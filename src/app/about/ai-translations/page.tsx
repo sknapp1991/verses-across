@@ -5,7 +5,7 @@ import { FeedbackButton } from "@/components/feedback-dialog";
 import { ORIGINS, SITE_SIDE } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-meta";
 import { InfoHero, InfoPage, InfoSection } from "@/components/info-page";
-import { AI_TRANSLATIONS, CC0_SCOPE, CC0_URL, REPO, repoFile, SHARE_ALIKE_NOTE } from "@/lib/ai-translation-methods";
+import { AI_TRANSLATIONS, CC0_SCOPE, CC0_URL, REPO, repoFile, SHARE_ALIKE_NOTE, WORD_LINKS } from "@/lib/ai-translation-methods";
 
 export const metadata: Metadata = pageMetadata({
   title: "How we make our AI translations",
@@ -20,6 +20,7 @@ const SECTIONS = [
   ["rules", "The rules"],
   ["some-only", "Rules for some only"],
   ["each", "Each translation"],
+  ["word-links", "Word links"],
   ["machine-check", "The machine comparison"],
   ["labels", "How they are labelled"],
   ["report", "Report an error"],
@@ -206,6 +207,30 @@ export default function AiTranslationsPage() {
             </tbody>
           </table>
         </div>
+      </InfoSection>
+
+      <InfoSection id="word-links" title="Word links (word numbers)" plain>
+        <p>
+          In some of our AI translations you can tap a word, or the small number after it when &ldquo;Original-word
+          numbers&rdquo; is on, to see the word it translates in the original language, that word&rsquo;s dictionary form,
+          a number that is the same wherever the word appears (Strong&rsquo;s number where it has one), and a definition.
+          These links are made and checked by AI. The plan for other texts is in{" "}
+          <a href={repoFile("docs/word-numbers-plan.md")} {...ext}>
+            docs/word-numbers-plan.md
+          </a>
+          .
+        </p>
+        <ul className="ip-list">
+          {WORD_LINKS.map((w) => (
+            <li key={w.id} id={`w-${w.id}`}>
+              <strong className="text-ink">{w.title}.</strong> {w.made} {w.check} {w.limits}{" "}
+              <a href={repoFile(w.record.path)} {...ext}>
+                {w.record.label}
+              </a>
+              .
+            </li>
+          ))}
+        </ul>
       </InfoSection>
 
       <InfoSection id="machine-check" title="The machine comparison" plain>

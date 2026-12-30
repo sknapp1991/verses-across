@@ -11,7 +11,7 @@
  */
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { getSettings, updateSettings, useSettings } from "@/lib/settings";
-import { APPROX, lexicon, loadTags, nextSlice, TAGGED, tapPad, type Tag } from "@/lib/strongs";
+import { aiLinked, APPROX, lexicon, loadTags, nextSlice, tagFolder, TAGGED, tapPad, type Tag } from "@/lib/strongs";
 import { anyTagged, numKind, numLabel, numsAsked, numsName, numsStep, shortGloss, taggedPhrase, withoutNums, type NumsStep, type Mark } from "@/lib/strongs-marks";
 import { getVersion } from "@/lib/catalog";
 import { getLanguage } from "@/lib/languages";
@@ -125,7 +125,7 @@ export function useNumsParam(at: string) {
 /** The tags of the tagged versions on screen, for this book (only while the numbers are on; the same files Words mode loads). */
 export function useStrongsMarks(work: string, book: string, versions: string[]): StrongsMarks {
   const on = useStrongsOn() && work === "bible";
-  const list = versions.filter((v) => TAGGED.has(v));
+  const list = versions.filter((v) => tagFolder(v, book)); // (AI-linked books of a column too: lib/strongs.ts AI_LINKED)
   const key = `${book}|${list.join(",")}`;
   const [got, setGot] = useState<{ key: string; value: StrongsMarks } | null>(null);
   useEffect(() => {
@@ -265,7 +265,7 @@ export function numberTap(p: { x: number; y: number }, at: { work: string; book:
 
 /* ---------- the hover tip (desktop) ---------- */
 
-type Tip = { x: number; top: number; bottom: number; nums: string[]; approx: string | null; lines: { n: string; lemma: string; translit: string; gloss: string }[] | null };
+type Tip = { x: number; top: number; bottom: number; nums: string[]; approx: string | null; ai: boolean; lines: { n: string; lemma: string; translit: string; gloss: string }[] | null };
 let tip: Tip | null = null;
 const tipSubs = new Set<(t: Tip | null) => void>();
 const setTip = (t: Tip | null) => {
@@ -277,6 +277,7 @@ const hideTip = () => tip && setTip(null);
 /** Hovering a number with a mouse shows its original word and a short meaning just above it. Mounted once by the reader. */
 export function StrongsHover() {
   const on = useStrongsOn();
+  const book = useReaderState().ref.book;
   const [t, setT] = useState<Tip | null>(tip);
   useEffect(() => {
     tipSubs.add(setT);
@@ -300,11 +301,11 @@ export function StrongsHover() {
         const r = el.getBoundingClientRect();
         const ver = el.closest<HTMLElement>("[data-ver]")?.dataset.ver ?? "";
         const approx = APPROX.has(ver) ? (getVersion(ver)?.abbr ?? ver) : null;
-        const base = { x: r.left + r.width / 2, top: r.top, bottom: r.bottom, nums, approx };
+        const base = { x: r.left + r.width / 2, top: r.top, bottom: r.bottom, nums, approx, ai: aiLinked(ver, book) };
         setTip({ ...base, lines: null });
         Promise.all(nums.map(async (n) => ({ n, e: await lexicon(n) }))).then((list) => {
           if (cur !== el) return;
-          setTip({ ...base, lines: list.map(({ n, e }) => ({ n, lemma: e?.lemma ?? "", translit: e?.translit ?? "", gloss: shortGloss(e?.def) })) });
+          setTip({ ...base, lines: list.map(({ n, e }) => ({ n, lemma: e?.lemma ?? "", translit: e?.translit ?? "", gloss: e?.gloss || shortGloss(e?.def) })) });
         });
       }, 120);
     };
@@ -323,7 +324,7 @@ export function StrongsHover() {
       window.removeEventListener("blur", away);
       hideTip();
     };
-  }, [on]);
+  }, [on, book]);
   if (!on || !t) return null;
   const below = t.top < 110; // no room above: under the number
   return (
@@ -352,6 +353,7 @@ export function StrongsHover() {
         ))
       )}
       {t.approx && <span className="mt-1 block text-[11px] text-faint">≈ {t.approx}&rsquo;s numbers are matched by machine and can be off by a word.</span>}
+      {t.ai && <span className="mt-1 block text-[11px] text-faint">AI-made, AI-checked word links; no person has checked them yet</span>}
       <span className="mt-1 block text-[11px] text-faint">Click for the full entry</span>
     </div>
   );

@@ -183,7 +183,7 @@ for (const [key, was] of Object.entries(before)) {
       check(`${route}: quiet fact cards`, /ip-facts-quiet/.test(s.html));
     } else if (route === "/about/ai-translations") {
       check(`${route}: a quiet wash, no trail`, /ip-wash-quiet/.test(s.html) && !/ip-trail/.test(s.html));
-      check(`${route}: plain section heads (7)`, (s.html.match(/ip-sec-plain/g) ?? []).length === 7);
+      check(`${route}: plain section heads (8, with #word-links)`, (s.html.match(/ip-sec-plain/g) ?? []).length === 8);
       // one row per AI translation in the catalog, no more, no less (src/lib/ai-translation-methods.ts)
       const ai = (catalogJson as { versions: { id: string; kind?: string }[] }).versions.filter((v) => v.kind === "ai").map((v) => v.id).sort();
       check(`${route}: the rows are exactly the catalog's AI versions (${ai.length})`, JSON.stringify(AI_TRANSLATIONS.map((r) => r.id).sort()) === JSON.stringify(ai), { rows: AI_TRANSLATIONS.map((r) => r.id), catalog: ai });
