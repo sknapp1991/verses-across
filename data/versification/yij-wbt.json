@@ -1,0 +1,9 @@
+{
+  "$comment": "Maps yij-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "luk 15:16": "luk 15:16-17",
+    "luk 15:23": "luk 15:23-24",
+    "luk 15:26": "luk 15:26-30"
+  }
+}

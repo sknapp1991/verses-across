@@ -313,6 +313,44 @@ Object.assign(FIXES, {
   ],
 } satisfies typeof FIXES);
 
+// Underserved languages, wave 10.
+Object.assign(FIXES, {
+  // A footnote's closing marker ("|f*") typed into the words beside the real footnote.
+  "anh-pbt": [
+    ["MAR 8:15", "|f*", ""],
+    ["MAR 12:1", "|f*", ""],
+  ],
+  // A verse number typed into the middle of Matthew 1:12.
+  "buj-twftw": [["MAT 1:12", " 13 ", " "]],
+  // A section heading typed, after a "/", onto the end of 1 Samuel 22:5, and the same "/" left inside 22:12 and 22:17.
+  "omb-pbt": [
+    ["1SA 22:5", " / Sol mo wehi na tangaloi toretore tau Nod", ""],
+    ["1SA 22:12", " / ", " "],
+    ["1SA 22:17", " / ", " "],
+  ],
+  // A "[" left at the end of the verse before the one it opens.
+  "pll-twftw": [
+    ["MAR 16:8", " [", ""],
+    ["MAR 16:9", "ဟွည်ႇဒီန် ယေ", "[ဟွည်ႇဒီန် ယေ"],
+    ["MAR 16:20", "] [", "]"],
+    ["MAR 16:21", "အီပ်ုန်ဂဲဒီန", "[အီပ်ုန်ဂဲဒီန"],
+  ],
+  "pub-twftw": [
+    ["MAR 16:8", " [", ""],
+    ["MAR 16:9", "Jesu thina r", "[Jesu thina r"],
+  ],
+  "bswl-twftw": [
+    ["MAT 17:20", " [", ""],
+    ["MAT 17:21", "Hikka aankki", "[Hikka aankki"],
+    ["MAT 18:10", " [", ""],
+    ["MAT 18:11", "Ere kaɂibaad", "[Ere kaɂibaad"],
+    ["MAT 23:13", " [", ""],
+    ["MAT 23:14", "Isin ifissaa", "[Isin ifissaa"],
+    ["ACT 15:33", " [", ""],
+    ["ACT 15:34", "Sillaase ade", "[Sillaase ade"],
+  ],
+} satisfies typeof FIXES);
+
 /**
  * Verse breaks a source file has lost: version → [book code, source verse, the words that open the lost verse]. The verse
  * is split there and the rest of its chapter renumbered, before anything else reads the lines.

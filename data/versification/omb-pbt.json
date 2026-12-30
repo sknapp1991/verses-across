@@ -1,0 +1,9 @@
+{
+  "$comment": "Maps omb-pbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it divides a verse differently the words go with their KJV verse.",
+  "reference": "kjv",
+  "map": {
+    "gen 8:8": "gen 8:8-9",
+    "1sa 17:25": "1sa 17:25-26",
+    "2ki 17:4": "2ki 17:4-6"
+  }
+}

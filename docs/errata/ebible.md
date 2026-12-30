@@ -382,6 +382,38 @@ fluent reader has checked any of these.
 11. **arp (Arapaho), awk (Awabakal), held: no year and no reason.** Each licence page says "Public Domain" and gives
     neither a year of publication nor why the text is free.
 
+## Underserved languages, wave 10 (12 texts shown, 6 held)
+
+Found by the full compare, the leftover scans, the repeated-verse check, a comparison with the KJV verse grid and each
+file's `\id` lines. "Left out" means Verses Across removes it. Everything else is published as the source has it. No
+fluent reader has checked any of these.
+
+1. **anh (Nend).** A footnote's closing marker, "|f*", is typed a second time into MRK 8:15 and 12:1 (left out).
+2. **buj (Basa-Gurmana).** A verse number ("13") is typed into the middle of MAT 1:12 (left out; the words after it
+   belong to 1:12 as in English).
+3. **omb (Ambae, East).** A section heading is typed, after a "/", onto the end of 1SA 22:5 (left out), and a stray "/"
+   sits inside 22:12 and 22:17 (left out). Invisible direction marks in a few verses are left as they are.
+4. **dji (Djinang).** Some verses of Genesis are numbered differently in the source and are shown under the English
+   numbers: its 5:30 as 5:30-31 and its 5:31 as 5:32; its 7:24 (the end of English 7:23) in the joined cell 7:21-23 and
+   its 7:25 as 7:24; its 25:13 (which also holds the names of 25:14) as 25:13-14 and its 25:14 as 25:15. Several
+   genealogies and other passages of Genesis are long joined verses, much shorter than in English (for example 5:6-20
+   in a few sentences).
+5. **bsw (Baiso, Latin script; eBible id bswl).** REV 12:18 is shown with 13:1. The Ethiopic-script edition (bswe) stays
+   held (wave 6).
+6. **pll, pub, bsw (Shwe Palaung, Purum, Baiso).** A "[" stands at the end of the verse before the one it opens
+   (pll MRK 16:8 and 16:20, pub MRK 16:8, bsw MAT 17:20, 18:10, 23:13 and ACT 15:33): each is moved to the start of the
+   verse it opens. Left as published: in pll and pub the shorter ending of Mark stands as 16:21-22 after the longer one,
+   in the publisher's brackets.
+7. **The repeated verses** flagged in these texts were each read (parallel accounts, refrains and wording or formulas the
+   Bible itself repeats) and allowed. The very long verses flagged were read too: joined verses or fuller renderings.
+8. **copcnt, copbhc (Coptic), held: no year and no reason.** Both pages say "Public Domain". copcnt names an internet
+   forum as its source; copbhc is a 2006 standardized edition of Horner's text.
+9. **nay (Narrinyeri), kky (Guugu Yimidhirr), held: no year and no reason** for the "Public Domain" label.
+10. **thd (Kuuk Thayorre), afr (Afrikaans Freedom Bible), held: unfinished.** The pages say the translation "has not been
+    completed or consultant checked" and "is a draft translation".
+11. **buj (Basa-Gurmana), left as published:** quotation marks typed as "<<" and ">>" (for example in MAT 1:20 and
+    1:23).
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

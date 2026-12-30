@@ -1394,7 +1394,8 @@ dialog.sheet[open] {
   font-size: calc(var(--reader-size) * 1.12);
   line-height: calc(var(--reader-leading, 1.65) + 0.2); /* room for vowel points and cantillation marks */
 }
-.reader-text:lang(ar) {
+.reader-text:lang(ar),
+.reader-text:lang(mey) { /* Hassaniyya, in Arabic script */
   font-family: var(--font-arabic), "Noto Naskh Arabic", serif;
   font-size: calc(var(--reader-size) * 1.1);
   line-height: calc(var(--reader-leading, 1.65) + 0.35);
@@ -1500,7 +1501,8 @@ dialog.sheet[open] {
 .reader-text:lang(my),
 .reader-text:lang(tvn),
 .reader-text:lang(dnv),
-.reader-text:lang(rki) {
+.reader-text:lang(rki),
+.reader-text:lang(pll) { /* Shwe Palaung, in Myanmar script */
   font-family: "Noto Serif Myanmar", "Noto Sans Myanmar", "Myanmar Sangam MN", "Myanmar Text", Padauk, serif;
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.5);
@@ -2895,7 +2897,7 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 
 /* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
    1. Indonesian, Tagalog, Swahili, Yoruba, Hausa, Polish, Dutch, Czech, Danish, Norwegian, Hungarian, Turkish, Vidunda
-      and the Latin-script languages of the underserved-languages waves 1 to 9 are in Latin letters too, so they get the reader's letter spacing.
+      and the Latin-script languages of the underserved-languages waves 1 to 10 are in Latin letters too, so they get the reader's letter spacing.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3034,7 +3036,17 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(abc),
 .reader-text:lang(bla),
 .reader-text:lang(bea),
-.reader-text:lang(cfm) {
+.reader-text:lang(cfm),
+.reader-text:lang(anh),
+.reader-text:lang(kqa),
+.reader-text:lang(buj),
+.reader-text:lang(pub),
+.reader-text:lang(omb),
+.reader-text:lang(dji),
+.reader-text:lang(yij),
+.reader-text:lang(tsw),
+.reader-text:lang(kdl),
+.reader-text:lang(bsw) {
   letter-spacing: var(--reader-tracking, 0);
 }
 .reader-text:lang(he),
@@ -3043,6 +3055,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(hbo),
 .reader-text :lang(arc),
 .reader-text :lang(ar),
+.reader-text :lang(mey),
+.reader-text :lang(pll),
 .reader-text :lang(fa),
 .reader-text :lang(ur),
 .reader-text :lang(ckb),

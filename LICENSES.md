@@ -226,6 +226,18 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | OOTECH OOCHU TAKEHNIYA TINKLES ST. MARK | Beaver | 1886 | Rev. A. C. Garrioch | Public domain | [bea](https://ebible.org/Scriptures/details.php?id=bea) |
 | भगवान ना खरला बोल | Palya Bareli | 2020 | The Word for the World International and Yisu Por Bherho Karanya Paliya Mandli, Rajpur, Barwani, MP | **CC BY 4.0**: credit (see below) | [bpx](https://ebible.org/Scriptures/details.php?id=bpx) |
 | Thukam Thar Lente Ṭon | Falam | 2025 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [cfm](https://ebible.org/Scriptures/details.php?id=cfm) |
+| The New Testament in Shwe Palaung | Shwe Palaung | 2024 | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [pll](https://ebible.org/Scriptures/details.php?id=pll) |
+| MAK Yakŋ Ohɨrand Ya Imbɨr Makɨv Mpamar | Nend | 2003 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [anh](https://ebible.org/Scriptures/details.php?id=anh) |
+| Kuyu Avi Matyu Yɨhimbɨvɨrami | Mum | 2017 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [kqa](https://ebible.org/Scriptures/details.php?id=kqa) |
+| Basa-Gurmana | Basa-Gurmana | 2025 | The Word for the World International and The Word for the World Nigeria | **CC BY-SA 4.0**: credit + share-alike (see below) | [buj](https://ebible.org/Scriptures/details.php?id=buj) |
+| Mark Ning Amije Chongkahoi | Purum | 2022 | The Word for the World International and North East Centre for Training and Research | **CC BY-SA 4.0**: credit + share-alike (see below) | [pub](https://ebible.org/Scriptures/details.php?id=pub) |
+| Waratau Siaga Tatuei mo Vilegi | Ambae, East | 2022 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [omb](https://ebible.org/Scriptures/details.php?id=omb) |
+| Djinang Bible | Djinang | 1977–2021 | Wycliffe Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [dji](https://ebible.org/Scriptures/details.php?id=dji) |
+| اكتاب مولانا المقدس | Hassaniyya | 2024 | Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [mey](https://ebible.org/Scriptures/details.php?id=mey) |
+| NYIRTINGU MANYKA WANTHARNA NGURRAY | Yindjibarndi | 1983 | Wycliffe Bible Translators | **CC BY 4.0**: credit (see below) | [yij](https://ebible.org/Scriptures/details.php?id=yij) |
+| Tsishingini (tsw) OT | Tsishingini | 2025 | Language Development and Translation Initiative (LDTI) and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [tsw](https://ebible.org/Scriptures/details.php?id=tsw) |
+| Tsikimba OT | Tsikimba | 2025 | Language Development and Translation Initiative (LDTI) and The Seed Company | **CC BY-SA 4.0**: credit + share-alike (see below) | [kdl](https://ebible.org/Scriptures/details.php?id=kdl) |
+| Ammato Oɂusub | Baiso | not given | The Word for the World International | **CC BY-SA 4.0**: credit + share-alike (see below) | [bswl](https://ebible.org/Scriptures/details.php?id=bswl) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -376,7 +388,7 @@ Genesis). Each licence was read that day on the copr.htm inside the version's eB
 Creative Commons Attribution 4.0 and the other sixteen Attribution Share-Alike 4.0. None calls itself a draft. The
 Icelandic and Estonian are Biblica's: as changed copies they carry no Biblica trademark in their titles, and each
 carries Biblica's notice. Punjabi (IRV), Assamese (IRV), Setswana, Serbian (Karadžić and Daničić), Hre, Dawro, Gamo,
-Gofa, Melo, Oyda, Yemsa, Baiso, Uyghur and Beami were checked and held back, not imported into the site
+Gofa, Melo, Oyda, Yemsa, Baiso (the Ethiopic-script edition), Uyghur and Beami were checked and held back, not imported into the site
 (docs/errata/ebible.md says why).
 
 The Zaramo, Konda-Dora, Lingala, Kituba, Dawro, Gamo, Melo, Oyda, Yemsa, Polci, Marghi South, Geji, Ga'anda, Abureni,
@@ -410,6 +422,17 @@ published in 1886 by the British and Foriegn Bible Society. This book is now in 
 spelling). None calls itself a draft. The Ambala Ayta book files call it a Retelling Version, and the Falam source calls
 its language Lente. Hruso (a verse carries another verse's words), Bu (a sentence typed twice), Arapaho and Awabakal
 (public-domain label with no year or reason) were checked and held back, not imported into the site
+(docs/errata/ebible.md says why).
+
+The Shwe Palaung, Nend, Mum, Basa-Gurmana, Purum, Ambae (East), Djinang, Hassaniyya, Yindjibarndi, Tsishingini,
+Tsikimba and Baiso rows were added on 2026-12-30 (wave 10): Gospels, parts of the Old Testament and part of a New
+Testament. Each licence was read that day on the copr.htm inside the version's eBible.org download: eleven are Creative
+Commons Attribution Share-Alike 4.0 and Yindjibarndi is Creative Commons Attribution 4.0 (**CC BY 4.0**: credit). None
+calls itself a draft. The Baiso is the publisher's Latin-script edition; the Ethiopic-script one stays held (wave 6).
+The Baiso copyright line gives no year: the 2025 in the catalog is the date of eBible's source files (30 April 2025),
+and the attribution gives none. Coptic (two texts),
+Narrinyeri and Guugu Yimidhirr (public-domain label with no year or reason), Kuuk Thayorre and the Afrikaans Freedom
+Bible (their pages say the translation is not finished) were checked and held back, not imported into the site
 (docs/errata/ebible.md says why).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
