@@ -20,6 +20,10 @@
  *  - (Dec 29, follow-up) a taken-back message reported after reopening the chat: the member's list (GET chat/gone: who it
  *    concerns, no words or fingerprint, newest 50), a report by the record's id alone (no words), the sender's member
  *    number kept with it and pruned with it; posts capped per member an hour and per network; a report outlives eviction
+ *  - (Dec 30, Fable's LOW notes) join times: those of people who left are pruned past JOINED_GONE_MAX on every roles
+ *    write (never a card holder's, the owner's, a co-leader's or a removed id's); a legacy member with no join time
+ *    fails closed (no records, no report by id) through pruning; a group that moves keeps each member's join time in
+ *    the new group (a legacy one gets the move's time; a member whose carry never lands, their card's time)
  *  - the CREATE statements agree in the site, the hub and data/groups/listings.sql
  */
 import { DatabaseSync } from "node:sqlite";
@@ -54,7 +58,7 @@ import {
   type ListingsEnv,
 } from "../src/lib/group-listings-server";
 import { booksOfWork, catalog, sideOfWork } from "../src/lib/catalog";
-import { deleteChat, listTakenBack, postChat, putCard, putMeta, rolesAction } from "../src/lib/group-server";
+import { deleteChat, JOINED_GONE_MAX, listTakenBack, postChat, pruneJoined, putCard, putMeta, rolesAction } from "../src/lib/group-server";
 import { CHAT_KEEP, CHAT_POSTS_NEW_MEMBER, CHAT_POSTS_PER_HOUR, TAKEN_BACK_LIST_MAX } from "../src/lib/open-groups";
 import { followListing, keepListing, leaderFollowPlan, MOVE_RECORDS_KEY, saveMoveRecord, takeMoveRecord } from "../src/lib/group-listing-follow";
 
@@ -813,6 +817,137 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
   const dcodes: number[] = [];
   for (let i = 0; i < CHAT_POSTS_NEW_MEMBER + 5; i++) dcodes.push((await post(D.gid, D.keys[1], { ct }, T + i)).status);
   check("a group from before roles (no join times): only the per-member cap", dcodes.every((c) => c === 200));
+}
+
+/* ---- 10c6. (Dec 30, Fable's LOW notes on the follow-up) pruning join times; legacy members; moved groups ---- */
+{
+  const ct = btoa("q".repeat(40));
+  const P = async () => {
+    const k = secret();
+    return { key: k, id: await sha256hex(k) };
+  };
+  const rolesOf = async (gid: string) => JSON.parse(new TextDecoder().decode(await (await bucket.get(`group/${gid}/roles`))!.arrayBuffer())) as { joined: Record<string, number>; removed?: Record<string, number>; carry?: Record<string, unknown> };
+  const post = async (gid: string, key: string, body: Record<string, unknown> = { ct }) =>
+    String(((await J(await postChat(req(`/api/group/${gid}/chat`, { method: "POST", key, body: JSON.stringify(body) }), gid, bucket))).body?.msg as { id?: string })?.id);
+  const del = async (gid: string, key: string, id: string, at = Date.now()) => J(await deleteChat(req(`/api/group/${gid}/chat?id=${id}`, { method: "DELETE", key }), gid, bucket, at));
+  const list = async (gid: string, key: string) => ((await J(await listTakenBack(req(`/api/group/${gid}/chat/gone`, { key }), gid, bucket))).body?.gone ?? []) as Record<string, unknown>[];
+  const role = async (gid: string, key: string, body: Record<string, unknown>, at = Date.now()) =>
+    J(await rolesAction(req(`/api/group/${gid}/roles`, { method: "POST", key, body: JSON.stringify(body) }), gid, bucket, at));
+  const card = async (gid: string, who: { key: string; id: string }) => J(await putCard(req(`/api/group/${gid}/${who.id}`, { method: "PUT", key: who.key, body: "z".repeat(40) }), gid, who.id, bucket));
+  const report = (gid: string, key: string, msg: string, ip: string) =>
+    reportMessage(req(`/api/group/${gid}/chat/report`, { method: "POST", ip, key, body: JSON.stringify({ reason: "harassment", note: "", msg, rec: true }) }), gid, env).then(J);
+  const T = Date.now();
+  const tick = () => new Promise((r) => setTimeout(r, 3)); // (a later millisecond: join times and take-backs compare by ms)
+
+  // (1) pruneJoined on its own
+  const hex = (i: number) => i.toString(16).padStart(64, "0");
+  const gone = Object.fromEntries(Array.from({ length: JOINED_GONE_MAX + 30 }, (_, i) => [hex(1000 + i), 10 + i]));
+  const pr = pruneJoined({ owner: hex(1), mods: { [hex(2)]: 5 }, removed: { [hex(3)]: 5 }, joined: { [hex(1)]: 1, [hex(2)]: 2, [hex(3)]: 3, [hex(4)]: 4, ...gone } }, [hex(4)]);
+  check("pruneJoined: keeps the owner, co-leaders, removed ids and card holders, however old", [1, 2, 3, 4].every((i) => pr[hex(i)] === i));
+  check(`pruneJoined: of the people who left, keeps the ${JOINED_GONE_MAX} who joined last`, Object.keys(pr).length === 4 + JOINED_GONE_MAX && pr[hex(1000 + JOINED_GONE_MAX + 29)] === 10 + JOINED_GONE_MAX + 29 && !(hex(1000) in pr) && !(hex(1029) in pr) && hex(1030) in pr);
+  check("pruneJoined: never adds an entry (a card with no join time stays without one)", !(hex(5) in pruneJoined({ owner: hex(1), mods: {}, joined: {} }, [hex(5)])));
+
+  // (2) a card PUT that adds a join time prunes the old ones; a roles write (mod) does too
+  const A = await makeGroup(3);
+  const many = Object.fromEntries(Array.from({ length: JOINED_GONE_MAX + 50 }, (_, i) => [hex(5000 + i), T - 1_000_000 + i]));
+  await bucket.put(`group/${A.gid}/roles`, bytes(JSON.stringify({ owner: A.ids[0], mods: {}, joined: { [A.ids[0]]: 1, [A.ids[1]]: 2, [A.ids[2]]: 3, ...many }, at: now })));
+  const nc = await P();
+  const pc = await card(A.gid, nc);
+  let rA = await rolesOf(A.gid);
+  check("card PUT: the newcomer gets a join time and the map is pruned to the cap", pc.status === 200 && typeof rA.joined[nc.id] === "number" && Object.keys(rA.joined).length === 4 + JOINED_GONE_MAX, String(Object.keys(rA.joined).length));
+  check("card PUT: the members' own (old) join times are untouched", rA.joined[A.ids[0]] === 1 && rA.joined[A.ids[1]] === 2 && rA.joined[A.ids[2]] === 3);
+  check("card PUT: the oldest of those who left went, the newest stayed", !(hex(5000) in rA.joined) && hex(5000 + JOINED_GONE_MAX + 49) in rA.joined);
+  // someone who left recently can still be removed by id (their join time is kept)
+  const leaver = hex(5000 + JOINED_GONE_MAX + 49);
+  let x = await role(A.gid, A.keys[0], { action: "remove", target: leaver });
+  rA = await rolesOf(A.gid);
+  check("a member who left recently can still be removed by their id", x.status === 200 && !!rA.removed?.[leaver] && leaver in rA.joined);
+  // (Fable MED, Dec 30) one pushed out by churn (pruned) can still be blocked by id
+  x = await role(A.gid, A.keys[0], { action: "remove", target: hex(5000) });
+  rA = await rolesOf(A.gid);
+  check("a leaver whose join time was pruned can still be removed by their id", x.status === 200 && !!rA.removed?.[hex(5000)]);
+  // another 100 + leave, then a mod write: the removed id's join time stays even past the cap
+  await bucket.put(`group/${A.gid}/roles`, bytes(JSON.stringify({ ...rA, joined: { ...rA.joined, ...Object.fromEntries(Array.from({ length: JOINED_GONE_MAX }, (_, i) => [hex(9000 + i), T + i])) } })));
+  x = await role(A.gid, A.keys[0], { action: "mod", target: A.ids[1] });
+  rA = await rolesOf(A.gid);
+  check("a roles write (mod) prunes too, keeping the removed id's join time", x.status === 200 && Object.keys(rA.joined).length === 5 + JOINED_GONE_MAX && rA.joined[leaver] === T - 1_000_000 + JOINED_GONE_MAX + 49 && hex(9000) in rA.joined, String(Object.keys(rA.joined).length));
+  // a removed member still gets the records that concern them after pruning
+  const a1 = await post(A.gid, A.keys[1]);
+  await del(A.gid, A.keys[1], a1);
+  x = await role(A.gid, A.keys[0], { action: "remove", target: A.ids[2] });
+  await role(A.gid, A.keys[0], { action: "mod", target: nc.id }); // (a later write, pruning again)
+  check("a removed member's join time survives pruning: they still get the record", x.status === 200 && (await list(A.gid, A.keys[2])).some((t) => t.id === a1));
+
+  // (3) a legacy member (a card, no join time in a group with roles) fails closed, through pruning too
+  const L = await makeGroup(3);
+  await bucket.put(`group/${L.gid}/roles`, bytes(JSON.stringify({ owner: L.ids[0], mods: {}, joined: { [L.ids[0]]: 1, [L.ids[1]]: 1 }, at: now })));
+  const l1 = await post(L.gid, L.keys[1]);
+  await del(L.gid, L.keys[1], l1);
+  await role(L.gid, L.keys[0], { action: "mod", target: L.ids[1] }); // a roles write that prunes
+  check("legacy member: still no join time after a pruning write", !(L.ids[2] in (await rolesOf(L.gid)).joined));
+  check("legacy member: no take-back records listed (fail closed)", (await list(L.gid, L.keys[2])).length === 0 && (await list(L.gid, L.keys[0])).some((t) => t.id === l1));
+  check("legacy member: no report by the record's id (404)", (await report(L.gid, L.keys[2], l1, "198.51.100.130")).status === 404);
+  await tick();
+  await card(L.gid, { key: L.keys[2], id: L.ids[2] });
+  check("legacy member: their next card write gives a join time of now, so the older record stays hidden", ((await rolesOf(L.gid)).joined[L.ids[2]] ?? 0) >= T && (await list(L.gid, L.keys[2])).length === 0);
+
+  // (4) a group that moves: join times in the new group
+  const M = await makeGroup(4); // leader, a member of long standing, a legacy member (no join time), one whose carry never lands
+  const J0 = T - 30 * 86_400_000;
+  await bucket.put(`group/${M.gid}/roles`, bytes(JSON.stringify({ owner: M.ids[0], mods: {}, joined: { [M.ids[0]]: J0 - 5, [M.ids[1]]: J0, [M.ids[3]]: J0 + 7 }, at: now })));
+  const m1 = await post(M.gid, M.keys[0]);
+  await del(M.gid, M.keys[0], m1, T); // a take-back in the old group before the move
+  const code2 = newCode();
+  const gid2 = (await deriveKeys(code2, "group")).id;
+  const lead2 = await P();
+  await putMeta(new Request(`https://versesacross.com/api/group/${gid2}`, { method: "PUT", headers: { "if-none-match": "*" }, body: bytes("y".repeat(40)) }), gid2, bucket);
+  await card(gid2, lead2);
+  const MT = Date.now(); // (the move happens now; members follow after it)
+  const mvRes = await J(
+    await rolesAction(
+      new Request(`https://versesacross.com/api/group/${M.gid}/roles`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-member-key": M.keys[0], "x-new-member-key": lead2.key },
+        body: JSON.stringify({ action: "move", to: gid2, lead: btoa("z".repeat(60)), entries: { [M.ids[0]]: btoa("y".repeat(60)) } }),
+      }),
+      M.gid,
+      bucket,
+      MT,
+    ),
+  );
+  check("moved: the move stands", mvRes.status === 200, JSON.stringify(mvRes.body));
+  const r2 = await rolesOf(gid2);
+  check("moved: the leader's join time comes along", r2.joined[lead2.id] === J0 - 5);
+  check("moved: the old group's join times are left as they were (its records still read by them)", (await rolesOf(M.gid)).joined[M.ids[1]] === J0 && (await list(M.gid, M.keys[1])).some((t) => t.id === m1));
+  const follow = async (i: number, doCarry = true) => {
+    const m2 = await P();
+    await card(gid2, m2);
+    if (doCarry)
+      await J(
+        await rolesAction(
+          new Request(`https://versesacross.com/api/group/${gid2}/roles`, { method: "POST", headers: { "content-type": "application/json", "x-member-key": m2.key, "x-old-member-key": M.keys[i] }, body: JSON.stringify({ action: "carry" }) }),
+          gid2,
+          bucket,
+          Date.now(),
+        ),
+      );
+    return m2;
+  };
+  const long2 = await follow(1);
+  const legacy2 = await follow(2);
+  const nocarry2 = await follow(3, false);
+  const j2 = (await rolesOf(gid2)).joined;
+  check("moved: a member carried over keeps their original join time", j2[long2.id] === J0, String(j2[long2.id]));
+  check("moved: a legacy member (no join time) carried over gets the move's time (fail closed: nothing before the move)", j2[legacy2.id] === MT, String(j2[legacy2.id]));
+  check("moved: a member whose carry never lands has their card's time (later, so fail closed)", (j2[nocarry2.id] ?? 0) >= T && j2[nocarry2.id] !== J0 + 7);
+  // a take-back in the new group, after the move: it concerns all three
+  const n1 = await post(gid2, lead2.key);
+  await del(gid2, lead2.key, n1);
+  check("moved: all three get the new group's record (each joined before it was taken back)", (await list(gid2, long2.key)).some((t) => t.id === n1) && (await list(gid2, legacy2.key)).some((t) => t.id === n1) && (await list(gid2, nocarry2.key)).some((t) => t.id === n1));
+  await tick();
+  const late = await P();
+  await card(gid2, late);
+  check("moved: a newcomer to the new group after the take-back doesn't", (await list(gid2, late.key)).length === 0);
 }
 
 /* ---- 10d. (Dec 23, step 2; Fable) a group that moved to a new code leaves the directory ---- */

@@ -171,8 +171,9 @@ let r = await act(sam, "remove", ann.id);
 check("a plain member can't remove (403, plain words)", r.status === 403 && /Only the group leader and co-leaders/.test((await body(r)).error ?? ""));
 r = await act(co, "remove", lead.id);
 check("a co-leader can't remove the leader", r.status === 403);
-r = await act(lead, "remove", out.id);
-check("someone never in the group can't be removed", r.status === 400 && (await body(r)).error === "Pick someone in the group.");
+// (Fable MED, Dec 30) any well-formed id may be blocked ahead (pruned leavers stay blockable); a malformed one can't
+r = await act(lead, "remove", "not-an-id");
+check("a malformed id can't be removed", r.status === 403 && (await body(r)).error === "Pick someone in the group.");
 r = await act(out, "remove", sam.id);
 check("someone not in the group can't remove", r.status === 403);
 

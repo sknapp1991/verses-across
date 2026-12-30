@@ -88,7 +88,7 @@ async function cappedJson(request: Request, max: number): Promise<Record<string,
 
 /** Members (id → when their card was last written); removed ids left out, even if a card of theirs slipped back. */
 async function members(bucket: Bucket, gid: string, roles: Roles | null) {
-  const { objects } = await bucket.list({ prefix: `group/${gid}/`, limit: 60 });
+  const { objects } = await bucket.list({ prefix: `group/${gid}/`, limit: CARD_LIST_LIMIT });
   const m = new Map<string, number>();
   for (const o of objects) {
     const id = o.key.slice(`group/${gid}/`.length);
@@ -97,12 +97,49 @@ async function members(bucket: Bucket, gid: string, roles: Roles | null) {
   return m;
 }
 
+/**
+ * (Fable LOW, Dec 29; Dec 30) At most this many join times are kept for ids with no card here now (members who left).
+ * They are kept a while so the leader can still remove someone who left by their id (rolesAction "remove" accepts an id
+ * found in `joined`); past this many, the ones who joined longest ago go. Kept always: everyone with a card, the
+ * owner, co-leaders and removed ids (a removed member still reads and may report: recordFor needs their join time).
+ */
+export const JOINED_GONE_MAX = 100;
+/** (Fable LOW, Dec 30) one listing size for cards everywhere (the 50-person cap plus roles and slack). */
+const CARD_LIST_LIMIT = 60;
+/**
+ * `joined` without the entries of ids that have no card here now, beyond JOINED_GONE_MAX (newest kept), so the map
+ * can't grow without bound as people come and go. Used on every roles write that touches `joined` (putCard's join
+ * time, rolesAction's write). Dropping an entry only ever makes a later return count as joining "now": for recordFor
+ * that hides records from before (fail closed), never shows more. A newcomer whose card isn't written yet has the
+ * newest join time, so it is never the one dropped.
+ */
+export function pruneJoined(roles: Pick<Roles, "owner" | "mods" | "joined" | "removed">, cards: Iterable<string>): Record<string, number> {
+  const keep = new Set<string>(cards);
+  keep.add(roles.owner);
+  for (const id of Object.keys(roles.mods ?? {})) keep.add(id);
+  for (const id of Object.keys(roles.removed ?? {})) keep.add(id);
+  const out: Record<string, number> = {};
+  const gone: [string, number][] = [];
+  for (const [id, at] of Object.entries(roles.joined ?? {})) {
+    if (keep.has(id)) out[id] = at;
+    else gone.push([id, at]);
+  }
+  gone.sort((a, b) => b[1] - a[1]);
+  for (const [id, at] of gone.slice(0, JOINED_GONE_MAX)) out[id] = at;
+  return out;
+}
+/** The ids with a card in the group now (removed or not: pruneJoined keeps removed ids anyway). */
+async function cardIds(bucket: Bucket, gid: string) {
+  const { objects } = await bucket.list({ prefix: `group/${gid}/`, limit: CARD_LIST_LIMIT });
+  return objects.map((o) => o.key.slice(`group/${gid}/`.length)).filter((id) => HEX64.test(id));
+}
+
 /* ---------------- GET /api/group/<gid> ---------------- */
 
 /** Every member's sealed card, the sealed details ("meta") and the roles. A removed member's card isn't listed. */
 export async function getGroup(gid: string, bucket: Bucket): Promise<Response> {
   if (!HEX64.test(gid)) return json({ error: "Not found" }, 404);
-  const { objects } = await bucket.list({ prefix: `group/${gid}/`, limit: 60 });
+  const { objects } = await bucket.list({ prefix: `group/${gid}/`, limit: CARD_LIST_LIMIT });
   const roles = await readRoles(bucket, gid);
   const docs = await Promise.all(
     objects
@@ -141,14 +178,15 @@ export async function putCard(request: Request, gid: string, member: string, buc
   const data = await body(request, 16 * 1024);
   if (data instanceof Response) return data;
   if (!(await bucket.head(key))) {
-    const { objects } = await bucket.list({ prefix: `group/${gid}/`, limit: 60 });
+    const { objects } = await bucket.list({ prefix: `group/${gid}/`, limit: CARD_LIST_LIMIT });
     const people = objects.filter((o) => HEX64.test(o.key.slice(`group/${gid}/`.length))).length;
     if (people >= 50) return json({ error: "This group is full (50 people)." }, 409);
   }
   // a member with no join time yet (new, or a first write that lost a race): now, retried until it lands
   for (let cur = r, attempt = 0; cur && !(member in cur.roles.joined); attempt++) {
     if (attempt >= 8) return json({ error: "Busy. Try again." }, 409);
-    const roles = { ...cur.roles, joined: { ...cur.roles.joined, [member]: Date.now() } };
+    // (Dec 30) and the join times of people long gone pruned (pruneJoined), so the map stays bounded
+    const roles = { ...cur.roles, joined: pruneJoined({ ...cur.roles, joined: { ...cur.roles.joined, [member]: Date.now() } }, [...(await cardIds(bucket, gid)), member]) };
     if (await bucket.put(`group/${gid}/roles`, enc(roles), { onlyIf: { etagMatches: bare(cur.etag) } })) break;
     cur = await readRoles(bucket, gid);
     if (isRemoved(cur?.roles, member)) return removedReply();
@@ -212,7 +250,10 @@ export { CHAT_KEEP, CHAT_MAX_AGE };
  * Dec 29) A group with roles but no join time for them: no (putCard always writes one, so a missing one is a lost race,
  * never "anyone"). Only a group with no roles at all (from before roles: no join times) counts anyone in it. Join times
  * written by a claim are 0, "before anything" (rolesAction claim), so claiming a group can't hide earlier records.
- * Used for the list (listTakenBack) and for a report by id.
+ * Used for the list (listTakenBack) and for a report by id. (Dec 30) Join times of people who left are pruned past
+ * JOINED_GONE_MAX (pruneJoined); one who comes back counts as joining then, which only hides more. A group that moved:
+ * the new group's join times come from `carry` (the old time, or the move's time for a member who had none), so
+ * nothing from before the move is ever opened to them there.
  */
 export const recordFor = (t: ChatTombstone, me: string, roles?: Pick<Roles, "joined"> | null) => {
   if (t.from === me || (t.to && t.to !== me)) return false;
@@ -389,8 +430,9 @@ export async function rolesAction(request: Request, gid: string, bucket: Bucket,
   const all = await members(bucket, gid, cur?.roles ?? null);
   if (!all.has(me)) return json({ error: "You're not in this group." }, 403);
   const active = (id: string) => (all.get(id) ?? 0) > now - AWAY;
-  const write = async (roles: Roles) => {
-    const next: Roles = { ...roles, at: now };
+  const write = async (roles: Roles, alsoKeep: string[] = []) => {
+    // (Dec 30) every roles write also prunes the join times of people long gone (pruneJoined)
+    const next: Roles = { ...roles, joined: pruneJoined(roles, [...all.keys(), ...alsoKeep]), at: now };
     if (next.removed && !Object.keys(next.removed).length) delete next.removed;
     if (next.carry && !Object.keys(next.carry).length) delete next.carry;
     const data = enc(next);
@@ -445,8 +487,11 @@ export async function rolesAction(request: Request, gid: string, bucket: Bucket,
       return json({ error: problem }, 409);
     }
     if (problem) return json({ error: problem }, 403);
-    // someone with a card here now, or who was here (a card already gone: blocks it coming back under that id)
-    if (!all.has(target) && !(target in roles.joined)) return json({ error: "Pick someone in the group." }, 400);
+    // someone with a card here now, or who was here (a card already gone: blocks it coming back under that id).
+    // (Fable MED, Dec 30) any well-formed id, not only one still in `joined`: pruning keeps just the newest
+    // JOINED_GONE_MAX leavers, so join-and-leave churn could otherwise push someone out of reach of a block.
+    // removeProblem's MAX_REMOVED still bounds the list.
+    if (!all.has(target) && !HEX64.test(target)) return json({ error: "Pick someone in the group." }, 400);
     const mods = { ...roles.mods };
     delete mods[target]; // (a co-leader removed by the leader stops being one)
     const res = await write({ ...roles, mods, removed: { ...(roles.removed ?? {}), [target]: now } });
@@ -459,7 +504,8 @@ export async function rolesAction(request: Request, gid: string, bucket: Bucket,
     if (problem) return json({ error: problem }, problem === "They aren't removed." ? 409 : 403);
     const removed = { ...(roles.removed ?? {}) };
     delete removed[target];
-    return write({ ...roles, removed });
+    // (Fable LOW, Dec 30) keep their join time through this write (they have no card yet)
+    return write({ ...roles, removed }, [target]);
   }
   if (b.action === "move") return moveAction(request, gid, bucket, cur, all, me, b, now);
   if (b.action === "carry") {
