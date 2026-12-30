@@ -30,7 +30,7 @@ export const isClientTool = (n: string): n is ClientToolName => (CLIENT_TOOLS as
 
 export const PANELS: readonly PanelName[] = ["settings", "my-study", "plans", "search", "themes", "about", "tour", "groups", "articles", "study-lab"];
 /** Settings sections (my-scriptures.ts SettingsSection). */
-export const SETTINGS_SECTIONS = ["reading", "display", "versions", "mode", "scriptures", "privacy", "offline", "about"] as const;
+export const SETTINGS_SECTIONS = ["reading", "display", "versions", "mode", "scriptures", "privacy", "offline", "about", "notifications"] as const;
 export const HIGHLIGHT_TARGETS: readonly HighlightTarget[] = ["menu", "home", "search", "listen", "ask", "my-study", "plans", "versions", "display-options", "settings"];
 
 /* ---------- input checks (Claude's tool inputs are untrusted: checked before anything runs) ---------- */
@@ -172,7 +172,7 @@ export const HELPER_TOOLS: BetaTool[] = [
         section: {
           type: "string",
           enum: [...SETTINGS_SECTIONS],
-          description: "Settings only: reading (text size, light/dark, Colours), display, versions, mode (Simple/Advanced), scriptures (My scriptures), privacy, offline, about.",
+          description: "Settings only: reading (text size, light/dark, Colours), display, versions, mode (Simple/Advanced), scriptures (My scriptures), privacy, offline, about, notifications (the daily verse notification).",
         },
         query: { type: "string", description: "Search only: the words to search for." },
       },
@@ -182,7 +182,7 @@ export const HELPER_TOOLS: BetaTool[] = [
   {
     name: "open_page",
     description:
-      "Opens one of the site's own pages by its path: /articles, /articles/<slug>, /themes, /themes/<id>, /study-paths, /study-lab and the lab tools (/word-journeys, /time-and-place, /echoes, /pop-culture-bible, /speed-reader…), /groups, /about, /whats-new, /coming-soon. Only internal paths; use open_passage for chapters.",
+      "Opens one of the site's own pages by its path: /articles, /articles/<slug>, /themes, /themes/<id>, /study-paths, /study-lab and the lab tools (/word-journeys, /time-and-place, /echoes, /pop-culture-bible, /speed-reader…), /groups, /about, /whats-new, /coming-soon, /hard-days, /hard-days/children, /help, /study-notes, /prayers. Only internal paths; use open_passage for chapters.",
     eager_input_streaming: true,
     input_schema: { type: "object", properties: { path: { type: "string", description: "e.g. /themes/forgiveness" } }, required: ["path"] },
   },
@@ -204,7 +204,7 @@ export const HELPER_TOOLS: BetaTool[] = [
   {
     name: "propose_study_plan",
     description:
-      "Shows the reader a PREVIEW of a reading plan with Save and Change buttons; nothing is saved until they tap Save. Call this when the reader wants a plan or study guide, after agreeing its shape with them (see the interview rules). Each day lists chapter references (\"John 3\", \"Psalm 23\", \"Surah 1\") and an optional one-line note. Only books inside the reader's scriptures are accepted, unless they asked for others and you set anywhere true.",
+      "Shows the reader a PREVIEW of a reading plan with Save and Change buttons; nothing is saved until they tap Save. Call this when the reader wants a plan or study guide, after agreeing its shape with them (see the interview rules). Each day lists chapter references (\"John 3\", \"Psalm 23\", \"Surah 1\"; whole chapters, so name a single verse in the note) and an optional one-line note: what to notice, a verse to rest on, one small habit, or, when the reader asked for prayers, one short prayer line starting \"A prayer:\". Only books inside the reader's scriptures are accepted, unless they asked for others and you set anywhere true.",
     eager_input_streaming: true,
     input_schema: {
       type: "object",
@@ -218,7 +218,7 @@ export const HELPER_TOOLS: BetaTool[] = [
             type: "object",
             properties: {
               refs: { type: "array", items: { type: "string" }, description: "1 to 6 chapter references for this day." },
-              note: { type: "string", description: "Optional: one short line about the day's reading (neutral, no sermon)." },
+              note: { type: "string", description: "Optional: one short line for the day (a verse to rest on, a small habit, or a short prayer line starting \"A prayer:\"; plain, no sermon)." },
             },
             required: ["refs"],
           },

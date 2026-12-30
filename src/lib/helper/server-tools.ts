@@ -350,6 +350,7 @@ const SECTION_NAMES: Record<string, string> = {
   privacy: "Privacy",
   offline: "Offline & install",
   about: "About & help",
+  notifications: "Notifications",
 };
 const TARGET_NAMES: Record<string, string> = {
   menu: "the Menu button",

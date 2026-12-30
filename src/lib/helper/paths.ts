@@ -11,6 +11,7 @@
 export const ALLOWED_PAGES = [
   "/read",
   "/about",
+  "/start",
   "/articles",
   "/themes",
   "/groups",
@@ -26,6 +27,12 @@ export const ALLOWED_PAGES = [
   "/pop-culture-bible",
   "/word-journeys",
   "/aleph-alpha-alif",
+  // (Dec 29) meeting readers where they are (helper/seasons.ts): hard days, a grieving child, help, example notes, prayers
+  "/hard-days",
+  "/hard-days/children",
+  "/help",
+  "/study-notes",
+  "/prayers",
 ] as const;
 /** The pages about texts their communities keep private (restricted-doorways.ts; RESTRICTED_TEXTS_RULE points to them). */
 const DOORWAY_PAGES = ["/read/druze-epistles-of-wisdom", "/read/alawite-sacred-books", "/read/aboriginal-secret-sacred"];

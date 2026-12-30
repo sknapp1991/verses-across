@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { EXTRA_HIGHLIGHTS, highlightColour, highlightColours } from "@/lib/study";
 import { CloseIcon, MarkerIcon, WordsIcon } from "./icons";
+import { HighlightKeyButton } from "./highlight-key";
 
 /** The shape of the three mode buttons: an icon (top bar), icon + "… on/off" (full) or an icon over a short name (tile). */
 export const modeButtonClass = (on: boolean, shape: "icon" | "full" | "tile", onCls = "border-accent bg-accent-soft text-accent", offCls = "border-line bg-raised text-muted hover:text-ink") =>
@@ -76,6 +77,8 @@ export function ModeBanner() {
             </button>
           ))}
           <AddColour size="h-9 w-9" />
+          {/* an optional key: ideas for what each colour could mean; changes nothing (highlight-key.tsx) */}
+          <HighlightKeyButton />
         </span>
       )}
       <button
@@ -191,6 +194,7 @@ function ModeBubble() {
             </button>
           ))}
           <AddColour size="h-11 w-11" up />
+          <HighlightKeyButton size="h-11 w-11" up />
         </span>
       )}
       <div className="flex items-center gap-1 rounded-full border border-accent/50 bg-panel/90 p-1 pr-1 shadow-lg backdrop-blur">

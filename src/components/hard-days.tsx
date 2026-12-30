@@ -103,6 +103,14 @@ export function HardDays({ path }: { path: ResolvedCalmPath }) {
             <h2 id={`${section.id}-title`} ref={title} tabIndex={-1} className="font-serif text-2xl font-semibold text-ink outline-none">
               {section.title}
             </h2>
+            {/* (Dec 29) a grieving child and their parent: /hard-days/children (lib/child-grief.ts) */}
+            {section.id === "grief" && (
+              <p className="text-sm">
+                <Link href="/hard-days/children" className="inline-flex min-h-11 items-center text-accent underline underline-offset-2 hover:text-ink">
+                  When a child is grieving
+                </Link>
+              </p>
+            )}
             {view.shown.length === 0 ? (
               <p className="text-sm">
                 Nothing from {mine} in this part yet.{" "}
@@ -131,9 +139,12 @@ export function HardDays({ path }: { path: ResolvedCalmPath }) {
 
         {section && <Parts path={path} open={open} label="Other parts" />}
 
-        <footer className="border-t border-line pt-4">
+        <footer className="flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4">
           <Link href="/help" className={helpLink}>
             Need to talk to someone?
+          </Link>
+          <Link href="/hard-days/children" className={helpLink}>
+            When a child is grieving
           </Link>
         </footer>
       </div>

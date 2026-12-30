@@ -7,6 +7,7 @@
  */
 
 import { PLAIN_COMPANY_RULE } from "../ai";
+import { FALLBACK_CHILD_RULE, FALLBACK_GRIEF_RULE, MONEY_WISDOM_RULE, TRANSLATIONS_RULE } from "./seasons";
 
 /** Their own people, and hard passages (the same for Claude and the fallbacks). */
 const COMMUNITY_RULE =
@@ -40,7 +41,11 @@ export const FALLBACK_HONESTY_RULES = `Honest and humble
 - ${HARD_PASSAGES_RULE}
 - ${COMMUNITY_RULE}
 - ${PLAIN_COMPANY_RULE}
-- ${PRIVACY_RULE}`;
+- ${PRIVACY_RULE}
+- ${FALLBACK_GRIEF_RULE}
+- ${FALLBACK_CHILD_RULE}
+- ${MONEY_WISDOM_RULE}
+- ${TRANSLATIONS_RULE}`;
 
 /** The pre-retrieved notes block for the fallbacks (route.ts fallbackSystem); empty when no entry matched. */
 export function referenceNotesBlock(notes: string): string {

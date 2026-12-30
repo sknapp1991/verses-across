@@ -319,6 +319,17 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
             </ul>
           )
         )}
+        {/* (Dec 29) the reader's prayer journal and example notes (prayers.ts, study-note-examples.ts): Verses Across only */}
+        {SITE_SIDE === "scriptures" && (
+          <p className="flex flex-wrap justify-center gap-x-4 px-4 pb-3 pt-1 text-sm">
+            <Link href="/prayers" onClick={onNavigate} className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">
+              Prayer journal
+            </Link>
+            <Link href="/study-notes" onClick={onNavigate} className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">
+              Ideas for notes
+            </Link>
+          </p>
+        )}
       </div>
 
       <div className="space-y-1 border-t border-line px-4 py-2 text-xs text-faint">
