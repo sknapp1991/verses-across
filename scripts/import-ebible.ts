@@ -1061,7 +1061,15 @@ async function main() {
       prevCh = s.ch;
       return out;
     };
-    const own = c.src.length === 1 ? vlabels[`${c.book} ${c.src[0].ch}:${c.src[0].v}`] : undefined;
+    // A cell of several source verses, one or more of them labelled (Kube's Luke 1:46-48: "46a, 48a, 46b", 47, "48b"):
+    // each verse's label, or its own number, in the order the words stand.
+    const labelOf = (s: { ch: number; v: string }) => vlabels[`${c.book} ${s.ch}:${s.v}`];
+    const own =
+      c.src.length === 1
+        ? labelOf(c.src[0])
+        : c.src.some(labelOf)
+          ? c.src.map((s) => labelOf(s) ?? (s.ch === c.ch ? s.v : `${s.ch}:${s.v}`)).join(", ")
+          : undefined;
     const srcLabel = own ?? runs.map((r) => (r.a === r.b ? ref(r.a) : `${ref(r.a)}–${ref(r.b)}`)).join(", ");
     put(c.book, c.ch, {
       v: c.v,
@@ -1106,19 +1114,21 @@ async function main() {
     const nums = [...byCh.keys()].sort((a, b) => a - b);
     index[book] = [];
     for (const n of nums) {
+      const note = imp.chapterNotes?.find((x) => x.book === book && x.chapter === n)?.note;
       const chapter: Chapter = chapterSchema.parse({
         work: version.work,
         version: version.id,
         book,
         chapter: n,
         verses: byCh.get(n),
+        ...(note ? { note } : {}),
       });
       // One verse per line keeps git diffs readable.
       const body =
         `{"work":${JSON.stringify(chapter.work)},"version":${JSON.stringify(chapter.version)},` +
         `"book":${JSON.stringify(book)},"chapter":${n},"verses":[\n` +
         chapter.verses.map((x) => JSON.stringify(x)).join(",\n") +
-        "\n]}\n";
+        "\n]" + (chapter.note ? `,"note":${JSON.stringify(chapter.note)}` : "") + "}\n";
       await writeFile(path.join(outDir, book, `${n}.json`), body);
       index[book].push(chapter.verses.length);
       chapterCount++;

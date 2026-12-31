@@ -63,7 +63,7 @@ if (!existsSync(zipPath)) {
   if (!res.ok) throw new Error(`download failed: ${res.status} ${url}`);
   await writeFile(zipPath, Buffer.from(await res.arrayBuffer()));
 }
-type Slot = { ch: number; v: number; to?: number; t: string };
+type Slot = { ch: number; v: number; vl?: string; to?: number; t: string };
 const usfm = new Map<string, Slot[]>(); // book -> verse slots in order
 const BOOK_ALIAS: Record<string, string> = { ...(version.import.bookAliases ?? {}) };
 for (const [name, data] of Object.entries(unzipSync(new Uint8Array(await readFile(zipPath))))) {
@@ -95,13 +95,13 @@ for (const [name, data] of Object.entries(unzipSync(new Uint8Array(await readFil
   let pending = ""; // \d before verse 1 (psalm titles): text the VPL gives with verse 1
   for (const part of body.split(/(\\c\s+\d+|\\v\s+\d+[a-z]?(?:[-\u2010-\u2015]\d+[a-z]?)?)/)) {
     const c = /^\\c\s+(\d+)/.exec(part);
-    const v = /^\\v\s+(\d+)[a-z]?(?:[-\u2010-\u2015](\d+))?/.exec(part);
+    const v = /^\\v\s+(\d+)([a-z]?)(?:[-\u2010-\u2015](\d+))?/.exec(part);
     if (c) {
       ch = Number(c[1]);
       cur = null;
       pending = "";
     } else if (v) {
-      cur = { ch, v: Number(v[1]), ...(v[2] ? { to: Number(v[2]) } : {}), t: pending };
+      cur = { ch, v: Number(v[1]), ...(v[2] ? { vl: v[1] + v[2] } : {}), ...(v[3] ? { to: Number(v[3]) } : {}), t: pending };
       pending = "";
       slots.push(cur);
     } else {
@@ -255,7 +255,8 @@ for (const list of imported.values()) importedCells += list.length;
 // Each USFM verse with text lands in one cell (its own, or the one the versification map sends it to); two verses the map
 // sends to one place share a cell. The import must have exactly that many cells.
 const mapPath = path.join(ROOT, "data", "versification", `${versionId}.json`);
-const vmap: Record<string, string> = existsSync(mapPath) ? JSON.parse(await readFile(mapPath, "utf8")).map : {};
+const mapFile = existsSync(mapPath) ? JSON.parse(await readFile(mapPath, "utf8")) : {};
+const vmap: Record<string, string> = mapFile.map ?? {};
 const targets = new Set<string>();
 for (const [book, slots] of usfm) {
   if (!imported.has(book)) continue;
@@ -273,6 +274,32 @@ if (targets.size !== importedCells) {
   fails++;
 }
 
+/** The USFM text a cell should hold, and whether it does. A cell the map moved, joined or labelled (it has "n") must hold
+ *  exactly the words of every USFM verse the map sends to it, in order (an extra row "20a" takes the first verse sent to
+ *  "20+", "20b" the second); any other cell its own verse's. Never empty. */
+function cellCheck(book: string, ch: number, v: V): { s: string; same: boolean } {
+  let s: string;
+  let same: boolean;
+  if (v.n) {
+    // A cell the map moved, joined or labelled: its words must be exactly those of every USFM verse the map sends to
+    // it, in order (an extra row "20a" takes the first verse sent to "20+", "20b" the second), and not empty.
+    const extra = /^(\d+)([a-z]+)$/.exec(v.v);
+    const target = extra ? `${book} ${ch}:${extra[1]}+` : `${book} ${ch}:${v.v}${v.to ? `-${v.to}` : ""}`;
+    const sources = (usfm.get(book) ?? []).filter((x) => {
+      if (!x.t) return false;
+      const key = `${book} ${x.ch}:${x.vl ?? x.v}`;
+      return (vmap[key] ?? (vmap[`${book} ${x.ch}:${x.v}`] === undefined ? key : undefined)) === target;
+    });
+    const picked = extra ? [sources[extra[2].charCodeAt(0) - 97]].filter(Boolean) : sources;
+    s = picked.length ? picked.map((x) => x.t).join(" ") : "(none)";
+    same = picked.length > 0 && norm(v.t) !== "" && norm(s) === norm(v.t);
+  } else {
+    s = usfm.get(book)?.find((x) => x.ch === ch && x.v === Number(v.v))?.t ?? "(none)";
+    same = norm(v.t) !== "" && norm(s) === norm(v.t);
+  }
+  return { s, same };
+}
+
 /* 3. spot check */
 const rand = () => {
   seed = (seed * 1103515245 + 12345) % 2147483648;
@@ -286,13 +313,7 @@ const spot: string[] = [];
 let spotSame = 0;
 for (const i of [...picks].sort((x, y) => x - y)) {
   const { book, ch, v } = all[i];
-  const label = v.n ?? v.v;
-  // source slot(s): the "n" label when the map moved it, else the canonical number
-  const first = /^(?:(\d+):)?(\d+)/.exec(label)!;
-  const sch = first[1] ? Number(first[1]) : ch;
-  const sv = Number(first[2]);
-  const s = usfm.get(book)?.find((x) => x.ch === sch && x.v === sv)?.t ?? "(none)";
-  const same = norm(s).startsWith(norm(v.t).slice(0, 40)) && (v.n ? true : norm(s) === norm(v.t));
+  const { s, same } = cellCheck(book, ch, v);
   if (same) spotSame++;
   spot.push(`${same ? "  " : "≠ "}${book} ${ch}:${v.v}${v.n ? ` (source ${v.n})` : ""}\n  import: ${v.t}\n  USFM:   ${s}\n`);
 }
@@ -300,6 +321,16 @@ await mkdir(path.join(RAW, "ebible-survey", "spot"), { recursive: true });
 await writeFile(path.join(RAW, "ebible-survey", "spot", `${versionId}.txt`), spot.join("\n"));
 say(`spot check: ${spotSame}/${picks.size} random verses match the USFM verse (written to data/raw/ebible-survey/spot/${versionId}.txt)`);
 if (spotSame !== picks.size) fails++;
+// Every moved, joined or labelled cell, not only the sampled ones.
+let moved = 0;
+const movedBad: string[] = [];
+for (const { book, ch, v } of all)
+  if (v.n) {
+    moved++;
+    if (!cellCheck(book, ch, v).same) movedBad.push(`${book} ${ch}:${v.v} (source ${v.n})`);
+  }
+say(`moved cells: ${moved - movedBad.length}/${moved} hold exactly the USFM verses the map sends there${movedBad.length ? `: FAIL ${movedBad.slice(0, 12).join(", ")}` : ""}`);
+if (movedBad.length) fails++;
 
 /* 4. leftovers */
 const nonLatin = (t: string) => (t.match(/\p{L}/gu) ?? []).filter((c) => !/\p{Script=Latin}/u.test(c)).length > (t.match(/\p{L}/gu) ?? []).length / 2;

@@ -187,3 +187,22 @@ eBible.org's plain-text file against the publisher's USFM, before import); after
 to the USFM (whitespace ignored) and 200 random verses each match. Ipili was held at the screen (chapter ranges typed into
 verse 1, verses divided in two). docs/errata/ebible.md ("Shown as published, wave 3") lists each, with the faults left as
 published. No fluent reader has checked any of them.
+
+## Wave 4 (2026-12-31)
+
+Fourteen more, each the only text in its language on eBible.org, all under CC BY-NC-ND 4.0: the New Testament with parts
+of the Old in Pitjantjatjara ("Portions of the Holy Bible", 17 Old Testament books), Pele-Ata, Mussau-Emira, Wik-Mungkan,
+Usarufa (Genesis 12-22), Hanga Hundi and Cofán; the New Testament and Psalms in Kube; and the New Testament alone in
+Supyire Sénoufo, Cashibo-Cacataibo, Central Bontok, Sarangani Manobo, San Martín Quechua and Rincón Zapotec, whose
+copyright pages name only the New Testament (eBible.org's downloads also hold Genesis, Ruth or Psalms, left out). Kube's
+publisher prints verse numbers of its own in 29 places (56 label entries: parts of verses in another order, as Luke
+1:46's 46a, 48a and 46b): each group is shown as one cell spanning the English verses it touches (Luke 1:46-48), the
+words in its files' order, with the printed numbers beside them, so no verse slot holds another verse's words.
+Pitjantjatjara's and Kube's Mark 16:21-22 (the shorter ending, and "(Ménda hezac)" with a footnote) are shown after 16:20
+as rows of their own, with a note in the reader saying what they are (Usarufa's 2 Corinthians 13, whose last row
+opens with an editor's query, "missing?", has one too). 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their words in every
+one before the maps were written. Every book of each is identical to the publisher's USFM (whitespace ignored); 200
+random verses each match, and every cell the map moves, joins or labels holds exactly the USFM verses sent to it. Yabem was
+imported and held: about 90 verses carry footnote words outside the footnote marks. Natügu and others were held at the
+screen (references typed into verses, or a plain-text file that differs from the USFM). docs/errata/ebible.md ("Shown as
+published, wave 4") lists each, with the faults left as published. No fluent reader has checked any of them.

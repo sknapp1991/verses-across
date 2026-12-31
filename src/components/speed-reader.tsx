@@ -228,7 +228,9 @@ export function SpeedReader() {
   const word = token && verse ? verse.t.slice(token.s, token.e) : "";
   const finished = doneKey === key;
   const title = chapterTitle(book, pick.chapter);
-  const reference = verse ? `${title}:${verse.n ?? verse.v}` : title;
+  // The grid's verse number, with the source's own number in brackets where it differs (a text shown as published:
+  // "Luke 1:46 (46a, 48a, 46b, 47, 48b)"; two extra rows after Mark 16:20 would otherwise both read "Mark 16:9").
+  const reference = verse ? `${title}:${verse.v}${verse.n ? ` (${verse.n})` : ""}` : title;
   const next = adjacentChapters({ work: pick.work, book: pick.book, chapter: pick.chapter }).next;
 
   // The last pick, place, speed and options, after hydration.

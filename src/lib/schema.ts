@@ -70,6 +70,9 @@ export const versionSchema = z.object({
       bookAliases: z.record(z.string(), z.string()).optional(),
       /** Source chapters left out because their order differs from the reference (e.g. LXX Jeremiah 25–51). */
       skipChapters: z.array(z.object({ book: z.string(), from: z.number().int(), to: z.number().int().optional(), reason: z.string() })).optional(),
+      /** A note shown with a chapter that has verses (the chapter's "note"), where its layout needs a word of explanation:
+       *  extra rows after the last verse, a publisher's query left in the text. */
+      chapterNotes: z.array(z.object({ book: z.string(), chapter: z.number().int().positive(), note: z.string().min(1) })).optional(),
       /** Move a chapter range to another book, e.g. LXX "Esdras B" 11–23 → Nehemiah 1–13. */
       chapterMoves: z
         .array(z.object({ book: z.string(), fromChapter: z.number().int(), toBook: z.string(), offset: z.number().int() }))

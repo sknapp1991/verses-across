@@ -763,6 +763,102 @@ are. No fluent reader has checked any of these.
   carries alternate verse numbers), ntu (verses divided in two; braces around some words) and spp ("*" before glossary
   words in about 180 verses; Genesis 32 runs to verse 33).
 
+## Shown as published, wave 4 (14 texts shown, more held)
+
+These texts are under CC BY-NC-ND 4.0, which allows no changes, so nothing below was fixed: every fault is listed and
+left as published (docs/shown-as-published.md). Each is the only text in its language on eBible.org. Found by a first
+screen (every book of the plain-text file against the publisher's USFM, before import), the full compare after import
+(every book of all 14 identical, whitespace ignored), a spot check of 200 verses each (200/200 in every one; and every
+cell the map moves, joins or labels, 2,111 in all, holding exactly the USFM verses sent to it, as check-ebible-import now
+checks for every one), the leftover scan, the
+repeated-verse check (no runs of repeats in any of them; every single repeat was read: quotations, parallels, refrains
+and a short verse inside a longer one, and allowed), a look at the longest verses against the KJV, a scan for footnote
+words left outside the footnote marks, and a comparison with the KJV verse grid. Source files downloaded 2026-12-31 (pjt,
+kgf, spp: 2026-12-30); each copyright page read on eBible.org and again in the copr.htm inside the USFM download (the
+same text). "Left out" means Verses Across leaves it out (footnotes, cross-references, headings); no words are. No fluent
+reader has checked any of these.
+
+1. **pjt (Pitjantjatjara).** After Mark 16:9-20 the publisher gives the shorter ending of Mark as two more verses, printed
+   with the numbers 9 and 10 (16:21-22 in its files); they are shown after 16:20, as rows of their own, with the printed
+   numbers beside them. Not a fault. "$50,000" and the like in money amounts are the translation's own. Its Revelation
+   12:17 ends with the dragon standing on the shore of the sea, words the KJV counts in 13:1; left in 12:17, as
+   published.
+2. **kgf (Kube).** Mark 16:21 and 16:22 each hold only the words "(Ménda hezac)"; a footnote at 16:21 (not shown, as
+   footnotes aren't) gives what appears to be the shorter ending (our reading of the names Peter and Jesus). Shown after
+   16:20 as rows of their own, numbered 21 and 22. The publisher prints numbers of its own (`\vp`, 56 label entries) in 29
+   places, dividing verses or giving parts of them in another order: Luke 1:46 holds its 46a, 48a and 46b, Ephesians
+   5:28-30 its 30, 29 and 28, Psalm 31:8 the words of 8 and then 7b. Each such group is shown as one cell spanning the
+   English verses it touches (Luke 1:46-48, James 1:6-8, Ephesians 5:12-14, and pairs such as Psalm 31:7-8), the words
+   in the files' order, with the printed numbers and the files' own numbers beside them ("46a, 48a, 46b, 47, 48b"), so no
+   verse slot holds another verse's words. Mark 16 carries a note in the reader saying what its rows 21 and 22 are, as
+   Pitjantjatjara's Mark 16 and Usarufa's 2 Corinthians 13 do. Psalm 102:19-22 is printed with the numbers 21, 22,
+   21 and 19 (21 twice, no 20): shown as printed.
+3. **spp (Supyire Sénoufo).** The copyright page names only the New Testament ("New Testament in Senoufo, Supyire"); the
+   download also has Genesis and Ruth, left out until that is clear (Genesis also marks glossary words with "*" and runs
+   chapter 32 to verse 33). In 20 places a "[" that opens the next verse's bracketed words stands at the end of the verse
+   before (ACT 8:36, 15:33, 28:28, JHN 7:52, LUK 17:35, 22:42, 23:16, MAT 12:46, 16:1, 17:20, 18:10, 21:43, 23:13, MRK
+   7:15, 9:43, 9:45, 11:25, 15:27, 16:8, ROM 16:23). Left as published.
+4. **mbs (Sarangani Manobo).** The same "[" at the end of the verse before, in 16 places (ACT 8:36, 15:33, 28:28, JHN
+   7:52, LUK 17:35, 22:42, 23:16, MAT 17:20, 18:10, 21:43, 23:13, MRK 7:15, 11:25, 15:27, 16:8, ROM 16:23). The copyright
+   page names only the New Testament; Genesis, in the download, is left out.
+5. **usa (Usarufa).** 2 Corinthians 13:14 is "missing? kemá Póroma Tímotigarare": the English word "missing?" (an
+   editor's query, it seems) stands in the verse, in the USFM too. Left as published; it is shown as a row of its own
+   after 13:14 (see 11 below). A "*" stands in place of a letter or inside a word in 10 verses (ACT 21:13, 21:16, 21:31,
+   JAS 2:23-26, 3:2, LUK 18:22, MAT 26:64 "mi***"), and a "/" inside a word in LUK 22:48 and MAT 18:30 (REV 11:11 "3 1/2"
+   is a fraction). Its 1 Timothy 3:17 holds the last lines of the hymn of 3:16 and is shown with 3:16 ("16–17").
+6. **wim (Wik-Mungkan).** A "/" stands inside 157 verses of Genesis and Ruth (276 in all, as GEN 1:3 "… nganthana park. /
+   Nil anan …"), apparently where one verse ends inside the verses the translation gives together (Genesis 1:3-4 is one
+   verse); shown as published. Some passages of Genesis are not in the translation (GEN 1:5, 4:17-26, chapter 38 and others), and
+   it gives many verses together (414 places).
+7. **cbrNT, lbk, qvsNT, zarNT (Cashibo-Cacataibo, Central Bontok, San Martín Quechua, Rincón Zapotec).** The copyright
+   page names only the New Testament; the download also has Genesis (cbrNT, lbk) or Psalms (qvsNT 27, zarNT all 150),
+   left out until that is clear. cbrNT: Revelation 12:17-18 is one verse, shown under 12:17 with "17–18" beside it; its
+   words are those of the KJV's 12:17 (its 13:1 begins with standing on the sand of the sea).
+8. **conNTpo (Cofán).** The page's title names the New Testament and Genesis; its second copyright line names only "The
+   New Testament in Cofán". We read the title as covering Genesis (as for Teribe and Chachi in wave 3).
+9. **ata (Pele-Ata).** Its 2 Corinthians 13:12 holds the kiss and the greeting of the saints, and the verse it numbers
+   13:13-14 the grace: shown as 13:12-13 and under 13:14 ("13–14"). Revelation 12:17-18 is one verse, shown under 12:17
+   ("17–18"), ending with the dragon standing on the shore. MRK 16:9-20, LUK 23:19 and REV 19:8's last words are in
+   brackets, as published.
+10. **emi, wos (Mussau-Emira, Hanga Hundi).** Nothing to report beyond the joined verses and numbering here: listed so
+    that their /reuse pages point here like the others'. Numbers in figures in brackets after numbers in words ("(40+)")
+    are the translation's own.
+11. **spp, wim, usa (Supyire Sénoufo, Wik-Mungkan, Usarufa): 2 Corinthians 13.** 2 Corinthians 13 ends at verse 13 (in
+    usa, at 13 with the note of 13:14 after it): its 13:12 holds the KJV's 13:12-13 (the kiss and the greeting of the
+    saints) and its 13:13 the KJV's 13:14 (the grace); shown as 13:12-13 and under 13:14, with their own numbers. Read in
+    all 14 texts (2 Corinthians 13:11-14): pjt, kgf, emi, wos, cbrNT, lbk, mbs, qvsNT, zarNT and conNTpo give 13:12, 13
+    and 14 apart, as the KJV does; ata is under 9 above.
+12. **Every one: 3 John and Revelation 12-13, read in all 14.** 3 John 15 (where the source has it: all but wos and lbk,
+    whose 3 John 14 holds the peace and the greetings) is shown with 14, as in English numbering; Revelation 12:18 (all
+    but pjt, ata, cbrNT and zarNT), the dragon standing on the shore, is shown with 13:1, as the KJV counts it; pjt ends
+    12:17 with those words (1 above), ata and cbrNT join 12:17-18 (7 and 9 above), and zarNT has no 12:18 (its 13:1 opens
+    with standing on the sand of the sea). Verses the source gives together are shown together, with the source's own
+    numbers beside them.
+
+**Held after import:**
+
+- **jae (Yabem, CC BY-NC-ND 4.0).** Every book matched the USFM, but in about 90 verses the footnote marks are broken:
+  footnote words stand in the verse, outside `\f ... \f*` (GEN 6:22, 7:24, 14:12, EZK 33:33, MAT 16:28, REV 5:14 and many
+  Psalms, whose closing verses carry the next psalm's title note), and REV 5:14 ends with an OCR-garbled copy of a
+  footnote ("… Kat kwl to atalô tau Jam gebe pe ac taŋ papla …"). Shown as they are, they would read as Scripture, and
+  they can't be taken out under this licence. GEN 14:12 also ends with a near-copy of 14:16. Worth telling the
+  publisher.
+
+**Held at the screen, not imported:**
+
+- **ntu (Natügu, CC BY-ND).** References typed into verses in brackets (HEB 11:19 "[Nou 22:1-18]", and in the Psalms),
+  as wave 2's Nunggubuyu and Bimin were held for; verses divided in two (LUK 9:43a/b, JHN 12:36a/b and five more) could
+  be labelled, but the references can't be taken out.
+- **ssx (Sembeleke).** Clean at the screen; left for the owner: its page credits the translation to one named person, and
+  our catalog would have to name him as translator.
+- **sps, tvk, aey, nas (Saposa, Southeast Ambrym, Amele, Naasioi).** References typed into verses in brackets ("(Aisaia
+  7.14)" in Matthew; 180-320 places each). **mpp (Migabac)** too, and its files call its books a "1st draft".
+- **tof (Gizrra).** References and chapter summaries typed into verses.
+- **kde (Makonde).** Its page gives two licences (CC BY-NC-ND 3.0 for the New Testament text, CC BY-SA 4.0 above it).
+- **Screened only: the plain-text file differs from the USFM** (words dropped; not read verse by verse): bco, kvg, yka,
+  kqc, met, knf, byx, ubr, piu2006, myk, cbtNTpo, crxNTpo, djr.
+- **Verses divided in two (`a`/`b`), not yet screened further:** aaz, hegNTpo, llg, nfa, txq, yvaNT.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

@@ -1,0 +1,32 @@
+{
+  "$comment": "Maps zar-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 24:15": "mat 24:15-16",
+    "mrk 7:11": "mrk 7:11-12",
+    "jhn 10:14": "jhn 10:14-15",
+    "jhn 11:17": "jhn 11:17-19",
+    "jhn 14:30": "jhn 14:30-31",
+    "jhn 16:26": "jhn 16:26-27",
+    "act 1:21": "act 1:21-22",
+    "act 5:5": "act 5:5-6",
+    "act 8:1": "act 8:1-3",
+    "rom 8:38": "rom 8:38-39",
+    "rom 9:11": "rom 9:11-13",
+    "1co 5:12": "1co 5:12-13",
+    "1co 6:9": "1co 6:9-10",
+    "1co 9:3": "1co 9:3-4",
+    "2co 1:15": "2co 1:15-16",
+    "eph 2:4": "eph 2:4-5",
+    "2th 2:16": "2th 2:16-17",
+    "1ti 6:13": "1ti 6:13-14",
+    "2ti 1:16": "2ti 1:16-17",
+    "2ti 4:1": "2ti 4:1-2",
+    "heb 6:4": "heb 6:4-6",
+    "heb 9:5": "heb 9:5-6",
+    "1pe 3:1": "1pe 3:1-2",
+    "1jn 3:19": "1jn 3:19-20",
+    "jud 1:24": "jud 1:24-25",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

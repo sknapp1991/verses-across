@@ -289,6 +289,20 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Yoac kekehagocac Dzadzahac gboria nga Mitiyegec | Dedua | 2005 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ded](https://ebible.org/Scriptures/details.php?id=ded) |
 | New Testament in Guambiano | Guambiano | 2010 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [gum](https://ebible.org/Scriptures/details.php?id=gum) |
 | Fau Alanga'inga Faolu Ana Ala'anga Kwara'ae | Kwara'ae | 2003 | SITAG | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [kwf](https://ebible.org/Scriptures/details.php?id=kwf) |
+| Tjukurpa Palya | Pitjantjatjara | 2019 | The Pitjantjatjara Bible Translation Project, Wycliffe Bible Translators and Bible Society Australia | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [pjt](https://ebible.org/Scriptures/details.php?id=pjt) |
+| SISIPAC AC ɊELIA | Kube | 2012 | Global Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [kgf](https://ebible.org/Scriptures/details.php?id=kgf) |
+| KILE JWUMPE SEMƐŊI JWUMPE NINTANMPE | Supyire Sénoufo | 2008 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [spp](https://ebible.org/Scriptures/details.php?id=spp) |
+| Vaikala Noxou Lataua | Pele-Ata | 2009 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ata](https://ebible.org/Scriptures/details.php?id=ata) |
+| Mussau-Emira Bible | Mussau-Emira | 2006, 2008, 2013, 2016, 2018 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [emi](https://ebible.org/Scriptures/details.php?id=emi) |
+| Wik Inangan Kan-Kanam God.antama | Wik-Mungkan | 1984 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [wim](https://ebible.org/Scriptures/details.php?id=wim) |
+| aúgen-anona-anon-aimma | Usarufa | 1980 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [usa](https://ebible.org/Scriptures/details.php?id=usa) |
+| Godna Hundi | Hanga Hundi | 1997 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [wos](https://ebible.org/Scriptures/details.php?id=wos) |
+| Nukën 'Ibu Diosan ain unikama 'inan ain bana | Cashibo-Cacataibo | 2011 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cbrNT](https://ebible.org/Scriptures/details.php?id=cbrNT) |
+| Nan kalin Apo Dios | Central Bontok | 1992 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [lbk](https://ebible.org/Scriptures/details.php?id=lbk) |
+| Se kaling peokit | Sarangani Manobo | 1982 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mbs](https://ebible.org/Scriptures/details.php?id=mbs) |
+| Tata Diospa Mushuk Rimanan | San Martín Quechua | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [qvsNT](https://ebible.org/Scriptures/details.php?id=qvsNT) |
+| Didza' cubi rucá'ana tsahui' | Rincón Zapotec | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [zarNT](https://ebible.org/Scriptures/details.php?id=zarNT) |
+| Chiga Tevaen'Jema Atesuja 1, Aisheve Caña'cho | Cofán | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [conNTpo](https://ebible.org/Scriptures/details.php?id=conNTpo) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -578,6 +592,18 @@ only as summaries without verse numbers, are not shown. None calls itself a draf
 licence. Everything said above for the pilot holds for these. Held back at the first screen (docs/errata/ebible.md says
 why): Ipili (chapter ranges typed into verse 1, verses divided in two), and others whose plain-text file differs from
 the USFM.
+
+**Shown as published, wave 4 (CC BY-NC-ND 4.0).** The fourteen rows from Tjukurpa Palya down were added on 2026-12-31
+under the same rule, each the only text in its language on eBible.org. Each licence was read on the version's eBible.org
+copyright page and again on the copr.htm inside its USFM download (the same text): all fourteen are Creative Commons
+Attribution-Noncommercial-No Derivatives 4.0 (the Wycliffe pages of Supyire Sénoufo, Cashibo-Cacataibo, Central Bontok,
+Sarangani Manobo, San Martín Quechua, Rincón Zapotec and Cofán also carry the older 3.0 statement that allows porting "to
+different file formats"). Those seven pages but Cofán's name only the New Testament, so only the New Testament is shown,
+though eBible.org's downloads also hold Genesis, Ruth or Psalms; the Cofán page names the New Testament and Genesis in its
+title but only "The New Testament" in its second copyright line, and we read the title as covering Genesis
+(docs/errata/ebible.md). None calls itself a draft and no page adds terms beyond the licence. Everything said above for the pilot holds for these. Held back
+(docs/errata/ebible.md says why): Yabem (footnote words outside the footnote marks in about 90 verses), Natügu and
+others (references typed into verses), and others whose plain-text file differs from the USFM.
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

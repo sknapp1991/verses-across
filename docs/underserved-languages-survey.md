@@ -83,7 +83,8 @@ Decided 2026-12-30 by the owner: texts under CC BY-NC-ND or CC BY-ND may be carr
 credited, and never offered for reuse (docs/shown-as-published.md, which also lists which copyright-page variants are
 acceptable). Pilot: 11 shown, 7 held (docs/errata/ebible.md, "Shown as published, the pilot"). Wave 2: 15 shown,
 Toma held after import, more held at the screen (docs/errata/ebible.md, "Shown as published, wave 2"). Wave 3: 15
-shown, Ipili and others held at the screen (docs/errata/ebible.md, "Shown as published, wave 3").
+shown, Ipili and others held at the screen (docs/errata/ebible.md, "Shown as published, wave 3"). Wave 4: 14
+shown, Yabem held after import, Natügu and others at the screen (docs/errata/ebible.md, "Shown as published, wave 4").
 
 ## Pilot: five imported, every check from the 382eaf623 batch
 

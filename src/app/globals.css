@@ -2909,7 +2909,8 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
       published (so, az, gub, ho, nch, gun, meu, ksd, nhw, agr) get it. Wave 2 likewise: Northern Emberá (emp, d̶
       with a combining stroke) and Uduk (udu, p̱ with a combining macron below) are left out; the rest get it. Wave 3
       too: Bribri (bzd, a̱ with a combining macron below) and Teribe (tfr, l̈ with a combining diaeresis) are left out;
-      the rest get it.
+      the rest get it. Wave 4: Supyire Sénoufo (spp, tone marks as combining accents: ɛ̀, ɔ́), Cashibo-Cacataibo (cbr,
+      ë́), Rincón Zapotec (zar, ë́, ö́) and Cofán (con, ḿ in three verses) are left out; the rest get it.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3100,6 +3101,16 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(ded),
 .reader-text:lang(gum),
 .reader-text:lang(kwf),
+.reader-text:lang(pjt),
+.reader-text:lang(kgf),
+.reader-text:lang(ata),
+.reader-text:lang(emi),
+.reader-text:lang(wim),
+.reader-text:lang(usa),
+.reader-text:lang(wos),
+.reader-text:lang(lbk),
+.reader-text:lang(mbs),
+.reader-text:lang(qvs),
 .reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }
