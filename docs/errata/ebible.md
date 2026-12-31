@@ -1114,6 +1114,119 @@ come up: chzNTps's title names Psalms ("Salmos") but eBible.org lists it as the 
 page names Bible League International in its New Testament line and Wycliffe above it; chqNT and cnlNT write tone with
 superscript numbers ("Juu³").
 
+## Shown as published, wave 8 (15 texts shown, 1 held after import)
+
+These texts are under CC BY-NC-ND 4.0, which allows no changes, so nothing below was fixed: every fault is listed and
+left as published (docs/shown-as-published.md). Each is the only text in its language on eBible.org (re-checked in
+eBible.org's translations list on 2026-12-31), and each is the New Testament only. They were taken from wave 7's "clean
+at the screen, not yet taken" list, Chácobo first, then from the top, skipping the one that failed (Kashinawa, held
+below) and taking the next, Ajyíninka Apurucayali, in its place. Found by the full compare after import (every book of
+all 15 identical to the publisher's USFM, whitespace ignored), a spot check of 200 verses each (200/200 in every one; and
+every cell the map moves, joins or labels, 1,266 in all, holding exactly the USFM verses sent to it), the leftover scan,
+a scan of every verse for combining marks (for the reader's letter spacing), a look at the longest verses against the
+KJV (fuller renderings of their own verse; the longest stretch any of them shares with a nearby verse is a phrase or a
+refrain, so no pasted text found), the repeated-verse check (no runs of repeats in any of them; every single repeat was
+read: parallels, quotations, refrains and retellings, and allowed) and a comparison with the KJV verse grid (every KJV
+verse has a cell in all 15). None of the 15 has a verse divided into a and b, a `\vp` or `\va` number, or words standing
+under a heading after the last verse of Mark 16. Source files downloaded 2026-12-31; each copyright page read on
+eBible.org and again in the copr.htm inside the USFM download (the same text). 2 Corinthians 13:11-14, 3 John 13-15 and
+Revelation 12:17-13:1 were read by their words in all 15 before the maps were written; no fluent reader was available,
+so they were read by their names, loanwords and the shape of each verse against the KJV's. "Left out" means Verses Across
+leaves it out (footnotes, cross-references, headings); no words are. No fluent reader has checked any of these.
+
+1. **clu (Caluyanun): 2 Corinthians 13.** It ends at 13: its 13:12 holds the showing of love to one another and the
+   greeting of all the believers (the KJV's 13:12-13), and its 13:13 the grace; shown as 13:12-13 and under 13:14, with
+   their own numbers.
+2. **caoNT, cofNT, cotNT (Chácobo, Colorado, Caquinte): Revelation 12:17-18.** Each gives Revelation 12:17-18 as one
+   verse, shown under 12:17 with "17–18" beside it. Each holds the war on the rest of her offspring and ends with those
+   who keep God's word and hold to Jesus (both named), the words of the KJV's 12:17; each one's 13:1 opens with the
+   writer standing at the sea (cotNT's "nocatiaca impanequiqui", as in the two Ashéninka texts under 3), then the beast.
+3. **cpbNT, cpcNT (Ucayali-Yurúa Ashéninka, Ajyíninka Apurucayali): 3 John 14-15 and Revelation 12:17-18.** Each numbers
+   the last verse of 3 John 14-15 (the visit, the peace and the greetings), shown under 14 with "14–15" beside it, and
+   gives Revelation 12:17-18 as one verse, shown under 12:17 ("17–18"); each one's 13:1 opens with the writer standing at
+   the sea's edge ("nokatziyapaaka inkaarecheraaki", "inkaarithapiyaaki"). These are the only verses either gives together. The two are close kin, as their languages are, but each is
+   its own text, with its own spelling throughout.
+4. **chfNT (Tabasco Chontal): Revelation 12:17.** Revelation 12 ends at verse 17, which ends with the dragon going to
+   stand on the shore of the sea (the opening of the KJV's 13:1, 12:18 in other numberings), as the source numbers it;
+   its 13:1 opens with the beast coming out of the sea.
+5. **chqNT, chzNTps (Quiotepec Chinantec, Ozumacín Chinantec): Revelation 12.** Revelation 12 ends at verse 17, as in the
+   KJV; each one's 13:1 opens at the shore of the sea. chqNT writes tone with superscript numbers ("Juu³"), the
+   translation's own.
+6. **chzNTps (Ozumacín Chinantec).** The title on its copyright page ("Hmooh hmëë he- ga-jmee Jesucristo; Salmos") and
+   the page itself ("New Testament and Psalms") name the Psalms too, but eBible.org's download holds only the New
+   Testament (its translations list counts no Old Testament books), which is what is shown, as for Kagayanen in wave 6.
+   Luke 11:44 and Matthew 23:27 each end with a cross-reference in Spanish, "(Véase: Nu. 19:16)", typed into the verse,
+   in the USFM too; shown as published.
+7. **cnlNT (Lalana Chinantec).** Its copyright page names Wycliffe Bible Translators, Inc. at the top ("copyright © 2012
+   Wycliffe Bible Translators, Inc.", "Translation by: Wycliffe Bible Translators, Inc.") and Bible League International
+   in its copyright lines ("© 2012, Bible League International"); the credit gives both, as the page does. It writes tone
+   with superscript numbers ("Júu²"), the translation's own.
+8. **cbcNT, cbv, ccoNT, cjoNT (Carapana, Cacua, Comaltepec Chinantec, Ashéninka Pajonal): closing lines in the last
+   verse.** cbcNT ends every book but Revelation with "Tocãrõã ñiña." (the Gospels) or "Tocãrõã
+   niña atie queti yʉ cawoaturije." and the like; cbv each book with "Páant bóojeh tigaá wã naáwát." or the like, with the
+   writer's name ("Pablo", "Juan") after most books from Acts on; ccoNT every book but Hebrews with a line naming the
+   book and its writer ("Jo̱ lanab jí̱i̱ꞌ˜ féꞌˋ jiˋ quiáꞌˉ Judas."), in some with an "Amen" line ("Jo̱ lajo̱b nilíˋ.") set
+   apart beside it; and cjoNT 13 of its 27 books with "Ari okaatzi." (without the full stop in 2 Corinthians 13:14 and
+   Titus 3:15; 1 and 2 Thessalonians open their line "Ari okaatzi iroka ...") and all but Hebrews with "Naaka
+   jankinatzirori:" or the like and the writer's name ("Paaworo", "Jowa"). The source sets them after the last verse, and
+   both its plain-text file and its USFM give them with that verse, so they are shown there, as published, and each
+   text's note says so. Several set a last verse's grace, greeting or "Amen" in a paragraph of its own (chdNT, chfNT, chqNT, chzNTps, clu, cnlNT, cofNT, cotNT, cbcNT's 1 Timothy and 1 Peter, cbv's 1 Timothy): those are
+   the verse's own words.
+9. **cbcNT (Carapana).** Sixteen verses hold the translation's own explanatory notes in parentheses, half of them opening "(Mai,
+   ..." (John 1:42 "(Mai, Cefas pʉame, “Pedro” ĩgaro ĩña.)"); the one in 2 Corinthians 12:3 points to "versículos 2-4"
+   (Spanish for verses 2-4). They are the translation's, not leftovers.
+10. **clu (Caluyanun): brackets.** It sets in square brackets Mark 16:9-20 ("[" opens 16:9, "]" closes 16:20) and John
+    7:53-8:11 ("[" opens 7:53, "]" closes 8:11), and also Matthew 6:13's doxology, 17:21, 18:11, a clause of 19:9, 21:44,
+    23:14, Mark 11:26, 15:28, Luke 8:43's clause on the physicians, 17:36, 22:43-44, 23:17, Jesus' prayer in 23:34, 24:40,
+    the end of John 5:3 and 5:4, Acts 8:37, 15:34, 24:6-8 (from the end of 24:6 to the start of 24:8), 28:29, Romans
+    16:24 and a clause of Colossians 3:6, all kept as published. Where the brackets begin with a verse, the "[" often
+    stands at the end of the verse before, where its USFM has it (Matthew 17:20, Luke 23:16 and the like). Its USFM has no footnotes,
+    so nothing explains them: a reader sees the brackets without their reason. Its reader note says the brackets are
+    the source's own and that it gives no note on them. Acts 10:12 has a saltillo letter "Ꞌ"
+    between two words ("sapatꞋang"), in the USFM too; shown as published.
+11. **cotNT (Caquinte): brackets.** John 5:3-4 (from the end of 5:3) and Luke 9:55-56 (Jesus' rebuke) stand in square
+    brackets, kept as published; its footnote at Luke 9:56 explains them, and footnotes are left out. Its other brackets
+    set off words inside a verse, also kept: some that most modern translations leave out (Matthew 19:16's "good", the
+    end of Mark 6:11, John 8:10's "and saw none but the woman", Acts 18:21, 20:15, 1 Corinthians 6:20's "and in your
+    spirit"), and some that name a speaker or a place (Acts 10:21, 13:35, 18:17, Hebrews 3:9, Revelation 16:15, 22:6). It
+    has no brackets around Mark 16:9-20 or John 7:53-8:11, and neither have the other thirteen.
+12. **chdNT (Highland Oaxaca Chontal).** Matthew 22:43 already asks, in its own words, the question of 22:45 ("if David
+    calls him Lord ..."), and 22:45 asks it again: the translation's way of putting the passage (the repeated-verse check
+    found them alike; they are worded differently). It gives Mark 9:44-46 and 9:47-48 as verses together. After Luke
+    24:53 it sets "Amén. Toƚta'a li'ipa." in a paragraph of its own: the verse's own "Amen", as the KJV's Luke ends,
+    not a closing line ("Amén." stands with "Toƚta'a ti'iƚa'." 18 times elsewhere, at the ends of books among them, and
+    "Toƚta'a li'ipa" comes 13 more times inside the narrative); shown with that verse, as the source gives it.
+13. **caoNT, cbv, cjoNT, cofNT, cotNT, cpbNT, cpcNT: numbers and notes of their own.** Numbers in figures ("144 mil" in
+    cbv, "23.000" in cjoNT, "23,000" in cotNT, cpbNT, cpcNT and clu, "666" in chdNT) and explanations in parentheses (in
+    cofNT about half open "(Aman ...", giving a word's meaning) are the translations' own. caoNT ends many verses with "Iquë."
+    and cofNT with "Tsanqueri joe.", their own words.
+14. **Every one: 2 Corinthians 13, 3 John and Revelation 12-13, read in all 15.** 2 Corinthians 13:12-14 give the
+    greeting of one another (or the kiss), the greeting of the saints and the grace apart, as the KJV does, in caoNT,
+    cbcNT, cbv, ccoNT, chdNT, chfNT, chqNT, chzNTps, cjoNT, cnlNT, cofNT, cotNT, cpbNT and cpcNT (clu is under 1 above).
+    3 John 15, the peace and the greetings, is shown with 14, as in English numbering, in all but cpbNT and cpcNT (3
+    above). Revelation 12:18, the dragon standing on the shore, is shown with 13:1, as the KJV counts it, in cbcNT, cbv,
+    ccoNT, chdNT, cjoNT, clu and cnlNT; caoNT, cofNT, cotNT, cpbNT and cpcNT join 12:17-18 (2 and 3 above); chfNT holds
+    it in 12:17 (4 above); chqNT and chzNTps have no 12:18 (5 above). Verses the source gives together are shown together,
+    with the source's own numbers beside them.
+
+**Held after import:**
+
+- **cbsNT (Kashinawa, CC BY-NC-ND 4.0).** Every book matched the USFM and every other check passed, but Philippians 1:19
+  gives, inside its own words, nearly all of 1:20 ("... tsuki en dakeamaki, jatun ea mekeawen taeadan. Jaskaken
+  tsuabunda bedubi jawa jakidi dakeama natian en jiweawen inun en mawaxunxanaiwen Cristo kushipajaida ewen dasibibu en
+  jatu uinmayukatsis ikaii."), and 1:20 then gives the same long sentence again (the repeated-verse check: 0.92), in the
+  USFM too. It may be a reworking of the two verses left half done, or the translation's own way; shown as it is, the
+  reader would meet one long sentence twice in a row as Scripture, and it can't be mended under this licence. Held until
+  a fluent reader or the publisher can say. Worth telling the publisher.
+
+**Read, not yet taken:** cpuNT (Pichis Ashéninka) and crnNT (El Nayar Cora) were imported and passed the automatic checks
+(full compare, 200/200 spot checks, moved cells, no runs of repeats), but were not read through as these 15 were; left
+for a later wave to keep this one at fifteen. To look at when they come up: cpuNT's copyright page cuts one of its
+copyright lines short ("All rights rese") and names the translator without "Inc."; crnNT ends 2 Corinthians 13:14 with
+"Antipuáꞌarecaꞌa." and 3 John 15 with "Ayee puꞌu xaa, nuꞌuri raꞌantipuáꞌajte.", and sets "Ayee puꞌu xaa.
+Antipuáꞌarecaꞌa." apart after James 5:20 (possible closing lines). With these two, wave 6's "clean at the screen" list
+is used up; the next wave needs a new screen of eBible.org candidates, done the way wave 6's was.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

@@ -1284,6 +1284,53 @@
    "mat 12:17~mat 13:14",
    "1jn 2:20~1jn 2:27",
    "mrk 12:30~mrk 12:33"
+  ],
+  "cao-wbt": [
+   "rev 20:3~rev 20:7",
+   "mat 12:33~mat 7:17"
+  ],
+  "cbc-wbt": [
+   "rev 6:1~rev 6:3",
+   "mat 16:8~mat 16:11",
+   "mat 12:33~mat 7:18",
+   "act 2:27~act 2:31"
+  ],
+  "cbv-wbt": [
+   "luk 10:13~luk 10:14",
+   "luk 2:41~luk 22:7",
+   "mat 13:42~mat 13:49"
+  ],
+  "chd-wbt": [
+   "mat 22:43~mat 22:45",
+   "act 10:4~act 10:31",
+   "mrk 9:43~mrk 9:44",
+   "rev 6:1~rev 6:3",
+   "luk 22:34~luk 22:61",
+   "luk 20:30~luk 20:31"
+  ],
+  "chf-wbt": [
+   "2ti 1:3~phm 1:4",
+   "col 1:19~col 2:9",
+   "mat 20:27~mat 23:11"
+  ],
+  "chz-wbt": [
+   "heb 10:5~heb 10:6",
+   "act 13:25~jhn 1:27"
+  ],
+  "cjo-wbt": [
+   "mat 16:6~mat 16:7",
+   "1co 15:53~php 3:21"
+  ],
+  "clu-wbt": [
+   "mat 6:25~mat 6:31",
+   "jhn 3:4~jhn 3:9"
+  ],
+  "cnl-wbt": [
+   "act 10:4~act 10:31",
+   "act 5:12~jhn 10:23"
+  ],
+  "cot-wbt": [
+   "act 5:12~jhn 10:23"
   ]
  },
  "known": {

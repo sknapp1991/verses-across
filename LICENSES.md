@@ -348,6 +348,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | I Falami Kasafnè (New Testament) | Koronadal Blaan | 1995 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bpr](https://ebible.org/Scriptures/details.php?id=bpr) |
 | Dios oca gotirituti | Barasana-Eduria | 2010 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bsnNT](https://ebible.org/Scriptures/details.php?id=bsnNT) |
 | Di Nyoo Testiment eena Bileez Kriol | Belize Kriol | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bzj](https://ebible.org/Scriptures/details.php?id=bzj) |
+| Dios Chani | Chácobo | 2010 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [caoNT](https://ebible.org/Scriptures/details.php?id=caoNT) |
+| Dios Cʉ̃ Cauetibʉjʉ Cũrĩcã Tuti | Carapana | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cbcNT](https://ebible.org/Scriptures/details.php?id=cbcNT) |
+| Dios ã jáap naáwát tólih | Cacua | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cbv](https://ebible.org/Scriptures/details.php?id=cbv) |
+| Júu ʼmɨ́ɨ e cacuo fidiée | Comaltepec Chinantec | 2002 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ccoNT](https://ebible.org/Scriptures/details.php?id=ccoNT) |
+| Lataiquiʼ loyaʼapa iƚe al cʼa lixpicʼepa L̵anDios | Highland Oaxaca Chontal | 1991 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [chdNT](https://ebible.org/Scriptures/details.php?id=chdNT) |
+| U Chʼuʼul Tʼan Dios | Tabasco Chontal | 1977 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [chfNT](https://ebible.org/Scriptures/details.php?id=chfNT) |
+| Juu³ tyʉ² ʼe gafaaʼ²¹ Dios tyaʼ tsá² | Quiotepec Chinantec | 1983 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [chqNT](https://ebible.org/Scriptures/details.php?id=chqNT) |
+| Hmooh hmëë he- ga-jmee Jesucristo; Salmos | Ozumacín Chinantec | 2003 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [chzNTps](https://ebible.org/Scriptures/details.php?id=chzNTps) |
+| Iwaperite tajorentsi ikenkithatakoetziri awinkatharite Jesokirishito: owakirari inimotakiri tajorentsi | Ashéninka Pajonal | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cjoNT](https://ebible.org/Scriptures/details.php?id=cjoNT) |
+| Anang ambal ang Dios: Magandang balita Biblia | Caluyanun | 1990 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [clu](https://ebible.org/Scriptures/details.php?id=clu) |
+| Júu² 'mɨɨn³² 'e³ ca²³ŋɨń² Dios | Lalana Chinantec | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cnlNT](https://ebible.org/Scriptures/details.php?id=cnlNT) |
+| Diosichi Pila | Colorado | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cofNT](https://ebible.org/Scriptures/details.php?id=cofNT) |
+| Iroaquerari Itioncacaantaqueca Aapani Irioshi: Tsavetacoquerica Amajirote Jesoquirishito | Caquinte | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cotNT](https://ebible.org/Scriptures/details.php?id=cotNT) |
+| Kameethari Ñaantsi: ikenkitha-takoitziri awinkatharite Jesucristo; Owakerari aapatziya-wakagaantsi | Ucayali-Yurúa Ashéninka | 2000 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cpbNT](https://ebible.org/Scriptures/details.php?id=cpbNT) |
+| KAMIITHARI ÑAANTSI | Ajyíninka Apurucayali | 2000 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cpcNT](https://ebible.org/Scriptures/details.php?id=cpcNT) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -687,6 +702,17 @@ earlier texts whose pages name none. None calls itself a draft and no page adds 
 beyond the licence. Everything said above for the pilot holds for these. Held back (docs/errata/ebible.md says why):
 Muinane (Acts 10:28 holds a copy of most of 10:25, pasted inside one of its words) and Balangao (its 3 John is a second
 copy of its 2 John).
+
+**Shown as published, wave 8 (CC BY-NC-ND 4.0).** The fifteen rows from Dios Chani down were added on 2026-12-31 under
+the same rule, each the only text in its language on eBible.org, and each the New Testament only. Each licence was read
+on the version's eBible.org copyright page and again on the copr.htm inside its USFM download (the same text): all
+fifteen are Creative Commons Attribution-Noncommercial-No Derivatives 4.0, and each page also carries the older 3.0
+statement that allows porting "to different file formats". Each page credits the translation to Wycliffe Bible
+Translators, Inc.; Lalana Chinantec's page names Wycliffe at its top and Bible League International in its copyright
+lines, and its credit gives both, as the page does. Ozumacín Chinantec's title names the Psalms too, but its download
+holds only the New Testament. None calls itself a draft and no page adds terms beyond the licence. Everything said above
+for the pilot holds for these. Held back (docs/errata/ebible.md says why): Kashinawa (its Philippians 1:19 gives nearly
+all of 1:20's words, and 1:20 gives them again).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

@@ -261,3 +261,18 @@ cell the map moves, joins or labels holds exactly the USFM verses sent to it. Mu
 10:28 holds a copy of most of 10:25 pasted inside one of its words), and so was Balangao (its 3 John is a second copy of
 its 2 John). docs/errata/ebible.md ("Shown as published, wave 7") lists each, with what was found. No fluent reader has
 checked any of them.
+
+## Wave 8 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org, each the New Testament only and each under CC BY-NC-ND
+4.0: Chácobo, Carapana, Cacua, Comaltepec Chinantec, Highland Oaxaca Chontal, Tabasco Chontal, Quiotepec Chinantec,
+Ozumacín Chinantec, Ashéninka Pajonal, Caluyanun, Lalana Chinantec, Colorado, Caquinte, Ucayali-Yurúa Ashéninka and
+Ajyíninka Apurucayali, taken from wave 7's list of texts clean at wave 6's screen (Chácobo first). 2 Corinthians
+13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their words in every one before the maps were written
+(Caluyanun gives the greeting of one another and the greeting of the saints in 2 Corinthians 13:12, shown as 13:12-13,
+and the grace under 13:14). Four carry closing lines after a book's last verse (Carapana, Cacua, Comaltepec Chinantec
+and Ashéninka Pajonal), shown with that verse as the source gives them and said so in their notes; Caluyanun keeps square brackets around Mark 16:9-20 and John 7:53-8:11, with no note to explain
+them. Every book of each is identical to the publisher's USFM (whitespace ignored); 200 random verses each match, and
+every cell the map moves, joins or labels holds exactly the USFM verses sent to it. Kashinawa was imported and held (its
+Philippians 1:19 gives nearly all of 1:20's words, and 1:20 gives them again). docs/errata/ebible.md ("Shown as
+published, wave 8") lists each, with what was found. No fluent reader has checked any of them.
