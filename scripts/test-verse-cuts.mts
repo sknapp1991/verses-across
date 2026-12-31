@@ -135,6 +135,8 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
   "aze-ibt": [["sng", 1, 4, "Sənə heyran olanlar haqlıdır."]],
   "cac-sbg": [["sng", 1, 4, "te xajan ach yuj eb' ix ix tic, xchi eb'."]],
   "gub-wbt": [["sng", 1, 4, "Neamutar katu teko a'e wà, o tuwihawete."]],
+  // Wave 2 (shown as published): the same.
+  "rug-wbt": [["sng", 1, 4, "rina barikaleqe si agoi!"]],
   // Wave 8.
   "puu-seed": [["luk", 8, 10, "ne batsiwulu, baghotsiyise.”»"], ["jas", 2, 26, "anane yitu ayighane bisalu yifwile wandi."]],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
@@ -247,6 +249,7 @@ const LEAKS: Record<string, RegExp> = {
   // Vietnamese (Biblica): the Song of Songs' speaker labels, as the VPL types them into the verses.
   "vie-biblica": /Thiếu Nữ|Chàng Trai/,
   "som-sim": /Hadlayaa|Hadlaysaa/,
+  "rug-wbt": /Sa Vineki|Sa Koreo|Sari Barikaleqe pa Zerusalema/,
 };
 // A gloss or an equation typed into a verse ("Hallelujah = …"): none of the versions added with these has a "=".
 for (const id of "nld-sv ces-kr dan-1907 fin-elava nob-levende pol-slowo hun-nyitott tur-temel mya-judson mal-irv guj-irv kan-irv ory-irv npi-samakalin vid-pbt ahr-twftw dhn-twftw hoy-twftw lbm-twftw asg-ldti mbu-seed eka-list wlo-wbt bsp-pbt sav-wbt yer-list yom-biblica ada-biblica ena-pbt lga-ibm msc-pbt lth-wbt mfo-seed aab-twftw bdv-twftw dif-reuther dne-twftw hlb-twftw juy-twftw kff-twftw lyn-twftw mgv-twftw mpa-twftw mwe-pbt nlx-twftw nww-twftw poy-pbt sby-twftw utr-itdal xnj-twftw yao-twftw ztp-wbt dso-twftw tvn-twftw unx-twftw yns-seed bhi-twftw ikz-wbt lag-wbt tyx-wbt ydd-afii bhu-twftw hwo-seed slk-biblica bfz-tlf asj-wbt cug-wbt ncr-wbt bkw-wbt bwo-twftw ghn-seed iyx-wbt zin-wbt dnv-twftw ldb-wbt rki-twftw bhd-tlf zak-wbt vaa-twftw sbs-d43 mni-twftw dao-twftw tgj-twftw bgc-tlf alw-twftw tvt-twftw sch-twftw bgg-twftw bht-tlf csy-sbt taw-pbt lug-biblica nya-biblica ckb-biblica hne-biblica ibo-biblica luo-biblica nde-biblica sna-biblica epo-londona haw-1868 ton-west kik-biblica hil-biblica gaz-biblica ewe-biblica hat-smith gax-twftw msy-pbt mdy-twftw isl-biblica ekk-biblica quc-pbt nag-bcs rhg-twftw yaf-seed nkn-twftw row-ubb kxv-twftw mgh-twftw kdc-pbt rmy-pioneers rmn-twftw zaj-pbt kfc-twftw lin-biblica mkw-wbt dwr-twftw gmv-twftw mfx-twftw oyd-twftw jnj-twftw plj-seed mfm-seed gyz-seed gqa-seed mgj-seed sur-seed rei-twftw glw-list bou-twftw idc-seed ulk-1902 stw-wbt nce-wbt six-pbt ymp-seed jum-pbt puu-seed xsn-list rup-twftw hav-seed bvw-seed wro-1943 wja-seed gdf-seed bwc-twftw mzq-seed aqk-list khj-list pdo-seed njd-twftw abc-wbt bla-1890 bea-1886 bpx-twftw cfm-twftw pll-twftw anh-pbt kqa-pbt buj-twftw pub-twftw omb-pbt dji-wbt mey-pbt yij-wbt tsw-ldti kdl-ldti bswl-twftw krh-itdal hrv-biblica gof-twftw ceb-biblica cek-2019 ron-1924 vie-biblica".split(" "))

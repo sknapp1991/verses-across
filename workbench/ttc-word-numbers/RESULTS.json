@@ -1,0 +1,42 @@
+{
+ "text": "Tao Te Ching, all 81 chapters, our Chinese text (catalog ttc-zh)",
+ "date": "2026-12-31",
+ "textSha256": "741e825a624b26c09b272c28cd6e672aea05a00c26cdf7877332d31f4de09f73",
+ "passed": true,
+ "coverage": {
+  "characters": 5318,
+  "numbered": 5304,
+  "skipped": 14,
+  "skippedShare": 0.0026,
+  "sharedIds": 0,
+  "pass": true
+ },
+ "kangxiScan": {
+  "items": 30,
+  "ok": 30,
+  "wrong": 0,
+  "plantsCaught": 6,
+  "plants": 6,
+  "positionSameAsUnihan": "5 of 8 reported",
+  "pass": true,
+  "recheck": {
+   "items": 13,
+   "ok": 13,
+   "controlsCaught": "3 of 3",
+   "wrongOf30AfterRecheck": 0,
+   "pass": true
+  }
+ },
+ "fitCheck": {
+  "items": 60,
+  "yes": 47,
+  "partly": 12,
+  "no": 1,
+  "readingNo": 0,
+  "readingUnsure": 0,
+  "plantsCaught": 8,
+  "plants": 8,
+  "pass": true
+ },
+ "readyToShip": true
+}

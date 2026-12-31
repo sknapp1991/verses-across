@@ -1,0 +1,10 @@
+{
+ "compared": "our text (Han characters, the ch. 37 heading left out) against Wang Bi's text on Wikisource (commentary left out)",
+ "wangbiFile": "data/raw/ttc/wangbi-wikisource.txt",
+ "wangbiSha256": "ca8e149577bd5c81cb95d2a145696754eb5cb90ecc428786e6a9b59318a89a3b",
+ "chaptersFound": 81,
+ "ourCharacters": 5304,
+ "ourCharactersMatched": 5254,
+ "differences": 38,
+ "headingRows": 1
+}

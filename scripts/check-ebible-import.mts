@@ -228,6 +228,14 @@ for (const book of usfm.keys())
   if (!imported.has(book)) {
     if (!collectionOf.has(book)) say(`note ${book}: in the USFM, not a book of this work in the catalog`);
     else if (partCollection && collectionOf.get(book) !== partCollection) say(`note ${book}: in the USFM; this version takes only "${partCollection}"`);
+    // A whole book the catalog leaves out on purpose (import.skipChapters from chapter 1, with no end or past its last
+    // chapter; e.g. a book the copyright page doesn't name), with the reason the reader is shown.
+    else if (
+      (version.import.skipChapters ?? []).some(
+        (r: { book: string; from: number; to?: number }) => r.book === book && r.from === 1 && (r.to ?? 999) >= Math.max(...(usfm.get(book) ?? []).map((s) => s.ch)),
+      )
+    )
+      say(`note ${book}: in the USFM; left out by import.skipChapters`);
     else {
       say(`FAIL ${book}: in the USFM but not imported`);
       fails++;

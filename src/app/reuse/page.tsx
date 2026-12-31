@@ -193,6 +193,19 @@ export default function ReusePage() {
           <a href={folder("workbench/gita-word-numbers")} {...ext}>
             workbench/gita-word-numbers
           </a>
+          . The Tao Te Ching&rsquo;s Chinese (a beta: data/strongs/ttc-zh and data/lexicon/kangxi-ttc.json) numbers each character by
+          its page in the standard Zhonghua edition of the Kangxi Dictionary (as Unihan gives it), with readings and meanings from Unicode&rsquo;s{" "}
+          <a href="https://www.unicode.org/charts/unihan.html" {...ext}>
+            Unihan
+          </a>{" "}
+          (© Unicode, Inc.,{" "}
+          <a href="https://www.unicode.org/license.txt" {...ext}>
+            Unicode License V3
+          </a>
+          : keep that notice with copies). How they were placed and checked:{" "}
+          <a href={folder("workbench/ttc-word-numbers")} {...ext}>
+            workbench/ttc-word-numbers
+          </a>
           .
         </p>
         <p>

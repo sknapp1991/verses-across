@@ -597,6 +597,87 @@ fluent reader has checked any of these.
   Dios niran:") and types the acrostic letter names (Álef, Bet…) into Psalms 25, 34, 111, 112 and 119 and the speaker
   labels into the Song of Songs; it needs those books read from the USFM, with the lines before verse 1 kept.
 
+## Shown as published, wave 2 (15 texts shown, 1 held after import, more held at the screen)
+
+These texts are under CC BY-NC-ND 4.0 or CC BY-ND 4.0, which allow no changes, so nothing below was fixed: every fault is
+listed and left as published (docs/shown-as-published.md). Each is the only text in its language on eBible.org. Found by
+the full compare with the publisher's USFM (every book of all 15 identical, whitespace ignored), a spot check of 200
+verses each (200/200 in every one), the leftover scan, the repeated-verse check (no runs of repeats in any of them;
+every single repeat was read: quotations, parallels, refrains and a short verse inside a longer one, and allowed), a
+look at the longest verses against the KJV, and a comparison with the KJV verse grid. No "//" (USFM's optional line break, which the importer and the checker drop) stands in the verses of any of
+them (only in front matter, headings and web addresses). Source files downloaded
+2026-12-30; each copyright page read on eBible.org and again in the copr.htm inside the USFM download (the same text).
+"Left out" means Verses Across leaves it out (footnotes, cross-references, headings); no words are. No fluent reader
+has checked any of these.
+
+1. **rug (Roviana).** The plain-text file types the speaker labels of the Song of Songs into the verses (1:4, 2:10, 5:1,
+   6:13, 7:9, 8:5); that book is read from the publisher's USFM, which marks them apart (left out, as headings are).
+   No other source problems found.
+2. **lex (Luang).** The copyright page names "The New Testament, Genesis, Ruth, Esther, and Job", but the download has
+   Jonah and no Job. Jonah is left out until that is clear (the reader shows a note in its place). Probably a slip on the
+   page; worth asking the publisher.
+3. **shpNTpo (Shipibo-Conibo).** A "*" stands before 847 words (MAT 1:16 "*Cristo", 1CO 12:28 "*profetaboribi"), in the
+   USFM too: the publisher's mark for words explained in a glossary, which is not in eBible.org's download. Left as
+   published.
+4. **tgo (Sudest).** Some words in Amos are given as two alternatives with a slash (AMO 2:4 "kwanɨkwan/vatavatadɨ",
+   2:6, 2:9, 3:4; 32 in all). Left as published. Zephaniah and Malachi are partial (89 empty verse slots in the
+   plain-text file).
+5. **udu (Uduk).** A "/" stands inside or at the end of many words, about 41,000 times (GEN 3:1 "tasha/", "dhalku/";
+   "A/Arumgimis"), in the USFM too. It may be the letter for the glottal stop in the spelling the translation uses
+   (not confirmed). Left as published and shown as the source has it. Exodus has chapters 1-20 only.
+6. **tdt (Tetun Dili).** The USFM divides six verses in two (JHN 18:38a/b, 19:16a/b, ACT 8:1a/b, 9:19a/b, 1CO 3:9a/b,
+   1TI 6:2a/b), each shown whole under its English number with both halves' numbers beside it ("38a, 38b"); MRK 6:5-6a
+   and 6:6b are shown as 6:5 and 6:6, each with its own number. The copyright page names only "The New Testament in the Tetun Dili language of East Timor"; the download also has
+   Genesis, Joshua, Ruth, Psalms, Proverbs, Joel and Jonah, which are left out until that is clear.
+7. **cbuNT, empNTpo, bps (Candoshi-Shapra, Northern Emberá, Sarangani Blaan).** The copyright page names only the New
+   Testament; the download also has Old Testament books (25, 17 and 6), left out until that is clear. cbuNT: its
+   Deuteronomy 10 prints verses 10-11 before 6-9 (not shown here, as the Old Testament isn't).
+8. **kyc, kew, lex (Kyaka Enga, West Kewa, Luang).** 2 Corinthians 13 ends at verse 13, as in many modern Bibles: 13:12
+   holds the KJV's 13:12-13 and 13:13 the KJV's 13:14; shown on the English grid with their own numbers. Not a fault.
+9. **caa (Chortí).** REV 12:17-18 is one verse (shown under 12:17, its number "17–18" beside it). cbuNT: 3JN 1:14-15
+   is one verse (shown under 14, "14–15" beside it).
+10. **kyc (Kyaka Enga).** "The Shorter Bible": 29 of its 38 Old Testament books are given only in selected chapters or
+    verses, by design.
+11. **Every one:** 3 John 15 (where the source has it) is shown with 14 and Revelation 12:18 with 13:1, as in English
+    numbering; verses the source gives together are shown together. The source's own numbers are shown beside them.
+12. **aguBl, kyg, bvr (Aguacateco, Keyagana, Burarra).** Nothing to report beyond the joined verses and numbering
+    above: listed so that their /reuse pages point here like the others'.
+
+**Held after import:**
+
+- **tod (Toma, the whole Bible, CC BY-NC-ND 4.0).** Its Old Testament is numbered as in French and Hebrew Bibles (Psalm
+  titles as verse 1, Exodus 7:26-29, Leviticus 5:20-26, Malachi 3:19-24, and so on: 96 chapters run past the English
+  grid). Every book is identical to the USFM once the Song of Songs is read from it (the plain-text file types its
+  speaker labels in), but it needs a reviewed verse map before it can be lined up. Next wave.
+
+**Held at the screen, not imported** (each the only text in its language, under an acceptable licence):
+
+- **chk (Chuukese, CC BY-ND).** The plain-text file types section references into verses (GEN 2:4 "2.4-25", 2SA 19:8,
+  MRK 6:6, LUK 9:43, ACT 9:19) and drops words the USFM has (PRO 10:1, ZEC 12:1).
+- **kpg (Kapingamarangi, CC BY-ND).** The plain-text file types the speaker label "Elihu" into JOB 32:6 and loses the
+  "[" before JHN 8:1 (and types the Song of Songs' speaker labels in).
+- **mps (Dadibi, CC BY-ND).** The plain-text file types "(Dąi 9:1-34)" into 1CH 9:1 and drops the numbers "(6)" and
+  "(19)" at PRO 23:1 and 24:1.
+- **dop (Lukpa), zul (Zulu), pma (Paama), soq (Kanasi), yml (Iamalele).** The plain-text file drops words the USFM has:
+  dop 2KI 25:1, 2CH 14:1, HOS 7:1; zul 2CH 15:1, ISA 5:1; pma GEN 8:15, EXO 21:12, 32:7, 40:17, 1SA 13:13, 2KI 2:7;
+  soq 1CO 13:1; yml REV 17:5.
+- **bus, bqp (Bokobaru, Busa; SIM).** The plain-text file drops the inscription lines at MAT 27:37, MRK 15:26, LUK 23:38,
+  JHN 19:19, REV 17:5 and 19:16 (bqp also types the Song of Songs' speaker labels in).
+- **cpy (South Ucayali Ashéninka).** Parallel passages are marked inside verses with typed references in braces (MRK 9:1
+  "{Mt 16.28 …}"; 53 places, USFM too).
+- **nuy (Nunggubuyu), bhl (Bimin).** References typed into verses: nuy MAT 2:15 "(Hosea 11:1)", MAT 4:10, 5:21 and more
+  (54 places); bhl in Jonah 2 ("(Sim Fut 120:1)", 7 places).
+- **gvn (Kuku-Yalanji).** Verses printed out of number order, with a summary in brackets (GEN 4: "\v 4 (4.25—5.26) …"
+  after 4:9-16).
+- **acuNT (Achuar-Shiwiar).** Its Old Testament is a summary ("Sumario del Antiguo Testamento").
+- **cwe (Kwere).** The page gives two licences: the New Testament CC BY-SA, the Old Testament CC BY-NC-ND. The New
+  Testament could come in as an open text instead; not done here.
+- **Screened only: the plain-text file differs from the USFM** (words dropped or added; not read verse by verse): wsk,
+  mpx, nlg, wbp, bnp, tuoNT, bbb, ssd, bjr, gvs, mkn, swp, aer, lcm, lid, tcs, wrs, xla.
+- **Clean on the screen, left for the next wave** (every book identical to the USFM in a first pass): bgs, bmu, bzdNTpo,
+  iou, ipi, ksr, tfrNTpo, mna. mna (Mbula) has summary paragraphs between passages in Exodus and 1 Peter, outside the
+  verses (the plain text leaves them out).
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

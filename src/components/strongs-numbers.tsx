@@ -11,7 +11,7 @@
  */
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { getSettings, updateSettings, useSettings } from "@/lib/settings";
-import { aiLinked, aiNote, APPROX, lexicon, loadTags, nextSlice, numsWork, tagFolder, TAGGED, tapPad, type Tag } from "@/lib/strongs";
+import { aiLinked, aiNote, APPROX, lexicon, loadTags, nextSlice, numLang, numsWork, tagFolder, TAGGED, tapPad, type Tag } from "@/lib/strongs";
 import { anyTagged, numKind, numLabel, numsAsked, numsName, numsStep, shortGloss, taggedPhrase, withoutNums, type NumsStep, type Mark } from "@/lib/strongs-marks";
 import { getVersion } from "@/lib/catalog";
 import { getLanguage } from "@/lib/languages";
@@ -349,7 +349,7 @@ export function StrongsHover() {
           <span key={l.n} className="block py-0.5">
             <span className={`font-semibold ${l.n[0] === "H" ? "sn-ink-h" : "sn-ink-g"}`}>{l.n}</span>{" "}
             {l.lemma && (
-              <span className="font-serif text-sm" lang={l.n[0] === "H" ? "he" : l.n.startsWith("VA-SAN") ? "sa" : "el"}>
+              <span className="font-serif text-sm" lang={numLang(l.n)}>
                 {l.lemma}
               </span>
             )}{" "}

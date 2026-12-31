@@ -1,0 +1,15 @@
+{
+ "real": 30,
+ "ok": 30,
+ "wrong": [],
+ "positionSame": 5,
+ "positionReported": 8,
+ "plants": 6,
+ "caught": 6,
+ "missed": [],
+ "bar": {
+  "maxWrong": 1,
+  "minCaught": 5
+ },
+ "pass": true
+}

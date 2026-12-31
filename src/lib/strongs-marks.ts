@@ -2,7 +2,7 @@
  * KJV+ ("Original-word numbers"): the pure parts. Where each tagged word's small Strong's number goes in a verse, how
  * it is written, and the little summaries the word card shows. No DOM, no fetching: scripts/test-strongs-marks.mts.
  */
-import { BETA_VERSIONS, spans, TAGGED, type Tag } from "./strongs";
+import { BETA_VERSIONS, KX, spans, TAGGED, type Tag } from "./strongs";
 import { t as tEn, type Translate } from "@/i18n";
 
 /** A number after a word: `at` = the character offset just after the word, `word` = the word as printed. */
@@ -12,13 +12,19 @@ export type Mark = { at: number; nums: string[]; word: string };
  * Word numbers in the order given, each once ("G1722", "G1722" → one): Strong's ("G3056", "H430"), STEPBible's extended
  * Greek ("G20001") and our own ids for words neither has ("VA-G0012", lib/strongs.ts AI_LINKED).
  */
-export const uniqNums = (nums: string[]) => nums.filter((n, i) => /^(?:[HG]|VA-[A-Z](?:[A-Z]{2})?)\d+$/.test(n) && nums.indexOf(n) === i);
+export const uniqNums = (nums: string[]) => nums.filter((n, i) => (/^(?:[HG]|VA-[A-Z](?:[A-Z]{2})?)\d+$/.test(n) || KX.test(n)) && nums.indexOf(n) === i);
 
 /** The superscript as printed: just the digits ("3056"), several joined with a middle dot ("1722·746"); ours as "va12". */
 export function numLabel(nums: string[]): string {
   return uniqNums(nums)
-    .map((n) => (n.startsWith("VA-") ? `va${Number(n.replace(/^VA-[A-Z]+/, ""))}` : n.slice(1)))
+    .map((n) => (n.startsWith("VA-") ? `va${Number(n.replace(/^VA-[A-Z]+/, ""))}` : KX.test(n) ? kxLabel(n) : n.slice(1)))
     .join("·");
+}
+
+/** A Kangxi place as printed: page without its zeros, the two-digit position, "v" for a virtual one ("1262.06", "669.10v"). */
+export function kxLabel(n: string): string {
+  const m = KX.exec(n);
+  return m ? `${Number(m[1])}.${m[2]}${m[3] === "1" ? "v" : ""}` : n;
 }
 
 /** "H", "G", or "HG" when a word carries both (the tint of the number). */
@@ -34,7 +40,7 @@ export function numsSpoken(nums: string[]): string {
   const u = uniqNums(nums);
   if (!u.length) return "";
   // (our own ids are not Strong's: "word number VA-SAN0005")
-  const name = u.every((n) => n.startsWith("VA-")) ? "Word number" : "Strong’s";
+  const name = u.every((n) => n.startsWith("VA-")) ? "Word number" : u.every((n) => KX.test(n)) ? "Kangxi number" : "Strong’s";
   return `${name} ${u.length === 1 ? u[0] : `${u.slice(0, -1).join(", ")} and ${u[u.length - 1]}`}`;
 }
 
@@ -162,6 +168,15 @@ export function placesOf(tags: Record<string, Tag[]> | null | undefined, num: st
   const out = Object.keys(tags).filter((k) => tags[k].some(([, ...ns]) => ns.includes(num)));
   const n = (k: string) => k.split(":").map(Number);
   return out.sort((a, b) => n(a)[0] - n(b)[0] || n(a)[1] - n(b)[1]);
+}
+/**
+ * The card's list of places, and what they are: chapters ("1", "4") when every chapter of the book's tags is one verse
+ * (the Tao Te Ching: each chapter is shown whole), else verses ("2:9", "2:10").
+ */
+export function placesShown(tags: Record<string, Tag[]> | null | undefined, places: string[]): { list: string[]; unit: "chapter" | "verse" } {
+  const keys = Object.keys(tags ?? {});
+  const chapters = keys.length > 0 && keys.every((k) => k.endsWith(":1"));
+  return chapters ? { list: [...new Set(places.map((p) => p.split(":")[0]))], unit: "chapter" } : { list: places, unit: "verse" };
 }
 
 /** The one name of the switch everywhere ("#" in a header, the Aa panel, Settings); aria-pressed says on or off. */

@@ -1,0 +1,5630 @@
+{
+ "KX0075.010": {
+  "lemma": "一",
+  "translit": "yī, yí, yì",
+  "gloss": "one; a, an; alone",
+  "src": "UNIHAN",
+  "count": 15
+ },
+ "KX0076.040": {
+  "lemma": "丈",
+  "translit": "zhàng",
+  "gloss": "unit of length equal 3.3 meters; gentleman, man, husband",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0076.050": {
+  "lemma": "三",
+  "translit": "sān",
+  "gloss": "three",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0076.070": {
+  "lemma": "上",
+  "translit": "shàng, shang, shǎng",
+  "gloss": "top; superior, highest; go up, send up",
+  "src": "UNIHAN",
+  "count": 18
+ },
+ "KX0076.100": {
+  "lemma": "下",
+  "translit": "xià, xia",
+  "gloss": "under, underneath, below; down; inferior; bring down",
+  "src": "UNIHAN",
+  "count": 81
+ },
+ "KX0076.150": {
+  "lemma": "不",
+  "translit": "bù, bu, bú, fǒu, fōu, fū",
+  "gloss": "no, not; un-; negative prefix",
+  "src": "UNIHAN",
+  "count": 245
+ },
+ "KX0077.070": {
+  "lemma": "且",
+  "translit": "qiě, jū, cú",
+  "gloss": "moreover, also (post-subject); about to, will soon (pre-verb)",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0078.140": {
+  "lemma": "並",
+  "translit": "bìng, bàn, bàng",
+  "gloss": "equal to; side by side; also, what is more; both",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0079.030": {
+  "lemma": "中",
+  "translit": "zhōng, zhòng",
+  "gloss": "central; center, middle; in the midst of; hit (target); attain",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0080.200": {
+  "lemma": "主",
+  "translit": "zhǔ, zhù",
+  "gloss": "master, chief owner; host; lord",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0081.120": {
+  "lemma": "乃",
+  "translit": "nǎi, ǎi",
+  "gloss": "then; really, indeed; as it turned out, after all; namely",
+  "src": "UNIHAN",
+  "count": 12
+ },
+ "KX0081.190": {
+  "lemma": "久",
+  "translit": "jiǔ",
+  "gloss": "long time (ago); time passage, grow late",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0082.040": {
+  "lemma": "之",
+  "translit": "zhī, zhū, zhì",
+  "gloss": "marks preceding phrase as modifier of following phrase; it, him her, them; go to",
+  "src": "UNIHAN",
+  "count": 251
+ },
+ "KX0082.070": {
+  "lemma": "乎",
+  "translit": "hū, hu",
+  "gloss": "interrogative or exclamatory final particle",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0083.090": {
+  "lemma": "乘",
+  "translit": "chéng, shèng",
+  "gloss": "ride, ascend; avail oneself of; numerary adjunct for vehicles",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0083.190": {
+  "lemma": "九",
+  "translit": "jiǔ, jiū",
+  "gloss": "nine",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0084.040": {
+  "lemma": "也",
+  "translit": "yě, yí",
+  "gloss": "also; classical final particle of strong affirmation or identity",
+  "src": "UNIHAN",
+  "count": 15
+ },
+ "KX0084.330": {
+  "lemma": "亂",
+  "translit": "luàn",
+  "gloss": "confusion, state of chaos; create chaos, revolt",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0085.240": {
+  "lemma": "事",
+  "translit": "shì, shi, zì",
+  "gloss": "affair, matter, business; to serve; accident, incident",
+  "src": "UNIHAN",
+  "count": 21
+ },
+ "KX0086.010": {
+  "lemma": "二",
+  "translit": "èr",
+  "gloss": "two; twice",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0086.080": {
+  "lemma": "云",
+  "translit": "yún",
+  "gloss": "say, speak; clouds",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0086.110": {
+  "lemma": "五",
+  "translit": "wǔ",
+  "gloss": "five; surname",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0088.030": {
+  "lemma": "亡",
+  "translit": "wáng, wú",
+  "gloss": "death, destroyed; lose, perish",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0088.060": {
+  "lemma": "交",
+  "translit": "jiāo",
+  "gloss": "mix; intersect; exchange, communicate; deliver",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0088.090": {
+  "lemma": "亦",
+  "translit": "yì",
+  "gloss": "also, too; likewise",
+  "src": "UNIHAN",
+  "count": 13
+ },
+ "KX0088.170": {
+  "lemma": "享",
+  "translit": "xiǎng",
+  "gloss": "enjoy",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0089.030": {
+  "lemma": "亭",
+  "translit": "tíng",
+  "gloss": "pavilion; erect",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0091.010": {
+  "lemma": "人",
+  "translit": "rén, ren",
+  "gloss": "man; people; mankind; someone else",
+  "src": "UNIHAN",
+  "count": 87
+ },
+ "KX0091.060": {
+  "lemma": "什",
+  "translit": "shén, shen, shí",
+  "gloss": "file of ten soldiers; mixed, miscellaneous",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0091.070": {
+  "lemma": "仁",
+  "translit": "rén",
+  "gloss": "humaneness, benevolence, kindness",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0091.180": {
+  "lemma": "今",
+  "translit": "jīn",
+  "gloss": "now, today, modern era",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0091.190": {
+  "lemma": "介",
+  "translit": "jiè, gè",
+  "gloss": "forerunner, herald, harbinger; to lie between; sea shell; to wear armor",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0093.110": {
+  "lemma": "代",
+  "translit": "dài",
+  "gloss": "replace, replacement (of person or generation); era, generation",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0093.120": {
+  "lemma": "令",
+  "translit": "lìng, líng, lǐng, lián",
+  "gloss": "command, order; 'commandant', magistrate; allow, cause",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0094.010": {
+  "lemma": "以",
+  "translit": "yǐ, sì",
+  "gloss": "by means of; thereby, therefore; consider as; in order to",
+  "src": "UNIHAN",
+  "count": 165
+ },
+ "KX0095.040": {
+  "lemma": "企",
+  "translit": "qǐ",
+  "gloss": "plan a project; stand on tiptoe",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0095.210": {
+  "lemma": "伎",
+  "translit": "jì, zhì, qí, qì",
+  "gloss": "talent, skill, ability",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0095.230": {
+  "lemma": "伏",
+  "translit": "fú, fù",
+  "gloss": "crouch, crawl, lie hidden, conceal",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0096.010": {
+  "lemma": "伐",
+  "translit": "fá",
+  "gloss": "cut down, subjugate, attack",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0096.160": {
+  "lemma": "伯",
+  "translit": "bó, bo, bǎi, mò, bà",
+  "gloss": "older brother; father's elder brother; senior male 'sire'; feudal rank 'count'",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0097.100": {
+  "lemma": "似",
+  "translit": "sì, shì",
+  "gloss": "resemble, similar to; as if, seem",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0098.100": {
+  "lemma": "佐",
+  "translit": "zuǒ",
+  "gloss": "assist, aid, second; subordinate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0098.150": {
+  "lemma": "何",
+  "translit": "hé, hè",
+  "gloss": "what, why, where, which, how",
+  "src": "UNIHAN",
+  "count": 14
+ },
+ "KX0099.070": {
+  "lemma": "作",
+  "translit": "zuò, zuō, zuó",
+  "gloss": "make; work; compose, write; act, perform",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0100.180": {
+  "lemma": "佳",
+  "translit": "jiā",
+  "gloss": "good, auspicious; beautiful; delightful",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0101.050": {
+  "lemma": "使",
+  "translit": "shǐ",
+  "gloss": "cause, send on a mission, order; envoy, messenger, ambassador",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0101.160": {
+  "lemma": "來",
+  "translit": "lái, lài",
+  "gloss": "come, coming; return, returning",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0103.010": {
+  "lemma": "侮",
+  "translit": "wǔ",
+  "gloss": "insult, ridicule, disgrace",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0103.070": {
+  "lemma": "侯",
+  "translit": "hóu, hòu",
+  "gloss": "marquis, lord; target in archery",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0105.090": {
+  "lemma": "俗",
+  "translit": "sú",
+  "gloss": "social customs; vulgar, unrefined",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0105.170": {
+  "lemma": "保",
+  "translit": "bǎo",
+  "gloss": "protect, safeguard, defend, care",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0105.250": {
+  "lemma": "信",
+  "translit": "xìn, shēn",
+  "gloss": "trust, believe; letter",
+  "src": "UNIHAN",
+  "count": 15
+ },
+ "KX0106.050": {
+  "lemma": "修",
+  "translit": "xiū",
+  "gloss": "study; repair; cultivate",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0107.140": {
+  "lemma": "倉",
+  "translit": "cāng, chuàng",
+  "gloss": "granary; berth; sea",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0107.190": {
+  "lemma": "倍",
+  "translit": "bèi, péi",
+  "gloss": "times, fold, multiple times",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0108.050": {
+  "lemma": "倚",
+  "translit": "yǐ, jī, yī",
+  "gloss": "rely on, depend on; lean heavily",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0110.160": {
+  "lemma": "偏",
+  "translit": "piān",
+  "gloss": "inclined one side; slanting",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0112.030": {
+  "lemma": "偷",
+  "translit": "tōu",
+  "gloss": "to steal, burglar, thief",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0112.071": {
+  "lemma": "偽",
+  "translit": "wěi, wéi, é, guì",
+  "gloss": "false, counterfeit, bogus",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0115.010": {
+  "lemma": "傷",
+  "translit": "shāng",
+  "gloss": "wound, injury; fall ill from",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0115.100": {
+  "lemma": "傾",
+  "translit": "qīng, qǐng",
+  "gloss": "upset, pour out, overflow",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0119.120": {
+  "lemma": "儉",
+  "translit": "jiǎn",
+  "gloss": "temperate, frugal, economical",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0120.160": {
+  "lemma": "儡",
+  "translit": "lěi, léi, lèi",
+  "gloss": "puppet, dummy",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0122.050": {
+  "lemma": "儼",
+  "translit": "yǎn",
+  "gloss": "grave, respectful, majestic",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0124.030": {
+  "lemma": "兆",
+  "translit": "zhào",
+  "gloss": "omen; million; mega; also trillion. China = million; Japan and Taiwan = trillion",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0124.050": {
+  "lemma": "先",
+  "translit": "xiān",
+  "gloss": "first, former, previous",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0124.060": {
+  "lemma": "光",
+  "translit": "guāng, guàng",
+  "gloss": "light, brilliant, shine; only",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0124.150": {
+  "lemma": "克",
+  "translit": "kè",
+  "gloss": "gram; overcome; transliteration",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0124.210": {
+  "lemma": "兌",
+  "translit": "duì",
+  "gloss": "cash; exchange, barter; weight; trigram ☱; hexagram ䷹",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0124.230": {
+  "lemma": "免",
+  "translit": "miǎn, wèn, wǎn",
+  "gloss": "spare; excuse from; evade",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0125.030": {
+  "lemma": "兒",
+  "translit": "ér, r, ní",
+  "gloss": "son, child, oneself; final part",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0125.070": {
+  "lemma": "兕",
+  "translit": "sì",
+  "gloss": "a female rhinoceros",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0125.320": {
+  "lemma": "入",
+  "translit": "rù",
+  "gloss": "enter, come in(to), join",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0126.050": {
+  "lemma": "全",
+  "translit": "quán",
+  "gloss": "maintain, keep whole or intact",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0126.130": {
+  "lemma": "兩",
+  "translit": "liǎng, liàng",
+  "gloss": "two, both, pair, couple; ounce",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0126.280": {
+  "lemma": "公",
+  "translit": "gōng",
+  "gloss": "fair, equitable; public; duke",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0127.010": {
+  "lemma": "六",
+  "translit": "liù, lù",
+  "gloss": "number six",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0127.030": {
+  "lemma": "兮",
+  "translit": "xī",
+  "gloss": "exclamatory particle",
+  "src": "UNIHAN",
+  "count": 27
+ },
+ "KX0127.050": {
+  "lemma": "共",
+  "translit": "gòng, gōng, gǒng, hóng",
+  "gloss": "together with, all, total; to share",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0127.100": {
+  "lemma": "兵",
+  "translit": "bīng",
+  "gloss": "soldier, troops",
+  "src": "UNIHAN",
+  "count": 13
+ },
+ "KX0127.180": {
+  "lemma": "其",
+  "translit": "qí, jī, jì",
+  "gloss": "his, her, its, their; that",
+  "src": "UNIHAN",
+  "count": 143
+ },
+ "KX0128.110": {
+  "lemma": "兼",
+  "translit": "jiān",
+  "gloss": "unite, combine; connect; and",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0130.280": {
+  "lemma": "冥",
+  "translit": "míng, mián, miàn",
+  "gloss": "dark, gloomy, night; deep",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0131.170": {
+  "lemma": "冬",
+  "translit": "dōng",
+  "gloss": "winter, 11th lunar month",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0131.240": {
+  "lemma": "冰",
+  "translit": "bīng, níng",
+  "gloss": "ice; ice-cold",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0135.020": {
+  "lemma": "凶",
+  "translit": "xiōng",
+  "gloss": "culprit; murder; bad, sad",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0135.110": {
+  "lemma": "出",
+  "translit": "chū",
+  "gloss": "go out, send out; stand; produce",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0136.020": {
+  "lemma": "刃",
+  "translit": "rèn",
+  "gloss": "edged tool, cutlery, knife edge",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0136.040": {
+  "lemma": "分",
+  "translit": "fēn, fèn, fen, fén, bàn",
+  "gloss": "divide; small unit of time etc.",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0138.190": {
+  "lemma": "利",
+  "translit": "lì, li",
+  "gloss": "gains, advantage, profit, merit",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0139.020": {
+  "lemma": "制",
+  "translit": "zhì",
+  "gloss": "system; establish; overpower",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0139.310": {
+  "lemma": "則",
+  "translit": "zé",
+  "gloss": "rule, law, regulation; grades",
+  "src": "UNIHAN",
+  "count": 32
+ },
+ "KX0140.150": {
+  "lemma": "前",
+  "translit": "qián, jiǎn",
+  "gloss": "in front, forward; preceding",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0141.110": {
+  "lemma": "剛",
+  "translit": "gāng",
+  "gloss": "hard, tough, rigid, strong",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0142.320": {
+  "lemma": "割",
+  "translit": "gē",
+  "gloss": "cut, divide, partition; cede",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0144.440": {
+  "lemma": "劌",
+  "translit": "guì",
+  "gloss": "to cut, injure, stab, stick on",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0144.450": {
+  "lemma": "劍",
+  "translit": "jiàn",
+  "gloss": "sword, dagger, saber",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0146.050": {
+  "lemma": "力",
+  "translit": "lì, li",
+  "gloss": "power, capability, influence; Kangxi radical 19",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0146.110": {
+  "lemma": "功",
+  "translit": "gōng",
+  "gloss": "achievement, merit, good result",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0146.130": {
+  "lemma": "加",
+  "translit": "jiā",
+  "gloss": "add to, increase, augment",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0147.350": {
+  "lemma": "勇",
+  "translit": "yǒng",
+  "gloss": "brave, courageous, fierce",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0148.140": {
+  "lemma": "動",
+  "translit": "dòng",
+  "gloss": "move, happen; movement, action",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0148.310": {
+  "lemma": "勝",
+  "translit": "shèng",
+  "gloss": "victory; excel, be better than",
+  "src": "UNIHAN",
+  "count": 16
+ },
+ "KX0149.040": {
+  "lemma": "勢",
+  "translit": "shì, shi",
+  "gloss": "power, force; tendency",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0149.060": {
+  "lemma": "勤",
+  "translit": "qín, qí",
+  "gloss": "industrious, diligent, attentive",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0150.240": {
+  "lemma": "勿",
+  "translit": "wù, mò",
+  "gloss": "must not, do not; without, never",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0152.200": {
+  "lemma": "化",
+  "translit": "huà, huā, huò",
+  "gloss": "change, convert, reform; -ize",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0153.220": {
+  "lemma": "匠",
+  "translit": "jiàng, jiang",
+  "gloss": "craftsman, artisan; workman",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0155.170": {
+  "lemma": "十",
+  "translit": "shí",
+  "gloss": "ten, tenth; complete; perfect",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0155.190": {
+  "lemma": "千",
+  "translit": "qiān",
+  "gloss": "thousand; many, numerous; very; (Cant.) a cheater, swindler",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0157.130": {
+  "lemma": "博",
+  "translit": "bó",
+  "gloss": "gamble, play games; wide, broad",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0159.280": {
+  "lemma": "卻",
+  "translit": "què, jiǎo, xì",
+  "gloss": "still, but; decline; retreat",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0161.260": {
+  "lemma": "厚",
+  "translit": "hòu",
+  "gloss": "thick; substantial; greatly",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0162.510": {
+  "lemma": "厭",
+  "translit": "yàn, yā, yǎn, yān, yì",
+  "gloss": "dislike, detest, reject; satiate",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0164.100": {
+  "lemma": "去",
+  "translit": "qù, qū",
+  "gloss": "go away, leave, depart",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0164.430": {
+  "lemma": "又",
+  "translit": "yòu",
+  "gloss": "and, also, again, in addition",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0165.030": {
+  "lemma": "及",
+  "translit": "jí",
+  "gloss": "extend; reach; come up to; and",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0165.190": {
+  "lemma": "反",
+  "translit": "fǎn, fàn",
+  "gloss": "reverse, opposite, contrary, anti",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0166.040": {
+  "lemma": "取",
+  "translit": "qǔ, qū",
+  "gloss": "take, receive, obtain; select",
+  "src": "UNIHAN",
+  "count": 12
+ },
+ "KX0166.050": {
+  "lemma": "受",
+  "translit": "shòu, dào",
+  "gloss": "receive, accept, get; bear, stand",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0171.010": {
+  "lemma": "口",
+  "translit": "kǒu, kou",
+  "gloss": "mouth; open end; entrance, gate",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0171.080": {
+  "lemma": "古",
+  "translit": "gǔ, gù, kū",
+  "gloss": "old, classic, ancient",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0172.070": {
+  "lemma": "召",
+  "translit": "zhào, shào",
+  "gloss": "imperial decree; summon",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0172.120": {
+  "lemma": "可",
+  "translit": "kě, kè, gē",
+  "gloss": "may, can, -able; possibly",
+  "src": "UNIHAN",
+  "count": 35
+ },
+ "KX0172.130": {
+  "lemma": "台",
+  "translit": "tái, tāi, yí, sì",
+  "gloss": "platform; unit; term of address",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0173.050": {
+  "lemma": "右",
+  "translit": "yòu",
+  "gloss": "right; west; right-wing",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0174.030": {
+  "lemma": "司",
+  "translit": "sī, cí, sì",
+  "gloss": "take charge of, control, manage; officer",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0174.180": {
+  "lemma": "各",
+  "translit": "gè, gě",
+  "gloss": "each, individually, every, all",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0174.240": {
+  "lemma": "合",
+  "translit": "hé, gě",
+  "gloss": "combine, unite, join; gather",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0175.020": {
+  "lemma": "吉",
+  "translit": "jí",
+  "gloss": "lucky, propitious, good",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0175.060": {
+  "lemma": "同",
+  "translit": "tóng, tong, tòng",
+  "gloss": "same, similar; together with",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0175.090": {
+  "lemma": "名",
+  "translit": "míng, mìng",
+  "gloss": "name, rank, title, position",
+  "src": "UNIHAN",
+  "count": 23
+ },
+ "KX0177.070": {
+  "lemma": "君",
+  "translit": "jūn",
+  "gloss": "sovereign, monarch, ruler, chief, prince",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0178.140": {
+  "lemma": "含",
+  "translit": "hán, hàn",
+  "gloss": "hold in mouth; cherish; contain",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0179.130": {
+  "lemma": "吹",
+  "translit": "chuī, chuì",
+  "gloss": "blow; puff; brag, boast",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0180.030": {
+  "lemma": "吾",
+  "translit": "wú, yú, yá",
+  "gloss": "i, my, our; resist, impede",
+  "src": "UNIHAN",
+  "count": 22
+ },
+ "KX0181.360": {
+  "lemma": "周",
+  "translit": "zhōu",
+  "gloss": "Zhou dynasty; circumference",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0182.130": {
+  "lemma": "味",
+  "translit": "wèi, mèi",
+  "gloss": "taste, smell, odor; delicacy",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0183.180": {
+  "lemma": "命",
+  "translit": "mìng",
+  "gloss": "life; destiny, fate, luck; an order, instruction",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0185.010": {
+  "lemma": "和",
+  "translit": "hé, huo, he, hè, hú, huó, huò",
+  "gloss": "harmony, peace; peaceful, calm",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0185.060": {
+  "lemma": "咎",
+  "translit": "jiù, gāo",
+  "gloss": "fault, defect; error, mistake",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0188.110": {
+  "lemma": "哀",
+  "translit": "āi",
+  "gloss": "sad, mournful, pitiful; pity",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0189.080": {
+  "lemma": "哉",
+  "translit": "zāi",
+  "gloss": "final exclamatory particle",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0193.170": {
+  "lemma": "唯",
+  "translit": "wéi, wěi",
+  "gloss": "only; yes",
+  "src": "UNIHAN",
+  "count": 16
+ },
+ "KX0197.180": {
+  "lemma": "善",
+  "translit": "shàn",
+  "gloss": "good, virtuous, charitable, kind",
+  "src": "UNIHAN",
+  "count": 52
+ },
+ "KX0200.120": {
+  "lemma": "喪",
+  "translit": "sàng, sāng",
+  "gloss": "mourning; mourn; funeral",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0201.340": {
+  "lemma": "嗄",
+  "translit": "shà, á, a, xià",
+  "gloss": "hoarse of voice",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0202.050": {
+  "lemma": "嗇",
+  "translit": "sè",
+  "gloss": "miserly, thrifty, stingy; stopped up, constipated",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0210.020": {
+  "lemma": "器",
+  "translit": "qì",
+  "gloss": "receptacle, vessel; instrument",
+  "src": "UNIHAN",
+  "count": 12
+ },
+ "KX0216.220": {
+  "lemma": "四",
+  "translit": "sì",
+  "gloss": "four",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0218.030": {
+  "lemma": "固",
+  "translit": "gù",
+  "gloss": "to become solid, solidify; strength",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0219.160": {
+  "lemma": "國",
+  "translit": "guó",
+  "gloss": "nation, country, nation-state",
+  "src": "UNIHAN",
+  "count": 28
+ },
+ "KX0220.180": {
+  "lemma": "圖",
+  "translit": "tú",
+  "gloss": "diagram; chart, map, picture",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0223.010": {
+  "lemma": "土",
+  "translit": "tǔ, dù, chǎ, tú",
+  "gloss": "soil, earth; items made of earth",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0224.060": {
+  "lemma": "地",
+  "translit": "de, dì",
+  "gloss": "earth; soil, ground; region",
+  "src": "UNIHAN",
+  "count": 18
+ },
+ "KX0224.181": {
+  "lemma": "在",
+  "translit": "zài",
+  "gloss": "be at, in, on; consist in, rest",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0224.310": {
+  "lemma": "均",
+  "translit": "jūn, yùn",
+  "gloss": "equal, even, fair; all, also",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0225.150": {
+  "lemma": "坐",
+  "translit": "zuò",
+  "gloss": "sit; seat; ride, travel by",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0228.190": {
+  "lemma": "垢",
+  "translit": "gòu",
+  "gloss": "dirt, filth, stains; dirty",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0230.010": {
+  "lemma": "埏",
+  "translit": "shān, yán",
+  "gloss": "a boundary, a limit",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0230.170": {
+  "lemma": "域",
+  "translit": "yù",
+  "gloss": "district, region, boundary; land",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0231.050": {
+  "lemma": "埴",
+  "translit": "zhí",
+  "gloss": "soil with large clay content",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0231.090": {
+  "lemma": "執",
+  "translit": "zhí",
+  "gloss": "hold in hand; keep; carry out",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0231.120": {
+  "lemma": "基",
+  "translit": "jī",
+  "gloss": "foundation, base",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0231.230": {
+  "lemma": "堂",
+  "translit": "táng, tang",
+  "gloss": "hall; government office",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0232.030": {
+  "lemma": "堅",
+  "translit": "jiān",
+  "gloss": "hard, strong, firm; resolute",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0234.050": {
+  "lemma": "報",
+  "translit": "bào, fù",
+  "gloss": "report, tell, announce",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0236.090": {
+  "lemma": "塞",
+  "translit": "sāi, sè, sài",
+  "gloss": "stop up, block, seal, cork; pass, frontier; fortress",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0236.380": {
+  "lemma": "塵",
+  "translit": "chén",
+  "gloss": "dust, dirt, ashes, cinders",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0242.380": {
+  "lemma": "士",
+  "translit": "shì, shi",
+  "gloss": "scholar, gentleman; soldier",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0243.020": {
+  "lemma": "壯",
+  "translit": "zhuàng, zhuāng",
+  "gloss": "big, large; robust; name of tribe",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0244.040": {
+  "lemma": "壽",
+  "translit": "shòu",
+  "gloss": "old age, long life; lifespan",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0246.020": {
+  "lemma": "外",
+  "translit": "wài",
+  "gloss": "out, outside, external; foreign",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0246.110": {
+  "lemma": "多",
+  "translit": "duō",
+  "gloss": "much, many; more than, over",
+  "src": "UNIHAN",
+  "count": 14
+ },
+ "KX0248.010": {
+  "lemma": "大",
+  "translit": "dà, dài, tài",
+  "gloss": "big, great, vast, large, high",
+  "src": "UNIHAN",
+  "count": 58
+ },
+ "KX0248.040": {
+  "lemma": "天",
+  "translit": "tiān, tian",
+  "gloss": "sky, heaven; god, celestial",
+  "src": "UNIHAN",
+  "count": 91
+ },
+ "KX0248.100": {
+  "lemma": "太",
+  "translit": "tài, tai, tā",
+  "gloss": "very, too, much; big; extreme",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0248.110": {
+  "lemma": "夫",
+  "translit": "fū, fu, fú",
+  "gloss": "man, male adult, husband; those",
+  "src": "UNIHAN",
+  "count": 30
+ },
+ "KX0249.050": {
+  "lemma": "央",
+  "translit": "yāng, yīng",
+  "gloss": "center, conclude, run out; beg",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0249.090": {
+  "lemma": "失",
+  "translit": "shī, yì",
+  "gloss": "lose; make mistake, neglect",
+  "src": "UNIHAN",
+  "count": 18
+ },
+ "KX0249.150": {
+  "lemma": "夷",
+  "translit": "yí",
+  "gloss": "ancient barbarian tribes",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0250.020": {
+  "lemma": "夸",
+  "translit": "kuā, kuà, kuǎ",
+  "gloss": "extravagant, luxurious; handsome",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0250.310": {
+  "lemma": "奇",
+  "translit": "qí, jī, ǎi, yǐ",
+  "gloss": "strange, unusual, uncanny, occult",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0251.010": {
+  "lemma": "奈",
+  "translit": "nài",
+  "gloss": "but, how; bear, stand, endure",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0251.020": {
+  "lemma": "奉",
+  "translit": "fèng",
+  "gloss": "offer; receive; serve; respect",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0251.210": {
+  "lemma": "契",
+  "translit": "qì, xiè, qiè, jié",
+  "gloss": "deed, contract, bond; engrave",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0253.090": {
+  "lemma": "奢",
+  "translit": "shē",
+  "gloss": "extravagant, wasteful; exaggerate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0253.190": {
+  "lemma": "奧",
+  "translit": "ào",
+  "gloss": "mysterious, obscure, profound",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0253.250": {
+  "lemma": "奪",
+  "translit": "duó, duì",
+  "gloss": "take by force, rob, snatch",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0255.110": {
+  "lemma": "好",
+  "translit": "hǎo, hāo, hào",
+  "gloss": "good, excellent, fine; well",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0255.210": {
+  "lemma": "如",
+  "translit": "rú",
+  "gloss": "if, supposing; as if; like, as",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX0256.010": {
+  "lemma": "妄",
+  "translit": "wàng, wáng",
+  "gloss": "absurd, foolish, reckless; false",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0256.200": {
+  "lemma": "妖",
+  "translit": "yāo, jiǎo",
+  "gloss": "strange, weird, supernatural",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0256.240": {
+  "lemma": "妙",
+  "translit": "miào, miǎo",
+  "gloss": "mysterious, subtle; exquisite",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0257.100": {
+  "lemma": "妨",
+  "translit": "fáng, fāng",
+  "gloss": "interfere with, impede, obstruct",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0258.160": {
+  "lemma": "始",
+  "translit": "shǐ",
+  "gloss": "begin, start; then, only then",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0259.050": {
+  "lemma": "姓",
+  "translit": "xìng, shēng",
+  "gloss": "one's family name; clan, people",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0261.240": {
+  "lemma": "威",
+  "translit": "wēi",
+  "gloss": "pomp, power; powerful; dominate",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0273.040": {
+  "lemma": "嬰",
+  "translit": "yīng, yìng",
+  "gloss": "baby, infant; bother",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0277.010": {
+  "lemma": "子",
+  "translit": "zǐ, zi",
+  "gloss": "offspring, child; fruit, seed of; first earthly branch",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0277.090": {
+  "lemma": "孔",
+  "translit": "kǒng",
+  "gloss": "opening, hole, orifice; great",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0277.180": {
+  "lemma": "字",
+  "translit": "zì, zi",
+  "gloss": "letter, character, word",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0278.020": {
+  "lemma": "存",
+  "translit": "cún",
+  "gloss": "exist, live, be; survive; remain",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0278.110": {
+  "lemma": "孝",
+  "translit": "xiào",
+  "gloss": "filial piety, obedience; mourning",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0279.080": {
+  "lemma": "孤",
+  "translit": "gū",
+  "gloss": "orphan, fatherless; solitary",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0279.150": {
+  "lemma": "孩",
+  "translit": "hái",
+  "gloss": "baby, child; children",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0279.230": {
+  "lemma": "孫",
+  "translit": "sūn, xùn",
+  "gloss": "grandchild, descendent; surname",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0280.050": {
+  "lemma": "孰",
+  "translit": "shú",
+  "gloss": "who? which? what? which one?",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0280.280": {
+  "lemma": "學",
+  "translit": "xué, huá, jiào",
+  "gloss": "learning, knowledge; school",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0282.050": {
+  "lemma": "守",
+  "translit": "shǒu, shòu",
+  "gloss": "defend, protect, guard, conserve",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0282.080": {
+  "lemma": "安",
+  "translit": "ān",
+  "gloss": "peaceful, tranquil, quiet",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0283.140": {
+  "lemma": "宗",
+  "translit": "zōng, zong",
+  "gloss": "lineage, ancestry; ancestor, clan",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0283.150": {
+  "lemma": "官",
+  "translit": "guān",
+  "gloss": "official, public servant",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0283.180": {
+  "lemma": "定",
+  "translit": "dìng",
+  "gloss": "decide, settle, fix",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0284.030": {
+  "lemma": "宜",
+  "translit": "yí, yi",
+  "gloss": "suitable, right, fitting, proper",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0284.120": {
+  "lemma": "客",
+  "translit": "kè, qià",
+  "gloss": "guest, traveller; customer",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0285.020": {
+  "lemma": "室",
+  "translit": "shì",
+  "gloss": "room, home, house, chamber; 13th lunar mansion, determinative star α Pegasi (Markab)",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0286.040": {
+  "lemma": "宰",
+  "translit": "zǎi",
+  "gloss": "to slaughter; to rule",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0286.120": {
+  "lemma": "害",
+  "translit": "hài, hai, hé",
+  "gloss": "injure, harm; destroy, kill",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0286.170": {
+  "lemma": "家",
+  "translit": "jiā, jia, jie, jià, gū",
+  "gloss": "house, home, residence; family",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0287.030": {
+  "lemma": "容",
+  "translit": "róng, yǒng",
+  "gloss": "looks, appearance; figure, form",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0288.010": {
+  "lemma": "寂",
+  "translit": "jì",
+  "gloss": "still, silent, quiet; desolate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0288.040": {
+  "lemma": "寄",
+  "translit": "jì",
+  "gloss": "send, transmit, mail; rely on",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0288.270": {
+  "lemma": "富",
+  "translit": "fù",
+  "gloss": "abundant, ample; rich, wealthy",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0289.090": {
+  "lemma": "寒",
+  "translit": "hán",
+  "gloss": "cold, wintry, chilly",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0290.160": {
+  "lemma": "察",
+  "translit": "chá, cuì",
+  "gloss": "examine, investigate; notice",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0290.190": {
+  "lemma": "寡",
+  "translit": "guǎ",
+  "gloss": "widowed; alone, friendless",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0291.020": {
+  "lemma": "寥",
+  "translit": "liáo",
+  "gloss": "few, scarce; empty, deserted",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0291.040": {
+  "lemma": "實",
+  "translit": "shí, shi, zhì",
+  "gloss": "real, true, solid, honest",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0291.080": {
+  "lemma": "寧",
+  "translit": "níng, nìng",
+  "gloss": "repose, serenity, peace; peaceful",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0293.070": {
+  "lemma": "寵",
+  "translit": "chǒng, lóng",
+  "gloss": "favorite, concubine; favor",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0293.120": {
+  "lemma": "寶",
+  "translit": "bǎo",
+  "gloss": "treasure, jewel; precious, rare",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0293.320": {
+  "lemma": "寸",
+  "translit": "cùn, cun, cǔn",
+  "gloss": "inch; small, tiny; Kangxi radical 41",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0294.160": {
+  "lemma": "將",
+  "translit": "jiāng, jiàng, qiāng, yáng, jiǎng",
+  "gloss": "will, going to, future; general",
+  "src": "UNIHAN",
+  "count": 23
+ },
+ "KX0295.010": {
+  "lemma": "專",
+  "translit": "zhuān, tuán, shuàn",
+  "gloss": "monopolize, take sole possession",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0295.100": {
+  "lemma": "尊",
+  "translit": "zūn",
+  "gloss": "respect, revere, venerate; honor",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0296.180": {
+  "lemma": "小",
+  "translit": "xiǎo",
+  "gloss": "small, tiny, insignificant",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0296.200": {
+  "lemma": "少",
+  "translit": "shǎo, shao, shào",
+  "gloss": "few, less, inadequate",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0297.121": {
+  "lemma": "尚",
+  "translit": "shàng, shang, cháng",
+  "gloss": "still, yet; even; fairly, rather",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0298.030": {
+  "lemma": "尤",
+  "translit": "yóu",
+  "gloss": "especially, particularly",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0299.320": {
+  "lemma": "尺",
+  "translit": "chǐ, chě",
+  "gloss": "Chinese measure approx. 'foot'",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0300.300": {
+  "lemma": "居",
+  "translit": "jū, jī",
+  "gloss": "live, dwell, reside, sit",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0301.070": {
+  "lemma": "屈",
+  "translit": "qū, qu, jué, què, jú",
+  "gloss": "bend, flex; bent, crooked; crouch",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0303.400": {
+  "lemma": "層",
+  "translit": "céng",
+  "gloss": "story, layer, floor, stratum",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0304.070": {
+  "lemma": "屬",
+  "translit": "shǔ, zhǔ",
+  "gloss": "class, category, type; to belong to",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0323.230": {
+  "lemma": "川",
+  "translit": "chuān",
+  "gloss": "stream, river; flow; boil",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0325.080": {
+  "lemma": "左",
+  "translit": "zuǒ",
+  "gloss": "left; east; unorthodox, improper",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0325.090": {
+  "lemma": "巧",
+  "translit": "qiǎo",
+  "gloss": "skillful, ingenious, clever",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0326.090": {
+  "lemma": "己",
+  "translit": "jǐ, qǐ",
+  "gloss": "self, oneself; personal, private; 6th heavenly stem",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0326.110": {
+  "lemma": "已",
+  "translit": "yǐ, sì",
+  "gloss": "already; finished; stop",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX0328.030": {
+  "lemma": "市",
+  "translit": "shì, fú",
+  "gloss": "market, fair; city, town; trade",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0329.180": {
+  "lemma": "希",
+  "translit": "xī",
+  "gloss": "rare; hope, expect, strive for",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0330.140": {
+  "lemma": "帝",
+  "translit": "dì",
+  "gloss": "supreme ruler, emperor; god",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0331.350": {
+  "lemma": "師",
+  "translit": "shī",
+  "gloss": "teacher, master, specialist; multitude, troops; hexagram ䷆",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0333.060": {
+  "lemma": "帶",
+  "translit": "dài",
+  "gloss": "belt, girdle, band, strap, zone",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0333.120": {
+  "lemma": "常",
+  "translit": "cháng",
+  "gloss": "common, normal, frequent, regular",
+  "src": "UNIHAN",
+  "count": 30
+ },
+ "KX0339.030": {
+  "lemma": "平",
+  "translit": "píng, pián, bìng, bēng",
+  "gloss": "flat, level, even; peaceful",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0340.010": {
+  "lemma": "年",
+  "translit": "nián, nìng",
+  "gloss": "year; new-years; person's age",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0342.140": {
+  "lemma": "幾",
+  "translit": "jǐ, jī, jì, qí",
+  "gloss": "how many? how much?; a few, some",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0349.080": {
+  "lemma": "廉",
+  "translit": "lián",
+  "gloss": "upright, honorable, honest",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0351.020": {
+  "lemma": "廢",
+  "translit": "fèi",
+  "gloss": "abrogate, terminate, discard",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0351.030": {
+  "lemma": "廣",
+  "translit": "guǎng, guàng, kuàng, guāng",
+  "gloss": "broad, wide, extensive",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0353.040": {
+  "lemma": "建",
+  "translit": "jiàn",
+  "gloss": "build, establish, erect, found",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0354.340": {
+  "lemma": "弊",
+  "translit": "bì",
+  "gloss": "evil, wrong, bad; criminal",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0355.060": {
+  "lemma": "式",
+  "translit": "shì, shi, tè",
+  "gloss": "style, system, formula, rule",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0356.010": {
+  "lemma": "弓",
+  "translit": "gōng",
+  "gloss": "bow; curved, arched; Kangxi radical 57",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0356.160": {
+  "lemma": "弗",
+  "translit": "fú",
+  "gloss": "not, negative; dollar",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0358.240": {
+  "lemma": "弱",
+  "translit": "ruò",
+  "gloss": "weak; fragile, delicate",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0359.190": {
+  "lemma": "張",
+  "translit": "zhāng, zhàng",
+  "gloss": "stretch, extend, expand; sheet; 26th lunar mansion, determinative star υ¹ Hydrae",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0359.230": {
+  "lemma": "強",
+  "translit": "qiáng, qiǎng, jiàng",
+  "gloss": "strong, powerful, energetic",
+  "src": "UNIHAN",
+  "count": 21
+ },
+ "KX0361.110": {
+  "lemma": "彌",
+  "translit": "mí, mǐ, ní",
+  "gloss": "extensive, full; fill; complete",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0363.060": {
+  "lemma": "形",
+  "translit": "xíng, xing",
+  "gloss": "form, shape, appearance",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0364.150": {
+  "lemma": "彰",
+  "translit": "zhāng",
+  "gloss": "clear, manifest, obvious",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0365.250": {
+  "lemma": "彼",
+  "translit": "bǐ",
+  "gloss": "that, there, those",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0365.320": {
+  "lemma": "往",
+  "translit": "wǎng, wàng",
+  "gloss": "go, depart; past, formerly",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0366.180": {
+  "lemma": "後",
+  "translit": "hòu",
+  "gloss": "behind, rear, after; descendents",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0367.110": {
+  "lemma": "徐",
+  "translit": "xú",
+  "gloss": "slowly, quietly, calmly; composed, dignified",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0367.190": {
+  "lemma": "徑",
+  "translit": "jìng, jīng",
+  "gloss": "narrow path; diameter; direct",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0367.220": {
+  "lemma": "徒",
+  "translit": "tú",
+  "gloss": "disciple, follower; go on foot",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0367.310": {
+  "lemma": "得",
+  "translit": "dé, de, děi",
+  "gloss": "obtain, get, gain, acquire",
+  "src": "UNIHAN",
+  "count": 33
+ },
+ "KX0368.050": {
+  "lemma": "徙",
+  "translit": "xǐ, sī",
+  "gloss": "move one's abode, shift, migrate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0368.180": {
+  "lemma": "從",
+  "translit": "cóng, cōng, zòng, zōng, zǒng",
+  "gloss": "from, by, since, whence, through",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0368.230": {
+  "lemma": "御",
+  "translit": "yù, yà",
+  "gloss": "drive, ride; chariot; manage",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0369.220": {
+  "lemma": "復",
+  "translit": "fù",
+  "gloss": "return; repeat; repeatedly; hexagram ䷗",
+  "src": "UNIHAN",
+  "count": 15
+ },
+ "KX0370.120": {
+  "lemma": "微",
+  "translit": "wēi",
+  "gloss": "small, prefix micro-, trifling",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0371.080": {
+  "lemma": "德",
+  "translit": "dé",
+  "gloss": "ethics, morality, virtue",
+  "src": "UNIHAN",
+  "count": 44
+ },
+ "KX0371.100": {
+  "lemma": "徹",
+  "translit": "chè",
+  "gloss": "penetrate, pervade; penetrating",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0371.270": {
+  "lemma": "徼",
+  "translit": "jiào, jiǎo, jiāo, yāo",
+  "gloss": "frontier, border; inspect, patrol",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0375.010": {
+  "lemma": "心",
+  "translit": "xīn, xin",
+  "gloss": "heart; mind, intelligence; soul; 5th lunar mansion, determinative star α Scorpii (Antares)",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0375.020": {
+  "lemma": "必",
+  "translit": "bì",
+  "gloss": "surely, most certainly; must",
+  "src": "UNIHAN",
+  "count": 14
+ },
+ "KX0376.010": {
+  "lemma": "忌",
+  "translit": "jì",
+  "gloss": "jealous, envious; fear",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0376.100": {
+  "lemma": "忒",
+  "translit": "tè, tēi, tuī",
+  "gloss": "excessive; too; very-usually of objectionable things; to err; to mistake; changeable",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0376.210": {
+  "lemma": "志",
+  "translit": "zhì",
+  "gloss": "purpose, will, determination; annals",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0377.130": {
+  "lemma": "忠",
+  "translit": "zhōng",
+  "gloss": "loyalty, devotion, fidelity",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0380.080": {
+  "lemma": "怒",
+  "translit": "nù",
+  "gloss": "anger, rage, passion; angry",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0382.010": {
+  "lemma": "怨",
+  "translit": "yuàn, yuan, yùn",
+  "gloss": "hatred, enmity, resentment",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0383.190": {
+  "lemma": "恃",
+  "translit": "shì, zhì",
+  "gloss": "rely on, presume on, trust to",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0384.030": {
+  "lemma": "恍",
+  "translit": "huǎng, guāng",
+  "gloss": "seemingly; absent-minded",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0384.080": {
+  "lemma": "恐",
+  "translit": "kǒng",
+  "gloss": "fear; fearful, apprehensive",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0384.330": {
+  "lemma": "恢",
+  "translit": "huī",
+  "gloss": "restore; big, great, immense, vast",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0385.140": {
+  "lemma": "恬",
+  "translit": "tián",
+  "gloss": "quiet, calm, tranquil, peaceful",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0388.070": {
+  "lemma": "悠",
+  "translit": "yōu",
+  "gloss": "long, far, remote, distant; leisurely",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0388.160": {
+  "lemma": "患",
+  "translit": "huàn",
+  "gloss": "suffer, worry about; suffering",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0388.370": {
+  "lemma": "悲",
+  "translit": "bēi",
+  "gloss": "sorrow, grief; sorry, sad",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0390.340": {
+  "lemma": "惑",
+  "translit": "huò, huo",
+  "gloss": "confuse, mislead, baffle; doubt",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0391.080": {
+  "lemma": "惚",
+  "translit": "hū",
+  "gloss": "absent-minded, confused",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0391.170": {
+  "lemma": "惟",
+  "translit": "wéi, wěi",
+  "gloss": "but, however, nevertheless; only",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0391.250": {
+  "lemma": "惡",
+  "translit": "è, wù, ě, wū, hū",
+  "gloss": "evil, wicked, bad, foul",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0394.030": {
+  "lemma": "愈",
+  "translit": "yù",
+  "gloss": "more and more, even more",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0395.120": {
+  "lemma": "愚",
+  "translit": "yú",
+  "gloss": "stupid, doltish, foolish",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0395.130": {
+  "lemma": "愛",
+  "translit": "ài",
+  "gloss": "love, be fond of, like",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0397.250": {
+  "lemma": "慈",
+  "translit": "cí",
+  "gloss": "kind, charitable, benevolent",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0398.261": {
+  "lemma": "慎",
+  "translit": "shèn, zhèn",
+  "gloss": "act with care, be cautious",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0399.180": {
+  "lemma": "慧",
+  "translit": "huì",
+  "gloss": "bright, intelligent; intelligence",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0401.260": {
+  "lemma": "憂",
+  "translit": "yōu",
+  "gloss": "sad, grieved; grief, melancholy",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0405.210": {
+  "lemma": "應",
+  "translit": "yīng, yìng, ying",
+  "gloss": "should, ought to, must",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0408.170": {
+  "lemma": "懷",
+  "translit": "huái",
+  "gloss": "bosom, breast; carry in bosom",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0408.430": {
+  "lemma": "懼",
+  "translit": "jù",
+  "gloss": "fear, be afraid of, dread",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0411.080": {
+  "lemma": "戎",
+  "translit": "róng, rēng",
+  "gloss": "arms, armaments; military affair",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0411.110": {
+  "lemma": "成",
+  "translit": "chéng, cheng",
+  "gloss": "completed, finished, fixed",
+  "src": "UNIHAN",
+  "count": 18
+ },
+ "KX0412.010": {
+  "lemma": "我",
+  "translit": "wǒ",
+  "gloss": "our, us, i, me, my, we",
+  "src": "UNIHAN",
+  "count": 19
+ },
+ "KX0412.180": {
+  "lemma": "或",
+  "translit": "huò, yù",
+  "gloss": "or, either, else; perhaps, maybe",
+  "src": "UNIHAN",
+  "count": 18
+ },
+ "KX0414.110": {
+  "lemma": "戰",
+  "translit": "zhàn",
+  "gloss": "war, fighting, battle",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0414.320": {
+  "lemma": "戶",
+  "translit": "hù, hu",
+  "gloss": "door; family, household",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0415.160": {
+  "lemma": "所",
+  "translit": "suǒ",
+  "gloss": "place, location; numerary adjunct",
+  "src": "UNIHAN",
+  "count": 27
+ },
+ "KX0416.280": {
+  "lemma": "手",
+  "translit": "shǒu, shou",
+  "gloss": "hand",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0417.130": {
+  "lemma": "扔",
+  "translit": "rēng, rèng",
+  "gloss": "throw, hurl; throw away, cast",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0417.180": {
+  "lemma": "托",
+  "translit": "tuō",
+  "gloss": "to hold up with palm; to support, rely on",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0421.090": {
+  "lemma": "抑",
+  "translit": "yì",
+  "gloss": "press down, repress; curb, hinder",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0421.130": {
+  "lemma": "投",
+  "translit": "tóu, dòu",
+  "gloss": "throw, cast, fling, pitch; jump",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0422.020": {
+  "lemma": "抗",
+  "translit": "kàng, gāng",
+  "gloss": "resist, oppose, defy, reject",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0423.080": {
+  "lemma": "抱",
+  "translit": "bào, pāo, pǒu",
+  "gloss": "embrace, hold in arms, enfold",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0426.010": {
+  "lemma": "拔",
+  "translit": "bá, ba, bō, bié, fá, bèi",
+  "gloss": "uproot, pull out",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0426.070": {
+  "lemma": "拙",
+  "translit": "zhuō",
+  "gloss": "stupid, clumsy, crude; convention",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0428.020": {
+  "lemma": "拱",
+  "translit": "gǒng, jú",
+  "gloss": "fold hands on breast; bow, salute",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0429.050": {
+  "lemma": "持",
+  "translit": "chí",
+  "gloss": "sustain, support; hold, grasp",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0431.220": {
+  "lemma": "挫",
+  "translit": "cuò, zuò",
+  "gloss": "push down; chop down; grind",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0439.080": {
+  "lemma": "推",
+  "translit": "tuī",
+  "gloss": "push, expel; push forward",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0439.100": {
+  "lemma": "措",
+  "translit": "cuò, zé, cì",
+  "gloss": "place; collect, arrange; employ",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0443.070": {
+  "lemma": "握",
+  "translit": "wò, òu",
+  "gloss": "grasp, hold fast, take by hand",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0443.130": {
+  "lemma": "揣",
+  "translit": "chuāi, chuǎi, chuài, duǒ, zhuī, tuán",
+  "gloss": "put things under clothes",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0446.060": {
+  "lemma": "損",
+  "translit": "sǔn",
+  "gloss": "diminish; impair; injure; hexagram ䷨",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0446.140": {
+  "lemma": "搏",
+  "translit": "bó",
+  "gloss": "seize; spring upon; strike",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0459.120": {
+  "lemma": "據",
+  "translit": "jù",
+  "gloss": "to occupy, take possession of; a base",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0463.110": {
+  "lemma": "攘",
+  "translit": "rǎng, ràng, níng, xiǎng",
+  "gloss": "seize, take by force; repel",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0463.330": {
+  "lemma": "攝",
+  "translit": "shè, zhé, niè, shà",
+  "gloss": "take in, absorb; act as deputy; administer, assist",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0465.030": {
+  "lemma": "攫",
+  "translit": "jué",
+  "gloss": "snatch away, seize; catch with",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0468.110": {
+  "lemma": "改",
+  "translit": "gǎi",
+  "gloss": "change, alter; improve, remodel",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0468.160": {
+  "lemma": "攻",
+  "translit": "gōng",
+  "gloss": "attack, assault; criticize",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0469.060": {
+  "lemma": "政",
+  "translit": "zhèng, zhēng",
+  "gloss": "government, political affairs",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0469.250": {
+  "lemma": "故",
+  "translit": "gù",
+  "gloss": "ancient, old; reason, because",
+  "src": "UNIHAN",
+  "count": 66
+ },
+ "KX0471.090": {
+  "lemma": "救",
+  "translit": "jiù, jiū",
+  "gloss": "save, rescue, relieve; help, aid",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0471.150": {
+  "lemma": "敗",
+  "translit": "bài",
+  "gloss": "be defeated, decline, fail",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0472.051": {
+  "lemma": "教",
+  "translit": "jiào, jiāo",
+  "gloss": "teach, class",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0472.110": {
+  "lemma": "敝",
+  "translit": "bì",
+  "gloss": "break, destroy; broken, tattered",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0472.260": {
+  "lemma": "敢",
+  "translit": "gǎn",
+  "gloss": "to dare, venture; bold, brave",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX0472.340": {
+  "lemma": "散",
+  "translit": "sàn, sǎn, sān",
+  "gloss": "scatter, disperse, break up",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0473.080": {
+  "lemma": "敦",
+  "translit": "dūn, duì, duī, tuán, diāo, dùn, dào, zhǔn, tūn, tún",
+  "gloss": "esteem; honest, candid, sincere",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0474.480": {
+  "lemma": "敵",
+  "translit": "dí",
+  "gloss": "enemy, foe, rival; resist",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0475.040": {
+  "lemma": "數",
+  "translit": "shù, shǔ, shu, shuò",
+  "gloss": "number; several; count; fate",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0477.010": {
+  "lemma": "文",
+  "translit": "wén",
+  "gloss": "literature, culture, writing",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0480.040": {
+  "lemma": "斯",
+  "translit": "sī, shǐ",
+  "gloss": "this, thus, such; to lop off; emphatic particle",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0480.100": {
+  "lemma": "新",
+  "translit": "xīn",
+  "gloss": "new, recent, fresh, modern",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0480.180": {
+  "lemma": "斲",
+  "translit": "zhuó",
+  "gloss": "cut, chop, hack",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0481.030": {
+  "lemma": "方",
+  "translit": "fāng, fang, fáng, fǎng, páng, wǎng, fēng",
+  "gloss": "a square, rectangle; a region; local",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0481.110": {
+  "lemma": "於",
+  "translit": "yú, wū, yū",
+  "gloss": "in, at, on; interjection alas!",
+  "src": "UNIHAN",
+  "count": 47
+ },
+ "KX0482.010": {
+  "lemma": "施",
+  "translit": "shī, yì, shǐ",
+  "gloss": "grant, bestow; give; act; name",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0485.310": {
+  "lemma": "既",
+  "translit": "jì, xì",
+  "gloss": "already; de facto; since; then",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0489.010": {
+  "lemma": "日",
+  "translit": "rì",
+  "gloss": "sun; day; daytime",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0489.120": {
+  "lemma": "早",
+  "translit": "zǎo",
+  "gloss": "early; soon; morning",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0491.120": {
+  "lemma": "明",
+  "translit": "míng, ming, mèng",
+  "gloss": "bright, light, brilliant; clear",
+  "src": "UNIHAN",
+  "count": 13
+ },
+ "KX0491.140": {
+  "lemma": "昏",
+  "translit": "hūn, hún, hùn",
+  "gloss": "dusk, nightfall, twilight, dark",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0492.030": {
+  "lemma": "易",
+  "translit": "yì",
+  "gloss": "change; easy",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0492.050": {
+  "lemma": "昔",
+  "translit": "xī, cuò",
+  "gloss": "formerly; ancient; in beginning",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0493.060": {
+  "lemma": "春",
+  "translit": "chūn, chǔn",
+  "gloss": "spring; wanton",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0493.120": {
+  "lemma": "昧",
+  "translit": "mèi, wěn, mò",
+  "gloss": "obscure, dark; darken",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0493.220": {
+  "lemma": "昭",
+  "translit": "zhāo, zhào",
+  "gloss": "bright, luminous; illustrious",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0493.260": {
+  "lemma": "是",
+  "translit": "shì, shi, tí",
+  "gloss": "indeed, yes, right; to be; demonstrative pronoun, this, that",
+  "src": "UNIHAN",
+  "count": 72
+ },
+ "KX0494.220": {
+  "lemma": "時",
+  "translit": "shí",
+  "gloss": "time, season; era, age, period",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0495.340": {
+  "lemma": "晚",
+  "translit": "wǎn",
+  "gloss": "night, evening; late",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0496.290": {
+  "lemma": "普",
+  "translit": "pǔ",
+  "gloss": "universal, general, widespread",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0497.150": {
+  "lemma": "智",
+  "translit": "zhì, zhī",
+  "gloss": "wisdom, knowledge, intelligence",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0501.240": {
+  "lemma": "曠",
+  "translit": "kuàng",
+  "gloss": "extensive, wide, broad; empty",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0502.010": {
+  "lemma": "曰",
+  "translit": "yuē",
+  "gloss": "say; Kangxi radical 73",
+  "src": "UNIHAN",
+  "count": 23
+ },
+ "KX0502.020": {
+  "lemma": "曲",
+  "translit": "qū, qǔ",
+  "gloss": "crooked, bent; wrong, false",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0504.200": {
+  "lemma": "有",
+  "translit": "yǒu, yòu, wěi",
+  "gloss": "have, own, possess; exist",
+  "src": "UNIHAN",
+  "count": 82
+ },
+ "KX0505.020": {
+  "lemma": "服",
+  "translit": "fú, fu, fù, bì, bó",
+  "gloss": "clothes; wear, dress",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0505.290": {
+  "lemma": "望",
+  "translit": "wàng, wang",
+  "gloss": "to look at, look forward; to hope, expect",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0506.030": {
+  "lemma": "朝",
+  "translit": "cháo, zhāo, zhū",
+  "gloss": "dynasty; morning",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0509.010": {
+  "lemma": "木",
+  "translit": "mù",
+  "gloss": "tree; wood, lumber; wooden",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0509.050": {
+  "lemma": "未",
+  "translit": "wèi",
+  "gloss": "not yet; eighth earthly branch",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0509.060": {
+  "lemma": "末",
+  "translit": "mò, me",
+  "gloss": "final, last, end; insignificant",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0509.070": {
+  "lemma": "本",
+  "translit": "běn, bēn",
+  "gloss": "root, origin, source; basis",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0514.280": {
+  "lemma": "枉",
+  "translit": "wǎng, wang, kuáng",
+  "gloss": "useless, in vain; bent, crooked",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0516.110": {
+  "lemma": "果",
+  "translit": "guǒ, luǒ, guàn",
+  "gloss": "fruit; result",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0517.030": {
+  "lemma": "枯",
+  "translit": "kū, gū",
+  "gloss": "dried out, withered, decayed",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0519.050": {
+  "lemma": "柔",
+  "translit": "róu",
+  "gloss": "soft; gentle, pliant",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0520.040": {
+  "lemma": "柢",
+  "translit": "dǐ, dì, chí",
+  "gloss": "root, base; bottom of object",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0524.070": {
+  "lemma": "根",
+  "translit": "gēn",
+  "gloss": "root, base(d on); foundation",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0528.010": {
+  "lemma": "梁",
+  "translit": "liáng, liang",
+  "gloss": "bridge; beam; rafters; surname",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0531.060": {
+  "lemma": "梲",
+  "translit": "zhuó",
+  "gloss": "joist; cane, club; king-post",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0531.150": {
+  "lemma": "棄",
+  "translit": "qì",
+  "gloss": "reject, abandon, discard",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0532.200": {
+  "lemma": "棘",
+  "translit": "jí",
+  "gloss": "jujube tree; thorns, brambles",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0539.180": {
+  "lemma": "楗",
+  "translit": "jiàn, jiǎn",
+  "gloss": "bar of door, bolt of lock",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0542.020": {
+  "lemma": "極",
+  "translit": "jí, jǐ",
+  "gloss": "extreme, utmost, furthest, final",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0544.170": {
+  "lemma": "榮",
+  "translit": "róng",
+  "gloss": "glory, honor; flourish, prosper",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0545.170": {
+  "lemma": "槁",
+  "translit": "gǎo, kào, gāo",
+  "gloss": "wither; withered, rotten, dead",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0548.200": {
+  "lemma": "樂",
+  "translit": "lè, yuè, yào, luò, liáo",
+  "gloss": "happy, glad; enjoyable; music",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0551.280": {
+  "lemma": "樸",
+  "translit": "pǔ, pú",
+  "gloss": "simple, honest; plain; rough",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0553.080": {
+  "lemma": "橐",
+  "translit": "tuó, dù, luò",
+  "gloss": "a sack, a bag opening at both ends",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0565.030": {
+  "lemma": "次",
+  "translit": "cì, zī, cí",
+  "gloss": "order, sequence; next",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0567.360": {
+  "lemma": "欲",
+  "translit": "yù",
+  "gloss": "desire, want, long for; intend",
+  "src": "UNIHAN",
+  "count": 26
+ },
+ "KX0570.150": {
+  "lemma": "歇",
+  "translit": "xiē, yà",
+  "gloss": "rest, stop, lodge",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0572.110": {
+  "lemma": "歔",
+  "translit": "xū",
+  "gloss": "blow through nose, snort",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0572.180": {
+  "lemma": "歙",
+  "translit": "shè, xī, xié",
+  "gloss": "to suck; a county's name in anhui",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0573.240": {
+  "lemma": "止",
+  "translit": "zhǐ",
+  "gloss": "stop, halt, desist; detain",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0574.020": {
+  "lemma": "正",
+  "translit": "zhèng, zheng, zhēng",
+  "gloss": "right, proper, correct",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0574.100": {
+  "lemma": "此",
+  "translit": "cǐ",
+  "gloss": "this, these; in this case, then",
+  "src": "UNIHAN",
+  "count": 16
+ },
+ "KX0575.090": {
+  "lemma": "武",
+  "translit": "wǔ",
+  "gloss": "military; martial, warlike",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0578.070": {
+  "lemma": "歸",
+  "translit": "guī, kuì, kuí",
+  "gloss": "return; return to, revert to",
+  "src": "UNIHAN",
+  "count": 11
+ },
+ "KX0578.220": {
+  "lemma": "死",
+  "translit": "sǐ",
+  "gloss": "die; dead; death",
+  "src": "UNIHAN",
+  "count": 18
+ },
+ "KX0579.410": {
+  "lemma": "殃",
+  "translit": "yāng",
+  "gloss": "misfortune, disaster, calamity",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0580.040": {
+  "lemma": "殆",
+  "translit": "dài",
+  "gloss": "dangerous, perilous; endanger",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0585.110": {
+  "lemma": "殺",
+  "translit": "shā, shài, sà, xiè, shì",
+  "gloss": "kill, slaughter, murder; hurt; to pare off, reduce, clip",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX0588.250": {
+  "lemma": "母",
+  "translit": "mǔ, mú, wǔ, wú",
+  "gloss": "mother; female elders; female",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0589.060": {
+  "lemma": "毒",
+  "translit": "dú, dài",
+  "gloss": "poison, venom; poisonous",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0590.090": {
+  "lemma": "比",
+  "translit": "bǐ, bì, pí, pǐ",
+  "gloss": "to compare, liken; comparison; than; hexagram ䷇",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0593.100": {
+  "lemma": "毫",
+  "translit": "háo",
+  "gloss": "fine hair; measure of length",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0598.010": {
+  "lemma": "民",
+  "translit": "mín",
+  "gloss": "people, subjects, citizens",
+  "src": "UNIHAN",
+  "count": 32
+ },
+ "KX0599.120": {
+  "lemma": "氣",
+  "translit": "qì, qi, xì",
+  "gloss": "air, gas, steam, vapor; spirit",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0603.010": {
+  "lemma": "水",
+  "translit": "shuǐ",
+  "gloss": "water, liquid, lotion, juice",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0603.140": {
+  "lemma": "氾",
+  "translit": "fán, fàn",
+  "gloss": "overflow, flood, inundate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0604.040": {
+  "lemma": "求",
+  "translit": "qiú",
+  "gloss": "seek; demand, request; beseech",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0606.040": {
+  "lemma": "江",
+  "translit": "jiāng",
+  "gloss": "large river; the Yangzi; surname",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0610.100": {
+  "lemma": "沌",
+  "translit": "dùn, zhuàn, tún, chún",
+  "gloss": "chaotic, confused; turbid, murky",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0611.100": {
+  "lemma": "沒",
+  "translit": "méi, mò",
+  "gloss": "not, have not, none; to drown, sink",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0611.180": {
+  "lemma": "沖",
+  "translit": "chōng, chòng",
+  "gloss": "pour, infuse, steep; wash away",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0614.070": {
+  "lemma": "治",
+  "translit": "zhì, chí",
+  "gloss": "govern, regulate, administer",
+  "src": "UNIHAN",
+  "count": 13
+ },
+ "KX0615.010": {
+  "lemma": "況",
+  "translit": "kuàng",
+  "gloss": "condition, situation; furthermore",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0615.140": {
+  "lemma": "泊",
+  "translit": "pō, bó, pò",
+  "gloss": "anchor vessel; lie at anchor",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0616.110": {
+  "lemma": "法",
+  "translit": "fǎ, fa",
+  "gloss": "law, rule, regulation, statute; France, French",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0617.090": {
+  "lemma": "泣",
+  "translit": "qì, lì, sè",
+  "gloss": "cry, sob, weep",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0618.050": {
+  "lemma": "注",
+  "translit": "zhù, zhòu",
+  "gloss": "concentrate, focus, direct",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0618.120": {
+  "lemma": "泮",
+  "translit": "pàn",
+  "gloss": "Zhou dynasty school; disperse; fall apart",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0618.150": {
+  "lemma": "泰",
+  "translit": "tài",
+  "gloss": "great, exalted, superior; big; hexagram ䷊",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0622.180": {
+  "lemma": "活",
+  "translit": "huó, huo, guō",
+  "gloss": "live, exist, survive; lively",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0623.040": {
+  "lemma": "流",
+  "translit": "liú",
+  "gloss": "flow, circulate, drift; class",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0625.140": {
+  "lemma": "海",
+  "translit": "hǎi",
+  "gloss": "sea, ocean; maritime",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0626.130": {
+  "lemma": "涉",
+  "translit": "shè, dié",
+  "gloss": "ford stream, wade across",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0630.180": {
+  "lemma": "淡",
+  "translit": "dàn, yàn, tán",
+  "gloss": "weak, watery; insipid, tasteless",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0632.010": {
+  "lemma": "深",
+  "translit": "shēn",
+  "gloss": "deep; depth; far; very, extreme",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0632.050": {
+  "lemma": "淳",
+  "translit": "chún, zhūn, zhǔn",
+  "gloss": "honest, simple, unsophisticated; cyanogen; ethane dinitrile",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0632.080": {
+  "lemma": "淵",
+  "translit": "yuān",
+  "gloss": "gulf, abyss, deep",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0632.140": {
+  "lemma": "混",
+  "translit": "hùn, hún, gǔn, kūn",
+  "gloss": "to mix, blend, mingle; to bumble along",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0633.371": {
+  "lemma": "清",
+  "translit": "qīng, qìng",
+  "gloss": "clear, pure, clean; peaceful",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0633.400": {
+  "lemma": "渙",
+  "translit": "huàn",
+  "gloss": "scatter; scattered, dispersed; hexagram ䷺",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0633.450": {
+  "lemma": "渝",
+  "translit": "yú, yū",
+  "gloss": "change; chongqing",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0635.230": {
+  "lemma": "渾",
+  "translit": "hún, hùn, gǔn",
+  "gloss": "muddy, turbid; blend, merge, mix",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0637.160": {
+  "lemma": "湛",
+  "translit": "zhàn, chén, dān, tán, jìn, yǐn, chěn, yín, shèn",
+  "gloss": "deep; profound; clear; tranquil, placid",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0642.010": {
+  "lemma": "滅",
+  "translit": "miè",
+  "gloss": "extinguish; wipe out, exterminate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0642.150": {
+  "lemma": "滋",
+  "translit": "zī, cí, xuán",
+  "gloss": "grow, multiply, increase; thrive",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0642.200": {
+  "lemma": "滌",
+  "translit": "dí",
+  "gloss": "wash, cleanse, purify; sweep",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0644.180": {
+  "lemma": "滿",
+  "translit": "mǎn, mèn",
+  "gloss": "fill; full, satisfied",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0653.360": {
+  "lemma": "澹",
+  "translit": "dàn, tán, dān, shàn",
+  "gloss": "calm, quiet, tranquil",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0654.190": {
+  "lemma": "濁",
+  "translit": "zhuó",
+  "gloss": "muddy, turbid, dirty, filthy",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0656.010": {
+  "lemma": "濟",
+  "translit": "jì, jǐ, qí",
+  "gloss": "to help, aid, relieve; to ferry, cross",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0669.101": {
+  "lemma": "為",
+  "translit": "wèi, wéi",
+  "gloss": "do, handle, govern, act; be",
+  "src": "UNIHAN",
+  "count": 116
+ },
+ "KX0671.210": {
+  "lemma": "烹",
+  "translit": "pēng",
+  "gloss": "boil, cook; quick fry, stir fry",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0672.210": {
+  "lemma": "焉",
+  "translit": "yān, yí",
+  "gloss": "thereupon, then; how? why? where?",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0673.260": {
+  "lemma": "無",
+  "translit": "wú, mó",
+  "gloss": "negative, no, not; lack, have no",
+  "src": "UNIHAN",
+  "count": 105
+ },
+ "KX0675.120": {
+  "lemma": "然",
+  "translit": "rán, ran",
+  "gloss": "yes, certainly; pledge, promise",
+  "src": "UNIHAN",
+  "count": 12
+ },
+ "KX0678.161": {
+  "lemma": "熙",
+  "translit": "xī, yí",
+  "gloss": "bright, splendid, glorious",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0681.080": {
+  "lemma": "熱",
+  "translit": "rè",
+  "gloss": "hot; heat; fever; restless; zeal",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0683.160": {
+  "lemma": "燕",
+  "translit": "yàn, yān",
+  "gloss": "swallow (bird); comfort, enjoy",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0684.170": {
+  "lemma": "營",
+  "translit": "yíng, cuō",
+  "gloss": "encampment, barracks; manage",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0686.010": {
+  "lemma": "燿",
+  "translit": "yào, shuò, shào",
+  "gloss": "shine, dazzle; brilliant, radiant",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0688.260": {
+  "lemma": "爪",
+  "translit": "zhǎo, zhuǎ",
+  "gloss": "claw, nail, talon; animal feet",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0688.330": {
+  "lemma": "爭",
+  "translit": "zhēng, zhèng",
+  "gloss": "to dispute, fight, contend, strive",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0690.010": {
+  "lemma": "父",
+  "translit": "fù, fǔ",
+  "gloss": "father; Kangxi radical 88",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0690.220": {
+  "lemma": "爽",
+  "translit": "shuǎng, shuāng",
+  "gloss": "happy, cheerful; refreshing",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0694.180": {
+  "lemma": "牖",
+  "translit": "yǒu",
+  "gloss": "window; lead enlightenment",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0697.020": {
+  "lemma": "牝",
+  "translit": "pìn",
+  "gloss": "female of species; deep gorge",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0697.110": {
+  "lemma": "牡",
+  "translit": "mǔ",
+  "gloss": "male of animals; bolt of door",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0698.010": {
+  "lemma": "牢",
+  "translit": "láo, lào, lóu",
+  "gloss": "prison; stable, pen; secure",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0699.090": {
+  "lemma": "物",
+  "translit": "wù, wu",
+  "gloss": "thing, substance, creature",
+  "src": "UNIHAN",
+  "count": 37
+ },
+ "KX0705.270": {
+  "lemma": "犬",
+  "translit": "quǎn",
+  "gloss": "dog; radical number 94",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0707.130": {
+  "lemma": "狀",
+  "translit": "zhuàng",
+  "gloss": "form; appearance; shape; official",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0707.200": {
+  "lemma": "狂",
+  "translit": "kuáng, jué",
+  "gloss": "insane, mad; violent; wild",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0708.250": {
+  "lemma": "狎",
+  "translit": "xiá",
+  "gloss": "be familiar with; disrespect",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0709.120": {
+  "lemma": "狗",
+  "translit": "gǒu",
+  "gloss": "dog, Canis familiaris",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0713.260": {
+  "lemma": "猛",
+  "translit": "měng",
+  "gloss": "violent, savage, cruel; bold",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0715.200": {
+  "lemma": "猶",
+  "translit": "yóu, yáo",
+  "gloss": "like, similar to, just like, as",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0719.250": {
+  "lemma": "獨",
+  "translit": "dú",
+  "gloss": "alone, single, solitary, only",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0720.270": {
+  "lemma": "獵",
+  "translit": "liè",
+  "gloss": "hunt; field sports",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0721.030": {
+  "lemma": "獸",
+  "translit": "shòu",
+  "gloss": "beast, animal; bestial",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0725.011": {
+  "lemma": "玄",
+  "translit": "xuán, xuàn",
+  "gloss": "deep, profound, abstruse; Kangxi radical 95",
+  "src": "UNIHAN",
+  "count": 12
+ },
+ "KX0726.040": {
+  "lemma": "玉",
+  "translit": "yù",
+  "gloss": "jade, precious stone, gem",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0727.020": {
+  "lemma": "王",
+  "translit": "wáng, wàng, yù",
+  "gloss": "king, ruler; royal; surname",
+  "src": "UNIHAN",
+  "count": 13
+ },
+ "KX0730.270": {
+  "lemma": "珞",
+  "translit": "luò, lì",
+  "gloss": "kind of necklace",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0735.030": {
+  "lemma": "琭",
+  "translit": "lù",
+  "gloss": "jade like stone",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0737.180": {
+  "lemma": "瑕",
+  "translit": "xiá",
+  "gloss": "flaw in gem; fault, defect",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0742.290": {
+  "lemma": "璧",
+  "translit": "bì",
+  "gloss": "piece of jade with hole in it",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0753.190": {
+  "lemma": "甘",
+  "translit": "gān, hān",
+  "gloss": "sweetness; sweet, tasty",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0754.060": {
+  "lemma": "甚",
+  "translit": "shèn, shén",
+  "gloss": "great extent; considerably",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX0754.260": {
+  "lemma": "生",
+  "translit": "shēng, sheng",
+  "gloss": "life, living, lifetime; birth",
+  "src": "UNIHAN",
+  "count": 38
+ },
+ "KX0755.240": {
+  "lemma": "用",
+  "translit": "yòng, yong",
+  "gloss": "use, employ, apply, operate; use",
+  "src": "UNIHAN",
+  "count": 21
+ },
+ "KX0756.020": {
+  "lemma": "甫",
+  "translit": "fǔ, fu, fū, pǔ",
+  "gloss": "begin; man, father; great; a distance of ten li",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0756.110": {
+  "lemma": "田",
+  "translit": "tián",
+  "gloss": "field, arable land, cultivated",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0758.010": {
+  "lemma": "甲",
+  "translit": "jiǎ, jia",
+  "gloss": "armor, shell; fingernails; 1st heavenly stem",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0760.170": {
+  "lemma": "畋",
+  "translit": "tián",
+  "gloss": "till land, cultivate; hunt",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0760.220": {
+  "lemma": "畏",
+  "translit": "wèi, wēi, wěi",
+  "gloss": "fear, dread, awe, reverence",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0761.120": {
+  "lemma": "畜",
+  "translit": "chù, xù",
+  "gloss": "livestock, domestic animals",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0763.180": {
+  "lemma": "異",
+  "translit": "yì",
+  "gloss": "different, unusual, strange",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0764.180": {
+  "lemma": "當",
+  "translit": "dāng, dàng, dang",
+  "gloss": "bear, accept, undertake; just",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0767.230": {
+  "lemma": "疏",
+  "translit": "shū",
+  "gloss": "neglect; careless, lax",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0770.280": {
+  "lemma": "疵",
+  "translit": "cī, zī, zhài, jì",
+  "gloss": "flaw, fault, defect; disease",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0772.060": {
+  "lemma": "病",
+  "translit": "bìng",
+  "gloss": "illness, sickness, disease",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX0784.070": {
+  "lemma": "登",
+  "translit": "dēng, dé",
+  "gloss": "rise, mount, board, climb",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0784.100": {
+  "lemma": "發",
+  "translit": "fā, fa, fà, bō",
+  "gloss": "issue, dispatch, send out, emit",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0785.010": {
+  "lemma": "白",
+  "translit": "bái, bai, bó",
+  "gloss": "white; pure, unblemished; bright",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0785.040": {
+  "lemma": "百",
+  "translit": "bǎi, bó, mò",
+  "gloss": "one hundred; numerous, many",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0786.120": {
+  "lemma": "皆",
+  "translit": "jiē",
+  "gloss": "all, every, everybody",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0789.250": {
+  "lemma": "皦",
+  "translit": "jiǎo",
+  "gloss": "bright white; bright, clear",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0793.070": {
+  "lemma": "盈",
+  "translit": "yíng",
+  "gloss": "fill; full, overflowing; surplus",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0793.180": {
+  "lemma": "益",
+  "translit": "yì",
+  "gloss": "profit, benefit; advantage; hexagram ䷩",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX0794.210": {
+  "lemma": "盜",
+  "translit": "dào",
+  "gloss": "rob, steal; thief, bandit",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0798.250": {
+  "lemma": "目",
+  "translit": "mù",
+  "gloss": "eye; look, see; division, topic; Kangxi radical 109",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0800.010": {
+  "lemma": "盲",
+  "translit": "máng",
+  "gloss": "blind; unperceptive, shortsighted",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0800.050": {
+  "lemma": "直",
+  "translit": "zhí",
+  "gloss": "straight, erect, vertical",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0800.180": {
+  "lemma": "相",
+  "translit": "xiāng, xiàng",
+  "gloss": "mutual, reciprocal, each other",
+  "src": "UNIHAN",
+  "count": 14
+ },
+ "KX0805.010": {
+  "lemma": "真",
+  "translit": "zhēn",
+  "gloss": "real, actual, true, genuine",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0807.150": {
+  "lemma": "眾",
+  "translit": "zhòng",
+  "gloss": "masses, people, multitude, crowd",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX0822.040": {
+  "lemma": "矜",
+  "translit": "jīn, guān, qín",
+  "gloss": "pity, feel sorry for, show sympathy",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0823.370": {
+  "lemma": "矣",
+  "translit": "yǐ, xián",
+  "gloss": "particle of completed action",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0824.010": {
+  "lemma": "知",
+  "translit": "zhī, zhì",
+  "gloss": "know, perceive, comprehend",
+  "src": "UNIHAN",
+  "count": 57
+ },
+ "KX0824.330": {
+  "lemma": "短",
+  "translit": "duǎn",
+  "gloss": "short; brief; deficient, lacking",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0827.010": {
+  "lemma": "石",
+  "translit": "shí, dàn",
+  "gloss": "stone, rock, mineral; Kangxi radical 112",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0839.200": {
+  "lemma": "示",
+  "translit": "shì, qí, zhì, shí",
+  "gloss": "show, manifest; demonstrate; Kangxi radical 113",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0839.260": {
+  "lemma": "社",
+  "translit": "shè",
+  "gloss": "god of the soil and altars to him; group of families; company, society",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0840.010": {
+  "lemma": "祀",
+  "translit": "sì",
+  "gloss": "to sacrifice, worship",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0842.030": {
+  "lemma": "神",
+  "translit": "shén, shen, shēn",
+  "gloss": "spirit, god, supernatural being",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0842.160": {
+  "lemma": "祥",
+  "translit": "xiáng",
+  "gloss": "good luck, good omen; happiness",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0843.070": {
+  "lemma": "祭",
+  "translit": "jì, zhài",
+  "gloss": "sacrifice to, worship",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0844.310": {
+  "lemma": "禍",
+  "translit": "huò",
+  "gloss": "misfortune, calamity, disaster",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0845.020": {
+  "lemma": "福",
+  "translit": "fú, fù",
+  "gloss": "happiness, good fortune, blessing",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0847.070": {
+  "lemma": "禮",
+  "translit": "lǐ",
+  "gloss": "social custom; manners; courtesy; rites",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0849.050": {
+  "lemma": "私",
+  "translit": "sī",
+  "gloss": "private, personal; secret",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0853.220": {
+  "lemma": "稅",
+  "translit": "shuì",
+  "gloss": "taxes, revenue, duty; tax",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0856.240": {
+  "lemma": "稱",
+  "translit": "chēng, chèn, chèng",
+  "gloss": "call; name, brand; address; say",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0857.190": {
+  "lemma": "稷",
+  "translit": "jì, zè",
+  "gloss": "god of cereals; minister of agriculture",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0858.050": {
+  "lemma": "穀",
+  "translit": "gǔ",
+  "gloss": "corn, grain, cereal; lucky",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0858.131": {
+  "lemma": "稽",
+  "translit": "jī, qǐ",
+  "gloss": "examine, investigate; delay",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0859.240": {
+  "lemma": "積",
+  "translit": "jī",
+  "gloss": "accumulate, store up, amass",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0864.220": {
+  "lemma": "窈",
+  "translit": "yǎo, yào",
+  "gloss": "obscure, secluded; refined",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0866.610": {
+  "lemma": "窪",
+  "translit": "wā",
+  "gloss": "hollow; pit; depression; swamp",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0867.100": {
+  "lemma": "窮",
+  "translit": "qióng",
+  "gloss": "poor, destitute, impoverished",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0868.050": {
+  "lemma": "窺",
+  "translit": "kuī, kuǐ",
+  "gloss": "peep, watch, spy on, pry",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0870.170": {
+  "lemma": "立",
+  "translit": "lì, wèi",
+  "gloss": "stand; let stand; establish, set",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0872.290": {
+  "lemma": "竭",
+  "translit": "jié",
+  "gloss": "put forth great effort; exhaust",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0879.030": {
+  "lemma": "笑",
+  "translit": "xiào",
+  "gloss": "smile, laugh, giggle; snicker",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0882.260": {
+  "lemma": "筋",
+  "translit": "jīn, qián",
+  "gloss": "muscles; tendons",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0883.180": {
+  "lemma": "策",
+  "translit": "cè",
+  "gloss": "scheme, plan; to whip; urge",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0894.290": {
+  "lemma": "篤",
+  "translit": "dǔ",
+  "gloss": "deep, true, sincere, genuine",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0903.080": {
+  "lemma": "籌",
+  "translit": "chóu, táo",
+  "gloss": "chip, tally, token; raise money",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0905.180": {
+  "lemma": "籥",
+  "translit": "yuè",
+  "gloss": "key; woodwind instrument",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0910.100": {
+  "lemma": "精",
+  "translit": "jīng, qíng, jìng",
+  "gloss": "essence; semen; spirit",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0912.260": {
+  "lemma": "糞",
+  "translit": "fèn",
+  "gloss": "manure, dung, night soil",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0915.130": {
+  "lemma": "紀",
+  "translit": "jì, jǐ",
+  "gloss": "record, annal, historical account",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0915.210": {
+  "lemma": "約",
+  "translit": "yuē, yāo, yào, dì",
+  "gloss": "treaty, agreement, covenant",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0918.060": {
+  "lemma": "紛",
+  "translit": "fēn",
+  "gloss": "in disorder, scattered, tangled",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0918.110": {
+  "lemma": "素",
+  "translit": "sù",
+  "gloss": "white (silk); plain; vegetarian; formerly; normally",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0919.350": {
+  "lemma": "累",
+  "translit": "lèi, lěi, léi, lǜ, liè",
+  "gloss": "tired; implicate, involve; bother",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0919.360": {
+  "lemma": "細",
+  "translit": "xì",
+  "gloss": "fine, tiny; slender, thin",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0921.010": {
+  "lemma": "終",
+  "translit": "zhōng",
+  "gloss": "end; finally, in the end",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX0921.340": {
+  "lemma": "結",
+  "translit": "jié, jiē, jì",
+  "gloss": "knot, tie; join, connect",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0922.040": {
+  "lemma": "絕",
+  "translit": "jué",
+  "gloss": "cut, sever, break off, terminate",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0928.010": {
+  "lemma": "網",
+  "translit": "wǎng",
+  "gloss": "net, web; network",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0928.040": {
+  "lemma": "綵",
+  "translit": "cǎi",
+  "gloss": "varicolored silk; variegated",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0928.170": {
+  "lemma": "綿",
+  "translit": "mián",
+  "gloss": "cotton wad; wool; soft, downy",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0939.150": {
+  "lemma": "繟",
+  "translit": "chǎn, chán",
+  "gloss": "",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0940.040": {
+  "lemma": "繩",
+  "translit": "shéng, sheng, yìng, mǐn, shèng",
+  "gloss": "rope, string, cord; measure, restrain",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX0942.300": {
+  "lemma": "纇",
+  "translit": "lèi",
+  "gloss": "knot; blemish, flaw, wicked",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0945.040": {
+  "lemma": "缺",
+  "translit": "quē, kuǐ",
+  "gloss": "be short of, lack; gap, deficit",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0948.130": {
+  "lemma": "罪",
+  "translit": "zuì, zui",
+  "gloss": "crime, sin, vice; evil; hardship",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0948.200": {
+  "lemma": "置",
+  "translit": "zhì, zhi",
+  "gloss": "place, lay out; set aside",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0951.100": {
+  "lemma": "美",
+  "translit": "měi",
+  "gloss": "beautiful, pretty; pleasing",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX0952.320": {
+  "lemma": "義",
+  "translit": "yì, yí, xī",
+  "gloss": "right conduct, righteousness",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX0954.240": {
+  "lemma": "羸",
+  "translit": "léi, lián",
+  "gloss": "weak, lean, emaciated, exhausted",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0956.230": {
+  "lemma": "習",
+  "translit": "xí",
+  "gloss": "practice; flapping wings",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0960.250": {
+  "lemma": "老",
+  "translit": "lǎo",
+  "gloss": "old, aged; experienced; Kangxi radical 125",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0961.010": {
+  "lemma": "者",
+  "translit": "zhě",
+  "gloss": "that which; he who; those who",
+  "src": "UNIHAN",
+  "count": 93
+ },
+ "KX0961.180": {
+  "lemma": "而",
+  "translit": "ér, néng",
+  "gloss": "and; and then; and yet; but; Kangxi radical 126",
+  "src": "UNIHAN",
+  "count": 120
+ },
+ "KX0965.050": {
+  "lemma": "耳",
+  "translit": "ěr, réng",
+  "gloss": "ear; merely, only; handle; Kangxi radical 128",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0967.220": {
+  "lemma": "聖",
+  "translit": "shèng",
+  "gloss": "holy, sacred; sage, saint",
+  "src": "UNIHAN",
+  "count": 33
+ },
+ "KX0968.110": {
+  "lemma": "聞",
+  "translit": "wén, wèn",
+  "gloss": "hear; smell; make known; news",
+  "src": "UNIHAN",
+  "count": 7
+ },
+ "KX0969.180": {
+  "lemma": "聲",
+  "translit": "shēng, sheng",
+  "gloss": "sound, voice, noise; tone; music",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0970.240": {
+  "lemma": "聽",
+  "translit": "tīng, ting",
+  "gloss": "hear, listen; understand; obey",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0970.260": {
+  "lemma": "聾",
+  "translit": "lóng",
+  "gloss": "deaf",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0971.150": {
+  "lemma": "肆",
+  "translit": "sì, tì",
+  "gloss": "indulge; excess; numeral four; particle meaning now, therefore; shop",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0973.250": {
+  "lemma": "肖",
+  "translit": "xiào, xiāo",
+  "gloss": "look like, resemble, be like",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX0976.140": {
+  "lemma": "育",
+  "translit": "yù, yō, zhòu",
+  "gloss": "produce, give birth to; educate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX0981.160": {
+  "lemma": "能",
+  "translit": "néng, tái, nái, nài, xióng",
+  "gloss": "to be able; can, permitted to; ability",
+  "src": "UNIHAN",
+  "count": 33
+ },
+ "KX0982.030": {
+  "lemma": "脆",
+  "translit": "cuì",
+  "gloss": "crisp; fragile, frail; brittle",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0984.120": {
+  "lemma": "脫",
+  "translit": "tuō",
+  "gloss": "take off, peel off, strip",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0990.020": {
+  "lemma": "腹",
+  "translit": "fù",
+  "gloss": "stomach, belly, abdomen; inside",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0996.090": {
+  "lemma": "臂",
+  "translit": "bì, bei",
+  "gloss": "arm",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX0999.130": {
+  "lemma": "臣",
+  "translit": "chén",
+  "gloss": "minister, statesman, official; Kangxi radical 131",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1000.070": {
+  "lemma": "自",
+  "translit": "zì",
+  "gloss": "self, private, personal; from; Kangxi radical 132",
+  "src": "UNIHAN",
+  "count": 33
+ },
+ "KX1001.110": {
+  "lemma": "至",
+  "translit": "zhì, dié",
+  "gloss": "reach, arrive; extremely, very; Kangxi radical 133",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX1001.211": {
+  "lemma": "致",
+  "translit": "zhì, zhuì",
+  "gloss": "send, deliver, present; cause",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX1002.050": {
+  "lemma": "臺",
+  "translit": "tái",
+  "gloss": "tower, lookout; stage, platform",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1004.130": {
+  "lemma": "與",
+  "translit": "yǔ, yù, yú",
+  "gloss": "and; with; to; for; give, grant",
+  "src": "UNIHAN",
+  "count": 15
+ },
+ "KX1005.050": {
+  "lemma": "興",
+  "translit": "xìng, xīng, xìn",
+  "gloss": "thrive, prosper, flourish",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1005.091": {
+  "lemma": "舉",
+  "translit": "jǔ, ju",
+  "gloss": "raise, lift up; recommend",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1006.230": {
+  "lemma": "舍",
+  "translit": "shě, shè, shì",
+  "gloss": "house, dwelling; dwell, reside",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1008.240": {
+  "lemma": "舟",
+  "translit": "zhōu",
+  "gloss": "boat, ship; Kangxi radical 137",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1014.020": {
+  "lemma": "色",
+  "translit": "sè, shǎi",
+  "gloss": "color, tint, hue, shade; form, body; beauty, desire for beauty; Kangxi radical 139",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1021.070": {
+  "lemma": "芸",
+  "translit": "yún, yùn",
+  "gloss": "rue, herb used to keep insects away; to cut grass or weeds; art, talent, ability, craft, technique, performance, acting, trick, stunt",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1021.100": {
+  "lemma": "芻",
+  "translit": "chú, zōu",
+  "gloss": "mow, cut grass; hay, fodder",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1023.120": {
+  "lemma": "若",
+  "translit": "ruò, rě, ré, rè",
+  "gloss": "if, supposing, assuming; similar",
+  "src": "UNIHAN",
+  "count": 46
+ },
+ "KX1030.170": {
+  "lemma": "草",
+  "translit": "cǎo, zào",
+  "gloss": "grass, straw, thatch, herbs",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1031.080": {
+  "lemma": "荒",
+  "translit": "huāng, huǎng, kāng, huáng",
+  "gloss": "wasteland, desert; uncultivated",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1031.381": {
+  "lemma": "荊",
+  "translit": "jīng",
+  "gloss": "thorns; brambles; my wife; cane",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1035.130": {
+  "lemma": "莫",
+  "translit": "mò, mo, mù",
+  "gloss": "do not, is not, can not; negative",
+  "src": "UNIHAN",
+  "count": 20
+ },
+ "KX1039.140": {
+  "lemma": "華",
+  "translit": "huá, huà, huā, kuā",
+  "gloss": "flowery; illustrious; Chinese",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1042.330": {
+  "lemma": "萬",
+  "translit": "wàn",
+  "gloss": "ten thousand; innumerable",
+  "src": "UNIHAN",
+  "count": 21
+ },
+ "KX1048.250": {
+  "lemma": "蒞",
+  "translit": "lì",
+  "gloss": "reach, arrive; manage",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1051.120": {
+  "lemma": "蓋",
+  "translit": "gài, gai, gě",
+  "gloss": "cover, hide, protect",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1056.150": {
+  "lemma": "蔽",
+  "translit": "bì, biē, piē",
+  "gloss": "cover, hide, conceal; shelter",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1059.020": {
+  "lemma": "蕪",
+  "translit": "wú, wǔ",
+  "gloss": "luxurious growth of weeds",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1060.120": {
+  "lemma": "薄",
+  "translit": "báo, bó, bò, bù",
+  "gloss": "thin, slight, weak; poor, stingy",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1064.220": {
+  "lemma": "藏",
+  "translit": "cáng, zàng, zāng",
+  "gloss": "hide, conceal; hoard, store up",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1073.030": {
+  "lemma": "虎",
+  "translit": "hǔ, hu, hù",
+  "gloss": "tiger; brave, fierce; surname",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1073.250": {
+  "lemma": "處",
+  "translit": "chù, chǔ, chu, jù",
+  "gloss": "place, locale; department",
+  "src": "UNIHAN",
+  "count": 15
+ },
+ "KX1074.110": {
+  "lemma": "虛",
+  "translit": "xū",
+  "gloss": "false, worthless; empty, hollow; 11th lunar mansion, determinative star β Aquarii (Sadalsuud)",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX1074.290": {
+  "lemma": "號",
+  "translit": "hào, hao, háo",
+  "gloss": "mark, sign; symbol; number",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1077.030": {
+  "lemma": "虺",
+  "translit": "huǐ, huī",
+  "gloss": "large poisonous snake",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1080.200": {
+  "lemma": "蛇",
+  "translit": "shé, yí, tuó, chí",
+  "gloss": "snake",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1084.060": {
+  "lemma": "蜂",
+  "translit": "fēng",
+  "gloss": "bee, wasp, hornet",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1094.480": {
+  "lemma": "螫",
+  "translit": "shì",
+  "gloss": "poison; sting; poisonous insect",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1099.240": {
+  "lemma": "蠆",
+  "translit": "chài",
+  "gloss": "a kind of scorpion; a sting in the tail",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1108.310": {
+  "lemma": "行",
+  "translit": "xíng, háng, hàng, héng, xìng",
+  "gloss": "go; walk; move, travel; circulate; Kangxi radical 144",
+  "src": "UNIHAN",
+  "count": 20
+ },
+ "KX1109.290": {
+  "lemma": "衛",
+  "translit": "wèi",
+  "gloss": "guard, protect, defend",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1111.010": {
+  "lemma": "衣",
+  "translit": "yī, yì",
+  "gloss": "clothes, clothing; cover, skin; Kangxi radical 145",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1115.100": {
+  "lemma": "被",
+  "translit": "bèi, bì, pī, pì",
+  "gloss": "passive indicator 'by'; bedding",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1116.180": {
+  "lemma": "裂",
+  "translit": "liè, liě",
+  "gloss": "split, crack, break open; rend",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1117.300": {
+  "lemma": "補",
+  "translit": "bǔ",
+  "gloss": "mend, patch, fix, repair, restore",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1120.420": {
+  "lemma": "褐",
+  "translit": "hè",
+  "gloss": "coarse woolen cloth; dull, dark",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1127.060": {
+  "lemma": "襲",
+  "translit": "xí",
+  "gloss": "raid, attack; inherit",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1128.160": {
+  "lemma": "要",
+  "translit": "yào, yāo, yǎo",
+  "gloss": "necessary, essential; necessity",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1129.090": {
+  "lemma": "覆",
+  "translit": "fù",
+  "gloss": "cover; tip over; return; reply",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1133.010": {
+  "lemma": "見",
+  "translit": "jiàn, xiàn, jian",
+  "gloss": "see, observe, behold; perceive; Kangxi radical 147",
+  "src": "UNIHAN",
+  "count": 14
+ },
+ "KX1134.210": {
+  "lemma": "視",
+  "translit": "shì, shi",
+  "gloss": "look at, inspect, observe, see",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1136.120": {
+  "lemma": "親",
+  "translit": "qīn, qin, qìng",
+  "gloss": "relatives, parents; intimate",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX1138.030": {
+  "lemma": "覽",
+  "translit": "lǎn, làn",
+  "gloss": "look at, inspect; perceive",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1138.140": {
+  "lemma": "觀",
+  "translit": "guān, guàn",
+  "gloss": "see, observe, view; appearance; hexagram ䷓",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX1139.060": {
+  "lemma": "角",
+  "translit": "jiǎo, jué, lù, gǔ",
+  "gloss": "horn; angle, corner; point; Kangxi radical 148; 1st lunar mansion, determinative star Spica",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1142.010": {
+  "lemma": "解",
+  "translit": "jiě, jiè, xiè",
+  "gloss": "loosen, unfasten, untie; explain; hexagram ䷧",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1146.010": {
+  "lemma": "言",
+  "translit": "yán, yàn, yín",
+  "gloss": "words, speech; speak, say; Kangxi radical 149",
+  "src": "UNIHAN",
+  "count": 21
+ },
+ "KX1150.090": {
+  "lemma": "訥",
+  "translit": "nè",
+  "gloss": "slow of speech; mumble; stammer",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1158.090": {
+  "lemma": "詰",
+  "translit": "jié",
+  "gloss": "question, interrogate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1163.120": {
+  "lemma": "誠",
+  "translit": "chéng",
+  "gloss": "sincere, honest; true, real",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1165.110": {
+  "lemma": "誰",
+  "translit": "shuí, shéi",
+  "gloss": "who? whom? whose? anyone?",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1171.090": {
+  "lemma": "諱",
+  "translit": "huì",
+  "gloss": "conceal; shun; regard as taboo",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1173.020": {
+  "lemma": "諾",
+  "translit": "nuò",
+  "gloss": "promise; assent, approve",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1173.070": {
+  "lemma": "謀",
+  "translit": "móu, mou",
+  "gloss": "plan, scheme; stratagem",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1173.120": {
+  "lemma": "謂",
+  "translit": "wèi",
+  "gloss": "say, tell; call, name; be called",
+  "src": "UNIHAN",
+  "count": 30
+ },
+ "KX1177.220": {
+  "lemma": "謫",
+  "translit": "zhé, zé",
+  "gloss": "charge, blame; disgrace; demote; punish",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1181.170": {
+  "lemma": "識",
+  "translit": "shí, shì, shi, zhì",
+  "gloss": "recognize, understand, know",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1183.160": {
+  "lemma": "譬",
+  "translit": "pì",
+  "gloss": "metaphor, simile, example",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1185.070": {
+  "lemma": "譽",
+  "translit": "yù",
+  "gloss": "fame, reputation; praise",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1189.010": {
+  "lemma": "谷",
+  "translit": "gǔ, yù, lù",
+  "gloss": "valley, gorge, ravine; Kangxi radical 150",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX1190.210": {
+  "lemma": "谿",
+  "translit": "xī, jī",
+  "gloss": "valley, gorge; mountain stream",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1191.200": {
+  "lemma": "豈",
+  "translit": "qǐ, kǎi",
+  "gloss": "how? what?",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1193.120": {
+  "lemma": "豐",
+  "translit": "fēng",
+  "gloss": "abundant, lush, bountiful, plenty; hexagram ䷶",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1195.210": {
+  "lemma": "象",
+  "translit": "xiàng",
+  "gloss": "elephant; ivory; figure, image",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX1197.200": {
+  "lemma": "豫",
+  "translit": "yù, xiè, shū",
+  "gloss": "relaxed, comfortable, at ease; hexagram ䷏",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1204.030": {
+  "lemma": "貞",
+  "translit": "zhēn, zhēng",
+  "gloss": "virtuous, chaste, pure; loyal",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1204.060": {
+  "lemma": "負",
+  "translit": "fù, fu",
+  "gloss": "load, burden; carry, bear",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1204.110": {
+  "lemma": "財",
+  "translit": "cái",
+  "gloss": "wealth, valuables, riches",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1205.100": {
+  "lemma": "貧",
+  "translit": "pín",
+  "gloss": "poor, impoverished, needy",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1205.120": {
+  "lemma": "貨",
+  "translit": "huò",
+  "gloss": "goods, commodities, products",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX1205.190": {
+  "lemma": "責",
+  "translit": "zé, zhài",
+  "gloss": "one's responsibility, duty",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1206.150": {
+  "lemma": "貴",
+  "translit": "guì",
+  "gloss": "expensive, costly, valuable",
+  "src": "UNIHAN",
+  "count": 22
+ },
+ "KX1206.220": {
+  "lemma": "貸",
+  "translit": "dài, tè",
+  "gloss": "lend; borrow; pardon",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1207.040": {
+  "lemma": "費",
+  "translit": "fèi, fú, bì",
+  "gloss": "expenses, expenditures, fee",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1208.050": {
+  "lemma": "資",
+  "translit": "zī, zì",
+  "gloss": "property; wealth; capital",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1208.140": {
+  "lemma": "賊",
+  "translit": "zéi",
+  "gloss": "thief, traitor",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1208.370": {
+  "lemma": "賓",
+  "translit": "bīn",
+  "gloss": "guest, visitor; surname; submit",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1209.280": {
+  "lemma": "賢",
+  "translit": "xián, xiàn",
+  "gloss": "virtuous, worthy, good; able",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1209.350": {
+  "lemma": "賤",
+  "translit": "jiàn",
+  "gloss": "mean, low; cheap, worthless",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1210.070": {
+  "lemma": "質",
+  "translit": "zhì",
+  "gloss": "matter, material, substance",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1211.470": {
+  "lemma": "贅",
+  "translit": "zhuì",
+  "gloss": "unnecessary, superfluous",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1213.220": {
+  "lemma": "赤",
+  "translit": "chì",
+  "gloss": "red; bare; Kangxi radical 155",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1215.010": {
+  "lemma": "走",
+  "translit": "zǒu",
+  "gloss": "walk, go on foot; run; leave; Kangxi radical 156",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1215.150": {
+  "lemma": "起",
+  "translit": "qǐ",
+  "gloss": "rise, stand up; go up; begin",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1216.140": {
+  "lemma": "超",
+  "translit": "chāo, chǎo, chào, tiào",
+  "gloss": "jump over, leap over; surpass",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1221.170": {
+  "lemma": "足",
+  "translit": "zú, jù",
+  "gloss": "foot; attain, satisfy, enough; Kangxi radical 156",
+  "src": "UNIHAN",
+  "count": 19
+ },
+ "KX1224.160": {
+  "lemma": "跡",
+  "translit": "jī",
+  "gloss": "search, track, trace",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1225.010": {
+  "lemma": "跨",
+  "translit": "kuà, kù, kuā, kuǎ",
+  "gloss": "straddle, bestride, ride; carry",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1233.410": {
+  "lemma": "蹶",
+  "translit": "jué, juě, guì",
+  "gloss": "stumble, fall down; trample",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1234.210": {
+  "lemma": "躁",
+  "translit": "zào",
+  "gloss": "tense, excited, irritable",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1237.010": {
+  "lemma": "身",
+  "translit": "shēn, juān",
+  "gloss": "body; trunk, hull; Kangxi radical 158",
+  "src": "UNIHAN",
+  "count": 23
+ },
+ "KX1239.010": {
+  "lemma": "車",
+  "translit": "chē, jū",
+  "gloss": "cart, vehicle; carry in a cart; Kangxi radical 159",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1239.110": {
+  "lemma": "軍",
+  "translit": "jūn",
+  "gloss": "army, military; soldiers, troops",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX1242.310": {
+  "lemma": "較",
+  "translit": "jiào, jué, xiào",
+  "gloss": "compare; comparatively, more",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1243.120": {
+  "lemma": "載",
+  "translit": "zài, zǎi, dài, zāi, zī",
+  "gloss": "load; carry; transport, convey",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1244.050": {
+  "lemma": "輔",
+  "translit": "fǔ",
+  "gloss": "cheek bone; protective; assist",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1244.090": {
+  "lemma": "輕",
+  "translit": "qīng, qìng",
+  "gloss": "light; easy, simple; gentle",
+  "src": "UNIHAN",
+  "count": 8
+ },
+ "KX1244.260": {
+  "lemma": "輜",
+  "translit": "zī, zì",
+  "gloss": "a supply cart, covered wagon, dray",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1244.320": {
+  "lemma": "輟",
+  "translit": "chuò",
+  "gloss": "stop, suspend, halt",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1246.270": {
+  "lemma": "輻",
+  "translit": "fú",
+  "gloss": "spokes of wheel",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1247.170": {
+  "lemma": "輿",
+  "translit": "yú, yù",
+  "gloss": "cart, palanquin; public opinion",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1247.280": {
+  "lemma": "轂",
+  "translit": "gǔ, gū",
+  "gloss": "hub of wheel",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1248.230": {
+  "lemma": "轍",
+  "translit": "zhé",
+  "gloss": "wagon ruts, wheel tracks",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1252.080": {
+  "lemma": "辭",
+  "translit": "cí",
+  "gloss": "words, speech, expression, phrase",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1252.140": {
+  "lemma": "辯",
+  "translit": "biàn, pián, biǎn, bàn",
+  "gloss": "dispute, argue, debate, discuss",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1252.210": {
+  "lemma": "辱",
+  "translit": "rǔ",
+  "gloss": "humiliate, insult, abuse",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX1254.030": {
+  "lemma": "迎",
+  "translit": "yíng, yìng",
+  "gloss": "receive, welcome, greet",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1255.230": {
+  "lemma": "迷",
+  "translit": "mí, mì",
+  "gloss": "bewitch, charm, infatuate",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1256.140": {
+  "lemma": "退",
+  "translit": "tuì",
+  "gloss": "step back, retreat, withdraw",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1258.040": {
+  "lemma": "通",
+  "translit": "tōng, tòng",
+  "gloss": "pass through; common; communicate",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1258.080": {
+  "lemma": "逝",
+  "translit": "shì",
+  "gloss": "pass away; die",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1259.300": {
+  "lemma": "進",
+  "translit": "jìn",
+  "gloss": "advance, make progress, enter",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1260.320": {
+  "lemma": "遂",
+  "translit": "suì, suí",
+  "gloss": "comply with, follow along; thereupon",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1261.070": {
+  "lemma": "遇",
+  "translit": "yù, yóng, ǒu",
+  "gloss": "meet, come across, encounter",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1261.220": {
+  "lemma": "過",
+  "translit": "guò, guo, guō, huò",
+  "gloss": "pass, pass through, go across",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX1262.060": {
+  "lemma": "道",
+  "translit": "dào, dao, dǎo",
+  "gloss": "path, road, street; method, way",
+  "src": "UNIHAN",
+  "count": 76
+ },
+ "KX1262.100": {
+  "lemma": "達",
+  "translit": "dá, tà",
+  "gloss": "arrive at, reach; intelligent",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1263.120": {
+  "lemma": "遠",
+  "translit": "yuǎn, yuàn",
+  "gloss": "distant, remote, far; profound",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX1265.180": {
+  "lemma": "遺",
+  "translit": "yí, wèi, suí",
+  "gloss": "lose; articles lost; omit",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1269.140": {
+  "lemma": "邪",
+  "translit": "xié, yé, yá, xú, shé",
+  "gloss": "wrong, evil, depraved, vicious, perverse, heterodox",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1271.110": {
+  "lemma": "郊",
+  "translit": "jiāo",
+  "gloss": "suburbs; waste land, open spaces",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1275.021": {
+  "lemma": "鄉",
+  "translit": "xiāng, xiǎng, xiàng",
+  "gloss": "country; rural; village",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1276.180": {
+  "lemma": "鄙",
+  "translit": "bǐ",
+  "gloss": "mean; low",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1278.080": {
+  "lemma": "鄰",
+  "translit": "lín, lìn",
+  "gloss": "neighbor; neighborhood",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1280.090": {
+  "lemma": "配",
+  "translit": "pèi",
+  "gloss": "match, pair; equal; blend",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1290.170": {
+  "lemma": "釋",
+  "translit": "shì, yì",
+  "gloss": "interpret, elucidate; release",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1291.020": {
+  "lemma": "里",
+  "translit": "lǐ, li",
+  "gloss": "unit of distance; village; lane; Kangxi radical 166",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1291.030": {
+  "lemma": "重",
+  "translit": "zhòng, chóng, tóng",
+  "gloss": "heavy, weighty; double",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX1295.010": {
+  "lemma": "金",
+  "translit": "jīn, jìn",
+  "gloss": "gold; metals in general; money; Kangxi radical 167",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1306.030": {
+  "lemma": "銳",
+  "translit": "ruì",
+  "gloss": "sharp, keen, acute, pointed",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1318.170": {
+  "lemma": "鎮",
+  "translit": "zhèn, zhēn, tián",
+  "gloss": "town, market place; suppress",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1327.290": {
+  "lemma": "鑿",
+  "translit": "záo, zuò, zú, zào",
+  "gloss": "chisel; bore, pierce",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1328.070": {
+  "lemma": "長",
+  "translit": "zhǎng, cháng, zhàng",
+  "gloss": "long; length; excel in; leader; Kangxi radical 168",
+  "src": "UNIHAN",
+  "count": 16
+ },
+ "KX1329.530": {
+  "lemma": "門",
+  "translit": "mén, men",
+  "gloss": "gate, door, entrance, opening; Kangxi radical 169",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX1330.140": {
+  "lemma": "閉",
+  "translit": "bì",
+  "gloss": "shut, close; obstruct, block up",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1331.050": {
+  "lemma": "開",
+  "translit": "kāi, qiān",
+  "gloss": "open; initiate, begin, start",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1332.030": {
+  "lemma": "閒",
+  "translit": "xián, jiān, jiàn, jiǎn",
+  "gloss": "leisure; idle; peaceful, tranquil, calm",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1333.010": {
+  "lemma": "間",
+  "translit": "jiān, jian, jiàn, jiǎn",
+  "gloss": "interval, space; place, between",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1333.091": {
+  "lemma": "悶",
+  "translit": "mèn, mēn",
+  "gloss": "gloomy, depressed, melancholy",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX1336.070": {
+  "lemma": "閱",
+  "translit": "yuè",
+  "gloss": "examine, inspect, review, read",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1340.020": {
+  "lemma": "闔",
+  "translit": "hé",
+  "gloss": "close; whole, entire; all; leaf",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1341.090": {
+  "lemma": "關",
+  "translit": "guān, wān, wǎn",
+  "gloss": "frontier pass; close; relation",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1348.060": {
+  "lemma": "阿",
+  "translit": "ā, a, ē, ě, ǎ, à",
+  "gloss": "prefix for people's names; used in transliteration",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1349.120": {
+  "lemma": "降",
+  "translit": "jiàng, xiáng, xiàng",
+  "gloss": "descend, fall, drop; lower, down",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1352.080": {
+  "lemma": "除",
+  "translit": "chú, zhù, shū",
+  "gloss": "eliminate, remove, except",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1353.060": {
+  "lemma": "陰",
+  "translit": "yīn, yìn, ān",
+  "gloss": "the passive, female principle in Chinese philosophy (yin); dark; secret",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1353.190": {
+  "lemma": "陳",
+  "translit": "chén, zhèn",
+  "gloss": "exhibit, display; plead; surname",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1355.010": {
+  "lemma": "陸",
+  "translit": "lù, liù",
+  "gloss": "land, continental; army",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1355.150": {
+  "lemma": "陽",
+  "translit": "yáng",
+  "gloss": "the active, male principle in Chinese philosophy (yang); light; sun",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1356.190": {
+  "lemma": "隅",
+  "translit": "yú",
+  "gloss": "corner, nook, remote place",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1361.040": {
+  "lemma": "隨",
+  "translit": "suí",
+  "gloss": "follow, listen to, submit; to accompany; subsequently, then; hexagram ䷐",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1362.150": {
+  "lemma": "隱",
+  "translit": "yǐn, yìn",
+  "gloss": "hide, conceal; hidden, secret",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1362.220": {
+  "lemma": "隳",
+  "translit": "huī",
+  "gloss": "to destroy; to overthrow",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1365.120": {
+  "lemma": "雄",
+  "translit": "xióng",
+  "gloss": "male of species; hero; manly",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1366.110": {
+  "lemma": "雌",
+  "translit": "cí",
+  "gloss": "female; feminine; gentle, soft",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1368.220": {
+  "lemma": "雖",
+  "translit": "suī",
+  "gloss": "although, even if",
+  "src": "UNIHAN",
+  "count": 6
+ },
+ "KX1369.020": {
+  "lemma": "雞",
+  "translit": "jī",
+  "gloss": "chickens; domestic fowl",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1369.160": {
+  "lemma": "離",
+  "translit": "lí, lì, lǐ, chī, gǔ",
+  "gloss": "leave, depart; go away; separate; trigram ☲; hexagram ䷝",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1370.050": {
+  "lemma": "難",
+  "translit": "nán, nan, nàn, nuó",
+  "gloss": "difficult, arduous, hard; unable",
+  "src": "UNIHAN",
+  "count": 13
+ },
+ "KX1371.180": {
+  "lemma": "雨",
+  "translit": "yǔ, yù",
+  "gloss": "rain; rainy; Kangxi radical 173",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1378.220": {
+  "lemma": "露",
+  "translit": "lù, lòu",
+  "gloss": "dew; bare, open, exposed",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1380.240": {
+  "lemma": "靈",
+  "translit": "líng, ling",
+  "gloss": "spirit, soul; spiritual world",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1382.030": {
+  "lemma": "靜",
+  "translit": "jìng, jing",
+  "gloss": "quiet, still, motionless; gentle",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX1382.110": {
+  "lemma": "非",
+  "translit": "fēi, fěi",
+  "gloss": "not, negative, non-; oppose; Kangxi radical 175",
+  "src": "UNIHAN",
+  "count": 10
+ },
+ "KX1396.250": {
+  "lemma": "音",
+  "translit": "yīn",
+  "gloss": "sound, tone, pitch, pronunciation; Kangxi radical 180",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1399.170": {
+  "lemma": "順",
+  "translit": "shùn",
+  "gloss": "obey, submit to, go along with",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1401.040": {
+  "lemma": "頑",
+  "translit": "wán, kūn",
+  "gloss": "obstinate, stubborn; recalcitrant",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1411.010": {
+  "lemma": "風",
+  "translit": "fēng, fěng, fèng",
+  "gloss": "wind; air; manners, atmosphere; Kangxi radical 182",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1414.200": {
+  "lemma": "飂",
+  "translit": "liù, liáo",
+  "gloss": "wind in high places",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1414.220": {
+  "lemma": "飄",
+  "translit": "piāo",
+  "gloss": "whirlwind, cyclone; floating",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1415.290": {
+  "lemma": "食",
+  "translit": "shí, shi, sì, yì",
+  "gloss": "eat; meal; food; Kangxi radical 184",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX1417.331": {
+  "lemma": "飲",
+  "translit": "yǐn, yìn",
+  "gloss": "drink; swallow; kind of drink",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1419.260": {
+  "lemma": "養",
+  "translit": "yǎng, yàng",
+  "gloss": "raise, rear, bring up; support",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1419.300": {
+  "lemma": "餌",
+  "translit": "ěr",
+  "gloss": "bait; bait, entice; dumplings",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1420.250": {
+  "lemma": "餘",
+  "translit": "yú, yé",
+  "gloss": "surplus, excess, remainder",
+  "src": "UNIHAN",
+  "count": 9
+ },
+ "KX1425.350": {
+  "lemma": "饑",
+  "translit": "jī, qí",
+  "gloss": "starve, be hungry; famine",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1427.320": {
+  "lemma": "首",
+  "translit": "shǒu",
+  "gloss": "head; first; leader, chief; a poem; Kangxi radical 185",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1433.010": {
+  "lemma": "馬",
+  "translit": "mǎ",
+  "gloss": "horse; surname; Kangxi radical 187",
+  "src": "UNIHAN",
+  "count": 3
+ },
+ "KX1434.110": {
+  "lemma": "馳",
+  "translit": "chí",
+  "gloss": "go quickly or swiftly; hurry",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1437.060": {
+  "lemma": "駟",
+  "translit": "sì",
+  "gloss": "team of four horses",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1439.280": {
+  "lemma": "騁",
+  "translit": "chěng",
+  "gloss": "gallop; hasten, hurry",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1445.250": {
+  "lemma": "驕",
+  "translit": "jiāo, xiāo, jū, qiáo",
+  "gloss": "spirited horse; haughty",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1446.040": {
+  "lemma": "驚",
+  "translit": "jīng",
+  "gloss": "frighten, surprise, startle",
+  "src": "UNIHAN",
+  "count": 5
+ },
+ "KX1446.210": {
+  "lemma": "驟",
+  "translit": "zhòu",
+  "gloss": "procedure; gallop; sudden(ly)",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1447.250": {
+  "lemma": "骨",
+  "translit": "gǔ, gú, gū",
+  "gloss": "bone; skeleton; frame, framework; Kangxi radical 188",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1451.260": {
+  "lemma": "高",
+  "translit": "gāo, gào",
+  "gloss": "high, tall; lofty, elevated; Kangxi radical 189",
+  "src": "UNIHAN",
+  "count": 4
+ },
+ "KX1460.300": {
+  "lemma": "鬼",
+  "translit": "guǐ",
+  "gloss": "ghost; spirit of dead; devil; Kangxi radical 194; 23rd lunar mansion, determinative star θ Cancri",
+  "src": "UNIHAN",
+  "count": 2
+ },
+ "KX1461.280": {
+  "lemma": "魄",
+  "translit": "pò, bó, tuò",
+  "gloss": "vigor; body; dark part of moon",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1465.010": {
+  "lemma": "魚",
+  "translit": "yú",
+  "gloss": "fish; surname; Kangxi radical 195",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1470.060": {
+  "lemma": "鮮",
+  "translit": "xiān, xian, xiǎn, xiàn",
+  "gloss": "fresh, new, delicious; rare, few",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1480.520": {
+  "lemma": "鳥",
+  "translit": "niǎo, diǎo, dǎo, què",
+  "gloss": "bird; Kangxi radical 196",
+  "src": "UNIHAN",
+  "count": 1
+ },
+ "KX1518.360": {
+  "lemma": "黑",
+  "translit": "hēi",
+  "gloss": "black; dark; evil, sinister; Kangxi radical 203",
+  "src": "UNIHAN",
+  "count": 1
+ }
+}

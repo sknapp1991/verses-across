@@ -1,0 +1,117 @@
+{
+ "about": "Recheck round c: which items are the 13 thin items of round a (by round-a number) and which are 3 controls shown on a wrong page. Kept outside the repo until scored.",
+ "items": [
+  {
+   "orig": "24",
+   "char": "御",
+   "page": 368,
+   "ctrl": false,
+   "n": 1
+  },
+  {
+   "orig": "25",
+   "char": "惟",
+   "page": 391,
+   "ctrl": false,
+   "n": 2
+  },
+  {
+   "orig": "32",
+   "char": "枉",
+   "page": 542,
+   "ctrl": true,
+   "n": 3
+  },
+  {
+   "orig": "28",
+   "char": "早",
+   "page": 489,
+   "ctrl": false,
+   "n": 4
+  },
+  {
+   "orig": "15",
+   "char": "轍",
+   "page": 1248,
+   "ctrl": false,
+   "n": 5
+  },
+  {
+   "orig": "21",
+   "char": "吹",
+   "page": 179,
+   "ctrl": false,
+   "n": 6
+  },
+  {
+   "orig": "20",
+   "char": "持",
+   "page": 429,
+   "ctrl": false,
+   "n": 7
+  },
+  {
+   "orig": "1",
+   "char": "狗",
+   "page": 740,
+   "ctrl": true,
+   "n": 8
+  },
+  {
+   "orig": "23",
+   "char": "割",
+   "page": 142,
+   "ctrl": false,
+   "n": 9
+  },
+  {
+   "orig": "22",
+   "char": "徑",
+   "page": 367,
+   "ctrl": false,
+   "n": 10
+  },
+  {
+   "orig": "18",
+   "char": "聲",
+   "page": 969,
+   "ctrl": false,
+   "n": 11
+  },
+  {
+   "orig": "17",
+   "char": "朝",
+   "page": 506,
+   "ctrl": false,
+   "n": 12
+  },
+  {
+   "orig": "26",
+   "char": "加",
+   "page": 146,
+   "ctrl": false,
+   "n": 13
+  },
+  {
+   "orig": "30",
+   "char": "蛇",
+   "page": 1068,
+   "ctrl": true,
+   "n": 14
+  },
+  {
+   "orig": "27",
+   "char": "窺",
+   "page": 868,
+   "ctrl": false,
+   "n": 15
+  },
+  {
+   "orig": "19",
+   "char": "況",
+   "page": 615,
+   "ctrl": false,
+   "n": 16
+  }
+ ]
+}

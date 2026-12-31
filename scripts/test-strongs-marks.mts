@@ -235,7 +235,10 @@ if (TAGGED.has("cuv-s")) {
   eq(tapWord(ast, 2, undefined, true, 2).word, "𠀀", "an index on its second half: the whole character");
   eq(codePointBefore(ast, 3), [1, 3], "the code point before a caret, whole");
   eq(codePointSpan(ast, 3), [3, 4], "the code point at an index");
-  ok(/const han = at\.work === "bible" && \/\^zh\\b\/\.test\(getVersion\(at\.version\)\?\.language \?\? ""\) && TAGGED\.has\(at\.version\)/.test(read("src/components/word-study.tsx")), "Words mode: the Chinese tap only in a Chinese Bible with tags");
+  ok(
+    /const han = \/\^zh\\b\/\.test\(getVersion\(at\.version\)\?\.language \?\? ""\) && \(\(at\.work === "bible" && TAGGED\.has\(at\.version\)\) \|\| betaLinked\(at\.version, at\.book\)\)/.test(read("src/components/word-study.tsx")),
+    "Words mode: the Chinese tap only in a Chinese Bible with tags, or a beta-numbered Chinese original (the Tao Te Ching)",
+  );
   ok(/tapWord\(text, offset, spans\(text, list\), han, char\)/.test(read("src/components/word-study.tsx")), "Words mode uses tapWord with the verse's tags");
 }
 ok(!APPROX.has("kjv") && !APPROX.has("rvr1909") && !APPROX.has("luther1912"), "KJV, RVR, Luther are not approximate");

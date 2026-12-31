@@ -12,7 +12,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { sha256, words } from "./gita-words/lib.mjs";
-import { BETA_LINKED, BETA_NOTE, aiNote, betaLinked, lexiconShard, numsWork, spans, tagFolder, type Tag } from "../src/lib/strongs";
+import { BETA_LINKED, BETA_NOTE, BETA_RECORDS, aiNote, betaLinked, lexiconShard, numsWork, spans, tagFolder, type Tag } from "../src/lib/strongs";
 import { numLabel, numsButtonFor, placesOf, uniqNums } from "../src/lib/strongs-marks";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -152,10 +152,18 @@ const plants: [string, () => string[]][] = [
 for (const [name, run] of plants) ok(run().length > 0, `planted bad data not caught: ${name}`);
 
 /* ---- the site: beta only, labelled, never on by default ---- */
+// every beta text (BETA_RECORDS: the Gita, the Tao Te Ching, ...) is wired exactly when its own RESULTS.json says so
+for (const [work, r] of Object.entries(BETA_RECORDS)) {
+  const res = JSON.parse(read(`${r.record}/RESULTS.json`)) as { passed: boolean; readyToShip: boolean };
+  eq(typeof res.readyToShip, "boolean", `${work}: RESULTS.json says whether it is ready to ship`);
+  eq(!!BETA_LINKED[work], res.readyToShip, `${work} is wired (BETA_LINKED) exactly when ${r.record}/RESULTS.json says readyToShip`);
+  if (res.readyToShip) ok(res.passed, `${work}: ready to ship only after the frozen bar passed`);
+  if (BETA_LINKED[work]) eq(Object.keys(BETA_LINKED[work]), [r.version], `${work}: BETA_LINKED names the version BETA_RECORDS names`);
+  ok(existsSync(path.join(root, r.record, "passbar.json")) && existsSync(path.join(root, r.record, "freeze.sha256")), `${work}: its record has a frozen pass bar`);
+  ok(!!r.note && /beta/i.test(r.note) && /not by a fluent reader|not checked by a fluent reader/.test(r.note), `${work}: its label says beta and not checked by a fluent reader`);
+}
+for (const work of Object.keys(BETA_LINKED)) ok(!!BETA_RECORDS[work], `${work}: wired only with a record (BETA_RECORDS)`);
 const results = JSON.parse(read(`${WB}/RESULTS.json`)) as { passed: boolean; readyToShip: boolean };
-eq(typeof results.readyToShip, "boolean", "RESULTS.json says whether it is ready to ship");
-eq(!!BETA_LINKED.gita, results.readyToShip, "the Gita is wired (BETA_LINKED) exactly when RESULTS.json says readyToShip");
-if (results.readyToShip) ok(results.passed, "ready to ship only after the frozen bar passed");
 ok(/AI-built, beta/.test(BETA_NOTE) && /not checked by a fluent reader/.test(BETA_NOTE), "the beta label says AI-built, beta, not checked by a fluent reader");
 if (results.readyToShip) {
   eq(aiNote("sanskrit"), BETA_NOTE, "the card and tip show the beta label on the Sanskrit Gita");

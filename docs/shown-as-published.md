@@ -160,3 +160,17 @@ Testament in Mbyá Guaraní (its copyright page names only the New Testament, so
 download are left out); and the New Testament with 30 Old Testament books, some in selected chapters, in Awajún. Every book of each is identical to the publisher's USFM (whitespace ignored); 200 random verses each
 match. Seven more were held (Baatonum, Boko, Kilivila, Sunwar, Huli, Kankanaey, Huallaga Quechua): docs/errata/ebible.md
 says why. No fluent reader has checked any of them.
+
+## Wave 2 (2026-12-30)
+
+Fifteen more, each the only text in its language on eBible.org, twelve under CC BY-NC-ND 4.0 and three under CC BY-ND
+4.0 (Roviana, Sudest, Tetun Dili; flagged `nd`): the whole Bible in Roviana; the New Testament with parts of the Old in
+Kyaka Enga ("The Shorter Bible"), Aguacateco (26 Old Testament books), Shipibo-Conibo, Sudest, Burarra, Keyagana, Chortí,
+West Kewa, Luang and Uduk; and the New Testament alone in Candoshi-Shapra, Northern Emberá, Sarangani Blaan and Tetun Dili,
+whose copyright pages name only the New Testament (eBible.org's downloads also hold Old Testament books, left out). The
+Luang page names Job where the download has Jonah, so Jonah is left out until that is clear. Every book of each is
+identical to the publisher's USFM (whitespace ignored); 200 random verses each match. Toma (a whole Bible) was imported
+and held: its Old Testament uses French and Hebrew numbering and needs a reviewed verse map. At the first screen, texts
+whose plain-text file drops or adds words, types references into verses, prints verses out of order or gives an Old
+Testament summary were held. docs/errata/ebible.md ("Shown as published, wave 2") lists each, with the faults left as
+published. No fluent reader has checked any of them.

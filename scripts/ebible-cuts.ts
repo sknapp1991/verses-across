@@ -36,6 +36,8 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   // Shown as published (docs/shown-as-published.md), the pilot: read from the USFM only for the speaker labels the VPL
   // types into the Song of Songs (see import-ebible.ts), never to change words.
   "som-sim", "aze-ibt", "cac-sbg", "gub-wbt",
+  // Wave 2, the same.
+  "rug-wbt",
 ]);
 
 /**

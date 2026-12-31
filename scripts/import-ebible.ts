@@ -701,6 +701,8 @@ const SONG_FROM_USFM = new Set([
   "vie-biblica",
   // Shown as published (docs/shown-as-published.md), the pilot.
   "som-sim", "aze-ibt", "cac-sbg", "gub-wbt",
+  // Shown as published, wave 2.
+  "rug-wbt",
 ]);
 
 /** "book c:v" -> verse text, for every verse of the USFM zip, without notes, headings and speaker labels. */
@@ -970,8 +972,13 @@ async function main() {
   //     Source verse slot -> canonical "book c:v" or "book c:v-w" / "book c:v-c2:w" (one cell spanning several).
   const mapFile = path.join(ROOT, "data", "versification", `${version.id}.json`);
   let vmap: Record<string, string> = {};
+  // Optional "labels": source slot -> the source's own number for a verse it gives as one but the plain-text file lists
+  // under its first number only ("rev 12:17": "17–18", "mrk 6:5": "5–6a"), shown beside the words. A label, not a change.
+  let vlabels: Record<string, string> = {};
   if (!flags.includes("--no-map") && (await exists(mapFile))) {
-    vmap = JSON.parse(await readFile(mapFile, "utf8")).map;
+    const file = JSON.parse(await readFile(mapFile, "utf8"));
+    vmap = file.map;
+    vlabels = file.labels ?? {};
     console.log(`Applying versification map (${Object.keys(vmap).length} slots) from ${path.relative(ROOT, mapFile)}`);
   }
   type Cell = { book: string; ch: number; v: string; toCh?: number; toV?: string; texts: string[]; src: { ch: number; v: string }[] };
@@ -1054,7 +1061,8 @@ async function main() {
       prevCh = s.ch;
       return out;
     };
-    const srcLabel = runs.map((r) => (r.a === r.b ? ref(r.a) : `${ref(r.a)}–${ref(r.b)}`)).join(", ");
+    const own = c.src.length === 1 ? vlabels[`${c.book} ${c.src[0].ch}:${c.src[0].v}`] : undefined;
+    const srcLabel = own ?? runs.map((r) => (r.a === r.b ? ref(r.a) : `${ref(r.a)}–${ref(r.b)}`)).join(", ");
     put(c.book, c.ch, {
       v: c.v,
       t: c.texts.join(" "),

@@ -1,0 +1,20 @@
+{
+ "real": 60,
+ "yes": 47,
+ "partly": 12,
+ "no": [
+  "39 3:1:63: then (conditional consequence); shown meanings (rule, law, grades) miss the particle use"
+ ],
+ "readingNo": [],
+ "readingUnsure": 0,
+ "plants": 8,
+ "caught": 8,
+ "missed": [],
+ "unanswered": [],
+ "bar": {
+  "maxMeaningNo": 6,
+  "maxReadingNo": 3,
+  "minCaught": 7
+ },
+ "pass": true
+}

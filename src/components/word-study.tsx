@@ -9,11 +9,11 @@ import { selectXref } from "@/lib/ui-store";
 import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
 import Link from "next/link";
 import { findBook, getVersion } from "@/lib/catalog";
-import { derivNums, padNum, placesOf, renderings, unpadNum } from "@/lib/strongs-marks";
+import { derivNums, padNum, placesOf, placesShown, renderings, unpadNum } from "@/lib/strongs-marks";
 import { openFeedback } from "@/lib/feedback";
 import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
-import { aiLinked, aiNote, AI_LINKED, APPROX, betaLinked, numsWork, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
+import { aiLinked, aiNote, AI_LINKED, APPROX, betaLinked, betaRecord, KX, numLang, numsWork, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
 import { getLanguage } from "@/lib/languages";
 import { translit } from "@/lib/translit";
 import { ALPHABET_NAME, LETTER_LANGS, lettersOf } from "@/lib/alphabets";
@@ -119,7 +119,8 @@ export async function pickWord(x: number, y: number, at: { work: string; book: s
   // cuv-t keeps the old tap), which character was tapped (the caret can sit on either side of it): the one before the
   // caret if the tap is inside that character's box, else the one after (lib/strongs.ts tapWord). Whole code points, so
   // a character outside the BMP is never cut in half.
-  const han = at.work === "bible" && /^zh\b/.test(getVersion(at.version)?.language ?? "") && TAGGED.has(at.version);
+  // (also a beta-numbered Chinese original, the Tao Te Ching: one number per character, lib/strongs.ts BETA_LINKED)
+  const han = /^zh\b/.test(getVersion(at.version)?.language ?? "") && ((at.work === "bible" && TAGGED.has(at.version)) || betaLinked(at.version, at.book));
   let char: number | undefined;
   if (han && offset > 0 && (HAN.test(text.slice(...codePointBefore(text, offset))) || HAN.test(text.slice(...codePointSpan(text, offset))))) {
     const [b0, b1] = codePointBefore(text, offset);
@@ -496,20 +497,20 @@ function useRenderings(n: string, pick: WordPick) {
   return got?.key === key ? got.list : null;
 }
 
-/** Beta numbers (lib/strongs.ts BETA_LINKED): the verses of this book whose words carry this number. */
+/** Beta numbers (lib/strongs.ts BETA_LINKED): the verses (or whole-verse chapters) of this book whose words carry this number. */
 function usePlaces(n: string, pick: WordPick) {
   const key = `${n}|${pick.version}|${pick.book}`;
   const on = betaLinked(pick.version, pick.book);
-  const [got, setGot] = useState<{ key: string; list: string[] } | null>(null);
+  const [got, setGot] = useState<{ key: string; list: string[]; unit: "chapter" | "verse" } | null>(null);
   useEffect(() => {
     if (!on) return;
     let live = true;
-    loadTags(pick.version, pick.book).then((t) => live && setGot({ key, list: placesOf(t, n) }));
+    loadTags(pick.version, pick.book).then((t) => live && setGot({ key, ...placesShown(t, placesOf(t, n)) }));
     return () => {
       live = false;
     };
   }, [key, on, n, pick.version, pick.book]);
-  return on && got?.key === key ? got.list : null;
+  return on && got?.key === key ? got : null;
 }
 
 /** Beta numbers: which chapters of the book have them so far (from the tags file's keys, "2:13" → 2). */
@@ -567,7 +568,8 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
   const used = beta ? null : usedAll; // (beta: a printed word can hold several words, so the verses are listed instead)
   const places = usePlaces(n, pick);
   const hebrew = n[0] === "H";
-  const origLang = hebrew ? "he" : n.startsWith("VA-SAN") ? "sa" : "el";
+  const kx = KX.test(n); // (a Chinese character's Kangxi place: the Tao Te Ching)
+  const origLang = numLang(n);
   // (an AI-linked book: the text is our AI translation, not the column's version, so it is named as itself)
   const shownId = AI_LINKED[pick.version]?.[pick.book] ?? pick.version;
   const abbr = getVersion(shownId)?.abbr ?? shownId;
@@ -579,7 +581,7 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
     <div className="text-sm">
       <p className="flex flex-wrap items-baseline gap-x-2">
         {e?.lemma && (
-          <span className="font-serif text-lg" lang={origLang}>
+          <span className={kx ? "lang-name text-2xl" : "font-serif text-lg"} lang={origLang}>
             {e.lemma}
           </span>
         )}
@@ -594,7 +596,7 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
       {e?.src && (e.src === "DCS" || e.src === "DCSVA") ? (
         <p className="mt-0.5 text-xs text-faint">
           Ids and links: Verses Across, free to reuse with credit (
-          <a href={BETA_RECORD} target="_blank" rel="noopener" className="underline hover:text-ink">
+          <a href={betaRecordUrl(pick.version)} target="_blank" rel="noopener" className="underline hover:text-ink">
             how they were made
           </a>
           ). Dictionary form and {e.src === "DCSVA" ? "longer meaning" : "meanings"}:{" "}
@@ -606,6 +608,24 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
             CC BY 4.0
           </a>
           , shortened.{e.src === "DCSVA" && " The short meaning above it was written by AI (Claude) for Verses Across."}
+        </p>
+      ) : e?.src === "UNIHAN" ? (
+        <p className="mt-0.5 text-xs text-faint">
+          {e.gloss ? "The character’s dictionary meanings (mostly modern Chinese), not a reading of this line. " : "Unihan gives no English meaning for this character. "}
+          Number: its page in the standard Zhonghua edition of the Kangxi Dictionary, as Unihan gives it: page {kxPage(n)}
+          {KX.exec(n)?.[3] === "1" ? ", where it would stand (the dictionary does not print this form)" : ""}. Number, readings and meanings:{" "}
+          <a href="https://www.unicode.org/charts/unihan.html" target="_blank" rel="noopener" className="underline hover:text-ink">
+            Unicode Unihan
+          </a>
+          , © Unicode, Inc.,{" "}
+          <a href="https://www.unicode.org/license.txt" target="_blank" rel="noopener" className="underline hover:text-ink">
+            Unicode License V3
+          </a>{" "}
+          (
+          <a href={betaRecordUrl(pick.version)} target="_blank" rel="noopener" className="underline hover:text-ink">
+            how they were placed
+          </a>
+          ).
         </p>
       ) : (
         e?.src && <p className="mt-0.5 text-xs text-faint">{DEF_SOURCE[e.src]}</p>
@@ -630,10 +650,15 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
           ))}
         </p>
       )}
-      {places && places.length > 0 && (
+      {places && places.list.length > 0 && (
         <p className="mt-0.5 text-xs text-muted">
-          In {bookName} {places.length === 1 ? "only here:" : `in ${places.length} verses:`}{" "}
-          <span className="text-ink">{places.join(" · ")}</span>
+          {kx && e?.count ? `${e.count} ${e.count === 1 ? "time" : "times"} in ${bookName}, ` : `In ${bookName} `}
+          {places.list.length === 1 ? `only in this ${places.unit}` : `in ${places.list.length} ${places.unit}s`}
+          {places.list.length > 1 && (
+            <>
+              : <span className="text-ink">{places.list.join(" · ")}</span>
+            </>
+          )}
         </p>
       )}
       {e?.orig ? (
@@ -689,9 +714,14 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
 }
 
 /** How a word number is named in the card: Strong's own, STEPBible's extension of it, or ours (lib/strongs.ts AI_LINKED). */
-const numName = (n: string) => (n.startsWith("VA-") ? `Verses Across ${n}` : extendedNum(n) ? `Extended Strong’s ${n}` : `Strong’s ${n}`);
+const numName = (n: string) =>
+  KX.test(n) ? `Kangxi ${n.slice(2)}` : n.startsWith("VA-") ? `Verses Across ${n}` : extendedNum(n) ? `Extended Strong’s ${n}` : `Strong’s ${n}`;
+/** A Kangxi place's page ("KX1262.060" → 1262). */
+const kxPage = (n: string) => Number(KX.exec(n)?.[1] ?? 0);
 const numTitle = (n: string) =>
-  n.startsWith("VA-SAN")
+  KX.test(n)
+    ? "The character’s page and position in the standard Zhonghua edition of the Kangxi Dictionary, as Unicode’s Unihan gives it (kKangXi)"
+    : n.startsWith("VA-SAN")
     ? "Our own number for this Sanskrit word. Ids and links: free to reuse with credit; lemmas and meanings from the Digital Corpus of Sanskrit, CC BY 4.0"
     : extendedNum(n)
       ? "STEPBible’s extended Strong’s number, for a word Strong’s didn’t list (STEPBible.org, CC BY 4.0)"
@@ -703,11 +733,12 @@ const DEF_SOURCE: Record<NonNullable<LexEntry["src"]>, string> = {
   STEP: "Definition: STEPBible.org (Tyndale House, CC BY 4.0).",
   VA: "No dictionary entry found: a short note written by AI (Claude) for Verses Across.",
   DCS: "Dictionary form and meaning: the Digital Corpus of Sanskrit (Oliver Hellwig, CC BY 4.0), shortened.",
+  UNIHAN: "Number, readings and meanings: Unicode Unihan (© Unicode, Inc., Unicode License V3).",
   DCSVA: "Dictionary form and longer meaning: the Digital Corpus of Sanskrit (Oliver Hellwig, CC BY 4.0). The short meaning above it was written by AI (Claude) for Verses Across.",
 };
 
-/** Where a beta text's word numbers were made and checked, in the open (the public repository's workbench). */
-const BETA_RECORD = "https://github.com/sknapp1991/verses-across/tree/main/workbench/gita-word-numbers";
+/** Where a beta text's word numbers were made and checked, in the open (the public repository's workbench: lib/strongs.ts BETA_RECORDS). */
+const betaRecordUrl = (version: string) => `https://github.com/sknapp1991/verses-across/tree/main/${betaRecord(version)?.record ?? "workbench"}`;
 
 /** The Greek words in this verse behind the tapped word, from the AI word links (lib/strongs.ts loadLinks). */
 function useLinkedWords(pick: WordPick | null) {
@@ -760,8 +791,10 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
   if (!s) return null;
 
   const { pick, nums, via, base } = s;
-  const bible = numsWork(pick.work); // (the Bible, or a beta-numbered original: lib/strongs.ts BETA_LINKED)
   const beta = betaLinked(pick.version, pick.book);
+  // (the Bible, or a beta-numbered original's own column: lib/strongs.ts BETA_LINKED; a translation beside a beta
+  // original, Besant or Legge, keeps the plain dictionary card)
+  const bible = pick.work === "bible" || (numsWork(pick.work) && beta);
   const untagged = bible && !beta ? versions.filter((id) => !TAGGED.has(id)).map((id) => getVersion(id)?.abbr ?? id) : [];
   const approx = APPROX.has(pick.version);
   const ai = bible && aiLinked(pick.version, pick.book);
@@ -836,7 +869,7 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
           {beta && (
             <p className="text-xs text-faint">
               {aiNote(pick.version)} (
-              <a href={BETA_RECORD} target="_blank" rel="noopener" className="underline hover:text-ink">
+              <a href={betaRecordUrl(pick.version)} target="_blank" rel="noopener" className="underline hover:text-ink">
                 how it was made
               </a>
               );{" "}

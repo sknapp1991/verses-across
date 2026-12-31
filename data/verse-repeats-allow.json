@@ -829,6 +829,87 @@
    "mat 25:3~mat 25:4",
    "ezk 1:6~ezk 1:8",
    "gen 36:20~gen 36:29"
+  ],
+  "rug-wbt": [
+   "1ch 1:38~gen 36:23",
+   "gen 36:20~gen 36:29",
+   "mat 12:33~mat 7:17",
+   "1ki 10:19~2ch 9:19",
+   "1ch 6:18~num 3:17",
+   "1ch 6:18~num 3:27",
+   "1ch 23:12~num 3:17",
+   "1ch 23:12~num 3:27",
+   "1ch 26:23~1ch 6:18",
+   "1ch 6:2~num 3:17",
+   "1pe 5:14~1th 5:26",
+   "exo 27:4~exo 38:5",
+   "lev 11:3~lev 11:24",
+   "num 1:6~num 7:12",
+   "deu 14:19~lev 11:20"
+  ],
+  "agu-wbt": [
+   "gal 5:26~gal 6:3",
+   "luk 14:19~luk 14:20",
+   "mat 6:25~mat 6:31",
+   "gen 30:28~gen 30:31",
+   "1pe 3:10~psa 34:12",
+   "lev 11:3~lev 11:4",
+   "exo 36:13~exo 36:18",
+   "gen 46:18~gen 46:22",
+   "psa 139:1~psa 17:3",
+   "psa 62:1~psa 62:5",
+   "mrk 15:24~psa 22:18",
+   "gen 31:45~gen 35:14"
+  ],
+  "shp-wbt": [
+   "gen 17:22~gen 18:33"
+  ],
+  "tgo-wbt": [
+   "luk 10:7~luk 9:4",
+   "jos 22:1~jos 22:30"
+  ],
+  "caa-ebti": [
+   "gen 24:14~gen 24:43",
+   "mat 25:16~mat 25:17"
+  ],
+  "lex-wbt": [
+   "act 13:25~jhn 1:27",
+   "rev 17:14~rev 19:16",
+   "mat 1:4~rut 4:18"
+  ],
+  "udu-sim": [
+   "psa 150:3~psa 92:3"
+  ],
+  "cbu-wbt": [
+   "col 3:23~eph 6:7"
+  ],
+  "emp-wbt": [
+   "act 5:12~jhn 10:23",
+   "mat 7:16~mat 7:18",
+   "rev 17:13~rev 17:17",
+   "jas 3:11~jas 3:12",
+   "heb 3:11~heb 4:2",
+   "act 4:4~mrk 6:44",
+   "act 3:11~jhn 10:23",
+   "heb 5:6~heb 7:20"
+  ],
+  "bps-wbt": [
+   "heb 6:1~heb 6:3",
+   "mat 13:13~rom 11:8",
+   "2co 3:8~2co 3:9"
+  ],
+  "tdt-beh": [
+   "act 13:25~jhn 1:27",
+   "jhn 8:3~jhn 8:4",
+   "act 20:3~act 9:23",
+   "1co 7:17~1co 7:20",
+   "mat 6:25~mat 6:31",
+   "1co 12:12~rom 12:4",
+   "act 2:35~heb 10:13",
+   "heb 10:13~luk 20:43",
+   "mat 12:33~mat 7:17",
+   "act 10:4~act 10:31",
+   "mat 25:16~mat 25:17"
   ]
  },
  "known": {

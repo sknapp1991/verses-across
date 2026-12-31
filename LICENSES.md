@@ -11,7 +11,7 @@ and Eliyahu Touger's English Mishneh Torah (Moznaim), all via Sefaria, are **CC 
 because Verses Across is free, with no ads and no purchases. If that ever changes, these texts must be
 removed or licensed first. The Bahá'í writings and Julio Cortés's Spanish Quran (from Tanzil) are also for
 non-commercial use only, and Khalsa's Guru Granth Sahib translation has no formal licence (see below). Since 2026-12-30
-some Bibles under CC BY-NC-ND are carried too, shown exactly as published (docs/shown-as-published.md; the rows marked
+some Bibles under CC BY-NC-ND (and CC BY-ND) are carried too, shown exactly as published (docs/shown-as-published.md; the rows marked
 so below), on the same condition.
 
 These licences cover the texts only. The app's own code is under the AGPL (see `LICENSE` and `README.md`).
@@ -259,6 +259,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Buka Helaga | Hiri Motu | 1964, 1982, 1994 | The Bible Society of Papua New Guinea | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [hmo](https://ebible.org/Scriptures/details.php?id=hmo) |
 | Icamanal toteco; Santa Biblia | Central Huasteca Nahuatl | 2005 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [nchBl](https://ebible.org/Scriptures/details.php?id=nchBl) |
 | Nhanderuete ayvu iky'a e'ỹ va'e | Mbyá Guaraní | 2004 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [gun](https://ebible.org/Scriptures/details.php?id=gun) |
+| Buka Hope | Roviana | 2016 | SITAG | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [rug](https://ebible.org/Scriptures/details.php?id=rug) |
+| BUKU BAEPOLE | Kyaka Enga | 1973, 1980, 1987 | The Bible Society of Papua New Guinea | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [kyc](https://ebible.org/Scriptures/details.php?id=kyc) |
+| Yi Antiw Bible / Yi Ac'aj Testament | Aguacateco | 2011 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [aguBl](https://ebible.org/Scriptures/details.php?id=aguBl) |
+| Diossen joi jatíxonbi onanti joi | Shipibo-Conibo | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [shpNTpo](https://ebible.org/Scriptures/details.php?id=shpNTpo) |
+| Toto Thovuye Loi Ghalɨŋae | Sudest | 2014 | Wycliffe Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [tgo](https://ebible.org/Scriptures/details.php?id=tgo) |
+| Nyanyapa Arrku Gun-nika Gun-molamola Janguny: Minypa Jesus Christ Guna-ganyja Arrburrwa Gun-geka Rum | Burarra | 2008-2023 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bvr](https://ebible.org/Scriptures/details.php?id=bvr) |
+| Saufa Kotalake Gemae | Keyagana | 2001 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [kyg](https://ebible.org/Scriptures/details.php?id=kyg) |
+| Uyojroner e Dios xeꞌ Tzꞌijbꞌabꞌir Tama e Onian Tiempo | Chortí | 1996, 2012, 2013, 2023 | Evangel Bible Translators, International and Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [caa](https://ebible.org/Scriptures/details.php?id=caa) |
+| Gotena Epe Agaa | West Kewa | 1973, 2003 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [kew](https://ebible.org/Scriptures/details.php?id=kew) |
+| Puka Lululi | Luang | 2005, 2014 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [lex](https://ebible.org/Scriptures/details.php?id=lex) |
+| Gwo Ma Arumgimis | Uduk | 1983, 2005 | SIM International | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [udu](https://ebible.org/Scriptures/details.php?id=udu) |
+| Candoshi-Shapra | Candoshi-Shapra | 2010 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cbuNT](https://ebible.org/Scriptures/details.php?id=cbuNT) |
+| Ãcõrẽ Bed̶ea | Northern Emberá | 2011 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [empNTpo](https://ebible.org/Scriptures/details.php?id=empNTpo) |
+| I tnalù dwata | Sarangani Blaan | 1998 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bps](https://ebible.org/Scriptures/details.php?id=bps) |
+| Testamentu Foun ba Ema Hotu | Tetun Dili | 2021 | Biblia ba Ema Hotu | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [tdt](https://ebible.org/Scriptures/details.php?id=tdt) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -515,6 +530,24 @@ taking them from there must share them only unchanged, with credit and not for p
 must be removed or licensed first. Held back (docs/errata/ebible.md says why): the Baatonum, Boko and Kilivila Bibles
 (verses printed out of number order), Sunwar (cross-references typed into about 12,000 verses), Huli (its Deuterocanon
 needs a verse map), Kankanaey (partial Old Testament chapters) and Huallaga Quechua (words the plain-text file drops).
+
+**Shown as published, wave 2 (CC BY-NC-ND 4.0 and CC BY-ND 4.0).** The fifteen rows from Buka Hope down were added on
+2026-12-30 under the same rule, each the only text in its language on eBible.org. Each licence was read that day on the
+version's eBible.org copyright page and again on the copr.htm inside its USFM download (the same text): twelve are
+Creative Commons Attribution-Noncommercial-No Derivatives 4.0 (the Wycliffe and SIM pages again also carry the older 3.0
+statement that allows porting "to different file formats"), and three (Roviana, Sudest, Tetun Dili) are Creative
+Commons Attribution-No Derivatives 4.0, which allows commercial use but no changes; we use them non-commercially anyway.
+Where a page names only the New Testament (Candoshi-Shapra, Northern Emberá, Sarangani Blaan, Tetun Dili), only the New
+Testament is shown, though eBible.org's download also holds Old Testament books; the Luang page names Job where the
+download has Jonah, so Jonah is left out until that is clear. None calls itself a draft and no page adds terms beyond
+the licence (Kwere's page, which gives its two testaments two different licences, was not taken). Everything said above
+for the pilot holds for these: no changes to their words or punctuation, faults only listed in docs/errata/ebible.md,
+credited with the copyright line and a link to the copyright page, a "Shown as published" note, never gap-filled, not
+offered as a download on the site, and in the repository only under their own licences. Held back (docs/errata/ebible.md
+says why): Toma (its Old Testament needs a verse map), and at the first screen Chuukese, Kapingamarangi, Dadibi, Lukpa,
+Zulu, Paama, Kanasi, Iamalele, Bokobaru, Busa and others whose plain-text file drops or adds words, South Ucayali
+Ashéninka, Nunggubuyu and Bimin (references typed into verses), Kuku-Yalanji (verses out of order) and Achuar-Shiwiar (its
+Old Testament is a summary).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).
@@ -1630,6 +1663,13 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
 
 - **Tao Te Ching** — James Legge (1891, public domain), Gutenberg #216, with Legge's verse numbers; the
   Chinese text (public domain) from Gutenberg #24039, one block per chapter beside Legge's verses.
+  **Character numbers for the Chinese (beta, all 81 chapters; added Dec 31 2026):** `data/strongs/ttc-zh/ttc.json`
+  and `data/lexicon/kangxi-ttc.json`. Each character's number is its page in the standard Zhonghua edition of the Kangxi
+  Dictionary, as Unicode's Unihan database gives it (kKangXi); readings (kMandarin, kHanyuPinlu, kXHC1983, kHanyuPinyin) and meanings
+  (kDefinition, word for word) are Unihan's: Unicode Han Database (Unihan) 18.0.0, © 1991-2026 Unicode, Inc., Unicode
+  License V3; the notice itself, which must go with copies: `data/lexicon/UNICODE-LICENSE.txt`. Placed on the characters by Verses
+  Across; no AI-written data. Checked by AI (Kangxi page scans, fit in context); no fluent reader has checked it.
+  Record: `workbench/ttc-word-numbers/`.
 - **Analects of Confucius** — James Legge (1893, public domain) with the Chinese of his edition,
   Gutenberg #4094. Chapter = Legge's "Book", verse = his numbered chapters. A few misprinted chapter
   numbers in the source are put back in sequence.

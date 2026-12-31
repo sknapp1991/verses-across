@@ -1,0 +1,48 @@
+{
+  "about": "The pass bar for the Tao Te Ching character numbers. Frozen 2026-12-31 (UTC) before any tags were built and before any check ran. Never moved after results are seen. If any line fails, the numbers are not wired into the site and the failure is reported as it is.",
+  "frozen": "2026-12-31T01:55:00Z",
+  "scope": "All 81 chapters of our Chinese text (catalog ttc-zh, data/texts/tao-te-ching/ttc-zh/ttc/1-81.json), every Han character (FORMAT.md).",
+  "coverage": {
+    "rule": "Every Han character carries exactly one KX id, or an explicit skip reason from the allowed list. No two different characters share an id.",
+    "allowedSkips": ["heading: not Laozi's text (an editor's heading the import joined to chapter 37; step 0)"],
+    "maxSkippedShare": 0.005
+  },
+  "kangxiScan": {
+    "what": "Is the number right? A sample of characters is looked up on the page the id names, in a scan of the Kangxi Dictionary (the Tongwen Shuju lithograph that Unihan's kKangXi pagination follows), by a reader who made none of the data.",
+    "seed": "ttc-kx-2026-12-31",
+    "size": 30,
+    "draw": "30 distinct ids drawn with the seed from the ids whose kKangXi position is real (final digit 0); virtual positions (final digit 1: the character is not printed in the dictionary) are not drawn",
+    "eachItem": "the character is printed as a headword (large character) on the page the id names; its place among the page's headwords is reported, with no bar (counting headwords on a lithograph page is error-prone)",
+    "maxWrong": 1,
+    "notFoundOrUnreadableCountsAsWrong": true,
+    "plants": {
+      "seed": "ttc-kx-plants-2026-12-31",
+      "count": 6,
+      "rule": "6 more ids drawn (not among the 30, real positions only); each is shown with its page moved by an offset drawn from -40..-5 or +5..+40 (never a page the character is on); mixed among the 30 in a drawn order; the reader is not told how many there are",
+      "minCaught": 5,
+      "caughtMeans": "the reader answers that the character is not on the page shown"
+    }
+  },
+  "fitCheck": {
+    "what": "Does the card help? At sampled places, does one of the meanings Unihan gives fit what the character means in that place, and is the reading used there among the readings shown? Read by a fresh AI helper that made none of the data, from the chapter's Chinese and Legge's public-domain English.",
+    "seed": "ttc-fit-2026-12-31",
+    "size": 60,
+    "draw": "60 places drawn with the seed from all numbered places, at most one place per character",
+    "answers": {
+      "meaning": "yes (a listed meaning is the sense here) | partly (a listed meaning is close or related, not exact) | no (none of the listed meanings is the sense here, or there is none)",
+      "reading": "yes | no | unsure (the reading used in this place is among the readings shown)"
+    },
+    "maxMeaningNo": 6,
+    "maxReadingNo": 3,
+    "partlyCountsAsFit": true,
+    "plants": {
+      "seed": "ttc-fit-plants-2026-12-31",
+      "count": 8,
+      "rule": "8 more places drawn (characters not among the 60); each shows, instead of its own meaning, the kDefinition of another character drawn from the text whose kDefinition shares no word with the true one; readings stay true; mixed in a drawn order; the reader is not told how many there are",
+      "minCaught": 7,
+      "caughtMeans": "meaning answered no"
+    }
+  },
+  "aiSenses": "None in this pilot: the card shows only Unihan's own meanings and readings. If the fit check fails, nothing ships and the next round writes AI senses for the characters that need them, under a new frozen bar (independent passes, planted errors, a sample against a public-domain printed dictionary).",
+  "label": "Wherever shown: 'Beta: character numbers and meanings from Unicode's Unihan, checked by AI, not by a fluent reader; report a word'. Never on by default: only behind the existing original-word numbers switch."
+}

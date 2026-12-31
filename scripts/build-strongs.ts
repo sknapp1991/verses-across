@@ -611,11 +611,16 @@ async function pack() {
   // lemmas and meanings from the Digital Corpus of Sanskrit (CC BY 4.0; scripts/gita-words/run.mts merge).
   const SAN_FILE = path.join(ROOT, "data", "lexicon", "sanskrit-va.json");
   if (await exists(SAN_FILE)) for (const [k, e] of Object.entries(JSON.parse(await readFile(SAN_FILE, "utf8")) as Lex)) ext[k] = e;
+  // the Tao Te Ching's characters: KX ids (Kangxi Dictionary places) with Unihan's readings and meanings (Unicode
+  // License V3; scripts/ttc-words/run.mts build)
+  const KX_FILE = path.join(ROOT, "data", "lexicon", "kangxi-ttc.json");
+  if (await exists(KX_FILE)) for (const [k, e] of Object.entries(JSON.parse(await readFile(KX_FILE, "utf8")) as Lex)) ext[k] = e;
   const shards = new Map<string, Lex>();
   for (const [k, e] of [...Object.entries(lex), ...Object.entries(ext).filter(([k]) => !lex[k])]) {
     // (lib/strongs.ts lexiconShard: "G3056" → G15, "G20001" → G100, "VA-G0012" → VA-G0, "VA-SAN0012" → VA-SAN0)
     const va = /^(VA-[A-Z](?:[A-Z]{2})?)(\d+)$/.exec(k);
-    const name = va ? `${va[1]}${Math.floor(parseInt(va[2], 10) / SHARD)}` : `${k[0]}${Math.floor(parseInt(k.slice(1)) / SHARD)}`;
+    const kx = /^KX(\d{4})\.\d{3}$/.exec(k); // ("KX1262.060" → KX12: 100 Kangxi pages a file)
+    const name = kx ? `KX${Math.floor(Number(kx[1]) / 100)}` : va ? `${va[1]}${Math.floor(parseInt(va[2], 10) / SHARD)}` : `${k[0]}${Math.floor(parseInt(k.slice(1)) / SHARD)}`;
     const s = shards.get(name) ?? {};
     s[k] = e;
     shards.set(name, s);

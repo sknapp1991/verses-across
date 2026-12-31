@@ -1,0 +1,12 @@
+{
+ "rechecked": 13,
+ "rechecksOk": 13,
+ "thinWrong": [],
+ "controls": 3,
+ "controlsCaught": 3,
+ "wrongOf30AfterRecheck": 0,
+ "bar": {
+  "maxWrong": 1
+ },
+ "pass": true
+}

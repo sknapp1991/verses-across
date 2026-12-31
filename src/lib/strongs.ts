@@ -98,12 +98,34 @@ export function tagFolder(version: string, book: string): string | null {
  * the tip. Each entry is added only after its text passed its frozen bar (workbench/<text>-word-numbers/passbar.json).
  * Bhagavad Gita chapter 2 (Dec 30): ids VA-SAN, lemmas and meanings from the Digital Corpus of Sanskrit (CC BY 4.0);
  * record: workbench/gita-word-numbers/. The tags file holds only the chapters done (data/strongs/sanskrit/gita.json).
+ * Tao Te Ching (Dec 31): one number per Chinese character, its Kangxi Dictionary place (KX1262.060 = page 1262, 6th
+ * character), with readings and meanings from Unicode's Unihan (Unicode License V3); nothing AI-written; record:
+ * workbench/ttc-word-numbers/ (data/strongs/ttc-zh/ttc.json).
  */
 export const BETA_LINKED: Record<string, Record<string, Set<string>>> = {
-  // listed only while workbench/gita-word-numbers/RESULTS.json says readyToShip (round k passed, Dec 30);
-  // scripts/test-gita-words.mts fails if this list and that flag disagree
+  // each listed only while its workbench's RESULTS.json (BETA_RECORDS) says readyToShip (the Gita: round k passed,
+  // Dec 30); scripts/test-gita-words.mts fails if this list and those flags disagree
   gita: { sanskrit: new Set(["gita"]) },
+  // Dec 31: all 81 chapters passed their frozen bar (scan 30/30, plants 6/6; fit 59/60, plants 8/8)
+  "tao-te-ching": { "ttc-zh": new Set(["ttc"]) },
 };
+/**
+ * Every beta-numbered text, wired or not: its work → its version, its books, its open record (the workbench whose
+ * RESULTS.json readyToShip decides whether BETA_LINKED lists it), and what the card and the tip say (the lang of a
+ * number's original word is numLang's).
+ */
+export const BETA_RECORDS: Record<string, { version: string; books: string[]; record: string; note: string }> = {
+  gita: { version: "sanskrit", books: ["gita"], record: "workbench/gita-word-numbers", note: "AI-built, beta: not checked by a fluent reader" },
+  "tao-te-ching": {
+    version: "ttc-zh",
+    books: ["ttc"],
+    record: "workbench/ttc-word-numbers",
+    // (workbench/ttc-word-numbers/FORMAT.md METHOD-CHANGES 2: "sample-checked", as the checks were samples)
+    note: "Beta: character numbers and meanings from Unicode’s Unihan, sample-checked by AI, not by a fluent reader",
+  },
+};
+/** The beta record of a version (its BETA_RECORDS entry), wired or not. */
+export const betaRecord = (version: string) => Object.values(BETA_RECORDS).find((r) => r.version === version) ?? null;
 /** Does this work (its reader, its word card) show word numbers at all? The Bible, and the beta texts above. */
 export const numsWork = (work: string) => work === "bible" || !!BETA_LINKED[work];
 /** Is this version's book a beta-numbered original (BETA_LINKED)? */
@@ -124,7 +146,7 @@ export const aiLinked = (version: string, book: string) =>
   !!AI_LINKED[version]?.[book] || !!AI_FOLDER_BOOKS[version]?.has(book) || !!AI_SOURCE[version]?.has(book) || betaLinked(version, book);
 /** What the card and the tip say under AI-made links (aiLinked): a translation's links, or the Greek column's numbers. */
 export const aiNote = (version: string) =>
-  BETA_VERSIONS.has(version) ? BETA_NOTE : AI_SOURCE[version] ? "AI-given dictionary forms and numbers, AI-checked; no person has checked them yet" : "AI-made, AI-checked word links; no person has checked them yet";
+  BETA_VERSIONS.has(version) ? (betaRecord(version)?.note ?? BETA_NOTE) : AI_SOURCE[version] ? "AI-given dictionary forms and numbers, AI-checked; no person has checked them yet" : "AI-made, AI-checked word links; no person has checked them yet";
 
 /** [surface words, ...Strong's numbers] in reading order. */
 export type Tag = [string, ...string[]];
@@ -144,18 +166,27 @@ export type LexEntry = {
    *  "AS" Abbott-Smith (1922), "ML" Middle Liddell (1889), "STEP" STEPBible's editors, all via STEPBible.org's TBESG
    *  (CC BY 4.0); "VA" a short note written by AI (Claude) for Verses Across where no dictionary entry was found. */
   gloss?: string;
-  src?: "AS" | "ML" | "STEP" | "VA" | "DCS" | "DCSVA";
+  src?: "AS" | "ML" | "STEP" | "VA" | "DCS" | "DCSVA" | "UNIHAN";
   /** Beta numbers (BETA_LINKED): the Digital Corpus of Sanskrit's lemma id, when the entry comes from it. */
   dcs?: number;
 };
 
-/** Where a word's lexicon entry lives: "G3056" → G15, "G20001" → G100, "VA-G0012" → VA-G0, "VA-SAN0012" → VA-SAN0 (scripts/build-strongs.ts pack). */
+/** A Kangxi Dictionary place as a word number (the Tao Te Ching's characters): "KX" + Unihan's kKangXi, "KX1262.060". */
+export const KX = /^KX(\d{4})\.(\d{2})([01])$/;
+/**
+ * Where a word's lexicon entry lives: "G3056" → G15, "G20001" → G100, "VA-G0012" → VA-G0, "VA-SAN0012" → VA-SAN0,
+ * "KX1262.060" → KX12 (100 Kangxi pages a file) (scripts/build-strongs.ts pack).
+ */
 export function lexiconShard(num: string): string | null {
+  const kx = KX.exec(num);
+  if (kx) return `KX${Math.floor(Number(kx[1]) / 100)}`;
   const m = /^([GH]|VA-[A-Z](?:[A-Z]{2})?)(\d+)$/.exec(num);
   return m ? `${m[1]}${Math.floor(Number(m[2]) / 200)}` : null;
 }
-/** Not one of Strong's own numbers: STEPBible's extended Greek (above G5624) or ours (VA-). */
-export const extendedNum = (num: string) => num.startsWith("VA-") || (num[0] === "G" && Number(num.slice(1)) > 5624);
+/** Not one of Strong's own numbers: STEPBible's extended Greek (above G5624), ours (VA-), or a Kangxi place (KX). */
+export const extendedNum = (num: string) => num.startsWith("VA-") || KX.test(num) || (num[0] === "G" && Number(num.slice(1)) > 5624);
+/** The language of a number's original word (its lang attribute): Hebrew, Sanskrit, Chinese (traditional) or Greek. */
+export const numLang = (num: string) => (num[0] === "H" ? "he" : num.startsWith("VA-SAN") ? "sa" : KX.test(num) ? "zh-Hant" : "el");
 
 const tagCache = new Map<string, Promise<BookTags | null>>();
 export function loadTags(version: string, book: string): Promise<BookTags | null> {
