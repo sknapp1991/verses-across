@@ -137,6 +137,14 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
   "gub-wbt": [["sng", 1, 4, "Neamutar katu teko a'e wà, o tuwihawete."]],
   // Wave 2 (shown as published): the same.
   "rug-wbt": [["sng", 1, 4, "rina barikaleqe si agoi!"]],
+  // Wave 5 (shown as published): the words on the cross in John 19:19 and the writing of Revelation 17:5 and 19:16,
+  // which the VPL cuts off, read whole from the publisher's USFM (no word changed).
+  "aaz-ubb": [["jhn", 19, 19, "atoin Yahudis sin Usif”"]],
+  "heg-ubb": [["jhn", 19, 19, "Un niam, Laih atuil Yahudi”"]],
+  "llg-ubb": [["jhn", 19, 19, "hataholi Yahudi la Manen.”"]],
+  "nfa-ubb": [["jhn", 19, 19, "Dhèu Aae dhèu Yahudi”"]],
+  "txq-ubb": [["jhn", 19, 19, "hatahori Yahudir Manen”"], ["rev", 17, 5, "okan nai au."], ["rev", 19, 16, "basa malanggan nara."]],
+  "yva-wbt": [["jhn", 19, 19, "AKARIJO TITI YAHUDI"], ["rev", 17, 5, "Ama Ruke No Rai Vintabo"]],
   // Wave 8.
   "puu-seed": [["luk", 8, 10, "ne batsiwulu, baghotsiyise.”»"], ["jas", 2, 26, "anane yitu ayighane bisalu yifwile wandi."]],
   // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,

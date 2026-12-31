@@ -38,6 +38,9 @@ export const VPL_CUTS_VERSES: ReadonlySet<string> = new Set([
   "som-sim", "aze-ibt", "cac-sbg", "gub-wbt",
   // Wave 2, the same.
   "rug-wbt",
+  // Shown as published, wave 5: the plain-text file cuts the words on the cross in John 19:19 (all six) and the
+  // writing in Revelation 17:5 (txq, yva) and 19:16 (txq); read whole from the publisher's USFM, never to change words.
+  "aaz-ubb", "heg-ubb", "llg-ubb", "nfa-ubb", "txq-ubb", "yva-wbt",
 ]);
 
 /**

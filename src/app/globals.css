@@ -2910,7 +2910,9 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
       with a combining stroke) and Uduk (udu, p̱ with a combining macron below) are left out; the rest get it. Wave 3
       too: Bribri (bzd, a̱ with a combining macron below) and Teribe (tfr, l̈ with a combining diaeresis) are left out;
       the rest get it. Wave 4: Supyire Sénoufo (spp, tone marks as combining accents: ɛ̀, ɔ́), Cashibo-Cacataibo (cbr,
-      ë́), Rincón Zapotec (zar, ë́, ö́) and Cofán (con, ḿ in three verses) are left out; the rest get it.
+      ë́), Rincón Zapotec (zar, ë́, ö́) and Cofán (con, ḿ in three verses) are left out; the rest get it. Wave 5:
+      Lealao Chinantec (cle, a̱ with a combining macron below) and Ikwere (ikw, ụ́ and ị́ with combining accents) are
+      left out on purpose, as letter spacing can pull their combining marks off the letter; the rest get it.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3111,6 +3113,19 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(lbk),
 .reader-text:lang(mbs),
 .reader-text:lang(qvs),
+.reader-text:lang(aaz),
+.reader-text:lang(heg),
+.reader-text:lang(llg),
+.reader-text:lang(nfa),
+.reader-text:lang(txq),
+.reader-text:lang(yva),
+.reader-text:lang(att),
+.reader-text:lang(nhi),
+.reader-text:lang(iws),
+.reader-text:lang(ttc),
+.reader-text:lang(huv),
+.reader-text:lang(wmw),
+.reader-text:lang(ziw),
 .reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }

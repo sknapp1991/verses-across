@@ -857,7 +857,95 @@ reader has checked any of these.
 - **kde (Makonde).** Its page gives two licences (CC BY-NC-ND 3.0 for the New Testament text, CC BY-SA 4.0 above it).
 - **Screened only: the plain-text file differs from the USFM** (words dropped; not read verse by verse): bco, kvg, yka,
   kqc, met, knf, byx, ubr, piu2006, myk, cbtNTpo, crxNTpo, djr.
-- **Verses divided in two (`a`/`b`), not yet screened further:** aaz, hegNTpo, llg, nfa, txq, yvaNT.
+- **Verses divided in two (`a`/`b`), not yet screened further:** aaz, hegNTpo, llg, nfa, txq, yvaNT (all six taken up in
+  wave 5, below).
+
+## Shown as published, wave 5 (15 texts shown, 2 held)
+
+These texts are under CC BY-NC-ND 4.0 or CC BY-ND 4.0, which allow no changes, so nothing below was fixed: every fault
+is listed and left as published (docs/shown-as-published.md). Each is the only text in its language on eBible.org. Found
+by a first screen (every book of the plain-text file against the publisher's USFM, before import, for 110 candidates),
+the full compare after import (every book of all 15 identical, whitespace ignored), a spot check of 200 verses each
+(200/200 in every one; and every cell the map moves, joins or labels, 1,792 in all, holding exactly the USFM verses sent
+to it), the leftover scan, a scan of every verse for unusual marks and unbalanced brackets, a count of footnote and
+cross-reference marks (every `\f` and `\x` closed in all 15), the repeated-verse check (no runs of repeats in any of
+them; every single repeat was read: parallels, quotations, refrains and retellings, and allowed) and a comparison with
+the KJV verse grid. Source files downloaded 2026-12-31; each copyright page read on eBible.org and again in the copr.htm inside the USFM download (the same text). "Left
+out" means Verses Across leaves it out (footnotes, cross-references, headings); no words are. No fluent reader has
+checked any of these.
+
+1. **aaz, hegNTpo, llg, nfa, txq (Amarasi, Helong, Lole, Dhao, Tii; Unit Bahasa dan Budaya, Kupang): verses divided
+   into parts.** The publisher numbers parts of verses with a and b in 12 places in each (15 in aaz): Genesis 2:4a/4b,
+   29:14a/14b, 37:1-2a/2b, Mark 6:5-6a/6b, 12:37a/37b, Luke 9:43a/43b, John 18:38a/38b, 19:16a/16b, Acts 9:19a/19b,
+   1 Corinthians 3:9a/9b, 1 Timothy 6:2a/2b and 2 Peter 3:15a/15b; aaz also Matthew 1:6a/6b-11, Acts 8:1a/1b-2 and
+   28:10a/10b-11. Each group is shown as one cell spanning the English verses it touches (Genesis 2:4; Genesis 37:1-2;
+   Matthew 1:6-11), the words in the files' order, with the printed numbers beside them ("4a, 4b", "1–2a, 2b",
+   "6a, 6b–11"), so no verse slot holds another verse's words. eBible.org's plain-text file lists the parts under their
+   own numbers ("GEN 2:4a"), and lists a range under its first number. Not a fault.
+2. **The same five, and yvaNT: John 19:19** (the writing on the cross) is cut short in the plain-text file; txq's
+   Revelation 17:5 and 19:16 and yvaNT's Revelation 17:5 (the writing on the woman's forehead, on the rider's robe) too.
+   Read whole from the publisher's USFM, as for other Bibles here (VPL_CUTS_VERSES); no word changed.
+3. **hegNTpo, llg, txq: Mark 16 left out.** After Mark 16:20 the publisher prints the shorter ending under a heading
+   of its own, without a verse number, so in eBible.org's files it stands in verse 20; the heading holds the "[" that
+   opens the shorter ending's brackets (in llg and txq the heading before 16:9 holds the "[" of verses 9-20 too).
+   Headings are left out here, so shown in verse 20 the shorter ending would read as part of the verse and close with a
+   "]" that has no "[", and a note on the chapter would not travel with the verse to compare, share, search or Ask AI.
+   Splitting the verse would change the text, so the whole of Mark 16 is left out (an extract, no words changed), with
+   a note in the reader that sends readers to the source to read it.
+4. **aaz, hegNTpo: 2 Corinthians 13.** Its 13:12 holds the kiss and the greeting of the saints (the KJV's 13:12-13),
+   and the verse it numbers 13:13-14 the grace: shown as 13:12-13 and under 13:14 ("13–14"). **llg, nfa, txq:** the
+   chapter ends at 13: its 13:12 holds the KJV's 13:12-13 and its 13:13 the grace; shown as 13:12-13 and under 13:14,
+   with their own numbers.
+5. **yvaNT (Yawa).** The copyright page names the New Testament (2011) and the Psalms (2019). The Psalms number their
+   verses the Hebrew way (a psalm's title is its verse 1: 62 psalms run past the KJV's count, 51, 52, 54 and 60 by two
+   verses), so they are left out until a verse map for them has been reviewed; each Psalm chapter carries a note saying so.
+   The New Testament divides six verses into a and b (Mark 6:6, Luke 9:43, John 16:4, Acts 9:19, 1 Timothy 6:2 and
+   6:15), each shown as one cell, as in 1 above.
+6. **ikwNT (Ikwere).** In 17 places a "[" that opens the next verse's bracketed words stands at the end of the verse
+   before (ACT 8:36, 15:33, 28:28, JHN 7:52, LUK 17:35, 23:16, MAT 17:20, 18:10, 21:43, 23:13, MRK 7:15, 9:43, 9:45,
+   11:25, 15:27, 16:8, ROM 16:23). Left as published.
+7. **cleNT (Lealao Chinantec).** The title on eBible.org adds "; Salmos" (Psalms), but the download holds only the New
+   Testament. Tone numbers (³, ⁴²) are written as superscript digits, the translation's own spelling.
+8. **iws (Sepik Iwam).** John 7 ends at verse 52 (no verse 53); John 8:1-11 is there, in brackets. Acts 10:21-22 is one
+   verse. Not faults.
+9. **wmw (Mwani).** 17 verses most modern translations leave out are empty in the source (MAT 17:21, 18:11, 23:14, MRK
+   7:16, 9:44, 9:46, 11:26, 15:28, LUK 17:36, 23:17, 24:12, JHN 5:4, ACT 8:37, 15:34, 24:7, 28:29, ROM 16:24) and are
+   shown as gaps. John 7:53-8:11, John 9:38-39 and Mark 16:9-20 are in brackets, as published.
+10. **huvNT (San Mateo del Mar Huave).** Revelation 12 ends at verse 17; its 13:1 opens with standing on the sand of the
+    sea, the words the KJV gives in 13:1. The page's own second copyright line names the language "Ikoots (Huave)".
+    "1/10" and "1/3" in five verses are fractions.
+11. **ttcNT, nhiNT, iws (Tektiteko, Zacatlán Nahuatl, Sepik Iwam): brackets as published.** ttcNT marks words it supplies with "[ ]" (1,318 verses), nhiNT 198 verses (and 1 John
+    5:7-8, Acts 9:5-6 and others across two verses), iws a few glosses in John 1. Numbers written in figures are the
+    translations' own: in brackets after the number in words (aaz "(130)", and txq, yvaNT, att, nhiNT, iws, ttcNT), in
+    figures alone (hegNTpo "23.000", llg), or in figures with the words in brackets (nfa "500 (lèmi ngasu)").
+12. **att, ziw (Pamplona Atta, Zigua).** Nothing to report beyond the numbering here: listed so that their /reuse pages
+    point here like the others'.
+13. **Every one: 2 Corinthians 13, 3 John and Revelation 12-13, read in all 15.** 2 Corinthians 13:12-14 give the kiss,
+    the greeting of the saints and the grace apart, as the KJV does, in yvaNT, att, cleNT, ikwNT, nhiNT, iws, ttcNT,
+    huvNT, wmw and ziw (the five UBB texts are under 4 above). 3 John 15 (all 15), the peace and the greetings, is shown
+    with 14, as in English numbering. Revelation 12:18 (all but huvNT, under 10), the dragon standing on the shore, is
+    shown with 13:1, as the KJV counts it.
+
+**Held after import:**
+
+- **nnq (Ngindo, CC BY-ND 4.0).** Every book matched the USFM, but 2 Corinthians 13:13 holds a second rendering of the
+  grace of 13:14 ("Gwambone gwa Angwana bito ana Yesu Kilisto na mapalano ga Nnoongo...") where the greeting of the
+  saints should be, so the greeting is missing. A verse in place of another, as other texts were held for. Worth telling
+  the publisher.
+- **vmyNT (Ayautla Mazatec, CC BY-NC-ND 4.0).** Every book matched the USFM, but "=" and "_" stand inside words in
+  about 3,900 of its 7,957 verses ("Kui= xujunbi", "kꞌuin_ri"). They may be the orthography's own marks; we could not
+  confirm it, and shown as they are they may read as faults. For a fluent reader or the publisher.
+
+**Held at the screen, not imported:**
+
+- **cya (Nopala Chatino).** Clean at the screen; its copyright information names one person as the holder (as
+  Sembeleke in wave 4), so it is left for the owner.
+- **cpaNT (Palantla Chinantec).** The copr.htm in its USFM download gives the copyright line but no licence text; not
+  taken until the licence is read in full.
+- **Screened only, the plain-text file differs from the USFM in at least one book:** tet (also verses in a and b, as
+  aaz), aly, kue, pabNT, terNT, tptNT, blzNT (its files also call five books a draft), ninNT, aai, apuNT, gulNT, rro,
+  yreNT, mva, pibNT, hrw, kfw, cafNT, qxnNT, bzh. **References typed into verses** (by the screen's count, not yet read):
+  qveNT, kekNT, mca, mva.
 
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 

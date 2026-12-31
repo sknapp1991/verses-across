@@ -114,6 +114,19 @@ for (const [name, data] of Object.entries(unzipSync(new Uint8Array(await readFil
   usfm.set(book, slots);
 }
 
+// Chapters the catalog leaves out on purpose inside a book (import.skipChapters, as Helong's Mark 16) are not compared:
+// the import has none of their verses. A whole book left out keeps its own note below.
+const skipped = (version.import.skipChapters ?? []) as { book: string; from: number; to?: number }[];
+let skippedSlots = 0;
+for (const [book, slots] of usfm) {
+  const keep = slots.filter((s) => !skipped.some((r) => r.book === book && s.ch >= r.from && s.ch <= (r.to ?? 999)));
+  if (keep.length && keep.length !== slots.length) {
+    skippedSlots += slots.length - keep.length;
+    usfm.set(book, keep);
+  }
+}
+if (skippedSlots) console.log(`note: ${skippedSlots} USFM verse slot(s) in chapters left out by import.skipChapters, not compared`);
+
 /* ---- the import ---- */
 const dir = path.join(ROOT, "data", "texts", "bible", versionId);
 const idx = JSON.parse(await readFile(path.join(dir, "index.json"), "utf8")) as { verseCounts: Record<string, number[]> };
@@ -257,13 +270,25 @@ for (const list of imported.values()) importedCells += list.length;
 const mapPath = path.join(ROOT, "data", "versification", `${versionId}.json`);
 const mapFile = existsSync(mapPath) ? JSON.parse(await readFile(mapPath, "utf8")) : {};
 const vmap: Record<string, string> = mapFile.map ?? {};
+/** The cell a USFM verse belongs in: the map's target for it (a divided verse by its number with the letter, "4a"), else
+ *  its own place. A divided verse the map sends elsewhere only by its bare number has no defined cell (undefined). */
+function targetOf(book: string, x: Slot): string | undefined {
+  const key = `${book} ${x.ch}:${x.vl ?? x.v}`;
+  return vmap[key] ?? (vmap[`${book} ${x.ch}:${x.v}`] === undefined ? key : undefined);
+}
 const targets = new Set<string>();
 for (const [book, slots] of usfm) {
   if (!imported.has(book)) continue;
   for (const s of slots) {
     if (!s.t) continue;
     const key = `${book} ${s.ch}:${s.v}`;
-    const to = vmap[key] ?? key;
+    // The same cell cellCheck reads it from (a verse the source divides, "\v 4a", by its number with the letter).
+    const to = targetOf(book, s);
+    if (to === undefined) {
+      say(`FAIL ${book} ${s.ch}:${s.vl}: the map sends its verse number elsewhere but not this part`);
+      fails++;
+      continue;
+    }
     // "c:v+" is an extra row of its own for each verse sent there.
     if (to !== "(apocrypha)") targets.add(to.endsWith("+") ? `${to} ${key}` : to);
   }
@@ -285,11 +310,7 @@ function cellCheck(book: string, ch: number, v: V): { s: string; same: boolean }
     // it, in order (an extra row "20a" takes the first verse sent to "20+", "20b" the second), and not empty.
     const extra = /^(\d+)([a-z]+)$/.exec(v.v);
     const target = extra ? `${book} ${ch}:${extra[1]}+` : `${book} ${ch}:${v.v}${v.to ? `-${v.to}` : ""}`;
-    const sources = (usfm.get(book) ?? []).filter((x) => {
-      if (!x.t) return false;
-      const key = `${book} ${x.ch}:${x.vl ?? x.v}`;
-      return (vmap[key] ?? (vmap[`${book} ${x.ch}:${x.v}`] === undefined ? key : undefined)) === target;
-    });
+    const sources = (usfm.get(book) ?? []).filter((x) => x.t && targetOf(book, x) === target);
     const picked = extra ? [sources[extra[2].charCodeAt(0) - 97]].filter(Boolean) : sources;
     s = picked.length ? picked.map((x) => x.t).join(" ") : "(none)";
     same = picked.length > 0 && norm(v.t) !== "" && norm(s) === norm(v.t);

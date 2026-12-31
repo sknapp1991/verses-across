@@ -91,6 +91,10 @@ change. **Where we're unsure:**
   38:21-22 after 38:6 in two SIM Bibles). We don't know, so those texts are **held** until the owner decides;
 - whether read-aloud audio we render ahead of time (rather than the reader's own device voice) is format or a
   performance. Don't make pre-rendered audio for these texts until that's settled;
+- headings that carry Scripture punctuation: a heading (left out, as headings are) can hold the "[" that opens a
+  bracketed passage, or stand over words the publisher gives without a verse number, so leaving it out strands a "]" or
+  runs those words into the verse before. We don't know a way to show such a passage unchanged on our grid, so the
+  chapter is left out with a note sending readers to the source (wave 5: Mark 16 in Helong, Lole and Tii);
 - whether Ask AI's explanations or rewordings of a verse could count as an adaptation. Made for one reader on request,
   we think not; saved, shared or published as a text, they would be. (Not checked in the helper's code for this rule.)
 
@@ -206,3 +210,24 @@ random verses each match, and every cell the map moves, joins or labels holds ex
 imported and held: about 90 verses carry footnote words outside the footnote marks. Natügu and others were held at the
 screen (references typed into verses, or a plain-text file that differs from the USFM). docs/errata/ebible.md ("Shown as
 published, wave 4") lists each, with the faults left as published. No fluent reader has checked any of them.
+
+## Wave 5 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org, nine under CC BY-NC-ND 4.0 and six under CC BY-ND 4.0
+(Amarasi, Helong, Lole, Dhao, Tii and Zigua; flagged `nd`): the New Testament with Genesis in Amarasi, Helong, Lole, Dhao
+and Tii (Unit Bahasa dan Budaya, Kupang); and the New Testament in Yawa, Pamplona Atta, Lealao Chinantec, Ikwere,
+Zacatlán Nahuatl, Sepik Iwam, Tektiteko, San Mateo del Mar Huave, Mwani and Zigua. Yawa's copyright page also names its
+Psalms, which number their verses the Hebrew way: they are left out until a verse map for them has been reviewed. The
+five Kupang texts and Yawa number parts of verses with a and b (Genesis 2:4a and 2:4b in the Kupang texts, Matthew 1:6a
+and 6b-11 in Amarasi, Mark 6:6a and 6b in Yawa): each
+group is shown as one cell spanning the English verses it touches, the words in the files' order, with the printed
+numbers beside them, and check-ebible-import now counts such a part by its own number with the letter, as it already
+checked its words. Helong's, Lole's and Tii's Mark 16 is left out (an extract; the reader's note on the chapter sends
+readers to the source): the publisher prints the shorter ending after verse 20 under a heading, without a verse number,
+and the heading holds its opening bracket, so it can only be shown inside verse 20, where it would read as the verse. 2 Corinthians 13:11-14, 3 John 13-15 and
+Revelation 12:17-13:1 were read by their words in every one before the maps were written. Every book of each is identical
+to the publisher's USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins or labels
+holds exactly the USFM verses sent to it. Ngindo was imported and held (its 2 Corinthians 13:13 repeats the grace of 13:14
+in place of the saints' greeting), and Ayautla Mazatec too ("=" and "_" inside words in about 3,900 verses, not
+confirmed as its spelling). docs/errata/ebible.md ("Shown as published, wave 5") lists each, with the faults left as
+published. No fluent reader has checked any of them.

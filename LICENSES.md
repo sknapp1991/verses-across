@@ -303,6 +303,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Tata Diospa Mushuk Rimanan | San Martín Quechua | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [qvsNT](https://ebible.org/Scriptures/details.php?id=qvsNT) |
 | Didza' cubi rucá'ana tsahui' | Rincón Zapotec | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [zarNT](https://ebible.org/Scriptures/details.php?id=zarNT) |
 | Chiga Tevaen'Jema Atesuja 1, Aisheve Caña'cho | Cofán | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [conNTpo](https://ebible.org/Scriptures/details.php?id=conNTpo) |
+| Uisneno In Kabin ma Prenat: Rais Manba'an Fe'u nok Reta' Ahun-hunut | Amarasi | 1999-2014 | Wycliffe Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [aaz](https://ebible.org/Scriptures/details.php?id=aaz) |
+| Buk Niu In Hida Balu nol Dehet deng Apan-kloma ki in Dadi ka | Helong | 2011 | Wycliffe Bible Translators, Inc. | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [hegNTpo](https://ebible.org/Scriptures/details.php?id=hegNTpo) |
+| Rote Lole Alkitab | Lole | 2004 | Wycliffe Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [llg](https://ebible.org/Scriptures/details.php?id=llg) |
+| Dhao Alkitab | Dhao | 2012 | Wycliffe Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [nfa](https://ebible.org/Scriptures/details.php?id=nfa) |
+| Rote Tii Alkitab | Tii | 2004-2011 | Wycliffe Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [txq](https://ebible.org/Scriptures/details.php?id=txq) |
+| Yawa | Yawa | 2011, 2019 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [yvaNT](https://ebible.org/Scriptures/details.php?id=yvaNT) |
+| Yù bilin ni Namarò nga meyannung kâ Apu Kesu Kiristu: Yù bagu nga tarátu ni Namarò sù ira nga mangikatalà kâ Apu Kesu Kiristu | Pamplona Atta | 1996 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [att](https://ebible.org/Scriptures/details.php?id=att) |
+| Ja̱³la³ fáh⁴dxa⁴²dxú⁴ hi³mɨɨ³² chiáh² Ñúh³a² Jesucristo | Lealao Chinantec | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cleNT](https://ebible.org/Scriptures/details.php?id=cleNT) |
+| Tẹsitamenti Ikne n'Ọnu Ikwere | Ikwere | 2010 | Wycliffe | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ikwNT](https://ebible.org/Scriptures/details.php?id=ikwNT) |
+| In Yancuic Tlahtolsintilil | Zacatlán Nahuatl | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [nhiNT](https://ebible.org/Scriptures/details.php?id=nhiNT) |
+| Yai Wɨn Kɨbiya | Sepik Iwam | 1989 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [iws](https://ebible.org/Scriptures/details.php?id=iws) |
+| Te akʼaʼj tuʼjal tuj tuʼjal qtata Dios | Tektiteko | 2003 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ttcNT](https://ebible.org/Scriptures/details.php?id=ttcNT) |
+| Jayats nanderac wüx miteatiiüts Jesucristo | San Mateo del Mar Huave | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [huvNT](https://ebible.org/Scriptures/details.php?id=huvNT) |
+| Habari Ngema | Mwani | 2013 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [wmw](https://ebible.org/Scriptures/details.php?id=wmw) |
+| Lagano hya | Zigua | 2014 | The Word for the World and Pioneer Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [ziw](https://ebible.org/Scriptures/details.php?id=ziw) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -604,6 +619,20 @@ title but only "The New Testament" in its second copyright line, and we read the
 (docs/errata/ebible.md). None calls itself a draft and no page adds terms beyond the licence. Everything said above for the pilot holds for these. Held back
 (docs/errata/ebible.md says why): Yabem (footnote words outside the footnote marks in about 90 verses), Natügu and
 others (references typed into verses), and others whose plain-text file differs from the USFM.
+
+**Shown as published, wave 5 (CC BY-NC-ND 4.0 and CC BY-ND 4.0).** The fifteen rows from Uisneno In Kabin ma Prenat down
+were added on 2026-12-31 under the same rule, each the only text in its language on eBible.org. Each licence was read on
+the version's eBible.org copyright page and again on the copr.htm inside its USFM download (the same text): six (Amarasi,
+Helong, Lole, Dhao and Tii, from Unit Bahasa dan Budaya in Kupang, and Zigua) are Creative Commons Attribution-No
+Derivatives 4.0, which we use non-commercially anyway, and nine are Creative Commons Attribution-Noncommercial-No
+Derivatives 4.0 (the Wycliffe pages of Yawa, Pamplona Atta, Lealao Chinantec, Ikwere, Zacatlán Nahuatl, Tektiteko, San
+Mateo del Mar Huave and Mwani also carry the older 3.0 statement that allows porting "to different file formats"). The Yawa page names its Psalms too, but
+they number their verses the Hebrew way and are left out until a verse map for them has been reviewed; the Lealao Chinantec
+title on eBible.org adds "; Salmos", but its download holds only the New Testament. Mark 16 is left out of Helong, Lole
+and Tii: the publisher prints a shorter ending after verse 20 under a heading, which can't be shown here unchanged. None calls itself a draft and no page
+adds terms beyond the licence. Everything said above for the pilot holds for these. Held back (docs/errata/ebible.md says
+why): Ngindo (2 Corinthians 13:13 holds a second copy of the grace of 13:14, in place of the greeting of the saints) and
+Ayautla Mazatec ("=" and "_" inside words in about 3,900 verses, perhaps the orthography's own marks; not confirmed).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).
