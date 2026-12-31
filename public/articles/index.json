@@ -199,6 +199,40 @@
   }
  },
  {
+  "slug": "pop-lotr",
+  "title": "The Bible behind The Lord of the Rings",
+  "spine": "The Lord of the Rings",
+  "subtitle": "Novel by J. R. R. Tolkien, 1954 to 1955; films directed by Peter Jackson, 2001 to 2003",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity"
+  ],
+  "themes": [
+   "power",
+   "mercy",
+   "providence",
+   "resurrection",
+   "temptation"
+  ],
+  "status": "published",
+  "date": "2026-12-31",
+  "description": "Tolkien called The Lord of the Rings religious and Catholic at its root, yet disliked allegory: the biblical links he named, and those that are readings.",
+  "summary": "Tolkien was a devout Catholic, and he said so about his book. In a 1953 letter to a Jesuit friend, Father Robert Murray, he described the book as religious and Catholic at its root, not by design at first, but deliberately once he revised it. He also disliked allegory and said the story was not one. Some links below are Tolkien's own; others are readings.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "cover": {
+   "src": "/article-img/pop-lotr/two-staffs-on-the-path.webp",
+   "alt": "Two walking staffs leaning together on a steep mountain path at dawn, a worn pack at their foot.",
+   "caption": "Two staffs together on a mountain path, for Sam carrying Frodo and Paul's call to bear one another's burdens."
+  },
+  "depths": {
+   "medium": {
+    "words": 1101,
+    "minutes": 6
+   }
+  }
+ },
+ {
   "slug": "shepherd",
   "title": "The Shepherd: Abel, David, Krishna the Cowherd and the Good Shepherd",
   "spine": "The Shepherd",
@@ -2345,41 +2379,6 @@
   "depths": {
    "medium": {
     "words": 1104,
-    "minutes": 6
-   }
-  }
- },
- {
-  "slug": "pop-lotr",
-  "title": "The Bible behind The Lord of the Rings",
-  "spine": "The Lord of the Rings",
-  "subtitle": "Novel by J. R. R. Tolkien, 1954 to 1955; films directed by Peter Jackson, 2001 to 2003",
-  "volume": 7,
-  "series": "Pop culture Bible",
-  "traditions": [
-   "Christianity"
-  ],
-  "themes": [
-   "power",
-   "mercy",
-   "providence",
-   "resurrection",
-   "temptation"
-  ],
-  "status": "review",
-  "date": "",
-  "description": "Tolkien called The Lord of the Rings religious and Catholic at its root, yet disliked allegory: the biblical links he named, and those that are readings.",
-  "summary": "Tolkien was a devout Catholic, and he said so about his book. In a 1953 letter to a Jesuit friend, Father Robert Murray, he described the book as religious and Catholic at its root, not by design at first, but deliberately once he revised it. He also disliked allegory and said the story was not one. Some links below are Tolkien's own; others are readings.",
-  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
-  "modified": "2026-12-23",
-  "cover": {
-   "src": "/article-img/pop-lotr/two-staffs-on-the-path.webp",
-   "alt": "Two walking staffs leaning together on a steep mountain path at dawn, a worn pack at their foot.",
-   "caption": "Two staffs together on a mountain path, for Sam carrying Frodo and Paul's call to bear one another's burdens."
-  },
-  "depths": {
-   "medium": {
-    "words": 1101,
     "minutes": 6
    }
   }
