@@ -1,0 +1,24 @@
+{
+  "$comment": "Maps azg-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 14:3": "mat 14:3-4",
+    "mrk 1:43": "mrk 1:43-44",
+    "mrk 6:17": "mrk 6:17-19",
+    "luk 20:3": "luk 20:3-4",
+    "act 1:1": "act 1:1-2",
+    "act 1:21": "act 1:21-22",
+    "act 1:24": "act 1:24-25",
+    "rom 8:38": "rom 8:38-39",
+    "rom 9:11": "rom 9:11-12",
+    "rom 11:19": "rom 11:19-20",
+    "rom 15:25": "rom 15:25-26",
+    "1co 5:12": "1co 5:12-13",
+    "2co 1:10": "2co 1:10-11",
+    "2co 1:15": "2co 1:15-16",
+    "eph 3:14": "eph 3:14-15",
+    "1ti 1:1": "1ti 1:1-2",
+    "1pe 3:1": "1pe 3:1-2",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

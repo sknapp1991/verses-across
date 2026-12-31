@@ -1022,6 +1022,98 @@ leaves it out (footnotes, cross-references, headings); no words are. No fluent r
   aom, apb, atdNT, avt, azgNT, azzNT, baoNT, blw, bmrNT, bon, bpr, bsnNT, bzj, caoNT, cbcNT, cbsNT, cbv, ccoNT, chdNT,
   chfNT, chqNT, chzNTps, cjoNT, clu, cnlNT, cofNT, cotNT, cpbNT, cpcNT, cpuNT, crnNT.
 
+## Shown as published, wave 7 (15 texts shown, 2 held after import)
+
+These texts are under CC BY-NC-ND 4.0 or CC BY-ND 4.0 (apb), which allow no changes, so nothing below was fixed: every
+fault is listed and left as published (docs/shown-as-published.md). Each is the only text in its language on eBible.org
+(re-checked in eBible.org's translations list on 2026-12-31), and each is the New Testament only. They were taken from the
+top of wave 6's "clean at the screen, not yet taken" list, skipping the two that failed. Found by the full compare after
+import (every book of all 15 identical to the publisher's USFM, whitespace ignored), a spot check of 200 verses each
+(200/200 in every one; and every cell the map moves, joins or labels, 1,111 in all, holding exactly the USFM verses sent
+to it), the leftover scan, a scan of every verse for combining marks (for the reader's letter spacing), a look at the
+longest verses against the KJV (fuller renderings of their own verse; no pasted text found), the repeated-verse check (no
+runs of repeats in any of them; every single repeat was read: parallels, quotations, refrains and retellings, and
+allowed) and a comparison with the KJV verse grid. None of the 15 has a verse divided into a and b, a `\vp` number, or
+words standing under a heading after the last verse of Mark 16. Source files downloaded 2026-12-31; each copyright page
+read on eBible.org and again in the copr.htm inside the USFM download (the same text). "Left out" means Verses Across
+leaves it out (footnotes, cross-references, headings); no words are. No fluent reader has checked any of these.
+
+1. **aau, amm, aom (Abau, Ama, Omie): 2 Corinthians 13.** Each gives the kiss (or the greeting of one another) and the
+   greeting of the saints in 13:12 (the KJV's 13:12-13), and the grace in the verse it numbers 13:13-14: shown as
+   13:12-13 and under 13:14 ("13–14"), with their own numbers. Ama's copyright page says the language "is also known as
+   the Sawiyanu language" ("Language: Sawiyanu (Ama)"); it is listed as Ama, the name the page itself uses for it.
+2. **amp, bpr (Alamblak, Koronadal Blaan): 2 Corinthians 13.** Each ends at 13: its 13:12 holds the KJV's 13:12-13 and
+   its 13:13 the grace; shown as 13:12-13 and under 13:14, with their own numbers. Alamblak's copyright page names no
+   translator, so its copyright holder, Wycliffe Bible Translators, Inc., is credited in that place, as for the earlier
+   texts whose pages name none (bvr, xsi, wim, meu).
+3. **aau (Abau).** Seven verses are empty in the source (Matthew 23:14, Mark 7:16, 15:28, Luke 17:36, 23:17, Acts 15:34,
+   24:7) and four more are not numbered at all (Matthew 17:21, 18:11, Mark 11:26, Romans 16:24), as in most modern
+   translations; all eleven are shown as gaps.
+4. **apb (Sa'a, CC BY-ND 4.0).** Thirteen verses most modern translations leave out are not numbered (Matthew 17:21,
+   18:11, Mark 7:16, 9:44, 9:46, 11:26, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34, 24:7, 28:29) and are shown as
+   gaps. The copyright page credits the translation to SITAG; the copyright is Wycliffe's.
+5. **atdNT, bpr (Ata Manobo, Koronadal Blaan): John 7:53.** Neither numbers 7:53: its words (everyone went home) open
+   John 8:1, so the 7:53 cell is empty and no words are missing. atdNT's Mark 15:28 and Luke 17:36 are empty in the
+   source and shown as gaps.
+6. **bsnNT (Barasana-Eduria).** It joins 3 John 13-14, shown as one cell, and the words it numbers 3 John 15 (the peace
+   and the greetings) follow as a row of their own with "15" beside them. Its Matthew 1:17 names the generations again
+   (Abraham, Isaac, Jacob ... Salatiel, Zorobabel) as it counts them, the translation's own way of putting the verse; the
+   repeated-verse check found 1:12's words inside it, and they belong there.
+7. **amuNT, azgNT, azzNT (Guerrero Amuzgo, San Pedro Amuzgos Amuzgo, Highland Puebla Nahuatl).** Revelation 12 ends at
+   verse 17, as in the KJV; each one's 13:1 opens at the shore of the sea.
+8. **Closing lines in the last verse.** baoNT ends each book with "To biro to biijato." and the writer's name ("Mateo",
+   "Pablo", "Juan"), bsnNT with "To cõro ñaja." (or "To cõrone ñaja."), aom 25 books with "Ahia minoꞌe." (2 Corinthians
+   13:14, Philemon 25 and 3 John 15 among them), and bon's letters with "Cane ngii Paulo" and a closing line; atdNT's 2
+   Corinthians 13:14 ends "Kanak no si Pablo." and its Galatians 6:18 "Kai ro ian taman. Kanak no si Pablo.". The
+   source sets them after the last verse, and both its plain-text file and its USFM give them with that verse, so they
+   are shown there, as published.
+9. **avt (Au).** Its own short notes in brackets stand inside many verses: other words for the same thing ("(o
+   neiyɨp)"), a sentence explaining a custom, and numbers in figures after the number words ("hiswiyen wik (12)", 259
+   places). They are the translation's, not leftovers. A heading "Mepɨr keremem" stands with no text under it after
+   Mark 16:20 and after 1 Timothy 6:21; headings are left out, so nothing of it is shown. Its brackets around Mark
+   16:9-20 and John 8:1-11 are under 13 below.
+10. **amp, aom, atdNT (Alamblak, Omie, Ata Manobo).** Numbers in figures ("40", "2 hours", "30 metre", "(666)" after
+    the number in words) are the translations' own.
+11. **amuNT, azgNT, baoNT, bon, bzj (Guerrero Amuzgo, San Pedro Amuzgos Amuzgo, Waimaha, Bine, Belize Kriol).** Nothing
+    to report beyond the numbering here: listed so that their /reuse pages point here like the others'. baoNT's page
+    calls its language Waimaha of Colombia, and also lists it under Brazil. bzj's brackets around Mark 16:9-20 and John
+    7:53-8:11 are under 13 below.
+12. **Every one: 2 Corinthians 13, 3 John and Revelation 12-13, read in all 15.** 2 Corinthians 13:12-14 give the kiss
+    (or the greeting of one another), the greeting of the saints and the grace apart, as the KJV does, in amuNT, apb,
+    atdNT, avt, azgNT, azzNT, baoNT, bon, bsnNT and bzj (aau, amm, aom, amp and bpr are under 1 and 2 above). 3 John 15,
+    the peace and the greetings, is shown with 14, as in English numbering, in all but bsnNT (6 above). Revelation
+    12:18, the dragon standing on the shore, is shown with 13:1, as the KJV counts it, in aau, amm, amp, aom, apb, atdNT,
+    avt, baoNT, bon, bpr, bsnNT and bzj; amuNT, azgNT and azzNT have no 12:18 (7 above). Verses the source gives together
+    are shown together, with the source's own numbers beside them.
+13. **aau, amm, aom, avt, bzj: brackets around Mark 16:9-20 and John 7:53-8:11.** Each sets these two passages in square
+    brackets, kept as published: "[" opens Mark 16:9 and "]" closes 16:20, and "[" opens John 8:1 (bzj: 7:53) and "]"
+    closes 8:11. In aau each "[" stands at the end of the verse before (Mark 16:8, John 7:52), where its USFM has it. Only
+    bzj explains them, in footnotes (at John 8:11, that the bracketed words are not in some of the earliest copies; at
+    Mark 16:20, the same, quoting the shorter ending), and footnotes are left out; the others give no note. A reader sees
+    the brackets without their reason.
+
+**Held after import:**
+
+- **bmrNT (Muinane, CC BY-NC-ND 4.0).** Every book matched the USFM, but Acts 10:28 holds a copy of most of 10:25 pasted
+  inside one of its words ("... judiomɨoobo siicuuornelio iijavɨ ɨɨfutuuhi. Jaaboco Cornelio idilluuboro iguiino
+  memuɨɨvuubo miooboma ..."; 10:25 reads "Jaanaa Pedro Cornelio iijavɨ ɨɨfutuuhi. Jaaboco Cornelio idilluuboro iguiino
+  memuɨɨvuubo Pedroco iimequi."), in the USFM too, as Garifuna's 1 Timothy 5:22 in wave 6. Shown as it is, the verse
+  would read as Scripture with another verse's words inside it, and it can't be mended under this licence. Worth telling
+  the publisher.
+- **blw (Balangao, CC BY-NC-ND 4.0).** Every book matched the USFM, but its 3 John is a second copy of its 2 John (all 13
+  verses the same, ending "Haén ah Juan."), in the USFM too, so the letter of 3 John is missing. Shown as it is, 3 John
+  would read as Scripture it is not. It could come in later with 3 John left out, if wanted. Worth telling the
+  publisher.
+
+**Read, not yet taken:** caoNT (Chácobo) was imported and passed every check (its Revelation 12:17-18 is one verse,
+holding the words of the KJV's 12:17); it is left for a later wave only to keep this one at fifteen.
+
+**Clean at the screen, not yet taken** (for a later wave; each still needs the full checks): caoNT, cbcNT, cbsNT, cbv,
+ccoNT, chdNT, chfNT, chqNT, chzNTps, cjoNT, clu, cnlNT, cofNT, cotNT, cpbNT, cpcNT, cpuNT, crnNT. To look at when they
+come up: chzNTps's title names Psalms ("Salmos") but eBible.org lists it as the New Testament only; cnlNT's copyright
+page names Bible League International in its New Testament line and Wycliffe above it; chqNT and cnlNT write tone with
+superscript numbers ("Juu³").
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

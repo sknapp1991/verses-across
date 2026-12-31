@@ -1,0 +1,23 @@
+{
+  "$comment": "Maps bpr-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mrk 15:42": "mrk 15:42-43",
+    "luk 1:54": "luk 1:54-55",
+    "luk 1:73": "luk 1:73-74",
+    "luk 2:36": "luk 2:36-37",
+    "luk 12:35": "luk 12:35-36",
+    "jhn 4:7": "jhn 4:7-8",
+    "jhn 10:14": "jhn 10:14-15",
+    "act 1:21": "act 1:21-22",
+    "1co 5:3": "1co 5:3-4",
+    "1co 5:12": "1co 5:12-13",
+    "2co 1:13": "2co 1:13-14",
+    "2co 1:15": "2co 1:15-16",
+    "2co 8:13": "2co 8:13-14",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14"
+  }
+}

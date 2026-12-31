@@ -1,0 +1,18 @@
+{
+  "$comment": "Maps azz-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "rom 8:38": "rom 8:38-39",
+    "rom 9:1": "rom 9:1-2",
+    "rom 9:11": "rom 9:11-12",
+    "2co 1:13": "2co 1:13-14",
+    "eph 3:20": "eph 3:20-21",
+    "eph 6:2": "eph 6:2-3",
+    "col 1:1": "col 1:1-2",
+    "1ti 3:14": "1ti 3:14-15",
+    "phm 1:15": "phm 1:15-16",
+    "heb 6:7": "heb 6:7-8",
+    "jud 1:24": "jud 1:24-25",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

@@ -333,6 +333,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Wængonguï nänö Apæ̈negaïnö | Waorani | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [aucNT](https://ebible.org/Scriptures/details.php?id=aucNT) |
 | Manitanati Tuparrü | Chiquitano | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [caxNT](https://ebible.org/Scriptures/details.php?id=caxNT) |
 | Yusuja Quisarati | Cavineña | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cavNT](https://ebible.org/Scriptures/details.php?id=cavNT) |
+| God so Sokior-ok Iwon | Abau | 2006 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [aau](https://ebible.org/Scriptures/details.php?id=aau) |
+| Kotoni Imo Itouniyaimo | Ama | 2009 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [amm](https://ebible.org/Scriptures/details.php?id=amm) |
+| Bro Nkifrarhu Mrokfot | Alamblak | 2004 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [amp](https://ebible.org/Scriptures/details.php?id=amp) |
+| Ñʼoom xco na tqueⁿ tyʼo̱o̱tsʼom cantxja ʼnaaʼ Jesucristo | Guerrero Amuzgo | 1999 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [amuNT](https://ebible.org/Scriptures/details.php?id=amuNT) |
+| God-are Jögoru I'oho | Omie | 1991 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [aom](https://ebible.org/Scriptures/details.php?id=aom) |
+| Tataroha Diana i Sulie Aalaha Ikie a Jisas Kraes | Sa'a | 2005 | SITAG | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [apb](https://ebible.org/Scriptures/details.php?id=apb) |
+| Kasulatan to Magboboot | Ata Manobo | 2000 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [atdNT](https://ebible.org/Scriptures/details.php?id=atdNT) |
+| Hɨm Yaaim Me God | Au | 1992 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [avt](https://ebible.org/Scriptures/details.php?id=avt) |
+| Jnʼoon xco na tquen tyoʼtsʼon | San Pedro Amuzgos Amuzgo | 1992 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [azgNT](https://ebible.org/Scriptures/details.php?id=azgNT) |
+| In cuali tajtoltzin de Dios | Highland Puebla Nahuatl | 1975 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [azzNT](https://ebible.org/Scriptures/details.php?id=azzNT) |
+| U̶mʉreco pacʉ wederique | Waimaha | 2010 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [baoNT](https://ebible.org/Scriptures/details.php?id=baoNT) |
+| Ireclota Mene | Bine | 1993 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bon](https://ebible.org/Scriptures/details.php?id=bon) |
+| I Falami Kasafnè (New Testament) | Koronadal Blaan | 1995 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bpr](https://ebible.org/Scriptures/details.php?id=bpr) |
+| Dios oca gotirituti | Barasana-Eduria | 2010 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bsnNT](https://ebible.org/Scriptures/details.php?id=bsnNT) |
+| Di Nyoo Testiment eena Bileez Kriol | Belize Kriol | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bzj](https://ebible.org/Scriptures/details.php?id=bzj) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -659,6 +674,19 @@ Cavineña also carry the older 3.0 statement that allows porting "to different f
 Genesis too, but its download holds only the New Testament. None calls itself a draft and no page adds terms beyond the
 licence. Everything said above for the pilot holds for these. Held back (docs/errata/ebible.md says why): Garifuna (1
 Timothy 5:22 holds a copy of most of 5:19, pasted inside its first word).
+
+**Shown as published, wave 7 (CC BY-NC-ND 4.0 and CC BY-ND 4.0).** The fifteen rows from God so Sokior-ok Iwon down were
+added on 2026-12-31 under the same rule, each the only text in its language on eBible.org, and each the New Testament
+only. Each licence was read on the version's eBible.org copyright page and again on the copr.htm inside its USFM download
+(the same text): Sa'a's is Creative Commons Attribution-No Derivatives 4.0, which we use non-commercially anyway, and the
+other fourteen are Creative Commons Attribution-Noncommercial-No Derivatives 4.0 (the Wycliffe pages of Guerrero Amuzgo,
+Ata Manobo, San Pedro Amuzgos Amuzgo, Highland Puebla Nahuatl, Waimaha, Koronadal Blaan, Barasana-Eduria and Belize
+Kriol also carry the older 3.0 statement that allows porting "to different file formats"). Bine's copyright is the Bible
+Society of Papua New Guinea's; Alamblak's page names no translator, so its row credits the copyright holder, as for
+earlier texts whose pages name none. None calls itself a draft and no page adds terms
+beyond the licence. Everything said above for the pilot holds for these. Held back (docs/errata/ebible.md says why):
+Muinane (Acts 10:28 holds a copy of most of 10:25, pasted inside one of its words) and Balangao (its 3 John is a second
+copy of its 2 John).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

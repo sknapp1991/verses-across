@@ -247,3 +247,17 @@ identical to the publisher's USFM (whitespace ignored); 200 random verses each m
 or labels holds exactly the USFM verses sent to it. Garifuna was imported and held (its 1 Timothy 5:22 holds a copy of
 most of 5:19 pasted inside its first word). docs/errata/ebible.md ("Shown as published, wave 6") lists each, with what
 was found. No fluent reader has checked any of them.
+
+## Wave 7 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org and each the New Testament only, fourteen under CC
+BY-NC-ND 4.0 and one under CC BY-ND 4.0 (Sa'a; flagged `nd`): Abau, Ama, Alamblak, Guerrero Amuzgo, Omie, Sa'a, Ata
+Manobo, Au, San Pedro Amuzgos Amuzgo, Highland Puebla Nahuatl, Waimaha, Bine, Koronadal Blaan, Barasana-Eduria and
+Belize Kriol, taken from the top of wave 6's list of texts clean at its screen. 2 Corinthians 13:11-14, 3 John 13-15 and
+Revelation 12:17-13:1 were read by their words in every one before the maps were written (Abau, Ama, Omie, Alamblak and
+Koronadal Blaan give the kiss and the greeting in 2 Corinthians 13:12, shown as 13:12-13, and the grace under 13:14).
+Every book of each is identical to the publisher's USFM (whitespace ignored); 200 random verses each match, and every
+cell the map moves, joins or labels holds exactly the USFM verses sent to it. Muinane was imported and held (its Acts
+10:28 holds a copy of most of 10:25 pasted inside one of its words), and so was Balangao (its 3 John is a second copy of
+its 2 John). docs/errata/ebible.md ("Shown as published, wave 7") lists each, with what was found. No fluent reader has
+checked any of them.

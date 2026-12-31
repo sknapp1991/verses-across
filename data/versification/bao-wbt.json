@@ -1,0 +1,27 @@
+{
+  "$comment": "Maps bao-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 17:20": "mat 17:20-21",
+    "mat 21:24": "mat 21:24-25",
+    "mat 22:41": "mat 22:41-42",
+    "mat 27:17": "mat 27:17-18",
+    "luk 1:74": "luk 1:74-75",
+    "luk 6:17": "luk 6:17-18",
+    "luk 18:29": "luk 18:29-30",
+    "jhn 4:7": "jhn 4:7-8",
+    "jhn 9:13": "jhn 9:13-14",
+    "jhn 10:14": "jhn 10:14-15",
+    "eph 3:14": "eph 3:14-15",
+    "eph 5:29": "eph 5:29-30",
+    "col 1:13": "col 1:13-14",
+    "col 2:20": "col 2:20-21",
+    "col 3:9": "col 3:9-10",
+    "1ti 1:18": "1ti 1:18-19",
+    "2ti 1:6": "2ti 1:6-7",
+    "jas 1:23": "jas 1:23-24",
+    "jud 1:24": "jud 1:24-25",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

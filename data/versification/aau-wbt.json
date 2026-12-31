@@ -1,0 +1,37 @@
+{
+  "$comment": "Maps aau-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mrk 16:3": "mrk 16:3-4",
+    "luk 1:8": "luk 1:8-9",
+    "luk 2:36": "luk 2:36-37",
+    "luk 7:18": "luk 7:18-19",
+    "luk 8:9": "luk 8:9-10",
+    "luk 8:20": "luk 8:20-21",
+    "luk 16:20": "luk 16:20-21",
+    "luk 23:50": "luk 23:50-51",
+    "jhn 5:3": "jhn 5:3-4",
+    "jhn 6:30": "jhn 6:30-31",
+    "act 1:21": "act 1:21-22",
+    "act 8:36": "act 8:36-37",
+    "act 26:30": "act 26:30-31",
+    "act 28:28": "act 28:28-29",
+    "rom 9:2": "rom 9:2-3",
+    "rom 9:11": "rom 9:11-12",
+    "1co 5:12": "1co 5:12-13",
+    "1co 15:51": "1co 15:51-52",
+    "2co 1:13": "2co 1:13-14",
+    "2co 8:13": "2co 8:13-14",
+    "2co 12:3": "2co 12:3-4",
+    "2th 2:16": "2th 2:16-17",
+    "tit 3:6": "tit 3:6-7",
+    "rev 20:2": "rev 20:2-3",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14"
+  },
+  "labels": {
+    "2co 13:13": "13–14"
+  }
+}

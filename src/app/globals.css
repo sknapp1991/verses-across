@@ -2915,6 +2915,9 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
       left out on purpose, as letter spacing can pull their combining marks off the letter; the rest get it. Wave 6:
       Amarakaeri (amr, i̱ with a combining macron below), Bora (boa, ɨ́ with a combining acute), Chipaya (cap, c̈ with a
       combining diaeresis) and Waorani (auc, æ̈ with a combining diaeresis) are left out the same way; the rest get it.
+      Wave 7: Guerrero Amuzgo (amu, o̱ with a combining macron below), San Pedro Amuzgos Amuzgo (azg, ö́ with a combining
+      acute), Waimaha (bao) and Barasana-Eduria (bsn) (both ʉ̃ with a combining tilde) are left out the same way; the
+      rest get it.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3139,6 +3142,17 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(cgc),
 .reader-text:lang(cax),
 .reader-text:lang(cav),
+.reader-text:lang(aau),
+.reader-text:lang(amm),
+.reader-text:lang(amp),
+.reader-text:lang(aom),
+.reader-text:lang(apb),
+.reader-text:lang(atd),
+.reader-text:lang(avt),
+.reader-text:lang(azz),
+.reader-text:lang(bon),
+.reader-text:lang(bpr),
+.reader-text:lang(bzj),
 .reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }
