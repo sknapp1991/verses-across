@@ -1383,6 +1383,158 @@ headings); no words are. No fluent reader has checked any of these.
   "be", "were", and "note" inside a longer word); ian's copyright page names the language "Ngepma Kwundi (Iatmul)";
   hopNT's headings are in English (left out, as headings are); jivNT, kpx and kwd give figures in brackets ("(5,000)").
 
+## Shown as published, wave 10 (15 texts shown, 1 held after reading)
+
+These texts are under CC BY-NC-ND 4.0, which allows no changes, so nothing below was fixed: every fault is listed and
+left as published (docs/shown-as-published.md). Each is the only text in its language on eBible.org (in a fresh copy of
+eBible.org's translations list, 2026-12-31), in a language Verses Across didn't have, and each is the New Testament only.
+They were taken from wave 9's list of texts clean at its screen, in its order, with Cubeo (cubNT) first, since wave 9
+read its English-word flags as its own words: cubNT, hopNT, hto, huuNT, ian, imo, jacNT, jivNT, kaqNT, kbh, kbm, kgkNT,
+kjs, kmo and kpx; Iatmul (ian) was held after reading (below), so Uare (ksj), the next on that list, was taken in its
+place. Every copyright page was read again on eBible.org and in the copr.htm inside the USFM download (the same text in
+all 17 read), and the screen was run again on all 17 (wave 9's checks, now also listing the last verse of every book):
+every book of eBible.org's plain-text file is identical to the publisher's USFM, and none has a verse divided into a and
+b, a `\vp` or `\va` number, a square bracket, an open note mark, or words standing under a heading after a verse, and
+only Kaiwá has references typed into verses (two, under 9 below; a scan of all fifteen for verse numbers in parentheses
+found no others, only figures such as "(5.000)"); where a heading stands inside a verse (Luke 9:43, John 16:4, John 18:38 and the like, in most
+of them), it is left out and the verse's words on both sides of it are shown together, as eBible.org's plain-text file
+has them. Then, for the fifteen taken: the full compare after import (every book of all 15 identical to the publisher's
+USFM, whitespace ignored), a spot check of 200 verses each (200/200 in every one; and every cell the map moves, joins or
+labels, 1,390 in all, holding exactly the USFM verses sent to it), the leftover scan (figures only), a scan of every verse
+for combining marks (for the reader's letter spacing), a look at the longest verses against the KJV (fuller renderings of
+their own verse), the repeated-verse check (no runs of repeats in any of them; all 46 single repeats were read:
+parallels, quotations, refrains and retellings, and allowed), a new scan for a stretch of words typed twice inside one
+verse (which found the faults in Iatmul below; elsewhere the repeats read as the translations' own lists, refrains and
+linking of sentences, with one possible slip in Kwoma), the English-word flag (counts in every one, but every sample read
+is the language's own word, "me", "are" and "be" in cubNT, "page" in kjs, "my" in kgkNT, as in "tetã-my", "it" in hopNT,
+"note" inside longer words in hto; the only English is Hopi's headings, left out as headings are) and a comparison with
+the KJV verse grid (every KJV verse has a cell in 13 of the 15; kbm and ksj under 7 and 8 below). Source files
+downloaded 2026-12-31. 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their words in all 15
+(and in Iatmul) before the maps were written; no fluent reader was available, so they were read by their names,
+loanwords, the words each uses elsewhere in the chapter and the shape of each verse against the KJV's. "Left out" means
+Verses Across leaves it out (footnotes, cross-references, headings); no words are. No fluent reader has checked any of
+these.
+
+1. **kbm, kjs, kmo, ksj (Iwal, East Kewa, Kwoma, Uare): 2 Corinthians 13.** Each ends at 13: its 13:12 holds the
+   greeting of one another and the greeting of God's people (the KJV's 13:12-13), and its 13:13 the grace; shown as
+   13:12-13 and under 13:14, with their own numbers. kjs's 13:12 names God's people ("Gote-na ruru pimi enaali raayo")
+   with the kiss, but has none of the words its letters use elsewhere for sending greetings ("epe-rupa piralepape lo
+   rapaateme", as in Philippians 4:22), so it may hold only the kiss; read this way for want of a fluent reader.
+2. **kgkNT (Kaiwá): 2 Corinthians 13.** Its 13:12 holds the greeting of one another and the believers' greeting (the
+   KJV's 13:12-13), and the verse it numbers 13:13-14 the grace: shown as 13:12-13 and under 13:14 ("13–14"), with their
+   own numbers.
+3. **3 John.** imo (Imbo Ungu) numbers its last verse 3 John 13-15, shown as 13-14 with "13–15" beside it; hopNT and kbm
+   number 14-15, shown under 14 with "14–15"; in the other twelve the words they number 15 (the peace and the greetings)
+   are shown with 14, as in English numbering.
+4. **Revelation 12:17-13:1.** cubNT, kaqNT, kbh, kbm, kgkNT, kjs, kmo and ksj number a verse 12:18 which by its words is
+   the dragon standing at the sea's edge (named with the word each uses for the dragon in 12:17 or earlier: "ãijuacʉ",
+   "dragón", "Muat bamo nok", "tejujagwagwasu" as in its 12:3, "kero", "harapa hopo", "isona horeḡa"; kaqNT's names no
+   subject, "Cahax, quebíjistima hian quexa sca nihreneni.", with the word for the sea its 13:1 uses): shown with 13:1,
+   as the KJV counts it, each 13:1 then opening with the writer seeing the beast come out of the sea. hopNT, hto, huuNT,
+   imo, jacNT and jivNT give 12:17-18 as one verse, shown under 12:17 with "17–18" beside it, holding the war on the rest
+   of her offspring and those who keep God's word and hold to Jesus (both named), the words of the KJV's 12:17; read
+   one by one, their 13:1 opens with the writer by the sea in hopNT ("Noqw nu pātuwaqatsit qalave wunuk̇aṅw yorikq"),
+   hto ("Monáillai fuédamo cue naidáillano"), huuNT ("Naie facaise monaillai fuemo cue naidaillanona") and jivNT ("Nuyá
+   nayaantsa káanmatkari̱i̱n wajasan"), and with the dragon at the sea's edge in imo ("Waimbemu nomu kuta kulendona
+   angilerimuna", with the word its 12:17 uses for the dragon) and jacNT ("Lahwi tuꞌ isto noꞌ dragón islin̈banocan̈ isba
+   xol arena istiꞌ haꞌ mar."). kpx (Mountain Koiali) has no 12:18: its Revelation 12 ends at verse 17, and that verse ends
+   with the dragon ("Ute keu") standing by the sea ("davalae", the word its 13:1 uses), the words the other texts here
+   number 12:18 and show with 13:1; they are shown in 12:17, as its file numbers them. Its 13:1 opens with the writer
+   seeing the beast.
+5. **Closing lines.** cubNT ends the last verse of every book with "Quénoramu." (set apart after Matthew 28:20; "Quédecabu."
+   just before it in Romans, Galatians, Hebrews, 2 Peter, Jude and Revelation), the word that stands near the start of 2
+   Corinthians 13:11, where the KJV has "Finally", and that renders "It is finished" in John 19:30: a closing word. hto has "jae nɨɨe" ("ja
+   nɨɨe" in Matthew) at or near the end of the last verse of every book, after "Daɨítadeza" or "Mai" in most; in
+   Ephesians, 1 and 2 Thessalonians and 1 Timothy other words follow it ("Daɨí íteza.", "Mai, daɨítadeza.", "Ja
+   daɨítadeza.", "Mai daɨítadeza."), and in Hebrews "Daɨítadeza. Jae nɨɨe." stands in a paragraph of its own. huuNT ends every
+   book with a closing line naming the writer ("Mai. Macaɨbaite. Mateodɨcue." after Matthew, "Macaɨbaite. Cue cuega
+   rafue jai fuite. Marcodɨcue." after Mark, "Mai. Pablodɨcue." after most of Paul's letters, "Mai. Juandɨcue." after
+   John and 1-3 John), except 1 Corinthians, 2 Thessalonians and Hebrews ("Mai. Macaɨbaite."); Acts ends "Teofilo, jaca
+   dɨgacɨno omo jai llotɨcue. Mai. Lucadɨcue." and 1 Timothy "Jaca dɨnori omo rafuena llotɨcue. Mai. Pablodɨcue.". imo
+   ends ten books with "Aku peya." (Matthew, after the closing quotation mark, and Acts), "I peya nio." (2 Corinthians, 2
+   Timothy, Titus) or "Aku peya nio." (Ephesians, 1 Timothy, James, 1 Peter, Jude); these lines come nowhere else in the
+   text. kgkNT adds "Opa xe nhe'ẽ." after the "Amém." of 1 Corinthians 16:24 and at the end of Colossians 4:18, and sets
+   "Ijapy-ma xe nhe'ẽ." in 1 Timothy 6:20-21 before the grace ("Opa-tama xe nhe'ẽ" opens its 2 Corinthians 13:11). kjs
+   ends thirteen books with a short line, nine of them set apart after the last verse: "Go mada. Ni Pol yaade." (1
+   Corinthians, Ephesians, Philemon), "Go yaade. Ni Pol-me lalo." (2 Corinthians), "Apo mada lawade. Ni Pol." after its
+   "Go ora." (Galatians), "Apo mada. Ni yaade Pol." (Philippians), "Ni Pol go yaade." (1 Thessalonians), "Go mada ni Pol
+   yaade." (2 Thessalonians), "Ni Jon go buk lisuade. Go yaade." (John), "Go yaade. Jon." (Revelation), "Go yade."
+   (Mark), "Go mada." (Colossians) and "Go yaade." (Hebrews). Its "Go ora." and "Go ora yaade." are its "Amen" (Galatians
+   1:5, Romans 9:5, 11:36, 16:24, 1 Peter 4:11, 5:11, Revelation 1:6), so Romans, 2 Peter and Jude end on the verse's own
+   Amen. kpx ends fourteen
+   books with "Di hotou kemo kateai ua." (2 Corinthians, Philippians, 1 and 2 Thessalonians, 2 Timothy, Titus, Philemon,
+   1 Peter, 2 and 3 John, Revelation), "Di hotou kemo kateai gabianu." (Galatians), "Hotou kemo kateai ua." (Hebrews) or
+   "Di hotoe gabiu kemo kateanu." (Romans), and has the like before the last sentence of 1 Corinthians 16:24 ("Di hotoe
+   gabilike ko.") and before the grace in 1 Timothy 6:20-21 ("Di hotou kemo kateai ua."), and opens the last verses of
+   three letters, before Paul's own last lines and the grace: Galatians 6:17 ("Di hotou kemo kateai ua."), Ephesians
+   6:23 ("Di hotou gabianu.") and Colossians 4:18 ("Hotou kemo kateai ua."); the same words stand in speech and letters
+   inside the story (Acts 15, John 14), the translation's own. Its 2 Corinthians 13:11 opens
+   "Di haokuvuia, di hotoe gabi ko louge evive.". Both the plain-text file and the USFM give all of these inside the
+   verse, so they are shown there, as published, and each text's note says so. In the others, the last words where the
+   KJV has "Amen" are the verse's own: "Nam antaa.", "Pas antsaa.", "Okiw antani." and "Yantani." (hopNT), "¡Hacojab
+   tuꞌ!" (jacNT), "Nuke atí.", "Nu atí.", "Áukete." and "Núkete." (jivNT, often in a paragraph of its own), "Jascari
+   rahan." (kaqNT), "Chca chaotsemna." (kbh), "Yaun Ano." and "Bingano." (kbm; "Bingano" is the word its 2 Corinthians
+   1:20 gives for "Amen"), "Amém" (kgkNT), "Amen." and "Eeta omutiik." (kmo), "Amen." (ksj) and "Hoto seleveike." (kpx, 2
+   Peter and Jude).
+6. **Round brackets.** kbm sets in round brackets Matthew 17:21, 18:11, 21:44, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28,
+   Luke 24:40, John 5:3-4 (from inside 5:3), Acts 8:37, 15:34, 24:6-8 (from inside 24:6 to inside 24:8), 28:29 and Romans
+   16:24; kmo Matthew 18:11, 21:44, 23:14, Mark 7:16, 9:44, Luke 22:19-20 (from "(Ada kwona hato." in 22:19), 22:43-44, the
+   opening of 23:18 (the Passover release, the words of the KJV's 23:17), Acts 15:34, 24:6-8, 28:29 and Romans 16:24; kbh John 5:4 and Acts 28:29: in the main the verses most modern
+   translations leave out or mark. None of the three has a footnote on them (kbm's only footnote is the one in 2
+   Corinthians 11), so a reader sees the brackets without their reason; each reader note says the brackets are the
+   source's own and that it gives no note on them. Other parentheses are explanations inside a verse, the translations'
+   own: Mark 7:3-4 in one pair in imo, jivNT and kmo, Acts 1:18-19 in imo and kmo, Luke 7:29-30 in ksj, Acts 5:12-14 and
+   Hebrews 7:2-3 in hopNT, and whole verses such as Mark 5:8, John 4:2 and Acts 17:21 in several.
+7. **kbm (Iwal): 2 Corinthians 11:15-33 and John 7:53.** Its 2 Corinthians 11 numbers 15-33 as one verse with no words,
+   only a footnote in Tok Pisin ("Lain v15 i go inap v33 no i stap long dispela buk long tok ples", lines 15 to 33 are
+   not in this book in the language) that gives them in Tok Pisin. Footnotes are left out, so those verses are shown as
+   missing, and the chapter carries a note saying why. Its John 7 ends at 52, and its 8:1 holds the words of the KJV's
+   7:53 (the people going home) and 8:1: shown as 7:53-8:1, with its own number.
+8. **ksj (Uare).** Sixteen verses that most modern translations leave out (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44,
+   9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34, 24:7, 28:29, Romans 16:24) are not in its text; a
+   footnote at the verse before gives each (left out, as footnotes are), so they are shown as missing, and its note says
+   so. Its copyright page also names Global Bible Translators as a contributor; its files are dated 30 Dec 2026, the day
+   before this wave.
+9. **kgkNT, kmo, kpx (Kaiwá, Kwoma, Mountain Koiali): "(-)".** Where they give a verse's words with a verse nearby, these print "(-)" in that verse's
+   place: John 12:17-18 (numbered so) and Romans 1:7 in kgkNT, whose words it gives in 12:12 and 1:1, each opening
+   with a reference typed into the verse ("(y 17-18)" and "(v1,7)"), shown as the source has them; Mark 3:35, Luke 9:56, John 7:53 and John 18:40 in kmo (each one's words
+   are in the verse before, and John 7:53's in 8:1); Matthew 20:34 in kpx (in 20:33). Shown as published, under its own
+   number, and named in each note (Kuanua, Burum-Mindik and Borong, shown earlier, print it too).
+10. **kmo (Kwoma).** Its Revelation 22:21 opens with "Harapa eeta omutiik. Na ya Harapa Jisas, na ya!", by its words the
+    "Amen. Even so, come, Lord Jesus." that ends the KJV's 22:20, before the grace; shown under 22:21, as its file numbers
+    it. Its Mark 11:15 gives "Ju ma yechi lotu aka wok iyarechi" twice in a row, which may be a slip. Left as published.
+11. **Figures and marks of their own.** Several give figures after the number in words, in parentheses ("(12)", "(40)" and
+    the like in jivNT, kbm and kpx; "(276)" in hopNT), and kmo opens some verses with a figure ("40 ma ye", Acts 23:13;
+    "276 ma ye", Acts 27:37; "7 winyumay", Revelation 1:20): the translations' own. Combining marks: cubNT writes ʉ̃ with
+    a combining tilde and d̶ with a combining stroke, hopNT k̇ with a combining dot above, hto ɨ́ with a combining acute,
+    jacNT n̈ with a combining diaeresis, jivNT a̱ with a combining macron below and kbh s̈ with a combining diaeresis
+    (all as published; the reader's letter spacing is left off for these six).
+12. **Credits.** The Murui Huitoto (huuNT) and Capanahua (kaqNT) pages name Bible League International in their older
+    statement ("© 2008, Bible League International. All rights reserved.") and Wycliffe Bible Translators, Inc. in the
+    newer one; the credits copy both as they stand. Imbo Ungu's copyright is The Bible League's; the pages of imo, kbm,
+    kjs, kmo, kpx and ksj name the translator as "Wycliffe Bible Translators", without "Inc.", and so do their credits.
+    kmo's page names the language "Washkuk (Kwoma)" and hto's "Minica Huitoto (Huitoto, Minica)"; the site uses Kwoma and
+    Minica Huitoto. hopNT's section headings are in English (left out, as headings are).
+13. **cubNT, hopNT, hto, huuNT, imo, jacNT, jivNT, kaqNT, kbh (Cubeo, Hopi, Minica Huitoto, Murui Huitoto, Imbo Ungu,
+    Jakalteko, Shuar, Capanahua, Camsá).** Their numbering, endings, brackets and marks are under 3 to 6, 11 and 12
+    above; named here so that their /reuse pages point to this section like the others'.
+
+**Held after reading, not imported:**
+
+- **ian (Iatmul, CC BY-NC-ND 4.0).** It passed the full compare (its USFM and plain-text file agree), but in many verses a
+  stretch of words is typed twice or three times in a row, in ways that read as keyboarding slips rather than the
+  translation's own repetition: Matthew 25:16 ("5,000 dola kla nyan wungi monimba bisnis kwuka nat 5,000 kdola kla nyan
+  wungi monimba bisnis kwuka nat 5,000 dola klandɨ. klandɨ, ...", against its own 25:17), Acts 13:43 (a sentence three
+  times, the third run into "ndinat"), Acts 5:36, John 6:22, Revelation 5:5 and Hebrews 13:4, among others; and Romans
+  16:25-27 runs on after its closing "Ngiyambak." with "kavle vat yelavɨtɨgandi.". Shown as it is, a reader would meet
+  these as Scripture, they can't be mended under this licence, and with no fluent reader we can't tell every slip from the
+  translation's own repetition. Worth telling the publisher.
+
+**Clean at the screen, not yet taken** (for a later wave; each still needs the full checks): kwd (Kwaio; figures in
+brackets such as "(5,000)" in its headings and verses; its copyright page also names the Bible Society of the South
+Pacific as a contributor). With it, wave 9's list is used up; the next wave needs a new screen of eBible.org candidates,
+done the way wave 9's was.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

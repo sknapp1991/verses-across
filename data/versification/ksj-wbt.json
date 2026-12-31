@@ -1,0 +1,15 @@
+{
+  "$comment": "Maps ksj-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 2:9": "mat 2:9-10",
+    "rom 9:11": "rom 9:11-12",
+    "1co 5:12": "1co 5:12-13",
+    "2co 12:3": "2co 12:3-4",
+    "jas 1:7": "jas 1:7-8",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

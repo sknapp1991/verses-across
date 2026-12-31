@@ -2922,7 +2922,10 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
       combining macron below) and Quiotepec Chinantec (chq, ɨ́ with a combining acute) are left out the same way; the
       rest get it. Wave 9: Tataltepec Chatino (cta, i̱ and a̱ with a combining macron below), Teutila Cuicatec (cut, a̱
       with a combining macron below), Tepeuxila Cuicatec (cux, ɛ́ and ɛ̄ with a combining acute and macron) and Eastern
-      Bolivian Guaraní (gui, ɨ́ with a combining acute) are left out the same way; the rest get it.
+      Bolivian Guaraní (gui, ɨ́ with a combining acute) are left out the same way; the rest get it. Wave 10: Cubeo (cub, ʉ̃
+      with a combining tilde, d̶ with a combining stroke), Hopi (hop, k̇ with a combining dot above), Minica Huitoto (hto, ɨ́
+      with a combining acute), Jakalteko (jac, n̈ with a combining diaeresis), Shuar (jiv, a̱ with a combining macron below)
+      and Camsá (kbh, s̈ with a combining diaeresis) are left out the same way; the rest get it.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3177,6 +3180,15 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(geb),
 .reader-text:lang(guh),
 .reader-text:lang(hix),
+.reader-text:lang(huu),
+.reader-text:lang(imo),
+.reader-text:lang(kaq),
+.reader-text:lang(kbm),
+.reader-text:lang(kgk),
+.reader-text:lang(kjs),
+.reader-text:lang(kmo),
+.reader-text:lang(kpx),
+.reader-text:lang(ksj),
 .reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }

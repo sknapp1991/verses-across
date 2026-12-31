@@ -298,3 +298,22 @@ exactly the USFM verses sent to it. El Nayar Cora, left over from wave 8, was he
 Composer", a typesetting leftover, stand inside twelve of its verses), and others at the screen. docs/errata/ebible.md
 ("Shown as published, wave 9") lists each, with what was found, and seventeen more clean at the screen for a later wave.
 No fluent reader has checked any of them.
+
+## Wave 10 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org, each the New Testament only and each under CC BY-NC-ND
+4.0: Cubeo, Hopi, Minica Huitoto, Murui Huitoto, Imbo Ungu, Jakalteko, Shuar, Capanahua, Camsá, Iwal, Kaiwá, East Kewa,
+Kwoma, Mountain Koiali and Uare, taken from wave 9's list of texts clean at its screen (Cubeo first, its English-word
+flags having been read as its own words). 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by
+their words in every one before the maps were written (Iwal, East Kewa, Kwoma and Uare end 2 Corinthians at 13:13, and
+Kaiwá gives the greetings in 13:12 and the grace in the verse it numbers 13:13-14). Seven carry closing lines in a book's
+last verse (Cubeo and Minica Huitoto in every book, Murui Huitoto in every book naming the writer in most, Imbo Ungu,
+Kaiwá, East Kewa and Mountain Koiali in some), shown with that verse as the source gives them and said so in their notes;
+Iwal, Kwoma and Camsá keep round brackets around verses most modern translations leave out, with no note to explain
+them, and their reader notes say so; Kaiwá, Kwoma and Mountain Koiali print "(-)" in place of a verse whose words they
+give with a verse nearby, shown as published. Iwal's 2 Corinthians 11:15-33 and sixteen verses of Uare are not in their
+texts (given only in footnotes) and are shown as missing, with a note. Every book of each is identical to the publisher's
+USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins or labels holds exactly the
+USFM verses sent to it. Iatmul was held after reading (stretches of words typed twice or three times inside many verses,
+as in Matthew 25:16 and Acts 13:43). docs/errata/ebible.md ("Shown as published, wave 10") lists each, with what was
+found. No fluent reader has checked any of them.
