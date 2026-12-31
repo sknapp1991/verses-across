@@ -298,7 +298,7 @@ export type SettingsSection = "reading" | "display" | "mode" | "scriptures" | "n
  * languages and Offline & install. Library Across has no My scriptures.
  */
 export function settingsSections(simple: boolean, library: boolean): SettingsSection[] {
-  const all: SettingsSection[] = simple ? ["reading", "mode", "scriptures", "notifications", "privacy", "about"] : ["reading", "display", "versions", "mode", "scriptures", "notifications", "privacy", "offline", "about"];
+  const all: SettingsSection[] = simple ? ["reading", "display", "mode", "scriptures", "notifications", "privacy", "about"] : ["reading", "display", "versions", "mode", "scriptures", "notifications", "privacy", "offline", "about"];
   // (Notifications: the daily verse, Dec 14; Verses Across only)
   return library ? all.filter((s) => s !== "scriptures" && s !== "notifications") : all;
 }

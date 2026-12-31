@@ -231,7 +231,6 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <Row label={t("set.textSize")}>
           <FontSizeControl />
         </Row>
-        <ColoursControl />
         {/* the book paintings (book-mood.tsx; only where book mood is available) */}
         <BookMoodToggle />
         <TypographyControls />
@@ -281,7 +280,10 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <p className="-mt-2 text-xs text-muted" aria-live="polite">
           {t(`set.streak.${streakView}.hint`)}
         </p>
-        {/* Rest days (Dec 22): a streak skips over this many missed days in any week, automatically */}
+        {/* Rest days (Dec 22): a streak skips over this many missed days in any week, automatically. Only while the
+            streak shows (Skylar, Dec 31: with the streak Hidden, rest days are moot, so they fold away) */}
+        {streakView !== "hidden" && (
+          <>
         <Row label={t("set.restDays")}>
           <div role="group" aria-label={t("set.restDays")} className="flex gap-1 rounded-lg border border-line p-1">
             {[0, 1, 2].map((n) => (
@@ -298,16 +300,25 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
           </div>
         </Row>
         <p className="-mt-2 text-xs text-muted">{t("set.restDays.hint")}</p>
+          </>
+        )}
       </>
     );
   if (id === "display")
     return (
       <>
+        {/* colours live with layout and display (Skylar, Dec 31: "makes more sense to me to be under layout and display");
+            Simple's display section is just the colours */}
+        <ColoursControl />
+        {!simple && (
+          <>
         <ViewToggle full heading />
         <WidthControl />
         <AlignControl />
         <LevelMarksControl />
         <LanguageColors />
+          </>
+        )}
       </>
     );
   if (id === "versions")
