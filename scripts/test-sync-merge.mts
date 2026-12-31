@@ -2,7 +2,7 @@
 // their own) survive a device still on an older version that doesn't know them.
 // Run: npx tsx scripts/test-sync-merge.mts
 import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, restoreRestDays, withoutUnsentRestDays, TOMBSTONE_DAYS, unionEntries, withoutUnsentEmpty, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
-import { migrateOff } from "../src/lib/my-scriptures";
+import { CLASSIC_ADDONS, incomingOff, migrateOff } from "../src/lib/my-scriptures";
 import { cleanPlace, nextPlace, placeTime } from "../src/lib/last-place";
 import { cleanCustomPlans } from "../src/lib/plans";
 import { cleanLetterSpacing, cleanWordSpacing, LETTER_SPACINGS, SPACING_KEYS, SPACING_OFF_JSON, WORD_SPACINGS } from "../src/lib/text-spacing";
@@ -330,6 +330,53 @@ check("an older plain note has no time", noteTime(JSON.stringify("plain")), 0);
   check("rest days: an older client marks it removed", server.restDays.v, null);
   A.changedAt = 150; sync(A);
   check("rest days: put back after an older client", server.restDays.v, "1");
+}
+
+/* (Dec 31) the newer add-ons ("parts": Hinduism without the Epics) survive an older client, which knows only the first
+   seven add-ons: it strips the others from addonsOff and syncs its list back, and marks partsOff removed. A (new)
+   narrows Hinduism; B (old) changes another setting; C (new) joins after. Every new device keeps the narrowing. */
+{
+  const EPICS = "hinduism:epics";
+  type Dev = { s: Record<string, unknown>; known: Entries; keys: string[]; isNew: boolean; changedAt: number };
+  const NEW_KEYS = ["myScriptures", "addonsOff", "partsOff", "fontSize"], OLD_KEYS = ["myScriptures", "addonsOff", "fontSize"];
+  let server: Entries | null = null;
+  const sync = (d: Dev) => {
+    const now: Record<string, string> = {};
+    for (const k of d.keys) now[k] = JSON.stringify(d.s[k]);
+    if (d.isNew) for (const k of Object.keys(now)) if (!(k in withoutUnsentEmpty(now, d.known, ["partsOff"]))) delete now[k];
+    const joining = server !== null && !Object.keys(d.known).length;
+    const merged = mergeEntries(now, server, d.known, { stamp: joining ? 0 : d.changedAt });
+    if (d.isNew) restoreDropped(merged, now, ["partsOff"]);
+    const patch: Record<string, unknown> = {};
+    for (const k of d.keys) if (merged[k]?.v != null && merged[k].v !== now[k]) patch[k] = JSON.parse(merged[k].v!);
+    if (d.isNew && ("addonsOff" in patch || "partsOff" in patch)) Object.assign(patch, incomingOff(patch, d.s as { addonsOff: string[]; partsOff: string[] }));
+    // (the older client's cleanOff: only the ids it knows)
+    if (!d.isNew && "addonsOff" in patch) patch.addonsOff = (patch.addonsOff as string[]).filter((id) => CLASSIC_ADDONS.includes(id));
+    Object.assign(d.s, patch);
+    server = merged; d.known = merged;
+  };
+  const A: Dev = { s: { myScriptures: ["hinduism", "judaism"], addonsOff: ["judaism:later", EPICS], partsOff: [EPICS], fontSize: 1 }, known: {}, keys: NEW_KEYS, isNew: true, changedAt: 10 };
+  const B: Dev = { s: { myScriptures: [], addonsOff: [], fontSize: 1 }, known: {}, keys: OLD_KEYS, isNew: false, changedAt: 1 };
+  const C: Dev = { s: { myScriptures: [], addonsOff: [], partsOff: [], fontSize: 1 }, known: {}, keys: NEW_KEYS, isNew: true, changedAt: 1 };
+  sync(A);
+  sync(B);
+  check("parts: the older client stripped the part from its list", B.s.addonsOff, ["judaism:later"]);
+  B.s.fontSize = 2; B.changedAt = 20; sync(B);
+  check("parts: and synced that list back", JSON.parse(server!.addonsOff.v!), ["judaism:later"]);
+  sync(C); sync(C);
+  sync(A); sync(A);
+  sync(C); sync(B);
+  for (const [n, d] of [["A", A], ["C", C]] as const) {
+    check(`parts: ${n} keeps Hinduism without the Epics`, (d.s.addonsOff as string[]).includes(EPICS), true);
+    check(`parts: ${n} keeps the rest of the choice`, (d.s.addonsOff as string[]).includes("judaism:later"), true);
+  }
+  check("parts: B's setting change still arrives", C.s.fontSize, 2);
+  // later A switches the Epics on again on purpose: that reaches C
+  A.s.addonsOff = ["judaism:later"]; A.s.partsOff = []; A.changedAt = 60;
+  sync(A); sync(C); sync(B); sync(A); sync(C);
+  check("parts: switching it on again reaches C", (C.s.addonsOff as string[]).includes(EPICS), false);
+  check("incomingOff: an old list never takes a part away", incomingOff({ addonsOff: [] }, { addonsOff: [EPICS, "islam:later"], partsOff: [EPICS] }), { addonsOff: [EPICS], partsOff: [EPICS] });
+  check("incomingOff: a new record does", incomingOff({ partsOff: [] }, { addonsOff: [EPICS, "islam:later"], partsOff: [EPICS] }), { addonsOff: ["islam:later"], partsOff: [] });
 }
 
 console.log(`${pass} passed, ${fail} failed`);

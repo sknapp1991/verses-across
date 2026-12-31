@@ -35,7 +35,7 @@ import { PLACE_AREA, placeTime, readPlaces, setPlacesFromSync } from "./last-pla
 import { savePosition } from "./reading-position";
 import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from "./secret-code";
 import { cleanCanon, getSettings, SYNCED_SETTINGS, updateSettings, type Settings } from "./settings";
-import { cleanChoice, cleanOff, cleanOn, migrateOff } from "./my-scriptures";
+import { cleanChoice, cleanOn, incomingOff, migrateOff } from "./my-scriptures";
 import { onLocalChange, stampOf } from "./stamps";
 import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, unionEntries, withoutUnsentEmpty, TOMBSTONE_DAYS, withUnknownAreas, type Entries, restoreRestDays, withoutUnsentRestDays } from "./sync-merge";
 import { DEPTH_KINDS, keepDepth, MAX_PER_KIND, setDepthFromSync, type DepthKind } from "./depth";
@@ -284,7 +284,7 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
   // for letter and word spacing left off (Dec 22), which older clients don't know either
   const now =
     area === "settings"
-      ? withoutUnsentRestDays(withoutUnsentEmpty(withoutUnsentEmpty(localValues(area), known, ["addonsOn"]), known, SPACING_KEYS, SPACING_OFF_JSON), known)
+      ? withoutUnsentRestDays(withoutUnsentEmpty(withoutUnsentEmpty(localValues(area), known, ["addonsOn", "partsOff"]), known, SPACING_KEYS, SPACING_OFF_JSON), known)
       : localValues(area);
   // A device joining an existing code: its settings (mostly defaults) shouldn't override the synced ones.
   const joining = area === "settings" && remote !== null && !Object.keys(known).length;
@@ -315,10 +315,10 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
   if (area === "lab") resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
   // depth: each kind's list joined with the synced one, never the newer replacing the older (add-only)
   if (area === "depth") unionEntries(merged, now, remote, (k) => MAX_PER_KIND[k as DepthKind] ?? 2000);
-  // an older client drops the keys it doesn't know (the opt-in record addonsOn, letter and word spacing): put this device's
+  // an older client drops the keys it doesn't know (the opt-in record addonsOn, the newer parts' partsOff, letter and word spacing): put this device's
   // back (sync-merge.ts restoreDropped)
   if (area === "settings") {
-    restoreDropped(merged, now, ["addonsOn"]);
+    restoreDropped(merged, now, ["addonsOn", "partsOff"]);
     restoreDropped(merged, now, SPACING_KEYS, SPACING_OFF_JSON);
     restoreRestDays(merged, now);
   }
@@ -414,11 +414,13 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
         patch.myScriptures = cleanChoice(patch.myScriptures);
         if ((patch.myScriptures as string[]).length) patch.scripturesAsked = true;
       }
-      if ("addonsOff" in patch) patch.addonsOff = cleanOff(patch.addonsOff);
+      // (an addonsOff speaks only for the first seven add-ons, partsOff for the newer: an older client strips those from
+      // addonsOff; my-scriptures.ts incomingOff)
+      if ("addonsOff" in patch || "partsOff" in patch) Object.assign(patch, incomingOff(patch, getSettings()));
       if ("addonsOn" in patch) patch.addonsOn = cleanOn(patch.addonsOn);
       // an older client drops the late add-ons' ids and syncs its list back: read it as the choice it was
       // (my-scriptures.ts migrateOff; idempotent, and a reader's own opt-in, addonsOn, is kept)
-      if ("addonsOff" in patch || "myScriptures" in patch || "addonsOn" in patch) {
+      if ("addonsOff" in patch || "partsOff" in patch || "myScriptures" in patch || "addonsOn" in patch) {
         const s = getSettings();
         const chosen = (patch.myScriptures as string[] | undefined) ?? s.myScriptures;
         const off = (patch.addonsOff as string[] | undefined) ?? s.addonsOff;

@@ -11,7 +11,13 @@ import { cleanTabs, isBookTab, MAX_TABS } from "./tab-kinds";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
 import { cleanRestDays, isStreakView, streakViewOf, type StreakView } from "./streak-view";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
-import { cleanChoice, cleanOff, cleanOn, migrateOff, scripturesCardDue, scopeOn } from "./my-scriptures";
+import { cleanChoice, cleanOff, cleanOn, migrateOff, partsOf, scripturesCardDue, scopeOn, withParts } from "./my-scriptures";
+
+/** A saved addonsOff, its newer parts taken from partsOff when that record exists (my-scriptures.ts incomingOff). */
+const readOff = (p: object): string[] => {
+  const r = p as { addonsOff?: unknown; partsOff?: unknown };
+  return Array.isArray(r.partsOff) ? withParts(r.addonsOff, r.partsOff) : cleanOff(r.addonsOff);
+};
 import { isCanon, type Canon } from "./library-layers";
 import { cleanLetterSpacing, cleanWordSpacing } from "./text-spacing";
 import { cleanCustomPalette, cleanCustomTokens, CUSTOM_TOKENS_V, deriveAll, type CustomPalette, type CustomTokens } from "./custom-palette";
@@ -233,6 +239,12 @@ export type Settings = {
    * Synced. Verses Across only.
    */
   addonsOn: string[];
+  /**
+   * The newer add-ons (Dec 31: the other traditions' parts) that are off, kept apart from addonsOff too, because an
+   * older client strips their ids from addonsOff and syncs it back (my-scriptures.ts incomingOff, restoreDropped in
+   * sync.ts). addonsOff always holds them as well; this is the record that survives. Synced. Verses Across only.
+   */
+  partsOff: string[];
   /** Home's one-time "Which scriptures do you read?" card has been answered or skipped (my-scriptures.ts scripturesCardDue). Per device. */
   scripturesAsked: boolean;
   /** Advanced: opening a tradition in the menu closes the others ("Keep one tradition open"); Simple always does. Per device. */
@@ -347,6 +359,7 @@ const DEFAULTS: Settings = {
   myScriptures: [],
   addonsOff: [],
   addonsOn: [],
+  partsOff: [],
   scripturesAsked: true,
   libraryAccordion: false,
   libraryLayersOpen: false,
@@ -471,7 +484,9 @@ function read(): Settings {
       coloursNewsSeen: !coloursNewsDue(p),
       myScriptures: cleanChoice((p as { myScriptures?: unknown }).myScriptures),
       // (a choice saved before a late add-on keeps it off: my-scriptures.ts migrateOff)
-      addonsOff: migrateOff(cleanChoice((p as { myScriptures?: unknown }).myScriptures), cleanOff((p as { addonsOff?: unknown }).addonsOff), cleanOn((p as { addonsOn?: unknown }).addonsOn)),
+      // (the newer parts from their own record when there is one: my-scriptures.ts withParts)
+      addonsOff: migrateOff(cleanChoice((p as { myScriptures?: unknown }).myScriptures), readOff(p), cleanOn((p as { addonsOn?: unknown }).addonsOn)),
+      partsOff: partsOf(readOff(p)),
       addonsOn: cleanOn((p as { addonsOn?: unknown }).addonsOn),
       scripturesAsked: !scripturesCardDue(p),
       libraryAccordion: (p as { libraryAccordion?: unknown }).libraryAccordion === true,
@@ -519,7 +534,7 @@ export function getSettings(): Settings {
 }
 
 /** Settings that follow you to other devices with sync (sizes and layout stay per device; letter and word spacing follow, as an access need). */
-export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "strongsNums", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "addonsOn", "letterSpacing", "wordSpacing", "restDays", "bibleCanon", "streakView"] as const;
+export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "strongsNums", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "addonsOn", "partsOff", "letterSpacing", "wordSpacing", "restDays", "bibleCanon", "streakView"] as const;
 
 /** A saved or synced "Which books are in your Bible?" (anything unknown: "any"). */
 export const cleanCanon = (x: unknown): Canon => (isCanon(x) ? x : "any");
@@ -569,14 +584,14 @@ export function setMyScriptures(myScriptures: string[]) {
   const trads = cleanChoice(myScriptures);
   const s = getSettings();
   const off = migrateOff(trads, cleanOff(s.addonsOff), s.addonsOn);
-  updateSettings({ myScriptures: trads, addonsOff: off, addonsOn: scopeOn(trads, off, s.addonsOn), scripturesAsked: true });
+  updateSettings({ myScriptures: trads, addonsOff: off, addonsOn: scopeOn(trads, off, s.addonsOn), partsOff: partsOf(off), scripturesAsked: true });
 }
 /** Sets the traditions and which of their add-ons are off in one save (the canon picker; presets also set the canon). */
-export function setScriptureScope(myScriptures: string[], addonsOff: string[]) {
+export function setScriptureScope(myScriptures: string[], addonsOff: string[], asked = true) {
   // (the reader's own choice: what it shows of a late add-on is recorded as theirs, my-scriptures.ts scopeOn)
   const trads = cleanChoice(myScriptures);
   const off = cleanOff(addonsOff);
-  updateSettings({ myScriptures: trads, addonsOff: off, addonsOn: scopeOn(trads, off, getSettings().addonsOn), scripturesAsked: true });
+  updateSettings({ myScriptures: trads, addonsOff: off, addonsOn: scopeOn(trads, off, getSettings().addonsOn), partsOff: partsOf(off), ...(asked ? { scripturesAsked: true } : {}) });
 }
 
 /** Calls `l` on any settings change (this tab or another): for a store that derives one value from the settings (i18n/use-t.tsx). */

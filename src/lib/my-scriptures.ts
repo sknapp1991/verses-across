@@ -85,20 +85,82 @@ export const LDS_SHELVES: readonly string[] = ["lds-book-of-mormon", "lds-doctri
 /** The "Newer movements" shelves (Christianity, Teaching & commentary): Christian Science and the New Church. */
 export const NEWER_SHELVES: readonly string[] = ["christian-science", "new-church"];
 
-export type Addon = { id: string; trad: string; label: string; hint: string; cols?: readonly string[]; except?: readonly string[] };
+/** `short`: the add-on's name in the "Showing: ..." line (its label when absent). */
+export type Addon = { id: string; trad: string; label: string; short?: string; hint: string; cols?: readonly string[]; except?: readonly string[] };
 export const ADDONS: readonly Addon[] = [
   // (two add-ons, not one: the catalog's "Apocrypha" shelf also holds 1 Enoch, the Gospel of Thomas and Pistis Sophia,
   // which a Catholic Bible does not; the Catholic shelves already carry the Deuterocanon in its Old Testament places)
-  { id: "christianity:deuterocanon", trad: "christianity", label: "Deuterocanon (Catholic Old Testament)", hint: "Tobit, Judith, Wisdom, Sirach, Baruch, Susanna, Bel and the Dragon, 1-2 Maccabees, between the Testaments", cols: ["catholic-ot", "catholic-nt"] },
-  { id: "christianity:apocrypha", trad: "christianity", label: "Apocrypha & early writings", hint: "Between the Testaments: Tobit to 4 Maccabees, 1-2 Esdras, Manasseh, 1 Enoch. Early writings: the Gospel of Thomas, Pistis Sophia, New Testament apocrypha", cols: ["apocrypha"] },
-  { id: "christianity:ethiopian", trad: "christianity", label: "Enoch & the Ethiopian books", hint: "1 Enoch, Jubilees and the Meqabyan between the Testaments; the Sinodos, Book of the Covenant and Kebra Nagast beyond the canon", cols: ["ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"] },
+  { id: "christianity:deuterocanon", trad: "christianity", label: "Deuterocanon (Catholic Old Testament)", short: "Deuterocanon", hint: "Tobit, Judith, Wisdom, Sirach, Baruch, Susanna, Bel and the Dragon, 1-2 Maccabees, between the Testaments", cols: ["catholic-ot", "catholic-nt"] },
+  { id: "christianity:apocrypha", trad: "christianity", label: "Apocrypha & early writings", short: "Apocrypha", hint: "Between the Testaments: Tobit to 4 Maccabees, 1-2 Esdras, Manasseh, 1 Enoch. Early writings: the Gospel of Thomas, Pistis Sophia, New Testament apocrypha", cols: ["apocrypha"] },
+  { id: "christianity:ethiopian", trad: "christianity", label: "Enoch & the Ethiopian books", short: "Enoch & Ethiopian books", hint: "1 Enoch, Jubilees and the Meqabyan between the Testaments; the Sinodos, Book of the Covenant and Kebra Nagast beyond the canon", cols: ["ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"] },
   // Latter-day Saint scripture (Dec 23): the Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price,
   // its own section in Scripture after the New Testament (lib/between.ts), never beside the Apocrypha
-  { id: "christianity:latter-day-saint", trad: "christianity", label: "Latter-day Saint scripture", hint: "The Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price, after the New Testament", cols: LDS_SHELVES },
-  { id: "christianity:writings", trad: "christianity", label: "Other Christian writings", hint: "The Church Fathers, Augustine, Aquinas, the mystics, the Protestant confessions, other classics, and the books of newer movements (Christian Science, the New Church)", cols: ["early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions", ...NEWER_SHELVES] },
-  { id: "judaism:later", trad: "judaism", label: "Mishnah, Talmud & later writings", hint: "Everything after the Hebrew Bible", except: ["torah", "neviim", "ketuvim"] },
-  { id: "islam:later", trad: "islam", label: "Hadith, commentary & more", hint: "Everything beside the Qur'an", except: ["quran"] },
+  { id: "christianity:latter-day-saint", trad: "christianity", label: "Latter-day Saint scripture", short: "Latter-day Saint scripture", hint: "The Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price, after the New Testament", cols: LDS_SHELVES },
+  { id: "christianity:writings", trad: "christianity", label: "Other Christian writings", short: "Christian writings", hint: "The Church Fathers, Augustine, Aquinas, the mystics, the Protestant confessions, other classics, and the books of newer movements (Christian Science, the New Church)", cols: ["early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions", ...NEWER_SHELVES] },
+  { id: "judaism:later", trad: "judaism", label: "Mishnah, Talmud & later writings", short: "Mishnah, Talmud & later", hint: "Everything after the Hebrew Bible", except: ["torah", "neviim", "ketuvim"] },
+  { id: "islam:later", trad: "islam", label: "Hadith, commentary & more", short: "Hadith & more", hint: "Everything beside the Qur'an", except: ["quran"] },
+  // The other traditions' steps (picker redesign, Dec 31: equal care for each), in the groupings readers inside each
+  // tradition use, from the shelves the catalog has. None existed before, so a choice saved before them (the
+  // tradition alone) has every one of them on: the menu reads as it did. A tradition with one shelf needs none.
+  // Hinduism, no one anchor (Fable, Dec 31): the Bhagavad Gita as a part of its own; Shruti (the Vedas, with the
+  // Upanishads that close them); the epics (Itihasa); the Puranas; the devotional poets; law, philosophy and Jyotisha
+  { id: "hinduism:gita", trad: "hinduism", label: "The Bhagavad Gita", short: "Gita", hint: "The 700-verse dialogue of Krishna and Arjuna, from the Mahabharata", cols: ["gita"] },
+  { id: "hinduism:shruti", trad: "hinduism", label: "Vedas & Upanishads (Shruti)", short: "Vedas & Upanishads", hint: "The Rig, Sama, Yajur and Atharva Vedas, and twelve principal Upanishads", cols: ["rigveda", "samaveda", "yajurveda", "atharvaveda", "upanishads"] },
+  { id: "hinduism:epics", trad: "hinduism", label: "The epics (Itihasa) & Ramcharitmanas", short: "Epics", hint: "The Mahabharata and the Ramayana, and Tulsidas's Ramcharitmanas", cols: ["mahabharata", "ramayana", "ramcharitmanas"] },
+  { id: "hinduism:puranas", trad: "hinduism", label: "Puranas", short: "Puranas", hint: "The Vishnu, Markandeya, Garuda and Matsya Puranas", cols: ["puranas"] },
+  { id: "hinduism:devotional", trad: "hinduism", label: "Bhakti poets & Tamil scripture", short: "Bhakti & Tamil", hint: "Kabir's songs and Bijak; the Tirukkural and the hymns of the Saivite saints and the Alvars", cols: ["bhakti", "tamil"] },
+  { id: "hinduism:shastra", trad: "hinduism", label: "Law (Dharmashastra), Vedanta & Jyotisha", short: "Shastra & Vedanta", hint: "The Laws of Manu, the Vivekachudamani, and two Sanskrit astronomy treatises", cols: ["dharmashastra", "vedanta", "jyotisha"] },
+  // Buddhism, no one anchor: the Pali Canon (Theravada, with the Dhammapada, and the Jataka's commentary prose); the
+  // Mahayana sutras; the East Asian schools; Tibet
+  { id: "buddhism:pali", trad: "buddhism", label: "Pali Canon & commentaries (Theravada)", short: "Pali Canon", hint: "The Dhammapada, the discourses (Sutta Pitaka), monastic discipline (Vinaya), the Abhidhamma, and the Jataka tales with their commentary's opening (Nidanakatha)", cols: ["dhammapada", "sutta-dn-mn", "sutta-sn", "sutta-an", "sutta-kn", "vinaya", "abhidhamma", "jataka-tales"] },
+  { id: "buddhism:mahayana", trad: "buddhism", label: "Mahayana sutras & treatises", short: "Mahayana", hint: "The Lotus, Diamond and Heart Sutras, and The Awakening of Faith", cols: ["mahayana", "mahayana-treatises"] },
+  { id: "buddhism:east-asian", trad: "buddhism", label: "Pure Land & Zen (Chan)", short: "Pure Land & Zen", hint: "The Pure Land sutras of Amida and Shinran's hymns; Tsung-mi's The Origin of Man", cols: ["pure-land", "zen"] },
+  { id: "buddhism:tibetan", trad: "buddhism", label: "Tibetan (Vajrayana)", short: "Tibetan", hint: "The Bardo Thödol (the Tibetan Book of the Dead)", cols: ["tibetan"] },
+  { id: "confucianism:other", trad: "confucianism", label: "Other classics", short: "Other classics", hint: "The Classic of Filial Piety and Sun Tzu's Art of War, outside the Four Books and Five Classics", cols: ["other-classics"] },
+  { id: "taoism:folk", trad: "taoism", label: "Chinese folk religion", short: "Folk religion", hint: "Werner's Myths and Legends of China (1922): the popular gods, the Eight Immortals and the old stories", cols: ["folk"] },
+  { id: "zoroastrianism:pahlavi", trad: "zoroastrianism", label: "Pahlavi texts", short: "Pahlavi texts", hint: "Later works in Middle Persian (9th century): the Bundahishn, the Dadestan-i Denig, the Selections of Zadspram", cols: ["pahlavi"] },
+  // Umbrella shelves of several peoples' traditions: no base, the reader picks one or more (at least one stays on)
+  { id: "african:yoruba", trad: "african", label: "Yoruba (Ifá, Orisha)", short: "Yoruba", hint: "Yoruba Legends: the orisha and the founding of Ife", cols: ["yoruba"] },
+  { id: "african:rastafari", trad: "african", label: "Rastafari and its forerunners", short: "Rastafari", hint: "The Holy Piby and the books around it", cols: ["rastafari"] },
+  { id: "african:zulu", trad: "african", label: "Zulu (Amazulu)", short: "Zulu", hint: "The Religious System of the Amazulu, as told in isiZulu in the 1850s-60s", cols: ["zulu"] },
+  { id: "indigenous:aboriginal", trad: "indigenous", label: "Aboriginal Australian", short: "Aboriginal Australian", hint: "Australian Legendary Tales: Yuwaalaraay Dreaming stories", cols: ["aboriginal"] },
+  { id: "indigenous:native-american", trad: "indigenous", label: "Native American", short: "Native American", hint: "Navaho Legends and Myths and Legends of the Sioux", cols: ["native-american"] },
+  { id: "indigenous:mesoamerican", trad: "indigenous", label: "Mesoamerican", short: "Mesoamerican", hint: "The Popol Vuh (K'iche' Maya) and Aztec sacred hymns", cols: ["mesoamerican"] },
 ];
+
+/**
+ * What each tradition with a step always shows, whatever is switched off (its shelves outside every add-on), said
+ * plainly: `label` in the step, `short` in the "Showing: ..." line. A tradition with add-ons and no entry here has no
+ * base: the reader picks among its parts, and at least one stays on (tapAddon; hiddenShelves never hides them all).
+ */
+export const BASES: Readonly<Record<string, { label: string; short: string }>> = {
+  christianity: { label: "The Bible: Old and New Testaments (66 books)", short: "Bible" },
+  judaism: { label: "Tanakh: Torah, Prophets and Writings", short: "Tanakh" },
+  islam: { label: "The Qur'an", short: "Qur'an" },
+  confucianism: { label: "The Four Books, and three of the Five Classics (I Ching, History, Poetry)", short: "Four Books & Classics" },
+  taoism: { label: "The Taoist classics: Tao Te Ching, Zhuangzi, Liezi, Huainanzi", short: "Taoist classics" },
+  zoroastrianism: { label: "The Avesta", short: "Avesta" },
+};
+
+/* ---------- the picker's two rows (Dec 31) ---------- */
+
+/**
+ * The picker's rows (Skylar, Dec 31: the old quick choices were all Abrahamic, with every other faith in chips under
+ * them). Row one: the faith traditions, each with equal weight, in the menu's order. Yoga sits beside Hinduism: the Yoga Sutras are one of
+ * Hinduism's six schools of philosophy (darshanas), read today by many outside it too, so it is neither folded into
+ * Hinduism (a reader may want Yoga alone) nor filed under secular philosophy. Row two: what isn't a living faith
+ * (philosophy, psychology, the myths of the ancient world), never called scripture. A shelf in neither list (a new
+ * one) goes to the end of row one, so nothing is ever unreachable (scripts/test-simple-mode.mts checks every one is
+ * listed).
+ */
+export const FAITH_ORDER: readonly string[] = ["christianity", "judaism", "islam", "hinduism", "yoga", "buddhism", "sikhism", "jainism", "zoroastrianism", "yezidi", "mandaean", "bahai", "taoism", "confucianism", "shinto", "african", "indigenous"];
+export const BEYOND_FAITH: readonly string[] = ["secular", "psychology", "greco-roman", "european", "ancient-near-east"];
+export function pickerRows(all: readonly string[]): { faiths: string[]; more: string[] } {
+  // (in the menu's own order, `all` = the catalog's: the picker and the menu list the traditions alike)
+  const more = all.filter((id) => BEYOND_FAITH.includes(id));
+  const faiths = [...all.filter((id) => FAITH_ORDER.includes(id)), ...all.filter((id) => !FAITH_ORDER.includes(id) && !BEYOND_FAITH.includes(id))];
+  return { faiths, more };
+}
 const ADDON_IDS = new Set(ADDONS.map((a) => a.id));
 export const addonsFor = (trad: string) => ADDONS.filter((a) => a.trad === trad);
 
@@ -156,6 +218,8 @@ export const toggleAddon = (off: readonly string[], id: string): string[] => tog
 /** The shelves of a tradition that its switched-off add-ons set aside (ids of its collections). */
 export function hiddenShelves(trad: string, shelfIds: readonly string[], off: readonly string[]): Set<string> {
   const out = new Set<string>();
+  // (a tradition with no base and all its parts off, synced from somewhere: it shows whole rather than empty)
+  if (!BASES[trad] && addonsFor(trad).every((a) => off.includes(a.id))) return out;
   for (const a of addonsFor(trad)) {
     if (!off.includes(a.id)) continue;
     for (const id of shelfIds) if (a.cols ? a.cols.includes(id) : !a.except?.includes(id)) out.add(id);
@@ -199,7 +263,8 @@ export const PRESETS: readonly { id: string; label: string; short: string; hint:
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
 /** The preset the current choice is exactly (traditions and add-ons), if any: that button shows as pressed. */
 export function presetOf(chosen: readonly string[], off: readonly string[]) {
-  const o = effectiveOff(chosen, off);
+  // (add-ons of a tradition not chosen, kept for when it is chosen again, don't count)
+  const o = effectiveOff(chosen, off).filter((id) => chosen.includes(tradOfAddon(id)));
   return PRESETS.find((p) => sameSet(p.scope.trads, chosen) && sameSet(p.scope.off, o));
 }
 
@@ -215,15 +280,99 @@ export function effectiveCanon<T extends string>(canon: T, chosen: readonly stri
   return canon;
 }
 
+/* ---------- a tradition's step: its own choices (Dec 31) ---------- */
+
+/** Whether a tradition has a step of its own (its add-ons; a tradition with one shelf has none). */
+export const hasStep = (trad: string) => addonsFor(trad).length > 0;
+/** The add-ons that are off inside one tradition. */
+export const offIn = (trad: string, off: readonly string[]) => off.filter((id) => tradOfAddon(id) === trad && ADDON_IDS.has(id));
+/** A tradition's one-tap choices: the presets that hold just it (Christianity's four Bibles; Judaism's Tanakh, Islam's Qur'an). */
+export const optionsFor = (trad: string) => PRESETS.filter((p) => p.scope.trads.length === 1 && p.scope.trads[0] === trad);
+/** The one-tap choice a tradition's part of `off` is exactly: a preset id, "all" (nothing off), or undefined. */
+export function optionOf(trad: string, off: readonly string[]): string | undefined {
+  const mine = offIn(trad, off);
+  if (!mine.length) return "all";
+  return optionsFor(trad).find((p) => sameSet(p.scope.off, mine))?.id;
+}
+/**
+ * A one-tap choice inside a tradition (a preset id, or "all"): sets only that tradition's add-ons (and, for a preset,
+ * the Bible canon; "all" reads every canon), keeping the other traditions and their add-ons as they are.
+ */
+export function applyOption(scope: Scope, trad: string, option: string): Scope {
+  const p = optionsFor(trad).find((x) => x.id === option);
+  const rest = scope.off.filter((id) => tradOfAddon(id) !== trad);
+  const trads = scope.trads.includes(trad) ? [...scope.trads] : [...scope.trads, trad];
+  return { trads, off: [...rest, ...(p ? p.scope.off : [])], canon: p ? p.scope.canon : "any" };
+}
+/** Tap an add-on in a step: like toggleAddon, except that a tradition with no base never ends up with every part off. */
+export function tapAddon(off: readonly string[], id: string): string[] {
+  const next = toggleAddon(off, id);
+  const trad = tradOfAddon(id);
+  if (!BASES[trad] && addonsFor(trad).every((a) => next.includes(a.id))) return cleanOff(off);
+  return next;
+}
+
+/**
+ * A chosen tradition, named for the "Showing" line. Compact (the menu): a one-tap choice's own name ("Protestant
+ * Bible", "Tanakh"), the base alone ("Bhagavad Gita"), else the tradition. Full (the picker): the same, but a
+ * tradition narrowed some other way says what it sets aside ("Hinduism (without Epics)") or, with more set aside,
+ * lists what it shows ("Buddhism (Dhammapada, Pali Canon)").
+ */
+export function scopeName(trad: string, off: readonly string[], nameOf: (id: string) => string | undefined, full = false): string | undefined {
+  const name = nameOf(trad);
+  if (!name) return undefined;
+  const mine = offIn(trad, off);
+  if (!mine.length || !hasStep(trad)) return name;
+  const opt = optionsFor(trad).find((p) => sameSet(p.scope.off, mine));
+  if (opt) return opt.short;
+  const on = addonsFor(trad).filter((a) => !mine.includes(a.id)).map((a) => a.short ?? a.label);
+  const base = BASES[trad]?.short;
+  if (!on.length) return base ?? name;
+  if (!full) return name;
+  // (a part or two set aside: say which; else list what shows)
+  const offNames = addonsFor(trad).filter((a) => mine.includes(a.id)).map((a) => a.short ?? a.label);
+  if (offNames.length <= 2 && offNames.length <= on.length) return `${name} (without ${offNames.join(" or ")})`;
+  return `${name} (${[...(base ? [base] : []), ...on].join(", ")})`;
+}
+
 /** "Showing: All scriptures", "Showing: Christianity", "Christianity and Judaism", "Christianity +2". */
 export function showingLabel(chosen: readonly string[], nameOf: (id: string) => string | undefined, everything = "All scriptures", off: readonly string[] = []): string {
-  const preset = chosen.length ? presetOf(chosen, off) : undefined;
-  if (preset) return preset.short;
-  const names = chosen.map(nameOf).filter((n): n is string => !!n);
+  const names = chosen.map((id) => scopeName(id, off, nameOf)).filter((n): n is string => !!n);
   if (!names.length) return everything;
   if (names.length === 1) return names[0];
   if (names.length === 2) return `${names[0]} and ${names[1]}`;
   return `${names[0]} +${names.length - 1}`;
+}
+
+/** The picker's line under the rows: every choice named plainly ("Protestant Bible · Judaism · Buddhism (Pali Canon)"). */
+export function showingFull(chosen: readonly string[], nameOf: (id: string) => string | undefined, everything = "Everything", off: readonly string[] = []): string {
+  const names = chosen.map((id) => scopeName(id, off, nameOf, true)).filter((n): n is string => !!n);
+  return names.length ? names.join(" · ") : everything;
+}
+
+/* ---------- the parts added Dec 31, kept safe from older clients (Fable, Dec 31) ---------- */
+
+/**
+ * An older cached client knows only the first seven add-ons: it drops the others' ids from addonsOff and syncs its list
+ * back, which would silently undo a narrowing made here ("Hinduism without the Epics"). So the newer add-ons ("parts")
+ * are also kept under a key of their own, `partsOff` (settings.ts, synced), which older clients never write: sync.ts
+ * puts it back if one marks it removed (sync-merge.ts restoreDropped), and an incoming addonsOff only ever speaks for
+ * the first seven (incomingOff).
+ */
+export const CLASSIC_ADDONS: readonly string[] = ["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:latter-day-saint", "christianity:writings", "judaism:later", "islam:later"];
+const isPart = (id: string) => !CLASSIC_ADDONS.includes(id);
+/** The newer add-ons' ids in a list (cleaned). */
+export const partsOf = (v: unknown): string[] => cleanOff(v).filter(isPart);
+/** A list's first-seven ids, with `parts` as the newer ones. */
+export const withParts = (off: unknown, parts: unknown): string[] => [...cleanOff(off).filter((id) => !isPart(id)), ...partsOf(parts)];
+/**
+ * addonsOff after a sync brings `patch` (its addonsOff and/or partsOff, each possibly absent): the first seven from the
+ * incoming addonsOff (or the current list), the newer ones from the incoming partsOff (or the current record), never
+ * from an addonsOff an older client may have stripped.
+ */
+export function incomingOff(patch: { addonsOff?: unknown; partsOff?: unknown }, now: { addonsOff: readonly string[]; partsOff: readonly string[] }): { addonsOff: string[]; partsOff: string[] } {
+  const parts = "partsOff" in patch && patch.partsOff !== undefined ? partsOf(patch.partsOff) : partsOf(now.partsOff);
+  return { addonsOff: withParts("addonsOff" in patch && patch.addonsOff !== undefined ? patch.addonsOff : now.addonsOff, parts), partsOff: parts };
 }
 
 /**

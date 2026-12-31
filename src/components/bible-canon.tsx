@@ -10,7 +10,7 @@ import { useId, useMemo } from "react";
 import { DEFAULT_VERSIONS, scriptureShelves } from "@/lib/catalog";
 import { SITE_SIDE } from "@/lib/site";
 import { getSettings, updateSettings, useSettings } from "@/lib/settings";
-import { effectiveCanon, effectiveChoice, presetOf } from "@/lib/my-scriptures";
+import { effectiveCanon, effectiveChoice, optionOf } from "@/lib/my-scriptures";
 import { CANONS, canonOverrides, canonVersions, type Canon, type LayerOverrides } from "@/lib/library-layers";
 
 /** The menu's overrides for the reader's canon (none on Library Across). */
@@ -38,7 +38,8 @@ export function BibleCanonControl() {
   const chosen = effectiveChoice(myScriptures, scriptureShelves.map((r) => r.id));
   if (SITE_SIDE === "library" || (bibleCanon === "any" && chosen.length > 0 && !chosen.includes("christianity"))) return null;
   // the Latter-day Saint preset reads the Protestant canon's 66 books: say so on that choice
-  const lds = presetOf(myScriptures, addonsOff)?.id === "latter-day-saint";
+  // (Christianity's own part of the choice, so the label holds with another tradition chosen too)
+  const lds = chosen.includes("christianity") && optionOf("christianity", addonsOff) === "latter-day-saint";
   const labelOf = (c: (typeof CANONS)[number]) => (lds && c.id === "protestant" ? "Bible (66 books) with the Latter-day Saint standard works" : c.label);
   const now = CANONS.find((c) => c.id === bibleCanon) ?? CANONS[0];
   return (

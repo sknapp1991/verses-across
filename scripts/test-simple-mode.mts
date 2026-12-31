@@ -73,6 +73,17 @@ import {
   toggleChoice,
   visibleTraditions,
   workAllowed,
+  BASES,
+  BEYOND_FAITH,
+  FAITH_ORDER,
+  addonsFor,
+  applyOption,
+  hasStep,
+  optionOf,
+  pickerRows,
+  scopeName,
+  showingFull,
+  tapAddon,
 } from "../src/lib/my-scriptures";
 import { DAILY_LIST, DAILY_LIST_V1, LIST_V2_START, dailyOnDay, dailyVerse } from "../src/lib/daily";
 
@@ -511,6 +522,94 @@ check("label: no preset keeps the tradition name", showingLabel(["christianity"]
   check("idempotent: once, however often it runs", migrateOff(["christianity"], migrateOff(["christianity"], OLD("catholic"), []), []).filter((x) => x === LDSA).length, 1);
   check("switching it off again clears the record", scopeOn(["christianity"], [...optIn, LDSA], on), []);
   check("late add-ons are real add-ons", LATE_ADDONS.every((id) => ADDONS.some((a) => a.id === id)), true);
+}
+
+/* ---- the picker's rows and each tradition's step (Dec 31) ---- */
+{
+  const LIB = ["literature", "fiction", "freethought", "psychology"]; // catalog.ts BOOK_SHELVES = site.ts LIBRARY_SHELVES
+  const ALL = CAT.religions.map((r) => r.id);
+  const VA = ALL.filter((id) => !LIB.includes(id)); // the scripture shelves the picker offers
+  const NM = Object.fromEntries(CAT.religions.map((r) => [r.id, (r as unknown as { name: string }).name]));
+  const nameOf = (id: string) => NM[id];
+  const rows = pickerRows(VA);
+  check("rows: every tradition on offer is in one row, once", [...rows.faiths, ...rows.more].sort(), [...VA].sort());
+  check("rows: every catalog shelf is placed on purpose (none falls to the end of row one)", ALL.filter((id) => !FAITH_ORDER.includes(id) && !BEYOND_FAITH.includes(id)), []);
+  check("rows: no shelf in both rows", FAITH_ORDER.filter((id) => BEYOND_FAITH.includes(id)), []);
+  check("rows: philosophy and mythology are not in the faith row", ["secular", "greco-roman", "european", "ancient-near-east"].filter((id) => rows.faiths.includes(id)), []);
+  check("rows: Yoga beside Hinduism", rows.faiths.indexOf("yoga") - rows.faiths.indexOf("hinduism"), 1);
+  check("rows: a new shelf still shows (end of row one)", pickerRows([...VA, "new-faith"]).faiths.slice(-1)[0], "new-faith");
+  // each step's shelves exist, belong to one add-on, and the base (when there is one) is not empty
+  for (const r of CAT.religions) {
+    if (!hasStep(r.id)) continue;
+    const ids = r.collections.map((c) => c.id);
+    const adds = addonsFor(r.id);
+    const owned = adds.flatMap((a) => (a.cols ? a.cols : ids.filter((id) => !a.except!.includes(id))));
+    check(`step ${r.id}: every add-on's shelves exist`, adds.flatMap((a) => a.cols ?? a.except!).filter((id) => !ids.includes(id) && !PENDING.includes(id)), []);
+    check(`step ${r.id}: no shelf in two add-ons`, owned.length, new Set(owned).size);
+    const base = ids.filter((id) => !owned.includes(id));
+    check(`step ${r.id}: a base exactly when BASES names one`, base.length > 0, !!BASES[r.id]);
+    check(`step ${r.id}: every add-on has a short name and a hint`, adds.every((a) => !!a.short && !!a.hint), true);
+    // everything off: the base (or, with no base, every shelf: never an empty tradition)
+    const allOff = adds.map((a) => a.id);
+    check(`step ${r.id}: all off shows ${BASES[r.id] ? "the base" : "every part"}`, visibleShelves(r.id, ids.map((id) => ({ id })), allOff).map((c) => c.id), BASES[r.id] ? base : ids);
+  }
+  check("steps: no add-on on a Library shelf", ADDONS.filter((a) => LIB.includes(a.trad)).length, 0);
+  check("steps: one-shelf traditions have none", ["sikhism", "jainism", "shinto", "bahai", "yezidi", "mandaean", "yoga"].filter(hasStep), []);
+
+  // old saved settings read the same: the add-ons that existed before Dec 31 hide exactly what they did, and the new
+  // ones (never in an old list) hide nothing
+  const OLD_IDS = ["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:latter-day-saint", "christianity:writings", "judaism:later", "islam:later"];
+  check("old add-on ids are all still known", cleanOff(OLD_IDS), OLD_IDS);
+  const oldHidden = (trad: string, ids: string[], off: string[]) => {
+    const out = new Set<string>();
+    for (const a of ADDONS.filter((x) => OLD_IDS.includes(x.id) && x.trad === trad && off.includes(x.id))) for (const id of ids) if (a.cols ? a.cols.includes(id) : !a.except!.includes(id)) out.add(id);
+    return ids.filter((id) => !out.has(id));
+  };
+  const OLD_LISTS = [[], ...PRESETS.map((p) => p.scope.off), ["judaism:later", "islam:later"], ["christianity:writings"], OLD_IDS];
+  let same = true;
+  for (const off of OLD_LISTS)
+    for (const r of CAT.religions) {
+      const ids = r.collections.map((c) => c.id);
+      if (JSON.stringify(visibleShelves(r.id, ids.map((id) => ({ id })), off).map((c) => c.id)) !== JSON.stringify(oldHidden(r.id, ids, off))) same = false;
+    }
+  check("old saved lists: every tradition shows the same shelves as before", same, true);
+  check("old ['hinduism'] reader: every Hindu shelf", visibleShelves("hinduism", shelfIds("hinduism").map((id) => ({ id })), effectiveOff(["hinduism"], cleanOff([]))).length, shelfIds("hinduism").length);
+  check("old presets: still recognised", PRESETS.map((p) => presetOf(p.scope.trads, p.scope.off)?.id), PRESETS.map((p) => p.id));
+  check("presetOf: an unchosen tradition's add-ons don't spoil the match", presetOf(["christianity"], [...PROT, "judaism:later"])?.id, "protestant");
+
+  // one-tap choices inside a tradition
+  check("options: Christianity's four Bibles", PRESETS.filter((p) => p.scope.trads.join() === "christianity").map((p) => p.id), ["protestant", "catholic", "orthodox", "latter-day-saint"]);
+  check("optionOf: nothing off = all", optionOf("christianity", ["judaism:later"]), "all");
+  check("optionOf: Protestant", optionOf("christianity", [...PROT, "judaism:later"]), "protestant");
+  check("optionOf: Protestant + writings = none", optionOf("christianity", toggleAddon(PROT, "christianity:writings")), undefined);
+  const both = applyOption({ trads: ["judaism", "christianity"], off: ["judaism:later", "christianity:writings"] }, "christianity", "catholic");
+  check("applyOption: sets only that tradition, keeps the others", [both.trads, [...both.off].sort(), both.canon], [["judaism", "christianity"], ["judaism:later", ...PRESETS.find((p) => p.id === "catholic")!.scope.off].sort(), "catholic"]);
+  check("applyOption: all clears that tradition and reads every canon", applyOption(both, "christianity", "all"), { trads: ["judaism", "christianity"], off: ["judaism:later"], canon: "any" });
+  check("applyOption: picks the tradition when not chosen", applyOption({ trads: ["islam"], off: [] }, "christianity", "protestant").trads, ["islam", "christianity"]);
+  check("tapAddon: a base tradition can switch every add-on off", tapAddon(["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:latter-day-saint"], "christianity:writings").length, 5);
+  check("tapAddon: Hinduism (no anchor) keeps its last part", tapAddon(["hinduism:gita", "hinduism:shruti", "hinduism:epics", "hinduism:puranas", "hinduism:devotional"], "hinduism:shastra").length, 5);
+  check("anchors: the Bible, Tanakh, Qur'an and Avesta stay; Hinduism and Buddhism have none", ["christianity", "judaism", "islam", "zoroastrianism", "hinduism", "buddhism"].map((t) => !!BASES[t]), [true, true, true, true, false, false]);
+  check("anchors: the Gita is a part of its own; the Dhammapada is in the Pali Canon", [ADDONS.find((a) => a.id === "hinduism:gita")?.cols, ADDONS.find((a) => a.id === "buddhism:pali")?.cols?.includes("dhammapada")], [["gita"], true]);
+  check("tapAddon: a tradition with no base keeps its last part", tapAddon(["african:yoruba", "african:rastafari"], "african:zulu"), ["african:yoruba", "african:rastafari"]);
+  check("tapAddon: and can switch it back", tapAddon(["african:yoruba", "african:rastafari"], "african:rastafari"), ["african:yoruba"]);
+
+  // the Showing line
+  check("scopeName: a tradition with nothing off", scopeName("hinduism", [], nameOf, true), "Hinduism");
+  check("scopeName: the base alone", scopeName("judaism", ["judaism:later"], nameOf, true), "Tanakh");
+  check("scopeName: Islam's base alone", scopeName("islam", ["islam:later"], nameOf, true), "Qur'an");
+  check("scopeName: just the Gita", scopeName("hinduism", addonsFor("hinduism").filter((a) => a.id !== "hinduism:gita").map((a) => a.id), nameOf, true), "Hinduism (Gita)");
+  check("scopeName: never empty brackets (all off, synced from somewhere)", scopeName("hinduism", addonsFor("hinduism").map((a) => a.id), nameOf, true), "Hinduism");
+  check("scopeName: part (full)", scopeName("buddhism", ["buddhism:mahayana", "buddhism:east-asian", "buddhism:tibetan"], nameOf, true), "Buddhism (Pali Canon)");
+  check("scopeName: part (compact)", scopeName("buddhism", ["buddhism:mahayana"], nameOf), "Buddhism");
+  check("scopeName: one part set aside says so", scopeName("hinduism", ["hinduism:epics"], nameOf, true), "Hinduism (without Epics)");
+  check("scopeName: no base (full)", scopeName("african", ["african:zulu"], nameOf, true), "African & Diaspora Traditions (without Zulu)");
+  check("scopeName: no base, one part left", scopeName("african", ["african:zulu", "african:rastafari"], nameOf, true), "African & Diaspora Traditions (Yoruba)");
+  check("scopeName: a one-shelf tradition", scopeName("sikhism", ["christianity:writings"], nameOf, true), "Sikhism");
+  check("showingFull: everything", showingFull([], nameOf), "Everything");
+  check("showingFull: several, plainly", showingFull(["christianity", "judaism", "secular"], nameOf, "Everything", [...PROT, "judaism:later"]), "Protestant Bible · Tanakh · Philosophy & Secular Thought");
+  check("showingLabel: a Bible and another faith", showingLabel(["christianity", "islam"], nameOf, "All", PROT), "Protestant Bible and Islam");
+  check("showingLabel: old three-way label unchanged", showingLabel(["christianity", "judaism", "islam"], nameOf), "Christianity +2");
+  check("labels never say scripture for the philosophy row", showingFull(["secular", "greco-roman", "european", "ancient-near-east"], nameOf).toLowerCase().includes("scripture"), false);
 }
 
 console.log(`${passed} passed, ${failed} failed`);
