@@ -1,0 +1,139 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file
+g2.3	gloss	VA-PLI1632	ākaṅkhati~V		to wish for, desire	to wish for	Ākankhati p.93 n116	one sense: synonym cut	review-2.tsv
+g2.4	gloss	VA-PLI0658	ākāsa~N		sky, space	sky	Ākāsa¹ p.94 n117	one sense: sky at every place	review-2.tsv
+g2.5	gloss	VA-PLI1517	ākirati~V		to scatter, strew	to scatter	Ākirati p.94 n117	one sense: synonym cut (Dh 313)	review-2.tsv
+g2.6	gloss	VA-PLI0625	āgacchati~V		to come; to arrive; to come to	to come to	Āgacchati p.95 n118	one sense: PED "to come to or towards" (ger. āgamma)	review-2.tsv
+g2.7	gloss	VA-PLI1202	āgata~N		come, arrived	arrived	Āgata (1) p.95 n118	one sense: synonym cut	review-2.tsv
+g2.8	gloss	VA-PLI0621	āgantuka~N		visiting; newcomer, visitor	newcomer	Āgantuka 1 p.95 n118	one sense; "visiting" cut	review-2.tsv
+g2.9	gloss	VA-PLI1543	ācariya~N		teacher, trainer	teacher	Ācariya p.96 n119	PED gives "teacher" only; "trainer" not a PED sense	review-2.tsv
+g2.10	gloss	VA-PLI1724	ācāra~N		conduct, behaviour	conduct	Ācāra p.96 n119	one sense (-kusala Dh 376)	review-2.tsv
+g2.11	gloss	VA-PLI0770	ācināti~V		to accumulate, to gather	to accumulate	Ācināti p.97 n120	one sense (ācina Dh 121)	review-2.tsv
+g2.12	gloss	VA-PLI1126	ājañña~N		thoroughbred; noble	thoroughbred	Ājañña p.97 n120 ("contracted form of ājāniya")	PED: ājañña is the contracted form of ājāniya: joined	review-2.tsv
+g2.13	gloss	VA-PLI1388	ājānāti~V		to know fully, understand	to understand	Ājānāti p.97 n120	one sense; aññāya as aññāti under ājānāti	review-2.tsv
+g2.18	gloss	VA-PLI1391	ātappa~N		ardour, energetic effort	ardour	Ātappa p.98 n121	one sense: synonym cut	review-2.tsv
+g2.19	gloss	VA-PLI0892	ātāpin~N		ardent, zealous	ardent	Ātāpin p.98 n121	one sense: synonym cut	review-2.tsv
+g2.20	gloss	VA-PLI0915	ātura~N		sick, ailing	sick	Ātura p.98 n121	one sense: synonym cut (anātura Dh 198)	review-2.tsv
+g2.21	gloss	VA-PLI0634	ādāna~N		grasping, taking up	attachment	Ādāna (3) p.99 n122	PED cites Dh 89 under (3) attachment, clinging; an° free from attachment	review-2.tsv
+g2.24	gloss	VA-PLI0369	ādiyati~V		to take, to seize	to take	Ādiyati p.99 n122	one sense: PED "to take up, take to oneself, seize on"	review-2.tsv
+g2.25	gloss	VA-PLI1072	ādhipacca~N		lordship, supremacy	lordship	Ādhipacca p.100 n123	one sense: synonym cut	review-2.tsv
+g2.26	gloss	VA-PLI0905	ānanda~N		joy, delight	joy	Ānanda p.101 n124	one sense: synonym cut	review-2.tsv
+g2.27	gloss	VA-PLI1380	āpajjati~V		to fall into, incur	to undergo	Āpajjati p.102 n125	one sense; "fall into, incur" not PED wording (PED: get into, meet with, undergo; aor. āpādi)	review-2.tsv
+g2.28	gloss	VA-PLI0853	ābādha~N		illness, affliction	illness	Ābādha p.103 n126	one sense (Dh 138)	review-2.tsv
+g2.29	gloss	VA-PLI1148	ābhassara~N		radiant gods (Ābhassara)	the radiant gods	Ābhassara p.103 n126	PED "the radiant gods" (Dh 200); parenthesis cut	review-2.tsv
+g2.31	gloss	VA-PLI1731	āmisa~N		material things; bait	material things	Āmisa 2 p.105 n128	one sense: material, physical (lok°); "bait" not the Dh use	review-2.tsv
+g2.33	gloss	VA-PLI0736	āyu~N		life, lifespan	life	Āyu p.106 n129	one sense: synonym cut	review-2.tsv
+g2.34	gloss	VA-PLI1110	āyoga~N		devotion, application	devotion	Āyoga 4 p.107 n130	one sense (PED cites Dh 185 under 4)	review-2.tsv
+g2.35	gloss	VA-PLI1790	āra~N		awl, point of an awl	awl	Ārā¹ p.108 n131; Āragga p.107 n130	one sense. Lemma: PED headword is ārā¹ (f.), not āra; not retagged because ārā~P (far from) would then share its idKey: flag for the main session	review-2.tsv
+g2.36	gloss	VA-PLI0073	āraddha~N		begun, undertaken; roused	begun	Āraddha p.107 n130	one sense: PED "begun, started"; -viriya	review-2.tsv
+g2.37	gloss	VA-PLI0746	ārabhati~V		to begin; to arouse (effort)	to begin	Ārabhati² p.108 n131	one sense: PED "to begin, start"; viriyaṁ ā. under it	review-2.tsv
+g2.39	gloss	VA-PLI1404	ārādheti~V		to accomplish, attain; to please	to attain	Ārādheti 2 p.108 n131	one sense (Dh 281: attain)	review-2.tsv
+g2.40	gloss	VA-PLI1118	ārāma~N		park, garden	park; pleasure	Ārāma 1, 2 p.108 n131	two PED senses both used (park Dh 188; dhammārāma "pleasure, delight" Dh 364); "garden" synonym cut	review-2.tsv
+g2.41	gloss	VA-PLI0223	āruhati~V		to climb, to ascend	to climb	Āruhati p.109 n132	one sense: synonym cut	review-2.tsv
+g2.43	gloss	VA-PLI1813	ālaya~N		attachment; abode	attachment	Ālaya 2 p.110 n133	one sense: abode not used	review-2.tsv
+g2.44	gloss	VA-PLI1399	ālasiya~N		idleness, sloth	sloth	Ālasya (ālasiya) p.110 n133	one sense: synonym cut	review-2.tsv
+g2.46	gloss	VA-PLI0529	āvāsa~N		dwelling, monastery	dwelling	Āvāsa p.112 n135	one sense; PED "dwelling" (Dh 73); "monastery" not PED wording	review-2.tsv
+g2.47	gloss	VA-PLI0595	āvila~N		muddy, turbid	disturbed	Āvila p.113 n136	one sense; PED "stirred up, disturbed"; anāvila Dh 82, 413	review-2.tsv
+g2.49	gloss	VA-PLI0869	āsaka~N		eating, taking food	having food	Āsaka p.114 n137	PED "having food"; an° fasting (Dh 141); "eating, taking food" not PED wording	review-2.tsv
+g2.51	gloss	VA-PLI0295	āsaya~N		abode, resting place; inclination	abode	Āsaya 1 p.115 n138	one sense: inclination not used	review-2.tsv
+g2.52	gloss	VA-PLI0637	āsava~N		taint, outflow (āsava)	outflow (āsava)	Āsava p.115 n138	PED "outflow"; "taint" cut; Dh 93, 253, 292 cited	review-2.tsv
+g2.53	gloss	VA-PLI0685	āsā~N		hope, longing, desire	longing	Āsā p.115 n138	one sense: synonym cut	review-2.tsv
+g2.54	gloss	VA-PLI1235	āsīna~N		seated, sitting	sitting	Āsīna p.116 n139	one sense: synonym cut (Dh 227, 386)	review-2.tsv
+g2.56	gloss	VA-PLI0664	āhāra~N		food, nutriment	food	Āhāra p.117 n140	one sense: synonym cut	review-2.tsv
+g2.57	gloss	VA-PLI1563	icchaka~N		wishing; as one likes	after one's wish	Icchaka p.118 n141	PED: yen° "after one's wish"; "wishing" cut	review-2.tsv
+g2.58	gloss	VA-PLI0527	icchati~V		to wish, to want	to wish	Icchati p.118 n141	one sense: synonym cut	review-2.tsv
+g2.59	gloss	VA-PLI0539	icchā~N		wish, desire	desire	Icchā p.118 n141	one sense: synonym cut (Dh 74, 264)	review-2.tsv
+g2.60	gloss	VA-PLI1336	iñjita~N		trembling, agitation	shaking	Iñjita p.118-119 n141-142	PED "shaking, movement" (Dh 255)	review-2.tsv
+g2.61	gloss	VA-PLI0614	itara~N		other, the rest	other	Itara p.119 n142	one sense: "the rest" not PED wording	review-2.tsv
+g2.62	gloss	VA-PLI1583	itarītara~N		whatever, any kind	of one kind or another	Itara (itarītara) p.119 n142	PED: instr. itarītarena "of one kind or another" (Dh 331)	review-2.tsv
+g2.63	gloss	VA-PLI0132	iti~P		thus (quotation mark)	thus	Iti p.119 n142	"(quotation mark)" is not a sense	review-2.tsv
+g2.65	gloss	VA-PLI1055	iddhi~N		power, psychic power	power	Iddhi p.121 n144	one sense: synonym cut	review-2.tsv
+g2.66	gloss	VA-PLI0043	idha~P		here, in this world	here; in this world	Idha p.121 n144	two PED senses (PED cites Dh 5, 15, 267 under "in this world"); here fixes at those places	review-2.tsv
+g2.67	gloss	VA-PLI0674	indakhīla~N		city-gate post, threshold pillar	Indra's post	Indakhīla p.122 n145	PED "Indra's post" (Dh 95)	review-2.tsv
+g2.70	gloss	VA-PLI0016	iva~P		like, as	like	Iva p.123 n146	one sense: synonym cut (PED cites Dh 1, 2, 7, 8)	review-2.tsv
+g2.71	gloss	VA-PLI1405	isi~N		sage, seer	sage	Isi p.123 n146	one sense: synonym cut (Dh 281)	review-2.tsv
+g2.72	gloss	VA-PLI0530	issariya~N		authority, lordship	rulership	Issariya p.123 n146	PED "rulership, mastership" (Dh 73)	review-2.tsv
+g2.73	gloss	VA-PLI1519	issā~N		envy, jealousy	envy	Issā p.123-124 n146-147	one sense: synonym cut	review-2.tsv
+g2.74	gloss	VA-PLI1354	issukin~N		envious, jealous	envious	Issukin p.124 n147	one sense: synonym cut (Dh 262)	review-2.tsv
+g2.75	gloss	VA-PLI0284	ukkaṇṭhita~N		discontented, dissatisfied	dissatisfied	Ukkaṇṭhita p.125 n148	one sense: synonym cut	review-2.tsv
+g2.77	gloss	VA-PLI1778	ukkhitta~N		lifted, removed	lifted up	Ukkhitta p.126 n149	one sense: PED "lifted up" (-paligha Dh 398)	review-2.tsv
+g2.79	gloss	VA-PLI0758	uccaya~N		accumulation, heap	accumulation	Uccaya p.127 n150	one sense: synonym cut	review-2.tsv
+g2.80	gloss	VA-PLI1422	ucchindati~V		to cut off, destroy	to destroy	Ucchindati p.128 n151	one sense (Dh 285)	review-2.tsv
+g2.81	gloss	VA-PLI0264	uju~N		straight, upright	straight	Uju p.128 n151	one sense: synonym cut	review-2.tsv
+g2.82	gloss	VA-PLI1327	ujjhāna~N		fault-finding, grumbling	taking offence	Ujjhāna p.129 n152	PED "taking offence" (Dh 253)	review-2.tsv
+g2.83	gloss	VA-PLI0435	ujjhita~N		thrown away, discarded	thrown out	Ujjhita p.129 n152	PED "thrown out" (Dh 58)	review-2.tsv
+g2.84	gloss	VA-PLI1274	uṭṭhahati~V		to rise, arise; to exert oneself	to rise; to exert oneself	Uṭṭhahati p.129 n152	two PED senses both used (Dh 240 arise, Dh 280 exert)	review-2.tsv
+g2.85	gloss	VA-PLI0197	uṭṭhāna~N		rising; effort, exertion	rising; exertion	Uṭṭhāna 1, 3 p.129-130 n152-153	two PED senses: rising (Dh 280 °kāla), exertion (an° Dh 241); "effort" not PED wording	review-2.tsv
+g2.86	gloss	VA-PLI0188	uṭṭhānavant~N		energetic, active	strenuous	Uṭṭhānavant p.130 n153	PED "strenuous, active" (Dh 24); synonym cut	review-2.tsv
+g2.87	gloss	VA-PLI0424	uttama~N		highest, best	highest	Uttama p.131 n154	one sense: synonym cut	review-2.tsv
+g2.88	gloss	VA-PLI0185	uttara~N		higher, superior; northern	higher	Uttara p.131 n154	one sense: "northern" not used	review-2.tsv
+g2.89	gloss	VA-PLI1710	uttari~P		further, beyond	further	Uttari p.131-132 n154-155	one sense: synonym cut	review-2.tsv
+g2.90	gloss	VA-PLI1029	uttiṭṭhati~V		to rise, to get up	to rise; to exert oneself	Uṭṭhahati p.129 n152 (imper. uttiṭṭhe Dh 168); p.132 n155 "Uttiṭṭhe see uṭṭhahati"	PED has no headword uttiṭṭhati: lists uttiṭṭhe under uṭṭhahati: joined	review-2.tsv
+g2.93	gloss	VA-PLI0748	udaya~N		rise, arising	rise	Udaya p.134 n157	one sense: PED "rise"; -vyaya Dh 113, 374	review-2.tsv
+g2.94	gloss	VA-PLI0950	udāna~N		inspired utterance	solemn utterance	Udāna p.134 n157	PED "solemn utterance"	review-2.tsv
+g2.95	gloss	VA-PLI1809	udīreti~V		to utter, speak	to utter	Udīreti 2 p.135 n158	one sense: synonym cut (Dh 408)	review-2.tsv
+g2.96	gloss	VA-PLI1857	uddāna~N		summary list	summary	Uddāna p.135 n158	PED "summary"	review-2.tsv
+g2.97	gloss	VA-PLI1677	uddisati~V		to point out, name	to point out	Uddisati p.136 n159	one sense (Dh 353)	review-2.tsv
+g2.98	gloss	VA-PLI1692	uddhata~N		agitated, restless, conceited	agitated	Uddhata 2 p.137 n160	one sense: synonym list cut (an° Dh 363)	review-2.tsv
+g2.99	gloss	VA-PLI1196	uddhaṁ~P		upward, above	up	Uddhaṁ p.136 n159	PED "up, aloft, above"; one sense	review-2.tsv
+g2.100	gloss	VA-PLI1570	uddharati~V		to lift out, pull out	to pull out	Uddharati 2 p.137 n160	one sense (Dh 327)	review-2.tsv
+g2.101	gloss	VA-PLI1454	unnaḷa~N		arrogant, conceited	arrogant	Unnaḷa p.138 n161	one sense: synonym cut (Dh 292)	review-2.tsv
+g2.103	gloss	VA-PLI1625	upaga~N		going to, subject to	going to	Upaga p.140 n163	one sense: "subject to" not PED wording	review-2.tsv
+g2.104	gloss	VA-PLI1101	upaghāta~N		harm, injury	injury	Upaghāta p.140 n163	one sense (an° Dh 185)	review-2.tsv
+g2.105	gloss	VA-PLI1098	upaghātin~N		harming, hurting	hurting	Upaghātin p.140 n163	one sense: synonym cut	review-2.tsv
+g2.106	gloss	VA-PLI1256	upaṭṭhita~N		present, standing near; attended	present	Upaṭṭhita 2 p.142 n165	one sense; PED "present" (Dh 235)	review-2.tsv
+g2.107	gloss	VA-PLI1608	upaddava~N		harm, misfortune	misfortune	Upaddava p.142 n165	one sense (an° Dh 338)	review-2.tsv
+g2.108	gloss	VA-PLI1447	upadhāna~N		causing, inflicting; pillow	causing	Upadhāna (2) p.143 n166	one sense: PED cites Dh 291 under (2) causing; pillow not used	review-2.tsv
+g2.110	gloss	VA-PLI0545	upanisā~N		means, way leading to	means	Upanisā 1 p.144 n167	one sense: PED "cause, means" (Dh 75)	review-2.tsv
+g2.111	gloss	VA-PLI1263	upanīta~N		brought near, led to	brought up to	Upanīta 1 p.144 n167	one sense: PED "brought up to" (Dh 237 °vaya)	review-2.tsv
+g2.112	gloss	VA-PLI0864	upapajjati~V		to be reborn, to arise	to be reborn	Upapajjati p.144-145 n167-168	one sense: PED cites Dh 126, 140, 307 under "be reborn in"	review-2.tsv
+g2.113	gloss	VA-PLI1833	upapatti~N		rebirth, arising	rebirth	Upapatti 1 p.145 n168	one sense (Dh 419)	review-2.tsv
+g2.114	gloss	VA-PLI0314	upama~N		like, resembling	like	Upama p.145 n168	one sense: synonym cut	review-2.tsv
+g2.115	gloss	VA-PLI0813	upamā~N		comparison, example	example	Upamā p.145 n168	one sense; PED "likeness, simile, parable, example" (Dh 129, 130)	review-2.tsv
+g2.116	gloss	VA-PLI1675	upalitta~N		smeared, stained	stained	Upalitta p.147 n170	one sense (anūpalitta Dh 353)	review-2.tsv
+g2.117	gloss	VA-PLI1100	upavāda~N		blame, fault-finding	blaming	Upavāda p.147 n170	one sense: PED "blaming" (an° Dh 185)	review-2.tsv
+g2.118	gloss	VA-PLI0856	upasagga~N		trouble, misfortune	trouble	Upasagga 1 p.148 n171	one sense (Dh 139)	review-2.tsv
+g2.119	gloss	VA-PLI0679	upasanta~N		calmed, at peace	calmed	Upasanta p.148 n171	one sense (Dh 201, 378)	review-2.tsv
+g2.120	gloss	VA-PLI1084	upasama~N		calm, peace	calm	Upasama p.148 n171	one sense: synonym cut	review-2.tsv
+g2.121	gloss	VA-PLI1092	upasampadā~N		attainment, undertaking	undertaking	Upasampadā 1 p.148 n171	one sense (Dh 183)	review-2.tsv
+g2.122	gloss	VA-PLI0039	upasammati~V		to be calmed, to cease	to grow calm	Upasammati p.148 n171	one sense: PED "to grow calm" (Dh 100)	review-2.tsv
+g2.123	gloss	VA-PLI1502	upasevin~N		frequenting, consorting with	pursuing	Upasevin p.148 n171	one sense: PED "pursuing" (para-dār°)	review-2.tsv
+g2.124	gloss	VA-PLI0835	upahata~N		damaged, broken	spoilt	Upahata p.149 n172	one sense: PED "injured, spoilt" (Dh 134)	review-2.tsv
+g2.125	gloss	VA-PLI1526	upātigacchati~V		to pass by, escape	to pass by; to overcome	Upātigacchati p.149 n172; Upaccagā p.141 n164	two PED senses both used: escape, go by (Dh 315); overcome (Dh 412, 417)	review-2.tsv
+g2.126	gloss	VA-PLI0163	upādiyati~V		to cling, to grasp	to cling	Upādiyati p.150 n173	one sense: synonym cut (Dh 20)	review-2.tsv
+g2.127	gloss	VA-PLI0125	upāsaka~N		lay follower	lay devotee	Upāsaka p.150 n173	PED "lay devotee"	review-2.tsv
+g2.128	gloss	VA-PLI1217	upāsikā~N		laywoman, female lay follower	female lay devotee	Upāsaka (f. upāsikā) p.150 n173	PED lists upāsikā as f. under upāsaka; synonym cut	review-2.tsv
+g2.129	gloss	VA-PLI0089	upeta~N		endowed with, possessed of	endowed with	Upeta p.151 n174	one sense: synonym cut (Dh 10, 280)	review-2.tsv
+g2.130	gloss	VA-PLI0945	upeti~V		to approach, to come to	to come to	Upeti p.151 n174	one sense: synonym cut	review-2.tsv
+g2.131	gloss	VA-PLI0837	uposathika~N		keeping the observance day	observing the fast day	Uposathika 2 p.151 n174	PED "observing the Sabbath, fasting"; wording in PED's own term (cp. upavasati p.147)	review-2.tsv
+g2.132	gloss	VA-PLI0793	uppajjati~V		to arise, to be born	to arise; to be reborn	Upajjati (uppajjati) p.151-152 n174-175	two PED senses both used	review-2.tsv
+g2.133	gloss	VA-PLI1211	uppatita~N		arisen, risen up	arisen	Uppatita p.152 n175	one sense (Dh 222)	review-2.tsv
+g2.134	gloss	VA-PLI0416	uppala~N		water lily, blue lotus	blue lotus	Uppala p.152 n175	one sense (Dh 55)	review-2.tsv
+g2.135	gloss	VA-PLI1090	uppāda~N		arising, appearance	appearance	Uppāda² p.152 n175	one sense: PED "coming into existence, appearance" (Dh 182, 194)	review-2.tsv
+g2.136	gloss	VA-PLI0272	ubbhata~N		pulled out, taken out	pulled out	Ubbhata p.154 n177	(Dh 34)	review-2.tsv
+g2.140	gloss	VA-PLI0648	uyyuñjati~V		to exert oneself; to set out	to depart	Uyyuñjati p.155 n178	PED "to go away, depart" (Dh 91); "exert oneself" not a PED sense	review-2.tsv
+g2.141	gloss	VA-PLI1257	uyyoga~N		departure, setting out	departure	Uyyoga p.155 n178	one sense (Dh 236)	review-2.tsv
+g2.143	gloss	VA-PLI1604	usīra~N		fragrant root (of bīraṇa)	fragrant root	Usīra p.157 n180	PED "the fragrant root of Andropogon" (Dh 337); parenthesis cut	review-2.tsv
+g2.145	gloss	VA-PLI0901	usukāra~N		arrow-maker, fletcher	arrow-maker	Usu (-kāra) p.157 n180	one sense: synonym cut (Dh 80, 145)	review-2.tsv
+g2.146	gloss	VA-PLI1788	ussada~N		arrogance; excess	arrogance	Ussada 6 p.157 n180	one sense: excess not used	review-2.tsv
+g2.147	gloss	VA-PLI1146	ussuka~N		eager, troubled, anxious	greedy	Ussuka 2 p.158 n181	PED cites Dh 199 (an°) under 2 greedy, longing for	review-2.tsv
+g2.148	gloss	VA-PLI1581	ussukka~N		eagerness, zeal; concern	zeal	Ussukka p.158 n181	one sense: PED "zeal, energy"; concern not PED wording	review-2.tsv
+g2.149	gloss	VA-PLI1612	ūhata~N		uprooted, removed	pulled out	Ūhata¹ 2 p.159 n182	PED cites Dh 338 under 2 taken out, pulled out	review-2.tsv
+g2.150	gloss	VA-PLI0291	eka~N		one; alone	one; alone; a certain	Eka 1, 2, 3 p.160 n183	three PED senses all used (alone Dh 395; a certain, some)	review-2.tsv
+g2.152	gloss	VA-PLI1240	ekanta~N		wholly, entirely	absolutely	Ekanta 2 p.160-161 n183-184	one sense: PED adv. "absolutely, extremely"	review-2.tsv
+g2.158	gloss	VA-PLI1823	ejā~N		craving, stirring	craving	Ejā p.161 n184	one sense: PED "motion, turbulence, craving"; aneja	review-2.tsv
+h2.1	here		idha~P	1:5:5#1	here, in this world	in this world	Idha p.121 n144	one PED sense; PED cites Dh 5, 15 under "in this world" (16-18, 20 the same use)	here-fixes-2.tsv
+h2.2	here		idha~P	1:15:1#0	here, in this world	in this world	Idha p.121 n144	one PED sense; PED cites Dh 5, 15 under "in this world" (16-18, 20 the same use)	here-fixes-2.tsv
+h2.3	here		idha~P	1:16:1#0	here, in this world	in this world	Idha p.121 n144	one PED sense; PED cites Dh 5, 15 under "in this world" (16-18, 20 the same use)	here-fixes-2.tsv
+h2.4	here		idha~P	1:17:1#0	here, in this world	in this world	Idha p.121 n144	one PED sense; PED cites Dh 5, 15 under "in this world" (16-18, 20 the same use)	here-fixes-2.tsv
+h2.5	here		idha~P	1:18:1#0	here, in this world	in this world	Idha p.121 n144	one PED sense; PED cites Dh 5, 15 under "in this world" (16-18, 20 the same use)	here-fixes-2.tsv
+h2.6	here		idha~P	1:20:14#0	here, in this world	in this world	Idha p.121 n144	one PED sense; PED cites Dh 5, 15 under "in this world" (16-18, 20 the same use)	here-fixes-2.tsv
+h2.7	here		idha~P	19:267:0#1	here	in this world	Idha p.121 n144	PED cites Dh 267 under "in this world"	here-fixes-2.tsv
+h2.8	here		ima~PRON	13:168:9#0	this	in this	Ayaṁ (loc. asmiṁ) p.75 n96	asmiṁ is locative: "in this"	here-fixes-2.tsv
+h2.9	here		ima~PRON	13:169:10#0	this	in this	Ayaṁ (loc. asmiṁ) p.75 n96	asmiṁ is locative: "in this"	here-fixes-2.tsv
+h2.10	here		ima~PRON	26:410:5#0	this	in this	Ayaṁ (loc. asmiṁ) p.75 n96	asmiṁ is locative: "in this"	here-fixes-2.tsv
+h2.11	here		uṭṭhāna~N	20:280:1#0	effort	rising	Uṭṭhāna 1 p.129 n152	PED cites Dh 280 (uṭṭhāna-kāla) under 1 rising	here-fixes-2.tsv
+h2.12	here		uṭṭhāna~N	2:25:1#0	effort	exertion	Uṭṭhāna 3 p.130 n153	"effort" not the PED wording; sense 3 exertion	here-fixes-2.tsv
+h2.13	here		uṭṭhāna~N	18:241:3#1	effort	exertion	Uṭṭhāna 3 p.130 n153	PED cites an° Dh 241 under 3 exertion	here-fixes-2.tsv
+h2.14	here		uttiṭṭhati~V	13:168:1#0	to rise up	to rise	Uṭṭhahati p.129 n152	joined to uṭṭhahati: its sense "to rise" (imper. uttiṭṭhe Dh 168)	here-fixes-2.tsv
+j2.1	join		ājañña~N		ājañña~N	ājānīya~N	Ājañña p.97 n120	PED: "Ajañña is the contracted form of ājāniya"; purisājañña listed under Ājāniya (c)	joins-2.tsv
+j2.2	join		uttiṭṭhati~V		uttiṭṭhati~V	uṭṭhahati~V	Uṭṭhahati p.129 n152; p.132 n155	PED has no headword uttiṭṭhati; imper. uttiṭṭhe (Dh 168) listed under uṭṭhahati ("Uttiṭṭhe see uṭṭhahati")	joins-2.tsv

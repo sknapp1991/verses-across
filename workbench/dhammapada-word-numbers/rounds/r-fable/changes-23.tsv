@@ -1,0 +1,38 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file
+h23.1	here		hanati~V	21:294:3#0	kill	to kill	n781	wording: the sense is "to kill" (killing in the verse)	here-fixes-23.tsv
+h23.2	here		hanati~V	21:294:10#0	kill	to kill	n781	wording: the sense is "to kill" (killing in the verse)	here-fixes-23.tsv
+h23.3	here		hanati~V	21:295:2#0	kill	to kill	n781	wording: the sense is "to kill" (killing in the verse)	here-fixes-23.tsv
+h23.4	here		hanati~V	21:295:8#0	kill	to kill	n781	wording: the sense is "to kill" (killing in the verse)	here-fixes-23.tsv
+h23.5	here		hi~P	1:5:2#0	for	indeed	n783; Dh 5 (na hi, Na2)	na hi = emphatic "certainly not"; PED Na2 3 cites na hi Dh 5 (n381)	here-fixes-23.tsv
+h23.6	here		hi~P	5:62:9#0	for	indeed	n783	emphatic: "even oneself is not one's own"; no reason given for anything before	here-fixes-23.tsv
+h23.7	here		hi~P	5:71:2#0	for	indeed	n783	na hi = emphatic "certainly not" (PED Na2 3, n381), not causal	here-fixes-23.tsv
+h23.8	here		hi~P	5:75:2#0	for	indeed	n783	emphatic at the start of the verse; no preceding statement it explains	here-fixes-23.tsv
+h23.9	here		kāma~N	6:83:6#1	desiring	desire	n230	wording: "desiring" is not a sense; -kāma = desire (PED kāma 2)	here-fixes-23.tsv
+h23.10	here		kāma~N	9:123:7#1	desiring	desire	n230	wording: "desiring" is not a sense; -kāma = desire (PED kāma 2)	here-fixes-23.tsv
+h23.11	here		kāma~N	10:131:1#1	desiring	desire	n230	wording: "desiring" is not a sense; -kāma = desire (PED kāma 2)	here-fixes-23.tsv
+h23.12	here		kāma~N	10:132:0#1	desiring	desire	n230	wording: "desiring" is not a sense; -kāma = desire (PED kāma 2)	here-fixes-23.tsv
+h23.13	here		kāma~N	14:186:4#0	sensual pleasures	sensual pleasure	n230	wording: plural "sensual pleasures" -> the sense "sensual pleasure"	here-fixes-23.tsv
+h23.14	here		kāma~N	14:186:8#0	sensual pleasures	sensual pleasure	n230	wording: plural "sensual pleasures" -> the sense "sensual pleasure"	here-fixes-23.tsv
+h23.15	here		kāma~N	14:187:2#0	sensual pleasures	sensual pleasure	n230; Dh 187	wording: plural "sensual pleasures" -> the sense "sensual pleasure" (PED cites Dh 187 for the pleasures, n230)	here-fixes-23.tsv
+h23.16	here		kāma~N	16:215:1#0	sensual pleasures	sensual pleasure	n230	wording: plural "sensual pleasures" -> the sense "sensual pleasure"	here-fixes-23.tsv
+h23.17	here		kāma~N	24:346:11#0	sensual desire	sensual pleasure	n230	kāmasukha: "sensual desire" is not a sense; the pleasure of the senses	here-fixes-23.tsv
+h23.18	here		kāma~N	26:415:6#0	sensual desire	sensual pleasure	n230	kāmabhava: "sensual desire" is not a sense; kāma-bhava = world of sense pleasures (PED n231)	here-fixes-23.tsv
+h23.19	here		kamma~N	2:24:3#1	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"	here-fixes-23.tsv
+h23.20	here		kamma~N	9:127:15#1	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"	here-fixes-23.tsv
+h23.21	here		kamma~N	10:136:3#0	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"	here-fixes-23.tsv
+h23.22	here		kamma~N	10:136:9#0	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"	here-fixes-23.tsv
+h23.23	here		kamma~N	13:173:4#0	deed	deed (kamma)	n218; Dh 173	wording: "deed" alone is not a part of the short meaning; "deed (kamma)" (PED 2(d) cites Dh 173, n218)	here-fixes-23.tsv
+h23.24	here		kamma~N	18:240:10#0	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"	here-fixes-23.tsv
+h23.25	here		kamma~N	22:306:14#1	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"	here-fixes-23.tsv
+h23.26	here		kamma~N	22:307:7#0	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"	here-fixes-23.tsv
+h23.27	here		kamma~N	22:312:3#0	deed	action	n218; Dh 312	PED 2(a) "doing in general, acting, action" cites Dh 312 (n218)	here-fixes-23.tsv
+h23.28	here		kusala~N	25:376:6#1	skilful	good	n250; Dh 376	PED Kusala: "ācāra-k° good in conduct Dh 376" (n250)	here-fixes-23.tsv
+h23.29	here		kūṭa~N	11:154:10#1	ridgepole	peak	n252; Dh 154	"ridgepole" is not a sense; PED Kūṭa2 (b) top of a house, roof, pinnacle, gaha° Dh 154 (n252)	here-fixes-23.tsv
+h23.30	here		nayati~V	18:240:11#0	lead	to lead	n414; Dh 240	wording: "lead" -> "to lead"	here-fixes-23.tsv
+h23.31	here		nayati~V	19:256:6#0	judge	to judge	n414; Dh 256	wording: "judge" -> "to judge"; PED Neti: pot. naye Dh 256 "to lead a cause = vinicchineyya" (n414)	here-fixes-23.tsv
+h23.32	here		nayati~V	19:257:3#0	lead	to lead	n414; Dh 257	wording: "lead" -> "to lead"	here-fixes-23.tsv
+h23.33	here		nayati~V	23:321:1#0	lead	to lead	n414	wording: "lead" -> "to lead"	here-fixes-23.tsv
+h23.34	here		nibbāna~N	10:134:8#0	nibbana, extinguishing (of greed, hatred, delusion)	nibbana	n400	one part only: "nibbana", not the whole short meaning	here-fixes-23.tsv
+h23.35	here		pāpa~N	9:117:1#0	evil	wrongdoing	n492; Dh 117	PED Pāpa 3 (nt.) evil, wrong doing, sin cites Dh 117 (n492)	here-fixes-23.tsv
+h23.36	here		pāpa~N	9:117:13#0	evil	wrongdoing	n492; Dh 117	PED Pāpa 3 (nt.) wrong doing cites Dh 117 (n492)	here-fixes-23.tsv
+h23.37	here		pāpa~N	14:183:1#1	evil	wrongdoing	n492; Dh 183	PED Pāpa 3 (nt.) wrong doing cites Dh 183 (n492)	here-fixes-23.tsv

@@ -1,0 +1,137 @@
+n	verdict	right_value	seen	why
+g4.1	right		Geha p.83 n282	now_shown 'house' is a PED sense on the page image and fits the Dh use
+g4.2	right		Go p.83 n282	now_shown 'cow' is a PED sense on the page image and fits the Dh use
+g4.3	right		Gocara 1,2 p.84 n283	now_shown 'pasture; range' is a PED sense on the page image and fits the Dh use
+g4.4	right		Gotta p.84 n283	now_shown 'clan' is a PED sense on the page image and fits the Dh use
+g4.9	right		Ghacca p.86 n285	now_shown 'destruction' is a PED sense on the page image and fits the Dh use
+g4.10	right		Ghana p.87 n286	now_shown 'solid' is a PED sense on the page image and fits the Dh use
+g4.11	right		Ghara p.86 n285	now_shown 'house' is a PED sense on the page image and fits the Dh use
+g4.12	right		Ghasa p.87 n286	now_shown 'eating' is a PED sense on the page image and fits the Dh use
+g4.13	right		Ghāta p.87 n286	now_shown 'destruction' is a PED sense on the page image and fits the Dh use
+g4.15	right		Ghāteti p.87 n286	now_shown 'to kill' is a PED sense on the page image and fits the Dh use
+g4.20	right		Cakkhumant p.90 n289	now_shown 'having eyes' is a PED sense on the page image and fits the Dh use
+g4.21	right		Cajati p.91 n290	now_shown 'to give up' is a PED sense on the page image and fits the Dh use
+g4.29	right		Capala p.93 n292	now_shown 'fickle' is a PED sense on the page image and fits the Dh use
+g4.30	right		Cara p.93 n292	now_shown 'wandering' is a PED sense on the page image and fits the Dh use
+g4.31	right		Caraṇa 2 p.94 n293	now_shown 'conduct' is a PED sense on the page image and fits the Dh use
+g4.33	right		Carita p.94 n293	now_shown 'conduct' is a PED sense on the page image and fits the Dh use
+g4.34	wrong	conduct	Cariyā p.94 n293	PED p.94 n293 Cariya/cariyā: one sense "conduct, behaviour, state of, life of" (eka° living alone; nagga° Dh 141); "going about" is not printed and is not a second PED sense
+g4.36	right		Cārikā p.95 n294	now_shown 'wandering' is a PED sense on the page image and fits the Dh use
+g4.37	right		Cārin p.95 n294	now_shown 'living' is a PED sense on the page image and fits the Dh use
+g4.39	wrong	heart	Citta¹	PED p.97 n296 Citta² I. Meaning: "the heart (psychologically)", emotional side, "for which [mental side] see manas"; "mind" not the PED sense; variegated sense now a separate entry citta#2
+g4.41	right		Cuta p.103 n304	now_shown 'passed away' is a PED sense on the page image and fits the Dh use
+g4.42	right		Cuti p.103 n304	now_shown 'passing away' is a PED sense on the page image and fits the Dh use
+g4.46	wrong	monument	Cetiya p.104 n305	PED p.104 n305 Cetiya 1: "a tumulus, sepulchral monument, cairn", Dh 188 cited there; "shrine" not printed
+g4.47	wrong	heart	Ceto p.104 n305	PED p.104 n305 Ceto = citta; III cetasā (a) heart: vippasannena Dh 79 cited under heart; Dh uses cetasā/cetaso
+g4.48	right		Codeti p.105 n306	now_shown 'to urge' is a PED sense on the page image and fits the Dh use
+g4.53	right		Chanda 1 p.107 n308	now_shown 'desire' is a PED sense on the page image and fits the Dh use
+g4.55	right		Cha -baggiya p.106 n307	now_shown 'of the group of six' is a PED sense on the page image and fits the Dh use
+g4.58	right		Chādeti¹	now_shown 'to conceal' is a PED sense on the page image and fits the Dh use
+g4.59	right		Chāyā p.108 n309	now_shown 'shadow' is a PED sense on the page image and fits the Dh use
+g4.61	right		Chidda fig. p.109 n310	now_shown 'flaw' is a PED sense on the page image and fits the Dh use
+g4.63	right		Chinna p.109 n310	now_shown 'cut off' is a PED sense on the page image and fits the Dh use
+g4.64	right		Chuddha p.109 n310	now_shown 'thrown away' is a PED sense on the page image and fits the Dh use
+g4.66	right		Ja p.110 n311	now_shown 'born of' is a PED sense on the page image and fits the Dh use
+g4.67	right		Jagatī p.110 n311	now_shown 'world' is a PED sense on the page image and fits the Dh use
+g4.68	right		Jaṭā	now_shown 'matted hair' is a PED sense on the page image and fits the Dh use
+g4.70	right		Jana	now_shown 'people' is a PED sense on the page image and fits the Dh use
+g4.71	right		Jantu¹ p.111 n312	now_shown 'creature' is a PED sense on the page image and fits the Dh use
+g4.72	right		Jambonada p.112 n313	now_shown 'special gold' is a PED sense on the page image and fits the Dh use
+g4.73	right		Jamma p.112 n313	now_shown 'wretched' is a PED sense on the page image and fits the Dh use
+g4.75	right		Jarā p.112 n313	now_shown 'old age' is a PED sense on the page image and fits the Dh use
+g4.76	right		Jalla¹ p.113 n314	now_shown 'dirt' is a PED sense on the page image and fits the Dh use
+g4.77	right		Jaha p.113 n314	now_shown 'leaving behind' is a PED sense on the page image and fits the Dh use
+g4.78	right		Jahati p.113 n314	now_shown 'to leave' is a PED sense on the page image and fits the Dh use
+g4.79	right		Jāgara p.113 n314	now_shown 'watchful' is a PED sense on the page image and fits the Dh use
+g4.80	right		Jāgarati p.113 n314	now_shown 'to be awake' is a PED sense on the page image and fits the Dh use
+g4.81	right		Jāta 1, 2 p.113 n314	now_shown 'born; arisen; kind' is a PED sense on the page image and fits the Dh use
+g4.85	right		Jāyati p.116 n317	now_shown 'to be born; to arise' is a PED sense on the page image and fits the Dh use
+g4.87	right		Jālin p.116 n317	now_shown 'ensnaring' is a PED sense on the page image and fits the Dh use
+g4.89	right		Jiṇṇa 1 p.116-117 n317-318	now_shown 'old' is a PED sense on the page image and fits the Dh use
+g4.91	right		Jināti = jayati p.117 n318; Jayati p.112 n313	now_shown 'to conquer; to surpass' is a PED sense on the page image and fits the Dh use
+g4.93	right		Jīrati 2 p.117 n318	now_shown 'to get old' is a PED sense on the page image and fits the Dh use
+g4.97	right		Jutimant p.118 n319	now_shown 'brilliant' is a PED sense on the page image and fits the Dh use
+g4.98	right		Jhāna¹ p.120 n321	now_shown 'meditation (jhāna)' is a PED sense on the page image and fits the Dh use
+g4.99	right		Jhāyati¹	now_shown 'to meditate; to waste away' is a PED sense on the page image and fits the Dh use
+g4.100	right		Jhāyin p.120 n321	now_shown 'meditating' is a PED sense on the page image and fits the Dh use
+g4.101	right		Ñatta p.121 n322	now_shown 'intelligence' is a PED sense on the page image and fits the Dh use
+g4.102	right		Ñātaka p.122 n323	now_shown 'relative' is a PED sense on the page image and fits the Dh use
+g4.103	right		Ñāti p.122 n323	now_shown 'relative' is a PED sense on the page image and fits the Dh use
+g4.105	right		°Ṭha p.123 n324	now_shown 'standing' is a PED sense on the page image and fits the Dh use
+g4.106	right		Ṭhapeti p.123 n324	now_shown 'to set up' is a PED sense on the page image and fits the Dh use
+g4.107	right		Ṭhāna II 1, 2 p.123 n324	now_shown 'place; condition; ground' is a PED sense on the page image and fits the Dh use
+g4.108	right		Ṭhita p.124 n325	now_shown 'standing' is a PED sense on the page image and fits the Dh use
+g4.109	right		Ṭhiti p.124 n325	now_shown 'duration' is a PED sense on the page image and fits the Dh use
+g4.114	right		Tajjita p.127 n328	now_shown 'frightened' is a PED sense on the page image and fits the Dh use
+g4.118	right		Tatta¹ p.129 n330	now_shown 'heated' is a PED sense on the page image and fits the Dh use
+g4.119	right		Tattha 1, 2 p.129 n330	now_shown 'there; in that' is a PED sense on the page image and fits the Dh use
+g4.120	right		Tatra 1, 2 p.129 n330	now_shown 'there; in this' is a PED sense on the page image and fits the Dh use
+g4.121	right		Tathā p.130 n331	now_shown 'so' is a PED sense on the page image and fits the Dh use
+g4.123	right		Tathā -rūpa p.130 n331	now_shown 'such' is a PED sense on the page image and fits the Dh use
+g4.124	right		Tanuka p.130 n331	now_shown 'little' is a PED sense on the page image and fits the Dh use
+g4.125	right		Tandita p.130 n331	now_shown 'lazy' is a PED sense on the page image and fits the Dh use
+g4.126	right		Tapati 1 p.131 n332	now_shown 'to shine' is a PED sense on the page image and fits the Dh use
+g4.127	right		Tapa & Tapo 2 p.131 n332	now_shown 'self-control' is a PED sense on the page image and fits the Dh use
+g4.128	right		Tappati¹ p.131 n332	now_shown 'to be tormented' is a PED sense on the page image and fits the Dh use
+g4.129	right		Taya p.131 n332	now_shown 'triad' is a PED sense on the page image and fits the Dh use
+g4.130	right		Tasa 2 p.132 n333	now_shown 'moving' is a PED sense on the page image and fits the Dh use
+g4.131	right		Tasati² p.132 n333	now_shown 'to tremble' is a PED sense on the page image and fits the Dh use
+g4.132	right		Tasiṇā p.132 n333	now_shown 'craving' is a PED sense on the page image and fits the Dh use
+g4.134	right		Tāṇa p.132-133 n333-334	now_shown 'protection' is a PED sense on the page image and fits the Dh use
+g4.135	right		Tāṇatā p.133 n334	now_shown 'protection' is a PED sense on the page image and fits the Dh use
+g4.136	right		Tādin p.133 n334	now_shown 'such' is a PED sense on the page image and fits the Dh use
+g4.137	right		Tādisa¹ p.133 n334	now_shown 'such' is a PED sense on the page image and fits the Dh use
+g4.138	right		Tāva p.134 n335	now_shown 'so long' is a PED sense on the page image and fits the Dh use
+g4.139	right		Tāvatā 2 p.134 n335	now_shown 'on that account' is a PED sense on the page image and fits the Dh use
+g4.141	right		Tiṭṭhati II 1, 2 p.135 n336	now_shown 'to stand; to stay' is a PED sense on the page image and fits the Dh use
+g4.142	right		Tiṇa -dosa p.136 n337	now_shown 'weed' is a PED sense on the page image and fits the Dh use
+g4.143	right		Tiṇṇa p.136 n337	now_shown 'gone through' is a PED sense on the page image and fits the Dh use
+g4.144	right		Titikkhati p.136 n337	now_shown 'to endure' is a PED sense on the page image and fits the Dh use
+g4.145	right		Titikkhā p.136 n337	now_shown 'endurance' is a PED sense on the page image and fits the Dh use
+g4.149	right		Tibba 2 p.137 n338	now_shown 'dense' is a PED sense on the page image and fits the Dh use
+g4.153	right		Tuṭṭhi p.138 n339	now_shown 'pleasure' is a PED sense on the page image and fits the Dh use
+g4.154	right		Tuṇhī p.138 n339	now_shown 'silently' is a PED sense on the page image and fits the Dh use
+g4.155	right		Tulā 2 p.139 n340	now_shown 'scales' is a PED sense on the page image and fits the Dh use
+g4.156	right		Tejana p.140 n341	now_shown 'arrow' is a PED sense on the page image and fits the Dh use
+g4.157	right		Teja & Tejo p.140 n341	now_shown 'radiance' is a PED sense on the page image and fits the Dh use
+h4.1	right		Gocara 2 p.84 n283	now_shown 'gocara~N: range' is a PED sense on the page image and fits the Dh use
+h4.2	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to live' is a PED sense on the page image and fits the Dh use
+h4.3	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to live' is a PED sense on the page image and fits the Dh use
+h4.4	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to live' is a PED sense on the page image and fits the Dh use
+h4.5	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to live' is a PED sense on the page image and fits the Dh use
+h4.6	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to live' is a PED sense on the page image and fits the Dh use
+h4.8	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to live' is a PED sense on the page image and fits the Dh use
+h4.9	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to live' is a PED sense on the page image and fits the Dh use
+h4.10	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to live' is a PED sense on the page image and fits the Dh use
+h4.11	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to go about' is a PED sense on the page image and fits the Dh use
+h4.13	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to go about' is a PED sense on the page image and fits the Dh use
+h4.15	right		Carati 1,2 p.93 n292	now_shown 'carati~V: to go about' is a PED sense on the page image and fits the Dh use
+h4.16	right		Cariyā p.94 n293	now_shown 'cariyā~N: conduct' is a PED sense on the page image and fits the Dh use
+h4.17	right		Citta¹	now_shown 'citta#2~N: (general) variegated' is a PED sense on the page image and fits the Dh use
+h4.18	right		Citta¹	now_shown 'citta#2~N: (general) variegated' is a PED sense on the page image and fits the Dh use
+h4.19	right		Ta° p.125 n326	now_shown 'ta~PRON: he' is a PED sense on the page image and fits the Dh use
+h4.20	right		Jāta 2 p.113 n314	now_shown 'jāta~N: arisen' is a PED sense on the page image and fits the Dh use
+h4.21	right		Jāyati p.116 n317	now_shown 'jāyati~V: to arise' is a PED sense on the page image and fits the Dh use
+h4.23	right		Jāyati p.116 n317	now_shown 'jāyati~V: to arise' is a PED sense on the page image and fits the Dh use
+h4.24	right		Jāyati p.116 n317	now_shown 'jāyati~V: to arise' is a PED sense on the page image and fits the Dh use
+h4.25	right		Jāyati p.116 n317	now_shown 'jāyati~V: to arise' is a PED sense on the page image and fits the Dh use
+h4.27	right		Jita	now_shown 'jita~N: victory' is a PED sense on the page image and fits the Dh use
+h4.28	right		Jita	now_shown 'jita~N: victory' is a PED sense on the page image and fits the Dh use
+h4.29	right		Jita	now_shown 'jita~N: victory' is a PED sense on the page image and fits the Dh use
+h4.30	right		Jita	now_shown 'jita~N: victory' is a PED sense on the page image and fits the Dh use
+h4.31	right		Jayati p.112 n313	now_shown 'jināti~V: to conquer' is a PED sense on the page image and fits the Dh use
+h4.32	right		Jayati p.112 n313	now_shown 'jināti~V: to conquer' is a PED sense on the page image and fits the Dh use
+h4.33	right		Jayati p.112 n313	now_shown 'jināti~V: to conquer' is a PED sense on the page image and fits the Dh use
+h4.34	right		Jhāyati² fig. p.120 n321	now_shown 'jhāyati~V: to waste away' is a PED sense on the page image and fits the Dh use
+h4.35	right		Ṭhāna II 2(a) p.123 n324	now_shown 'ṭhāna~N: condition' is a PED sense on the page image and fits the Dh use
+h4.36	right		Ṭhāna II 2(a) p.123 n324	now_shown 'ṭhāna~N: condition' is a PED sense on the page image and fits the Dh use
+h4.37	right		Ṭhāna II 1(d) p.123 n324	now_shown 'ṭhāna~N: place' is a PED sense on the page image and fits the Dh use
+h4.40	right		Tato 3 p.129 n330	now_shown 'tato~P: further' is a PED sense on the page image and fits the Dh use
+h4.41	right		Tato 3 p.129 n330	now_shown 'tato~P: further' is a PED sense on the page image and fits the Dh use
+h4.42	right		Tato 3 p.129 n330	now_shown 'tato~P: further' is a PED sense on the page image and fits the Dh use
+h4.43	right		Tato 3 p.129 n330	now_shown 'tato~P: further' is a PED sense on the page image and fits the Dh use
+h4.44	right		Tato 1 p.129 n330	now_shown 'tato~P: from that' is a PED sense on the page image and fits the Dh use
+h4.45	right		Tato 1 p.129 n330	now_shown 'tato~P: from that' is a PED sense on the page image and fits the Dh use
+h4.46	right		Tatra 2 p.129 n330	now_shown 'tatra~P: in this' is a PED sense on the page image and fits the Dh use
+h4.47	right		Tiṭṭhati II 1 p.135 n336	now_shown 'tiṭṭhati~V: to stand' is a PED sense on the page image and fits the Dh use
+#DONE right=131 wrong=4

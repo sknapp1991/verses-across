@@ -1,0 +1,26 @@
+n	ruling	fixed_new	seen	reason
+g1.1	yes		n288	Ca 2(a) copulative "and", 2(b) disjunctive "but"; Dh uses both (Dhīro ca at 15:207 is adversative); both PED senses
+g1.2	fix	to expose	n192	Opunāti "to winnow, sift; fig. lay bare, expose Dh 252": the word has one place in Dh and the PED cites it under the figurative sense only; a second sense is kept only when Dh uses two senses, so one sense, the cited one
+g1.3	yes		n710	no saṁvegin headword or form on p.117 (Saṁvega, Saṁvejana, Saṁvejaniya, Saṁvejita, Saṁveji only); retiring the entry after the retag is right
+g1.4	yes		n710	Saṁvega "agitation, fear, anxiety; thrill, religious emotion"; "religious emotion" is a printed sense and fits Dh 144 (PED does not cite Dh 144)
+g1.5	yes		n296	Citta² (nt.) "the heart (psychologically)... thought", "state of mind", "mind in its manifestations"; mind is a printed rendering. Note: citta~N here = PED Citta² while citta#2 = PED Citta¹, the reverse of the PED's own numbering
+g1.6	yes		n295	Citta¹ & Citra (adj.) "variegated, manifold, beautiful... Dh 171 (rājaratha)"; -kata "adorned, dressed up M II.64 = Dh 147"; variegated is the head sense. Same numbering note: citta#2 holds PED Citta¹
+g1.7	yes		n368	Dosa² "anger, ill-will, evil intention, wickedness, corruption, malice, hatred... With rāga & moha: Dh 20"; hatred is printed (anger is the first word, but hatred is a PED sense). dosa~N holds PED Dosa², dosa#2 holds PED Dosa¹ (reverse of PED numbering)
+g1.8	yes		n367	Dosa¹ "corruption, blemish, fault, bad condition, defect... tiṇa° spoilt by weeds Dh 356"; Dosa² "-dosa (: dosa¹) spoilt by anger Dh 357" on n368; fault is printed
+g1.9	no		n397	Nippāpa (adj.) [nis+pāpa] "free from sin Sn 257 = Dh 205": the PED's only sense, citing this very verse; "free from evil" is not printed under Nippāpa (built from Pāpa 3 on n492), so the old value was right
+g1.10	no		n345	Thera "(a) (adj.) senior... See also... Dh 260, 261" (n345-n346); "elder" is not printed as a sense of Thera (only theri "an old woman"); the old "senior" is the PED sense under which Dh 260-261 are cited
+g1.11	no		n485	Pasanna¹ 3 "pleased in one's conscience, reconciled, believing, trusting in (loc.)... Dh 368 (Buddha-sāsane)... pasannena manasā S I.206; Dh 2": "believing" is printed in the same sense 3 that cites Dh 2 and 368, so the old value was a correct PED sense; bare "pleased" reads as sense 2 ("happy, gladdened, reconciled, pleased"), not sense 3; change not needed
+h1.1	yes		n192	PED cites Dh 252 under "fig. lay bare, expose"
+h1.2	yes		n281	Gutta "II. as n. agent... one who guards or observes, a guardian, in Dhammassa gutta Dh 257"
+h1.3	yes		n710	saṁvegino = -in adjective of Saṁvega (no saṁvegin in PED); "having" + the PED sense "religious emotion" renders the -in suffix only, adds no sense
+r1.1	yes		n710	no saṁvegin in the PED; Saṁvega is the headword the form derives from
+r1.2	yes		n295	Citta¹ -kata "adorned, dressed up M II.64 = Dh 147"; cittakataṁ first member is Citta¹, not Citta² (mind)
+r1.3	yes		n295	Citta¹ "variegated... Dh 171 (rājaratha)" cited directly
+r1.4	yes		n367	Dosa¹ "tiṇa° spoilt by weeds Dh 356"; 24:356:1 is Tiṇadosāni, second member
+r1.5	yes		n367	24:357:0 Tiṇadosāni, same compound as Dh 356 cited under Dosa¹
+r1.6	yes		n367	24:358:0 Tiṇadosāni, same compound as Dh 356 cited under Dosa¹
+r1.7	yes		n367	24:359:0 Tiṇadosāni, same compound as Dh 356 cited under Dosa¹
+r1.8	yes		n368	rāgadosā "spoilt by lust": same construction the PED reads at Dh 357 "-dosa (: dosa¹) spoilt by anger"; second member Dosa¹ (Dh 356 itself not cited for rāgadosā; ruled by the parallel)
+r1.9	yes		n368	Dosa² "-dosa (: dosa¹) spoilt by anger Dh 357": the PED reads the second member of dosadosā as dosa¹
+r1.10	yes		n368	mohadosā: same construction as Dh 357, second member Dosa¹ by the parallel (Dh 358 not cited)
+r1.11	yes		n368	icchādosā: same construction as Dh 357, second member Dosa¹ by the parallel (Dh 359 not cited)

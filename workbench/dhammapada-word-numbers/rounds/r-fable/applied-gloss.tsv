@@ -1,0 +1,9 @@
+lemma	pos	gloss	reason
+ca	P	and; but	Dh uses both: copulative at most places, adversative at 15:207 (Dhīro ca sukhasaṁvāso); both are PED senses
+opunāti	V	to expose	PED gives both senses and cites Dh 252 under the figurative one; the verse is a simile (opunāti yathā bhusaṁ) carrying both, so both kept
+saṁvegin	N	(retired: place retagged to saṁvega)	its one place 10:144:5 is retagged to saṁvega~N (see retag-1.tsv); the entry has no places left
+saṁvega	N	religious emotion	new lemma for 10:144:5 saṁvegino (the -in adjective of saṁvega, not a PED headword); the religious sense is the one Dh 144 uses (spurring like a good horse)
+citta	N	mind	split: citta~N keeps Citta² only; the "variegated" places go to citta#2
+citta#2	N	variegated	new lemma for the second PED headword (Dh 147 cittakataṁ, Dh 171 cittaṁ rājarathūpamaṁ)
+dosa	N	hatred	split: dosa~N keeps Dosa² only; the "fault" places go to dosa#2
+dosa#2	N	fault	new lemma for the second PED headword (Dh 356-359 tiṇadosāni, rāgadosā, dosadosā 2nd member, mohadosā, icchādosā)

@@ -1,0 +1,55 @@
+n	kind	at	k	lemma	pos	now	to	seen	why
+s1	retag	17:226:6	0	attha	N	attha~N	attha#2~N	PED A, p. 24, leaf n45	Attha² "setting ... as disappearance"; "atthaṅgacchati to disappear" Dh 226, 384 cited; 293 same phrase
+s2	retag	21:293:13	0	attha	N	attha~N	attha#2~N	PED A, p. 24, leaf n45	Attha² "setting ... as disappearance"; "atthaṅgacchati to disappear" Dh 226, 384 cited; 293 same phrase
+s3	retag	26:384:10	0	attha	N	attha~N	attha#2~N	PED A, p. 24, leaf n45	Attha² "setting ... as disappearance"; "atthaṅgacchati to disappear" Dh 226, 384 cited; 293 same phrase
+s4	gloss			attha#2	N	(new)	disappearance	PED A, p. 24, leaf n45	Attha² "home ... setting of the sun, as disappearance, going out of existence" [adjusted before the check: one sense, so the three places need no here meaning]
+s5	retag	26:406:3	0	attan	N	attan~N	atta#2~N	PED A, p. 22, leaf n43	Atta¹ pp. of ādadāti "that which has been taken up, assumed"; "Atta-daṇḍa ... taken a stick in hand" Dh 406
+s6	gloss			atta#2	N	(new)	taken up	PED A, p. 22, leaf n43	Atta¹ "that which has been taken up, assumed" [adjusted before the check: one sense]
+s7	gloss			karoti	V	to do	to do; to make	PED K, p. 25-26, leaves n224-n225	Meanings of karoti 2 "to act, perform, make, do"; 7 "to turn into"; 8 "to use as": many places make/turn X into Y
+s8	here	1:1:9	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s9	here	1:2:10	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s10	here	2:25:6	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	dīpaṁ kayirātha: make an island (PED 2 "make")
+s11	here	3:33:6	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	ujuṁ karoti: makes straight (PED 7 "to turn into", two acc.)
+s12	here	3:42:5	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s13	here	3:42:15	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	pāpiyo naṁ kare: makes him worse (PED 7 "to turn into", two acc.)
+s14	here	3:43:5	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s15	here	3:43:15	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	seyyaso naṁ kare: makes him better (PED 7 "to turn into", two acc.)
+s16	here	4:48:9	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	kurute vasaṁ: PED "vase k° to bring into one's power"
+s17	here	4:51:11	1	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s18	here	4:52:10	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s19	here	4:53:3	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	kayirā mālāguṇe: makes garlands (PED 2 "make")
+s20	here	5:61:7	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	ekacariyaṁ daḷhaṁ kayirā: make firm (PED 7, two acc.)
+s21	here	5:66:6	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s22	here	5:67:7	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s23	here	5:68:6	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s24	here	8:105:10	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	jitaṁ apajitaṁ kayirā: turn victory into defeat (PED 7 "to turn into", two acc.)
+s25	here	9:116:6	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s26	here	9:117:3	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s27	here	9:117:6	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s28	here	9:117:11	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	chandaṁ kayirātha: periphrastic, form a liking (PED: used periphrastically)
+s29	here	9:118:3	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s30	here	9:118:4	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s31	here	9:118:9	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	chandaṁ kayirātha: periphrastic, form a liking (PED: used periphrastically)
+s32	here	9:124:12	1	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s33	here	10:129:8	0	karoti	V	(none)	to use as	PED K, p. 25-26, leaves n224-n225	attānaṁ upamaṁ katvā: PED 8 "to use as (with two acc.)" [adjusted before the check: the proposer noted the PED cites Dh 129 under sense 8 to use as (with two acc.), the same phrase as 10:130]
+s34	here	10:136:4	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s35	here	11:154:5	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	gehaṁ kāhasi: build a house (PED 1 "to build, erect"; form kāhasi cited Dh 154)
+s36	here	12:159:3	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	attānaṁ tathā kayirā: make oneself so (PED 7, two acc.)
+s37	here	12:162:5	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	karoti tathattānaṁ: PED 10 "to place (with acc. of the person) Dh 162"
+s38	here	16:211:3	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	piyaṁ kayirātha: make (something) dear (PED 7, two acc.)
+s39	here	16:217:6	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s40	here	16:217:9	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	taṁ kurute piyaṁ: makes him dear (PED 7, two acc.)
+s41	here	18:236:1	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	karohi dīpaṁ: make an island (PED 2 "make")
+s42	here	18:238:1	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	karohi dīpaṁ: make an island (PED 2 "make")
+s43	here	20:275:4	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	dukkhassantaṁ karissatha: make an end (PED 2 "make")
+s44	here	20:281:7	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s45	here	22:306:5	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s46	here	22:306:7	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s47	here	22:313:0	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s48	here	22:313:2	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s49	here	22:314:11	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s50	here	23:330:11	0	karoti	V	(none)	to do	PED K, p. 25-26, leaves n224-n225	deed/action as object or absolute (PED 2 "to act, perform, ... do")
+s51	here	24:349:11	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	daḷhaṁ karoti bandhanaṁ: makes the bond strong (PED 7, two acc.)
+s52	here	24:350:11	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	byanti kāhiti: make an end of (PED: compounded with adv. in -ī, "to make")
+s53	here	25:376:11	0	karoti	V	(none)	to make	PED K, p. 25-26, leaves n224-n225	dukkhassantaṁ karissati: make an end (PED 2 "make")
+s54	here	26:386:4	1	attha	N	welfare	gain	PED A, p. 23, leaf n44	Attha¹ 1: "uttam° the highest gain, the very best thing Dh 386 (= arahatta DhA IV.142)"

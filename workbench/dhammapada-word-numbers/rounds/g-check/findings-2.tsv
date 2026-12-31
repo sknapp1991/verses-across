@@ -1,0 +1,14 @@
+at	problem	suggestion
+5:63:11	paṇḍitamānī = paṇḍita + mānin "thinking himself (to be)"; the member mānin is missing	paṇḍita~N|mānin~N (thinking oneself to be)
+5:75:5	nibbānagāminī: first member is nibbāna, not abhijānāti "to know fully"	nibbāna~N|gāmin~N
+5:75:6	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P|eta~PRON
+6:76:5	niggaṇhāti meaning shown as "better"; niggayha = having rebuked/restrained	to rebuke, restrain
+6:81:7	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+6:82:6	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+8:110:7	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:111:7	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:112:7	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:113:7	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:114:8	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:115:7	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:110:8	jīvita meaning shown as "year"; jīvita = life	life

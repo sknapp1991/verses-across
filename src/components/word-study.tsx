@@ -660,6 +660,21 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
           </a>
           , shown unchanged.
         </p>
+      ) : e?.src === "VA" && n.startsWith("VA-PLI") ? (
+        // (the Dhammapada's Pali: workbench/dhammapada-word-numbers; the Digital Pāḷi Dictionary is CC BY-NC-SA, so it is
+        // only linked here, never used to make or check the data)
+        <p className="mt-0.5 text-xs text-faint">
+          Dictionary form and meaning written by AI (Claude) for Verses Across from the Pali, checked by AI against the Pali
+          Text Society’s Pali-English Dictionary (1921-25) on samples, not yet by a fluent reader (
+          <a href={betaRecordUrl(pick.version)} target="_blank" rel="noopener" className="underline hover:text-ink">
+            how they were made
+          </a>
+          ). For a full dictionary entry, see the{" "}
+          <a href="https://digitalpalidictionary.github.io/" target="_blank" rel="noopener" className="underline hover:text-ink">
+            Digital Pāḷi Dictionary
+          </a>
+          . The Pali text: SuttaCentral (Mahāsaṅgīti edition), shown unchanged.
+        </p>
       ) : e?.src === "UNIHAN" ? (
         <p className="mt-0.5 text-xs text-faint">
           {e.gloss ? "The character’s dictionary meanings (mostly modern Chinese), not a reading of this line. " : "Unihan gives no English meaning for this character. "}
@@ -774,6 +789,8 @@ const numTitle = (n: string) =>
     ? "The character’s page and position in the standard Zhonghua edition of the Kangxi Dictionary, as Unicode’s Unihan gives it (kKangXi)"
     : n.startsWith("VA-ARA")
     ? "Our own number for this Arabic dictionary word (lemma), written by AI and checked by AI; not checked by a fluent reader"
+    : n.startsWith("VA-PLI")
+    ? "Our own number for this Pali dictionary word (lemma), written by AI and checked by AI; not checked by a fluent reader"
     : n.startsWith("VA-SAN")
     ? "Our own number for this Sanskrit word. Ids and links: free to reuse with credit; lemmas and meanings from the Digital Corpus of Sanskrit, CC BY 4.0"
     : extendedNum(n)

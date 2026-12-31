@@ -1,0 +1,32 @@
+n	at	lemma	result	ped_headword	part_page_leaf	seen	ped_sense	why
+1	23:329:14	mātaṅga	ok	Mātaṅga	VI p151 n572	scan	an elephant Dh 329	PED cites Dh 329 for elephant
+2	4:53:4	mālā	ok	Mālā	VI p154 n575	scan	garland, wreath; -guṇa Dh 53	mālā-guṇa Dh 53 cited
+3	22:319:3	vajja	ok	Vajja1	VII p51 n642	scan	that which should be avoided, a fault, sin	a-vajja = not fault
+4	6:86:4	dhamma	ok	Dhamma1	IV p171 n372	scan	doctrine; condition, phenomenon; guṇa, quality	well-taught Dhamma = teaching; short meaning senses all in PED
+5	21:303:3	sampanna	ok	Sampanna	VIII p150 n743	scan	2. endowed with, possessed of	sīlena sampanno
+6	9:123:0	vāṇija	ok	Vāṇija	VII p65 n656	scan	a merchant, trader	
+7	15:198:3	ātura	ok	Ātura	II p98 n121	scan	ill, sick, diseased; anātura Dh 198	
+8	23:320:5	sara	ok	Sara1	VIII p156 n749	scan	2. an arrow	cāpato patitaṁ saraṁ
+9	5:67:5	sādhu	ok	Sādhu	VIII p162 n755	scan	nt. adv. well, thoroughly Dh 67; 1. good	PED cites this very verse for 'well'
+10	19:259:1	na	ok	Na2	IV p180 n381	scan	negative particle 'not'	
+11	6:81:4	vāta	ok	Vāta	VII p65 n656	scan	1. wind	
+12	26:387:9	jhāyin	ok	Jhāyin	IV p120 n321	scan	meditative, engaged in jhāna; Dh 387 cited	
+13	13:175:0	bhikkhu	ok	Bhikkhu	VI p128 n549	scan	a Buddhist monk, a bhikkhu	(tiṁsa also seen: Tiṁsaṁ IV p135 n336)
+14	17:229:0	ce	ok	Ce	IV p103 n304	scan	conditional particle 'if'; with pronouns (yañce)	yañce = yaṁ + ce, 'if' fits
+15	13:168:1	uṭṭhahati	ok	Uṭṭhahati	II p129 n152	scan	to rise, stand up; exert oneself; imper. uttiṭṭhe Dh 168	PED lists this very form under the verb
+16	9:121:9	bāla	ok	Bāla1	VI p108 n529	scan	ignorant, foolish	
+17	26:409:11	ādiyati	ok	Ādiyati	II p99 n122	scan	to take up, take to oneself, seize on	adinnaṁ nādiyati = does not take
+18	8:107:4	sata	ok	Sata1	VIII p131 n724	scan	a hundred	
+19	26:395:8	ahaṁ	ok	Ahaṁ	I p91 n112	scan	pron. of 1st person 'I'; acc. maṁ, me	nom. sg. here = I
+20	23:325:4	ghasa	ok	Ghasa	III p87 n286	scan	eating, an eater; in mahagghasa Dh 325	PED cites this very verse
+21	25:375:0	tatra	ok	Tatra	IV p129 n330	scan	1. there: Dh 375; 2. in this	PED cites this very verse for 'there'
+22	18:249:13	na	ok	Na2	IV p180 n381	scan	negative particle 'not'	
+23	18:251:8	moha	ok	Moha	VI p167 n588	scan	stupidity, delusion, bewilderment	
+24	7:94:1	indriya	ok	Indriya	II p122 n145	scan	faculty; sensorial set; restraint of the senses	
+25	8:102:9	seyya	ok	Seyya	VIII p182 n775	scan	better, excellent	PED puts parallel Dh 100 under neut. noun 'good, well-being'; 'better' still a PED sense and fits
+26	18:249:1	dadāti	ok	Dadāti	IV p148 n349	scan	to give; dadanti Dh 249	
+27	22:307:8	niraya	ok	Niraya	IV p205 n406	scan	purgatory, hell	
+28	9:127:10	vijjati	ok	Vindati (Pass. vijjati)	VII p83 n674	scan	Pass. vijjati to be found, to exist	Vijjati headword at VII p75 n666 says see vindati
+29	9:127:0	ti	ok	Ti°	IV p135 n336	scan	base of numeral three in compounds	drawn component fine; but next component jana looks wrong: Tayojana = ti + yojana (Ti°-yojana 'a distance of 3 leagues' on same page); not the drawn component, so not scored
+30	16:211:1	piya	ok	Piya1	V p82 n499	scan	1. dear, beloved; 2. pleasant, agreeable Dh 211	PED cites this very verse under 'pleasant'
+#DONE ok=30 wrong=0 not_found=0

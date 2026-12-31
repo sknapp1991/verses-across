@@ -1,0 +1,1527 @@
+# Meanings packet: lemma~pos<TAB>count, then up to two places (place word | verse)
+
+āgacchati~V	5
+    6:87:8 anokamāgamma | Pañcasataāgantukabhikkhuvatthu Kaṇhaṁ dhammaṁ vippahāya, Sukkaṁ bhāvetha paṇḍito; Okā anokamāgamma, Viveke yattha dūramaṁ.
+    9:121:5 āgamissati | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+dūrama~N	1
+    6:87:11 dūramaṁ | Pañcasataāgantukabhikkhuvatthu Kaṇhaṁ dhammaṁ vippahāya, Sukkaṁ bhāvetha paṇḍito; Okā anokamāgamma, Viveke yattha dūramaṁ.
+tatra~P	2
+    6:88:0 Tatrābhiratimiccheyya | Tatrābhiratimiccheyya, hitvā kāme akiñcano; Pariyodapeyya attānaṁ, cittaklesehi paṇḍito.
+    25:375:0 Tatrāyamādi | Tatrāyamādi bhavati, idha paññassa bhikkhuno; Indriyagutti santuṭṭhi, pātimokkhe ca saṁvaro.
+abhirati~N	1
+    6:88:0 Tatrābhiratimiccheyya | Tatrābhiratimiccheyya, hitvā kāme akiñcano; Pariyodapeyya attānaṁ, cittaklesehi paṇḍito.
+kiñcana~N	7
+    6:88:3 akiñcano | Tatrābhiratimiccheyya, hitvā kāme akiñcano; Pariyodapeyya attānaṁ, cittaklesehi paṇḍito.
+    15:200:7 kiñcanaṁ | Māravatthu Susukhaṁ vata jīvāma, yesaṁ no natthi kiñcanaṁ; Pītibhakkhā bhavissāma, devā ābhassarā yathā.
+pariyodapeti~V	1
+    6:88:4 Pariyodapeyya | Tatrābhiratimiccheyya, hitvā kāme akiñcano; Pariyodapeyya attānaṁ, cittaklesehi paṇḍito.
+kilesa~N	1
+    6:88:6 cittaklesehi | Tatrābhiratimiccheyya, hitvā kāme akiñcano; Pariyodapeyya attānaṁ, cittaklesehi paṇḍito.
+sambodhi~N	1
+    6:89:1 sambodhiyaṅgesu | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+aṅga~N	1
+    6:89:1 sambodhiyaṅgesu | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+ādāna~N	6
+    6:89:5 Ādānapaṭinissagge | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+    24:352:1 anādāno | Vītataṇho anādāno, Niruttipadakovido; Akkharānaṁ sannipātaṁ, Jaññā pubbāparāni ca; Sa ve “antimasārīro, Mahāpañño mahāpuriso”ti vuccati.
+paṭinissagga~N	1
+    6:89:5 Ādānapaṭinissagge | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+khīṇa~N	4
+    6:89:9 Khīṇāsavā | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+    11:155:8 khīṇamaccheva | Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+āsava~N	13
+    6:89:9 Khīṇāsavā | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+    7:93:1 Yassāsavā | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+jutimant~N	1
+    6:89:10 jutimanto | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+parinibbuta~N	1
+    6:89:13 parinibbutā | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+chaṭṭha~N	1
+    6:89:15 chaṭṭho | Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+addhan~N	2
+    7:90:0 Gataddhino | Gataddhino visokassa, vippamuttassa sabbadhi; Sabbaganthappahīnassa, pariḷāho na vijjati.
+    15:207:2 dīghamaddhāna | Bālasaṅgatacārī hi, dīghamaddhāna socati; Dukkho bālehi saṁvāso, amitteneva sabbadā; Dhīro ca sukhasaṁvāso, ñātīnaṁva samāgamo.
+visoka~N	1
+    7:90:1 visokassa | Gataddhino visokassa, vippamuttassa sabbadhi; Sabbaganthappahīnassa, pariḷāho na vijjati.
+vippamutta~N	6
+    7:90:2 vippamuttassa | Gataddhino visokassa, vippamuttassa sabbadhi; Sabbaganthappahīnassa, pariḷāho na vijjati.
+    16:212:8 vippamuttassa | Aññatarakuṭumbikavatthu Piyato jāyatī soko, piyato jāyatī bhayaṁ; Piyato vippamuttassa, natthi soko kuto bhayaṁ.
+sabbadhi~P	2
+    7:90:3 sabbadhi | Gataddhino visokassa, vippamuttassa sabbadhi; Sabbaganthappahīnassa, pariḷāho na vijjati.
+    24:340:1 sabbadhi | Savanti sabbadhi sotā, latā uppajja tiṭṭhati; Tañca disvā lataṁ jātaṁ, mūlaṁ paññāya chindatha.
+gantha~N	2
+    7:90:4 Sabbaganthappahīnassa | Gataddhino visokassa, vippamuttassa sabbadhi; Sabbaganthappahīnassa, pariḷāho na vijjati.
+    16:211:7 Ganthā | Tasmā piyaṁ na kayirātha, piyāpāyo hi pāpako; Ganthā tesaṁ na vijjanti, yesaṁ natthi piyāppiyaṁ.
+pariḷāha~N	1
+    7:90:5 pariḷāho | Gataddhino visokassa, vippamuttassa sabbadhi; Sabbaganthappahīnassa, pariḷāho na vijjati.
+vijjati~V	13
+    7:90:7 vijjati | Gataddhino visokassa, vippamuttassa sabbadhi; Sabbaganthappahīnassa, pariḷāho na vijjati.
+    9:127:10 vijjatī | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+uyyuñjati~V	1
+    7:91:1 Uyyuñjanti | Mahākassapattheravatthu Uyyuñjanti satīmanto, na nikete ramanti te; Haṁsāva pallalaṁ hitvā, okamokaṁ jahanti te.
+niketa~N	1
+    7:91:4 nikete | Mahākassapattheravatthu Uyyuñjanti satīmanto, na nikete ramanti te; Haṁsāva pallalaṁ hitvā, okamokaṁ jahanti te.
+haṁsa~N	3
+    7:91:7 Haṁsāva | Mahākassapattheravatthu Uyyuñjanti satīmanto, na nikete ramanti te; Haṁsāva pallalaṁ hitvā, okamokaṁ jahanti te.
+    13:175:1 Haṁsādiccapathe | Tiṁsabhikkhuvatthu Haṁsādiccapathe yanti, ākāse yanti iddhiyā; Nīyanti dhīrā lokamhā, jetvā māraṁ savāhiniṁ.
+pallala~N	2
+    7:91:8 pallalaṁ | Mahākassapattheravatthu Uyyuñjanti satīmanto, na nikete ramanti te; Haṁsāva pallalaṁ hitvā, okamokaṁ jahanti te.
+    11:155:9 pallale | Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+Belaṭṭhasīsa~NAME	1
+    7:92:0 Belaṭṭhasīsattheravatthu | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+sannicaya~N	1
+    7:92:2 sannicayo | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+pariññāta~N	1
+    7:92:5 pariññātabhojanā | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+suññata~N	2
+    7:92:6 Suññato | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+    7:93:6 Suññato | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+nimitta~N	2
+    7:92:7 animitto | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+    7:93:7 animitto | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+vimokkha~N	2
+    7:92:9 vimokkho | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+    7:93:9 vimokkho | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+ākāsa~N	5
+    7:92:12 Ākāseva | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+    7:93:12 Ākāseva | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+sakunta~N	2
+    7:92:13 sakuntānaṁ | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+    7:93:13 sakuntānaṁ | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+gati~N	4
+    7:92:14 gati | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+    22:310:2 gatī | Apuññalābho ca gatī ca pāpikā, Bhītassa bhītāya ratī ca thokikā; Rājā ca daṇḍaṁ garukaṁ paṇeti, Tasmā naro paradāraṁ na seve.
+durannaya~N	2
+    7:92:16 durannayā | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+    7:93:16 durannayaṁ | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+Anuruddha~NAME	1
+    7:93:0 Anuruddhattheravatthu | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+parikkhīṇa~N	5
+    7:93:2 parikkhīṇā | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+    26:413:5 Nandībhavaparikkhīṇaṁ | Candābhattheravatthu Candaṁva vimalaṁ suddhaṁ, vippasannamanāvilaṁ; Nandībhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+āhāra~N	1
+    7:93:3 āhāre | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+nissita~N	2
+    7:93:5 anissito | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+    24:339:8 rāganissitā | Yassa chattiṁsati sotā, manāpasavanā bhusā; Mahāvahanti duddiṭṭhiṁ, saṅkappā rāganissitā.
+Mahākaccāyana~NAME	1
+    7:94:0 Mahākaccāyanattheravatthu | Mahākaccāyanattheravatthu Yassindriyāni samathaṅgatāni, Assā yathā sārathinā sudantā; Pahīnamānassa anāsavassa, Devāpi tassa pihayanti tādino.
+samatha~N	1
+    7:94:2 samathaṅgatāni | Mahākaccāyanattheravatthu Yassindriyāni samathaṅgatāni, Assā yathā sārathinā sudantā; Pahīnamānassa anāsavassa, Devāpi tassa pihayanti tādino.
+sārathi~N	2
+    7:94:5 sārathinā | Mahākaccāyanattheravatthu Yassindriyāni samathaṅgatāni, Assā yathā sārathinā sudantā; Pahīnamānassa anāsavassa, Devāpi tassa pihayanti tādino.
+    17:222:9 sārathiṁ | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+sudanta~N	4
+    7:94:6 sudantā | Mahākaccāyanattheravatthu Yassindriyāni samathaṅgatāni, Assā yathā sārathinā sudantā; Pahīnamānassa anāsavassa, Devāpi tassa pihayanti tādino.
+    12:159:5 Sudanto | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.
+piheti~V	5
+    7:94:11 pihayanti | Mahākaccāyanattheravatthu Yassindriyāni samathaṅgatāni, Assā yathā sārathinā sudantā; Pahīnamānassa anāsavassa, Devāpi tassa pihayanti tādino.
+    14:181:8 pihayanti | Devorohaṇavatthu Ye jhānapasutā dhīrā, nekkhammūpasame ratā; Devāpi tesaṁ pihayanti, sambuddhānaṁ satīmataṁ.
+tādin~N	4
+    7:94:12 tādino | Mahākaccāyanattheravatthu Yassindriyāni samathaṅgatāni, Assā yathā sārathinā sudantā; Pahīnamānassa anāsavassa, Devāpi tassa pihayanti tādino.
+    7:95:5 tādi | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.
+sama~N	12
+    7:95:1 Pathavisamo | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.
+    10:142:3 samaṁ | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+virujjhati~V	1
+    7:95:3 virujjhati | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.
+indakhīla~N	1
+    7:95:4 Indakhilupamo | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.
+subbata~N	2
+    7:95:6 subbato | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.
+    10:145:12 subbatā | Sukhasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti subbatā. Daṇḍavaggo dasamo.
+kaddama~N	1
+    7:95:8 apetakaddamo | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.
+bhavati~V	11
+    7:95:11 bhavanti | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.
+    10:144:6 bhavātha | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+Kosambī~NAME	1
+    7:96:0 Kosambivāsitissattherasāmaṇeravatthu | Kosambivāsitissattherasāmaṇeravatthu Santaṁ tassa manaṁ hoti, santā vācā ca kamma ca; Sammadaññāvimuttassa, upasantassa tādino.
+upasanta~N	3
+    7:96:11 upasantassa | Kosambivāsitissattherasāmaṇeravatthu Santaṁ tassa manaṁ hoti, santā vācā ca kamma ca; Sammadaññāvimuttassa, upasantassa tādino.
+    15:201:7 Upasanto | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+kataññu~N	1
+    7:97:2 akataññū | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.
+sandhi~N	1
+    7:97:4 sandhicchedo | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.
+cheda~N	1
+    7:97:4 sandhicchedo | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.
+hata~N	1
+    7:97:8 Hatāvakāso | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.
+avakāsa~N	1
+    7:97:8 Hatāvakāso | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.
+āsā~N	2
+    7:97:9 vantāso | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.
+    26:410:1 Āsā | Sāriputtattheravatthu Āsā yassa na vijjanti, asmiṁ loke paramhi ca; Nirāsāsaṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+porisa~N	1
+    7:97:12 uttamaporiso | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.
+khadiravaniya~N	1
+    7:98:0 Khadiravaniyarevatattheravatthu | Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+Revata~NAME	2
+    7:98:0 Khadiravaniyarevatattheravatthu | Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+    26:412:0 Revatattheravatthu | Revatattheravatthu Yodha puññañca pāpañca, ubho saṅgamupaccagā; Asokaṁ virajaṁ suddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+yadi~P	3
+    7:98:3 yadi | Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+    7:98:7 yadi | Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+arañña~N	4
+    7:98:4 vāraññe | Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+    7:99:2 araññāni | Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo.
+ninna~N	1
+    7:98:5 Ninne | Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+arahant~N	7
+    7:98:11 arahanto | Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+    7:99:12 Arahantavaggo | Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo.
+rāmaṇeyyaka~N	1
+    7:98:14 bhūmirāmaṇeyyakaṁ | Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+itthī~N	4
+    7:99:0 Aññataraitthivatthu | Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo.
+    10:135:0 Uposathikaitthīnaṁvatthu | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+ramaṇīya~N	1
+    7:99:1 Ramaṇīyāni | Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo.
+vīta~N	7
+    7:99:7 Vītarāgā | Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo.
+    24:351:3 vītataṇho | Māravatthu Niṭṭhaṅgato asantāsī, vītataṇho anaṅgaṇo; Acchindi bhavasallāni, antimoyaṁ samussayo.
+gavesin~N	3
+    7:99:11 kāmagavesino | Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo.
+    18:245:4 sucigavesinā | Hirīmatā ca dujjīvaṁ, niccaṁ sucigavesinā; Alīnenāppagabbhena, suddhājīvena passatā.
+sattama~N	1
+    7:99:13 sattamo | Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo.
+sahassa~N	9
+    8:100:0 Sahassamapi | Sahassamapi ce vācā, anatthapadasaṁhitā; Ekaṁ atthapadaṁ seyyo, yaṁ sutvā upasammati.
+    8:101:1 Sahassamapi | Bāhiyadārucīriyattheravatthu Sahassamapi ce gāthā, anatthapadasaṁhitā; Ekaṁ gāthāpadaṁ seyyo, yaṁ sutvā upasammati.
+Bāhiya~NAME	1
+    8:101:0 Bāhiyadārucīriyattheravatthu | Bāhiyadārucīriyattheravatthu Sahassamapi ce gāthā, anatthapadasaṁhitā; Ekaṁ gāthāpadaṁ seyyo, yaṁ sutvā upasammati.
+dārucīriya~N	1
+    8:101:0 Bāhiyadārucīriyattheravatthu | Bāhiyadārucīriyattheravatthu Sahassamapi ce gāthā, anatthapadasaṁhitā; Ekaṁ gāthāpadaṁ seyyo, yaṁ sutvā upasammati.
+gāthā~N	11
+    8:101:3 gāthā | Bāhiyadārucīriyattheravatthu Sahassamapi ce gāthā, anatthapadasaṁhitā; Ekaṁ gāthāpadaṁ seyyo, yaṁ sutvā upasammati.
+    8:101:6 gāthāpadaṁ | Bāhiyadārucīriyattheravatthu Sahassamapi ce gāthā, anatthapadasaṁhitā; Ekaṁ gāthāpadaṁ seyyo, yaṁ sutvā upasammati.
+Kuṇḍalakesī~NAME	1
+    8:102:0 Kuṇḍalakesitherīvatthu | Kuṇḍalakesitherīvatthu Yo ca gāthā sataṁ bhāse, anatthapadasaṁhitā; Ekaṁ dhammapadaṁ seyyo, yaṁ sutvā upasammati.
+saṅgāma~N	2
+    8:103:3 saṅgāme | Yo sahassaṁ sahassena, saṅgāme mānuse jine; Ekañca jeyyamattānaṁ, sa ve saṅgāmajuttamo.
+    23:320:2 saṅgāme | Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano.
+mānusa~N	3
+    8:103:4 mānuse | Yo sahassaṁ sahassena, saṅgāme mānuse jine; Ekañca jeyyamattānaṁ, sa ve saṅgāmajuttamo.
+    25:373:4 Amānusī | Suññāgāraṁ paviṭṭhassa, santacittassa bhikkhuno; Amānusī rati hoti, sammā dhammaṁ vipassato.
+saṅgāmaji~N	1
+    8:103:10 saṅgāmajuttamo | Yo sahassaṁ sahassena, saṅgāme mānuse jine; Ekañca jeyyamattānaṁ, sa ve saṅgāmajuttamo.
+pucchaka~N	1
+    8:104:0 Anatthapucchakabrāhmaṇavatthu | Anatthapucchakabrāhmaṇavatthu Attā have jitaṁ seyyo, yā cāyaṁ itarā pajā; Attadantassa posassa, niccaṁ saññatacārino.
+brāhmaṇa~N	71
+    8:104:0 Anatthapucchakabrāhmaṇavatthu | Anatthapucchakabrāhmaṇavatthu Attā have jitaṁ seyyo, yā cāyaṁ itarā pajā; Attadantassa posassa, niccaṁ saññatacārino.
+    8:106:1 mātulabrāhmaṇavatthu | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+have~P	4
+    8:104:2 have | Anatthapucchakabrāhmaṇavatthu Attā have jitaṁ seyyo, yā cāyaṁ itarā pajā; Attadantassa posassa, niccaṁ saññatacārino.
+    11:151:15 have | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+posa~N	3
+    8:104:10 posassa | Anatthapucchakabrāhmaṇavatthu Attā have jitaṁ seyyo, yā cāyaṁ itarā pajā; Attadantassa posassa, niccaṁ saññatacārino.
+    9:125:6 posassa | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+gandhabba~N	2
+    8:105:3 gandhabbo | Neva devo na gandhabbo, na māro saha brahmunā; Jitaṁ apajitaṁ kayirā, tathārūpassa jantuno.
+    26:420:5 gandhabbamānusā | Yassa gatiṁ na jānanti, devā gandhabbamānusā; Khīṇāsavaṁ arahantaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+saha~P	2
+    8:105:6 saha | Neva devo na gandhabbo, na māro saha brahmunā; Jitaṁ apajitaṁ kayirā, tathārūpassa jantuno.
+    26:398:5 sahanukkamaṁ | Dvebrāhmaṇavatthu Chetvā naddhiṁ varattañca, sandānaṁ sahanukkamaṁ; Ukkhittapalighaṁ buddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+brahman~N	2
+    8:105:7 brahmunā | Neva devo na gandhabbo, na māro saha brahmunā; Jitaṁ apajitaṁ kayirā, tathārūpassa jantuno.
+    17:230:8 brahmunāpi | Nikkhaṁ jambonadasseva, ko taṁ ninditumarahati; Devāpi naṁ pasaṁsanti, brahmunāpi pasaṁsito.
+apajita~N	1
+    8:105:9 apajitaṁ | Neva devo na gandhabbo, na māro saha brahmunā; Jitaṁ apajitaṁ kayirā, tathārūpassa jantuno.
+tathārūpa~N	1
+    8:105:11 tathārūpassa | Neva devo na gandhabbo, na māro saha brahmunā; Jitaṁ apajitaṁ kayirā, tathārūpassa jantuno.
+jantu~N	6
+    8:105:12 jantuno | Neva devo na gandhabbo, na māro saha brahmunā; Jitaṁ apajitaṁ kayirā, tathārūpassa jantuno.
+    8:107:5 jantu | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+mātula~N	1
+    8:106:1 mātulabrāhmaṇavatthu | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+yajati~V	2
+    8:106:6 yajetha | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+    8:108:10 yajetha | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.
+samā~N	1
+    8:106:8 samaṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+pūjeti~V	4
+    8:106:12 pūjaye | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+    8:107:12 pūjaye | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+pūjanā~N	2
+    8:106:14 pūjanā | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+    8:107:14 pūjanā | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+vassa~N	11
+    8:106:17 vassasataṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+    8:107:4 vassasataṁ | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+huta~N	3
+    8:106:18 hutaṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+    8:107:18 hutaṁ | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+paricarati~V	1
+    8:107:7 paricare | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+yiṭṭha~N	1
+    8:108:4 yiṭṭhaṁ | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.
+saṁvacchara~N	1
+    8:108:9 Saṁvaccharaṁ | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.
+apekkha~N	1
+    8:108:11 puññapekkho | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.
+catu~N	8
+    8:108:15 catubhāgameti | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.
+    8:109:4 Cattāro | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+bhāga~N	1
+    8:108:15 catubhāgameti | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.
+abhivādanā~N	1
+    8:108:16 Abhivādanā | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.
+Āyuvaḍḍhana~NAME	1
+    8:109:0 Āyuvaḍḍhanakumāravatthu | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+kumāra~N	3
+    8:109:0 Āyuvaḍḍhanakumāravatthu | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+    13:171:0 Abhayarājakumāravatthu | Abhayarājakumāravatthu Etha passathimaṁ lokaṁ, cittaṁ rājarathūpamaṁ; Yattha bālā visīdanti, natthi saṅgo vijānataṁ.
+abhivādana~N	1
+    8:109:1 Abhivādanasīlissa | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+sīlin~N	1
+    8:109:1 Abhivādanasīlissa | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+vuḍḍha~N	1
+    8:109:3 vuḍḍhāpacāyino | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+apacāyin~N	1
+    8:109:3 vuḍḍhāpacāyino | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+āyu~N	2
+    8:109:7 āyu | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+    10:135:12 āyuṁ | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+Saṅkicca~NAME	1
+    8:110:0 Saṅkiccasāmaṇeravatthu | Saṅkiccasāmaṇeravatthu Yo ca vassasataṁ jīve, dussīlo asamāhito; Ekāhaṁ jīvitaṁ seyyo, sīlavantassa jhāyino.
+jīvati~V	11
+    8:110:4 jīve | Saṅkiccasāmaṇeravatthu Yo ca vassasataṁ jīve, dussīlo asamāhito; Ekāhaṁ jīvitaṁ seyyo, sīlavantassa jhāyino.
+    8:111:4 jīve | Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.
+dussīla~N	3
+    8:110:5 dussīlo | Saṅkiccasāmaṇeravatthu Yo ca vassasataṁ jīve, dussīlo asamāhito; Ekāhaṁ jīvitaṁ seyyo, sīlavantassa jhāyino.
+    22:308:8 dussīlo | Vaggumudātīriyabhikkhuvatthu Seyyo ayoguḷo bhutto, tatto aggisikhūpamo; Yañce bhuñjeyya dussīlo, raṭṭhapiṇḍamasaññato.
+samāhita~N	4
+    8:110:6 asamāhito | Saṅkiccasāmaṇeravatthu Yo ca vassasataṁ jīve, dussīlo asamāhito; Ekāhaṁ jīvitaṁ seyyo, sīlavantassa jhāyino.
+    8:111:6 asamāhito | Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.
+jīvita~N	11
+    8:110:8 jīvitaṁ | Saṅkiccasāmaṇeravatthu Yo ca vassasataṁ jīve, dussīlo asamāhito; Ekāhaṁ jīvitaṁ seyyo, sīlavantassa jhāyino.
+    8:111:8 jīvitaṁ | Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.
+Khāṇukoṇḍañña~NAME	1
+    8:111:0 Khāṇukoṇḍaññattheravatthu | Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.
+duppañña~N	2
+    8:111:5 duppañño | Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.
+    10:140:8 duppañño | Atha vāssa agārāni, aggi ḍahati pāvako; Kāyassa bhedā duppañño, nirayaṁ sopapajjati.
+Sabbadāsa~NAME	1
+    8:112:0 Sabbadāsattheravatthu | Sabbadāsattheravatthu Yo ca vassasataṁ jīve, kusīto hīnavīriyo; Ekāhaṁ jīvitaṁ seyyo, vīriyamārabhato daḷhaṁ.
+ārabhati~V	1
+    8:112:10 vīriyamārabhato | Sabbadāsattheravatthu Yo ca vassasataṁ jīve, kusīto hīnavīriyo; Ekāhaṁ jīvitaṁ seyyo, vīriyamārabhato daḷhaṁ.
+Paṭācārā~NAME	2
+    8:113:0 Paṭācārātherīvatthu | Paṭācārātherīvatthu Yo ca vassasataṁ jīve, apassaṁ udayabbayaṁ; Ekāhaṁ jīvitaṁ seyyo, passato udayabbayaṁ.
+    20:288:0 Paṭācārāvatthu | Paṭācārāvatthu Na santi puttā tāṇāya, na pitā nāpi bandhavā; Antakenādhipannassa, natthi ñātīsu tāṇatā.
+udaya~N	3
+    8:113:6 udayabbayaṁ | Paṭācārātherīvatthu Yo ca vassasataṁ jīve, apassaṁ udayabbayaṁ; Ekāhaṁ jīvitaṁ seyyo, passato udayabbayaṁ.
+    8:113:11 udayabbayaṁ | Paṭācārātherīvatthu Yo ca vassasataṁ jīve, apassaṁ udayabbayaṁ; Ekāhaṁ jīvitaṁ seyyo, passato udayabbayaṁ.
+vaya~N	5
+    8:113:6 udayabbayaṁ | Paṭācārātherīvatthu Yo ca vassasataṁ jīve, apassaṁ udayabbayaṁ; Ekāhaṁ jīvitaṁ seyyo, passato udayabbayaṁ.
+    8:113:11 udayabbayaṁ | Paṭācārātherīvatthu Yo ca vassasataṁ jīve, apassaṁ udayabbayaṁ; Ekāhaṁ jīvitaṁ seyyo, passato udayabbayaṁ.
+Kisāgotamī~NAME	3
+    8:114:0 Kisāgotamīvatthu | Kisāgotamīvatthu Yo ca vassasataṁ jīve, apassaṁ amataṁ padaṁ; Ekāhaṁ jīvitaṁ seyyo, passato amataṁ padaṁ.
+    20:287:0 Kisāgotamīvatthu | Kisāgotamīvatthu Taṁ puttapasusammattaṁ, byāsattamanasaṁ naraṁ; Suttaṁ gāmaṁ mahoghova, maccu ādāya gacchati.
+Bahuputtikā~NAME	1
+    8:115:0 Bahuputtikattherīvatthu | Bahuputtikattherīvatthu Yo ca vassasataṁ jīve, apassaṁ dhammamuttamaṁ; Ekāhaṁ jīvitaṁ seyyo, passato dhammamuttamaṁ. Sahassavaggo aṭṭhamo.
+aṭṭhama~N	1
+    8:115:13 aṭṭhamo | Bahuputtikattherīvatthu Yo ca vassasataṁ jīve, apassaṁ dhammamuttamaṁ; Ekāhaṁ jīvitaṁ seyyo, passato dhammamuttamaṁ. Sahassavaggo aṭṭhamo.
+abhittharati~V	1
+    9:116:0 Abhittharetha | Abhittharetha kalyāṇe, pāpā cittaṁ nivāraye; Dandhañhi karoto puññaṁ, pāpasmiṁ ramatī mano.
+dandha~N	1
+    9:116:5 Dandhañhi | Abhittharetha kalyāṇe, pāpā cittaṁ nivāraye; Dandhañhi karoto puññaṁ, pāpasmiṁ ramatī mano.
+Seyyasaka~NAME	1
+    9:117:0 Seyyasakattheravatthu | Seyyasakattheravatthu Pāpañce puriso kayirā, Na naṁ kayirā punappunaṁ; Na tamhi chandaṁ kayirātha, Dukkho pāpassa uccayo.
+punappunaṁ~P	6
+    9:117:7 punappunaṁ | Seyyasakattheravatthu Pāpañce puriso kayirā, Na naṁ kayirā punappunaṁ; Na tamhi chandaṁ kayirātha, Dukkho pāpassa uccayo.
+    9:118:6 punappunaṁ | Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+chanda~N	3
+    9:117:10 chandaṁ | Seyyasakattheravatthu Pāpañce puriso kayirā, Na naṁ kayirā punappunaṁ; Na tamhi chandaṁ kayirātha, Dukkho pāpassa uccayo.
+    9:118:8 chandaṁ | Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+uccaya~N	2
+    9:117:14 uccayo | Seyyasakattheravatthu Pāpañce puriso kayirā, Na naṁ kayirā punappunaṁ; Na tamhi chandaṁ kayirātha, Dukkho pāpassa uccayo.
+    9:118:12 uccayo | Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+Lājā~NAME	1
+    9:118:0 Lājadevadhītāvatthu | Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+devadhītā~N	1
+    9:118:0 Lājadevadhītāvatthu | Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+Anāthapiṇḍika~NAME	2
+    9:119:0 Anāthapiṇḍikaseṭṭhivatthu | Anāthapiṇḍikaseṭṭhivatthu Pāpopi passati bhadraṁ, Yāva pāpaṁ na paccati; Yadā ca paccati pāpaṁ, Atha pāpo pāpāni passati.
+    13:178:0 Anāthapiṇḍikaputtakālavatthu | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+bhadra~N	9
+    9:119:3 bhadraṁ | Anāthapiṇḍikaseṭṭhivatthu Pāpopi passati bhadraṁ, Yāva pāpaṁ na paccati; Yadā ca paccati pāpaṁ, Atha pāpo pāpāni passati.
+    9:120:0 Bhadropi | Bhadropi passati pāpaṁ, Yāva bhadraṁ na paccati; Yadā ca paccati bhadraṁ, Atha bhadro bhadrāni passati.
+parikkhāra~N	1
+    9:121:0 Asaññataparikkhāravatthu | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+avamaññati~V	2
+    9:121:1 Māvamaññetha | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+    9:122:1 Māvamaññetha | Biḷālapādakaseṭṭhivatthu Māvamaññetha puññassa, na mandaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Dhīro pūrati puññassa, thokaṁ thokampi ācinaṁ.
+uda~N	5
+    9:121:6 Udabindunipātena | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+    9:121:7 udakumbhopi | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+bindu~N	3
+    9:121:6 Udabindunipātena | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+    9:122:6 Udabindunipātena | Biḷālapādakaseṭṭhivatthu Māvamaññetha puññassa, na mandaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Dhīro pūrati puññassa, thokaṁ thokampi ācinaṁ.
+nipāta~N	3
+    9:121:6 Udabindunipātena | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+    9:122:6 Udabindunipātena | Biḷālapādakaseṭṭhivatthu Māvamaññetha puññassa, na mandaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Dhīro pūrati puññassa, thokaṁ thokampi ācinaṁ.
+pūrati~V	4
+    9:121:8 pūrati | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+    9:121:10 pūrati | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+thoka~N	6
+    9:121:12 thokaṁ | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+    9:121:13 thokampi | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+ācināti~V	2
+    9:121:14 ācinaṁ | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+    9:122:14 ācinaṁ | Biḷālapādakaseṭṭhivatthu Māvamaññetha puññassa, na mandaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Dhīro pūrati puññassa, thokaṁ thokampi ācinaṁ.
+Biḷālapādaka~NAME	1
+    9:122:0 Biḷālapādakaseṭṭhivatthu | Biḷālapādakaseṭṭhivatthu Māvamaññetha puññassa, na mandaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Dhīro pūrati puññassa, thokaṁ thokampi ācinaṁ.
+Mahādhana~NAME	3
+    9:123:0 Mahādhanavāṇijavatthu | Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye.
+    11:155:0 Mahādhanaseṭṭhiputtavatthu | Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+vāṇija~N	4
+    9:123:0 Mahādhanavāṇijavatthu | Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye.
+    9:123:1 Vāṇijova | Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye.
+sattha~N	1
+    9:123:4 appasattho | Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye.
+visa~N	3
+    9:123:6 Visaṁ | Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye.
+    9:124:7 visaṁ | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+parivajjeti~V	2
+    9:123:9 parivajjaye | Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye.
+    19:269:1 parivajjeti | Pāpāni parivajjeti, sa munī tena so muni; Yo munāti ubho loke, “muni” tena pavuccati.
+Kukkuṭamitta~NAME	1
+    9:124:0 Kukkuṭamittanesādavatthu | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+nesāda~N	1
+    9:124:0 Kukkuṭamittanesādavatthu | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+pāṇi~N	3
+    9:124:1 Pāṇimhi | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+    9:124:6 pāṇinā | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+vaṇa~N	2
+    9:124:3 vaṇo | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+    9:124:8 Nābbaṇaṁ | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+Koka~NAME	1
+    9:125:0 Kokasunakhaluddakavatthu | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+sunakha~N	1
+    9:125:0 Kokasunakhaluddakavatthu | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+luddaka~N	1
+    9:125:0 Kokasunakhaluddakavatthu | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+dussati~V	2
+    9:125:4 dussati | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+    10:137:5 dussati | Mahāmoggallānattheravatthu Yo daṇḍena adaṇḍesu, appaduṭṭhesu dussati; Dasannamaññataraṁ ṭhānaṁ, khippameva nigacchati.
+suddha~N	6
+    9:125:5 Suddhassa | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+    18:245:6 suddhājīvena | Hirīmatā ca dujjīvaṁ, niccaṁ sucigavesinā; Alīnenāppagabbhena, suddhājīvena passatā.
+aṅgaṇa~N	4
+    9:125:7 anaṅgaṇassa | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+    18:236:8 anaṅgaṇo | So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Dibbaṁ ariyabhūmiṁ upehisi.
+pacceti~V	1
+    9:125:10 pacceti | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+sukhuma~N	1
+    9:125:12 Sukhumo | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+rajo~N	2
+    9:125:13 rajo | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+    10:141:10 Rajojallaṁ | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+maṇikāra~N	1
+    9:126:0 Maṇikārakulūpakatissattheravatthu | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+kulūpaka~N	1
+    9:126:0 Maṇikārakulūpakatissattheravatthu | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+gabbha~N	2
+    9:126:1 Gabbhameke | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+    23:325:11 gabbhamupeti | Pasenadikosalavatthu Middhī yadā hoti mahagghaso ca, Niddāyitā samparivattasāyī; Mahāvarāhova nivāpapuṭṭho, Punappunaṁ gabbhamupeti mando.
+uppajjati~V	2
+    9:126:2 uppajjanti | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+    24:340:4 uppajja | Savanti sabbadhi sotā, latā uppajja tiṭṭhati; Tañca disvā lataṁ jātaṁ, mūlaṁ paññāya chindatha.
+niraya~N	11
+    9:126:3 nirayaṁ | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+    10:140:9 nirayaṁ | Atha vāssa agārāni, aggi ḍahati pāvako; Kāyassa bhedā duppañño, nirayaṁ sopapajjati.
+kammin~N	1
+    9:126:4 pāpakammino | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+sagga~N	4
+    9:126:5 Saggaṁ | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+    13:174:9 saggāya | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.
+sugatin~N	1
+    9:126:6 sugatino | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+parinibbāti~V	1
+    9:126:8 parinibbanti | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+ti~N	6
+    9:127:0 Tayojanavatthu | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    12:157:6 Tiṇṇaṁ | Attānañce piyaṁ jaññā, rakkheyya naṁ surakkhitaṁ; Tiṇṇaṁ aññataraṁ yāmaṁ, paṭijaggeyya paṇḍito.
+antalikkha~N	2
+    9:127:2 antalikkhe | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    9:128:2 antalikkhe | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+samudda~N	2
+    9:127:4 samuddamajjhe | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    9:128:4 samuddamajjhe | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+majjha~N	4
+    9:127:4 samuddamajjhe | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    9:128:4 samuddamajjhe | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+vivara~N	2
+    9:127:7 vivaraṁ | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    9:128:7 vivaraṁ | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+pavisati~V	2
+    9:127:8 pavissa | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    9:128:8 pavissa | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+jagatī~N	2
+    9:127:12 jagatippadeso | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    9:128:12 jagatippadeso | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+padesa~N	3
+    9:127:12 jagatippadeso | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    9:128:12 jagatippadeso | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+ṭhita~N	2
+    9:127:13 Yatthaṭṭhito | Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+    9:128:13 Yatthaṭṭhitaṁ | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+Sakya~NAME	2
+    9:128:0 Suppabuddhasakyavatthu | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+    12:158:0 Upanandasakyaputtattheravatthu | Upanandasakyaputtattheravatthu Attānameva paṭhamaṁ, patirūpe nivesaye; Athaññamanusāseyya, na kilisseyya paṇḍito.
+navama~N	1
+    9:128:17 navamo | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+tasati~V	2
+    10:129:1 tasanti | Sabbe tasanti daṇḍassa, sabbe bhāyanti maccuno; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+    10:130:2 tasanti | Chabbaggiyavatthu Sabbe tasanti daṇḍassa, sabbesaṁ jīvitaṁ piyaṁ; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+daṇḍa~N	15
+    10:129:2 daṇḍassa | Sabbe tasanti daṇḍassa, sabbe bhāyanti maccuno; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+    10:130:3 daṇḍassa | Chabbaggiyavatthu Sabbe tasanti daṇḍassa, sabbesaṁ jīvitaṁ piyaṁ; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+bhāyati~V	1
+    10:129:4 bhāyanti | Sabbe tasanti daṇḍassa, sabbe bhāyanti maccuno; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+upamā~N	2
+    10:129:7 upamaṁ | Sabbe tasanti daṇḍassa, sabbe bhāyanti maccuno; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+    10:130:8 upamaṁ | Chabbaggiyavatthu Sabbe tasanti daṇḍassa, sabbesaṁ jīvitaṁ piyaṁ; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+ghāteti~V	3
+    10:129:12 ghātaye | Sabbe tasanti daṇḍassa, sabbe bhāyanti maccuno; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+    10:130:13 ghātaye | Chabbaggiyavatthu Sabbe tasanti daṇḍassa, sabbesaṁ jīvitaṁ piyaṁ; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+cha~N	1
+    10:130:0 Chabbaggiyavatthu | Chabbaggiyavatthu Sabbe tasanti daṇḍassa, sabbesaṁ jīvitaṁ piyaṁ; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+vaggiya~N	1
+    10:130:0 Chabbaggiyavatthu | Chabbaggiyavatthu Sabbe tasanti daṇḍassa, sabbesaṁ jīvitaṁ piyaṁ; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+sambahula~N	9
+    10:131:0 Sambahulakumārakavatthu | Sambahulakumārakavatthu Sukhakāmāni bhūtāni, yo daṇḍena vihiṁsati; Attano sukhamesāno, pecca so na labhate sukhaṁ.
+    11:149:0 Sambahulaadhimānikabhikkhuvatthu | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.
+kumāraka~N	1
+    10:131:0 Sambahulakumārakavatthu | Sambahulakumārakavatthu Sukhakāmāni bhūtāni, yo daṇḍena vihiṁsati; Attano sukhamesāno, pecca so na labhate sukhaṁ.
+vihiṁsati~V	1
+    10:131:5 vihiṁsati | Sambahulakumārakavatthu Sukhakāmāni bhūtāni, yo daṇḍena vihiṁsati; Attano sukhamesāno, pecca so na labhate sukhaṁ.
+esati~V	2
+    10:131:7 sukhamesāno | Sambahulakumārakavatthu Sukhakāmāni bhūtāni, yo daṇḍena vihiṁsati; Attano sukhamesāno, pecca so na labhate sukhaṁ.
+    10:132:7 sukhamesāno | Sukhakāmāni bhūtāni, yo daṇḍena na hiṁsati; Attano sukhamesāno, pecca so labhate sukhaṁ.
+labhati~V	8
+    10:131:11 labhate | Sambahulakumārakavatthu Sukhakāmāni bhūtāni, yo daṇḍena vihiṁsati; Attano sukhamesāno, pecca so na labhate sukhaṁ.
+    10:132:10 labhate | Sukhakāmāni bhūtāni, yo daṇḍena na hiṁsati; Attano sukhamesāno, pecca so labhate sukhaṁ.
+hiṁsati~V	2
+    10:132:5 hiṁsati | Sukhakāmāni bhūtāni, yo daṇḍena na hiṁsati; Attano sukhamesāno, pecca so labhate sukhaṁ.
+    19:270:7 hiṁsati | Bālisikavatthu Na tena ariyo hoti, yena pāṇāni hiṁsati; Ahiṁsā sabbapāṇānaṁ, “ariyo”ti pavuccati.
+Koṇḍadhāna~NAME	1
+    10:133:0 Koṇḍadhānattheravatthu | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+vacati~V	1
+    10:133:1 Māvoca | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+pharusa~N	2
+    10:133:2 pharusaṁ | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+    10:138:1 pharusaṁ | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+vutta~N	1
+    10:133:4 vuttā | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+paṭivadati~V	1
+    10:133:5 paṭivadeyyu | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+tvaṁ~PRON	22
+    10:133:6 taṁ | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+    10:133:12 taṁ | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+sārambha~N	2
+    10:133:9 sārambhakathā | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+    10:134:9 sārambho | Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati.
+kathā~N	1
+    10:133:9 sārambhakathā | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+paṭidaṇḍa~N	1
+    10:133:10 paṭidaṇḍā | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+sace~P	3
+    10:134:0 Sace | Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati.
+    23:328:1 Sace | Sambahulabhikkhuvatthu Sace labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Abhibhuyya sabbāni parissayāni, Careyya tenattamano satīmā.
+ereti~V	1
+    10:134:1 neresi | Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati.
+kaṁsa~N	1
+    10:134:3 kaṁso | Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati.
+upahata~N	1
+    10:134:4 upahato | Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati.
+patta~N	4
+    10:134:7 pattosi | Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati.
+    19:272:5 appatto | Phusāmi nekkhammasukhaṁ, aputhujjanasevitaṁ; Bhikkhu vissāsamāpādi, appatto āsavakkhayaṁ. Dhammaṭṭhavaggo ekūnavīsatimo.
+uposathika~N	1
+    10:135:0 Uposathikaitthīnaṁvatthu | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+gopāla~N	1
+    10:135:3 gopālo | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+pājeti~V	2
+    10:135:5 pājeti | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+    10:135:13 pājenti | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+jarā~N	12
+    10:135:8 jarā | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+    11:150:6 jarā | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+pāṇin~N	1
+    10:135:14 pāṇinaṁ | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+ajagara~N	1
+    10:136:0 Ajagarapetavatthu | Ajagarapetavatthu Atha pāpāni kammāni, karaṁ bālo na bujjhati; Sehi kammehi dummedho, aggidaḍḍhova tappati.
+bujjhati~V	2
+    10:136:7 bujjhati | Ajagarapetavatthu Atha pāpāni kammāni, karaṁ bālo na bujjhati; Sehi kammehi dummedho, aggidaḍḍhova tappati.
+    20:286:11 bujjhati | Mahādhanavāṇijavatthu Idha vassaṁ vasissāmi, idha hemantagimhisu; Iti bālo vicinteti, antarāyaṁ na bujjhati.
+sa~N	13
+    10:136:8 Sehi | Ajagarapetavatthu Atha pāpāni kammāni, karaṁ bālo na bujjhati; Sehi kammehi dummedho, aggidaḍḍhova tappati.
+    12:166:7 sadatthapasuto | Attadatthattheravatthu Attadatthaṁ paratthena, bahunāpi na hāpaye; Attadatthamabhiññāya, sadatthapasuto siyā. Attavaggo dvādasamo.
+daḍḍha~N	1
+    10:136:11 aggidaḍḍhova | Ajagarapetavatthu Atha pāpāni kammāni, karaṁ bālo na bujjhati; Sehi kammehi dummedho, aggidaḍḍhova tappati.
+Mahāmoggallāna~NAME	3
+    10:137:0 Mahāmoggallānattheravatthu | Mahāmoggallānattheravatthu Yo daṇḍena adaṇḍesu, appaduṭṭhesu dussati; Dasannamaññataraṁ ṭhānaṁ, khippameva nigacchati.
+    17:224:0 Mahāmoggallānapañhavatthu | Mahāmoggallānapañhavatthu Saccaṁ bhaṇe na kujjheyya, dajjā appampi yācito; Etehi tīhi ṭhānehi, gacche devāna santike.
+dasa~N	8
+    10:137:6 Dasannamaññataraṁ | Mahāmoggallānattheravatthu Yo daṇḍena adaṇḍesu, appaduṭṭhesu dussati; Dasannamaññataraṁ ṭhānaṁ, khippameva nigacchati.
+    26:423:33 dasa | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+ṭhāna~N	5
+    10:137:7 ṭhānaṁ | Mahāmoggallānattheravatthu Yo daṇḍena adaṇḍesu, appaduṭṭhesu dussati; Dasannamaññataraṁ ṭhānaṁ, khippameva nigacchati.
+    17:224:10 ṭhānehi | Mahāmoggallānapañhavatthu Saccaṁ bhaṇe na kujjheyya, dajjā appampi yācito; Etehi tīhi ṭhānehi, gacche devāna santike.
+vedanā~N	1
+    10:138:0 Vedanaṁ | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+jāni~N	1
+    10:138:2 jāniṁ | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+bhedana~N	2
+    10:138:5 bhedanaṁ | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+    23:324:4 Kaṭukabhedano | Parijiṇṇabrāhmaṇaputtavatthu Dhanapālo nāma kuñjaro, Kaṭukabhedano dunnivārayo; Baddho kabaḷaṁ na bhuñjati, Sumarati nāgavanassa kuñjaro.
+garuka~N	2
+    10:138:6 Garukaṁ | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+    22:310:13 garukaṁ | Apuññalābho ca gatī ca pāpikā, Bhītassa bhītāya ratī ca thokikā; Rājā ca daṇḍaṁ garukaṁ paṇeti, Tasmā naro paradāraṁ na seve.
+ābādha~N	1
+    10:138:8 ābādhaṁ | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+khepa~N	1
+    10:138:9 cittakkhepaṁ | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+pāpuṇāti~V	1
+    10:138:11 pāpuṇe | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+upasagga~N	1
+    10:139:2 upasaggaṁ | Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.
+abbhakkhāna~N	1
+    10:139:3 Abbhakkhānaṁ | Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.
+dāruṇa~N	1
+    10:139:5 dāruṇaṁ | Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.
+parikkhaya~N	1
+    10:139:6 Parikkhayaṁ | Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.
+ñāti~N	6
+    10:139:8 ñātīnaṁ | Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.
+    15:204:6 ñāti | Pasenadikosalavatthu Ārogyaparamā lābhā, Santuṭṭhiparamaṁ dhanaṁ; Vissāsaparamā ñāti, Nibbānaṁ paramaṁ sukhaṁ.
+bhoga~N	4
+    10:139:9 Bhogānaṁ | Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.
+    21:303:4 yasobhogasamappito | Cittagahapativatthu Saddho sīlena sampanno, yasobhogasamappito; Yaṁ yaṁ padesaṁ bhajati, tattha tattheva pūjito.
+pabhaṅgura~N	2
+    10:139:11 pabhaṅguraṁ | Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.
+    11:148:4 pabhaṅguraṁ | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+bheda~N	2
+    10:140:7 bhedā | Atha vāssa agārāni, aggi ḍahati pāvako; Kāyassa bhedā duppañño, nirayaṁ sopapajjati.
+    12:163:0 Saṅghabhedaparisakkanavatthu | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+upapajjati~V	2
+    10:140:10 sopapajjati | Atha vāssa agārāni, aggi ḍahati pāvako; Kāyassa bhedā duppañño, nirayaṁ sopapajjati.
+    22:307:10 upapajjare | Duccaritaphalapīḷitavatthu Kāsāvakaṇṭhā bahavo, pāpadhammā asaññatā; Pāpā pāpehi kammehi, nirayaṁ te upapajjare.
+bhaṇḍika~N	1
+    10:141:0 Bahubhaṇḍikabhikkhuvatthu | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+nagga~N	1
+    10:141:2 naggacariyā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+jaṭā~N	3
+    10:141:4 jaṭā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+    26:393:2 jaṭāhi | Jaṭilabrāhmaṇavatthu Na jaṭāhi na gottena, na jaccā hoti brāhmaṇo; Yamhi saccañca dhammo ca, so sucī so ca brāhmaṇo.
+paṅka~N	2
+    10:141:6 paṅkā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+    23:327:6 paṅke | Pāveyyakahatthivatthu Appamādaratā hotha, sacittamanurakkhatha; Duggā uddharathattānaṁ, paṅke sannova kuñjaro.
+āsaka~N	1
+    10:141:7 Nānāsakā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+thaṇḍila~N	1
+    10:141:8 thaṇḍilasāyikā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+sāyikā~N	1
+    10:141:8 thaṇḍilasāyikā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+jalla~N	1
+    10:141:10 Rajojallaṁ | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+ukkuṭika~N	1
+    10:141:11 ukkuṭikappadhānaṁ | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+padhāna~N	2
+    10:141:11 ukkuṭikappadhānaṁ | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+    20:280:0 Padhānakammikatissattheravatthu | Padhānakammikatissattheravatthu Uṭṭhānakālamhi anuṭṭhahāno, Yuvā balī ālasiyaṁ upeto; Saṁsannasaṅkappamano kusīto, Paññāya maggaṁ alaso na vindati.
+sodheti~V	1
+    10:141:12 Sodhenti | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+vitiṇṇa~N	2
+    10:141:14 avitiṇṇakaṅkhaṁ | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+    13:176:6 Vitiṇṇaparalokassa | Ciñcamāṇavikāvatthu Ekaṁ dhammaṁ atītassa, musāvādissa jantuno; Vitiṇṇaparalokassa, natthi pāpaṁ akāriyaṁ.
+kaṅkhā~N	1
+    10:141:14 avitiṇṇakaṅkhaṁ | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+Santati~NAME	1
+    10:142:0 Santatimahāmattavatthu | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+mahāmatta~N	1
+    10:142:0 Santatimahāmattavatthu | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+alaṅkata~N	1
+    10:142:1 Alaṅkato | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+niyata~N	1
+    10:142:7 niyato | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+brahmacārin~N	1
+    10:142:8 brahmacārī | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+nidahati~V	2
+    10:142:11 nidhāya | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+    26:405:1 Nidhāya | Aññatarabhikkhuvatthu Nidhāya daṇḍaṁ bhūtesu, tasesu thāvaresu ca; Yo na hanti na ghāteti, tamahaṁ brūmi brāhmaṇaṁ.
+samaṇa~N	8
+    10:142:16 samaṇo | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+    14:184:13 samaṇo | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+Pilotika~NAME	1
+    10:143:0 Pilotikatissattheravatthu | Pilotikatissattheravatthu Hirīnisedho puriso, koci lokasmi vijjati; Yo niddaṁ apabodheti, asso bhadro kasāmiva.
+hirī~N	1
+    10:143:1 Hirīnisedho | Pilotikatissattheravatthu Hirīnisedho puriso, koci lokasmi vijjati; Yo niddaṁ apabodheti, asso bhadro kasāmiva.
+nisedha~N	2
+    10:143:1 Hirīnisedho | Pilotikatissattheravatthu Hirīnisedho puriso, koci lokasmi vijjati; Yo niddaṁ apabodheti, asso bhadro kasāmiva.
+    26:390:4 nisedho | Na brāhmaṇassetadakiñci seyyo, Yadā nisedho manaso piyehi; Yato yato hiṁsamano nivattati, Tato tato sammatimeva dukkhaṁ.
+niddā~N	1
+    10:143:7 niddaṁ | Pilotikatissattheravatthu Hirīnisedho puriso, koci lokasmi vijjati; Yo niddaṁ apabodheti, asso bhadro kasāmiva.
+apabodheti~V	1
+    10:143:8 apabodheti | Pilotikatissattheravatthu Hirīnisedho puriso, koci lokasmi vijjati; Yo niddaṁ apabodheti, asso bhadro kasāmiva.
+kasā~N	2
+    10:143:11 kasāmiva | Pilotikatissattheravatthu Hirīnisedho puriso, koci lokasmi vijjati; Yo niddaṁ apabodheti, asso bhadro kasāmiva.
+    10:144:3 kasāniviṭṭho | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+niviṭṭha~N	1
+    10:144:3 kasāniviṭṭho | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+ātāpin~N	1
+    10:144:4 Ātāpino | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+saṁvegin~N	1
+    10:144:5 saṁvegino | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+saddhā~N	3
+    10:144:7 Saddhāya | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+    18:249:3 yathāsaddhaṁ | Tissadaharavatthu Dadāti ve yathāsaddhaṁ, yathāpasādanaṁ jano; Tattha yo ca maṅku bhavati, paresaṁ pānabhojane; Na so divā vā rattiṁ vā, samādhimadhigacchati.
+samādhi~N	5
+    10:144:12 Samādhinā | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+    18:249:19 samādhimadhigacchati | Tissadaharavatthu Dadāti ve yathāsaddhaṁ, yathāpasādanaṁ jano; Tattha yo ca maṅku bhavati, paresaṁ pānabhojane; Na so divā vā rattiṁ vā, samādhimadhigacchati.
+vinicchaya~N	1
+    10:144:13 dhammavinicchayena | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+vijjā~N	2
+    10:144:15 Sampannavijjācaraṇā | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+    18:243:3 avijjā | Tato malā malataraṁ, avijjā paramaṁ malaṁ; Etaṁ malaṁ pahantvāna, nimmalā hotha bhikkhavo.
+caraṇa~N	1
+    10:144:15 Sampannavijjācaraṇā | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+patissata~N	1
+    10:144:16 patissatā | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+jahati~V	7
+    10:144:17 Jahissatha | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+    15:201:10 hitvā | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+Sukha~NAME	1
+    10:145:0 Sukhasāmaṇeravatthu | Sukhasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti subbatā. Daṇḍavaggo dasamo.
+usukāra~N	1
+    10:145:4 Usukārā | Sukhasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti subbatā. Daṇḍavaggo dasamo.
+dasama~N	1
+    10:145:14 dasamo | Sukhasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti subbatā. Daṇḍavaggo dasamo.
+nu~P	1
+    11:146:1 nu | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+hāsa~N	1
+    11:146:2 hāso | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+ānanda~N	1
+    11:146:3 kimānando | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+pajjalita~N	1
+    11:146:5 pajjalite | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+andhakāra~N	1
+    11:146:7 Andhakārena | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+onaddha~N	1
+    11:146:8 onaddhā | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+padīpa~N	1
+    11:146:9 padīpaṁ | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+gavesati~V	2
+    11:146:11 gavesatha | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+    11:153:5 gavesanto | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+Sirimā~NAME	1
+    11:147:0 Sirimāvatthu | Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.
+bimba~N	1
+    11:147:3 bimbaṁ | Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.
+aru~N	1
+    11:147:4 arukāyaṁ | Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.
+samussita~N	1
+    11:147:5 samussitaṁ | Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.
+ātura~N	5
+    11:147:6 Āturaṁ | Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.
+    15:198:3 āturesu | Susukhaṁ vata jīvāma, āturesu anāturā; Āturesu manussesu, viharāma anāturā.
+dhuva~N	1
+    11:147:10 dhuvaṁ | Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.
+ṭhiti~N	1
+    11:147:11 ṭhiti | Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.
+Uttarā~NAME	2
+    11:148:0 Uttarātherīvatthu | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+    17:223:0 Uttarāupāsikavatthu | Uttarāupāsikavatthu Akkodhena jine kodhaṁ, asādhuṁ sādhunā jine; Jine kadariyaṁ dānena, saccenālikavādinaṁ.
+parijiṇṇa~N	2
+    11:148:1 Parijiṇṇamidaṁ | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+    23:324:0 Parijiṇṇabrāhmaṇaputtavatthu | Parijiṇṇabrāhmaṇaputtavatthu Dhanapālo nāma kuñjaro, Kaṭukabhedano dunnivārayo; Baddho kabaḷaṁ na bhuñjati, Sumarati nāgavanassa kuñjaro.
+rūpa~N	5
+    11:148:2 rūpaṁ | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+    19:262:5 Sādhurūpo | Sambahulabhikkhuvatthu Na vākkaraṇamattena, vaṇṇapokkharatāya vā; Sādhurūpo naro hoti, issukī maccharī saṭho.
+roga~N	2
+    11:148:3 roganīḷaṁ | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+    15:203:2 rogā | Ekaupāsakavatthu Jighacchāparamā rogā, saṅkhāraparamā dukhā; Etaṁ ñatvā yathābhūtaṁ, nibbānaṁ paramaṁ sukhaṁ.
+nīḷa~N	1
+    11:148:3 roganīḷaṁ | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+bhijjati~V	1
+    11:148:5 Bhijjati | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+sandeha~N	1
+    11:148:6 pūtisandeho | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+maraṇa~N	1
+    11:148:7 maraṇantañhi | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+anta~N	6
+    11:148:7 maraṇantañhi | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+    14:179:9 buddhamanantagocaraṁ | Yassa jitaṁ nāvajīyati, Jitaṁ yassa noyāti koci loke; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+adhimānika~N	1
+    11:149:0 Sambahulaadhimānikabhikkhuvatthu | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.
+apattha~N	1
+    11:149:2 apatthāni | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.
+alābu~N	1
+    11:149:3 alābūneva | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.
+sārada~N	1
+    11:149:4 sārade | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.
+kāpotaka~N	1
+    11:149:5 Kāpotakāni | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.
+aṭṭhi~N	2
+    11:149:6 aṭṭhīni | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.
+    11:150:1 Aṭṭhīnaṁ | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+Janapadakalyāṇī~NAME	1
+    11:150:0 Janapadakalyāṇīrūpanandātherīvatthu | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+Rūpanandā~NAME	1
+    11:150:0 Janapadakalyāṇīrūpanandātherīvatthu | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+maṁsa~N	2
+    11:150:4 maṁsalohitalepanaṁ | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+    11:152:5 Maṁsāni | Lāḷudāyītheravatthu Appassutāyaṁ puriso, balībaddhova jīrati; Maṁsāni tassa vaḍḍhanti, paññā tassa na vaḍḍhati.
+lohita~N	1
+    11:150:4 maṁsalohitalepanaṁ | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+lepana~N	1
+    11:150:4 maṁsalohitalepanaṁ | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+makkha~N	2
+    11:150:11 makkho | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+    26:407:7 makkho | Mahāpanthakattheravatthu Yassa rāgo ca doso ca, māno makkho ca pātito; Sāsaporiva āraggā, tamahaṁ brūmi brāhmaṇaṁ.
+ohita~N	1
+    11:150:13 ohito | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+Mallikā~NAME	1
+    11:151:0 Mallikādevīvatthu | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+jīrati~V	2
+    11:151:1 Jīranti | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+    11:152:4 jīrati | Lāḷudāyītheravatthu Appassutāyaṁ puriso, balībaddhova jīrati; Maṁsāni tassa vaḍḍhanti, paññā tassa na vaḍḍhati.
+ratha~N	3
+    11:151:3 rājarathā | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+    13:171:5 rājarathūpamaṁ | Abhayarājakumāravatthu Etha passathimaṁ lokaṁ, cittaṁ rājarathūpamaṁ; Yattha bālā visīdanti, natthi saṅgo vijānataṁ.
+sucitta~N	1
+    11:151:4 sucittā | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+atho~P	4
+    11:151:5 Atho | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+    17:234:3 atho | Kāyena saṁvutā dhīrā, atho vācāya saṁvutā; Manasā saṁvutā dhīrā, te ve suparisaṁvutā. Kodhavaggo sattarasamo.
+upeti~V	8
+    11:151:8 upeti | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+    11:151:13 upeti | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+pavedeti~V	1
+    11:151:17 pavedayanti | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+Lāḷudāyī~NAME	2
+    11:152:0 Lāḷudāyītheravatthu | Lāḷudāyītheravatthu Appassutāyaṁ puriso, balībaddhova jīrati; Maṁsāni tassa vaḍḍhanti, paññā tassa na vaḍḍhati.
+    18:241:0 Lāḷudāyīvatthu | Lāḷudāyīvatthu Asajjhāyamalā mantā, anuṭṭhānamalā gharā; Malaṁ vaṇṇassa kosajjaṁ, pamādo rakkhato malaṁ.
+suta~N	2
+    11:152:1 Appassutāyaṁ | Lāḷudāyītheravatthu Appassutāyaṁ puriso, balībaddhova jīrati; Maṁsāni tassa vaḍḍhanti, paññā tassa na vaḍḍhati.
+    15:208:4 bahussutañca | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.
+balībadda~N	1
+    11:152:3 balībaddhova | Lāḷudāyītheravatthu Appassutāyaṁ puriso, balībaddhova jīrati; Maṁsāni tassa vaḍḍhanti, paññā tassa na vaḍḍhati.
+udāna~N	1
+    11:153:0 Udānavatthu | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+jāti~N	7
+    11:153:1 Anekajātisaṁsāraṁ | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+    11:153:7 jāti | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+sandhāvati~V	1
+    11:153:2 sandhāvissaṁ | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+nibbisati~V	1
+    11:153:3 anibbisaṁ | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+gaha~N	5
+    11:153:4 Gahakāraṁ | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+    11:154:0 Gahakāraka | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+kāraka~N	1
+    11:154:0 Gahakāraka | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+diṭṭha~N	1
+    11:154:1 diṭṭhosi | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+puna~P	7
+    11:154:2 puna | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+    18:238:10 punaṁ | So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Na punaṁ jātijaraṁ upehisi.
+geha~N	1
+    11:154:3 gehaṁ | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+phāsukā~N	1
+    11:154:8 phāsukā | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+bhagga~N	1
+    11:154:9 bhaggā | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+visaṅkhata~N	1
+    11:154:11 visaṅkhataṁ | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+visaṅkhāra~N	1
+    11:154:12 Visaṅkhāragataṁ | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+taṇhā~N	25
+    11:154:14 taṇhānaṁ | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+    14:180:3 Taṇhā | Yassa jālinī visattikā, Taṇhā natthi kuhiñci netave; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+khaya~N	9
+    11:154:15 khayamajjhagā | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+    14:187:6 Taṇhakkhayarato | Api dibbesu kāmesu, ratiṁ so nādhigacchati; Taṇhakkhayarato hoti, sammāsambuddhasāvako.
+brahmacariya~N	3
+    11:155:2 brahmacariyaṁ | Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+    11:156:1 brahmacariyaṁ | Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Senti cāpātikhīṇāva, purāṇāni anutthunaṁ. Jarāvaggo ekādasamo.
+yobbana~N	2
+    11:155:4 yobbane | Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+    11:156:3 yobbane | Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Senti cāpātikhīṇāva, purāṇāni anutthunaṁ. Jarāvaggo ekādasamo.
+jiṇṇa~N	2
+    11:155:6 Jiṇṇakoñcāva | Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+    19:260:12 moghajiṇṇo”ti | Lakuṇḍakabhaddiyattheravatthu Na tena thero so hoti, yenassa palitaṁ siro; Paripakko vayo tassa, “moghajiṇṇo”ti vuccati.
+koñca~N	1
+    11:155:6 Jiṇṇakoñcāva | Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+maccha~N	1
+    11:155:8 khīṇamaccheva | Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+cāpa~N	2
+    11:156:6 cāpātikhīṇāva | Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Senti cāpātikhīṇāva, purāṇāni anutthunaṁ. Jarāvaggo ekādasamo.
+    23:320:3 cāpato | Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano.
+atikhīṇa~N	1
+    11:156:6 cāpātikhīṇāva | Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Senti cāpātikhīṇāva, purāṇāni anutthunaṁ. Jarāvaggo ekādasamo.
+purāṇa~N	1
+    11:156:7 purāṇāni | Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Senti cāpātikhīṇāva, purāṇāni anutthunaṁ. Jarāvaggo ekādasamo.
+anutthunāti~V	1
+    11:156:8 anutthunaṁ | Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Senti cāpātikhīṇāva, purāṇāni anutthunaṁ. Jarāvaggo ekādasamo.
+ekādasama~N	1
+    11:156:10 ekādasamo | Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Senti cāpātikhīṇāva, purāṇāni anutthunaṁ. Jarāvaggo ekādasamo.
+surakkhita~N	1
+    12:157:5 surakkhitaṁ | Attānañce piyaṁ jaññā, rakkheyya naṁ surakkhitaṁ; Tiṇṇaṁ aññataraṁ yāmaṁ, paṭijaggeyya paṇḍito.
+yāma~N	1
+    12:157:8 yāmaṁ | Attānañce piyaṁ jaññā, rakkheyya naṁ surakkhitaṁ; Tiṇṇaṁ aññataraṁ yāmaṁ, paṭijaggeyya paṇḍito.
+paṭijaggati~V	1
+    12:157:9 paṭijaggeyya | Attānañce piyaṁ jaññā, rakkheyya naṁ surakkhitaṁ; Tiṇṇaṁ aññataraṁ yāmaṁ, paṭijaggeyya paṇḍito.
+Upananda~NAME	1
+    12:158:0 Upanandasakyaputtattheravatthu | Upanandasakyaputtattheravatthu Attānameva paṭhamaṁ, patirūpe nivesaye; Athaññamanusāseyya, na kilisseyya paṇḍito.
+patirūpa~N	1
+    12:158:3 patirūpe | Upanandasakyaputtattheravatthu Attānameva paṭhamaṁ, patirūpe nivesaye; Athaññamanusāseyya, na kilisseyya paṇḍito.
+niveseti~V	2
+    12:158:4 nivesaye | Upanandasakyaputtattheravatthu Attānameva paṭhamaṁ, patirūpe nivesaye; Athaññamanusāseyya, na kilisseyya paṇḍito.
+    20:282:14 niveseyya | Poṭṭhilattheravatthu Yogā ve jāyatī bhūri, ayogā bhūrisaṅkhayo; Etaṁ dvedhāpathaṁ ñatvā, bhavāya vibhavāya ca; Tathāttānaṁ niveseyya, yathā bhūri pavaḍḍhati.
+kilissati~V	1
+    12:158:7 kilisseyya | Upanandasakyaputtattheravatthu Attānameva paṭhamaṁ, patirūpe nivesaye; Athaññamanusāseyya, na kilisseyya paṇḍito.
+padhānika~N	1
+    12:159:0 Padhānikatissattheravatthu | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.
+tathā~P	4
+    12:159:2 tathā | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.
+    12:162:7 tathattānaṁ | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.
+kira~P	1
+    12:159:10 kira | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.
+duddama~N	1
+    12:159:11 duddamo | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.
+Kumārakassapa~NAME	1
+    12:160:0 Kumārakassapamātuttherivatthu | Kumārakassapamātuttherivatthu Attā hi attano nātho, ko hi nātho paro siyā; Attanā hi sudantena, nāthaṁ labhati dullabhaṁ.
+nātha~N	5
+    12:160:4 nātho | Kumārakassapamātuttherivatthu Attā hi attano nātho, ko hi nātho paro siyā; Attanā hi sudantena, nāthaṁ labhati dullabhaṁ.
+    12:160:7 nātho | Kumārakassapamātuttherivatthu Attā hi attano nātho, ko hi nātho paro siyā; Attanā hi sudantena, nāthaṁ labhati dullabhaṁ.
+dullabha~N	2
+    12:160:15 dullabhaṁ | Kumārakassapamātuttherivatthu Attā hi attano nātho, ko hi nātho paro siyā; Attanā hi sudantena, nāthaṁ labhati dullabhaṁ.
+    14:193:1 Dullabho | Ānandattherapañhavatthu Dullabho purisājañño, na so sabbattha jāyati; Yattha so jāyati dhīro, taṁ kulaṁ sukhamedhati.
+Mahākāla~NAME	1
+    12:161:0 Mahākālaupāsakavatthu | Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.
+ja~N	2
+    12:161:5 Attajaṁ | Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.
+    26:396:5 yonijaṁ | Ekabrāhmaṇavatthu Na cāhaṁ brāhmaṇaṁ brūmi, yonijaṁ mattisambhavaṁ; Bhovādi nāma so hoti, sace hoti sakiñcano; Akiñcanaṁ anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+sambhava~N	2
+    12:161:6 attasambhavaṁ | Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.
+    26:396:6 mattisambhavaṁ | Ekabrāhmaṇavatthu Na cāhaṁ brāhmaṇaṁ brūmi, yonijaṁ mattisambhavaṁ; Bhovādi nāma so hoti, sace hoti sakiñcano; Akiñcanaṁ anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+abhimatthati~V	1
+    12:161:7 Abhimatthati | Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.
+vajira~N	1
+    12:161:9 Vajiraṁvasmamayaṁ | Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.
+asman~N	1
+    12:161:9 Vajiraṁvasmamayaṁ | Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.
+maṇi~N	2
+    12:161:10 maṇiṁ | Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.
+    24:345:9 maṇikuṇḍalesu | Bandhanāgāravatthu Na taṁ daḷhaṁ bandhanamāhu dhīrā, Yadāyasaṁ dārujapabbajañca; Sārattarattā maṇikuṇḍalesu, Puttesu dāresu ca yā apekkhā.
+accanta~N	1
+    12:162:2 accantadussilyaṁ | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.
+dussīlya~N	1
+    12:162:2 accantadussilyaṁ | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.
+māluvā~N	2
+    12:162:3 māluvā | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.
+    24:334:4 māluvā | Manujassa pamattacārino, Taṇhā vaḍḍhati māluvā viya; So plavatī hurā huraṁ, Phalamicchaṁva vanasmi vānaro.
+sāla~N	1
+    12:162:4 sālamivotthataṁ | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.
+otthata~N	1
+    12:162:4 sālamivotthataṁ | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.
+saṅgha~N	4
+    12:163:0 Saṅghabhedaparisakkanavatthu | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+    14:190:4 saṅghañca | Yo ca buddhañca dhammañca, saṅghañca saraṇaṁ gato; Cattāri ariyasaccāni, sammappaññāya passati.
+parisakkana~N	1
+    12:163:0 Saṅghabhedaparisakkanavatthu | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+sukara~N	1
+    12:163:1 Sukarāni | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+hita~N	2
+    12:163:4 ahitāni | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+    12:163:8 hitañca | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+parama~N	11
+    12:163:12 paramadukkaraṁ | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+    14:184:1 paramaṁ | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+dukkara~N	1
+    12:163:12 paramadukkaraṁ | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+Kāla~NAME	2
+    12:164:0 Kālattheravatthu | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+    13:178:0 Anāthapiṇḍikaputtakālavatthu | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+sāsana~N	6
+    12:164:2 sāsanaṁ | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+    14:183:8 sāsanaṁ | Ānandattherapañhavatthu Sabbapāpassa akaraṇaṁ, kusalassa upasampadā; Sacittapariyodapanaṁ, etaṁ buddhāna sāsanaṁ.
+paṭikkosati~V	1
+    12:164:6 Paṭikkosati | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+diṭṭhi~N	6
+    12:164:8 diṭṭhiṁ | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+    13:167:7 Micchādiṭṭhiṁ | Hīnaṁ dhammaṁ na seveyya, pamādena na saṁvase; Micchādiṭṭhiṁ na seveyya, na siyā lokavaḍḍhano.
+nissayati~V	1
+    12:164:9 nissāya | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+kaṭṭhaka~N	1
+    12:164:12 kaṭṭhakasseva | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+ghāta~N	1
+    12:164:13 attaghātāya | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+phalati~V	1
+    12:164:14 phallati | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+Cūḷakāla~NAME	1
+    12:165:0 Cūḷakālaupāsakavatthu | Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye.
+saṅkilissati~V	1
+    12:165:6 saṅkilissati | Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye.
+visujjhati~V	1
+    12:165:11 visujjhati | Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye.
+suddhi~N	2
+    12:165:12 Suddhī | Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye.
+    12:165:13 asuddhi | Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye.
+paccatta~N	1
+    12:165:14 paccattaṁ | Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye.
+visodheti~V	3
+    12:165:17 visodhaye | Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye.
+    20:281:11 visodhaye | Sūkarapetavatthu Vācānurakkhī manasā susaṁvuto, Kāyena ca nākusalaṁ kayirā; Ete tayo kammapathe visodhaye, Ārādhaye maggamisippaveditaṁ.
+Attadattha~NAME	1
+    12:166:0 Attadatthattheravatthu | Attadatthattheravatthu Attadatthaṁ paratthena, bahunāpi na hāpaye; Attadatthamabhiññāya, sadatthapasuto siyā. Attavaggo dvādasamo.
+hāpeti~V	1
+    12:166:5 hāpaye | Attadatthattheravatthu Attadatthaṁ paratthena, bahunāpi na hāpaye; Attadatthamabhiññāya, sadatthapasuto siyā. Attavaggo dvādasamo.
+pasuta~N	2
+    12:166:7 sadatthapasuto | Attadatthattheravatthu Attadatthaṁ paratthena, bahunāpi na hāpaye; Attadatthamabhiññāya, sadatthapasuto siyā. Attavaggo dvādasamo.
+    14:181:2 jhānapasutā | Devorohaṇavatthu Ye jhānapasutā dhīrā, nekkhammūpasame ratā; Devāpi tesaṁ pihayanti, sambuddhānaṁ satīmataṁ.
+dvādasama~N	1
+    12:166:10 dvādasamo | Attadatthattheravatthu Attadatthaṁ paratthena, bahunāpi na hāpaye; Attadatthamabhiññāya, sadatthapasuto siyā. Attavaggo dvādasamo.
+sevati~V	4
+    13:167:3 seveyya | Hīnaṁ dhammaṁ na seveyya, pamādena na saṁvase; Micchādiṭṭhiṁ na seveyya, na siyā lokavaḍḍhano.
+    13:167:9 seveyya | Hīnaṁ dhammaṁ na seveyya, pamādena na saṁvase; Micchādiṭṭhiṁ na seveyya, na siyā lokavaḍḍhano.
+saṁvasati~V	1
+    13:167:6 saṁvase | Hīnaṁ dhammaṁ na seveyya, pamādena na saṁvase; Micchādiṭṭhiṁ na seveyya, na siyā lokavaḍḍhano.
+vaḍḍhana~N	1
+    13:167:12 lokavaḍḍhano | Hīnaṁ dhammaṁ na seveyya, pamādena na saṁvase; Micchādiṭṭhiṁ na seveyya, na siyā lokavaḍḍhano.
+Suddhodana~NAME	1
+    13:168:0 Suddhodanavatthu | Suddhodanavatthu Uttiṭṭhe nappamajjeyya, dhammaṁ sucaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+uttiṭṭhati~V	1
+    13:168:1 Uttiṭṭhe | Suddhodanavatthu Uttiṭṭhe nappamajjeyya, dhammaṁ sucaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+pamajjati~V	4
+    13:168:2 nappamajjeyya | Suddhodanavatthu Uttiṭṭhe nappamajjeyya, dhammaṁ sucaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+    13:172:4 pamajjitvā | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+sucarita~N	5
+    13:168:4 sucaritaṁ | Suddhodanavatthu Uttiṭṭhe nappamajjeyya, dhammaṁ sucaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+    13:169:2 sucaritaṁ | Dhammaṁ care sucaritaṁ, na naṁ duccaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+duccarita~N	6
+    13:169:5 duccaritaṁ | Dhammaṁ care sucaritaṁ, na naṁ duccaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+    17:231:6 Kāyaduccaritaṁ | Chabbaggiyavatthu Kāyappakopaṁ rakkheyya, kāyena saṁvuto siyā; Kāyaduccaritaṁ hitvā, kāyena sucaritaṁ care.
+vipassaka~N	1
+    13:170:0 Pañcasatavipassakabhikkhuvatthu | Pañcasatavipassakabhikkhuvatthu Yathā pubbuḷakaṁ passe, yathā passe marīcikaṁ; Evaṁ lokaṁ avekkhantaṁ, maccurājā na passati.
+pubbuḷaka~N	1
+    13:170:2 pubbuḷakaṁ | Pañcasatavipassakabhikkhuvatthu Yathā pubbuḷakaṁ passe, yathā passe marīcikaṁ; Evaṁ lokaṁ avekkhantaṁ, maccurājā na passati.
+marīcikā~N	1
+    13:170:6 marīcikaṁ | Pañcasatavipassakabhikkhuvatthu Yathā pubbuḷakaṁ passe, yathā passe marīcikaṁ; Evaṁ lokaṁ avekkhantaṁ, maccurājā na passati.
+Abhaya~NAME	1
+    13:171:0 Abhayarājakumāravatthu | Abhayarājakumāravatthu Etha passathimaṁ lokaṁ, cittaṁ rājarathūpamaṁ; Yattha bālā visīdanti, natthi saṅgo vijānataṁ.
+visīdati~V	1
+    13:171:8 visīdanti | Abhayarājakumāravatthu Etha passathimaṁ lokaṁ, cittaṁ rājarathūpamaṁ; Yattha bālā visīdanti, natthi saṅgo vijānataṁ.
+saṅga~N	5
+    13:171:10 saṅgo | Abhayarājakumāravatthu Etha passathimaṁ lokaṁ, cittaṁ rājarathūpamaṁ; Yattha bālā visīdanti, natthi saṅgo vijānataṁ.
+    24:342:6 Saṁyojanasaṅgasattakā | Tasiṇāya purakkhatā pajā, Parisappanti sasova bandhito; Saṁyojanasaṅgasattakā, Dukkhamupenti punappunaṁ cirāya.
+Sammajjana~NAME	1
+    13:172:0 Sammajjanattheravatthu | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+pubbe~P	2
+    13:172:3 pubbe | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+    26:423:1 Pubbenivāsaṁ | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+pacchā~P	3
+    13:172:5 pacchā | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+    22:314:4 pacchā | Issāpakataitthivatthu Akataṁ dukkaṭaṁ seyyo, pacchā tappati dukkaṭaṁ; Katañca sukataṁ seyyo, yaṁ katvā nānutappati.
+pabhāseti~V	3
+    13:172:10 pabhāseti | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+    13:173:9 pabhāseti | Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+abbha~N	3
+    13:172:11 abbhā | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+    13:173:10 abbhā | Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+mutta~N	6
+    13:172:12 muttova | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+    13:173:11 muttova | Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+candimā~N	5
+    13:172:13 candimā | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+    13:173:12 candimā | Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+Aṅgulimāla~NAME	2
+    13:173:0 Aṅgulimālattheravatthu | Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+    26:422:0 Aṅgulimālattheravatthu | Aṅgulimālattheravatthu Usabhaṁ pavaraṁ vīraṁ, mahesiṁ vijitāvinaṁ; Anejaṁ nhātakaṁ buddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+pidhīyati~V	1
+    13:173:6 pidhīyati | Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+pesakāra~N	1
+    13:174:0 Pesakāradhītāvatthu | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.
+dhītar~N	1
+    13:174:0 Pesakāradhītāvatthu | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.
+tanuka~N	1
+    13:174:4 tanukettha | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.
+vipassati~V	2
+    13:174:5 vipassati | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.
+    25:373:9 vipassato | Suññāgāraṁ paviṭṭhassa, santacittassa bhikkhuno; Amānusī rati hoti, sammā dhammaṁ vipassato.
+sakuṇa~N	1
+    13:174:6 Sakuṇo | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.
+jāla~N	3
+    13:174:7 jālamuttova | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.
+    18:251:9 jālaṁ | Pañcaupāsakavatthu Natthi rāgasamo aggi, natthi dosasamo gaho; Natthi mohasamaṁ jālaṁ, natthi taṇhāsamā nadī.
+ādicca~N	4
+    13:175:1 Haṁsādiccapathe | Tiṁsabhikkhuvatthu Haṁsādiccapathe yanti, ākāse yanti iddhiyā; Nīyanti dhīrā lokamhā, jetvā māraṁ savāhiniṁ.
+    26:387:3 ādicco | Ānandattheravatthu Divā tapati ādicco, rattimābhāti candimā; Sannaddho khattiyo tapati, jhāyī tapati brāhmaṇo; Atha sabbamahorattiṁ, buddho tapati tejasā.
+iddhi~N	1
+    13:175:5 iddhiyā | Tiṁsabhikkhuvatthu Haṁsādiccapathe yanti, ākāse yanti iddhiyā; Nīyanti dhīrā lokamhā, jetvā māraṁ savāhiniṁ.
+nīyati~V	1
+    13:175:6 Nīyanti | Tiṁsabhikkhuvatthu Haṁsādiccapathe yanti, ākāse yanti iddhiyā; Nīyanti dhīrā lokamhā, jetvā māraṁ savāhiniṁ.
+vāhinī~N	1
+    13:175:11 savāhiniṁ | Tiṁsabhikkhuvatthu Haṁsādiccapathe yanti, ākāse yanti iddhiyā; Nīyanti dhīrā lokamhā, jetvā māraṁ savāhiniṁ.
+Ciñcā~NAME	1
+    13:176:0 Ciñcamāṇavikāvatthu | Ciñcamāṇavikāvatthu Ekaṁ dhammaṁ atītassa, musāvādissa jantuno; Vitiṇṇaparalokassa, natthi pāpaṁ akāriyaṁ.
+māṇavikā~N	1
+    13:176:0 Ciñcamāṇavikāvatthu | Ciñcamāṇavikāvatthu Ekaṁ dhammaṁ atītassa, musāvādissa jantuno; Vitiṇṇaparalokassa, natthi pāpaṁ akāriyaṁ.
+atīta~N	2
+    13:176:3 atītassa | Ciñcamāṇavikāvatthu Ekaṁ dhammaṁ atītassa, musāvādissa jantuno; Vitiṇṇaparalokassa, natthi pāpaṁ akāriyaṁ.
+    22:315:13 Khaṇātītā | Sambahulabhikkhuvatthu Nagaraṁ yathā paccantaṁ, guttaṁ santarabāhiraṁ; Evaṁ gopetha attānaṁ, khaṇo vo mā upaccagā; Khaṇātītā hi socanti, nirayamhi samappitā.
+musā~P	1
+    13:176:4 musāvādissa | Ciñcamāṇavikāvatthu Ekaṁ dhammaṁ atītassa, musāvādissa jantuno; Vitiṇṇaparalokassa, natthi pāpaṁ akāriyaṁ.
+kāriya~N	1
+    13:176:9 akāriyaṁ | Ciñcamāṇavikāvatthu Ekaṁ dhammaṁ atītassa, musāvādissa jantuno; Vitiṇṇaparalokassa, natthi pāpaṁ akāriyaṁ.
+dāna~N	6
+    13:177:0 Asadisadānavatthu | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha.
+    13:177:9 dānaṁ | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha.
+kadariya~N	2
+    13:177:3 kadariyā | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha.
+    17:223:8 kadariyaṁ | Uttarāupāsikavatthu Akkodhena jine kodhaṁ, asādhuṁ sādhunā jine; Jine kadariyaṁ dānena, saccenālikavādinaṁ.
+vajati~V	2
+    13:177:5 vajanti | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha.
+    24:347:9 vajanti | Khemātherīvatthu Ye rāgarattānupatanti sotaṁ, Sayaṅkataṁ makkaṭakova jālaṁ; Etampi chetvāna vajanti dhīrā, Anapekkhino sabbadukkhaṁ pahāya.
+anumodati~V	1
+    13:177:13 anumodamāno | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha.
+sukhin~N	2
+    13:177:17 sukhī | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha.
+    15:206:9 sukhī | Sakkavatthu Sāhu dassanamariyānaṁ, sannivāso sadā sukho; Adassanena bālānaṁ, niccameva sukhī siyā.
+parattha~P	2
+    13:177:18 parattha | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha.
+    22:306:16 parattha | Abhūtavādī nirayaṁ upeti, Yo vāpi katvā na karomi cāha; Ubhopi te pecca samā bhavanti, Nihīnakammā manujā parattha.
+rajja~N	1
+    13:178:2 ekarajjena | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+gamana~N	2
+    13:178:4 gamanena | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+    20:289:4 Nibbānagamanaṁ | Etamatthavasaṁ ñatvā, paṇḍito sīlasaṁvuto; Nibbānagamanaṁ maggaṁ, khippameva visodhaye. Maggavaggo vīsatimo.
+ādhipacca~N	1
+    13:178:6 Sabbalokādhipaccena | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+sotāpatti~N	1
+    13:178:7 sotāpattiphalaṁ | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+vara~N	4
+    13:178:8 varaṁ | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+    19:268:11 varamādāya | Titthiyavatthu Na monena munī hoti, mūḷharūpo aviddasu; Yo ca tulaṁva paggayha, varamādāya paṇḍito.
+terasama~N	1
+    13:178:10 terasamo | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+avajīyati~V	1
+    14:179:2 nāvajīyati | Yassa jitaṁ nāvajīyati, Jitaṁ yassa noyāti koci loke; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+no~P	3
+    14:179:5 noyāti | Yassa jitaṁ nāvajīyati, Jitaṁ yassa noyāti koci loke; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+    23:329:0 No | No ce labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Rājāva raṭṭhaṁ vijitaṁ pahāya, Eko care mātaṅgaraññeva nāgo.
+jālin~N	1
+    14:180:1 jālinī | Yassa jālinī visattikā, Taṇhā natthi kuhiñci netave; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+visattikā~N	2
+    14:180:2 visattikā | Yassa jālinī visattikā, Taṇhā natthi kuhiñci netave; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+    24:335:6 visattikā | Yaṁ esā sahate jammī, taṇhā loke visattikā; Sokā tassa pavaḍḍhanti, abhivaṭṭhaṁva bīraṇaṁ.
+kuhiṁ~P	1
+    14:180:5 kuhiñci | Yassa jālinī visattikā, Taṇhā natthi kuhiñci netave; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+orohaṇa~N	1
+    14:181:0 Devorohaṇavatthu | Devorohaṇavatthu Ye jhānapasutā dhīrā, nekkhammūpasame ratā; Devāpi tesaṁ pihayanti, sambuddhānaṁ satīmataṁ.
+jhāna~N	3
+    14:181:2 jhānapasutā | Devorohaṇavatthu Ye jhānapasutā dhīrā, nekkhammūpasame ratā; Devāpi tesaṁ pihayanti, sambuddhānaṁ satīmataṁ.
+    25:372:1 jhānaṁ | Natthi jhānaṁ apaññassa, paññā natthi ajhāyato; Yamhi jhānañca paññā ca, sa ve nibbānasantike.
+nekkhamma~N	2
+    14:181:4 nekkhammūpasame | Devorohaṇavatthu Ye jhānapasutā dhīrā, nekkhammūpasame ratā; Devāpi tesaṁ pihayanti, sambuddhānaṁ satīmataṁ.
+    19:272:1 nekkhammasukhaṁ | Phusāmi nekkhammasukhaṁ, aputhujjanasevitaṁ; Bhikkhu vissāsamāpādi, appatto āsavakkhayaṁ. Dhammaṭṭhavaggo ekūnavīsatimo.
+upasama~N	6
+    14:181:4 nekkhammūpasame | Devorohaṇavatthu Ye jhānapasutā dhīrā, nekkhammūpasame ratā; Devāpi tesaṁ pihayanti, sambuddhānaṁ satīmataṁ.
+    14:191:8 dukkhūpasamagāminaṁ | Dukkhaṁ dukkhasamuppādaṁ, dukkhassa ca atikkamaṁ; Ariyaṁ caṭṭhaṅgikaṁ maggaṁ, dukkhūpasamagāminaṁ.
+sambuddha~N	1
+    14:181:9 sambuddhānaṁ | Devorohaṇavatthu Ye jhānapasutā dhīrā, nekkhammūpasame ratā; Devāpi tesaṁ pihayanti, sambuddhānaṁ satīmataṁ.
+Erakapatta~NAME	1
+    14:182:0 Erakapattanāgarājavatthu | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.
+nāga~N	10
+    14:182:0 Erakapattanāgarājavatthu | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.
+    23:320:1 nāgova | Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano.
+kiccha~N	4
+    14:182:1 Kiccho | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.
+    14:182:3 kicchaṁ | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.
+paṭilābha~N	2
+    14:182:2 manussapaṭilābho | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.
+    23:333:9 paṭilābho | Sukhaṁ yāva jarā sīlaṁ, sukhā saddhā patiṭṭhitā; Sukho paññāya paṭilābho, pāpānaṁ akaraṇaṁ sukhaṁ. Nāgavaggo tevīsatimo.
+uppāda~N	2
+    14:182:9 buddhānamuppādo | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.
+    14:194:2 buddhānamuppādo | Sambahulabhikkhuvatthu Sukho buddhānamuppādo, sukhā saddhammadesanā; Sukhā saṅghassa sāmaggī, samaggānaṁ tapo sukho.
+karaṇa~N	2
+    14:183:2 akaraṇaṁ | Ānandattherapañhavatthu Sabbapāpassa akaraṇaṁ, kusalassa upasampadā; Sacittapariyodapanaṁ, etaṁ buddhāna sāsanaṁ.
+    23:333:11 akaraṇaṁ | Sukhaṁ yāva jarā sīlaṁ, sukhā saddhā patiṭṭhitā; Sukho paññāya paṭilābho, pāpānaṁ akaraṇaṁ sukhaṁ. Nāgavaggo tevīsatimo.
+upasampadā~N	1
+    14:183:4 upasampadā | Ānandattherapañhavatthu Sabbapāpassa akaraṇaṁ, kusalassa upasampadā; Sacittapariyodapanaṁ, etaṁ buddhāna sāsanaṁ.
+pariyodapana~N	1
+    14:183:5 Sacittapariyodapanaṁ | Ānandattherapañhavatthu Sabbapāpassa akaraṇaṁ, kusalassa upasampadā; Sacittapariyodapanaṁ, etaṁ buddhāna sāsanaṁ.
+khanti~N	2
+    14:184:0 Khantī | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+    26:399:6 Khantībalaṁ | Akkosakabhāradvājavatthu Akkosaṁ vadhabandhañca, aduṭṭho yo titikkhati; Khantībalaṁ balānīkaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+tapo~N	2
+    14:184:2 tapo | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+    14:194:9 tapo | Sambahulabhikkhuvatthu Sukho buddhānamuppādo, sukhā saddhammadesanā; Sukhā saṅghassa sāmaggī, samaggānaṁ tapo sukho.
+titikkhā~N	1
+    14:184:3 titikkhā | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+vadati~V	2
+    14:184:6 vadanti | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+    24:337:2 vadāmi | Taṁ vo vadāmi bhaddaṁ vo, yāvantettha samāgatā; Taṇhāya mūlaṁ khaṇatha, usīratthova bīraṇaṁ; Mā vo naḷaṁva sotova, māro bhañji punappunaṁ.
+upaghātin~N	1
+    14:184:11 parūpaghātī | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+viheṭheti~V	1
+    14:184:16 viheṭhayanto | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+upavāda~N	1
+    14:185:0 Anūpavādo | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+upaghāta~N	1
+    14:185:1 anūpaghāto | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+pātimokkha~N	2
+    14:185:2 Pātimokkhe | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+    25:375:7 pātimokkhe | Tatrāyamādi bhavati, idha paññassa bhikkhuno; Indriyagutti santuṭṭhi, pātimokkhe ca saṁvaro.
+saṁvara~N	10
+    14:185:4 saṁvaro | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+    25:360:1 saṁvaro | Cakkhunā saṁvaro sādhu, sādhu sotena saṁvaro; Ghānena saṁvaro sādhu, sādhu jivhāya saṁvaro.
+mattaññutā~N	1
+    14:185:5 Mattaññutā | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+bhatta~N	1
+    14:185:7 bhattasmiṁ | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+panta~N	1
+    14:185:8 Pantañca | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+sayana~N	2
+    14:185:9 sayanāsanaṁ | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+    19:271:9 vivittasayanena | Sambahulasīlādisampannabhikkhuvatthu Na sīlabbatamattena, bāhusaccena vā pana; Atha vā samādhilābhena, vivittasayanena vā.
+āsana~N	2
+    14:185:9 sayanāsanaṁ | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+    21:305:1 Ekāsanaṁ | Ekavihārittheravatthu Ekāsanaṁ ekaseyyaṁ, eko caramatandito; Eko damayamattānaṁ, vanante ramito siyā. Pakiṇṇakavaggo ekavīsatimo.
+adhicitta~N	1
+    14:185:10 Adhicitte | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+āyoga~N	1
+    14:185:12 āyogo | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+abhirata~N	2
+    14:186:0 Anabhiratabhikkhuvatthu | Anabhiratabhikkhuvatthu Na kahāpaṇavassena, titti kāmesu vijjati; Appassādā dukhā kāmā, iti viññāya paṇḍito.
+    18:254:7 Papañcābhiratā | Subhaddaparibbājakavatthu Ākāseva padaṁ natthi, samaṇo natthi bāhire; Papañcābhiratā pajā, nippapañcā tathāgatā.
+kahāpaṇa~N	1
+    14:186:2 kahāpaṇavassena | Anabhiratabhikkhuvatthu Na kahāpaṇavassena, titti kāmesu vijjati; Appassādā dukhā kāmā, iti viññāya paṇḍito.
+titti~N	1
+    14:186:3 titti | Anabhiratabhikkhuvatthu Na kahāpaṇavassena, titti kāmesu vijjati; Appassādā dukhā kāmā, iti viññāya paṇḍito.
+assāda~N	1
+    14:186:6 Appassādā | Anabhiratabhikkhuvatthu Na kahāpaṇavassena, titti kāmesu vijjati; Appassādā dukhā kāmā, iti viññāya paṇḍito.
+dibba~N	3
+    14:187:1 dibbesu | Api dibbesu kāmesu, ratiṁ so nādhigacchati; Taṇhakkhayarato hoti, sammāsambuddhasāvako.
+    18:236:9 Dibbaṁ | So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Dibbaṁ ariyabhūmiṁ upehisi.
+Aggidatta~NAME	1
+    14:188:0 Aggidattabrāhmaṇavatthu | Aggidattabrāhmaṇavatthu Bahuṁ ve saraṇaṁ yanti, pabbatāni vanāni ca; Ārāmarukkhacetyāni, manussā bhayatajjitā.
+saraṇa~N	8
+    14:188:3 saraṇaṁ | Aggidattabrāhmaṇavatthu Bahuṁ ve saraṇaṁ yanti, pabbatāni vanāni ca; Ārāmarukkhacetyāni, manussā bhayatajjitā.
+    14:189:2 saraṇaṁ | Netaṁ kho saraṇaṁ khemaṁ, netaṁ saraṇamuttamaṁ; Netaṁ saraṇamāgamma, sabbadukkhā pamuccati.
+ārāma~N	2
+    14:188:8 Ārāmarukkhacetyāni | Aggidattabrāhmaṇavatthu Bahuṁ ve saraṇaṁ yanti, pabbatāni vanāni ca; Ārāmarukkhacetyāni, manussā bhayatajjitā.
+    25:364:1 Dhammārāmo | Dhammārāmattheravatthu Dhammārāmo dhammarato, dhammaṁ anuvicintayaṁ; Dhammaṁ anussaraṁ bhikkhu, saddhammā na parihāyati.
+cetiya~N	2
+    14:188:8 Ārāmarukkhacetyāni | Aggidattabrāhmaṇavatthu Bahuṁ ve saraṇaṁ yanti, pabbatāni vanāni ca; Ārāmarukkhacetyāni, manussā bhayatajjitā.
+    14:195:0 Kassapadasabalassasuvaṇṇacetiyavatthu | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+tajjita~N	1
+    14:188:10 bhayatajjitā | Aggidattabrāhmaṇavatthu Bahuṁ ve saraṇaṁ yanti, pabbatāni vanāni ca; Ārāmarukkhacetyāni, manussā bhayatajjitā.
+khema~N	2
+    14:189:3 khemaṁ | Netaṁ kho saraṇaṁ khemaṁ, netaṁ saraṇamuttamaṁ; Netaṁ saraṇamāgamma, sabbadukkhā pamuccati.
+    14:192:3 khemaṁ | Etaṁ kho saraṇaṁ khemaṁ, etaṁ saraṇamuttamaṁ; Etaṁ saraṇamāgamma, sabbadukkhā pamuccati.
+pamuccati~V	4
+    14:189:9 pamuccati | Netaṁ kho saraṇaṁ khemaṁ, netaṁ saraṇamuttamaṁ; Netaṁ saraṇamāgamma, sabbadukkhā pamuccati.
+    14:192:9 pamuccati | Etaṁ kho saraṇaṁ khemaṁ, etaṁ saraṇamuttamaṁ; Etaṁ saraṇamāgamma, sabbadukkhā pamuccati.
+samuppāda~N	1
+    14:191:1 dukkhasamuppādaṁ | Dukkhaṁ dukkhasamuppādaṁ, dukkhassa ca atikkamaṁ; Ariyaṁ caṭṭhaṅgikaṁ maggaṁ, dukkhūpasamagāminaṁ.
+atikkama~N	1
+    14:191:4 atikkamaṁ | Dukkhaṁ dukkhasamuppādaṁ, dukkhassa ca atikkamaṁ; Ariyaṁ caṭṭhaṅgikaṁ maggaṁ, dukkhūpasamagāminaṁ.
+aṭṭhaṅgika~N	2
+    14:191:6 caṭṭhaṅgikaṁ | Dukkhaṁ dukkhasamuppādaṁ, dukkhassa ca atikkamaṁ; Ariyaṁ caṭṭhaṅgikaṁ maggaṁ, dukkhūpasamagāminaṁ.
+    20:273:0 Maggānaṭṭhaṅgiko | Maggānaṭṭhaṅgiko seṭṭho, saccānaṁ caturo padā; Virāgo seṭṭho dhammānaṁ, dvipadānañca cakkhumā.
+ājañña~N	1
+    14:193:2 purisājañño | Ānandattherapañhavatthu Dullabho purisājañño, na so sabbattha jāyati; Yattha so jāyati dhīro, taṁ kulaṁ sukhamedhati.
+edhati~V	1
+    14:193:13 sukhamedhati | Ānandattherapañhavatthu Dullabho purisājañño, na so sabbattha jāyati; Yattha so jāyati dhīro, taṁ kulaṁ sukhamedhati.
+desanā~N	1
+    14:194:4 saddhammadesanā | Sambahulabhikkhuvatthu Sukho buddhānamuppādo, sukhā saddhammadesanā; Sukhā saṅghassa sāmaggī, samaggānaṁ tapo sukho.
+sāmaggī~N	1
+    14:194:7 sāmaggī | Sambahulabhikkhuvatthu Sukho buddhānamuppādo, sukhā saddhammadesanā; Sukhā saṅghassa sāmaggī, samaggānaṁ tapo sukho.
+samagga~N	1
+    14:194:8 samaggānaṁ | Sambahulabhikkhuvatthu Sukho buddhānamuppādo, sukhā saddhammadesanā; Sukhā saṅghassa sāmaggī, samaggānaṁ tapo sukho.
+Kassapa~NAME	1
+    14:195:0 Kassapadasabalassasuvaṇṇacetiyavatthu | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+dasabala~N	1
+    14:195:0 Kassapadasabalassasuvaṇṇacetiyavatthu | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+suvaṇṇa~N	1
+    14:195:0 Kassapadasabalassasuvaṇṇacetiyavatthu | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+araha~N	1
+    14:195:1 Pūjārahe | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+papañca~N	2
+    14:195:7 Papañcasamatikkante | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+    18:254:7 Papañcābhiratā | Subhaddaparibbājakavatthu Ākāseva padaṁ natthi, samaṇo natthi bāhire; Papañcābhiratā pajā, nippapañcā tathāgatā.
+samatikkanta~N	1
+    14:195:7 Papañcasamatikkante | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+tiṇṇa~N	3
+    14:195:8 tiṇṇasokapariddave | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+    25:370:10 oghatiṇṇo”ti | Pañca chinde pañca jahe, pañca cuttari bhāvaye; Pañca saṅgātigo bhikkhu, “oghatiṇṇo”ti vuccati.
+parideva~N	1
+    14:195:8 tiṇṇasokapariddave | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+nibbuta~N	3
+    14:196:3 nibbute | Te tādise pūjayato, nibbute akutobhaye; Na sakkā puññaṁ saṅkhātuṁ, imettamapi kenaci. Buddhavaggo cuddasamo. Paṭhamabhāṇavāraṁ.
+    26:406:4 nibbutaṁ | Sāmaṇerānaṁvatthu Aviruddhaṁ viruddhesu, attadaṇḍesu nibbutaṁ; Sādānesu anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+sakkā~P	1
+    14:196:6 sakkā | Te tādise pūjayato, nibbute akutobhaye; Na sakkā puññaṁ saṅkhātuṁ, imettamapi kenaci. Buddhavaggo cuddasamo. Paṭhamabhāṇavāraṁ.
+saṅkhāti~V	2
+    14:196:8 saṅkhātuṁ | Te tādise pūjayato, nibbute akutobhaye; Na sakkā puññaṁ saṅkhātuṁ, imettamapi kenaci. Buddhavaggo cuddasamo. Paṭhamabhāṇavāraṁ.
+    19:267:5 Saṅkhāya | Yodha puññañca pāpañca, bāhetvā brahmacariyavā; Saṅkhāya loke carati, sa ve “bhikkhū”ti vuccati.
+cuddasama~N	1
+    14:196:12 cuddasamo | Te tādise pūjayato, nibbute akutobhaye; Na sakkā puññaṁ saṅkhātuṁ, imettamapi kenaci. Buddhavaggo cuddasamo. Paṭhamabhāṇavāraṁ.
+bhāṇavāra~N	1
+    14:196:13 Paṭhamabhāṇavāraṁ | Te tādise pūjayato, nibbute akutobhaye; Na sakkā puññaṁ saṅkhātuṁ, imettamapi kenaci. Buddhavaggo cuddasamo. Paṭhamabhāṇavāraṁ.
+susukha~N	4
+    15:197:0 Susukhaṁ | Susukhaṁ vata jīvāma, verinesu averino; Verinesu manussesu, viharāma averino.
+    15:198:0 Susukhaṁ | Susukhaṁ vata jīvāma, āturesu anāturā; Āturesu manussesu, viharāma anāturā.
+ussuka~N	4
+    15:199:3 ussukesu | Susukhaṁ vata jīvāma, ussukesu anussukā; Ussukesu manussesu, viharāma anussukā.
+    15:199:4 anussukā | Susukhaṁ vata jīvāma, ussukesu anussukā; Ussukesu manussesu, viharāma anussukā.
+bhakkha~N	1
+    15:200:8 Pītibhakkhā | Māravatthu Susukhaṁ vata jīvāma, yesaṁ no natthi kiñcanaṁ; Pītibhakkhā bhavissāma, devā ābhassarā yathā.
+ābhassara~N	1
+    15:200:11 ābhassarā | Māravatthu Susukhaṁ vata jīvāma, yesaṁ no natthi kiñcanaṁ; Pītibhakkhā bhavissāma, devā ābhassarā yathā.
+Kosala~NAME	3
+    15:201:0 Kosalaraññoparājayavatthu | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+    15:204:0 Pasenadikosalavatthu | Pasenadikosalavatthu Ārogyaparamā lābhā, Santuṭṭhiparamaṁ dhanaṁ; Vissāsaparamā ñāti, Nibbānaṁ paramaṁ sukhaṁ.
+parājaya~N	2
+    15:201:0 Kosalaraññoparājayavatthu | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+    15:201:11 jayaparājayaṁ | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+jaya~N	2
+    15:201:1 Jayaṁ | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+    15:201:11 jayaparājayaṁ | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+pasavati~V	1
+    15:201:3 pasavati | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+parājita~N	1
+    15:201:6 parājito | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+dārikā~N	1
+    15:202:0 Aññatarakuladārikāvatthu | Aññatarakuladārikāvatthu Natthi rāgasamo aggi, Natthi dosasamo kali; Natthi khandhasamā dukkhā, Natthi santiparaṁ sukhaṁ.
+kali~N	2
+    15:202:6 kali | Aññatarakuladārikāvatthu Natthi rāgasamo aggi, Natthi dosasamo kali; Natthi khandhasamā dukkhā, Natthi santiparaṁ sukhaṁ.
+    18:252:16 kaliṁva | Meṇḍakaseṭṭhivatthu Sudassaṁ vajjamaññesaṁ, attano pana duddasaṁ; Paresaṁ hi so vajjāni, opunāti yathā bhusaṁ; Attano pana chādeti, kaliṁva kitavā saṭho.
+khandha~N	2
+    15:202:8 khandhasamā | Aññatarakuladārikāvatthu Natthi rāgasamo aggi, Natthi dosasamo kali; Natthi khandhasamā dukkhā, Natthi santiparaṁ sukhaṁ.
+    25:374:3 khandhānaṁ | Yato yato sammasati, khandhānaṁ udayabbayaṁ; Labhatī pītipāmojjaṁ, amataṁ taṁ vijānataṁ.
+santi~N	2
+    15:202:11 santiparaṁ | Aññatarakuladārikāvatthu Natthi rāgasamo aggi, Natthi dosasamo kali; Natthi khandhasamā dukkhā, Natthi santiparaṁ sukhaṁ.
+    20:285:6 Santimaggameva | Suvaṇṇakārattheravatthu Ucchinda sinehamattano, Kumudaṁ sāradikaṁva pāṇinā; Santimaggameva brūhaya, Nibbānaṁ sugatena desitaṁ.
+jighacchā~N	1
+    15:203:1 Jighacchāparamā | Ekaupāsakavatthu Jighacchāparamā rogā, saṅkhāraparamā dukhā; Etaṁ ñatvā yathābhūtaṁ, nibbānaṁ paramaṁ sukhaṁ.
+saṅkhāra~N	7
+    15:203:3 saṅkhāraparamā | Ekaupāsakavatthu Jighacchāparamā rogā, saṅkhāraparamā dukhā; Etaṁ ñatvā yathābhūtaṁ, nibbānaṁ paramaṁ sukhaṁ.
+    18:255:6 Saṅkhārā | Ākāseva padaṁ natthi, samaṇo natthi bāhire; Saṅkhārā sassatā natthi, natthi buddhānamiñjitaṁ. Malavaggo aṭṭhārasamo.
+Pasenadi~NAME	2
+    15:204:0 Pasenadikosalavatthu | Pasenadikosalavatthu Ārogyaparamā lābhā, Santuṭṭhiparamaṁ dhanaṁ; Vissāsaparamā ñāti, Nibbānaṁ paramaṁ sukhaṁ.
+    23:325:0 Pasenadikosalavatthu | Pasenadikosalavatthu Middhī yadā hoti mahagghaso ca, Niddāyitā samparivattasāyī; Mahāvarāhova nivāpapuṭṭho, Punappunaṁ gabbhamupeti mando.
+ārogya~N	1
+    15:204:1 Ārogyaparamā | Pasenadikosalavatthu Ārogyaparamā lābhā, Santuṭṭhiparamaṁ dhanaṁ; Vissāsaparamā ñāti, Nibbānaṁ paramaṁ sukhaṁ.
+santuṭṭhi~N	2
+    15:204:3 Santuṭṭhiparamaṁ | Pasenadikosalavatthu Ārogyaparamā lābhā, Santuṭṭhiparamaṁ dhanaṁ; Vissāsaparamā ñāti, Nibbānaṁ paramaṁ sukhaṁ.
+    25:375:6 santuṭṭhi | Tatrāyamādi bhavati, idha paññassa bhikkhuno; Indriyagutti santuṭṭhi, pātimokkhe ca saṁvaro.
+vissāsa~N	2
+    15:204:5 Vissāsaparamā | Pasenadikosalavatthu Ārogyaparamā lābhā, Santuṭṭhiparamaṁ dhanaṁ; Vissāsaparamā ñāti, Nibbānaṁ paramaṁ sukhaṁ.
+    19:272:4 vissāsamāpādi | Phusāmi nekkhammasukhaṁ, aputhujjanasevitaṁ; Bhikkhu vissāsamāpādi, appatto āsavakkhayaṁ. Dhammaṭṭhavaggo ekūnavīsatimo.
+paviveka~N	1
+    15:205:1 Pavivekarasaṁ | Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+pivati~V	2
+    15:205:2 pitvā | Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+    15:205:10 pivaṁ | Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+niddara~N	1
+    15:205:6 Niddaro | Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+nippāpa~N	1
+    15:205:8 nippāpo | Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+Sakka~NAME	2
+    15:206:0 Sakkavatthu | Sakkavatthu Sāhu dassanamariyānaṁ, sannivāso sadā sukho; Adassanena bālānaṁ, niccameva sukhī siyā.
+    24:354:0 Sakkapañhavatthu | Sakkapañhavatthu Sabbadānaṁ dhammadānaṁ jināti, Sabbarasaṁ dhammaraso jināti; Sabbaratiṁ dhammarati jināti, Taṇhakkhayo sabbadukkhaṁ jināti.
+sannivāsa~N	1
+    15:206:3 sannivāso | Sakkavatthu Sāhu dassanamariyānaṁ, sannivāso sadā sukho; Adassanena bālānaṁ, niccameva sukhī siyā.
+saṅgata~N	1
+    15:207:0 Bālasaṅgatacārī | Bālasaṅgatacārī hi, dīghamaddhāna socati; Dukkho bālehi saṁvāso, amitteneva sabbadā; Dhīro ca sukhasaṁvāso, ñātīnaṁva samāgamo.
+saṁvāsa~N	3
+    15:207:6 saṁvāso | Bālasaṅgatacārī hi, dīghamaddhāna socati; Dukkho bālehi saṁvāso, amitteneva sabbadā; Dhīro ca sukhasaṁvāso, ñātīnaṁva samāgamo.
+    15:207:11 sukhasaṁvāso | Bālasaṅgatacārī hi, dīghamaddhāna socati; Dukkho bālehi saṁvāso, amitteneva sabbadā; Dhīro ca sukhasaṁvāso, ñātīnaṁva samāgamo.
+sabbadā~P	1
+    15:207:8 sabbadā | Bālasaṅgatacārī hi, dīghamaddhāna socati; Dukkho bālehi saṁvāso, amitteneva sabbadā; Dhīro ca sukhasaṁvāso, ñātīnaṁva samāgamo.
+samāgama~N	1
+    15:207:13 samāgamo | Bālasaṅgatacārī hi, dīghamaddhāna socati; Dukkho bālehi saṁvāso, amitteneva sabbadā; Dhīro ca sukhasaṁvāso, ñātīnaṁva samāgamo.
+tasmā~P	11
+    15:208:0 Tasmā | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.
+    16:211:0 Tasmā | Tasmā piyaṁ na kayirātha, piyāpāyo hi pāpako; Ganthā tesaṁ na vijjanti, yesaṁ natthi piyāppiyaṁ.
+pañña~N	2
+    15:208:3 paññañca | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.
+    25:375:3 paññassa | Tatrāyamādi bhavati, idha paññassa bhikkhuno; Indriyagutti santuṭṭhi, pātimokkhe ca saṁvaro.
+dhorayha~N	1
+    15:208:5 Dhorayhasīlaṁ | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.
+vatavant~N	2
+    15:208:6 vatavantamariyaṁ | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.
+    26:400:2 vatavantaṁ | Sāriputtattheravatthu Akkodhanaṁ vatavantaṁ, sīlavantaṁ anussadaṁ; Dantaṁ antimasārīraṁ, tamahaṁ brūmi brāhmaṇaṁ.
+sumedha~N	1
+    15:208:10 sumedhaṁ | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.
+pannarasama~N	1
+    15:208:15 pannarasamo | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.
+yoga~N	7
+    16:209:0 Ayoge | Ayoge yuñjamattānaṁ, yogasmiñca ayojayaṁ; Atthaṁ hitvā piyaggāhī, pihetattānuyoginaṁ.
+    16:209:2 yogasmiñca | Ayoge yuñjamattānaṁ, yogasmiñca ayojayaṁ; Atthaṁ hitvā piyaggāhī, pihetattānuyoginaṁ.
+yuñjati~V	2
+    16:209:1 yuñjamattānaṁ | Ayoge yuñjamattānaṁ, yogasmiñca ayojayaṁ; Atthaṁ hitvā piyaggāhī, pihetattānuyoginaṁ.
+    25:382:5 yuñjati | Sumanasāmaṇeravatthu Yo have daharo bhikkhu, yuñjati buddhasāsane; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā. Bhikkhuvaggo pañcavīsatimo.
+yojeti~V	1
+    16:209:3 ayojayaṁ | Ayoge yuñjamattānaṁ, yogasmiñca ayojayaṁ; Atthaṁ hitvā piyaggāhī, pihetattānuyoginaṁ.
+gāhin~N	1
+    16:209:6 piyaggāhī | Ayoge yuñjamattānaṁ, yogasmiñca ayojayaṁ; Atthaṁ hitvā piyaggāhī, pihetattānuyoginaṁ.
+anuyogin~N	1
+    16:209:7 pihetattānuyoginaṁ | Ayoge yuñjamattānaṁ, yogasmiñca ayojayaṁ; Atthaṁ hitvā piyaggāhī, pihetattānuyoginaṁ.
+samāgacchati~V	1
+    16:210:2 samāgañchi | Mā piyehi samāgañchi, appiyehi kudācanaṁ; Piyānaṁ adassanaṁ dukkhaṁ, appiyānañca dassanaṁ.
+apāya~N	2
+    16:211:4 piyāpāyo | Tasmā piyaṁ na kayirātha, piyāpāyo hi pāpako; Ganthā tesaṁ na vijjanti, yesaṁ natthi piyāppiyaṁ.
+    26:423:4 saggāpāyañca | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+kuṭumbika~N	1
+    16:212:0 Aññatarakuṭumbikavatthu | Aññatarakuṭumbikavatthu Piyato jāyatī soko, piyato jāyatī bhayaṁ; Piyato vippamuttassa, natthi soko kuto bhayaṁ.
+pema~N	3
+    16:213:1 Pemato | Visākhāvatthu Pemato jāyatī soko, pemato jāyatī bhayaṁ; Pemato vippamuttassa, natthi soko kuto bhayaṁ.
+    16:213:4 pemato | Visākhāvatthu Pemato jāyatī soko, pemato jāyatī bhayaṁ; Pemato vippamuttassa, natthi soko kuto bhayaṁ.
+Licchavi~NAME	1
+    16:214:0 Licchavīvatthu | Licchavīvatthu Ratiyā jāyatī soko, ratiyā jāyatī bhayaṁ; Ratiyā vippamuttassa, natthi soko kuto bhayaṁ.
+Anitthigandha~NAME	1
+    16:215:0 Anitthigandhakumāravatthu | Anitthigandhakumāravatthu Kāmato jāyatī soko, kāmato jāyatī bhayaṁ; Kāmato vippamuttassa, natthi soko kuto bhayaṁ.
+dāraka~N	1
+    16:217:0 Pañcasatadārakavatthu | Pañcasatadārakavatthu Sīladassanasampannaṁ, dhammaṭṭhaṁ saccavedinaṁ; Attano kamma kubbānaṁ, taṁ jano kurute piyaṁ.
+vedin~N	1
+    16:217:3 saccavedinaṁ | Pañcasatadārakavatthu Sīladassanasampannaṁ, dhammaṭṭhaṁ saccavedinaṁ; Attano kamma kubbānaṁ, taṁ jano kurute piyaṁ.
+anāgāmin~N	1
+    16:218:0 Ekaanāgāmittheravatthu | Ekaanāgāmittheravatthu Chandajāto anakkhāte, Manasā ca phuṭo siyā; Kāmesu ca appaṭibaddhacitto, Uddhaṁsototi vuccati.
+phuṭa~N	1
+    16:218:5 phuṭo | Ekaanāgāmittheravatthu Chandajāto anakkhāte, Manasā ca phuṭo siyā; Kāmesu ca appaṭibaddhacitto, Uddhaṁsototi vuccati.
+paṭibaddha~N	2
+    16:218:9 appaṭibaddhacitto | Ekaanāgāmittheravatthu Chandajāto anakkhāte, Manasā ca phuṭo siyā; Kāmesu ca appaṭibaddhacitto, Uddhaṁsototi vuccati.
+    20:284:8 Paṭibaddhamanova | Yāva hi vanatho na chijjati, Aṇumattopi narassa nārisu; Paṭibaddhamanova tāva so, Vaccho khīrapakova mātari.
+uddhaṁ~P	1
+    16:218:10 Uddhaṁsototi | Ekaanāgāmittheravatthu Chandajāto anakkhāte, Manasā ca phuṭo siyā; Kāmesu ca appaṭibaddhacitto, Uddhaṁsototi vuccati.
+sota~N	7
+    16:218:10 Uddhaṁsototi | Ekaanāgāmittheravatthu Chandajāto anakkhāte, Manasā ca phuṭo siyā; Kāmesu ca appaṭibaddhacitto, Uddhaṁsototi vuccati.
+    24:337:15 sotova | Taṁ vo vadāmi bhaddaṁ vo, yāvantettha samāgatā; Taṇhāya mūlaṁ khaṇatha, usīratthova bīraṇaṁ; Mā vo naḷaṁva sotova, māro bhañji punappunaṁ.
+Nandiya~NAME	1
+    16:219:0 Nandiyavatthu | Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.
+pavāsin~N	1
+    16:219:1 Cirappavāsiṁ | Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.
+dūra~N	2
+    16:219:3 dūrato | Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.
+    21:304:1 Dūre | Cūḷasubhaddāvatthu Dūre santo pakāsenti, himavantova pabbato; Asantettha na dissanti, rattiṁ khittā yathā sarā.
+sotthi~N	1
+    16:219:4 sotthimāgataṁ | Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.
+āgata~N	3
+    16:219:4 sotthimāgataṁ | Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.
+    16:219:9 āgataṁ | Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.
+suhajja~N	1
+    16:219:6 suhajjā | Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.
+paṭigaṇhāti~V	1
+    16:220:7 paṭigaṇhanti | Tatheva katapuññampi, asmā lokā paraṁ gataṁ; Puññāni paṭigaṇhanti, piyaṁ ñātīva āgataṁ. Piyavaggo soḷasamo.
+soḷasama~N	1
+    16:220:12 soḷasamo | Tatheva katapuññampi, asmā lokā paraṁ gataṁ; Puññāni paṭigaṇhanti, piyaṁ ñātīva āgataṁ. Piyavaggo soḷasamo.
+kodha~N	8
+    17:221:0 Kodhaṁ | Kodhaṁ jahe vippajaheyya mānaṁ, Saṁyojanaṁ sabbamatikkameyya; Taṁ nāmarūpasmimasajjamānaṁ, Akiñcanaṁ nānupatanti dukkhā.
+    17:222:4 kodhaṁ | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+atikkamati~V	1
+    17:221:5 sabbamatikkameyya | Kodhaṁ jahe vippajaheyya mānaṁ, Saṁyojanaṁ sabbamatikkameyya; Taṁ nāmarūpasmimasajjamānaṁ, Akiñcanaṁ nānupatanti dukkhā.
+nāmarūpa~N	1
+    17:221:7 nāmarūpasmimasajjamānaṁ | Kodhaṁ jahe vippajaheyya mānaṁ, Saṁyojanaṁ sabbamatikkameyya; Taṁ nāmarūpasmimasajjamānaṁ, Akiñcanaṁ nānupatanti dukkhā.
+sajjati~V	1
+    17:221:7 nāmarūpasmimasajjamānaṁ | Kodhaṁ jahe vippajaheyya mānaṁ, Saṁyojanaṁ sabbamatikkameyya; Taṁ nāmarūpasmimasajjamānaṁ, Akiñcanaṁ nānupatanti dukkhā.
+anupatati~V	2
+    17:221:9 nānupatanti | Kodhaṁ jahe vippajaheyya mānaṁ, Saṁyojanaṁ sabbamatikkameyya; Taṁ nāmarūpasmimasajjamānaṁ, Akiñcanaṁ nānupatanti dukkhā.
+    24:347:2 rāgarattānupatanti | Khemātherīvatthu Ye rāgarattānupatanti sotaṁ, Sayaṅkataṁ makkaṭakova jālaṁ; Etampi chetvāna vajanti dhīrā, Anapekkhino sabbadukkhaṁ pahāya.
+uppatita~N	1
+    17:222:3 uppatitaṁ | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+bhanta~N	1
+    17:222:6 bhantaṁva | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+vāreti~V	1
+    17:222:7 vāraye | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+brūti~V	35
+    17:222:10 brūmi | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+    26:385:11 brūmi | Māravatthu Yassa pāraṁ apāraṁ vā, pārāpāraṁ na vijjati; Vītaddaraṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+rasmi~N	1
+    17:222:11 rasmiggāho | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+gāha~N	1
+    17:222:11 rasmiggāho | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+upāsikā~N	1
+    17:223:0 Uttarāupāsikavatthu | Uttarāupāsikavatthu Akkodhena jine kodhaṁ, asādhuṁ sādhunā jine; Jine kadariyaṁ dānena, saccenālikavādinaṁ.
+alika~N	2
+    17:223:10 saccenālikavādinaṁ | Uttarāupāsikavatthu Akkodhena jine kodhaṁ, asādhuṁ sādhunā jine; Jine kadariyaṁ dānena, saccenālikavādinaṁ.
+    19:264:5 alikaṁ | Hatthakavatthu Na muṇḍakena samaṇo, abbato alikaṁ bhaṇaṁ; Icchālobhasamāpanno, samaṇo kiṁ bhavissati.
+bhaṇati~V	2
+    17:224:2 bhaṇe | Mahāmoggallānapañhavatthu Saccaṁ bhaṇe na kujjheyya, dajjā appampi yācito; Etehi tīhi ṭhānehi, gacche devāna santike.
+    19:264:6 bhaṇaṁ | Hatthakavatthu Na muṇḍakena samaṇo, abbato alikaṁ bhaṇaṁ; Icchālobhasamāpanno, samaṇo kiṁ bhavissati.
+kujjhati~V	1
+    17:224:4 kujjheyya | Mahāmoggallānapañhavatthu Saccaṁ bhaṇe na kujjheyya, dajjā appampi yācito; Etehi tīhi ṭhānehi, gacche devāna santike.
+dadāti~V	3
+    17:224:5 dajjā | Mahāmoggallānapañhavatthu Saccaṁ bhaṇe na kujjheyya, dajjā appampi yācito; Etehi tīhi ṭhānehi, gacche devāna santike.
+    18:242:4 dadato | Aññatarakulaputtavatthu Malitthiyā duccaritaṁ, maccheraṁ dadato malaṁ; Malā ve pāpakā dhammā, asmiṁ loke paramhi ca.
+yācita~N	1
+    17:224:7 yācito | Mahāmoggallānapañhavatthu Saccaṁ bhaṇe na kujjheyya, dajjā appampi yācito; Etehi tīhi ṭhānehi, gacche devāna santike.
+hiṁsaka~N	1
+    17:225:1 Ahiṁsakā | Buddhapitubrāhmaṇavatthu Ahiṁsakā ye munayo, niccaṁ kāyena saṁvutā; Te yanti accutaṁ ṭhānaṁ, yattha gantvā na socare.
+cuta~N	1
+    17:225:9 accutaṁ | Buddhapitubrāhmaṇavatthu Ahiṁsakā ye munayo, niccaṁ kāyena saṁvutā; Te yanti accutaṁ ṭhānaṁ, yattha gantvā na socare.
+Puṇṇā~NAME	1
+    17:226:0 Puṇṇadāsīvatthu | Puṇṇadāsīvatthu Sadā jāgaramānānaṁ, ahorattānusikkhinaṁ; Nibbānaṁ adhimuttānaṁ, atthaṁ gacchanti āsavā.
+dāsī~N	1
+    17:226:0 Puṇṇadāsīvatthu | Puṇṇadāsīvatthu Sadā jāgaramānānaṁ, ahorattānusikkhinaṁ; Nibbānaṁ adhimuttānaṁ, atthaṁ gacchanti āsavā.
+ahoratta~N	2
+    17:226:3 ahorattānusikkhinaṁ | Puṇṇadāsīvatthu Sadā jāgaramānānaṁ, ahorattānusikkhinaṁ; Nibbānaṁ adhimuttānaṁ, atthaṁ gacchanti āsavā.
+    26:387:13 sabbamahorattiṁ | Ānandattheravatthu Divā tapati ādicco, rattimābhāti candimā; Sannaddho khattiyo tapati, jhāyī tapati brāhmaṇo; Atha sabbamahorattiṁ, buddho tapati tejasā.
+anusikkhin~N	1
+    17:226:3 ahorattānusikkhinaṁ | Puṇṇadāsīvatthu Sadā jāgaramānānaṁ, ahorattānusikkhinaṁ; Nibbānaṁ adhimuttānaṁ, atthaṁ gacchanti āsavā.
+adhimutta~N	2
+    17:226:5 adhimuttānaṁ | Puṇṇadāsīvatthu Sadā jāgaramānānaṁ, ahorattānusikkhinaṁ; Nibbānaṁ adhimuttānaṁ, atthaṁ gacchanti āsavā.
+    24:344:3 vanādhimutto | Vibbhantabhikkhuvatthu Yo nibbanatho vanādhimutto, Vanamutto vanameva dhāvati; Taṁ puggalametha passatha, Mutto bandhanameva dhāvati.
+Atula~NAME	2
+    17:227:0 Atulaupāsakavatthu | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+    17:227:2 atula | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+porāṇa~N	1
+    17:227:1 Porāṇametaṁ | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+ajjatana~N	1
+    17:227:4 ajjatanāmiva | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+nindati~V	4
+    17:227:5 Nindanti | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+    17:227:7 nindanti | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+tuṇhī~P	1
+    17:227:6 tuṇhimāsīnaṁ | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+āsīna~N	2
+    17:227:6 tuṇhimāsīnaṁ | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+    26:386:2 virajamāsīnaṁ | Aññatarabrāhmaṇavatthu Jhāyiṁ virajamāsīnaṁ, katakiccamanāsavaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+bhāṇin~N	3
+    17:227:8 bahubhāṇinaṁ | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+    17:227:9 Mitabhāṇimpi | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+mita~N	1
+    17:227:9 Mitabhāṇimpi | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+nindita~N	2
+    17:227:13 anindito | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+    17:228:9 nindito | Na cāhu na ca bhavissati, na cetarahi vijjati; Ekantaṁ nindito poso, ekantaṁ vā pasaṁsito.
+etarahi~P	1
+    17:228:6 cetarahi | Na cāhu na ca bhavissati, na cetarahi vijjati; Ekantaṁ nindito poso, ekantaṁ vā pasaṁsito.
+ekanta~N	2
+    17:228:8 Ekantaṁ | Na cāhu na ca bhavissati, na cetarahi vijjati; Ekantaṁ nindito poso, ekantaṁ vā pasaṁsito.
+    17:228:11 ekantaṁ | Na cāhu na ca bhavissati, na cetarahi vijjati; Ekantaṁ nindito poso, ekantaṁ vā pasaṁsito.
+pasaṁsita~N	2
+    17:228:13 pasaṁsito | Na cāhu na ca bhavissati, na cetarahi vijjati; Ekantaṁ nindito poso, ekantaṁ vā pasaṁsito.
+    17:230:9 pasaṁsito | Nikkhaṁ jambonadasseva, ko taṁ ninditumarahati; Devāpi naṁ pasaṁsanti, brahmunāpi pasaṁsito.
+anuvijjati~V	1
+    17:229:3 anuvicca | Yañce viññū pasaṁsanti, anuvicca suve suve; Acchiddavuttiṁ medhāviṁ, paññāsīlasamāhitaṁ.
+suve~P	2
+    17:229:4 suve | Yañce viññū pasaṁsanti, anuvicca suve suve; Acchiddavuttiṁ medhāviṁ, paññāsīlasamāhitaṁ.
+    17:229:5 suve | Yañce viññū pasaṁsanti, anuvicca suve suve; Acchiddavuttiṁ medhāviṁ, paññāsīlasamāhitaṁ.
+chidda~N	1
+    17:229:6 Acchiddavuttiṁ | Yañce viññū pasaṁsanti, anuvicca suve suve; Acchiddavuttiṁ medhāviṁ, paññāsīlasamāhitaṁ.
+vutti~N	2
+    17:229:6 Acchiddavuttiṁ | Yañce viññū pasaṁsanti, anuvicca suve suve; Acchiddavuttiṁ medhāviṁ, paññāsīlasamāhitaṁ.
+    25:376:5 Paṭisanthāravutyassa | Mitte bhajassu kalyāṇe, suddhājīve atandite; Paṭisanthāravutyassa, ācārakusalo siyā; Tato pāmojjabahulo, dukkhassantaṁ karissati.
+nikkha~N	1
+    17:230:0 Nikkhaṁ | Nikkhaṁ jambonadasseva, ko taṁ ninditumarahati; Devāpi naṁ pasaṁsanti, brahmunāpi pasaṁsito.
+jambonada~N	1
+    17:230:1 jambonadasseva | Nikkhaṁ jambonadasseva, ko taṁ ninditumarahati; Devāpi naṁ pasaṁsanti, brahmunāpi pasaṁsito.
+chabbaggiya~N	2
+    17:231:0 Chabbaggiyavatthu | Chabbaggiyavatthu Kāyappakopaṁ rakkheyya, kāyena saṁvuto siyā; Kāyaduccaritaṁ hitvā, kāyena sucaritaṁ care.
+    19:258:0 Chabbaggiyavatthu | Chabbaggiyavatthu Na tena paṇḍito hoti, yāvatā bahu bhāsati; Khemī averī abhayo, “paṇḍito”ti pavuccati.

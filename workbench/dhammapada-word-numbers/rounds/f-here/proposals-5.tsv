@@ -1,0 +1,691 @@
+at	k	lemma	pos	here
+16:215:2	0	jāyati	V	is born
+16:215:3	0	soka	N	sorrow
+16:215:4	0	kāma	N	sensual desire
+16:215:5	0	jāyati	V	is born
+16:215:6	0	bhaya	N	fear
+16:215:7	0	kāma	N	sensual desire
+16:215:8	0	vippamutta	N	fully freed
+16:215:9	1	atthi	V	is
+16:215:10	0	soka	N	sorrow
+16:215:11	0	kuto	P	from where
+16:215:12	0	bhaya	N	fear
+16:216:0	0	aññatara	N	a certain
+16:216:0	2	vatthu	N	story
+16:216:2	0	jāyati	V	is born
+16:216:3	0	soka	N	sorrow
+16:216:5	0	jāyati	V	is born
+16:216:6	0	bhaya	N	fear
+16:216:8	0	vippamutta	N	fully freed
+16:216:9	1	atthi	V	is
+16:216:10	0	soka	N	sorrow
+16:216:11	0	kuto	P	from where
+16:216:12	0	bhaya	N	fear
+16:217:0	2	dāraka	N	child
+16:217:0	3	vatthu	N	story
+16:217:1	1	dassana	N	seeing
+16:217:1	2	sampanna	N	accomplished
+16:217:2	0	dhamma	N	the Dhamma (teaching)
+16:217:2	1	ṭha	N	standing
+16:217:3	0	sacca	N	truth
+16:217:3	1	vedin	N	knowing
+16:217:4	0	attan	N	oneself
+16:217:5	0	kamma	N	action
+16:217:6	0	karoti	V	doing
+16:217:7	0	ta	PRON	him
+16:217:8	0	jana	N	people
+16:217:9	0	karoti	V	make
+16:217:10	0	piya	N	dear
+16:218:0	0	eka	N	one
+16:218:0	2	thera	N	senior monk
+16:218:0	3	vatthu	N	story
+16:218:1	0	chanda	N	wish
+16:218:1	1	jāta	N	born
+16:218:2	0	a	P	not
+16:218:2	1	akkhāta	N	declared
+16:218:5	0	phuṭa	N	pervaded
+16:218:6	0	atthi	V	be
+16:218:7	0	kāma	N	sensual pleasure
+16:218:9	0	a	P	not
+16:218:9	1	paṭibaddha	N	bound
+16:218:9	2	citta	N	mind
+16:218:10	0	uddhaṁ	P	upward
+16:218:10	1	sota	N	stream
+16:219:0	1	vatthu	N	story
+16:219:1	1	pavāsin	N	living away
+16:219:2	0	purisa	N	man
+16:219:3	0	dūra	N	far
+16:219:4	0	sotthi	N	safety
+16:219:4	1	āgata	N	arrived
+16:219:5	0	ñāti	N	relative
+16:219:8	0	abhinandati	V	welcome
+16:219:9	0	āgata	N	arrived
+16:220:0	0	tathā	P	likewise
+16:220:0	1	eva	P	just
+16:220:1	0	kata	N	done
+16:220:1	1	puñña	N	merit
+16:220:1	2	api	P	also
+16:220:2	0	ima	PRON	this
+16:220:4	0	para	N	beyond
+16:220:5	0	gata	N	gone to
+16:220:6	0	puñña	N	good deeds
+16:220:7	0	paṭigaṇhāti	V	receive
+16:220:8	0	piya	N	dear
+16:220:9	0	ñāti	N	relative
+16:220:9	1	iva	P	like
+16:220:10	0	āgata	N	arrived
+16:220:11	0	piya	N	dear
+16:220:11	1	vagga	N	chapter
+17:221:1	0	jahati	V	abandon
+17:221:2	0	vippajahati	V	give up
+17:221:3	0	māna	N	conceit
+17:221:4	0	saṁyojana	N	fetter
+17:221:5	0	sabba	N	all
+17:221:5	1	atikkamati	V	pass beyond
+17:221:6	0	ta	PRON	him
+17:221:7	0	nāmarūpa	N	name-and-form
+17:221:7	1	a	P	not
+17:221:7	2	sajjati	V	cling
+17:221:8	0	a	P	not
+17:221:8	1	kiñcana	N	possession
+17:221:9	1	anupatati	V	befall
+17:221:10	0	dukkha	N	suffering
+17:222:0	0	aññatara	N	a certain
+17:222:0	2	vatthu	N	story
+17:222:1	0	ya	PRON	who
+17:222:2	0	ve	P	indeed
+17:222:3	0	uppatita	N	arisen
+17:222:6	0	bhanta	N	swerving
+17:222:6	1	iva	P	like
+17:222:7	0	vāreti	V	hold back
+17:222:8	0	ta	PRON	him
+17:222:8	1	ahaṁ	PRON	I
+17:222:9	0	sārathi	N	charioteer
+17:222:10	0	brūti	V	call
+17:222:11	0	rasmi	N	rein
+17:222:11	1	gāha	N	holding
+17:222:12	0	itara	N	other
+17:222:13	0	jana	N	people
+17:223:0	0	Uttarā	NAME	Uttarā
+17:223:0	1	upāsikā	N	laywoman
+17:223:0	2	vatthu	N	story
+17:223:1	0	a	P	not
+17:223:2	0	jināti	V	conquer
+17:223:4	0	a	P	not
+17:223:4	1	sādhu	N	good
+17:223:5	0	sādhu	N	good
+17:223:6	0	jināti	V	conquer
+17:223:7	0	jināti	V	conquer
+17:223:8	0	kadariya	N	stingy
+17:223:9	0	dāna	N	giving
+17:223:10	0	sacca	N	truth
+17:223:10	1	alika	N	false
+17:223:10	2	vādin	N	speaker
+17:224:0	2	vatthu	N	story
+17:224:1	0	sacca	N	truth
+17:224:2	0	bhaṇati	V	speak
+17:224:6	0	appa	N	little
+17:224:6	1	api	P	even
+17:224:7	0	yācita	N	asked
+17:224:8	0	eta	PRON	these
+17:224:10	0	ṭhāna	N	reason
+17:224:12	0	deva	N	god
+17:224:13	0	santika	N	presence
+17:225:0	0	buddha	N	Buddha
+17:225:0	3	vatthu	N	story
+17:225:1	0	a	P	not
+17:225:1	1	hiṁsaka	N	harming
+17:225:2	0	ya	PRON	those who
+17:225:4	0	nicca	N	always
+17:225:6	0	saṁvuta	N	restrained
+17:225:7	0	ta	PRON	they
+17:225:9	0	a	P	not
+17:225:9	1	cuta	N	passed away
+17:225:10	0	ṭhāna	N	state
+17:225:14	0	socati	V	grieve
+17:226:0	1	dāsī	N	female servant
+17:226:0	2	vatthu	N	story
+17:226:2	0	jāgarati	V	be awake
+17:226:3	1	anusikkhin	N	training
+17:226:4	0	nibbāna	N	nibbana
+17:226:5	0	adhimutta	N	intent on
+17:226:6	0	attha	N	disappearance
+17:226:8	0	āsava	N	taint
+17:227:0	2	vatthu	N	story
+17:227:1	0	porāṇa	N	ancient
+17:227:1	1	eta	PRON	this
+17:227:3	1	eta	PRON	this
+17:227:4	0	ajjatana	N	of today
+17:227:4	1	iva	P	like
+17:227:5	0	nindati	V	blame
+17:227:6	0	tuṇhī	P	silently
+17:227:6	1	āsīna	N	sitting
+17:227:7	0	nindati	V	blame
+17:227:8	0	bahu	N	much
+17:227:8	1	bhāṇin	N	speaker
+17:227:9	0	mita	N	measured
+17:227:9	1	bhāṇin	N	speaker
+17:227:9	2	api	P	even
+17:227:10	0	nindati	V	blame
+17:227:11	1	atthi	V	is
+17:227:13	0	a	P	not
+17:227:13	1	nindita	N	blamed
+17:228:1	1	hoti	V	be
+17:228:4	0	bhavati	V	will be
+17:228:6	1	etarahi	P	now
+17:228:7	0	vijjati	V	is found
+17:228:8	0	ekanta	N	wholly
+17:228:9	0	nindita	N	blamed
+17:228:10	0	posa	N	person
+17:228:11	0	ekanta	N	wholly
+17:229:0	0	ya	PRON	whom
+17:229:1	0	viññu	N	wise
+17:229:3	0	anuvijjati	V	examine
+17:229:6	0	a	P	not
+17:229:6	1	chidda	N	flaw
+17:229:6	2	vutti	N	conduct
+17:229:7	0	medhāvin	N	wise
+17:229:8	0	paññā	N	wisdom
+17:229:8	2	samāhita	N	composed
+17:230:0	0	nikkha	N	ornament of gold
+17:230:1	0	jambonada	N	finest gold
+17:230:1	1	iva	P	like
+17:230:2	0	ka	PRON	who
+17:230:3	0	ta	PRON	him
+17:230:4	0	nindati	V	blame
+17:230:4	1	arahati	V	deserve
+17:230:5	0	deva	N	god
+17:230:5	1	api	P	even
+17:230:6	0	ta	PRON	him
+17:230:8	1	api	P	even
+17:231:0	1	vatthu	N	story
+17:231:1	1	pakopa	N	agitation
+17:231:2	0	rakkhati	V	guard
+17:231:4	0	saṁvuta	N	restrained
+17:231:5	0	atthi	V	be
+17:231:6	1	duccarita	N	misconduct
+17:231:7	0	jahati	V	abandon
+17:231:10	0	carati	V	live
+17:232:0	0	vacī	N	speech
+17:232:0	1	pakopa	N	agitation
+17:232:1	0	rakkhati	V	guard
+17:232:2	0	vācā	N	speech
+17:232:3	0	saṁvuta	N	restrained
+17:232:4	0	atthi	V	be
+17:232:5	0	vacī	N	speech
+17:232:5	1	duccarita	N	misconduct
+17:232:6	0	jahati	V	abandon
+17:232:7	0	vācā	N	speech
+17:232:9	0	carati	V	live
+17:233:0	1	pakopa	N	agitation
+17:233:1	0	rakkhati	V	guard
+17:233:3	0	saṁvuta	N	restrained
+17:233:4	0	atthi	V	be
+17:233:5	1	duccarita	N	misconduct
+17:233:6	0	jahati	V	abandon
+17:233:9	0	carati	V	live
+17:234:1	0	saṁvuta	N	restrained
+17:234:2	0	dhīra	N	wise
+17:234:3	0	atho	P	and also
+17:234:4	0	vācā	N	speech
+17:234:5	0	saṁvuta	N	restrained
+17:234:7	0	saṁvuta	N	restrained
+17:234:8	0	dhīra	N	wise
+17:234:9	0	ta	PRON	they
+17:234:10	0	ve	P	indeed
+17:234:11	0	suparisaṁvuta	N	well restrained
+17:234:12	1	vagga	N	chapter
+18:235:0	0	paṇḍu	N	yellowish
+18:235:0	2	iva	P	like
+18:235:1	1	atthi	V	are
+18:235:2	1	purisa	N	man
+18:235:2	2	api	P	also
+18:235:4	0	tvaṁ	PRON	to you
+18:235:5	0	upaṭṭhita	N	standing near
+18:235:6	0	uyyoga	N	departure
+18:235:6	1	mukha	N	mouth
+18:235:8	0	tiṭṭhati	V	stand
+18:235:9	1	api	P	even
+18:235:11	0	tvaṁ	PRON	for you
+18:235:13	0	vijjati	V	is found
+18:236:0	0	ta	PRON	you
+18:236:1	0	karoti	V	make
+18:236:2	0	dīpa	N	island
+18:236:2	1	attan	N	yourself
+18:236:3	0	khippa	N	quickly
+18:236:4	0	vāyamati	V	strive
+18:236:5	0	paṇḍita	N	wise
+18:236:6	0	bhavati	V	be
+18:236:7	0	niddhanta	N	removed
+18:236:7	1	mala	N	stain
+18:236:8	0	a	P	not
+18:236:8	1	aṅgaṇa	N	blemish
+18:236:9	0	dibba	N	heavenly
+18:236:10	0	ariya	N	noble
+18:236:10	1	bhūmi	N	level
+18:236:11	0	upeti	V	come to
+18:237:0	0	upanīta	N	brought near
+18:237:0	1	vaya	N	age
+18:237:2	1	atthi	V	are
+18:237:3	0	sampayāta	N	set out
+18:237:3	1	atthi	V	are
+18:237:5	0	santika	N	presence
+18:237:6	0	vāsa	N	resting place
+18:237:7	0	tvaṁ	PRON	for you
+18:237:8	1	atthi	V	is
+18:237:9	0	antarā	P	on the way
+18:237:10	1	api	P	even
+18:237:12	0	tvaṁ	PRON	for you
+18:237:14	0	vijjati	V	is found
+18:238:0	0	ta	PRON	you
+18:238:1	0	karoti	V	make
+18:238:2	0	dīpa	N	island
+18:238:2	1	attan	N	yourself
+18:238:3	0	khippa	N	quickly
+18:238:4	0	vāyamati	V	strive
+18:238:5	0	paṇḍita	N	wise
+18:238:6	0	bhavati	V	be
+18:238:7	0	niddhanta	N	removed
+18:238:7	1	mala	N	stain
+18:238:8	0	a	P	not
+18:238:8	1	aṅgaṇa	N	blemish
+18:238:11	1	jarā	N	old age
+18:238:12	0	upeti	V	come to
+18:239:0	0	aññatara	N	a certain
+18:239:0	2	vatthu	N	story
+18:239:1	0	anupubba	N	gradual
+18:239:2	0	medhāvin	N	wise
+18:239:3	0	thoka	N	little
+18:239:4	0	thoka	N	little
+18:239:5	0	khaṇa	N	moment
+18:239:6	0	khaṇa	N	moment
+18:239:7	0	kammāra	N	smith
+18:239:8	1	iva	P	like
+18:239:9	0	niddhamati	V	blow away
+18:239:10	0	mala	N	stain
+18:239:10	1	attan	N	oneself
+18:240:0	1	thera	N	senior monk
+18:240:0	2	vatthu	N	story
+18:240:1	1	iva	P	like
+18:240:2	0	mala	N	impurity
+18:240:3	0	samuṭṭhita	N	arisen
+18:240:4	0	tato	P	from that
+18:240:4	1	uṭṭhahati	V	arise
+18:240:5	0	ta	PRON	it
+18:240:5	1	eva	P	just
+18:240:6	0	khādati	V	eat
+18:240:7	0	eva	P	thus
+18:240:8	1	cārin	N	living
+18:240:10	0	kamma	N	deed
+18:240:11	0	nayati	V	lead
+18:240:12	0	duggati	N	woeful state
+18:241:0	1	vatthu	N	story
+18:241:1	0	a	P	not
+18:241:1	1	sajjhāya	N	recitation
+18:241:1	2	mala	N	stain
+18:241:2	0	manta	N	mantra
+18:241:3	0	a	P	not
+18:241:3	1	uṭṭhāna	N	effort
+18:241:3	2	mala	N	stain
+18:241:4	0	ghara	N	house
+18:241:5	0	mala	N	stain
+18:241:6	0	vaṇṇa	N	beauty
+18:241:7	0	kosajja	N	laziness
+18:241:8	0	pamāda	N	heedlessness
+18:241:9	0	rakkhati	V	guard
+18:241:10	0	mala	N	stain
+18:242:0	0	aññatara	N	a certain
+18:242:0	2	vatthu	N	story
+18:242:1	0	mala	N	stain
+18:242:2	0	duccarita	N	misconduct
+18:242:3	0	macchera	N	stinginess
+18:242:5	0	mala	N	stain
+18:242:6	0	mala	N	stain
+18:242:7	0	ve	P	indeed
+18:242:8	0	pāpaka	N	evil
+18:242:9	0	dhamma	N	quality
+18:242:10	0	ima	PRON	this
+18:242:12	0	para	N	beyond
+18:243:0	0	tato	P	from that
+18:243:1	0	mala	N	stain
+18:243:2	0	mala	N	stain
+18:243:3	0	a	P	not
+18:243:3	1	vijjā	N	true knowledge
+18:243:4	0	parama	N	highest
+18:243:5	0	mala	N	stain
+18:243:6	0	eta	PRON	this
+18:243:7	0	mala	N	stain
+18:243:8	0	pajahati	V	abandon
+18:243:9	0	nimmala	N	stainless
+18:243:10	0	hoti	V	be
+18:244:0	2	vatthu	N	story
+18:244:1	0	sujīva	N	easy to live
+18:244:2	0	a	P	not
+18:244:2	1	hirika	N	having shame
+18:244:3	1	sūra	N	brave
+18:244:4	0	dhaṁsin	N	insolent
+18:244:5	0	pakkhandin	N	presumptuous
+18:244:6	0	pagabbha	N	impudent
+18:244:7	0	saṅkiliṭṭha	N	defiled
+18:245:0	0	hirīmant	N	having shame
+18:245:2	0	dujjīva	N	hard to live
+18:245:3	0	nicca	N	always
+18:245:4	0	suci	N	pure
+18:245:4	1	gavesin	N	seeking
+18:245:5	0	a	P	not
+18:245:5	1	līna	N	sluggish
+18:245:5	2	a	P	not
+18:245:5	3	pagabbha	N	impudent
+18:245:6	0	suddha	N	pure
+18:246:0	2	vatthu	N	story
+18:246:1	0	ya	PRON	who
+18:246:2	0	pāṇa	N	living being
+18:246:2	1	atipāteti	V	kill
+18:246:3	0	musāvāda	N	false speech
+18:246:4	0	bhāsati	V	speak
+18:246:6	0	a	P	not
+18:246:6	2	ādiyati	V	take
+18:246:7	0	para	N	another
+18:247:0	0	surā	N	liquor
+18:247:0	2	pāna	N	drinking
+18:247:1	0	ya	PRON	who
+18:247:2	0	nara	N	man
+18:247:3	0	anuyuñjati	V	devote oneself to
+18:247:4	0	idha	P	here
+18:247:4	1	eva	P	just
+18:247:5	0	eta	PRON	this
+18:247:7	0	mūla	N	root
+18:247:8	0	khaṇati	V	dig up
+18:247:9	0	attan	N	oneself
+18:248:0	0	eva	P	thus
+18:248:2	0	purisa	N	man
+18:248:4	0	pāpa	N	evil
+18:248:4	1	dhamma	N	nature, quality
+18:248:5	0	a	P	not
+18:248:5	1	saññata	N	restrained
+18:248:7	0	tvaṁ	PRON	you
+18:248:9	0	a	P	not
+18:248:9	1	dhamma	N	right conduct
+18:248:12	0	dukkha	N	suffering
+18:248:13	0	randheti	V	torment
+18:249:0	2	vatthu	N	story
+18:249:2	0	ve	P	indeed
+18:249:3	0	yathā	P	as
+18:249:3	1	saddhā	N	faith
+18:249:4	0	yathā	P	as
+18:249:4	1	pasādana	N	confidence
+18:249:5	0	jana	N	people
+18:249:6	0	tattha	P	in that
+18:249:7	0	ya	PRON	who
+18:249:9	0	maṅku	N	discontented
+18:249:10	0	bhavati	V	become
+18:249:11	0	para	N	others
+18:249:12	0	pāna	N	drink
+18:249:12	1	bhojana	N	food
+18:249:14	0	ta	PRON	he
+18:249:19	0	samādhi	N	concentration
+18:249:19	1	adhigacchati	V	attain
+18:250:0	0	ya	PRON	in whom
+18:250:1	1	eta	PRON	this
+18:250:2	0	samucchinna	N	cut off
+18:250:3	0	mūla	N	root
+18:250:3	1	ghacca	N	destruction
+18:250:4	0	samūhata	N	uprooted
+18:250:5	0	ta	PRON	he
+18:250:6	0	ve	P	indeed
+18:250:11	0	samādhi	N	concentration
+18:250:11	1	adhigacchati	V	attain
+18:251:0	2	vatthu	N	story
+18:251:1	1	atthi	V	is
+18:251:2	0	rāga	N	passion
+18:251:2	1	sama	N	equal
+18:251:4	1	atthi	V	is
+18:251:5	0	dosa	N	hatred
+18:251:5	1	sama	N	equal
+18:251:7	1	atthi	V	is
+18:251:8	1	sama	N	equal
+18:251:10	1	atthi	V	is
+18:251:11	1	sama	N	equal
+18:252:0	1	seṭṭhi	N	rich merchant
+18:252:0	2	vatthu	N	story
+18:252:2	0	vajja	N	fault
+18:252:2	1	añña	N	others
+18:252:3	0	attan	N	oneself
+18:252:4	0	pana	P	but
+18:252:6	0	para	N	others
+18:252:7	0	hi	P	indeed
+18:252:8	0	ta	PRON	he
+18:252:9	0	vajja	N	fault
+18:252:10	0	opunāti	V	winnow
+18:252:11	0	yathā	P	like
+18:252:12	0	bhusa	N	chaff
+18:252:13	0	attan	N	oneself
+18:252:14	0	pana	P	but
+18:252:15	0	chādeti	V	hide
+18:252:16	0	kali	N	losing throw
+18:252:16	1	iva	P	like
+18:252:17	0	kitava	N	cheat
+18:252:18	0	saṭha	N	crafty
+18:253:0	1	thera	N	senior monk
+18:253:0	2	vatthu	N	story
+18:253:1	0	para	N	others
+18:253:1	1	vajja	N	fault
+18:253:1	2	anupassin	N	seeing
+18:253:2	0	nicca	N	always
+18:253:3	0	ujjhāna	N	fault-finding
+18:253:3	1	saññin	N	perceiving
+18:253:4	0	āsava	N	taint
+18:253:5	0	ta	PRON	his
+18:253:6	0	vaḍḍhati	V	grow
+18:253:8	0	ta	PRON	he
+18:253:9	0	āsava	N	taint
+18:253:9	1	khaya	N	destruction
+18:254:0	0	Subhadda	NAME	Subhadda
+18:254:0	2	vatthu	N	story
+18:254:1	0	ākāsa	N	sky
+18:254:1	1	eva	P	indeed
+18:254:2	0	pada	N	track
+18:254:3	1	atthi	V	is
+18:254:4	0	samaṇa	N	ascetic
+18:254:5	1	atthi	V	is
+18:254:6	0	bāhira	N	outside
+18:254:7	0	papañca	N	proliferation
+18:254:7	1	abhirata	N	delighting in
+18:254:8	0	pajā	N	people
+18:255:0	0	ākāsa	N	sky
+18:255:0	1	eva	P	indeed
+18:255:1	0	pada	N	track
+18:255:2	1	atthi	V	is
+18:255:3	0	samaṇa	N	ascetic
+18:255:4	1	atthi	V	is
+18:255:5	0	bāhira	N	outside
+18:255:6	0	saṅkhāra	N	conditioned thing
+18:255:7	0	sassata	N	eternal
+18:255:8	1	atthi	V	is
+18:255:9	1	atthi	V	is
+18:255:10	0	buddha	N	Buddha
+18:255:10	1	iñjita	N	agitation
+18:255:11	0	mala	N	stain
+18:255:11	1	vagga	N	chapter
+19:256:1	0	ta	PRON	that
+19:256:2	0	hoti	V	is
+19:256:3	0	dhammaṭṭha	N	just
+19:256:4	0	ya	PRON	which
+19:256:4	1	attha	N	matter, case
+19:256:5	0	sāhasa	N	rashness
+19:256:6	0	nayati	V	judge
+19:256:7	0	ya	PRON	he who
+19:256:9	0	attha	N	benefit
+19:256:10	0	a	P	not
+19:256:10	1	attha	N	benefit
+19:256:12	0	nicchināti	V	decide
+19:256:13	0	paṇḍita	N	wise person
+19:257:0	0	a	P	not
+19:257:0	1	sāhasa	N	violence
+19:257:1	0	dhamma	N	right conduct
+19:257:2	0	sama	N	even
+19:257:3	0	nayati	V	leads
+19:257:4	0	para	N	others
+19:257:5	0	dhamma	N	the Dhamma (teaching)
+19:257:6	0	gutta	N	guarded
+19:257:7	0	medhāvin	N	wise
+19:257:8	0	dhammaṭṭha	N	just
+19:257:9	0	pavuccati	V	called
+19:258:0	1	vatthu	N	story
+19:258:2	0	ta	PRON	that
+19:258:3	0	paṇḍita	N	wise person
+19:258:4	0	hoti	V	is
+19:258:5	0	yāvatā	P	as much as
+19:258:6	0	bahu	N	much
+19:258:7	0	bhāsati	V	speak
+19:258:8	0	khemin	N	secure
+19:258:9	0	a	P	not
+19:258:9	1	verin	N	enemy
+19:258:10	0	a	P	not
+19:258:10	1	bhaya	N	fear
+19:258:11	0	paṇḍita	N	wise person
+19:258:12	0	pavuccati	V	called
+19:259:0	1	khīṇa	N	destroyed
+19:259:0	2	āsava	N	taint
+19:259:0	3	vatthu	N	story
+19:259:2	0	tāvatā	P	to that extent
+19:259:3	0	dhamma	N	the Dhamma (teaching)
+19:259:3	1	dhara	N	one who bears
+19:259:4	0	yāvatā	P	as much as
+19:259:5	0	bahu	N	much
+19:259:6	0	bhāsati	V	speak
+19:259:7	0	ya	PRON	who
+19:259:9	0	appa	N	little
+19:259:9	1	api	P	even
+19:259:10	0	suṇāti	V	hear
+19:259:11	0	dhamma	N	the Dhamma (teaching)
+19:259:14	0	ta	PRON	he
+19:259:15	0	ve	P	indeed
+19:259:16	0	dhamma	N	the Dhamma (teaching)
+19:259:16	1	dhara	N	one who bears
+19:259:17	0	hoti	V	is
+19:259:18	0	ya	PRON	who
+19:259:19	0	dhamma	N	the Dhamma (teaching)
+19:259:20	1	pamajjati	V	heedless
+19:260:0	1	thera	N	senior monk
+19:260:0	2	vatthu	N	story
+19:260:2	0	ta	PRON	that
+19:260:3	0	thera	N	elder
+19:260:4	0	ta	PRON	he
+19:260:5	0	hoti	V	is
+19:260:6	0	ya	PRON	which
+19:260:6	1	ima	PRON	this
+19:260:9	0	paripakka	N	ripe
+19:260:10	0	vaya	N	age
+19:260:11	0	ta	PRON	his
+19:260:12	0	mogha	N	in vain
+19:260:12	1	jiṇṇa	N	old
+19:261:0	0	ya	PRON	whom
+19:261:1	0	sacca	N	truth
+19:261:2	0	dhamma	N	right conduct
+19:261:4	0	a	P	not
+19:261:4	1	hiṁsā	N	harm
+19:261:5	0	saṁyama	N	restraint
+19:261:6	0	dama	N	self-control
+19:261:7	0	ta	PRON	he
+19:261:8	0	ve	P	indeed
+19:261:9	0	vanta	N	thrown off
+19:261:9	1	mala	N	stain
+19:261:10	0	dhīra	N	wise
+19:261:11	0	thera	N	elder
+19:261:13	0	pavuccati	V	called
+19:262:0	0	sambahula	N	many
+19:262:0	2	vatthu	N	story
+19:262:2	0	vākkaraṇa	N	eloquence
+19:262:2	1	matta	N	mere
+19:262:3	0	vaṇṇa	N	colour
+19:262:3	1	pokkharatā	N	beauty
+19:262:5	0	sādhu	N	good
+19:262:5	1	rūpa	N	form
+19:262:6	0	nara	N	man
+19:262:7	0	hoti	V	is
+19:262:8	0	issukin	N	envious
+19:262:9	0	maccharin	N	stingy
+19:262:10	0	saṭha	N	deceitful
+19:263:0	0	ya	PRON	in whom
+19:263:1	1	eta	PRON	this
+19:263:2	0	samucchinna	N	cut off
+19:263:3	0	mūla	N	root
+19:263:3	1	ghacca	N	destruction
+19:263:4	0	samūhata	N	uprooted
+19:263:5	0	ta	PRON	he
+19:263:6	0	vanta	N	thrown off
+19:263:6	1	dosa	N	hatred
+19:263:7	0	medhāvin	N	wise
+19:263:8	0	sādhu	N	good
+19:263:8	1	rūpa	N	form
+19:264:0	1	vatthu	N	story
+19:264:2	0	muṇḍaka	N	shaven head
+19:264:3	0	samaṇa	N	ascetic
+19:264:4	0	a	P	not
+19:264:4	1	vata	P	vow, observance
+19:264:5	0	alika	N	false
+19:264:6	0	bhaṇati	V	speak
+19:264:7	0	icchā	N	desire
+19:264:7	2	samāpanna	N	overcome by
+19:264:8	0	samaṇa	N	ascetic
+19:264:9	0	ka	PRON	what
+19:264:10	0	bhavati	V	will be
+19:265:0	0	ya	PRON	he who
+19:265:2	0	sameti	V	quiet
+19:265:3	0	pāpa	N	evil deeds
+19:265:4	0	aṇu	N	small
+19:265:4	1	thūla	N	coarse
+19:265:5	0	sabbaso	P	altogether
+19:265:6	0	samitatta	N	having stilled
+19:265:7	0	hi	P	for
+19:265:8	0	pāpa	N	evil deeds
+19:265:9	0	samaṇa	N	ascetic
+19:265:10	0	pavuccati	V	called
+19:266:0	0	aññatara	N	a certain
+19:266:0	2	vatthu	N	story
+19:266:2	0	ta	PRON	that
+19:266:4	0	ta	PRON	he
+19:266:5	0	hoti	V	is
+19:266:6	0	yāvatā	P	as much as
+19:266:8	0	para	N	others
+19:266:9	0	vissa	N	all
+19:266:10	0	dhamma	N	right conduct
+19:266:11	0	samādiyati	V	undertake
+19:266:13	0	hoti	V	is
+19:266:15	0	tāvatā	P	to that extent
+19:267:0	0	ya	PRON	who
+19:267:0	1	idha	P	here
+19:267:1	0	puñña	N	merit
+19:267:2	0	pāpa	N	evil
+19:267:3	0	bāheti	V	put aside
+19:267:5	0	saṅkhāti	V	to reckon
+19:267:7	0	carati	V	live
+19:267:8	0	ta	PRON	he
+19:267:9	0	ve	P	indeed
+19:268:0	1	vatthu	N	story
+19:268:2	0	mona	N	silence
+19:268:4	0	hoti	V	is
+19:268:5	0	mūḷha	N	deluded
+19:268:5	1	rūpa	N	form
+19:268:6	0	a	P	not
+19:268:6	1	viddasu	N	wise
+19:268:7	0	ya	PRON	he who
+19:268:9	0	tulā	N	scales
+19:268:9	1	iva	P	like
+19:268:10	0	paggaṇhāti	V	hold up
+19:268:11	0	vara	N	best
+19:268:11	1	ādiyati	V	take
+19:268:12	0	paṇḍita	N	wise person
+19:269:0	0	pāpa	N	evil deeds
+19:269:1	0	parivajjeti	V	shun
+19:269:2	0	ta	PRON	he
+19:269:4	0	ta	PRON	that
+19:269:5	0	ta	PRON	he
+19:269:7	0	ya	PRON	he who
+19:269:8	0	munāti	V	know
+19:269:12	0	ta	PRON	that
+19:269:13	0	pavuccati	V	called
+19:270:0	0	bālisika	N	fisherman
+19:270:0	1	vatthu	N	story
+19:270:2	0	ta	PRON	that

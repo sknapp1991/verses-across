@@ -1,0 +1,711 @@
+# Packet 7: chapters 24-25. Each verse, then its words: place<TAB>word.
+
+## 24:334  Manujassa pamattacārino, Taṇhā vaḍḍhati māluvā viya; So plavatī hurā huraṁ, Phalamicchaṁva vanasmi vānaro.
+24:334:0	Manujassa
+24:334:1	pamattacārino
+24:334:2	Taṇhā
+24:334:3	vaḍḍhati
+24:334:4	māluvā
+24:334:5	viya
+24:334:6	So
+24:334:7	plavatī
+24:334:8	hurā
+24:334:9	huraṁ
+24:334:10	Phalamicchaṁva
+24:334:11	vanasmi
+24:334:12	vānaro
+
+## 24:335  Yaṁ esā sahate jammī, taṇhā loke visattikā; Sokā tassa pavaḍḍhanti, abhivaṭṭhaṁva bīraṇaṁ.
+24:335:0	Yaṁ
+24:335:1	esā
+24:335:2	sahate
+24:335:3	jammī
+24:335:4	taṇhā
+24:335:5	loke
+24:335:6	visattikā
+24:335:7	Sokā
+24:335:8	tassa
+24:335:9	pavaḍḍhanti
+24:335:10	abhivaṭṭhaṁva
+24:335:11	bīraṇaṁ
+
+## 24:336  Yo cetaṁ sahate jammiṁ, taṇhaṁ loke duraccayaṁ; Sokā tamhā papatanti, udabinduva pokkharā.
+24:336:0	Yo
+24:336:1	cetaṁ
+24:336:2	sahate
+24:336:3	jammiṁ
+24:336:4	taṇhaṁ
+24:336:5	loke
+24:336:6	duraccayaṁ
+24:336:7	Sokā
+24:336:8	tamhā
+24:336:9	papatanti
+24:336:10	udabinduva
+24:336:11	pokkharā
+
+## 24:337  Taṁ vo vadāmi bhaddaṁ vo, yāvantettha samāgatā; Taṇhāya mūlaṁ khaṇatha, usīratthova bīraṇaṁ; Mā vo naḷaṁva sotova, māro bhañji punappunaṁ.
+24:337:0	Taṁ
+24:337:1	vo
+24:337:2	vadāmi
+24:337:3	bhaddaṁ
+24:337:4	vo
+24:337:5	yāvantettha
+24:337:6	samāgatā
+24:337:7	Taṇhāya
+24:337:8	mūlaṁ
+24:337:9	khaṇatha
+24:337:10	usīratthova
+24:337:11	bīraṇaṁ
+24:337:12	Mā
+24:337:13	vo
+24:337:14	naḷaṁva
+24:337:15	sotova
+24:337:16	māro
+24:337:17	bhañji
+24:337:18	punappunaṁ
+
+## 24:338  Sūkarapotikāvatthu Yathāpi mūle anupaddave daḷhe, Chinnopi rukkho punareva rūhati; Evampi taṇhānusaye anūhate, Nibbattatī dukkhamidaṁ punappunaṁ.
+24:338:0	Sūkarapotikāvatthu
+24:338:1	Yathāpi
+24:338:2	mūle
+24:338:3	anupaddave
+24:338:4	daḷhe
+24:338:5	Chinnopi
+24:338:6	rukkho
+24:338:7	punareva
+24:338:8	rūhati
+24:338:9	Evampi
+24:338:10	taṇhānusaye
+24:338:11	anūhate
+24:338:12	Nibbattatī
+24:338:13	dukkhamidaṁ
+24:338:14	punappunaṁ
+
+## 24:339  Yassa chattiṁsati sotā, manāpasavanā bhusā; Mahāvahanti duddiṭṭhiṁ, saṅkappā rāganissitā.
+24:339:0	Yassa
+24:339:1	chattiṁsati
+24:339:2	sotā
+24:339:3	manāpasavanā
+24:339:4	bhusā
+24:339:5	Mahāvahanti
+24:339:6	duddiṭṭhiṁ
+24:339:7	saṅkappā
+24:339:8	rāganissitā
+
+## 24:340  Savanti sabbadhi sotā, latā uppajja tiṭṭhati; Tañca disvā lataṁ jātaṁ, mūlaṁ paññāya chindatha.
+24:340:0	Savanti
+24:340:1	sabbadhi
+24:340:2	sotā
+24:340:3	latā
+24:340:4	uppajja
+24:340:5	tiṭṭhati
+24:340:6	Tañca
+24:340:7	disvā
+24:340:8	lataṁ
+24:340:9	jātaṁ
+24:340:10	mūlaṁ
+24:340:11	paññāya
+24:340:12	chindatha
+
+## 24:341  Saritāni sinehitāni ca, Somanassāni bhavanti jantuno; Te sātasitā sukhesino, Te ve jātijarūpagā narā.
+24:341:0	Saritāni
+24:341:1	sinehitāni
+24:341:2	ca
+24:341:3	Somanassāni
+24:341:4	bhavanti
+24:341:5	jantuno
+24:341:6	Te
+24:341:7	sātasitā
+24:341:8	sukhesino
+24:341:9	Te
+24:341:10	ve
+24:341:11	jātijarūpagā
+24:341:12	narā
+
+## 24:342  Tasiṇāya purakkhatā pajā, Parisappanti sasova bandhito; Saṁyojanasaṅgasattakā, Dukkhamupenti punappunaṁ cirāya.
+24:342:0	Tasiṇāya
+24:342:1	purakkhatā
+24:342:2	pajā
+24:342:3	Parisappanti
+24:342:4	sasova
+24:342:5	bandhito
+24:342:6	Saṁyojanasaṅgasattakā
+24:342:7	Dukkhamupenti
+24:342:8	punappunaṁ
+24:342:9	cirāya
+
+## 24:343  Tasiṇāya purakkhatā pajā, Parisappanti sasova bandhito; Tasmā tasiṇaṁ vinodaye, Ākaṅkhanta virāgamattano.
+24:343:0	Tasiṇāya
+24:343:1	purakkhatā
+24:343:2	pajā
+24:343:3	Parisappanti
+24:343:4	sasova
+24:343:5	bandhito
+24:343:6	Tasmā
+24:343:7	tasiṇaṁ
+24:343:8	vinodaye
+24:343:9	Ākaṅkhanta
+24:343:10	virāgamattano
+
+## 24:344  Vibbhantabhikkhuvatthu Yo nibbanatho vanādhimutto, Vanamutto vanameva dhāvati; Taṁ puggalametha passatha, Mutto bandhanameva dhāvati.
+24:344:0	Vibbhantabhikkhuvatthu
+24:344:1	Yo
+24:344:2	nibbanatho
+24:344:3	vanādhimutto
+24:344:4	Vanamutto
+24:344:5	vanameva
+24:344:6	dhāvati
+24:344:7	Taṁ
+24:344:8	puggalametha
+24:344:9	passatha
+24:344:10	Mutto
+24:344:11	bandhanameva
+24:344:12	dhāvati
+
+## 24:345  Bandhanāgāravatthu Na taṁ daḷhaṁ bandhanamāhu dhīrā, Yadāyasaṁ dārujapabbajañca; Sārattarattā maṇikuṇḍalesu, Puttesu dāresu ca yā apekkhā.
+24:345:0	Bandhanāgāravatthu
+24:345:1	Na
+24:345:2	taṁ
+24:345:3	daḷhaṁ
+24:345:4	bandhanamāhu
+24:345:5	dhīrā
+24:345:6	Yadāyasaṁ
+24:345:7	dārujapabbajañca
+24:345:8	Sārattarattā
+24:345:9	maṇikuṇḍalesu
+24:345:10	Puttesu
+24:345:11	dāresu
+24:345:12	ca
+24:345:13	yā
+24:345:14	apekkhā
+
+## 24:346  Etaṁ daḷhaṁ bandhanamāhu dhīrā, Ohārinaṁ sithilaṁ duppamuñcaṁ; Etampi chetvāna paribbajanti, Anapekkhino kāmasukhaṁ pahāya.
+24:346:0	Etaṁ
+24:346:1	daḷhaṁ
+24:346:2	bandhanamāhu
+24:346:3	dhīrā
+24:346:4	Ohārinaṁ
+24:346:5	sithilaṁ
+24:346:6	duppamuñcaṁ
+24:346:7	Etampi
+24:346:8	chetvāna
+24:346:9	paribbajanti
+24:346:10	Anapekkhino
+24:346:11	kāmasukhaṁ
+24:346:12	pahāya
+
+## 24:347  Khemātherīvatthu Ye rāgarattānupatanti sotaṁ, Sayaṅkataṁ makkaṭakova jālaṁ; Etampi chetvāna vajanti dhīrā, Anapekkhino sabbadukkhaṁ pahāya.
+24:347:0	Khemātherīvatthu
+24:347:1	Ye
+24:347:2	rāgarattānupatanti
+24:347:3	sotaṁ
+24:347:4	Sayaṅkataṁ
+24:347:5	makkaṭakova
+24:347:6	jālaṁ
+24:347:7	Etampi
+24:347:8	chetvāna
+24:347:9	vajanti
+24:347:10	dhīrā
+24:347:11	Anapekkhino
+24:347:12	sabbadukkhaṁ
+24:347:13	pahāya
+
+## 24:348  Uggasenavatthu Muñca pure muñca pacchato, Majjhe muñca bhavassa pāragū; Sabbattha vimuttamānaso, Na punaṁ jātijaraṁ upehisi.
+24:348:0	Uggasenavatthu
+24:348:1	Muñca
+24:348:2	pure
+24:348:3	muñca
+24:348:4	pacchato
+24:348:5	Majjhe
+24:348:6	muñca
+24:348:7	bhavassa
+24:348:8	pāragū
+24:348:9	Sabbattha
+24:348:10	vimuttamānaso
+24:348:11	Na
+24:348:12	punaṁ
+24:348:13	jātijaraṁ
+24:348:14	upehisi
+
+## 24:349  Cūḷadhanuggahapaṇḍitavatthu Vitakkamathitassa jantuno, Tibbarāgassa subhānupassino; Bhiyyo taṇhā pavaḍḍhati, Esa kho daḷhaṁ karoti bandhanaṁ.
+24:349:0	Cūḷadhanuggahapaṇḍitavatthu
+24:349:1	Vitakkamathitassa
+24:349:2	jantuno
+24:349:3	Tibbarāgassa
+24:349:4	subhānupassino
+24:349:5	Bhiyyo
+24:349:6	taṇhā
+24:349:7	pavaḍḍhati
+24:349:8	Esa
+24:349:9	kho
+24:349:10	daḷhaṁ
+24:349:11	karoti
+24:349:12	bandhanaṁ
+
+## 24:350  Vitakkūpasame ca yo rato, Asubhaṁ bhāvayate sadā sato; Esa kho byanti kāhiti, Esa checchati mārabandhanaṁ.
+24:350:0	Vitakkūpasame
+24:350:1	ca
+24:350:2	yo
+24:350:3	rato
+24:350:4	Asubhaṁ
+24:350:5	bhāvayate
+24:350:6	sadā
+24:350:7	sato
+24:350:8	Esa
+24:350:9	kho
+24:350:10	byanti
+24:350:11	kāhiti
+24:350:12	Esa
+24:350:13	checchati
+24:350:14	mārabandhanaṁ
+
+## 24:351  Māravatthu Niṭṭhaṅgato asantāsī, vītataṇho anaṅgaṇo; Acchindi bhavasallāni, antimoyaṁ samussayo.
+24:351:0	Māravatthu
+24:351:1	Niṭṭhaṅgato
+24:351:2	asantāsī
+24:351:3	vītataṇho
+24:351:4	anaṅgaṇo
+24:351:5	Acchindi
+24:351:6	bhavasallāni
+24:351:7	antimoyaṁ
+24:351:8	samussayo
+
+## 24:352  Vītataṇho anādāno, Niruttipadakovido; Akkharānaṁ sannipātaṁ, Jaññā pubbāparāni ca; Sa ve “antimasārīro, Mahāpañño mahāpuriso”ti vuccati.
+24:352:0	Vītataṇho
+24:352:1	anādāno
+24:352:2	Niruttipadakovido
+24:352:3	Akkharānaṁ
+24:352:4	sannipātaṁ
+24:352:5	Jaññā
+24:352:6	pubbāparāni
+24:352:7	ca
+24:352:8	Sa
+24:352:9	ve
+24:352:10	antimasārīro
+24:352:11	Mahāpañño
+24:352:12	mahāpuriso”ti
+24:352:13	vuccati
+
+## 24:353  Upakājīvakavatthu Sabbābhibhū sabbavidūhamasmi, Sabbesu dhammesu anūpalitto; Sabbañjaho taṇhakkhaye vimutto, Sayaṁ abhiññāya kamuddiseyyaṁ.
+24:353:0	Upakājīvakavatthu
+24:353:1	Sabbābhibhū
+24:353:2	sabbavidūhamasmi
+24:353:3	Sabbesu
+24:353:4	dhammesu
+24:353:5	anūpalitto
+24:353:6	Sabbañjaho
+24:353:7	taṇhakkhaye
+24:353:8	vimutto
+24:353:9	Sayaṁ
+24:353:10	abhiññāya
+24:353:11	kamuddiseyyaṁ
+
+## 24:354  Sakkapañhavatthu Sabbadānaṁ dhammadānaṁ jināti, Sabbarasaṁ dhammaraso jināti; Sabbaratiṁ dhammarati jināti, Taṇhakkhayo sabbadukkhaṁ jināti.
+24:354:0	Sakkapañhavatthu
+24:354:1	Sabbadānaṁ
+24:354:2	dhammadānaṁ
+24:354:3	jināti
+24:354:4	Sabbarasaṁ
+24:354:5	dhammaraso
+24:354:6	jināti
+24:354:7	Sabbaratiṁ
+24:354:8	dhammarati
+24:354:9	jināti
+24:354:10	Taṇhakkhayo
+24:354:11	sabbadukkhaṁ
+24:354:12	jināti
+
+## 24:355  Aputtakaseṭṭhivatthu Hananti bhogā dummedhaṁ, no ca pāragavesino; Bhogataṇhāya dummedho, hanti aññeva attanaṁ.
+24:355:0	Aputtakaseṭṭhivatthu
+24:355:1	Hananti
+24:355:2	bhogā
+24:355:3	dummedhaṁ
+24:355:4	no
+24:355:5	ca
+24:355:6	pāragavesino
+24:355:7	Bhogataṇhāya
+24:355:8	dummedho
+24:355:9	hanti
+24:355:10	aññeva
+24:355:11	attanaṁ
+
+## 24:356  Aṅkuravatthu Tiṇadosāni khettāni, rāgadosā ayaṁ pajā; Tasmā hi vītarāgesu, dinnaṁ hoti mahapphalaṁ.
+24:356:0	Aṅkuravatthu
+24:356:1	Tiṇadosāni
+24:356:2	khettāni
+24:356:3	rāgadosā
+24:356:4	ayaṁ
+24:356:5	pajā
+24:356:6	Tasmā
+24:356:7	hi
+24:356:8	vītarāgesu
+24:356:9	dinnaṁ
+24:356:10	hoti
+24:356:11	mahapphalaṁ
+
+## 24:357  Tiṇadosāni khettāni, dosadosā ayaṁ pajā; Tasmā hi vītadosesu, dinnaṁ hoti mahapphalaṁ.
+24:357:0	Tiṇadosāni
+24:357:1	khettāni
+24:357:2	dosadosā
+24:357:3	ayaṁ
+24:357:4	pajā
+24:357:5	Tasmā
+24:357:6	hi
+24:357:7	vītadosesu
+24:357:8	dinnaṁ
+24:357:9	hoti
+24:357:10	mahapphalaṁ
+
+## 24:358  Tiṇadosāni khettāni, mohadosā ayaṁ pajā; Tasmā hi vītamohesu, dinnaṁ hoti mahapphalaṁ.
+24:358:0	Tiṇadosāni
+24:358:1	khettāni
+24:358:2	mohadosā
+24:358:3	ayaṁ
+24:358:4	pajā
+24:358:5	Tasmā
+24:358:6	hi
+24:358:7	vītamohesu
+24:358:8	dinnaṁ
+24:358:9	hoti
+24:358:10	mahapphalaṁ
+
+## 24:359  Tiṇadosāni khettāni, icchādosā ayaṁ pajā; Tasmā hi vigaticchesu, dinnaṁ hoti mahapphalaṁ. Taṇhāvaggo catuvīsatimo.
+24:359:0	Tiṇadosāni
+24:359:1	khettāni
+24:359:2	icchādosā
+24:359:3	ayaṁ
+24:359:4	pajā
+24:359:5	Tasmā
+24:359:6	hi
+24:359:7	vigaticchesu
+24:359:8	dinnaṁ
+24:359:9	hoti
+24:359:10	mahapphalaṁ
+24:359:11	Taṇhāvaggo
+24:359:12	catuvīsatimo
+
+## 25:360  Cakkhunā saṁvaro sādhu, sādhu sotena saṁvaro; Ghānena saṁvaro sādhu, sādhu jivhāya saṁvaro.
+25:360:0	Cakkhunā
+25:360:1	saṁvaro
+25:360:2	sādhu
+25:360:3	sādhu
+25:360:4	sotena
+25:360:5	saṁvaro
+25:360:6	Ghānena
+25:360:7	saṁvaro
+25:360:8	sādhu
+25:360:9	sādhu
+25:360:10	jivhāya
+25:360:11	saṁvaro
+
+## 25:361  Kāyena saṁvaro sādhu, sādhu vācāya saṁvaro; Manasā saṁvaro sādhu, sādhu sabbattha saṁvaro; Sabbattha saṁvuto bhikkhu, sabbadukkhā pamuccati.
+25:361:0	Kāyena
+25:361:1	saṁvaro
+25:361:2	sādhu
+25:361:3	sādhu
+25:361:4	vācāya
+25:361:5	saṁvaro
+25:361:6	Manasā
+25:361:7	saṁvaro
+25:361:8	sādhu
+25:361:9	sādhu
+25:361:10	sabbattha
+25:361:11	saṁvaro
+25:361:12	Sabbattha
+25:361:13	saṁvuto
+25:361:14	bhikkhu
+25:361:15	sabbadukkhā
+25:361:16	pamuccati
+
+## 25:362  Haṁsaghātakabhikkhuvatthu Hatthasaṁyato pādasaṁyato, Vācāsaṁyato saṁyatuttamo; Ajjhattarato samāhito, Eko santusito tamāhu bhikkhuṁ.
+25:362:0	Haṁsaghātakabhikkhuvatthu
+25:362:1	Hatthasaṁyato
+25:362:2	pādasaṁyato
+25:362:3	Vācāsaṁyato
+25:362:4	saṁyatuttamo
+25:362:5	Ajjhattarato
+25:362:6	samāhito
+25:362:7	Eko
+25:362:8	santusito
+25:362:9	tamāhu
+25:362:10	bhikkhuṁ
+
+## 25:363  Kokālikavatthu Yo mukhasaṁyato bhikkhu, mantabhāṇī anuddhato; Atthaṁ dhammañca dīpeti, madhuraṁ tassa bhāsitaṁ.
+25:363:0	Kokālikavatthu
+25:363:1	Yo
+25:363:2	mukhasaṁyato
+25:363:3	bhikkhu
+25:363:4	mantabhāṇī
+25:363:5	anuddhato
+25:363:6	Atthaṁ
+25:363:7	dhammañca
+25:363:8	dīpeti
+25:363:9	madhuraṁ
+25:363:10	tassa
+25:363:11	bhāsitaṁ
+
+## 25:364  Dhammārāmattheravatthu Dhammārāmo dhammarato, dhammaṁ anuvicintayaṁ; Dhammaṁ anussaraṁ bhikkhu, saddhammā na parihāyati.
+25:364:0	Dhammārāmattheravatthu
+25:364:1	Dhammārāmo
+25:364:2	dhammarato
+25:364:3	dhammaṁ
+25:364:4	anuvicintayaṁ
+25:364:5	Dhammaṁ
+25:364:6	anussaraṁ
+25:364:7	bhikkhu
+25:364:8	saddhammā
+25:364:9	na
+25:364:10	parihāyati
+
+## 25:365  Vipakkhasevakabhikkhuvatthu Salābhaṁ nātimaññeyya, nāññesaṁ pihayaṁ care; Aññesaṁ pihayaṁ bhikkhu, samādhiṁ nādhigacchati.
+25:365:0	Vipakkhasevakabhikkhuvatthu
+25:365:1	Salābhaṁ
+25:365:2	nātimaññeyya
+25:365:3	nāññesaṁ
+25:365:4	pihayaṁ
+25:365:5	care
+25:365:6	Aññesaṁ
+25:365:7	pihayaṁ
+25:365:8	bhikkhu
+25:365:9	samādhiṁ
+25:365:10	nādhigacchati
+
+## 25:366  Appalābhopi ce bhikkhu, salābhaṁ nātimaññati; Taṁ ve devā pasaṁsanti, suddhājīviṁ atanditaṁ.
+25:366:0	Appalābhopi
+25:366:1	ce
+25:366:2	bhikkhu
+25:366:3	salābhaṁ
+25:366:4	nātimaññati
+25:366:5	Taṁ
+25:366:6	ve
+25:366:7	devā
+25:366:8	pasaṁsanti
+25:366:9	suddhājīviṁ
+25:366:10	atanditaṁ
+
+## 25:367  Pañcaggadāyakabrāhmaṇavatthu Sabbaso nāmarūpasmiṁ, yassa natthi mamāyitaṁ; Asatā ca na socati, sa ve “bhikkhū”ti vuccati.
+25:367:0	Pañcaggadāyakabrāhmaṇavatthu
+25:367:1	Sabbaso
+25:367:2	nāmarūpasmiṁ
+25:367:3	yassa
+25:367:4	natthi
+25:367:5	mamāyitaṁ
+25:367:6	Asatā
+25:367:7	ca
+25:367:8	na
+25:367:9	socati
+25:367:10	sa
+25:367:11	ve
+25:367:12	bhikkhū”ti
+25:367:13	vuccati
+
+## 25:368  Sambahulabhikkhuvatthu Mettāvihārī yo bhikkhu, pasanno buddhasāsane; Adhigacche padaṁ santaṁ, saṅkhārūpasamaṁ sukhaṁ.
+25:368:0	Sambahulabhikkhuvatthu
+25:368:1	Mettāvihārī
+25:368:2	yo
+25:368:3	bhikkhu
+25:368:4	pasanno
+25:368:5	buddhasāsane
+25:368:6	Adhigacche
+25:368:7	padaṁ
+25:368:8	santaṁ
+25:368:9	saṅkhārūpasamaṁ
+25:368:10	sukhaṁ
+
+## 25:369  Siñca bhikkhu imaṁ nāvaṁ, sittā te lahumessati; Chetvā rāgañca dosañca, tato nibbānamehisi.
+25:369:0	Siñca
+25:369:1	bhikkhu
+25:369:2	imaṁ
+25:369:3	nāvaṁ
+25:369:4	sittā
+25:369:5	te
+25:369:6	lahumessati
+25:369:7	Chetvā
+25:369:8	rāgañca
+25:369:9	dosañca
+25:369:10	tato
+25:369:11	nibbānamehisi
+
+## 25:370  Pañca chinde pañca jahe, pañca cuttari bhāvaye; Pañca saṅgātigo bhikkhu, “oghatiṇṇo”ti vuccati.
+25:370:0	Pañca
+25:370:1	chinde
+25:370:2	pañca
+25:370:3	jahe
+25:370:4	pañca
+25:370:5	cuttari
+25:370:6	bhāvaye
+25:370:7	Pañca
+25:370:8	saṅgātigo
+25:370:9	bhikkhu
+25:370:10	oghatiṇṇo”ti
+25:370:11	vuccati
+
+## 25:371  Jhāya bhikkhu mā pamādo, Mā te kāmaguṇe ramessu cittaṁ; Mā lohaguḷaṁ gilī pamatto, Mā kandi “dukkhamidan”ti dayhamāno.
+25:371:0	Jhāya
+25:371:1	bhikkhu
+25:371:2	mā
+25:371:3	pamādo
+25:371:4	Mā
+25:371:5	te
+25:371:6	kāmaguṇe
+25:371:7	ramessu
+25:371:8	cittaṁ
+25:371:9	Mā
+25:371:10	lohaguḷaṁ
+25:371:11	gilī
+25:371:12	pamatto
+25:371:13	Mā
+25:371:14	kandi
+25:371:15	dukkhamidan”ti
+25:371:16	dayhamāno
+
+## 25:372  Natthi jhānaṁ apaññassa, paññā natthi ajhāyato; Yamhi jhānañca paññā ca, sa ve nibbānasantike.
+25:372:0	Natthi
+25:372:1	jhānaṁ
+25:372:2	apaññassa
+25:372:3	paññā
+25:372:4	natthi
+25:372:5	ajhāyato
+25:372:6	Yamhi
+25:372:7	jhānañca
+25:372:8	paññā
+25:372:9	ca
+25:372:10	sa
+25:372:11	ve
+25:372:12	nibbānasantike
+
+## 25:373  Suññāgāraṁ paviṭṭhassa, santacittassa bhikkhuno; Amānusī rati hoti, sammā dhammaṁ vipassato.
+25:373:0	Suññāgāraṁ
+25:373:1	paviṭṭhassa
+25:373:2	santacittassa
+25:373:3	bhikkhuno
+25:373:4	Amānusī
+25:373:5	rati
+25:373:6	hoti
+25:373:7	sammā
+25:373:8	dhammaṁ
+25:373:9	vipassato
+
+## 25:374  Yato yato sammasati, khandhānaṁ udayabbayaṁ; Labhatī pītipāmojjaṁ, amataṁ taṁ vijānataṁ.
+25:374:0	Yato
+25:374:1	yato
+25:374:2	sammasati
+25:374:3	khandhānaṁ
+25:374:4	udayabbayaṁ
+25:374:5	Labhatī
+25:374:6	pītipāmojjaṁ
+25:374:7	amataṁ
+25:374:8	taṁ
+25:374:9	vijānataṁ
+
+## 25:375  Tatrāyamādi bhavati, idha paññassa bhikkhuno; Indriyagutti santuṭṭhi, pātimokkhe ca saṁvaro.
+25:375:0	Tatrāyamādi
+25:375:1	bhavati
+25:375:2	idha
+25:375:3	paññassa
+25:375:4	bhikkhuno
+25:375:5	Indriyagutti
+25:375:6	santuṭṭhi
+25:375:7	pātimokkhe
+25:375:8	ca
+25:375:9	saṁvaro
+
+## 25:376  Mitte bhajassu kalyāṇe, suddhājīve atandite; Paṭisanthāravutyassa, ācārakusalo siyā; Tato pāmojjabahulo, dukkhassantaṁ karissati.
+25:376:0	Mitte
+25:376:1	bhajassu
+25:376:2	kalyāṇe
+25:376:3	suddhājīve
+25:376:4	atandite
+25:376:5	Paṭisanthāravutyassa
+25:376:6	ācārakusalo
+25:376:7	siyā
+25:376:8	Tato
+25:376:9	pāmojjabahulo
+25:376:10	dukkhassantaṁ
+25:376:11	karissati
+
+## 25:377  Pañcasatabhikkhuvatthu Vassikā viya pupphāni, maddavāni pamuñcati; Evaṁ rāgañca dosañca, vippamuñcetha bhikkhavo.
+25:377:0	Pañcasatabhikkhuvatthu
+25:377:1	Vassikā
+25:377:2	viya
+25:377:3	pupphāni
+25:377:4	maddavāni
+25:377:5	pamuñcati
+25:377:6	Evaṁ
+25:377:7	rāgañca
+25:377:8	dosañca
+25:377:9	vippamuñcetha
+25:377:10	bhikkhavo
+
+## 25:378  Santakāyattheravatthu Santakāyo santavāco, santavā susamāhito; Vantalokāmiso bhikkhu, “upasanto”ti vuccati.
+25:378:0	Santakāyattheravatthu
+25:378:1	Santakāyo
+25:378:2	santavāco
+25:378:3	santavā
+25:378:4	susamāhito
+25:378:5	Vantalokāmiso
+25:378:6	bhikkhu
+25:378:7	upasanto”ti
+25:378:8	vuccati
+
+## 25:379  Naṅgalakulattheravatthu Attanā codayattānaṁ, paṭimaṁsetha attanā; So attagutto satimā, sukhaṁ bhikkhu vihāhisi.
+25:379:0	Naṅgalakulattheravatthu
+25:379:1	Attanā
+25:379:2	codayattānaṁ
+25:379:3	paṭimaṁsetha
+25:379:4	attanā
+25:379:5	So
+25:379:6	attagutto
+25:379:7	satimā
+25:379:8	sukhaṁ
+25:379:9	bhikkhu
+25:379:10	vihāhisi
+
+## 25:380  Attā hi attano nātho, ko hi nātho paro siyā; Attā hi attano gati, tasmā saṁyamamattānaṁ; Assaṁ bhadraṁva vāṇijo.
+25:380:0	Attā
+25:380:1	hi
+25:380:2	attano
+25:380:3	nātho
+25:380:4	ko
+25:380:5	hi
+25:380:6	nātho
+25:380:7	paro
+25:380:8	siyā
+25:380:9	Attā
+25:380:10	hi
+25:380:11	attano
+25:380:12	gati
+25:380:13	tasmā
+25:380:14	saṁyamamattānaṁ
+25:380:15	Assaṁ
+25:380:16	bhadraṁva
+25:380:17	vāṇijo
+
+## 25:381  Vakkalittheravatthu Pāmojjabahulo bhikkhu, pasanno buddhasāsane; Adhigacche padaṁ santaṁ, saṅkhārūpasamaṁ sukhaṁ.
+25:381:0	Vakkalittheravatthu
+25:381:1	Pāmojjabahulo
+25:381:2	bhikkhu
+25:381:3	pasanno
+25:381:4	buddhasāsane
+25:381:5	Adhigacche
+25:381:6	padaṁ
+25:381:7	santaṁ
+25:381:8	saṅkhārūpasamaṁ
+25:381:9	sukhaṁ
+
+## 25:382  Sumanasāmaṇeravatthu Yo have daharo bhikkhu, yuñjati buddhasāsane; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā. Bhikkhuvaggo pañcavīsatimo.
+25:382:0	Sumanasāmaṇeravatthu
+25:382:1	Yo
+25:382:2	have
+25:382:3	daharo
+25:382:4	bhikkhu
+25:382:5	yuñjati
+25:382:6	buddhasāsane
+25:382:7	Somaṁ
+25:382:8	lokaṁ
+25:382:9	pabhāseti
+25:382:10	abbhā
+25:382:11	muttova
+25:382:12	candimā
+25:382:13	Bhikkhuvaggo
+25:382:14	pañcavīsatimo

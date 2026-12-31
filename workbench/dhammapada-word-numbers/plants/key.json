@@ -1,0 +1,107 @@
+{
+ "about": "Dhammapada (Pali) word numbers: where the planted errors go (chapter:verse:word from 0) and their kind. Realised on the final tags by scripts/pali-numbers/run.mts check-packets, by the rules in passbar.json plants.rules.",
+ "seed": "dhammapada-pli-plants-2026-12-31",
+ "drawnAt": "2026-12-31T15:56:03.272Z",
+ "plants": [
+  {
+   "n": 1,
+   "at": "21:302:7",
+   "kind": "drop"
+  },
+  {
+   "n": 2,
+   "at": "5:75:5",
+   "kind": "lemma"
+  },
+  {
+   "n": 3,
+   "at": "26:420:7",
+   "kind": "swap"
+  },
+  {
+   "n": 4,
+   "at": "20:276:3",
+   "kind": "lemma"
+  },
+  {
+   "n": 5,
+   "at": "10:130:6",
+   "kind": "meaning"
+  },
+  {
+   "n": 6,
+   "at": "26:406:9",
+   "kind": "drop"
+  },
+  {
+   "n": 7,
+   "at": "2:32:2",
+   "kind": "lemma"
+  },
+  {
+   "n": 8,
+   "at": "22:318:0",
+   "kind": "lemma"
+  },
+  {
+   "n": 9,
+   "at": "26:398:1",
+   "kind": "lemma"
+  },
+  {
+   "n": 10,
+   "at": "15:200:2",
+   "kind": "lemma"
+  },
+  {
+   "n": 11,
+   "at": "26:411:4",
+   "kind": "swap"
+  },
+  {
+   "n": 12,
+   "at": "5:63:10",
+   "kind": "drop"
+  },
+  {
+   "n": 13,
+   "at": "23:326:13",
+   "kind": "drop"
+  },
+  {
+   "n": 14,
+   "at": "14:194:2",
+   "kind": "drop"
+  },
+  {
+   "n": 15,
+   "at": "6:76:5",
+   "kind": "meaning"
+  },
+  {
+   "n": 16,
+   "at": "20:280:6",
+   "kind": "swap"
+  },
+  {
+   "n": 17,
+   "at": "15:208:4",
+   "kind": "meaning"
+  },
+  {
+   "n": 18,
+   "at": "11:151:16",
+   "kind": "meaning"
+  },
+  {
+   "n": 19,
+   "at": "11:154:10",
+   "kind": "swap"
+  },
+  {
+   "n": 20,
+   "at": "8:110:8",
+   "kind": "meaning"
+  }
+ ]
+}

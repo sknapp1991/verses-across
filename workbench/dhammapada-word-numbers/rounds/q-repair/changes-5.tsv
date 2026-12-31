@@ -1,0 +1,142 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file
+g5.7	gloss	VA-PLI1801	thāvara~N		firm, stationary	immovable	Thāvara¹ p.143 n344	one sense; PED "standing still, immovable"	review-5.tsv
+g5.8	gloss	VA-PLI0249	thūla~N		gross, coarse, large	gross	Thūla p.144 n345	synonym list cut to one PED sense	review-5.tsv
+g5.9	gloss	VA-PLI0027	thera~N		elder, senior monk	senior	Thera (a) p.144-145 n345-346	one PED sense; "elder" not PED wording	review-5.tsv
+g5.10	gloss	VA-PLI0494	therī~N		elder nun	female thera	Therī & Therikā 2 p.145 n346	PED sense 2 "a female thera"	review-5.tsv
+g5.11	gloss	VA-PLI0769	thoka~N		little, small amount	little	Thoka p.145 n346	synonym cut	review-5.tsv
+g5.12	gloss	VA-PLI1505	thokika~N		slight, brief	little	Thokaka p.145 n346	joined to PED headword thokaka (=thoka); one sense	review-5.tsv
+g5.14	gloss	VA-PLI0811	daṇḍa~N		stick, rod; punishment; violence	stick; punishment	Daṇḍa 2,3 p.147 n348	"violence" (sense 5) cut; Dh uses stick (weapon) and punishment (Dh 129,131,310,405 cited under 3)	review-5.tsv
+g5.16	gloss	VA-PLI0282	danta~N		tamed, controlled; tooth	tamed	Danta³ p.149 n350	"tooth" is Danta¹, not used in Dh; all 11 places tamed (Dh 35,142,321 cited)	review-5.tsv
+g5.17	gloss	VA-PLI0754	dandha~N		slow, sluggish	slow	Dandha p.149 n350	synonym cut (Dh 116 cited)	review-5.tsv
+g5.18	gloss	VA-PLI0468	dabbī~N		spoon, ladle	spoon	Dabbī p.149 n350	synonym cut (Dh 64 cited)	review-5.tsv
+g5.19	gloss	VA-PLI0082	dama~N		self-control, taming	self-control	Dama p.149 n350	one sense (Dh 9,25,261 cited)	review-5.tsv
+g5.20	gloss	VA-PLI0280	damatha~N		taming, control	taming	Damatha p.149 n350	synonym cut (Dh 35 cited)	review-5.tsv
+g5.21	gloss	VA-PLI0585	dameti~V		to tame, to control	to tame	Dameti p.149 n350	one sense (Dh 80,305 cited)	review-5.tsv
+g5.22	gloss	VA-PLI1715	dayhati~V		to burn, be burnt	to be burnt	Ḍahati (Pass. ḍayhati) p.125 n326	one sense; Dh 371 ppr. ḍayhamāna	review-5.tsv
+g5.23	gloss	VA-PLI1741	dara~N		distress, anxiety	fear	Dara p.150 n351	"distress, anxiety" not PED senses of dara; PED: fear, terror; sorrow, pain	review-5.tsv
+g5.25	gloss	VA-PLI1132	dasabala~N		possessor of the ten powers	endowed with ten powers	Dasa¹ -bala p.151 n352	PED wording	review-5.tsv
+g5.27	gloss	VA-PLI0363	dassana~N		seeing, sight	seeing	Dassana 1 p.152 n353	one sense (Dh 206 cited)	review-5.tsv
+g5.28	gloss	VA-PLI0093	dassin~N		seeing, one who sees	seeing	Dassin p.152 n353	one sense (bhaya° Dh 31,317)	review-5.tsv
+g5.29	gloss	VA-PLI0604	dasseti~V		to show	to point out	Dassati¹ 4 Caus. dasseti p.151 n352	PED "to point out, exhibit" (Dh 83 cited)	review-5.tsv
+g5.31	gloss	VA-PLI0179	daḷha~N		firm, strong	firm	Daḷha p.150 n351	synonym cut	review-5.tsv
+g5.32	gloss	VA-PLI1064	dāna~N		giving, gift	giving	Dāna p.153 n354	synonym cut	review-5.tsv
+g5.34	gloss	VA-PLI1704	dāyaka~N		giver, donor	donor	Dāyaka p.154 n355	synonym cut	review-5.tsv
+g5.36	gloss	VA-PLI1191	dāraka~N		child, boy	boy	Dāraka p.154 n355	one sense	review-5.tsv
+g5.37	gloss	VA-PLI1154	dārikā~N		girl, young woman	young girl	Dārikā p.154 n355	PED "a young girl, daughter"; one sense	review-5.tsv
+g5.38	gloss	VA-PLI0583	dāru~N		wood, timber	wood	Dāru p.154 n355	synonym cut (Dh 80 cited)	review-5.tsv
+g5.39	gloss	VA-PLI0701	dārucīriya~N		wearing bark-cloth	wood-barked	Dāru -cīriya p.154 n355	PED wording ("wood-barked", Np)	review-5.tsv
+g5.41	gloss	VA-PLI0858	dāruṇa~N		harsh, terrible	severe	Dāruṇa p.155 n356	one sense; "terrible" not PED wording (Dh 139 cited)	review-5.tsv
+g5.42	gloss	VA-PLI1226	dāsī~N		slave woman, female servant	female servant	Dāsī p.155 n356	synonym cut	review-5.tsv
+g5.44	gloss	VA-PLI1010	diṭṭhi~N		view, belief	view	Diṭṭhi p.156 n357	one sense	review-5.tsv
+g5.46	gloss	VA-PLI1115	dibba~N		divine, heavenly	divine	Dibba p.157 n358	synonym cut	review-5.tsv
+g5.49	gloss	VA-PLI0413	disā~N		direction, quarter	direction	Disā p.158 n359	synonym cut	review-5.tsv
+g5.50	gloss	VA-PLI1481	dissati~V		to be seen, appear	to be seen	Dissati p.158 n359; Dassati¹ 3 p.151 n352	one sense (Dh 304 cited)	review-5.tsv
+g5.52	gloss	VA-PLI0199	dīpa~N		island; lamp	island	Dīpa² p.158-159 n359-360	"lamp" is Dīpa¹, not used: all 3 places island	review-5.tsv
+g5.53	gloss	VA-PLI1693	dīpeti~V		to explain, illuminate	to explain	Dīpeti p.159 n360	one sense (Dh 363 cited)	review-5.tsv
+g5.54	gloss	VA-PLI1521	dukkaṭa~N		badly done; misdeed	badness	Du°¹ p.159 n360 -> Kata (dukkata) p.9 n208	one sense; PED "badness" (Dh 314)	review-5.tsv
+g5.57	gloss	VA-PLI1569	dugga~N		hard to pass; rough place	difficult road	Dugga p.161 n362	one sense (Dh 327 cited)	review-5.tsv
+g5.58	gloss	VA-PLI0134	duggati~N		bad destination, woeful state	realm of misery	Gati (duggati) p.72 n271	one sense; PED wording	review-5.tsv
+g5.60	gloss	VA-PLI1032	duccarita~N		bad conduct, misconduct	bad conduct	Carita (duccarita) p.94 n293	synonym cut (Dh 169 cited)	review-5.tsv
+g5.63	gloss	VA-PLI1785	duṭṭha~N		angry, corrupt	corrupt	Duṭṭha p.161 n362	one sense; "angry" not PED wording	review-5.tsv
+g5.68	gloss	VA-PLI0276	dunniggaha~N		hard to hold back	hard to control	Niggaha (dun°) p.190 n391	PED wording (Dh 35 cited)	review-5.tsv
+g5.70	gloss	VA-PLI0744	duppañña~N		foolish, unwise	unwise	Pañña (dup°) p.12 n429	synonym cut	review-5.tsv
+g5.76	gloss	VA-PLI0478	dummedha~N		stupid, foolish	stupid	Medhā (dum°) p.165 n586	synonym cut	review-5.tsv
+g5.77	gloss	VA-PLI0207	dummedhin~N		stupid, unwise	foolish	Medhin (dummedhin) p.165 n586	one sense (Dh 26 cited)	review-5.tsv
+g5.82	gloss	VA-PLI0988	dullabha~N		hard to find, rare	hard to get	Labha (dul°) p.39 n630	synonym cut	review-5.tsv
+g5.83	gloss	VA-PLI0784	dussati~V		to offend, to wrong; to be hostile	to do wrong	Dussati p.162-163 n363-364	one sense; both places (Dh 125,137 cited)	review-5.tsv
+g5.84	gloss	VA-PLI0739	dussīla~N		immoral, of bad conduct	of bad character	Sīla (dussīla) p.171 n764	one sense, PED wording	review-5.tsv
+g5.86	gloss	VA-PLI1200	dūra~N		far, distant	far	Dūra p.163 n364	synonym cut	review-5.tsv
+g5.91	gloss	VA-PLI0760	devadhītā~N		goddess, daughter of the gods	female deva	Deva -dhītā p.165 n366	one sense; PED wording	review-5.tsv
+g5.92	gloss	VA-PLI0137	devī~N		queen; goddess, lady	queen; goddess	Deva (devī) p.164 n365	"lady" not PED; Sumanadevī (reborn among devas) goddess, Mallikādevī queen	review-5.tsv
+g5.93	gloss	VA-PLI1128	desanā~N		teaching, instruction	instruction	Desanā p.165 n366	synonym cut	review-5.tsv
+g5.94	gloss	VA-PLI1428	desita~N		taught, pointed out	taught	Desita p.166 n367	synonym cut (Dh 285 cited)	review-5.tsv
+g5.95	gloss	VA-PLI0158	dosa~N		hatred, anger; fault	hatred; fault	Dosa² p.167 n368; Dosa¹ p.166 n367	"anger" cut; two homographs used (tiṇadosa Dh 356 = Dosa¹)	review-5.tsv
+g5.96	gloss	VA-PLI1739	dvaya~N		pair, two	twofold	Dvaya p.167 n368	one sense (Dh 384 cited)	review-5.tsv
+g5.101	gloss	VA-PLI1383	dvipada~N		two-footed (beings)	biped	Dvi -pada p.168 n369	PED wording	review-5.tsv
+g5.102	gloss	VA-PLI1409	dvedhā~P		in two ways, twofold	in two	Dvedhā p.169 n370	one sense	review-5.tsv
+g5.103	gloss	VA-PLI0209	dhana~N		wealth, treasure	wealth	Dhana p.170 n371	synonym cut	review-5.tsv
+g5.106	gloss	VA-PLI1338	dhammaṭṭha~N		just, established in the Dhamma	just	Dhamma -ṭṭha p.174 n375	one sense	review-5.tsv
+g5.107	gloss	VA-PLI0351	dhammapada~N		verse of Dhamma; Dhamma path	stanza of Dhamma; Dhammapada (book)	Dhamma -pada p.174 n375	"Dhamma path" not PED; PED: a line or stanza of the Dhamma; Np. title of the book	review-5.tsv
+g5.108	gloss	VA-PLI0609	dhammika~N		righteous, just	righteous	Dhammika p.175 n376	synonym cut	review-5.tsv
+g5.109	gloss	VA-PLI1289	dhaṁsin~N		insolent, aggressive	bold	Dhaŋsin p.170 n371	"insolent, aggressive" not PED wording; PED obtrusive, bold, offensive (Dh 244)	review-5.tsv
+g5.110	gloss	VA-PLI1346	dhara~N		bearing, holding; one who bears	wearing; knowing by heart	Dhara p.175 n376	PED senses used: wearing (paṁsukūla°), knowing by heart (dhamma°)	review-5.tsv
+g5.111	gloss	VA-PLI0434	dhāna~N		container, receptacle	receptacle	Dhāna p.176 n377	PED wording (Dh 58)	review-5.tsv
+g5.115	gloss	VA-PLI0182	dhīra~N		wise, steadfast	wise	Dhīra p.177 n378	one sense (Dh 23,28,177 cited)	review-5.tsv
+g5.116	gloss	VA-PLI0916	dhuva~N		stable, lasting	permanent	Dhuva p.178 n379	one sense, used at Dh 147	review-5.tsv
+g5.117	gloss	VA-PLI0275	dheyya~N		realm, domain	realm	Dheyya p.179 n380	synonym cut	review-5.tsv
+g5.118	gloss	VA-PLI1176	dhorayha~N		bearing the burden; enduring	carrying a yoke	Dhorayha p.179 n380	one sense, PED wording (Dh 208)	review-5.tsv
+g5.125	gloss	VA-PLI0138	nandati~V		to rejoice, to delight	to rejoice	Nandati p.182 n383	synonym cut (Dh 18 cited)	review-5.tsv
+g5.126	gloss	VA-PLI1819	nandī~N		delight, enjoyment	delight	Nandi¹ & Nandī p.182 n383	synonym cut	review-5.tsv
+g5.127	gloss	VA-PLI1758	namassati~V		to revere, pay homage	to venerate	Namassati p.183 n384	"revere" not PED wording (Dh 392 cited)	review-5.tsv
+g5.128	gloss	VA-PLI0582	nameti~V		to bend, to shape	to bend	Namati, Caus. nameti p.183 n384	one sense; Dh 80=145 cited "to bend"	review-5.tsv
+g5.129	gloss	VA-PLI1277	nayati~V		to lead, guide; to judge	to lead; to judge	Nayati (see neti) p.183 n384; Naya (nayaŋ neti to judge)	"guide" cut	review-5.tsv
+g5.130	gloss	VA-PLI0148	nara~N		man, person	man	Nara p.183 n384	synonym cut	review-5.tsv
+g5.135	gloss	VA-PLI0987	nātha~N		protector, refuge	protector	Nātha p.185 n386	synonym cut (Dh 160,380 cited)	review-5.tsv
+g5.137	gloss	VA-PLI1208	nāmarūpa~N		mind and body, name-and-form	name and body	Nāma 2 (nāmarūpa) p.186 n387	PED wording "name & body"	review-5.tsv
+g5.139	gloss	VA-PLI1708	nāvā~N		boat, ship	boat	Nāvā p.186 n387	synonym cut	review-5.tsv
+g5.140	gloss	VA-PLI1503	nikāma~N		desire; as one wishes	pleasure	Nikāma p.188 n389; Nanikāma p.182 n383	one PED sense (Dh 309 na-nikāma)	review-5.tsv
+g5.141	gloss	VA-PLI0649	niketa~N		home, dwelling	abode	Niketa p.188 n389	one sense (Dh 91 cited)	review-5.tsv
+g5.142	gloss	VA-PLI0077	nikkasāva~N		free from impurity, stainless	free from impurity	Nikasāva p.188 n389	synonym cut	review-5.tsv
+g5.143	gloss	VA-PLI1246	nikkha~N		gold coin, ornament of gold	golden ornament	Nikkha 1 p.189 n390	one sense	review-5.tsv
+g5.144	gloss	VA-PLI0498	nigacchati~V		to undergo, to come to	to undergo	Nigacchati p.190 n391	one sense (Dh 69,137 cited)	review-5.tsv
+g5.147	gloss	VA-PLI0557	niggaṇhāti~V		to rebuke, to restrain	to restrain; to rebuke	Niggaṇhāti p.190 n391	order by PED; both used (Dh 326 sense 1; Niggayha-vādin Dh 76)	review-5.tsv
+g5.148	gloss	VA-PLI0178	nicca~N		constant, permanent; always	always; permanent	Nicca p.191 n392	"constant" cut	review-5.tsv
+g5.149	gloss	VA-PLI1340	nicchināti~V		to decide, discriminate	to discriminate	Nicchināti p.192 n393	one sense (Dh 256 cited)	review-5.tsv
+g5.150	gloss	VA-PLI1661	niṭṭhā~N		goal, completion	perfection	Niṭṭhā² p.193 n394	one sense (Dh 351 cited)	review-5.tsv
+g5.151	gloss	VA-PLI0883	nidahati~V		to lay down, to put down	to lay down	Nidahati p.194 n395	one sense (Dh 142,405 cited)	review-5.tsv
+g5.152	gloss	VA-PLI1166	niddara~N		free from distress	free from fear	Niddara p.194 n395	"distress" not PED (Dh 205 cited)	review-5.tsv
+g5.154	gloss	VA-PLI1553	niddāyitar~N		sleeper, one who sleeps	sleepy person	Niddāyitar p.194 n395	PED wording (Dh 325)	review-5.tsv
+g5.155	gloss	VA-PLI1261	niddhanta~N		blown off, removed (of impurities)	removed	Niddhanta p.194 n395	one sense (Dh 236 cited)	review-5.tsv
+g5.156	gloss	VA-PLI1271	niddhamati~V		to blow away, remove	to blow away	Niddhamati p.194 n395	one sense (Dh 239 cited)	review-5.tsv
+g5.157	gloss	VA-PLI0554	nidhi~N		treasure, hidden store	treasure	Nidhi p.195 n396	one sense (Dh 76 cited)	review-5.tsv
+g5.158	gloss	VA-PLI1233	nindati~V		to blame, to criticise	to blame	Nindati p.195 n396	synonym cut (Dh 227 cited)	review-5.tsv
+g5.159	gloss	new	nandhi~N			strap	Nandhi p.182 n383	PED headword for naddhi (Dh 398)	review-5.tsv
+h5.1	here		daṇḍa~N	10:131:4#0	violence	punishment	Daṇḍa 3 p.147 n348	Dh 131 cited under 3; 132 same phrase	here-fixes-5.tsv
+h5.2	here		daṇḍa~N	10:132:3#0	violence	punishment	Daṇḍa 3 p.147 n348	Dh 131 cited under 3; 132 same phrase	here-fixes-5.tsv
+h5.3	here		daṇḍa~N	10:137:2#0	violence	stick	Daṇḍa 2,4 p.147 n348	stick as weapon (daṇḍaŋ nidahati Dh 142; sense 4); violence cut from gloss	here-fixes-5.tsv
+h5.4	here		daṇḍa~N	10:137:3#1	violence	stick	Daṇḍa 2,4 p.147 n348	stick as weapon (daṇḍaŋ nidahati Dh 142; sense 4); violence cut from gloss	here-fixes-5.tsv
+h5.5	here		daṇḍa~N	10:142:12#0	violence	stick	Daṇḍa 2,4 p.147 n348	stick as weapon (daṇḍaŋ nidahati Dh 142; sense 4); violence cut from gloss	here-fixes-5.tsv
+h5.6	here		daṇḍa~N	26:405:2#0	violence	punishment	Daṇḍa 3 p.147 n348	Dh 405 cited under 3	here-fixes-5.tsv
+h5.7	here		daṇḍa~N	10:145:13#0	violence	punishment	Daṇḍa 3 p.147 n348	chapter title (Daṇḍavagga); violence cut from gloss	here-fixes-5.tsv
+h5.8	here		daṇḍa~N	26:423:38#0	violence	punishment	Daṇḍa 3 p.147 n348	chapter title (Daṇḍavagga); violence cut from gloss	here-fixes-5.tsv
+h5.9	here		daṇḍa~N	26:423:143#0	violence	punishment	Daṇḍa 3 p.147 n348	chapter title (Daṇḍavagga); violence cut from gloss	here-fixes-5.tsv
+h5.10	here		daṇḍa~N	26:406:3#1	stick, rod	stick	Daṇḍa 2,4 p.147 n348	one part; attadaṇḍa Dh 406 under 4	here-fixes-5.tsv
+h5.11	here		daṇḍa~N	26:423:91#0	stick, rod	stick	Daṇḍa 2,4 p.147 n348	one part; attadaṇḍa Dh 406 under 4	here-fixes-5.tsv
+h5.12	here		dosa~N	24:356:1#1	fault, blemish	fault	Dosa¹ p.166 n367	one part; tiṇadosa Dh 356 cited	here-fixes-5.tsv
+h5.13	here		dosa~N	24:356:3#1	fault, blemish	fault	Dosa¹ p.166 n367	one part; tiṇadosa Dh 356 cited	here-fixes-5.tsv
+h5.14	here		dosa~N	24:357:0#1	fault, blemish	fault	Dosa¹ p.166 n367	one part; tiṇadosa Dh 356 cited	here-fixes-5.tsv
+h5.15	here		dosa~N	24:357:2#1	fault, blemish	fault	Dosa¹ p.166 n367	one part; tiṇadosa Dh 356 cited	here-fixes-5.tsv
+h5.16	here		dosa~N	24:358:0#1	fault, blemish	fault	Dosa¹ p.166 n367	one part; tiṇadosa Dh 356 cited	here-fixes-5.tsv
+h5.17	here		dosa~N	24:358:2#1	fault, blemish	fault	Dosa¹ p.166 n367	one part; tiṇadosa Dh 356 cited	here-fixes-5.tsv
+h5.18	here		dosa~N	24:359:0#1	fault, blemish	fault	Dosa¹ p.166 n367	one part; tiṇadosa Dh 356 cited	here-fixes-5.tsv
+h5.19	here		dosa~N	24:359:2#1	fault, blemish	fault	Dosa¹ p.166 n367	one part; tiṇadosa Dh 356 cited	here-fixes-5.tsv
+h5.20	here		devī~N	1:18:0#1	lady	goddess	Deva (devī) p.164 n365	"lady" not a PED sense	here-fixes-5.tsv
+h5.21	here		dhammapada~N	4:44:8#0	verse of Dhamma	stanza of Dhamma	Dhamma -pada p.174 n375	PED wording	here-fixes-5.tsv
+h5.22	here		dhammapada~N	4:45:7#0	verse of Dhamma	stanza of Dhamma	Dhamma -pada p.174 n375	PED wording	here-fixes-5.tsv
+h5.23	here		dhammapada~N	8:102:8#0	verse of Dhamma	stanza of Dhamma	Dhamma -pada p.174 n375	PED wording	here-fixes-5.tsv
+h5.24	here		dhammapada~N	26:423:81#0	Dhammapada	Dhammapada (book)	Dhamma -pada p.174 n375	match new gloss	here-fixes-5.tsv
+h5.25	here		dhammapada~N	26:423:191#0	Dhammapada	Dhammapada (book)	Dhamma -pada p.174 n375	match new gloss	here-fixes-5.tsv
+h5.26	here		dhammapada~N	26:423:194#0	Dhammapada	Dhammapada (book)	Dhamma -pada p.174 n375	match new gloss	here-fixes-5.tsv
+h5.27	here		dhara~N	19:259:3#1	one who bears	knowing by heart	Dhara p.175 n376	dhammadhara: PED "knowing the Dhamma"	here-fixes-5.tsv
+h5.28	here		dhara~N	19:259:16#1	one who bears	knowing by heart	Dhara p.175 n376	dhammadhara: PED "knowing the Dhamma"	here-fixes-5.tsv
+h5.29	here		dhamma~N	1:1:1#0	things, phenomena	phenomenon	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.30	here		dhamma~N	1:2:2#0	things, phenomena	phenomenon	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.31	here		dhamma~N	20:279:2#0	things, phenomena	phenomenon	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.32	here		dhamma~N	24:353:4#0	things, phenomena	phenomenon	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.33	here		dhamma~N	25:373:8#0	things, phenomena	phenomenon	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.34	here		dhamma~N	26:384:3#0	things, phenomena	phenomenon	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.35	here		dhamma~N	1:5:11#0	law, principle	law	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.36	here		dhamma~N	6:84:14#1	duty, right conduct	right conduct	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.37	here		dhamma~N	4:46:4#1	nature, quality	quality	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.38	here		dhamma~N	6:87:2#0	nature, quality	quality	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.39	here		dhamma~N	18:248:4#1	nature, quality	quality	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.40	here		dhamma~N	22:307:3#1	nature, quality	quality	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.41	here		dhamma~N	13:176:2#0	thing, phenomenon	phenomenon	Dhamma p.171 n372	one part	here-fixes-5.tsv
+h5.42	here		nayati~V	19:257:3#0	leads	lead	Nayati p.183 n384	same sense as other places, base form	here-fixes-5.tsv
+h5.43	here		nakkhatta~N	15:208:12#0	star	constellation	Nakkhatta p.180 n381	match gloss part; -patha course of stars	here-fixes-5.tsv
+h5.44	here		niggaṇhāti~V	23:326:9#0	restrain	to restrain	Niggaṇhāti 1 p.190 n391	Dh 326 cited under 1; match gloss part	here-fixes-5.tsv
+h5.45	here		deva~N	25:366:7#0	god, deity	god	Deva p.164 n365	one part	here-fixes-5.tsv
+h5.46	here		deva~N	26:420:4#0	god, deity	god	Deva p.164 n365	one part	here-fixes-5.tsv
+r5.1	retag		naddhi~N	26:398:2#0	naddhi~N	nandhi~N	Nandhi p.182 n383	PED headword nandhi (usually spelt nandi), strap, thong; cites Sn 622 = Dh 398	retag-5.tsv
+r5.2	retag		nāma~N	25:367:2#0	nāma~N	nāmarūpa~N	Nāma 2 p.186 n387	PED lists nāmarūpa as one word and cites Dh 367	retag-5.tsv
+j5.1	join		thokika~N		thokika~N	thokaka~N	Thokaka p.145 n346	PED headword thokaka; "fem. thokikā Dh 310"; gloss "little" (=thoka)	joins-5.tsv

@@ -1,0 +1,691 @@
+at	k	lemma	pos	here	ruling	reason
+23:329:2	0	labhati	V	to get	keep	
+23:329:3	0	nipaka	N	prudent	keep	
+23:329:4	0	sahāya	N	companion	keep	
+23:329:6	0	carati	V	to live	keep	
+23:329:7	0	sādhu	N	good	keep	
+23:329:7	1	vihārin	N	living	keep	
+23:329:7	2	dhīra	N	steadfast	keep	
+23:329:8	1	iva	P	like	keep	
+23:329:9	0	raṭṭha	N	kingdom	keep	
+23:329:10	0	vijita	N	conquered	keep	
+23:329:11	0	pajahati	V	to give up	keep	
+23:329:12	0	eka	N	alone	keep	
+23:329:13	0	carati	V	to go about	keep	
+23:329:14	1	arañña	N	forest	keep	
+23:329:14	2	iva	P	like	keep	
+23:329:15	0	nāga	N	elephant	keep	
+23:330:0	0	eka	N	alone	keep	
+23:330:1	0	carita	N	conduct	keep	
+23:330:3	1	atthi	V	to be	keep	
+23:330:4	0	bāla	N	fool	keep	
+23:330:6	0	eka	N	alone	keep	
+23:330:7	0	carati	V	to go about	keep	
+23:330:10	0	pāpa	N	evil deed	keep	
+23:330:11	0	karoti	V	to do	keep	
+23:330:12	0	appa	N	little	keep	
+23:330:12	1	ussukka	N	concern	keep	
+23:330:13	1	arañña	N	forest	keep	
+23:330:13	2	iva	P	like	keep	
+23:330:14	0	nāga	N	elephant	keep	
+23:331:0	1	vatthu	N	story	keep	
+23:331:1	0	attha	N	need	keep	
+23:331:2	0	jāta	N	born	keep	
+23:331:3	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (sukhā sahāyā)
+23:331:4	0	sahāya	N	companion	keep	
+23:331:5	0	tuṭṭhi	N	contentment	keep	
+23:331:6	0	sukha	N	happy	keep	
+23:331:7	0	ya	PRON	which	keep	
+23:331:8	0	itarītara	N	whatever	keep	
+23:331:9	0	puñña	N	merit	keep	
+23:331:10	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (puññaṁ sukhaṁ)
+23:331:11	1	saṅkhaya	N	end	keep	
+23:331:12	0	sabba	N	all	keep	
+23:331:13	0	dukkha	N	suffering	keep	
+23:331:14	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (sukhaṁ pahānaṁ)
+23:331:15	0	pahāna	N	abandoning	keep	
+23:332:0	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (fem. sukhā matteyyatā)
+23:332:3	0	atho	P	and also	keep	
+23:332:5	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (fem. petteyyatā sukhā)
+23:332:6	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (fem. sukhā sāmaññatā)
+23:332:9	0	atho	P	and also	keep	
+23:332:11	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (fem. brahmaññatā sukhā)
+23:333:0	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (sukhaṁ ... sīlaṁ)
+23:333:1	0	yāva	P	until	keep	
+23:333:2	0	jarā	N	old age	keep	
+23:333:4	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (sukhā saddhā)
+23:333:5	0	saddhā	N	faith	keep	
+23:333:6	0	patiṭṭhita	N	established	keep	
+23:333:7	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (masc. sukho paṭilābho)
+23:333:8	0	paññā	N	wisdom	keep	
+23:333:9	0	paṭilābha	N	gaining	keep	
+23:333:10	0	pāpa	N	evil deed	keep	
+23:333:11	0	a	P	not	keep	
+23:333:11	1	karaṇa	N	doing	keep	
+23:333:12	0	sukha	N	happy	fix	predicate adjective agreeing with its noun here, not the noun 'happiness' (akaraṇaṁ sukhaṁ)
+23:333:13	0	nāga	N	elephant	keep	
+23:333:13	1	vagga	N	chapter	keep	
+24:334:1	0	pamatta	N	heedless	keep	
+24:334:1	1	cārin	N	living	keep	
+24:334:3	0	vaḍḍhati	V	to grow	keep	
+24:334:4	0	māluvā	N	creeper	keep	
+24:334:5	0	viya	P	like	keep	
+24:334:6	0	ta	PRON	he	keep	
+24:334:7	0	plavati	V	to leap	keep	
+24:334:8	0	huraṁ	P	beyond (from existence to existence)	keep	
+24:334:9	0	huraṁ	P	beyond	keep	
+24:334:10	0	phala	N	fruit	keep	
+24:334:10	1	icchati	V	to want	keep	
+24:334:10	2	iva	P	like	keep	
+24:335:0	0	ya	PRON	whom	keep	
+24:335:1	0	eta	PRON	this	keep	
+24:335:2	0	sahati	V	to overcome	keep	
+24:335:3	0	jamma	N	wretched	keep	
+24:335:6	0	visattikā	N	clinging	keep	
+24:335:7	0	soka	N	sorrow	keep	
+24:335:8	0	ta	PRON	his	keep	
+24:335:9	0	pavaḍḍhati	V	to increase	keep	
+24:335:10	1	iva	P	like	keep	
+24:336:0	0	ya	PRON	he who	keep	
+24:336:1	1	eta	PRON	this	keep	
+24:336:2	0	sahati	V	to overcome	keep	
+24:336:3	0	jamma	N	wretched	keep	
+24:336:7	0	soka	N	sorrow	keep	
+24:336:8	0	ta	PRON	from him	keep	
+24:336:9	0	papatati	V	to fall off	keep	
+24:336:10	2	iva	P	like	keep	
+24:336:11	0	pokkhara	N	lotus leaf	keep	
+24:337:0	0	ta	PRON	that	keep	
+24:337:1	0	tvaṁ	PRON	to you	keep	
+24:337:2	0	vadati	V	to say	keep	
+24:337:3	0	bhadda	N	good	keep	
+24:337:4	0	tvaṁ	PRON	to you	fix	bhaddaṁ vo: dative, 'good be to you', not genitive
+24:337:5	0	yāvant	N	as many as	keep	
+24:337:5	1	ettha	P	here	keep	
+24:337:6	0	samāgata	N	assembled	keep	
+24:337:8	0	mūla	N	root	keep	
+24:337:9	0	khaṇati	V	to dig up	keep	
+24:337:10	1	attha	N	wanting, seeking	fix	usīrattho = one who wants usīra; attha here is need/want, not benefit
+24:337:10	2	iva	P	like	keep	
+24:337:13	0	tvaṁ	PRON	you	keep	
+24:337:14	1	iva	P	like	keep	
+24:337:15	0	sota	N	stream	keep	
+24:337:15	1	iva	P	like	keep	
+24:338:0	0	sūkara	N	pig	keep	
+24:338:0	2	vatthu	N	story	keep	
+24:338:1	0	yathā	P	just as	keep	
+24:338:1	1	api	P	even	keep	
+24:338:2	0	mūla	N	root	keep	
+24:338:3	0	a	P	not	keep	
+24:338:3	1	upaddava	N	harm	keep	
+24:338:4	0	daḷha	N	firm	keep	
+24:338:5	0	chinna	N	cut	keep	
+24:338:5	1	api	P	even	keep	
+24:338:7	1	eva	P	indeed	keep	
+24:338:8	0	rūhati	V	to sprout	keep	
+24:338:9	0	eva	P	thus	keep	
+24:338:9	1	api	P	also	keep	
+24:338:11	0	a	P	not	keep	
+24:338:11	1	ūhata	N	uprooted	keep	
+24:338:12	0	nibbattati	V	to arise	keep	
+24:338:13	0	dukkha	N	suffering	keep	
+24:338:13	1	ima	PRON	this	keep	
+24:339:0	0	ya	PRON	whose	keep	
+24:339:2	0	sota	N	stream	keep	
+24:339:3	0	manāpa	N	pleasing	keep	
+24:339:3	1	savana	N	hearing	keep	
+24:339:4	0	bhusa	N	strong	keep	
+24:339:5	0	mahant	N	great	keep	
+24:339:5	1	vahati	V	to carry	keep	
+24:339:7	0	saṅkappa	N	thought	keep	
+24:339:8	0	rāga	N	passion	keep	
+24:339:8	1	nissita	N	attached to	keep	
+24:340:1	0	sabbadhi	P	everywhere	keep	
+24:340:2	0	sota	N	stream	keep	
+24:340:3	0	latā	N	creeper	keep	
+24:340:4	0	uppajjati	V	to arise	keep	
+24:340:5	0	tiṭṭhati	V	to stay	keep	
+24:340:6	0	ta	PRON	that	keep	
+24:340:8	0	latā	N	creeper	keep	
+24:340:9	0	jāta	N	born	keep	
+24:340:10	0	mūla	N	root	keep	
+24:340:11	0	paññā	N	wisdom	keep	
+24:341:0	0	sarita	N	flowing	keep	
+24:341:1	0	sinehita	N	moistened	keep	
+24:341:3	0	somanassa	N	joy	keep	
+24:341:4	0	bhavati	V	to be	keep	
+24:341:5	0	jantu	N	person	keep	
+24:341:6	0	ta	PRON	they	keep	
+24:341:7	0	sāta	N	pleasant	keep	
+24:341:7	1	sita	N	attached to	keep	
+24:341:8	0	sukha	N	happiness	keep	
+24:341:9	0	ta	PRON	they	keep	
+24:341:10	0	ve	P	indeed	keep	
+24:341:11	1	jarā	N	old age	keep	
+24:341:11	2	upaga	N	subject to	keep	
+24:341:12	0	nara	N	person	keep	
+24:342:0	0	tasiṇā	N	craving	keep	
+24:342:1	0	purakkhata	N	driven by	keep	
+24:342:2	0	pajā	N	people	keep	
+24:342:3	0	parisappati	V	to run about	keep	
+24:342:4	1	iva	P	like	keep	
+24:342:5	0	bandhita	N	trapped	keep	
+24:342:6	0	saṁyojana	N	fetter	keep	
+24:342:6	1	saṅga	N	clinging	keep	
+24:342:6	2	satta	N	attached	fix	saṅgasattakā: satta here is the past participle of sajjati 'attached, caught', not 'living being'
+24:342:7	0	dukkha	N	suffering	keep	
+24:342:7	1	upeti	V	to come to	keep	
+24:343:0	0	tasiṇā	N	craving	keep	
+24:343:1	0	purakkhata	N	driven by	keep	
+24:343:2	0	pajā	N	people	keep	
+24:343:3	0	parisappati	V	to run about	keep	
+24:343:4	1	iva	P	like	keep	
+24:343:5	0	bandhita	N	trapped	keep	
+24:343:7	0	tasiṇā	N	craving	keep	
+24:343:8	0	vinodeti	V	to dispel	keep	
+24:343:9	0	ākaṅkhati	V	to wish for	keep	
+24:343:10	0	virāga	N	dispassion	keep	
+24:343:10	1	attan	N	oneself	keep	
+24:344:0	0	vibbhanta	N	lapsed (from monkhood)	keep	
+24:344:0	2	vatthu	N	story	keep	
+24:344:1	0	ya	PRON	who	keep	
+24:344:3	1	adhimutta	N	intent on	keep	
+24:344:4	1	mutta	N	freed	keep	
+24:344:5	1	eva	P	only	keep	
+24:344:7	0	ta	PRON	that	keep	
+24:344:8	0	puggala	N	person	keep	
+24:344:8	1	eti	V	to come	keep	
+24:344:10	0	mutta	N	freed	keep	
+24:344:11	0	bandhana	N	bond	keep	
+24:344:11	1	eva	P	only	keep	
+24:345:0	0	bandhana	N	bond	keep	
+24:345:0	1	agāra	N	house	keep	
+24:345:0	2	vatthu	N	story	keep	
+24:345:2	0	ta	PRON	that	keep	
+24:345:3	0	daḷha	N	strong	keep	
+24:345:4	0	bandhana	N	bond	keep	
+24:345:5	0	dhīra	N	wise	keep	
+24:345:6	0	ya	PRON	which	keep	
+24:345:7	1	pabbaja	N	reed grass	keep	
+24:345:8	0	sāratta	N	passionately attached	keep	
+24:345:8	1	ratta	N	excited, infatuated	keep	
+24:345:9	0	maṇi	N	jewel	keep	
+24:345:10	0	putta	N	son, child	keep	
+24:345:13	0	ya	PRON	which	keep	
+24:345:14	0	apekkhā	N	longing	keep	
+24:346:0	0	eta	PRON	this	keep	
+24:346:1	0	daḷha	N	strong	keep	
+24:346:2	0	bandhana	N	bond	keep	
+24:346:3	0	dhīra	N	wise	keep	
+24:346:5	0	sithila	N	loose	keep	
+24:346:7	0	eta	PRON	this	keep	
+24:346:7	1	api	P	even	keep	
+24:346:9	0	paribbajati	V	to go forth	keep	
+24:346:10	0	a	P	not	keep	
+24:346:10	1	apekkhin	N	longing for	keep	
+24:346:11	0	kāma	N	sensual desire	keep	
+24:346:11	1	sukha	N	happiness	keep	
+24:346:12	0	pajahati	V	to give up	keep	
+24:347:0	0	Khemā	NAME	Khemā	keep	
+24:347:0	2	vatthu	N	story	keep	
+24:347:1	0	ya	PRON	those who	keep	
+24:347:2	0	rāga	N	passion	keep	
+24:347:2	1	ratta	N	excited by	keep	
+24:347:2	2	anupatati	V	to follow	keep	
+24:347:3	0	sota	N	stream	keep	
+24:347:4	0	sayaṁ	P	by oneself	keep	
+24:347:4	1	kata	N	made	keep	
+24:347:5	1	iva	P	like	keep	
+24:347:7	0	eta	PRON	this	keep	
+24:347:7	1	api	P	even	keep	
+24:347:10	0	dhīra	N	wise	keep	
+24:347:11	0	a	P	not	keep	
+24:347:11	1	apekkhin	N	longing for	keep	
+24:347:12	0	sabba	N	all	keep	
+24:347:12	1	dukkha	N	suffering	keep	
+24:347:13	0	pajahati	V	to give up	keep	
+24:348:0	1	vatthu	N	story	keep	
+24:348:1	0	muñcati	V	to let go	keep	
+24:348:2	0	pure	P	in front, the past	keep	
+24:348:3	0	muñcati	V	to let go	keep	
+24:348:4	0	pacchato	P	behind, the future	keep	
+24:348:6	0	muñcati	V	to let go	keep	
+24:348:7	0	bhava	N	existence	keep	
+24:348:8	0	pāragū	N	gone beyond	keep	
+24:348:10	0	vimutta	N	freed	keep	
+24:348:13	1	jarā	N	old age	keep	
+24:348:14	0	upeti	V	to come to	keep	
+24:349:0	1	paṇḍita	N	wise	keep	
+24:349:0	2	vatthu	N	story	keep	
+24:349:1	0	vitakka	N	thought	keep	
+24:349:1	1	mathita	N	churned, disturbed	keep	
+24:349:2	0	jantu	N	person	keep	
+24:349:3	0	tibba	N	intense	keep	
+24:349:3	1	rāga	N	passion	keep	
+24:349:4	0	subha	N	beautiful	keep	
+24:349:4	1	anupassin	N	observing	keep	
+24:349:5	0	bhiyyo	P	more	keep	
+24:349:7	0	pavaḍḍhati	V	to grow	keep	
+24:349:8	0	eta	PRON	this one	keep	
+24:349:10	0	daḷha	N	strong	keep	
+24:349:11	0	karoti	V	to make	keep	
+24:349:12	0	bandhana	N	bond	keep	
+24:350:0	0	vitakka	N	thought	keep	
+24:350:0	1	upasama	N	calming	keep	
+24:350:2	0	ya	PRON	who	keep	
+24:350:3	0	rata	N	delighting in	keep	
+24:350:4	0	a	P	not	keep	
+24:350:4	1	subha	N	beautiful	keep	
+24:350:5	0	bhāveti	V	to cultivate	keep	
+24:350:8	0	eta	PRON	this one	keep	
+24:350:10	0	byanti	P	an end	keep	
+24:350:11	0	karoti	V	to make	keep	
+24:350:12	0	eta	PRON	this one	keep	
+24:350:14	1	bandhana	N	bond	keep	
+24:351:0	1	vatthu	N	story	keep	
+24:351:1	0	niṭṭhā	N	perfection	keep	
+24:351:1	1	gata	N	gone to	keep	
+24:351:2	0	a	P	not	keep	
+24:351:2	1	santāsin	N	trembling	keep	
+24:351:3	0	vīta	N	free from	keep	
+24:351:4	0	a	P	not	keep	
+24:351:4	1	aṅgaṇa	N	blemish	keep	
+24:351:6	0	bhava	N	existence	keep	
+24:351:6	1	salla	N	arrow, dart	keep	
+24:351:7	0	antima	N	last	keep	
+24:351:7	1	ima	PRON	this	keep	
+24:351:8	0	samussaya	N	body	keep	
+24:352:0	0	vīta	N	free from	keep	
+24:352:1	0	a	P	not	keep	
+24:352:1	1	ādāna	N	grasping	keep	
+24:352:2	0	nirutti	N	language	keep	
+24:352:2	1	pada	N	word	keep	
+24:352:2	2	kovida	N	skilled	keep	
+24:352:3	0	akkhara	N	syllable	keep	
+24:352:4	0	sannipāta	N	combination	keep	
+24:352:6	0	pubba	N	before	keep	
+24:352:6	1	apara	N	after	keep	
+24:352:8	0	ta	PRON	he	keep	
+24:352:9	0	ve	P	indeed	keep	
+24:352:10	0	antima	N	last	keep	
+24:352:10	1	sārīra	N	body	keep	
+24:352:11	0	mahant	N	great	keep	
+24:352:11	1	paññā	N	wisdom	keep	
+24:352:12	0	mahant	N	great	keep	
+24:352:12	1	purisa	N	man	keep	
+24:353:0	2	vatthu	N	story	keep	
+24:353:1	0	sabba	N	all	keep	
+24:353:1	1	abhibhū	N	overcoming	keep	
+24:353:2	0	sabba	N	all	keep	
+24:353:2	1	vidū	N	knowing	keep	
+24:353:2	2	ahaṁ	PRON	I	keep	
+24:353:2	3	atthi	V	to be	keep	
+24:353:3	0	sabba	N	all	keep	
+24:353:4	0	dhamma	N	things, phenomena	keep	
+24:353:5	0	a	P	not	keep	
+24:353:5	1	upalitta	N	stained	keep	
+24:353:6	0	sabba	N	all	keep	
+24:353:6	1	jaha	N	abandoning	keep	
+24:353:7	1	khaya	N	destruction	keep	
+24:353:8	0	vimutta	N	freed	keep	
+24:353:9	0	sayaṁ	P	by oneself	keep	
+24:353:10	0	abhijānāti	V	to know directly	keep	
+24:353:11	0	ka	PRON	whom	keep	
+24:353:11	1	uddisati	V	to point out	keep	
+24:354:0	2	vatthu	N	story	keep	
+24:354:1	0	sabba	N	all	keep	
+24:354:1	1	dāna	N	gift	keep	
+24:354:2	0	dhamma	N	the Dhamma (teaching)	keep	
+24:354:2	1	dāna	N	gift	keep	
+24:354:3	0	jināti	V	to surpass	keep	
+24:354:4	0	sabba	N	all	keep	
+24:354:4	1	rasa	N	taste, flavour	keep	
+24:354:5	0	dhamma	N	the Dhamma (teaching)	keep	
+24:354:5	1	rasa	N	taste, flavour	keep	
+24:354:6	0	jināti	V	to surpass	keep	
+24:354:7	0	sabba	N	all	keep	
+24:354:7	1	rati	N	delight	keep	
+24:354:8	0	dhamma	N	the Dhamma (teaching)	keep	
+24:354:8	1	rati	N	delight	keep	
+24:354:9	0	jināti	V	to surpass	keep	
+24:354:10	1	khaya	N	destruction	keep	
+24:354:11	0	sabba	N	all	keep	
+24:354:11	1	dukkha	N	suffering	keep	
+24:354:12	0	jināti	V	to conquer	keep	
+24:355:0	0	a	P	not	keep	
+24:355:0	1	puttaka	N	son	keep	
+24:355:0	2	seṭṭhi	N	wealthy merchant	keep	
+24:355:0	3	vatthu	N	story	keep	
+24:355:1	0	hanati	V	to destroy	keep	
+24:355:2	0	bhoga	N	wealth	keep	
+24:355:3	0	dummedha	N	foolish	keep	
+24:355:6	0	pāra	N	further shore	keep	
+24:355:6	1	gavesin	N	seeking	keep	
+24:355:7	0	bhoga	N	wealth	keep	
+24:355:8	0	dummedha	N	fool	keep	
+24:355:9	0	hanati	V	to destroy	keep	
+24:355:10	0	añña	N	other	keep	
+24:355:10	1	iva	P	like	keep	
+24:355:11	0	attan	N	oneself	keep	
+24:356:0	1	vatthu	N	story	keep	
+24:356:1	0	tiṇa	N	grass	keep	
+24:356:1	1	dosa	N	fault, blemish	keep	
+24:356:3	0	rāga	N	passion	keep	
+24:356:3	1	dosa	N	fault, blemish	keep	
+24:356:4	0	ima	PRON	this	keep	
+24:356:5	0	pajā	N	people	keep	
+24:356:7	0	hi	P	indeed	keep	
+24:356:8	0	vīta	N	free from	keep	
+24:356:8	1	rāga	N	passion	keep	
+24:356:10	0	hoti	V	to be	keep	
+24:356:11	0	mahant	N	great	keep	
+24:356:11	1	phala	N	fruit	keep	
+24:357:0	0	tiṇa	N	grass	keep	
+24:357:0	1	dosa	N	fault, blemish	keep	
+24:357:2	0	dosa	N	hatred	keep	
+24:357:2	1	dosa	N	fault, blemish	keep	
+24:357:3	0	ima	PRON	this	keep	
+24:357:4	0	pajā	N	people	keep	
+24:357:6	0	hi	P	indeed	keep	
+24:357:7	0	vīta	N	free from	keep	
+24:357:7	1	dosa	N	hatred	keep	
+24:357:9	0	hoti	V	to be	keep	
+24:357:10	0	mahant	N	great	keep	
+24:357:10	1	phala	N	fruit	keep	
+24:358:0	0	tiṇa	N	grass	keep	
+24:358:0	1	dosa	N	fault, blemish	keep	
+24:358:2	1	dosa	N	fault, blemish	keep	
+24:358:3	0	ima	PRON	this	keep	
+24:358:4	0	pajā	N	people	keep	
+24:358:6	0	hi	P	indeed	keep	
+24:358:7	0	vīta	N	free from	keep	
+24:358:9	0	hoti	V	to be	keep	
+24:358:10	0	mahant	N	great	keep	
+24:358:10	1	phala	N	fruit	keep	
+24:359:0	0	tiṇa	N	grass	keep	
+24:359:0	1	dosa	N	fault, blemish	keep	
+24:359:2	0	icchā	N	desire	keep	
+24:359:2	1	dosa	N	fault, blemish	keep	
+24:359:3	0	ima	PRON	this	keep	
+24:359:4	0	pajā	N	people	keep	
+24:359:6	0	hi	P	indeed	keep	
+24:359:7	0	vigata	N	gone, removed	keep	
+24:359:7	1	icchā	N	desire	keep	
+24:359:9	0	hoti	V	to be	keep	
+24:359:10	0	mahant	N	great	keep	
+24:359:10	1	phala	N	fruit	keep	
+24:359:11	1	vagga	N	chapter	keep	
+25:360:2	0	sādhu	N	good	keep	
+25:360:3	0	sādhu	N	good	keep	
+25:360:4	0	sota	N	ear	keep	
+25:360:8	0	sādhu	N	good	keep	
+25:360:9	0	sādhu	N	good	keep	
+25:361:2	0	sādhu	N	good	keep	
+25:361:3	0	sādhu	N	good	keep	
+25:361:4	0	vācā	N	speech	keep	
+25:361:8	0	sādhu	N	good	keep	
+25:361:9	0	sādhu	N	good	keep	
+25:361:13	0	saṁvuta	N	restrained	keep	
+25:361:15	0	sabba	N	all	keep	
+25:361:15	1	dukkha	N	suffering	keep	
+25:361:16	0	pamuccati	V	to be freed	keep	
+25:362:0	0	haṁsa	N	swan, goose	keep	
+25:362:0	3	vatthu	N	story	keep	
+25:362:1	1	saṁyata	N	restrained	keep	
+25:362:2	1	saṁyata	N	restrained	keep	
+25:362:3	0	vācā	N	speech	keep	
+25:362:3	1	saṁyata	N	restrained	keep	
+25:362:4	0	saṁyata	N	restrained	keep	
+25:362:4	1	uttama	N	highest	keep	
+25:362:5	0	ajjhatta	N	within oneself	keep	
+25:362:5	1	rata	N	delighting in	keep	
+25:362:6	0	samāhita	N	composed	keep	
+25:362:7	0	eka	N	alone	keep	
+25:362:9	0	ta	PRON	him	keep	
+25:363:0	1	vatthu	N	story	keep	
+25:363:1	0	ya	PRON	who	keep	
+25:363:2	0	mukha	N	mouth	keep	
+25:363:2	1	saṁyata	N	restrained	keep	
+25:363:4	0	manta	N	wise words	keep	
+25:363:4	1	bhāṇin	N	speaking	keep	
+25:363:5	0	a	P	not	keep	
+25:363:5	1	uddhata	N	puffed up	keep	
+25:363:6	0	attha	N	meaning	keep	
+25:363:7	0	dhamma	N	the Dhamma (teaching)	keep	
+25:363:8	0	dīpeti	V	to explain	keep	
+25:363:10	0	ta	PRON	his	keep	
+25:363:11	0	bhāsita	N	speech	keep	
+25:364:0	1	thera	N	elder	keep	
+25:364:0	2	vatthu	N	story	keep	
+25:364:1	0	dhamma	N	the Dhamma (teaching)	keep	
+25:364:1	1	ārāma	N	pleasure	keep	
+25:364:2	0	dhamma	N	the Dhamma (teaching)	keep	
+25:364:2	1	rata	N	delighting in	keep	
+25:364:3	0	dhamma	N	the Dhamma (teaching)	keep	
+25:364:5	0	dhamma	N	the Dhamma (teaching)	keep	
+25:364:6	0	anussarati	V	to recollect	keep	
+25:364:8	0	saddhamma	N	true Dhamma	keep	
+25:364:10	0	parihāyati	V	to fall away	keep	
+25:365:0	0	vipakkha	N	the opposing side	keep	
+25:365:0	1	sevaka	N	follower	keep	
+25:365:0	3	vatthu	N	story	keep	
+25:365:1	1	lābha	N	gain	keep	
+25:365:2	1	atimaññati	V	to despise	keep	
+25:365:3	1	añña	N	of others	keep	
+25:365:4	0	piheti	V	to envy	keep	
+25:365:5	0	carati	V	to live	keep	
+25:365:6	0	añña	N	of others	keep	
+25:365:7	0	piheti	V	to envy	keep	
+25:365:9	0	samādhi	N	concentration	keep	
+25:365:10	1	adhigacchati	V	to attain	keep	
+25:366:0	0	appa	N	little	keep	
+25:366:0	1	lābha	N	gain	keep	
+25:366:0	2	api	P	even	keep	
+25:366:3	1	lābha	N	gain	keep	
+25:366:4	1	atimaññati	V	to despise	keep	
+25:366:5	0	ta	PRON	him	keep	
+25:366:6	0	ve	P	indeed	keep	
+25:366:7	0	deva	N	god, deity	keep	
+25:366:9	0	suddha	N	pure	keep	
+25:366:10	0	a	P	not	keep	
+25:366:10	1	tandita	N	lazy	fix	tandita is an adjective; atanditaṁ = not lazy; 'sloth' is a noun
+25:367:0	1	agga	N	first portion	keep	
+25:367:0	2	dāyaka	N	giver	keep	
+25:367:0	4	vatthu	N	story	keep	
+25:367:1	0	sabbaso	P	in every way	keep	
+25:367:2	0	nāma	N	mind (mentality)	fix	in nāmarūpa nāma is the mental side; 'name, mind' gave two senses
+25:367:2	1	rūpa	N	form, body	keep	
+25:367:3	0	ya	PRON	whose	keep	
+25:367:4	1	atthi	V	to be	keep	
+25:367:6	0	a	P	not	keep	
+25:367:6	1	sant	N	existing	keep	
+25:367:9	0	socati	V	to grieve	keep	
+25:367:10	0	ta	PRON	he	keep	
+25:367:11	0	ve	P	indeed	keep	
+25:368:0	0	sambahula	N	many	keep	
+25:368:0	2	vatthu	N	story	keep	
+25:368:1	0	mettā	N	loving-kindness	keep	
+25:368:1	1	vihārin	N	living in	keep	
+25:368:2	0	ya	PRON	who	keep	
+25:368:4	0	pasanna	N	confident	keep	
+25:368:5	0	buddha	N	Buddha, awakened one	keep	
+25:368:5	1	sāsana	N	teaching	keep	
+25:368:6	0	adhigacchati	V	to attain	keep	
+25:368:7	0	pada	N	state	keep	
+25:368:8	0	santa	N	peaceful	keep	
+25:368:9	0	saṅkhāra	N	conditioned things	keep	
+25:368:9	1	upasama	N	calming	keep	
+25:368:10	0	sukha	N	happy	fix	adjective agreeing with padaṁ (sukhaṁ padaṁ), not the noun
+25:369:0	0	siñcati	V	to bail out	keep	
+25:369:2	0	ima	PRON	this	keep	
+25:369:3	0	nāvā	N	boat	keep	
+25:369:4	0	sitta	N	bailed out	keep	
+25:369:5	0	tvaṁ	PRON	for you	keep	
+25:369:6	0	lahu	N	lightly	fix	lahuṁ essati: adverb 'lightly'; one sense
+25:369:6	1	eti	V	to go	keep	
+25:369:8	0	rāga	N	passion	keep	
+25:369:9	0	dosa	N	hatred	keep	
+25:369:10	0	tato	P	then	keep	
+25:369:11	0	nibbāna	N	nibbana	keep	
+25:369:11	1	eti	V	to go	keep	
+25:370:3	0	jahati	V	to abandon	keep	
+25:370:5	1	uttari	P	further	keep	
+25:370:6	0	bhāveti	V	to cultivate	keep	
+25:370:8	0	saṅga	N	attachment	keep	
+25:370:8	1	atiga	N	gone beyond	keep	
+25:371:0	0	jhāyati	V	to meditate	keep	
+25:371:3	0	pamāda	N	heedlessness	keep	
+25:371:5	0	tvaṁ	PRON	your	keep	
+25:371:6	0	kāma	N	sensual pleasure	fix	kāmaguṇa = strands of sensual pleasure (the objects), not desire
+25:371:6	1	guṇa	N	strand	keep	
+25:371:7	0	ramati	V	to delight	keep	
+25:371:8	0	citta	N	mind	keep	
+25:371:10	0	loha	N	iron	keep	
+25:371:12	0	pamatta	N	heedless	keep	
+25:371:14	0	kandati	V	to cry out	keep	
+25:371:15	0	dukkha	N	suffering	keep	
+25:371:15	1	ima	PRON	this	keep	
+25:371:16	0	dayhati	V	to be burnt	fix	dayhamāno is passive: being burnt
+25:372:0	1	atthi	V	to be	keep	
+25:372:1	0	jhāna	N	meditation (jhana)	keep	
+25:372:2	0	a	P	not, without	keep	
+25:372:2	1	paññā	N	wisdom	keep	
+25:372:3	0	paññā	N	wisdom	keep	
+25:372:4	1	atthi	V	to be	keep	
+25:372:5	0	a	P	not	keep	
+25:372:5	1	jhāyati	V	to meditate	keep	
+25:372:6	0	ya	PRON	in whom	fix	yamhi is locative: in whom are meditation and wisdom
+25:372:7	0	jhāna	N	meditation (jhana)	keep	
+25:372:8	0	paññā	N	wisdom	keep	
+25:372:10	0	ta	PRON	he	keep	
+25:372:11	0	ve	P	indeed	keep	
+25:372:12	0	nibbāna	N	nibbana	keep	
+25:372:12	1	santika	N	presence	keep	
+25:373:0	1	agāra	N	house	keep	
+25:373:2	0	santa	N	peaceful	keep	
+25:373:2	1	citta	N	mind	keep	
+25:373:4	0	a	P	not	keep	
+25:373:5	0	rati	N	delight	keep	
+25:373:6	0	hoti	V	to be	keep	
+25:373:7	0	sammā	P	rightly	keep	
+25:373:8	0	dhamma	N	things, phenomena	keep	
+25:374:0	0	yato	P	from wherever	keep	
+25:374:1	0	yato	P	from wherever	keep	
+25:374:2	0	sammasati	V	to comprehend	keep	
+25:374:3	0	khandha	N	aggregate	keep	
+25:374:4	0	udaya	N	arising	keep	
+25:374:4	1	vaya	N	passing away	keep	
+25:374:5	0	labhati	V	to obtain	keep	
+25:374:6	0	pīti	N	joy	keep	
+25:374:6	1	pāmojja	N	gladness	keep	
+25:374:7	0	amata	N	deathless	keep	
+25:374:8	0	ta	PRON	that	keep	
+25:374:9	0	vijānāti	V	to know	keep	
+25:375:0	0	tatra	P	there	keep	
+25:375:0	1	ima	PRON	this	keep	
+25:375:0	2	ādi	N	beginning	keep	
+25:375:1	0	bhavati	V	to be	keep	
+25:375:2	0	idha	P	here	keep	
+25:375:5	1	gutti	N	guarding	keep	
+25:376:1	0	bhajati	V	to associate with	keep	
+25:376:2	0	kalyāṇa	N	good	keep	
+25:376:3	0	suddha	N	pure	keep	
+25:376:4	0	a	P	not	keep	
+25:376:4	1	tandita	N	lazy	fix	tandita is an adjective; atandite = not lazy; 'sloth' is a noun
+25:376:5	0	paṭisanthāra	N	friendliness, courtesy	keep	
+25:376:5	1	vutti	N	conduct	keep	
+25:376:5	2	atthi	V	to be	keep	
+25:376:6	0	ācāra	N	conduct	keep	
+25:376:6	1	kusala	N	skilled	keep	
+25:376:7	0	atthi	V	to be	keep	
+25:376:8	0	tato	P	then	keep	
+25:376:9	0	pāmojja	N	gladness	keep	
+25:376:9	1	bahula	N	abundant	keep	
+25:376:10	0	dukkha	N	suffering	keep	
+25:376:10	1	anta	N	end	keep	
+25:376:11	0	karoti	V	to make	keep	
+25:377:0	3	vatthu	N	story	keep	
+25:377:2	0	viya	P	like	keep	
+25:377:4	0	maddava	N	withered	keep	
+25:377:5	0	pamuñcati	V	to shed	keep	
+25:377:6	0	eva	P	thus	keep	
+25:377:7	0	rāga	N	passion	keep	
+25:377:8	0	dosa	N	hatred	keep	
+25:377:9	0	vippamuñcati	V	to cast off	keep	
+25:378:0	1	thera	N	elder	keep	
+25:378:0	2	vatthu	N	story	keep	
+25:378:1	0	santa	N	peaceful	keep	
+25:378:2	0	santa	N	peaceful	keep	
+25:378:2	1	vācā	N	speech	keep	
+25:378:3	0	santavant	N	peaceful	keep	
+25:378:4	0	susamāhita	N	well composed	keep	
+25:378:5	0	vanta	N	vomited, given up	keep	
+25:378:5	2	āmisa	N	worldly things	keep	
+25:378:7	0	upasanta	N	calmed	keep	
+25:379:0	0	Naṅgalakula	NAME	Naṅgalakula	keep	
+25:379:0	1	thera	N	elder	keep	
+25:379:0	2	vatthu	N	story	keep	
+25:379:1	0	attan	N	by oneself	keep	
+25:379:2	0	codeti	V	to urge	keep	
+25:379:2	1	attan	N	oneself	keep	
+25:379:3	0	paṭimaṁsati	V	to examine	keep	
+25:379:4	0	attan	N	by oneself	keep	
+25:379:5	0	ta	PRON	he	keep	
+25:379:6	0	attan	N	self	keep	
+25:379:6	1	gutta	N	guarded	keep	
+25:379:8	0	sukha	N	happily	keep	
+25:379:10	0	viharati	V	to live	keep	
+25:380:0	0	attan	N	self	keep	
+25:380:1	0	hi	P	indeed	keep	
+25:380:2	0	attan	N	of oneself	keep	
+25:380:3	0	nātha	N	protector	keep	
+25:380:4	0	ka	PRON	who	keep	
+25:380:5	0	hi	P	indeed	keep	
+25:380:6	0	nātha	N	protector	keep	
+25:380:7	0	para	N	other	keep	
+25:380:8	0	atthi	V	to be	keep	
+25:380:9	0	attan	N	self	keep	
+25:380:10	0	hi	P	indeed	keep	
+25:380:11	0	attan	N	of oneself	keep	
+25:380:12	0	gati	N	refuge	keep	
+25:380:14	0	saṁyamati	V	to restrain	keep	
+25:380:14	1	attan	N	oneself	keep	
+25:380:16	0	bhadra	N	good	keep	
+25:380:16	1	iva	P	like	keep	
+25:380:17	0	vāṇija	N	merchant	keep	
+25:381:0	1	thera	N	elder	keep	
+25:381:0	2	vatthu	N	story	keep	
+25:381:1	0	pāmojja	N	gladness	keep	
+25:381:1	1	bahula	N	abundant	keep	
+25:381:3	0	pasanna	N	confident	keep	
+25:381:4	0	buddha	N	Buddha, awakened one	keep	
+25:381:4	1	sāsana	N	teaching	keep	
+25:381:5	0	adhigacchati	V	to attain	keep	
+25:381:6	0	pada	N	state	keep	
+25:381:7	0	santa	N	peaceful	keep	
+25:381:8	0	saṅkhāra	N	conditioned things	keep	
+25:381:8	1	upasama	N	calming	keep	
+25:381:9	0	sukha	N	happy	fix	adjective agreeing with padaṁ (sukhaṁ padaṁ), not the noun
+25:382:0	2	vatthu	N	story	keep	
+25:382:1	0	ya	PRON	who	keep	
+25:382:2	0	have	P	indeed	keep	
+25:382:5	0	yuñjati	V	to apply oneself	keep	
+25:382:6	0	buddha	N	Buddha, awakened one	keep	
+25:382:6	1	sāsana	N	teaching	keep	
+25:382:7	0	ta	PRON	he	fix	so (nominative, subject of pabhāseti) = he; 'that' misses the case
+25:382:7	1	ima	PRON	this	keep	
+25:382:9	0	pabhāseti	V	to light up	keep	
+25:382:11	0	mutta	N	freed	keep	
+25:382:11	1	iva	P	like	keep	
+25:382:13	1	vagga	N	chapter	keep	
+26:383:1	0	sota	N	stream	keep	
+26:383:2	0	parakkamati	V	to strive	keep	
+26:383:3	0	kāma	N	sensual pleasure	keep	
+26:383:4	0	panudati	V	to dispel	keep	
+26:383:6	0	saṅkhāra	N	conditioned things	keep	
+26:383:7	0	khaya	N	destruction	keep	
+26:383:9	0	a	P	not	keep	
+26:383:9	1	kata	N	made	keep	
+26:383:9	3	atthi	V	to be	keep	
+26:384:0	0	sambahula	N	many	keep	
+26:384:0	2	vatthu	N	story	keep	

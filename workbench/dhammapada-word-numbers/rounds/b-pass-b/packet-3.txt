@@ -1,0 +1,780 @@
+# Packet 3: chapters 9-12. Each verse, then its words: place<TAB>word.
+
+## 9:116  Abhittharetha kalyāṇe, pāpā cittaṁ nivāraye; Dandhañhi karoto puññaṁ, pāpasmiṁ ramatī mano.
+9:116:0	Abhittharetha
+9:116:1	kalyāṇe
+9:116:2	pāpā
+9:116:3	cittaṁ
+9:116:4	nivāraye
+9:116:5	Dandhañhi
+9:116:6	karoto
+9:116:7	puññaṁ
+9:116:8	pāpasmiṁ
+9:116:9	ramatī
+9:116:10	mano
+
+## 9:117  Seyyasakattheravatthu Pāpañce puriso kayirā, Na naṁ kayirā punappunaṁ; Na tamhi chandaṁ kayirātha, Dukkho pāpassa uccayo.
+9:117:0	Seyyasakattheravatthu
+9:117:1	Pāpañce
+9:117:2	puriso
+9:117:3	kayirā
+9:117:4	Na
+9:117:5	naṁ
+9:117:6	kayirā
+9:117:7	punappunaṁ
+9:117:8	Na
+9:117:9	tamhi
+9:117:10	chandaṁ
+9:117:11	kayirātha
+9:117:12	Dukkho
+9:117:13	pāpassa
+9:117:14	uccayo
+
+## 9:118  Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+9:118:0	Lājadevadhītāvatthu
+9:118:1	Puññañce
+9:118:2	puriso
+9:118:3	kayirā
+9:118:4	kayirā
+9:118:5	naṁ
+9:118:6	punappunaṁ
+9:118:7	Tamhi
+9:118:8	chandaṁ
+9:118:9	kayirātha
+9:118:10	sukho
+9:118:11	puññassa
+9:118:12	uccayo
+
+## 9:119  Anāthapiṇḍikaseṭṭhivatthu Pāpopi passati bhadraṁ, Yāva pāpaṁ na paccati; Yadā ca paccati pāpaṁ, Atha pāpo pāpāni passati.
+9:119:0	Anāthapiṇḍikaseṭṭhivatthu
+9:119:1	Pāpopi
+9:119:2	passati
+9:119:3	bhadraṁ
+9:119:4	Yāva
+9:119:5	pāpaṁ
+9:119:6	na
+9:119:7	paccati
+9:119:8	Yadā
+9:119:9	ca
+9:119:10	paccati
+9:119:11	pāpaṁ
+9:119:12	Atha
+9:119:13	pāpo
+9:119:14	pāpāni
+9:119:15	passati
+
+## 9:120  Bhadropi passati pāpaṁ, Yāva bhadraṁ na paccati; Yadā ca paccati bhadraṁ, Atha bhadro bhadrāni passati.
+9:120:0	Bhadropi
+9:120:1	passati
+9:120:2	pāpaṁ
+9:120:3	Yāva
+9:120:4	bhadraṁ
+9:120:5	na
+9:120:6	paccati
+9:120:7	Yadā
+9:120:8	ca
+9:120:9	paccati
+9:120:10	bhadraṁ
+9:120:11	Atha
+9:120:12	bhadro
+9:120:13	bhadrāni
+9:120:14	passati
+
+## 9:121  Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.
+9:121:0	Asaññataparikkhāravatthu
+9:121:1	Māvamaññetha
+9:121:2	pāpassa
+9:121:3	na
+9:121:4	mantaṁ
+9:121:5	āgamissati
+9:121:6	Udabindunipātena
+9:121:7	udakumbhopi
+9:121:8	pūrati
+9:121:9	Bālo
+9:121:10	pūrati
+9:121:11	pāpassa
+9:121:12	thokaṁ
+9:121:13	thokampi
+9:121:14	ācinaṁ
+
+## 9:122  Biḷālapādakaseṭṭhivatthu Māvamaññetha puññassa, na mandaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Dhīro pūrati puññassa, thokaṁ thokampi ācinaṁ.
+9:122:0	Biḷālapādakaseṭṭhivatthu
+9:122:1	Māvamaññetha
+9:122:2	puññassa
+9:122:3	na
+9:122:4	mandaṁ
+9:122:5	āgamissati
+9:122:6	Udabindunipātena
+9:122:7	udakumbhopi
+9:122:8	pūrati
+9:122:9	Dhīro
+9:122:10	pūrati
+9:122:11	puññassa
+9:122:12	thokaṁ
+9:122:13	thokampi
+9:122:14	ācinaṁ
+
+## 9:123  Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye.
+9:123:0	Mahādhanavāṇijavatthu
+9:123:1	Vāṇijova
+9:123:2	bhayaṁ
+9:123:3	maggaṁ
+9:123:4	appasattho
+9:123:5	mahaddhano
+9:123:6	Visaṁ
+9:123:7	jīvitukāmova
+9:123:8	pāpāni
+9:123:9	parivajjaye
+
+## 9:124  Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+9:124:0	Kukkuṭamittanesādavatthu
+9:124:1	Pāṇimhi
+9:124:2	ce
+9:124:3	vaṇo
+9:124:4	nāssa
+9:124:5	hareyya
+9:124:6	pāṇinā
+9:124:7	visaṁ
+9:124:8	Nābbaṇaṁ
+9:124:9	visamanveti
+9:124:10	natthi
+9:124:11	pāpaṁ
+9:124:12	akubbato
+
+## 9:125  Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.
+9:125:0	Kokasunakhaluddakavatthu
+9:125:1	Yo
+9:125:2	appaduṭṭhassa
+9:125:3	narassa
+9:125:4	dussati
+9:125:5	Suddhassa
+9:125:6	posassa
+9:125:7	anaṅgaṇassa
+9:125:8	Tameva
+9:125:9	bālaṁ
+9:125:10	pacceti
+9:125:11	pāpaṁ
+9:125:12	Sukhumo
+9:125:13	rajo
+9:125:14	paṭivātaṁva
+9:125:15	khitto
+
+## 9:126  Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.
+9:126:0	Maṇikārakulūpakatissattheravatthu
+9:126:1	Gabbhameke
+9:126:2	uppajjanti
+9:126:3	nirayaṁ
+9:126:4	pāpakammino
+9:126:5	Saggaṁ
+9:126:6	sugatino
+9:126:7	yanti
+9:126:8	parinibbanti
+9:126:9	anāsavā
+
+## 9:127  Tayojanavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhito mucceyya pāpakammā.
+9:127:0	Tayojanavatthu
+9:127:1	Na
+9:127:2	antalikkhe
+9:127:3	na
+9:127:4	samuddamajjhe
+9:127:5	Na
+9:127:6	pabbatānaṁ
+9:127:7	vivaraṁ
+9:127:8	pavissa
+9:127:9	Na
+9:127:10	vijjatī
+9:127:11	so
+9:127:12	jagatippadeso
+9:127:13	Yatthaṭṭhito
+9:127:14	mucceyya
+9:127:15	pāpakammā
+
+## 9:128  Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.
+9:128:0	Suppabuddhasakyavatthu
+9:128:1	Na
+9:128:2	antalikkhe
+9:128:3	na
+9:128:4	samuddamajjhe
+9:128:5	Na
+9:128:6	pabbatānaṁ
+9:128:7	vivaraṁ
+9:128:8	pavissa
+9:128:9	Na
+9:128:10	vijjatī
+9:128:11	so
+9:128:12	jagatippadeso
+9:128:13	Yatthaṭṭhitaṁ
+9:128:14	nappasaheyya
+9:128:15	maccu
+9:128:16	Pāpavaggo
+9:128:17	navamo
+
+## 10:129  Sabbe tasanti daṇḍassa, sabbe bhāyanti maccuno; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+10:129:0	Sabbe
+10:129:1	tasanti
+10:129:2	daṇḍassa
+10:129:3	sabbe
+10:129:4	bhāyanti
+10:129:5	maccuno
+10:129:6	Attānaṁ
+10:129:7	upamaṁ
+10:129:8	katvā
+10:129:9	na
+10:129:10	haneyya
+10:129:11	na
+10:129:12	ghātaye
+
+## 10:130  Chabbaggiyavatthu Sabbe tasanti daṇḍassa, sabbesaṁ jīvitaṁ piyaṁ; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+10:130:0	Chabbaggiyavatthu
+10:130:1	Sabbe
+10:130:2	tasanti
+10:130:3	daṇḍassa
+10:130:4	sabbesaṁ
+10:130:5	jīvitaṁ
+10:130:6	piyaṁ
+10:130:7	Attānaṁ
+10:130:8	upamaṁ
+10:130:9	katvā
+10:130:10	na
+10:130:11	haneyya
+10:130:12	na
+10:130:13	ghātaye
+
+## 10:131  Sambahulakumārakavatthu Sukhakāmāni bhūtāni, yo daṇḍena vihiṁsati; Attano sukhamesāno, pecca so na labhate sukhaṁ.
+10:131:0	Sambahulakumārakavatthu
+10:131:1	Sukhakāmāni
+10:131:2	bhūtāni
+10:131:3	yo
+10:131:4	daṇḍena
+10:131:5	vihiṁsati
+10:131:6	Attano
+10:131:7	sukhamesāno
+10:131:8	pecca
+10:131:9	so
+10:131:10	na
+10:131:11	labhate
+10:131:12	sukhaṁ
+
+## 10:132  Sukhakāmāni bhūtāni, yo daṇḍena na hiṁsati; Attano sukhamesāno, pecca so labhate sukhaṁ.
+10:132:0	Sukhakāmāni
+10:132:1	bhūtāni
+10:132:2	yo
+10:132:3	daṇḍena
+10:132:4	na
+10:132:5	hiṁsati
+10:132:6	Attano
+10:132:7	sukhamesāno
+10:132:8	pecca
+10:132:9	so
+10:132:10	labhate
+10:132:11	sukhaṁ
+
+## 10:133  Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.
+10:133:0	Koṇḍadhānattheravatthu
+10:133:1	Māvoca
+10:133:2	pharusaṁ
+10:133:3	kañci
+10:133:4	vuttā
+10:133:5	paṭivadeyyu
+10:133:6	taṁ
+10:133:7	Dukkhā
+10:133:8	hi
+10:133:9	sārambhakathā
+10:133:10	paṭidaṇḍā
+10:133:11	phuseyyu
+10:133:12	taṁ
+
+## 10:134  Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati.
+10:134:0	Sace
+10:134:1	neresi
+10:134:2	attānaṁ
+10:134:3	kaṁso
+10:134:4	upahato
+10:134:5	yathā
+10:134:6	Esa
+10:134:7	pattosi
+10:134:8	nibbānaṁ
+10:134:9	sārambho
+10:134:10	te
+10:134:11	na
+10:134:12	vijjati
+
+## 10:135  Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+10:135:0	Uposathikaitthīnaṁvatthu
+10:135:1	Yathā
+10:135:2	daṇḍena
+10:135:3	gopālo
+10:135:4	gāvo
+10:135:5	pājeti
+10:135:6	gocaraṁ
+10:135:7	Evaṁ
+10:135:8	jarā
+10:135:9	ca
+10:135:10	maccu
+10:135:11	ca
+10:135:12	āyuṁ
+10:135:13	pājenti
+10:135:14	pāṇinaṁ
+
+## 10:136  Ajagarapetavatthu Atha pāpāni kammāni, karaṁ bālo na bujjhati; Sehi kammehi dummedho, aggidaḍḍhova tappati.
+10:136:0	Ajagarapetavatthu
+10:136:1	Atha
+10:136:2	pāpāni
+10:136:3	kammāni
+10:136:4	karaṁ
+10:136:5	bālo
+10:136:6	na
+10:136:7	bujjhati
+10:136:8	Sehi
+10:136:9	kammehi
+10:136:10	dummedho
+10:136:11	aggidaḍḍhova
+10:136:12	tappati
+
+## 10:137  Mahāmoggallānattheravatthu Yo daṇḍena adaṇḍesu, appaduṭṭhesu dussati; Dasannamaññataraṁ ṭhānaṁ, khippameva nigacchati.
+10:137:0	Mahāmoggallānattheravatthu
+10:137:1	Yo
+10:137:2	daṇḍena
+10:137:3	adaṇḍesu
+10:137:4	appaduṭṭhesu
+10:137:5	dussati
+10:137:6	Dasannamaññataraṁ
+10:137:7	ṭhānaṁ
+10:137:8	khippameva
+10:137:9	nigacchati
+
+## 10:138  Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.
+10:138:0	Vedanaṁ
+10:138:1	pharusaṁ
+10:138:2	jāniṁ
+10:138:3	sarīrassa
+10:138:4	va
+10:138:5	bhedanaṁ
+10:138:6	Garukaṁ
+10:138:7	vāpi
+10:138:8	ābādhaṁ
+10:138:9	cittakkhepaṁ
+10:138:10	va
+10:138:11	pāpuṇe
+
+## 10:139  Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.
+10:139:0	Rājato
+10:139:1	vā
+10:139:2	upasaggaṁ
+10:139:3	Abbhakkhānaṁ
+10:139:4	va
+10:139:5	dāruṇaṁ
+10:139:6	Parikkhayaṁ
+10:139:7	va
+10:139:8	ñātīnaṁ
+10:139:9	Bhogānaṁ
+10:139:10	va
+10:139:11	pabhaṅguraṁ
+
+## 10:140  Atha vāssa agārāni, aggi ḍahati pāvako; Kāyassa bhedā duppañño, nirayaṁ sopapajjati.
+10:140:0	Atha
+10:140:1	vāssa
+10:140:2	agārāni
+10:140:3	aggi
+10:140:4	ḍahati
+10:140:5	pāvako
+10:140:6	Kāyassa
+10:140:7	bhedā
+10:140:8	duppañño
+10:140:9	nirayaṁ
+10:140:10	sopapajjati
+
+## 10:141  Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+10:141:0	Bahubhaṇḍikabhikkhuvatthu
+10:141:1	Na
+10:141:2	naggacariyā
+10:141:3	na
+10:141:4	jaṭā
+10:141:5	na
+10:141:6	paṅkā
+10:141:7	Nānāsakā
+10:141:8	thaṇḍilasāyikā
+10:141:9	vā
+10:141:10	Rajojallaṁ
+10:141:11	ukkuṭikappadhānaṁ
+10:141:12	Sodhenti
+10:141:13	maccaṁ
+10:141:14	avitiṇṇakaṅkhaṁ
+
+## 10:142  Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.
+10:142:0	Santatimahāmattavatthu
+10:142:1	Alaṅkato
+10:142:2	cepi
+10:142:3	samaṁ
+10:142:4	careyya
+10:142:5	Santo
+10:142:6	danto
+10:142:7	niyato
+10:142:8	brahmacārī
+10:142:9	Sabbesu
+10:142:10	bhūtesu
+10:142:11	nidhāya
+10:142:12	daṇḍaṁ
+10:142:13	So
+10:142:14	brāhmaṇo
+10:142:15	so
+10:142:16	samaṇo
+10:142:17	sa
+10:142:18	bhikkhu
+
+## 10:143  Pilotikatissattheravatthu Hirīnisedho puriso, koci lokasmi vijjati; Yo niddaṁ apabodheti, asso bhadro kasāmiva.
+10:143:0	Pilotikatissattheravatthu
+10:143:1	Hirīnisedho
+10:143:2	puriso
+10:143:3	koci
+10:143:4	lokasmi
+10:143:5	vijjati
+10:143:6	Yo
+10:143:7	niddaṁ
+10:143:8	apabodheti
+10:143:9	asso
+10:143:10	bhadro
+10:143:11	kasāmiva
+
+## 10:144  Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+10:144:0	Asso
+10:144:1	yathā
+10:144:2	bhadro
+10:144:3	kasāniviṭṭho
+10:144:4	Ātāpino
+10:144:5	saṁvegino
+10:144:6	bhavātha
+10:144:7	Saddhāya
+10:144:8	sīlena
+10:144:9	ca
+10:144:10	vīriyena
+10:144:11	ca
+10:144:12	Samādhinā
+10:144:13	dhammavinicchayena
+10:144:14	ca
+10:144:15	Sampannavijjācaraṇā
+10:144:16	patissatā
+10:144:17	Jahissatha
+10:144:18	dukkhamidaṁ
+10:144:19	anappakaṁ
+
+## 10:145  Sukhasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti subbatā. Daṇḍavaggo dasamo.
+10:145:0	Sukhasāmaṇeravatthu
+10:145:1	Udakañhi
+10:145:2	nayanti
+10:145:3	nettikā
+10:145:4	Usukārā
+10:145:5	namayanti
+10:145:6	tejanaṁ
+10:145:7	Dāruṁ
+10:145:8	namayanti
+10:145:9	tacchakā
+10:145:10	Attānaṁ
+10:145:11	damayanti
+10:145:12	subbatā
+10:145:13	Daṇḍavaggo
+10:145:14	dasamo
+
+## 11:146  Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.
+11:146:0	Ko
+11:146:1	nu
+11:146:2	hāso
+11:146:3	kimānando
+11:146:4	niccaṁ
+11:146:5	pajjalite
+11:146:6	sati
+11:146:7	Andhakārena
+11:146:8	onaddhā
+11:146:9	padīpaṁ
+11:146:10	na
+11:146:11	gavesatha
+
+## 11:147  Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.
+11:147:0	Sirimāvatthu
+11:147:1	Passa
+11:147:2	cittakataṁ
+11:147:3	bimbaṁ
+11:147:4	arukāyaṁ
+11:147:5	samussitaṁ
+11:147:6	Āturaṁ
+11:147:7	bahusaṅkappaṁ
+11:147:8	yassa
+11:147:9	natthi
+11:147:10	dhuvaṁ
+11:147:11	ṭhiti
+
+## 11:148  Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.
+11:148:0	Uttarātherīvatthu
+11:148:1	Parijiṇṇamidaṁ
+11:148:2	rūpaṁ
+11:148:3	roganīḷaṁ
+11:148:4	pabhaṅguraṁ
+11:148:5	Bhijjati
+11:148:6	pūtisandeho
+11:148:7	maraṇantañhi
+11:148:8	jīvitaṁ
+
+## 11:149  Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.
+11:149:0	Sambahulaadhimānikabhikkhuvatthu
+11:149:1	Yānimāni
+11:149:2	apatthāni
+11:149:3	alābūneva
+11:149:4	sārade
+11:149:5	Kāpotakāni
+11:149:6	aṭṭhīni
+11:149:7	tāni
+11:149:8	disvāna
+11:149:9	kā
+11:149:10	rati
+
+## 11:150  Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.
+11:150:0	Janapadakalyāṇīrūpanandātherīvatthu
+11:150:1	Aṭṭhīnaṁ
+11:150:2	nagaraṁ
+11:150:3	kataṁ
+11:150:4	maṁsalohitalepanaṁ
+11:150:5	Yattha
+11:150:6	jarā
+11:150:7	ca
+11:150:8	maccu
+11:150:9	ca
+11:150:10	māno
+11:150:11	makkho
+11:150:12	ca
+11:150:13	ohito
+
+## 11:151  Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.
+11:151:0	Mallikādevīvatthu
+11:151:1	Jīranti
+11:151:2	ve
+11:151:3	rājarathā
+11:151:4	sucittā
+11:151:5	Atho
+11:151:6	sarīrampi
+11:151:7	jaraṁ
+11:151:8	upeti
+11:151:9	Satañca
+11:151:10	dhammo
+11:151:11	na
+11:151:12	jaraṁ
+11:151:13	upeti
+11:151:14	Santo
+11:151:15	have
+11:151:16	sabbhi
+11:151:17	pavedayanti
+
+## 11:152  Lāḷudāyītheravatthu Appassutāyaṁ puriso, balībaddhova jīrati; Maṁsāni tassa vaḍḍhanti, paññā tassa na vaḍḍhati.
+11:152:0	Lāḷudāyītheravatthu
+11:152:1	Appassutāyaṁ
+11:152:2	puriso
+11:152:3	balībaddhova
+11:152:4	jīrati
+11:152:5	Maṁsāni
+11:152:6	tassa
+11:152:7	vaḍḍhanti
+11:152:8	paññā
+11:152:9	tassa
+11:152:10	na
+11:152:11	vaḍḍhati
+
+## 11:153  Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+11:153:0	Udānavatthu
+11:153:1	Anekajātisaṁsāraṁ
+11:153:2	sandhāvissaṁ
+11:153:3	anibbisaṁ
+11:153:4	Gahakāraṁ
+11:153:5	gavesanto
+11:153:6	dukkhā
+11:153:7	jāti
+11:153:8	punappunaṁ
+
+## 11:154  Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+11:154:0	Gahakāraka
+11:154:1	diṭṭhosi
+11:154:2	puna
+11:154:3	gehaṁ
+11:154:4	na
+11:154:5	kāhasi
+11:154:6	Sabbā
+11:154:7	te
+11:154:8	phāsukā
+11:154:9	bhaggā
+11:154:10	gahakūṭaṁ
+11:154:11	visaṅkhataṁ
+11:154:12	Visaṅkhāragataṁ
+11:154:13	cittaṁ
+11:154:14	taṇhānaṁ
+11:154:15	khayamajjhagā
+
+## 11:155  Mahādhanaseṭṭhiputtavatthu Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Jiṇṇakoñcāva jhāyanti, khīṇamaccheva pallale.
+11:155:0	Mahādhanaseṭṭhiputtavatthu
+11:155:1	Acaritvā
+11:155:2	brahmacariyaṁ
+11:155:3	aladdhā
+11:155:4	yobbane
+11:155:5	dhanaṁ
+11:155:6	Jiṇṇakoñcāva
+11:155:7	jhāyanti
+11:155:8	khīṇamaccheva
+11:155:9	pallale
+
+## 11:156  Acaritvā brahmacariyaṁ, aladdhā yobbane dhanaṁ; Senti cāpātikhīṇāva, purāṇāni anutthunaṁ. Jarāvaggo ekādasamo.
+11:156:0	Acaritvā
+11:156:1	brahmacariyaṁ
+11:156:2	aladdhā
+11:156:3	yobbane
+11:156:4	dhanaṁ
+11:156:5	Senti
+11:156:6	cāpātikhīṇāva
+11:156:7	purāṇāni
+11:156:8	anutthunaṁ
+11:156:9	Jarāvaggo
+11:156:10	ekādasamo
+
+## 12:157  Attānañce piyaṁ jaññā, rakkheyya naṁ surakkhitaṁ; Tiṇṇaṁ aññataraṁ yāmaṁ, paṭijaggeyya paṇḍito.
+12:157:0	Attānañce
+12:157:1	piyaṁ
+12:157:2	jaññā
+12:157:3	rakkheyya
+12:157:4	naṁ
+12:157:5	surakkhitaṁ
+12:157:6	Tiṇṇaṁ
+12:157:7	aññataraṁ
+12:157:8	yāmaṁ
+12:157:9	paṭijaggeyya
+12:157:10	paṇḍito
+
+## 12:158  Upanandasakyaputtattheravatthu Attānameva paṭhamaṁ, patirūpe nivesaye; Athaññamanusāseyya, na kilisseyya paṇḍito.
+12:158:0	Upanandasakyaputtattheravatthu
+12:158:1	Attānameva
+12:158:2	paṭhamaṁ
+12:158:3	patirūpe
+12:158:4	nivesaye
+12:158:5	Athaññamanusāseyya
+12:158:6	na
+12:158:7	kilisseyya
+12:158:8	paṇḍito
+
+## 12:159  Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.
+12:159:0	Padhānikatissattheravatthu
+12:159:1	Attānañce
+12:159:2	tathā
+12:159:3	kayirā
+12:159:4	yathāññamanusāsati
+12:159:5	Sudanto
+12:159:6	vata
+12:159:7	dametha
+12:159:8	attā
+12:159:9	hi
+12:159:10	kira
+12:159:11	duddamo
+
+## 12:160  Kumārakassapamātuttherivatthu Attā hi attano nātho, ko hi nātho paro siyā; Attanā hi sudantena, nāthaṁ labhati dullabhaṁ.
+12:160:0	Kumārakassapamātuttherivatthu
+12:160:1	Attā
+12:160:2	hi
+12:160:3	attano
+12:160:4	nātho
+12:160:5	ko
+12:160:6	hi
+12:160:7	nātho
+12:160:8	paro
+12:160:9	siyā
+12:160:10	Attanā
+12:160:11	hi
+12:160:12	sudantena
+12:160:13	nāthaṁ
+12:160:14	labhati
+12:160:15	dullabhaṁ
+
+## 12:161  Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.
+12:161:0	Mahākālaupāsakavatthu
+12:161:1	Attanā
+12:161:2	hi
+12:161:3	kataṁ
+12:161:4	pāpaṁ
+12:161:5	Attajaṁ
+12:161:6	attasambhavaṁ
+12:161:7	Abhimatthati
+12:161:8	dummedhaṁ
+12:161:9	Vajiraṁvasmamayaṁ
+12:161:10	maṇiṁ
+
+## 12:162  Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.
+12:162:0	Devadattavatthu
+12:162:1	Yassa
+12:162:2	accantadussilyaṁ
+12:162:3	māluvā
+12:162:4	sālamivotthataṁ
+12:162:5	Karoti
+12:162:6	so
+12:162:7	tathattānaṁ
+12:162:8	yathā
+12:162:9	naṁ
+12:162:10	icchatī
+12:162:11	diso
+
+## 12:163  Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.
+12:163:0	Saṅghabhedaparisakkanavatthu
+12:163:1	Sukarāni
+12:163:2	asādhūni
+12:163:3	attano
+12:163:4	ahitāni
+12:163:5	ca
+12:163:6	Yaṁ
+12:163:7	ve
+12:163:8	hitañca
+12:163:9	sādhuñca
+12:163:10	taṁ
+12:163:11	ve
+12:163:12	paramadukkaraṁ
+
+## 12:164  Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.
+12:164:0	Kālattheravatthu
+12:164:1	Yo
+12:164:2	sāsanaṁ
+12:164:3	arahataṁ
+12:164:4	ariyānaṁ
+12:164:5	dhammajīvinaṁ
+12:164:6	Paṭikkosati
+12:164:7	dummedho
+12:164:8	diṭṭhiṁ
+12:164:9	nissāya
+12:164:10	pāpikaṁ
+12:164:11	Phalāni
+12:164:12	kaṭṭhakasseva
+12:164:13	attaghātāya
+12:164:14	phallati
+
+## 12:165  Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye.
+12:165:0	Cūḷakālaupāsakavatthu
+12:165:1	Attanā
+12:165:2	hi
+12:165:3	kataṁ
+12:165:4	pāpaṁ
+12:165:5	attanā
+12:165:6	saṅkilissati
+12:165:7	Attanā
+12:165:8	akataṁ
+12:165:9	pāpaṁ
+12:165:10	attanāva
+12:165:11	visujjhati
+12:165:12	Suddhī
+12:165:13	asuddhi
+12:165:14	paccattaṁ
+12:165:15	nāñño
+12:165:16	aññaṁ
+12:165:17	visodhaye
+
+## 12:166  Attadatthattheravatthu Attadatthaṁ paratthena, bahunāpi na hāpaye; Attadatthamabhiññāya, sadatthapasuto siyā. Attavaggo dvādasamo.
+12:166:0	Attadatthattheravatthu
+12:166:1	Attadatthaṁ
+12:166:2	paratthena
+12:166:3	bahunāpi
+12:166:4	na
+12:166:5	hāpaye
+12:166:6	Attadatthamabhiññāya
+12:166:7	sadatthapasuto
+12:166:8	siyā
+12:166:9	Attavaggo
+12:166:10	dvādasamo

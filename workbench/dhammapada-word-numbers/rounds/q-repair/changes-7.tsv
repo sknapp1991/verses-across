@@ -1,0 +1,139 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file
+g7.1	gloss	VA-PLI0273	pariphandati~V		to tremble, to quiver	to tremble	Pariphandati p.52 n469	one PED sense (Dh 34 cited), cut synonym	review-7.tsv
+g7.2	gloss	VA-PLI1646	paribbajati~V		to wander, go forth	to wander about	Paribbajati p.52 n469	PED: wander about (as a religious mendicant), Dh 346, 415 cited; "go forth" not a PED sense	review-7.tsv
+g7.3	gloss	VA-PLI1516	paribbāja~N		wandering ascetic life	wandering mendicant	Paribbāja p.52 n469	PED: = paribbājaka, Dh 313 cited; "ascetic life" not given	review-7.tsv
+g7.4	gloss	VA-PLI1331	paribbājaka~N		wandering ascetic	wandering mendicant	Paribbājaka p.52 n469	PED wording (wandering religious mendicant)	review-7.tsv
+g7.5	gloss	VA-PLI1767	parimajjati~V		to polish, wipe	to stroke	Parimajjati 2 p.53 n470	PED cites Dh 394 under sense 2 (to touch, stroke)	review-7.tsv
+g7.7	gloss	VA-PLI1093	pariyodapana~N		purifying, cleansing	purification	Pariyodapana p.57 n474	one sense (Dh 183 cited), cut synonym	review-7.tsv
+g7.8	gloss	VA-PLI0630	pariyodapeti~V		to cleanse, to purify	to cleanse	Pariyodapeti p.57 n474	one sense, cut synonym	review-7.tsv
+g7.9	gloss	VA-PLI0776	parivajjeti~V		to avoid, to shun	to avoid	Parivajjeti p.57 n474	one sense (Dh 123, 269 cited), cut synonym	review-7.tsv
+g7.10	gloss	VA-PLI1002	parisakkana~N		attempt, effort	attempt	not a headword: Parisakkati p.59 n476	PED lacks parisakkana (has only the verb parisakkati "to endeavour, try"); kept as PED incomplete; one sense	review-7.tsv
+g7.11	gloss	VA-PLI1628	parisappati~V		to run about, wriggle	to run about	Parisappati p.59 n476	one sense (Dh 342, 343 cited); "wriggle" not PED	review-7.tsv
+g7.12	gloss	VA-PLI1576	parissaya~N		danger, hardship	danger	Parissaya p.60 n477	one sense (Dh 328 cited), cut synonym	review-7.tsv
+g7.13	gloss	VA-PLI0256	parihāna~N		decline, falling away	decay	Parihāna p.61 n478	PED: diminution, decrease, wasting away, decay (Dh 32); "decline, falling away" not PED wording	review-7.tsv
+g7.14	gloss	VA-PLI1699	parihāyati~V		to decline, fall away	to fall away	Parihāyati p.61 n478	one sense (Dh 364 cited), cut synonym	review-7.tsv
+g7.15	gloss	VA-PLI0646	pariḷāha~N		fever, burning	fever	Pariḷāha p.57 n474	one sense (Dh 90 cited, fig. fever of passion), cut synonym	review-7.tsv
+g7.17	gloss	VA-PLI1779	paligha~N		crossbar, bar	cross-bar	Paligha 1 p.63 n480	one sense, cut synonym	review-7.tsv
+g7.19	gloss	VA-PLI1821	palipatha~N		swamp, muddy path	obstacle	Palipatha p.63 n480	PED: danger, obstacle (Dh 414); "swamp, muddy path" not PED senses (mud only queried)	review-7.tsv
+g7.20	gloss	VA-PLI0381	paleti~V		to go away, to depart	to run away	Palāyati (pres. paleti) p.62 n479; Paleti p.64 n481	paleti listed as contracted present of palāyati "to run (away)", Dh 49 cited; "depart" not PED	review-7.tsv
+g7.21	gloss	VA-PLI0651	pallala~N		pond, pool, lake	pond	Pallala 2 p.64 n481	one sense (small pond or lake), cut synonyms	review-7.tsv
+g7.22	gloss	VA-PLI1412	pavaḍḍhati~V		to grow, increase	to grow	Pavaḍḍhati p.65 n482	one sense (Dh 282, 335, 349 cited), cut synonym	review-7.tsv
+g7.23	gloss	VA-PLI0555	pavattar~N		one who points out, revealer	expounder	Pavattar p.65 n482	PED: one who hands on, an expounder, teacher (Dh 76); "one who points out, revealer" not PED	review-7.tsv
+g7.24	gloss	VA-PLI1836	pavara~N		excellent, best	excellent	Pavara p.66 n483	one sense (most excellent, Dh 422), cut synonym	review-7.tsv
+g7.25	gloss	VA-PLI0415	pavāyati~V		to spread (a scent), to blow	to diffuse (a scent)	Pavāti p.66 n483 (Pavāyati same page)	PED cites Dh 54 under pavāti "to diffuse a scent"; cut "to blow"	review-7.tsv
+g7.26	gloss	VA-PLI1199	pavāsin~N		living away, absent	living away from home	Pavāsin p.66 n483	PED: living abroad or from home (Dh 219); cut "absent"	review-7.tsv
+g7.28	gloss	VA-PLI1164	paviveka~N		seclusion, solitude	seclusion	Paviveka p.67 n484	one sense (Dh 205), cut synonym	review-7.tsv
+g7.30	gloss	VA-PLI1341	pavuccati~V		to be called, be said	to be called	Pavuccati p.67 n484	one sense (Dh 257), cut synonym	review-7.tsv
+g7.31	gloss	VA-PLI0576	pavedita~N		taught, made known	made known	Pavedita p.67 n484	one sense (Dh 79, 281), cut synonym	review-7.tsv
+g7.32	gloss	VA-PLI0946	pavedeti~V		to make known, to declare	to make known	Pavedeti p.67 n484	one sense (Dh 151), cut synonym	review-7.tsv
+g7.33	gloss	VA-PLI0021	pasanna~N		clear, bright; serene; having faith	believing	Pasanna¹ 3 p.68 n485	PED cites Dh 368 under sense 3 and Dh 2 (pasannena manasā) with it; all 3 places use sense 3; one sense	review-7.tsv
+g7.37	gloss	VA-PLI1152	pasavati~V		to produce, to beget	to beget	Pasavati p.68 n485	one sense (veraṁ p. Dh 201), cut synonym	review-7.tsv
+g7.38	gloss	VA-PLI0066	pasahati~V		to overpower, to overcome	to overcome	Pasahati p.68 n485	one sense (Dh 7, 128), cut synonym	review-7.tsv
+g7.39	gloss	VA-PLI0303	pasāda~N		clarity; serene faith, confidence	faith	Pasāda 2 p.69 n486	one place (Dh 38): sense 2 (joy, satisfaction, faith); one sense	review-7.tsv
+g7.40	gloss	VA-PLI1310	pasādana~N		confidence, gladness	happy state	Pasādana 1 p.69 n486	"confidence, gladness" not PED senses; sense 1 happy state	review-7.tsv
+g7.41	gloss	VA-PLI1434	pasu~N		cattle, domestic animal	cattle	Pasu p.69 n486	cut synonym	review-7.tsv
+g7.42	gloss	VA-PLI1023	pasuta~N		intent on, devoted to	intent upon	Pasuta p.69 n486	PED: attached to, intent upon (Dh 166, 181); one sense	review-7.tsv
+g7.44	gloss	VA-PLI1751	paharati~V		to strike, hit	to strike	Paharati p.70 n487	one sense, cut synonym	review-7.tsv
+g7.45	gloss	VA-PLI1584	pahāna~N		abandoning, giving up	abandoning	Pahāna p.71 n488	one sense (Dh 331), cut synonym	review-7.tsv
+g7.46	gloss	VA-PLI0308	pahīna~N		abandoned, given up	given up	Pahīna p.71 n488	one sense, cut synonym	review-7.tsv
+g7.47	gloss	VA-PLI0839	pājeti~V		to drive, to herd	to drive	Pājeti p.72 n489	one sense (Dh 135), "herd" not PED	review-7.tsv
+g7.48	gloss	VA-PLI1297	pāṇa~N		living being; breath, life	living being	Pāṇa p.73 n490	all places use living being (Dh 246, 270 cited); one sense	review-7.tsv
+g7.51	gloss	VA-PLI1804	pātita~N		dropped, made to fall	brought to fall	Pātita p.74 n491	PED: brought to fall, felled (Dh 407); one sense	review-7.tsv
+g7.52	gloss	VA-PLI1102	pātimokkha~N		monastic code (pātimokkha)	code of precepts (pātimokkha)	Pātimokkha p.73 n490	"monastic code" not PED wording; PED: collection of precepts (Dh 185)	review-7.tsv
+g7.55	gloss	VA-PLI1303	pāna~N		drink, drinking	drink	Pāna p.75 n492	one sense, cut synonym	review-7.tsv
+g7.56	gloss	VA-PLI0116	pāpa~N		evil, bad; evil deed	evil; wrongdoing	Pāpa 1, 3 p.75 n492	two PED senses used (adj. evil Dh 119; nt. evil, wrong doing Dh 117, 183, 265); cut synonym "bad"	review-7.tsv
+g7.57	gloss	VA-PLI0480	pāpaka~N		evil, bad	bad	Pāpaka p.75 n492	one sense (bad, wicked), cut synonym	review-7.tsv
+g7.59	gloss	VA-PLI0855	pāpuṇāti~V		to reach, to incur	to reach	Pāpuṇāti p.76 n493	one sense (pot. pāpuṇe Dh 138 under reach, attain), cut "incur"	review-7.tsv
+g7.60	gloss	VA-PLI1720	pāmojja~N		gladness, joy	joy	Pāmojja = Pāmujja p.76 n493	one sense (Dh 376, 381), cut synonym	review-7.tsv
+g7.61	gloss	VA-PLI0613	pāra~N		the far shore, beyond	the other shore	Pāra 2 p.76 n493	PED sense 2: the other side, the opposite shore (Dh 385); cut "beyond"	review-7.tsv
+g7.62	gloss	VA-PLI1654	pāragū~N		gone beyond, reaching the far shore	gone beyond	Pāragū p.76 n493	one sense (Dh 348), cut second wording	review-7.tsv
+g7.64	gloss	VA-PLI0222	pāsāda~N		palace, mansion; tower	palace	Pāsāda p.78 n495	one place (Dh 28), one sense	review-7.tsv
+g7.66	gloss	VA-PLI1500	piṇḍa~N		lump; almsfood	almsfood	Piṇḍa 2 p.80 n497	one place (Dh 308): sense 2 lump of food, esp. of alms; one sense	review-7.tsv
+g7.69	gloss	VA-PLI1047	pidhīyati~V		to be covered, closed	to be covered	Pithīyati (BB pidhīyati) p.82 n499	one sense (Dh 173), cut "closed"	review-7.tsv
+g7.70	gloss	VA-PLI0567	piya~N		dear, beloved	dear; pleasant	Piya¹ 1, 2 p.82 n499	two PED senses: 1 dear (Dh 130, 157, 220), 2 pleasant (Dh 77, 211); "beloved" cut	review-7.tsv
+g7.72	gloss	VA-PLI0670	piheti~V		to envy; to long for	to envy	Pihayati & Piheti 2 p.84 n501	PED cites Dh 94, 181, 365 all under sense 2 (to envy); one sense	review-7.tsv
+g7.73	gloss	VA-PLI0573	pīti~N		joy, rapture	joy	Pīti p.84 n501	one sense, "rapture" not PED	review-7.tsv
+g7.74	gloss	VA-PLI1492	pīḷita~N		oppressed, afflicted	oppressed	Pīḷita p.85 n502	one sense, cut synonym	review-7.tsv
+g7.75	gloss	VA-PLI1636	puggala~N		person, individual	person	Puggala p.85 n502	one sense (Dh 344), cut synonym	review-7.tsv
+g7.76	gloss	VA-PLI0707	pucchaka~N		asker, questioner	asking	Pucchaka p.85 n502	PED: asking	review-7.tsv
+g7.77	gloss	VA-PLI0128	puñña~N		merit, good deed	merit	Puñña p.86 n503	PED cites Dh 18, 116, 196, 220, 267 etc. all under merit; one sense	review-7.tsv
+g7.78	gloss	VA-PLI1558	puṭṭha~N		fed, nourished	nourished	Puṭṭha¹ p.87 n504	one sense, cut synonym	review-7.tsv
+g7.79	gloss	VA-PLI0456	putta~N		son, child	son	Putta 1 p.88 n505	one sense (Dh 62, 84, 345), cut "child"	review-7.tsv
+g7.80	gloss	VA-PLI1678	puttaka~N		son, little son	little son	Puttaka 1 p.88 n505	one sense	review-7.tsv
+g7.81	gloss	VA-PLI0442	puthujjana~N		ordinary person, worldling	worldling	Puthujjana p.88 n505	one sense (Dh 59, 272), cut synonym	review-7.tsv
+g7.85	gloss	VA-PLI1669	pubba~N		former, earlier	former	Pubba² p.90 n507	one sense (previous, former, before), cut synonym	review-7.tsv
+g7.87	gloss	VA-PLI0002	pubbaṅgama~N		going before, preceding; leading	directed by	Pubba² -(ṅ)gama 2 p.90 n507	PED cites Dh 2 under "controlled or directed by"; both places the same phrase; one sense	review-7.tsv
+g7.89	gloss	VA-PLI1040	pubbe~P		before, formerly	before	Pubbe p.91 n508; Pubba² p.90 n507	one sense; loc. of pubba² "before"	review-7.tsv
+g7.90	gloss	VA-PLI1627	purakkhata~N		led by, driven by	preferred	Purakkhata p.91 n508	PED: honoured, esteemed, preferred, Dh 343 cited; "led by, driven by" not PED	review-7.tsv
+g7.91	gloss	VA-PLI0972	purāṇa~N		old, former	ancient	Purāṇa 1 p.91 n508	PED cites Dh 156 under sense 1 (ancient, past); one sense	review-7.tsv
+g7.92	gloss	VA-PLI0569	purisa~N		man, person	man	Purisa 1 p.92 n509	PED cites Dh 78, 117, 152, 193, 248 under man; one sense	review-7.tsv
+g7.93	gloss	VA-PLI1561	pure~P		before, formerly	formerly	Pure (b) p.92 n509	PED cites Dh 348 under temporal before, formerly; one sense	review-7.tsv
+g7.94	gloss	VA-PLI0528	purekkhāra~N		precedence, honour	deference	Purekkhāra p.93 n510	PED: deference, Dh 73 cited; "precedence, honour" not PED	review-7.tsv
+g7.95	gloss	VA-PLI0721	pūjanā~N		honouring, worship	veneration	Pūjanā p.93 n510	PED: veneration (Dh 106, 107); one sense	review-7.tsv
+g7.96	gloss	VA-PLI0531	pūjā~N		honour, worship	honour	Pūjā p.93 n510	one sense (Dh 73), "worship" cut	review-7.tsv
+g7.97	gloss	VA-PLI1477	pūjita~N		honoured, revered	honoured	Pūjita p.93 n510	one sense, cut synonym	review-7.tsv
+g7.98	gloss	VA-PLI0720	pūjeti~V		to honour, to revere	to honour	Pūjeti p.93 n510	one sense (Dh 106, 195), cut synonym	review-7.tsv
+g7.99	gloss	VA-PLI0323	pūti~N		putrid, rotten	putrid	Pūti p.93 n510	one sense, cut synonym	review-7.tsv
+g7.100	gloss	VA-PLI0768	pūrati~V		to become full, to fill	to become full	not a headword; Pūreti p.94 n511 (intrs. pūryate)	PED has no pūrati headword (between Pūra and Pūreti); kept as PED incomplete; cut "to fill"	review-7.tsv
+g7.101	gloss	VA-PLI0115	pecca~P		after death, hereafter	after death	Pecca p.94 n511	one sense (Dh 15, 131), cut synonym	review-7.tsv
+g7.102	gloss	VA-PLI0509	peta~N		departed one, ghost	ghost	Peta 2 p.94 n511	all places are story titles of ghosts (sense 2 unhappy ghosts); one sense	review-7.tsv
+g7.104	gloss	VA-PLI1188	pema~N		affection, love	affection	Pema p.95 n512	one sense, cut synonym	review-7.tsv
+g7.106	gloss	VA-PLI1600	pokkhara~N		lotus leaf; lotus	lotus	Pokkhara 1 p.96 n513	one PED sense (a lotus plant, primarily the leaf, Dh 336; -patta Dh 401)	review-7.tsv
+g7.107	gloss	VA-PLI1353	pokkharatā~N		beauty, loveliness	splendidness	Pokkharatā p.96 n513	PED: splendidness, flower-likeness; "beauty, loveliness" not PED	review-7.tsv
+g7.108	gloss	VA-PLI1607	potikā~N		young female (animal)	young of an animal	Potaka 1 (f. potikā) p.97 n514	PED wording; potikā listed under Potaka	review-7.tsv
+g7.109	gloss	VA-PLI1231	porāṇa~N		ancient, old	ancient	Porāṇa p.97 n514	one sense (Dh 227), cut synonym	review-7.tsv
+g7.110	gloss	VA-PLI0686	porisa~N		man, person; manhood	man	Porisa¹ 2 p.98 n515	PED: (m.) = purisa, uttama° Dh 97; "manhood" not used here	review-7.tsv
+g7.111	gloss	VA-PLI0710	posa~N		man, person	man	Posa¹ p.98 n515	PED: = purisa, man (Dh 104, 125); cut "person"	review-7.tsv
+g7.112	gloss	VA-PLI1592	plavati~V		to float, drift, leap	to move quickly	Plavati p.83 n500	PED cites Dh 334 under to move quickly, swim, float; "drift, leap" not PED; one sense	review-7.tsv
+g7.113	gloss	VA-PLI0260	phandana~N		trembling, quivering	trembling	Phandana 1 p.99 n520	one sense (Dh 33), cut synonym	review-7.tsv
+g7.114	gloss	VA-PLI0825	pharusa~N		harsh, rough	harsh	Pharusa 2 p.99 n520	both places harsh speech: sense 2; one sense	review-7.tsv
+g7.116	gloss	VA-PLI1014	phalati~V		to bear fruit	to ripen	Phalati 2 p.100 n521	"to bear fruit" not PED wording; sense 2 to become ripe, to ripen	review-7.tsv
+g7.118	gloss	VA-PLI1194	phuṭa~N		pervaded, filled	pervaded	Phuṭa¹ p.102 n523	one sense, cut synonym	review-7.tsv
+g7.119	gloss	VA-PLI0601	phuṭṭha~N		touched, affected	touched	Phuṭṭha p.102 n523	one sense (touched, affected by), cut synonym	review-7.tsv
+g7.122	gloss	VA-PLI1548	baddha~N		bound, tied	bound	Baddha¹ 1 p.104 n525	one sense (Dh 324), cut synonym	review-7.tsv
+g7.123	gloss	VA-PLI1784	bandha~N		bond; imprisonment	bond	Bandha 1 p.104 n525	one place (Dh 399), sense 1 bond, fetter; "imprisonment" not PED	review-7.tsv
+g7.124	gloss	VA-PLI0298	bandhana~N		bond, fetter	bond	Bandhana 1 p.105 n526	one sense (Dh 345), cut synonym	review-7.tsv
+g7.125	gloss	VA-PLI1437	bandhava~N		relative, kinsman	kinsman	Bandhava 1 p.105 n526	one sense (Dh 288), cut synonym	review-7.tsv
+g7.127	gloss	VA-PLI1861	bandhu~N		kinsman, relative	kinsman	Bandhu 1 p.105 n526	one sense (Ādicca°), cut synonym	review-7.tsv
+g7.128	gloss	VA-PLI0232	bala~N		strength, power; army	strength	Bala¹ 1 p.105 n526	all places sense 1 strength (Dh 109); "army" not used; one sense	review-7.tsv
+g7.130	gloss	VA-PLI0949	balībadda~N		ox, bullock	ox	Bali -vadda p.106 n527	PED: an ox (Dh 152), spelling balibadda noted; cut synonym	review-7.tsv
+g7.131	gloss	VA-PLI0143	bahu~N		much, many	much	Bahu p.107 n528	one PED sense (much, many), cut synonym	review-7.tsv
+g7.132	gloss	VA-PLI1725	bahula~N		full of, abounding in	full of	Bahula p.108 n529	one sense, cut synonym	review-7.tsv
+g7.133	gloss	VA-PLI0203	bāla~N		fool; foolish	foolish	Bāla¹ 1 p.108 n529	one PED sense (ignorant, foolish; Dh 28, 60, 63 etc.); "fool" is the same sense	review-7.tsv
+g7.134	gloss	VA-PLI1375	bālisika~N		fisherman, angler	fisherman	Bālisika p.109 n530	cut synonym	review-7.tsv
+g7.136	gloss	VA-PLI1749	bāhita~N		removed, kept away	kept away	Bāheti¹ (pp. bāhita) p.110 n531	one sense (keep away, ward off), cut synonym	review-7.tsv
+g7.137	gloss	VA-PLI1332	bāhira~N		outside, external	external	Bāhira 1 p.109 n530	one sense (external, outside; Dh 394, 254), cut synonym	review-7.tsv
+g7.139	gloss	VA-PLI1366	bāheti~V		to keep away, put aside	to keep away	Bāheti¹ p.110 n531	one sense (Dh 267), "put aside" not PED	review-7.tsv
+g7.141	gloss	VA-PLI0912	bimba~N		image, figure	image	Bimba 1 p.110 n531	one sense (shape, image; Dh 147), cut synonym	review-7.tsv
+g7.142	gloss	VA-PLI1597	bīraṇa~N		bīraṇa grass	fragrant grass	Bīraṇa p.111 n532	PED: a fragrant grass	review-7.tsv
+g7.143	gloss	VA-PLI0843	bujjhati~V		to understand, to realise	to understand	Bujjhati p.111 n532	one sense (Dh 136, 286), cut synonym	review-7.tsv
+g7.146	gloss	VA-PLI0366	byāsatta~N		attached, clinging	attached	Byāsatta p.115 n536	one sense (Dh 47, 287), cut synonym	review-7.tsv
+g7.147	gloss	VA-PLI0965	brahmacariya~N		holy life, celibate life	holy life	Brahmacariya p.117 n538	one sense (Dh 155, 156, 312), cut second wording	review-7.tsv
+g7.149	gloss	VA-PLI0882	brahmacārin~N		living the holy life; celibate	leading a holy life	Brahma -cārin p.116 n537	PED: leading a holy or pure life, chaste (Dh 142); one sense	review-7.tsv
+g7.150	gloss	VA-PLI1588	brahmaññatā~N		reverence for brahmins	state of a brahman	Brahmaññatā p.117 n538	PED cites Dh 332 under "state of a brahman"; "reverence for brahmins" not PED	review-7.tsv
+g7.153	gloss	VA-PLI1214	brūti~V		to say, to call	to call	Brūti p.118 n539	one PED sense (to say, tell, call; Dh 383), cut synonym	review-7.tsv
+g7.154	gloss	VA-PLI1426	brūheti~V		to develop, cultivate	to develop	Brūheti p.118 n539	one sense (Dh 285), cut synonym	review-7.tsv
+g7.155	gloss	VA-PLI1147	bhakkha~N		feeding on, food	feeding on	Bhakkha 1 p.119 n540	one sense, "food" is sense 2 and not used	review-7.tsv
+g7.157	gloss	VA-PLI0560	bhajati~V		to associate with, to keep company	to associate with	Bhajati p.120 n541	one sense (Dh 76, 78, 303), cut second wording	review-7.tsv
+g7.159	gloss	new	bādhita~N			oppressed	Bādhita p.108 n529	PED lists the Dh 342 word here (C. trapped, snared); retag target	review-7.tsv
+g7.160	gloss	new	vyanta~N			end	Vyanta p.111 n704	PED: vyanta nt. end, compound form vyanti°/byanti°; retag target	review-7.tsv
+h7.1	here		pāpa~N	1:15:5#0	evil deed	wrongdoing	Pāpa 3 p.75 n492	nt. sense 3 (evil, wrong doing); "evil deed" not the kept wording	here-fixes-7.tsv
+h7.2	here		pāpa~N	1:17:5#0	evil deed	wrongdoing	Pāpa 3 p.75 n492	nt. sense 3 (evil, wrong doing); "evil deed" not the kept wording	here-fixes-7.tsv
+h7.3	here		pāpa~N	5:69:5#0	evil deed	wrongdoing	Pāpa 3 p.75 n492	nt. sense 3 (evil, wrong doing); "evil deed" not the kept wording	here-fixes-7.tsv
+h7.4	here		pāpa~N	5:69:11#0	evil deed	wrongdoing	Pāpa 3 p.75 n492	nt. sense 3 (evil, wrong doing); "evil deed" not the kept wording	here-fixes-7.tsv
+h7.5	here		pāpa~N	23:330:10#0	evil deed	wrongdoing	Pāpa 3 p.75 n492	nt. sense 3 (evil, wrong doing); "evil deed" not the kept wording	here-fixes-7.tsv
+h7.6	here		pāpa~N	23:333:10#0	evil deed	wrongdoing	Pāpa 3 p.75 n492	nt. sense 3 (evil, wrong doing); "evil deed" not the kept wording	here-fixes-7.tsv
+h7.7	here		pāpa~N	9:119:1#0	evil person	evil	Pāpa 1 p.75 n492	PED cites Dh 119 (pāpo) under sense 1 adj. evil; "person" an extra part	here-fixes-7.tsv
+h7.8	here		pāpa~N	9:119:13#0	evil person	evil	Pāpa 1 p.75 n492	PED cites Dh 119 (pāpo) under sense 1 adj. evil; "person" an extra part	here-fixes-7.tsv
+h7.9	here		pāpa~N	9:119:14#0	evil deeds	wrongdoing	Pāpa 3 p.75 n492	nt. pl. sense 3 (Dh 119, 265 pl. cited); kept wording	here-fixes-7.tsv
+h7.10	here		pāpa~N	19:265:3#0	evil deeds	wrongdoing	Pāpa 3 p.75 n492	nt. pl. sense 3 (Dh 119, 265 pl. cited); kept wording	here-fixes-7.tsv
+h7.11	here		pāpa~N	19:265:8#0	evil deeds	wrongdoing	Pāpa 3 p.75 n492	nt. pl. sense 3 (Dh 119, 265 pl. cited); kept wording	here-fixes-7.tsv
+h7.12	here		pāpa~N	19:269:0#0	evil deeds	wrongdoing	Pāpa 3 p.75 n492	nt. pl. sense 3 (Dh 119, 265 pl. cited); kept wording	here-fixes-7.tsv
+h7.13	here		piya~N	6:77:7#0	dear	pleasant	Piya¹ 2 p.82 n499	PED cites Dh 77 and 211 under sense 2 (pleasant)	here-fixes-7.tsv
+h7.14	here		piya~N	6:77:11#1	dear	pleasant	Piya¹ 2 p.82 n499	PED cites Dh 77 and 211 under sense 2 (pleasant)	here-fixes-7.tsv
+h7.15	here		piya~N	16:211:1#0	dear	pleasant	Piya¹ 2 p.82 n499	PED cites Dh 77 and 211 under sense 2 (pleasant)	here-fixes-7.tsv
+h7.16	here		piya~N	16:211:13#0	dear	pleasant	Piya¹ 2 p.82 n499	PED cites Dh 77 and 211 under sense 2 (pleasant)	here-fixes-7.tsv
+h7.17	here		piya~N	16:211:13#2	dear	pleasant	Piya¹ 2 p.82 n499	PED cites Dh 77 and 211 under sense 2 (pleasant)	here-fixes-7.tsv
+r7.1	retag		bandhita~N	24:342:5#0	bandhita~N	bādhita~N	Bādhita p.108 n529	PED has no bandhita; lists the Dh 342 word under Bādhita (C. trapped, snared); Dh 343 the same line	retag-7.tsv
+r7.2	retag		bandhita~N	24:343:5#0	bandhita~N	bādhita~N	Bādhita p.108 n529	PED has no bandhita; lists the Dh 342 word under Bādhita (C. trapped, snared); Dh 343 the same line	retag-7.tsv
+r7.3	retag		byanti~P	24:350:10#0	byanti~P	vyanta~N	Vyanta p.111 n704; Byanti° p.115 n536	PED: byanti° see vyanti°, compound form of vyanta (nt. end)	retag-7.tsv

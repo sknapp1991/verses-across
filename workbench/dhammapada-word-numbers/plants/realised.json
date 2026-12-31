@@ -1,0 +1,162 @@
+[
+ {
+  "n": 1,
+  "at": "21:302:7",
+  "keyed": "21:302:7",
+  "word": "Dukkhānupatitaddhagū",
+  "kind": "drop",
+  "detail": "dropped {\"lemma\":\"addhagū\",\"pos\":\"N\",\"meaning\":\"traveller (on the long road)\"}"
+ },
+ {
+  "n": 2,
+  "at": "5:75:5",
+  "keyed": "5:75:5",
+  "word": "nibbānagāminī",
+  "kind": "lemma",
+  "detail": "nibbāna -> abhijānāti"
+ },
+ {
+  "n": 3,
+  "at": "26:420:7",
+  "also": "26:420:8",
+  "word": "arahantaṁ",
+  "kind": "swap",
+  "detail": "swapped with 26:420:8"
+ },
+ {
+  "n": 4,
+  "at": "20:276:3",
+  "keyed": "20:276:3",
+  "word": "tathāgatā",
+  "kind": "lemma",
+  "detail": "tathāgata -> paṭipanna"
+ },
+ {
+  "n": 5,
+  "at": "10:130:6",
+  "keyed": "10:130:6",
+  "word": "piyaṁ",
+  "kind": "meaning",
+  "detail": "piya: meaning \"dear\" -> \"to cause to kill\""
+ },
+ {
+  "n": 6,
+  "at": "26:407:0",
+  "keyed": "26:406:9",
+  "word": "Mahāpanthakattheravatthu",
+  "kind": "drop",
+  "detail": "dropped {\"lemma\":\"vatthu\",\"pos\":\"N\",\"meaning\":\"story\"}"
+ },
+ {
+  "n": 7,
+  "at": "2:32:2",
+  "keyed": "2:32:2",
+  "word": "bhikkhu",
+  "kind": "lemma",
+  "detail": "bhikkhu -> pamāda"
+ },
+ {
+  "n": 8,
+  "at": "22:318:0",
+  "keyed": "22:318:0",
+  "word": "Titthiyasāvakavatthu",
+  "kind": "lemma",
+  "detail": "titthiya -> vajja"
+ },
+ {
+  "n": 9,
+  "at": "26:398:1",
+  "keyed": "26:398:1",
+  "word": "Chetvā",
+  "kind": "lemma",
+  "detail": "chindati -> naddhi"
+ },
+ {
+  "n": 10,
+  "at": "15:200:2",
+  "keyed": "15:200:2",
+  "word": "vata",
+  "kind": "lemma",
+  "detail": "vata -> jīvati"
+ },
+ {
+  "n": 11,
+  "at": "26:411:4",
+  "also": "26:411:5",
+  "word": "aññāya",
+  "kind": "swap",
+  "detail": "swapped with 26:411:5"
+ },
+ {
+  "n": 12,
+  "at": "5:63:11",
+  "keyed": "5:63:10",
+  "word": "paṇḍitamānī",
+  "kind": "drop",
+  "detail": "dropped {\"lemma\":\"mānin\",\"pos\":\"N\",\"meaning\":\"thinking oneself (to be)\"}"
+ },
+ {
+  "n": 13,
+  "at": "23:326:13",
+  "keyed": "23:326:13",
+  "word": "aṅkusaggaho",
+  "kind": "drop",
+  "detail": "dropped {\"lemma\":\"gaha\",\"pos\":\"N\",\"meaning\":\"house\"}"
+ },
+ {
+  "n": 14,
+  "at": "14:194:2",
+  "keyed": "14:194:2",
+  "word": "buddhānamuppādo",
+  "kind": "drop",
+  "detail": "dropped {\"lemma\":\"uppāda\",\"pos\":\"N\",\"meaning\":\"arising\"}"
+ },
+ {
+  "n": 15,
+  "at": "6:76:5",
+  "keyed": "6:76:5",
+  "word": "Niggayhavādiṁ",
+  "kind": "meaning",
+  "detail": "niggaṇhāti: meaning \"to rebuke\" -> \"better\""
+ },
+ {
+  "n": 16,
+  "at": "20:280:6",
+  "also": "20:280:7",
+  "word": "upeto",
+  "kind": "swap",
+  "detail": "swapped with 20:280:7"
+ },
+ {
+  "n": 17,
+  "at": "15:208:4",
+  "keyed": "15:208:4",
+  "word": "bahussutañca",
+  "kind": "meaning",
+  "detail": "bahu: meaning \"much\" -> \"to associate with\""
+ },
+ {
+  "n": 18,
+  "at": "11:151:16",
+  "keyed": "11:151:16",
+  "word": "sabbhi",
+  "kind": "meaning",
+  "detail": "sant: meaning \"the good\" -> \"flesh\""
+ },
+ {
+  "n": 19,
+  "at": "11:154:10",
+  "also": "11:154:11",
+  "word": "gahakūṭaṁ",
+  "kind": "swap",
+  "detail": "swapped with 11:154:11"
+ },
+ {
+  "n": 20,
+  "at": "8:110:8",
+  "keyed": "8:110:8",
+  "word": "jīvitaṁ",
+  "kind": "meaning",
+  "detail": "jīvita: meaning \"life\" -> \"year\""
+ }
+]

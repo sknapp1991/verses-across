@@ -1,0 +1,32 @@
+n	id	lemma	result	ped_headword	part_page_leaf	seen	ped_sense	why
+1	VA-PLI0272	ubbhata	ok	Ubbhata	p.154 n177	scan	pulled out, drawn out; Dh 34 cited	
+2	VA-PLI1681	ghāna	ok	Ghāna	p.87 n286	scan	the nose (organ of smell); Dh 360 cited	
+3	VA-PLI0716	jantu	ok	Jantu¹	p.111 n312	scan	a creature, living being, man; Dh 105, 176 cited	107 same sense
+4	VA-PLI1192	dāraka	ok	Dāraka	p.154 n355	scan	a (young) boy, child	title Pañcasatadāraka: boys
+5	VA-PLI0302	pariplava	ok	Pariplava	p.52 n469	scan	unsteady, wavering; Dh 38 cited	
+6	VA-PLI1114	titti	ok	Titti	p.136 n337	scan	satisfaction; Dh 186 cited	
+7	VA-PLI1579	tuṭṭhi	ok	Tuṭṭhi	p.138 n339	scan	pleasure, joy; Dh 331 cited	
+8	VA-PLI1527	lajjati	ok	Lajjati	p.37 n628	scan	to be ashamed or abashed	both Dh 316 forms fit
+9	VA-PLI0481	kassaka	ok	Kassaka	p.30 n229	scan	husbandman, peasant, farmer	title Kassakavatthu
+10	VA-PLI1135	araha	ok	Araha	p.76 n97	scan	worthy of, deserving; Dh 195 (pūjā°) cited	
+11	VA-PLI1413	mahallaka	ok	Mahallaka	p.151 n572	scan	old, venerable, of great age	title: five old monks
+12	VA-PLI0942	jīrati	ok	Jīrati	p.117 n318	scan	2. to get old	Dh 151 chariots wear out/grow old, Dh 152 grows old; sense fits both
+13	VA-PLI1552	sāyin	ok	Sāyin	p.164 n757	scan	lying; Dh 325 cited	
+14	VA-PLI1346	dhara	ok	Dhara	p.175 n376	scan	bearing, wearing, keeping; knowing by heart; dhammadhara cited	both parts are PED senses and fit the places
+15	VA-PLI1126	aṭṭhaṅgika	ok	Aṭṭha¹ -aṅgika	p.16 n37	scan	having eight constituents; Eightfold Noble Path; Dh 191, 273 cited	
+16	VA-PLI1241	ekanta	ok	Ekanta	p.160-161 n183-184	scan	adv. absolutely, extremely, quite	Dh 228 wholly blamed/praised
+17	VA-PLI1493	kaṇṭha	ok	Kaṇṭha	p.7 n206	scan	2. neck; Dh 307 (kāsāva°) cited	
+18	VA-PLI0178	nicca	ok	Nicca	p.191 n392	scan	constant, permanent; nt. adv. niccaṁ always; Dh 23, 109 cited	
+19	VA-PLI0020	vatthu	ok	Vatthu¹	p.57 n648	scan	5. subject-matter, story, account (DhA)	vatthu titles = stories
+20	VA-PLI0505	agghati	ok	Agghati	p.5 n26	scan	to be worth; Dh 70 cited	
+21	VA-PLI1581	pahāna	ok	Pahāna	p.71 n488	scan	giving up, leaving, abandoning; Dh 331 cited	
+22	VA-PLI1725	santavant	ok	Santavant	p.135 n728	scan	tranquil; Dh 378 cited	
+23	VA-PLI1627	satta	ok	Satta¹	p.132 n725	scan	hanging, clinging or attached to; Dh 342 cited	419 asatta = unattached
+24	VA-PLI0491	sumana	ok	Su -mana (under Su²)	p.174 n767	scan	glad, happy; Dh 68 cited	no separate headword; listed inside the su- entry
+25	VA-PLI0859	parikkhaya	ok	Parikkhaya	p.45 n462	scan	exhaustion, waste, decay, loss; Dh 139 cited	
+26	VA-PLI0530	issariya	ok	Issariya	p.123 n146	scan	rulership, mastership; Dh 73 cited	
+27	VA-PLI0313	kumbha	ok	Kumbha	p.49 n248	scan	a round jar, waterpot; uda° Dh 121; -ūpama Dh 40	
+28	VA-PLI0943	ratha	ok	Ratha¹	p.22-23 n613-614	scan	a two-wheeled carriage, chariot	
+29	VA-PLI1148	bhakkha	ok	Bhakkha	p.119 n540	scan	(-°) eating, feeding on	pītibhakkhā Dh 200
+30	VA-PLI1811	ogadha	ok	Ogadha	p.164 n187	scan	diving or plunging into; Amatogadha cited	
+#DONE ok=30 wrong=0 not_found=0

@@ -1,0 +1,313 @@
+# Review packet 10: entries in Pali alphabetical order. Each: id<TAB>lemma~pos<TAB>count<TAB>short meaning<TAB>PED leaves where the OCR has it capitalised
+#   then each here meaning shown at its places: chapter:verse:word#component=printed word (the verse number is the Dh number the PED cites)
+
+VA-PLI0104	vuṭṭhi~N	2	rain	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0734	vuḍḍha~N	1	elder, aged; grown	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "elder" at 8:109:3#0=vuḍḍhāpacāyino
+VA-PLI0826	vutta~N	1	spoken, said	n697 (p.104)
+    here "spoken to" at 10:133:4#0=vuttā
+VA-PLI1245	vutti~N	2	conduct, way of life	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "conduct" at 17:229:6#2=Acchiddavuttiṁ 25:376:5#1=Paṭisanthāravutyassa
+VA-PLI0065	ve~P	27	indeed, surely	n698 (p.105)
+    here "indeed" at 1:7:10#0=ve 1:8:10#0=ve 1:10:8#0=ve 5:63:13#0=ve 6:83:2#0=ve 7:97:11#0=ve 8:103:9#0=ve 11:151:2#0=ve 12:163:7#0=ve 12:163:11#0=ve 13:177:2#0=ve 14:188:2#0=ve 17:222:2#0=ve 17:234:10#0=ve 18:242:7#0=ve 18:249:2#0=ve 18:250:6#0=ve 19:259:15#0=ve 19:261:8#0=ve 19:267:9#0=ve 20:282:2#0=ve 24:341:10#0=ve 24:352:9#0=ve 25:366:6#0=ve 25:367:11#0=ve 25:372:11#0=ve 26:397:4#0=ve
+VA-PLI0849	vedanā~N	1	feeling; pain	n699 (p.106)
+    here "pain" at 10:138:0#0=Vedanaṁ
+VA-PLI1192	vedin~N	1	knowing, experiencing	n699 (p.106)
+    here "knowing" at 16:217:3#1=saccavedinaṁ
+VA-PLI1464	veyyaggha~N	1	tiger-like; of a tiger	n701 (p.108)
+    here "of a tiger" at 21:295:7#0=Veyagghapañcamaṁ
+VA-PLI0036	vera~N	8	hatred, enmity	n701 (p.108)
+    here "hatred" at 1:3:13#0=veraṁ 1:4:12#0=veraṁ 1:5:3#0=verena 1:5:4#0=verāni 1:5:7#1=Averena 15:201:2#0=veraṁ
+    here "enmity" at 21:291:4#0=Verasaṁsaggasaṁsaṭṭho 21:291:5#0=verā
+VA-PLI0335	verin~N	7	hater, enemy	n701 (p.108)
+    here "enemy" at 3:42:6#0=verī 3:42:9#0=verinaṁ 19:258:9#1=averī
+    here "hostile" at 15:197:3#0=verinesu 15:197:4#1=averino 15:197:5#0=Verinesu 15:197:8#1=averino
+VA-PLI1843	vosāna~N	1	completion, perfection	n703 (p.110)
+    here "perfection" at 26:423:11#2=Sabbavositavosānaṁ
+VA-PLI1842	vosita~N	2	completed, perfected	n703 (p.110)
+    here "perfected" at 26:423:9#1=abhiññāvosito 26:423:11#1=Sabbavositavosānaṁ
+VA-PLI0844	sa~N	7	own	n32 (p.11), n149 (p.126), n201 (p.), n202 (p.)
+VA-PLI1057	sa#2~P	6	with, having (prefix)	n32 (p.11), n149 (p.126), n201 (p.), n202 (p.)
+    here "with" at 13:175:11#0=savāhiniṁ 21:294:9#0=sānucaraṁ 22:315:5#0=santarabāhiraṁ 26:396:13#0=sakiñcano 26:406:5#0=Sādānesu 26:423:75#0=Satevīsacatussatā
+VA-PLI1052	sakuṇa~N	1	bird	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0659	sakunta~N	2	bird	n712 (p.119)
+VA-PLI1757	sakkaccaṁ~P	1	respectfully, carefully	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "respectfully" at 26:392:5#0=Sakkaccaṁ
+VA-PLI1140	sakkā~P	1	possible	n136 (p.113), n144 (p.121), n216 (p.17), n246 (p.47)
+VA-PLI0549	sakkāra~N	1	honour, respect	n713 (p.120)
+    here "honour" at 5:75:11#0=Sakkāraṁ
+VA-PLI0395	sagandhaka~N	1	fragrant	n713 (p.120)
+VA-PLI0796	sagga~N	4	heaven, heavenly world	n271 (p.72), n714 (p.121)
+    here "heaven" at 9:126:5#0=Saggaṁ 13:174:9#0=saggāya 13:178:3#0=saggassa 26:423:4#0=saggāpāyañca
+VA-PLI0096	saṅkappa~N	6	thought, intention	n714 (p.121)
+    here "thought" at 1:11:8#1=micchāsaṅkappagocarā 1:12:8#1=sammāsaṅkappagocarā 5:74:12#0=saṅkappo 11:147:7#1=bahusaṅkappaṁ 20:280:7#1=Saṁsannasaṅkappamano 24:339:7#0=saṅkappā
+VA-PLI1514	saṅkassara~N	1	doubtful, suspect	n714 (p.121)
+    here "doubtful" at 22:312:7#0=Saṅkassaraṁ
+VA-PLI0433	saṅkāra~N	2	rubbish, refuse	n714 (p.121)
+    here "rubbish" at 4:58:2#0=saṅkāradhānasmiṁ 4:59:1#0=saṅkārabhūtesu
+VA-PLI1292	saṅkiliṭṭha~N	2	defiled, impure	n715 (p.122)
+    here "defiled" at 18:244:7#0=saṅkiliṭṭhena 22:312:4#0=saṅkiliṭṭhañca
+VA-PLI1016	saṅkilissati~V	1	to become defiled	n715 (p.122)
+VA-PLI1408	saṅkhaya~N	2	destruction, loss, end	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "loss" at 20:282:6#1=bhūrisaṅkhayo
+    here "end" at 23:331:11#1=jīvitasaṅkhayamhi
+VA-PLI0504	saṅkhāta~N	1	understood, reckoned	n716 (p.123)
+    here "understood" at 5:70:9#0=saṅkhātadhammānaṁ
+VA-PLI1141	saṅkhāti~V	2	to count, to reckon	n716 (p.123)
+    here "to reckon" at 14:196:8#0=saṅkhātuṁ
+    here "having considered" at 19:267:5#0=Saṅkhāya
+VA-PLI1159	saṅkhāra~N	7	formation, conditioned thing	n716 (p.123), n717 (p.124)
+    here "conditioned things" at 15:203:3#0=saṅkhāraparamā 25:368:9#0=saṅkhārūpasamaṁ 25:381:8#0=saṅkhārūpasamaṁ 26:383:6#0=Saṅkhārānaṁ
+    here "conditioned thing" at 18:255:6#0=Saṅkhārā 20:277:2#0=saṅkhārā 20:278:2#0=saṅkhārā
+VA-PLI1038	saṅga~N	5	attachment, clinging	n717 (p.124)
+    here "attachment" at 13:171:10#0=saṅgo 25:370:8#0=saṅgātigo 26:397:7#0=Saṅgātigaṁ
+    here "clinging" at 24:342:6#1=Saṁyojanasaṅgasattakā 26:412:5#0=saṅgamupaccagā
+VA-PLI1170	saṅgata~N	1	associated, together	n718 (p.125)
+    here "associated with" at 15:207:0#1=Bālasaṅgatacārī
+VA-PLI0704	saṅgāma~N	2	battle, war	n718 (p.125)
+    here "battle" at 8:103:3#0=saṅgāme 23:320:2#0=saṅgāme
+VA-PLI0706	saṅgāmaji~N	1	victor in battle	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1001	saṅgha~N	4	Sangha, community (of monks)	n66 (p.45), n71 (p.50), n74 (p.53), n107 (p.86)
+    here "Sangha" at 12:163:0#0=Saṅghabhedaparisakkanavatthu 14:190:4#0=saṅghañca 14:194:6#0=saṅghassa 21:298:10#0=saṅghagatā
+VA-PLI0205	saṅghuṭṭha~N	1	proclaimed, resounding	n719 (p.126)
+    here "proclaimed" at 2:26:0#2=Bālanakkhattasaṅghuṭṭhavatthu
+VA-PLI0832	sace~P	3	if	n401 (p.200), n719 (p.126)
+VA-PLI0083	sacca~N	11	truth; true	n360 (p.159), n720 (p.127)
+    here "truth" at 1:9:7#1=damasaccena 1:10:6#1=damasaccena 14:190:8#1=ariyasaccāni 16:217:3#0=saccavedinaṁ 17:223:10#0=saccenālikavādinaṁ 17:224:1#0=Saccaṁ 19:261:1#0=saccañca 20:273:2#0=saccānaṁ 26:393:10#0=saccañca 26:408:4#0=saccamudīraye 26:423:76#1=catusaccavibhāvinā
+VA-PLI1209	sajjati~V	1	to cling, to be attached	n720 (p.127)
+    here "cling" at 17:221:7#2=nāmarūpasmimasajjamānaṁ
+VA-PLI0510	sajju~P	1	freshly, just now	n721 (p.128)
+    here "freshly" at 5:71:6#0=Sajjukhīraṁva
+VA-PLI1278	sajjhāya~N	1	recitation, study	n721 (p.128)
+    here "recitation" at 18:241:1#1=Asajjhāyamalā
+VA-PLI0192	saññata~N	6	restrained, self-controlled	n730 (p.137)
+    here "self-controlled" at 2:24:5#0=Saññatassa
+    here "restrained" at 8:104:12#0=saññatacārino 9:121:0#1=Asaññataparikkhāravatthu 18:248:5#1=asaññatā 22:307:4#1=asaññatā 22:308:9#3=raṭṭhapiṇḍamasaññato
+VA-PLI1328	saññin~N	1	perceiving, conscious of	n723 (p.130)
+    here "perceiving" at 18:253:3#1=ujjhānasaññino
+VA-PLI0515	saṭṭhi~N	1	sixty	n723 (p.130), n726 (p.133)
+VA-PLI1325	saṭha~N	2	deceitful, crafty	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "crafty" at 18:252:18#0=saṭho
+    here "deceitful" at 19:262:10#0=saṭho
+VA-PLI0312	sata~N	21	hundred	n724 (p.131), n754 (p.161)
+VA-PLI1458	sata#2~N	2	mindful	n724 (p.131), n754 (p.161)
+VA-PLI1456	sati~N	5	mindfulness	n381 (p.180), n724 (p.131)
+VA-PLI0189	satimant~N	5	mindful	n724 (p.131)
+VA-PLI1531	satta~N	8	living being, creature	n725 (p.132), n770 (p.177)
+    here "living being" at 22:316:7#0=sattā 22:317:5#0=sattā 22:318:6#0=sattā 22:319:6#0=sattā 26:419:4#0=sattānaṁ
+    here "attached" at 24:342:6#2=Saṁyojanasaṅgasattakā 26:419:7#1=Asattaṁ
+    here "seven" at 26:423:145#0=satta
+VA-PLI0698	sattama~N	1	seventh	n725 (p.132)
+VA-PLI1865	sattarasa~N	2	seventeen	n725 (p.132)
+VA-PLI1252	sattarasama~N	1	seventeenth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0774	sattha~N	1	caravan; company	n266 (p.67), n276 (p.77), n356 (p.155), n464 (p.47)
+    here "caravan" at 9:123:4#1=appasattho
+VA-PLI0244	sadā~P	11	always	n726 (p.133), n755 (p.162)
+VA-PLI0453	sadisa~N	2	like, equal	n726 (p.133)
+    here "equal" at 5:61:4#0=sadisamattano 13:177:0#1=Asadisadānavatthu
+VA-PLI0350	sadevaka~N	2	together with the gods	n726 (p.133)
+VA-PLI0072	saddha~N	3	faithful, having faith	n727 (p.134)
+    here "faithful" at 1:8:7#0=Saddhaṁ 7:97:1#1=Assaddho 21:303:1#0=Saddho
+VA-PLI0301	saddhamma~N	5	true Dhamma, good teaching	n727 (p.134)
+    here "true Dhamma" at 3:38:2#0=saddhammaṁ 5:60:9#0=saddhammaṁ 14:182:7#0=saddhammassavanaṁ 14:194:4#0=saddhammadesanā 25:364:8#0=saddhammā
+VA-PLI0894	saddhā~N	3	faith, trust	n727 (p.134)
+    here "faith" at 10:144:7#0=Saddhāya 18:249:3#1=yathāsaddhaṁ 23:333:5#0=saddhā
+VA-PLI1574	saddhiṁ~P	2	together with	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0452	saddhivihārika~N	1	co-resident pupil	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0046	sanantana~N	1	eternal, ancient	n727 (p.134)
+    here "eternal" at 1:5:12#0=sanantano
+VA-PLI0411	sant~N	11	good, virtuous; being, existing	n727 (p.134), n32 (p.11), n149 (p.126), n201 (p.)
+    here "good" at 4:54:8#0=Satañca 21:304:2#0=santo 21:304:6#1=Asantettha
+    here "being, existing" at 5:73:1#1=Asantaṁ
+    here "good, virtuous" at 6:77:5#0=Satañhi 6:77:9#1=asataṁ 6:83:8#0=santo
+    here "the good" at 11:151:9#0=Satañca 11:151:14#0=Santo 11:151:16#0=sabbhi
+    here "existing" at 25:367:6#1=Asatā
+VA-PLI0449	santa~N	9	tired, weary; calm, peaceful	n727 (p.134), n728 (p.135), n750 (p.157)
+    here "tired, weary" at 5:60:4#0=santassa
+    here "calm, peaceful" at 7:96:1#0=Santaṁ 7:96:5#0=santā
+    here "peaceful" at 10:142:5#0=Santo 25:368:8#0=santaṁ 25:373:2#0=santacittassa 25:378:1#0=Santakāyo 25:378:2#0=santavāco 25:381:7#0=santaṁ
+VA-PLI1730	santavant~N	1	calm, tranquil	n728 (p.135)
+    here "peaceful" at 25:378:3#0=santavā
+VA-PLI1662	santāsin~N	1	trembling, fearful	n728 (p.135)
+    here "trembling" at 24:351:2#1=asantāsī
+VA-PLI1157	santi~N	2	peace	n728 (p.135)
+VA-PLI0258	santika~N	4	near; presence	n728 (p.135)
+    here "presence" at 2:32:9#0=santike 17:224:13#0=santike 18:237:5#0=santikaṁ 25:372:12#1=nibbānasantike
+VA-PLI1162	santuṭṭhi~N	2	contentment	n729 (p.136)
+VA-PLI1690	santusita~N	1	content	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1771	santhata~N	1	covered, strewn	n729 (p.136)
+    here "spread over" at 26:395:4#1=dhamanisanthataṁ
+VA-PLI0214	santhava~N	1	intimacy, acquaintance	n729 (p.136)
+    here "intimacy" at 2:27:3#2=kāmaratisanthavaṁ
+VA-PLI1776	sandāna~N	1	rope, fetter	n729 (p.136)
+    here "rope" at 26:398:4#0=sandānaṁ
+VA-PLI0924	sandeha~N	1	body, heap	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "body" at 11:148:6#1=pūtisandeho
+VA-PLI0952	sandhāvati~V	1	to run on, to wander	n730 (p.137)
+    here "to wander" at 11:153:2#0=sandhāvissaṁ
+VA-PLI0681	sandhi~N	1	joint; connection; breach (in a wall)	n200 (p.), n202 (p.), n239 (p.40), n295 (p.96)
+    here "breach (in a wall)" at 7:97:4#0=sandhicchedo
+VA-PLI1571	sanna~N	1	sunk, stuck	n722 (p.129), n730 (p.137)
+    here "sunk" at 23:327:7#0=sannova
+VA-PLI1747	sannaddha~N	1	armed, armoured	n730 (p.137)
+    here "armoured" at 26:387:6#0=Sannaddho
+VA-PLI0653	sannicaya~N	1	hoard, store, accumulation	n730 (p.137)
+    here "hoard" at 7:92:2#0=sannicayo
+VA-PLI1668	sannipāta~N	1	combination, coming together	n731 (p.138)
+    here "combination" at 24:352:4#0=sannipātaṁ
+VA-PLI1169	sannivāsa~N	1	living together	n731 (p.138)
+VA-PLI0414	sappurisa~N	3	good person	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0396	saphala~N	1	fruitful	n732 (p.139)
+VA-PLI0412	sabba~N	37	all, every	n732 (p.139)
+    here "all" at 4:54:11#0=Sabbā 7:90:4#0=Sabbaganthappahīnassa 8:108:12#0=Sabbampi 10:129:0#0=Sabbe 10:129:3#0=sabbe 10:130:1#0=Sabbe 10:130:4#0=sabbesaṁ 10:142:9#0=Sabbesu 11:154:6#0=Sabbā 13:178:6#0=Sabbalokādhipaccena 14:183:1#0=Sabbapāpassa 14:189:8#0=sabbadukkhā 14:192:8#0=sabbadukkhā 17:221:5#0=sabbamatikkameyya 19:270:9#0=sabbapāṇānaṁ 20:277:1#0=Sabbe 20:278:1#0=Sabbe 20:279:1#0=Sabbe 23:328:9#0=sabbāni 23:331:12#0=Sabbassa 24:347:12#0=sabbadukkhaṁ 24:353:1#0=Sabbābhibhū 24:353:2#0=sabbavidūhamasmi 24:353:3#0=Sabbesu 24:353:6#0=Sabbañjaho 24:354:1#0=Sabbadānaṁ 24:354:4#0=Sabbarasaṁ 24:354:7#0=Sabbaratiṁ 24:354:11#0=sabbadukkhaṁ 25:361:15#0=sabbadukkhā 26:384:8#0=sabbe 26:387:13#0=sabbamahorattiṁ 26:397:1#0=Sabbasaṁyojanaṁ 26:417:7#0=Sabbayogavisaṁyuttaṁ 26:418:6#0=Sabbalokābhibhuṁ 26:423:11#0=Sabbavositavosānaṁ 26:423:18#0=sabbapaṭhame
+VA-PLI0598	sabbattha~P	5	everywhere	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1172	sabbadā~P	1	always	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0644	sabbadhi~P	2	everywhere, in every way	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "in every way" at 7:90:3#0=sabbadhi
+    here "everywhere" at 24:340:1#0=sabbadhi
+VA-PLI1361	sabbaso~P	3	altogether, in every way	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "altogether" at 19:265:5#0=sabbaso
+    here "in every way" at 25:367:1#0=Sabbaso 26:419:6#0=sabbaso
+VA-PLI0565	sabbha~N	1	decent, proper	n733 (p.140)
+    here "proper" at 6:77:2#1=asabbhā
+VA-PLI0672	sama~N	12	equal, like; even, calm	n646 (p.55), n733 (p.140), n736 (p.143), n756 (p.163)
+    here "like" at 7:95:1#1=Pathavisamo
+    here "calmly" at 10:142:3#0=samaṁ
+    here "equal to" at 15:202:2#1=rāgasamo 15:202:5#1=dosasamo 15:202:8#1=khandhasamā
+    here "equal" at 18:251:2#1=rāgasamo 18:251:5#1=dosasamo 18:251:8#1=mohasamaṁ 18:251:11#1=taṇhāsamā 22:306:12#0=samā
+    here "even" at 19:257:2#0=samena
+    here "calm" at 26:388:3#0=Samacariyā
+VA-PLI1130	samagga~N	1	united, in harmony	n733 (p.140)
+    here "united" at 14:194:8#0=samaggānaṁ
+VA-PLI0884	samaṇa~N	8	ascetic, recluse	n111 (p.90), n159 (p.136), n434 (p.17), n543 (p.122)
+    here "ascetic" at 10:142:16#0=samaṇo 14:184:13#0=samaṇo 18:254:4#0=samaṇo 18:255:3#0=samaṇo 19:264:3#0=samaṇo 19:264:8#0=samaṇo 19:265:9#0=samaṇo”ti 26:388:4#0=samaṇoti
+VA-PLI1136	samatikkanta~N	1	having gone beyond	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0105	samativijjhati~V	4	to pierce through, to penetrate	n734 (p.141)
+    here "to penetrate" at 1:13:5#0=samativijjhati 1:13:10#0=samativijjhati 1:14:5#0=samativijjhati 1:14:11#0=samativijjhati
+VA-PLI1869	samatta~N	1	finished, completed	n734 (p.141)
+    here "complete" at 26:423:195#0=samattā
+VA-PLI0667	samatha~N	1	calm, tranquillity	n734 (p.141)
+    here "calm" at 7:94:2#0=samathaṅgatāni
+VA-PLI1476	samappita~N	2	endowed with, possessed of	n735 (p.142)
+    here "possessed of" at 21:303:4#2=yasobhogasamappito
+    here "consigned" at 22:315:17#0=samappitā
+VA-PLI0719	samā~N	1	year	n646 (p.55), n733 (p.140), n736 (p.143), n756 (p.163)
+VA-PLI1185	samāgacchati~V	1	to meet, to come together	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to meet" at 16:210:2#0=samāgañchi
+VA-PLI1603	samāgata~N	1	assembled, gathered	n736 (p.143)
+    here "assembled" at 24:337:6#0=samāgatā
+VA-PLI1173	samāgama~N	1	meeting, coming together	n736 (p.143)
+    here "meeting" at 15:207:13#0=samāgamo
+VA-PLI1530	samādāna~N	4	taking up, adopting	n736 (p.143)
+    here "taking up" at 22:316:6#2=Micchādiṭṭhisamādānā 22:317:4#2=Micchādiṭṭhisamādānā 22:318:5#2=Micchādiṭṭhisamādānā 22:319:5#2=Sammādiṭṭhisamādānā
+VA-PLI1365	samādiyati~V	1	to take up, undertake	n737 (p.144)
+    here "undertake" at 19:266:11#0=samādāya
+VA-PLI0895	samādhi~N	5	concentration, composure	n737 (p.144)
+    here "concentration" at 10:144:12#0=Samādhinā 18:249:19#0=samādhimadhigacchati 18:250:11#0=samādhimadhigacchati 19:271:8#0=samādhilābhena 25:365:9#0=samādhiṁ
+VA-PLI1473	samāna~N	1	equal, same	n111 (p.90), n159 (p.136), n434 (p.17), n543 (p.122)
+    here "equal" at 21:302:6#2=Dukkhosamānasaṁvāso
+VA-PLI1359	samāpanna~N	1	entered upon; overcome by	n738 (p.145)
+    here "overcome by" at 19:264:7#2=Icchālobhasamāpanno
+VA-PLI0740	samāhita~N	4	composed, concentrated	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "composed" at 8:110:6#1=asamāhito 8:111:6#1=asamāhito 17:229:8#2=paññāsīlasamāhitaṁ 25:362:6#0=samāhito
+VA-PLI0591	samiñjati~V	1	to be moved, to waver	n738 (p.145)
+    here "to waver" at 6:81:10#0=samiñjanti
+VA-PLI1362	samitatta~N	1	being calmed, having stilled	n738 (p.145)
+    here "having stilled" at 19:265:6#0=Samitattā
+VA-PLI1536	samiti~N	1	assembly, gathering	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "assembly" at 23:321:2#0=samitiṁ
+VA-PLI0607	samiddhi~N	1	success, prosperity	n738 (p.145)
+    here "success" at 6:84:15#0=samiddhimattano
+VA-PLI0588	samīrati~V	1	to be moved, to be shaken	n739 (p.146)
+    here "to be shaken" at 6:81:6#0=samīrati
+VA-PLI1313	samucchinna~N	2	cut off, destroyed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "cut off" at 18:250:2#0=samucchinnaṁ 19:263:2#0=samucchinnaṁ
+VA-PLI1273	samuṭṭhita~N	2	arisen, produced	n739 (p.146)
+    here "arisen" at 18:240:3#0=samuṭṭhitaṁ 26:423:80#0=samuṭṭhitāti
+VA-PLI0801	samudda~N	2	ocean, sea	n740 (p.147), n757 (p.164)
+    here "ocean" at 9:127:4#0=samuddamajjhe 9:128:4#0=samuddamajjhe
+VA-PLI1123	samuppāda~N	1	arising, origination	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "arising" at 14:191:1#1=dukkhasamuppādaṁ
+VA-PLI1664	samussaya~N	1	body; heap, accumulation	n740 (p.147)
+    here "body" at 24:351:8#0=samussayo
+VA-PLI0914	samussita~N	1	raised up, built up	n741 (p.148)
+    here "raised up" at 11:147:5#0=samussitaṁ
+VA-PLI1315	samūhata~N	2	uprooted, removed	n741 (p.148)
+    here "uprooted" at 18:250:4#0=samūhataṁ 19:263:4#0=samūhataṁ
+VA-PLI1360	sameti~V	1	to calm, quiet, still	n741 (p.148), n757 (p.164)
+    here "quiet" at 19:265:2#0=sameti
+VA-PLI1459	sampajāna~N	1	clearly knowing, fully aware	n742 (p.149)
+    here "clearly knowing" at 21:293:12#0=sampajānānaṁ
+VA-PLI0427	sampanna~N	5	endowed with, accomplished	n743 (p.150)
+    here "endowed with" at 4:57:2#0=sampannasīlānaṁ
+    here "accomplished in" at 10:144:15#0=Sampannavijjācaraṇā
+    here "accomplished" at 16:217:1#2=Sīladassanasampannaṁ 19:271:0#3=Sambahulasīlādisampannabhikkhuvatthu 21:303:3#0=sampanno
+VA-PLI1264	sampayāta~N	1	set out, gone forth	n743 (p.150)
+    here "set out" at 18:237:3#0=Sampayātosi
+VA-PLI1554	samparivatta~N	1	rolling about	n743 (p.150)
+VA-PLI1443	sampassati~V	1	to see, perceive	n744 (p.151)
+    here "see" at 21:290:8#0=sampassaṁ
+VA-PLI0817	sambahula~N	9	many, several	n745 (p.152)
+    here "many" at 10:131:0#0=Sambahulakumārakavatthu 11:149:0#0=Sambahulaadhimānikabhikkhuvatthu 14:194:0#0=Sambahulabhikkhuvatthu 19:262:0#0=Sambahulabhikkhuvatthu 19:271:0#0=Sambahulasīlādisampannabhikkhuvatthu 22:315:0#0=Sambahulabhikkhuvatthu 23:328:0#0=Sambahulabhikkhuvatthu 25:368:0#0=Sambahulabhikkhuvatthu 26:384:0#0=Sambahulabhikkhuvatthu
+VA-PLI1085	sambuddha~N	1	fully awakened one	n25 (p.), n745 (p.152)
+VA-PLI0632	sambodhi~N	1	full awakening, enlightenment	n745 (p.152), n746 (p.153)
+    here "full awakening" at 6:89:1#0=sambodhiyaṅgesu
+VA-PLI0991	sambhava~N	2	origin, source	n746 (p.153)
+    here "origin" at 12:161:6#1=attasambhavaṁ 26:396:6#1=mattisambhavaṁ
+VA-PLI0038	sammati~V	5	to cease, to be calmed	n747 (p.154)
+    here "to cease" at 1:3:16#0=sammati 1:5:5#0=sammantīdha 1:5:9#0=sammanti 1:6:12#0=sammanti 26:390:13#0=sammatimeva
+VA-PLI1435	sammatta~N	1	intoxicated, infatuated	n747 (p.154)
+    here "infatuated" at 20:287:2#2=puttapasusammattaṁ
+VA-PLI1719	sammasati~V	1	to contemplate, grasp	n747 (p.154)
+    here "to comprehend" at 25:374:2#0=sammasati
+VA-PLI0099	sammā~P	10	rightly, properly, right	n332 (p.131), n533 (p.112), n747 (p.154)
+    here "right" at 1:12:8#0=sammāsaṅkappagocarā 22:319:5#0=Sammādiṭṭhisamādānā
+    here "rightly" at 1:20:11#0=Sammappajāno 3:43:10#0=Sammāpaṇihitaṁ 4:57:4#0=Sammadaññāvimuttānaṁ 6:86:3#0=sammadakkhāte 6:89:2#0=sammā 7:96:10#0=Sammadaññāvimuttassa 14:190:9#0=sammappaññāya 25:373:7#0=sammā
+VA-PLI0444	sammāsambuddha~N	3	perfectly awakened one (the Buddha)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1687	saṁyata~N	5	restrained, controlled	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "restrained" at 25:362:1#1=Hatthasaṁyato 25:362:2#1=pādasaṁyato 25:362:3#1=Vācāsaṁyato 25:362:4#0=saṁyatuttamo 25:363:2#1=mukhasaṁyato
+VA-PLI0198	saṁyama~N	2	restraint, self-control	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "restraint" at 2:25:2#0=saṁyamena 19:261:5#0=saṁyamo
+VA-PLI0296	saṁyamati~V	2	to restrain, to control	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to restrain" at 3:37:7#0=saṁyamissanti 25:380:14#0=saṁyamamattānaṁ
+VA-PLI1740	saṁyoga~N	1	bond, fetter	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "bond" at 26:384:9#0=saṁyogā
+VA-PLI0247	saṁyojana~N	4	fetter, bond	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "fetter" at 2:31:6#0=Saṁyojanaṁ 17:221:4#0=Saṁyojanaṁ 24:342:6#0=Saṁyojanasaṅgasattakā 26:397:1#1=Sabbasaṁyojanaṁ
+VA-PLI0726	saṁvacchara~N	1	year	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1103	saṁvara~N	10	restraint	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1026	saṁvasati~V	1	to live with, to dwell	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to live with" at 13:167:6#0=saṁvase
+VA-PLI1171	saṁvāsa~N	3	living together, company	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "living together" at 15:207:6#0=saṁvāso 15:207:11#1=sukhasaṁvāso 21:302:6#3=Dukkhosamānasaṁvāso
+VA-PLI0059	saṁvuta~N	11	restrained, guarded	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "restrained" at 1:7:4#1=asaṁvutaṁ 17:225:6#0=saṁvutā 17:231:4#0=saṁvuto 17:232:3#0=saṁvuto 17:233:3#0=saṁvuto 17:234:1#0=saṁvutā 17:234:5#0=saṁvutā 17:234:7#0=saṁvutā 20:289:3#1=sīlasaṁvuto 25:361:13#0=saṁvuto 26:391:7#0=Saṁvutaṁ
+VA-PLI0893	saṁvegin~N	1	moved, stirred by urgency	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "stirred by urgency" at 10:144:5#0=saṁvegino
+VA-PLI1448	saṁsagga~N	1	contact, association	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "contact" at 21:291:4#1=Verasaṁsaggasaṁsaṭṭho
+VA-PLI1449	saṁsaṭṭha~N	2	associated, entangled	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "entangled" at 21:291:4#2=Verasaṁsaggasaṁsaṭṭho
+    here "associating, mixing" at 26:404:1#1=Asaṁsaṭṭhaṁ
+VA-PLI1400	saṁsanna~N	1	sunk, depressed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "sunk" at 20:280:7#0=Saṁsannasaṅkappamano
+VA-PLI0451	saṁsāra~N	4	round of rebirth, wandering on	n52 (p.31)
+    here "round of rebirth" at 5:60:8#0=saṁsāro 7:95:9#0=Saṁsārā 11:153:1#3=Anekajātisaṁsāraṁ
+    here "samsara" at 26:414:4#0=saṁsāraṁ
+VA-PLI0145	saṁhita~N	5	connected with; sacred text	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "sacred text" at 1:19:3#0=saṁhita 1:20:2#0=saṁhita
+    here "connected with" at 8:100:3#3=anatthapadasaṁhitā 8:101:4#3=anatthapadasaṁhitā 8:102:6#3=anatthapadasaṁhitā
+VA-PLI1107	sayana~N	2	bed, lodging	n749 (p.156), n757 (p.164)
+    here "lodging" at 14:185:9#0=sayanāsanaṁ 19:271:9#1=vivittasayanena
+VA-PLI1649	sayaṁ~P	2	oneself, by oneself	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "by oneself" at 24:347:4#0=Sayaṅkataṁ 24:353:9#0=Sayaṁ
+VA-PLI1482	sara~N	2	arrow; lake; sound	n203 (p.), n749 (p.156), n757 (p.164)
+    here "arrow" at 21:304:12#0=sarā 23:320:5#0=saraṁ
+VA-PLI1117	saraṇa~N	8	refuge, shelter	n758 (p.165)
+    here "refuge" at 14:188:3#0=saraṇaṁ 14:189:2#0=saraṇaṁ 14:189:5#0=saraṇamuttamaṁ 14:189:7#0=saraṇamāgamma 14:190:5#0=saraṇaṁ 14:192:2#0=saraṇaṁ 14:192:5#0=saraṇamuttamaṁ 14:192:7#0=saraṇamāgamma
+VA-PLI1619	sarita~N	1	flowing; streams	n750 (p.157)
+    here "flowing" at 24:341:0#0=Saritāni
+VA-PLI0293	sarīra~N	3	body	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1389	salla~N	2	dart, arrow	n751 (p.158)
+    here "dart" at 20:275:10#0=sallakantanaṁ
+    here "arrow, dart" at 24:351:6#1=bhavasallāni

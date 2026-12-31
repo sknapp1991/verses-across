@@ -1,0 +1,322 @@
+# Review packet 6: entries in Pali alphabetical order. Each: id<TAB>lemma~pos<TAB>count<TAB>short meaning<TAB>PED leaves where the OCR has it capitalised
+#   then each here meaning shown at its places: chapter:verse:word#component=printed word (the verse number is the Dh number the PED cites)
+
+VA-PLI0589	nindā~N	2	blame	n396 (p.195)
+VA-PLI1238	nindita~N	2	blamed, criticised	n396 (p.195)
+    here "blamed" at 17:227:13#1=anindito 17:228:9#0=nindito
+VA-PLI0691	ninna~N	1	low ground, valley	n396 (p.195)
+    here "low ground" at 7:98:5#0=Ninne
+VA-PLI1572	nipaka~N	2	prudent, wise	n396 (p.195), n397 (p.196)
+    here "prudent" at 23:328:3#0=nipakaṁ 23:329:3#0=nipakaṁ
+VA-PLI0767	nipāta~N	3	falling	n189 (p.166), n319 (p.118), n395 (p.194), n397 (p.196)
+VA-PLI0279	nipātin~N	2	falling, alighting (on)	n397 (p.196)
+    here "alighting (on)" at 3:35:3#2=yatthakāmanipātino 3:36:3#2=yatthakāmanipātinaṁ
+VA-PLI1333	nippapañca~N	1	free from proliferation	n397 (p.196)
+VA-PLI1167	nippāpa~N	1	free from evil	n397 (p.196)
+VA-PLI1613	nibbattati~V	1	to arise, be reborn	n398 (p.197)
+    here "to arise" at 24:338:12#0=Nibbattatī
+VA-PLI1415	nibbana~N	1	free from the forest (of desire)	n22 (p.), n29 (p.8), n73 (p.52), n75 (p.54)
+VA-PLI1634	nibbanatha~N	1	free from desire's thicket	n399 (p.198)
+VA-PLI0183	nibbāna~N	12	nibbana, extinguishing (of greed, hatred, delusion)	n22 (p.), n29 (p.8), n73 (p.52), n75 (p.54)
+    here "nibbana" at 2:23:7#0=nibbānaṁ 2:32:8#0=nibbānasseva 5:75:5#0=nibbānagāminī 14:184:4#0=Nibbānaṁ 15:203:8#0=nibbānaṁ 15:204:7#0=Nibbānaṁ 17:226:4#0=Nibbānaṁ 20:285:8#0=Nibbānaṁ 20:289:4#0=Nibbānagamanaṁ 25:369:11#0=nibbānamehisi 25:372:12#0=nibbānasantike
+    here "nibbana, extinguishing (of greed, hatred, delusion)" at 10:134:8#0=nibbānaṁ
+VA-PLI1394	nibbindati~V	3	to grow weary of, turn away	n402 (p.201)
+    here "turn away" at 20:277:8#0=nibbindati 20:278:8#0=nibbindati 20:279:8#0=nibbindati
+VA-PLI0953	nibbisati~V	1	to find, to obtain	n402 (p.201)
+    here "to find" at 11:153:3#1=anibbisaṁ
+VA-PLI1139	nibbuta~N	3	extinguished, cooled, calm	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "at peace" at 14:196:3#0=nibbute
+    here "extinguished" at 26:406:4#0=nibbutaṁ 26:414:12#0=nibbuto
+VA-PLI0656	nimitta~N	2	sign, mark	n404 (p.203)
+    here "sign" at 7:92:7#1=animitto 7:93:7#1=animitto
+VA-PLI1283	nimmala~N	1	stainless, pure	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "stainless" at 18:243:9#0=nimmalā
+VA-PLI0881	niyata~N	1	restrained; fixed, certain	n313 (p.112), n405 (p.204)
+    here "restrained" at 10:142:7#0=niyato
+VA-PLI0331	nirattha~N	1	useless, worthless	n406 (p.205)
+    here "useless" at 3:41:8#0=niratthaṁva
+VA-PLI0794	niraya~N	11	hell, place of torment	n28 (p.7), n35 (p.14), n79 (p.58), n96 (p.75)
+    here "hell" at 9:126:3#0=nirayaṁ 10:140:9#0=nirayaṁ 22:306:1#0=nirayaṁ 22:307:8#0=nirayaṁ 22:309:12#0=nirayaṁ 22:311:7#0=nirayāyupakaḍḍhati 22:315:16#0=nirayamhi 22:319:9#0=Nirayavaggo 26:423:62#0=nirayavagge 26:423:109#0=nirayo 26:423:175#0=niraye
+VA-PLI1812	nirāsāsa~N	1	without longing	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1665	nirutti~N	1	language, expression	n407 (p.206)
+    here "language" at 24:352:2#0=Niruttipadakovido
+VA-PLI1829	nirūpadhi~N	1	free from attachments	n407 (p.206)
+VA-PLI1754	nivattati~V	1	to turn back, cease	n408 (p.207)
+    here "to turn back" at 26:390:10#0=nivattati
+VA-PLI1557	nivāpa~N	1	fodder, feed	n409 (p.208)
+    here "fodder" at 23:325:9#0=nivāpapuṭṭho
+VA-PLI0566	nivāreti~V	2	to hold back, to prevent	n409 (p.208)
+    here "to hold back" at 6:77:4#0=nivāraye
+    here "to restrain" at 9:116:4#0=nivāraye
+VA-PLI1840	nivāsa~N	1	dwelling, abode	n409 (p.208)
+    here "dwelling, life" at 26:423:1#1=Pubbenivāsaṁ
+VA-PLI0891	niviṭṭha~N	1	touched; settled, fixed	n409 (p.208)
+    here "touched" at 10:144:3#1=kasāniviṭṭho
+VA-PLI0322	nivesana~N	1	settling, attachment; dwelling	n410 (p.209)
+    here "attachment" at 3:40:12#1=anivesano
+VA-PLI0980	niveseti~V	2	to establish, to settle	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to establish" at 12:158:4#0=nivesaye
+    here "settle" at 20:282:14#0=niveseyya
+VA-PLI0191	nisāmeti~V	1	to consider, to observe	n410 (p.209)
+    here "to consider" at 2:24:4#0=nisammakārino
+VA-PLI0887	nisedha~N	2	restraint, holding back	n411 (p.)
+    here "restraint" at 10:143:1#1=Hirīnisedho
+    here "restraining" at 26:390:4#0=nisedho
+VA-PLI1011	nissayati~V	1	to rely on, to depend on	n411 (p.)
+    here "to rely on" at 12:164:9#0=nissāya
+VA-PLI0665	nissita~N	2	dependent on, attached to	n412 (p.)
+    here "dependent on" at 7:93:5#1=anissito
+    here "attached to" at 24:339:8#1=rāganissitā
+VA-PLI1490	nihīna~N	1	low, base	n412 (p.)
+    here "low" at 22:306:14#0=Nihīnakammā
+VA-PLI1462	nīgha~N	2	trouble, distress	n392 (p.191), n412 (p.)
+    here "trouble" at 21:294:11#1=anīgho 21:295:9#1=anīgho
+VA-PLI1056	nīyati~V	1	to be led	n405 (p.204), n412 (p.)
+VA-PLI0922	nīḷa~N	1	nest	n413 (p.)
+VA-PLI0903	nu~P	1	then, now (question particle)	n413 (p.), n780 (p.187)
+    here "now, then (in questions)" at 11:146:1#0=nu
+VA-PLI0220	nudati~V	1	to drive away, to dispel	n413 (p.)
+    here "to drive away" at 2:28:4#0=nudati
+VA-PLI1083	nekkhamma~N	2	renunciation	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0580	neti~V	5	to lead, to guide	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to lead" at 6:80:2#0=nayanti 10:145:2#0=nayanti 14:179:13#0=nessatha 14:180:6#0=netave 14:180:12#0=nessatha
+VA-PLI0581	nettika~N	2	irrigator, one who leads water	n414 (p.)
+    here "irrigator" at 6:80:3#0=nettikā 10:145:3#0=nettikā
+VA-PLI0778	nesāda~N	1	hunter	n315 (p.114)
+VA-PLI1077	no~P	3	not	n14 (p.), n219 (p.20), n230 (p.31), n231 (p.32)
+VA-PLI1838	nhātaka~N	1	one who has bathed	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1520	pakata~N	1	overcome by; done, made	n418 (p.), n419 (p.), n489 (p.72)
+    here "overcome by" at 22:314:0#1=Issāpakataitthivatthu
+VA-PLI1479	pakāseti~V	1	to shine, show, make known	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "shine" at 21:304:3#0=pakāsenti
+VA-PLI1859	pakiṇṇa~N	2	scattered, miscellaneous	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "miscellaneous" at 26:423:108#0=Pakiṇṇaṁ 26:423:172#0=Pakiṇṇe
+VA-PLI1487	pakiṇṇaka~N	2	miscellaneous, scattered	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "miscellaneous" at 21:305:10#0=Pakiṇṇakavaggo 26:423:60#0=pakiṇṇakavagge
+VA-PLI1249	pakopa~N	3	agitation, disturbance; anger	n419 (p.)
+    here "agitation" at 17:231:1#1=Kāyappakopaṁ 17:232:0#1=Vacīpakopaṁ 17:233:0#1=Manopakopaṁ
+VA-PLI1290	pakkhandin~N	1	forward, presumptuous	n420 (p.)
+    here "presumptuous" at 18:244:5#0=Pakkhandinā
+VA-PLI1291	pagabbha~N	2	bold, impudent	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "impudent" at 18:244:6#0=pagabbhena 18:245:5#3=Alīnenāppagabbhena
+VA-PLI1373	paggaṇhāti~V	1	to hold up; to exert	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "hold up" at 19:268:10#0=paggayha
+VA-PLI0868	paṅka~N	2	mud, mire	n422 (p.)
+    here "mud" at 10:141:6#0=paṅkā 23:327:6#0=paṅke
+VA-PLI0355	pacinati~V	4	to gather, to pick	n422 (p.)
+    here "to pick" at 4:44:12#0=pacessati 4:45:11#0=pacessati
+    here "to gather" at 4:47:3#0=pacinantaṁ 4:48:3#0=pacinantaṁ
+VA-PLI0497	paccati~V	6	to ripen; to be cooked	n423 (p.)
+    here "to ripen" at 5:69:7#0=paccati 5:69:10#0=paccati 9:119:7#0=paccati 9:119:10#0=paccati 9:120:6#0=paccati 9:120:9#0=paccati
+VA-PLI1019	paccatta~N	1	individual, personal	n423 (p.)
+    here "individually" at 12:165:14#0=paccattaṁ
+VA-PLI1523	paccanta~N	1	border region, frontier	n423 (p.)
+    here "frontier" at 22:315:3#0=paccantaṁ
+VA-PLI0787	pacceti~V	1	to come back to, to return	n425 (p.)
+    here "to come back to" at 9:125:10#0=pacceti
+VA-PLI1653	pacchato~P	1	behind, after	n425 (p.)
+    here "behind, the future" at 24:348:4#0=pacchato
+VA-PLI1041	pacchā~P	3	afterwards, later	n425 (p.)
+    here "afterwards" at 13:172:5#0=pacchā
+    here "later" at 22:314:4#0=pacchā
+    here "behind, the future" at 26:421:4#0=pacchā
+VA-PLI0159	pajahati~V	8	to give up, to abandon	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to give up" at 1:20:9#0=pahāya 23:329:11#0=pahāya 24:346:12#0=pahāya 24:347:13#0=pahāya 26:415:3#0=pahantvāna 26:416:3#0=pahantvāna
+    here "to abandon" at 3:34:7#0=pahātave
+    here "abandon" at 18:243:8#0=pahantvāna
+VA-PLI0226	pajā~N	10	people, beings; offspring	n426 (p.)
+    here "people" at 2:28:9#0=pajaṁ 6:85:9#0=pajā 8:104:8#0=pajā 18:254:8#0=pajā 24:342:2#0=pajā 24:343:2#0=pajā 24:356:5#0=pajā 24:357:4#0=pajā 24:358:4#0=pajā 24:359:4#0=pajā
+VA-PLI0161	pajānāti~V	2	to know clearly, to understand	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to understand" at 1:20:11#1=Sammappajāno 26:402:3#0=pajānāti
+VA-PLI0906	pajjalita~N	1	burning, blazing	n427 (p.)
+    here "burning" at 11:146:5#0=pajjalite
+VA-PLI0311	pañca~N	16	five	n427 (p.), n428 (p.)
+VA-PLI0553	pañcama~N	2	fifth	n429 (p.)
+VA-PLI1736	pañcavīsatima~N	1	twenty-fifth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1175	pañña~N	2	wise	n429 (p.), n451 (p.34)
+VA-PLI0608	paññavant~N	2	wise	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0221	paññā~N	18	wisdom, understanding	n429 (p.), n451 (p.34)
+    here "wisdom" at 2:28:6#0=Paññāpāsādamāruyha 3:38:5#0=paññā 3:40:9#0=paññāvudhena 4:59:5#0=paññāya 11:152:8#0=paññā 14:190:9#1=sammappaññāya 17:229:8#0=paññāsīlasamāhitaṁ 20:277:5#0=paññāya 20:278:5#0=paññāya 20:279:5#0=paññāya 20:280:9#0=Paññāya 23:333:8#0=paññāya 24:340:11#0=paññāya 24:352:11#1=Mahāpañño 25:372:2#1=apaññassa 25:372:3#0=paññā 25:372:8#0=paññā 26:403:1#1=Gambhīrapaññaṁ
+VA-PLI0405	pañha~N	5	question	n430 (p.13)
+VA-PLI1009	paṭikkosati~V	1	to scorn, to reject	n432 (p.15)
+    here "to scorn" at 12:164:6#0=Paṭikkosati
+VA-PLI1204	paṭigaṇhāti~V	1	to receive, to accept	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "receive" at 16:220:7#0=paṭigaṇhanti
+VA-PLI0977	paṭijaggati~V	1	to watch over, to tend	n434 (p.17)
+    here "to watch over" at 12:157:9#0=paṭijaggeyya
+VA-PLI0831	paṭidaṇḍa~N	1	retaliation, return blow	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "retaliation" at 10:133:10#0=paṭidaṇḍā
+VA-PLI0635	paṭinissagga~N	1	giving up, letting go	n435 (p.18)
+    here "giving up" at 6:89:5#1=Ādānapaṭinissagge
+VA-PLI1385	paṭipajjati~V	1	to follow, practise	n435 (p.18)
+    here "follow" at 20:274:7#0=paṭipajjatha
+VA-PLI1387	paṭipanna~N	2	practising, entered on (the path)	n435 (p.18)
+    here "entered on (the path)" at 20:275:2#0=paṭipannā 20:276:4#0=Paṭipannā
+VA-PLI1195	paṭibaddha~N	2	bound, attached	n436 (p.19)
+    here "bound" at 16:218:9#1=appaṭibaddhacitto 20:284:8#0=Paṭibaddhamanova
+VA-PLI1734	paṭimaṁsati~V	1	to examine, test	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to examine" at 25:379:3#0=paṭimaṁsetha
+VA-PLI1089	paṭilābha~N	2	obtaining, gaining	n438 (p.21)
+    here "obtaining" at 14:182:2#1=manussapaṭilābho
+    here "gaining" at 23:333:9#0=paṭilābho
+VA-PLI0827	paṭivadati~V	1	to answer back, to retort	n438 (p.21)
+    here "to answer back" at 10:133:5#0=paṭivadeyyu
+VA-PLI0406	paṭivāta~N	3	against the wind	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1723	paṭisanthāra~N	1	friendly welcome, hospitality	n440 (p.23)
+    here "friendliness, courtesy" at 25:376:5#0=Paṭisanthāravutyassa
+VA-PLI0488	paṭisevati~V	2	to experience, to undergo	n441 (p.24)
+    here "to undergo" at 5:67:13#0=paṭisevati
+    here "to experience" at 5:68:12#0=paṭisevati
+VA-PLI0167	paṭhama~N	4	first	n442 (p.25)
+VA-PLI0337	paṇihita~N	2	directed, set	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "directed" at 3:42:10#1=Micchāpaṇihitaṁ 3:43:10#1=Sammāpaṇihitaṁ
+VA-PLI1506	paṇeti~V	1	to inflict, impose	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "impose" at 22:310:14#0=paṇeti
+VA-PLI0173	paṇḍita~N	29	wise; wise person	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "wise person" at 2:22:4#0=paṇḍitā 2:28:5#0=paṇḍito 5:63:5#0=paṇḍito 5:64:4#0=paṇḍitaṁ 5:65:4#0=paṇḍitaṁ 6:76:8#0=paṇḍitaṁ 6:79:10#0=paṇḍito 6:80:12#0=paṇḍitā 6:81:11#0=paṇḍitā 6:82:10#0=paṇḍitā 6:83:16#0=paṇḍitā 6:87:6#0=paṇḍito 6:88:7#0=paṇḍito 6:89:14#0=Paṇḍitavaggo 19:256:13#0=paṇḍito 19:258:3#0=paṇḍito 19:258:11#0=paṇḍito”ti 19:268:12#0=paṇḍito 20:289:2#0=paṇḍito 26:423:30#0=paṇḍitavagge 26:423:87#0=paṇḍito 26:423:133#0=paṇḍitamhi
+    here "wise" at 5:63:11#0=paṇḍitamānī 18:236:5#0=paṇḍito 18:238:5#0=paṇḍito 24:349:0#1=Cūḷadhanuggahapaṇḍitavatthu
+    here "wise one" at 12:157:10#0=paṇḍito 12:158:8#0=paṇḍito 14:186:11#0=paṇḍito
+VA-PLI1253	paṇḍu~N	1	pale, yellowish	n443 (p.26), n550 (p.129)
+    here "yellowish" at 18:235:0#0=Paṇḍupalāsova
+VA-PLI1589	patiṭṭhita~N	1	established, firm	n445 (p.28)
+    here "established" at 23:333:6#0=patiṭṭhitā
+VA-PLI1533	patita~N	1	fallen	n434 (p.17), n445 (p.28), n491 (p.74)
+VA-PLI0979	patirūpa~N	1	proper, fitting	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "proper" at 12:158:3#0=patirūpe
+VA-PLI0899	patissata~N	1	mindful	n445 (p.28)
+VA-PLI0491	patīta~N	1	pleased, glad	n434 (p.17), n445 (p.28), n491 (p.74)
+    here "pleased" at 5:68:9#0=patīto
+VA-PLI0836	patta~N	4	attained, reached	n441 (p.24), n445 (p.28), n446 (p.29)
+    here "attained" at 10:134:7#0=pattosi
+    here "reached" at 19:272:5#1=appatto 26:423:8#0=patto
+    here "leaf" at 26:401:2#1=pokkharapatteva
+VA-PLI0436	patha~N	5	road, path	n265 (p.66), n447 (p.30), n490 (p.73)
+    here "road" at 4:58:4#1=mahāpathe
+    here "path" at 13:175:1#2=Haṁsādiccapathe 15:208:12#1=nakkhattapathaṁva 20:281:10#1=kammapathe 20:282:8#1=dvedhāpathaṁ
+VA-PLI0327	pathavī~N	5	earth, ground	n447 (p.30)
+    here "earth" at 3:41:4#0=pathaviṁ 4:44:2#0=pathaviṁ 4:45:1#0=pathaviṁ 7:95:1#0=Pathavisamo 13:178:1#0=Pathabyā
+VA-PLI0018	pada~N	21	foot; step, track; word, verse; state, place	n447 (p.30), n492 (p.75)
+    here "foot" at 1:1:16#0=padaṁ
+    here "path" at 2:21:1#2=amatapadaṁ 2:21:4#0=padaṁ
+    here "track" at 7:93:14#0=padaṁ 14:179:10#1=Apadaṁ 14:179:12#0=padena 14:180:9#1=Apadaṁ 14:180:11#0=padena 18:254:2#0=padaṁ 18:255:1#0=padaṁ
+    here "word" at 8:100:3#2=anatthapadasaṁhitā 8:100:5#1=atthapadaṁ 8:101:4#2=anatthapadasaṁhitā 8:102:6#2=anatthapadasaṁhitā 20:273:4#0=padā 24:352:2#1=Niruttipadakovido
+    here "line (of verse)" at 8:101:6#1=gāthāpadaṁ
+    here "state" at 8:114:7#0=padaṁ 8:114:13#0=padaṁ 25:368:7#0=padaṁ 25:381:6#0=padaṁ
+VA-PLI0909	padīpa~N	1	lamp, light	n449 (p.32)
+    here "lamp" at 11:146:9#0=padīpaṁ
+VA-PLI0007	paduṭṭha~N	3	corrupted, spoiled; malicious	n449 (p.32)
+    here "corrupted" at 1:1:6#0=paduṭṭhena
+    here "corrupt" at 9:125:2#1=appaduṭṭhassa 10:137:4#1=appaduṭṭhesu
+VA-PLI0437	paduma~N	1	lotus	n449 (p.32), n504 (p.87), n533 (p.112), n776 (p.183)
+VA-PLI0806	padesa~N	3	place, region, spot	n450 (p.33)
+    here "place" at 9:127:12#1=jagatippadeso 9:128:12#1=jagatippadeso
+    here "region" at 21:303:7#0=padesaṁ
+VA-PLI0874	padhāna~N	2	striving, exertion	n450 (p.33)
+    here "striving" at 10:141:11#1=ukkuṭikappadhānaṁ 20:280:0#0=Padhānakammikatissattheravatthu
+VA-PLI0982	padhānika~N	1	striving, devoted to effort	n450 (p.33)
+    here "devoted to effort" at 12:159:0#0=Padhānikatissattheravatthu
+VA-PLI0336	pana~P	5	but, however; and	n451 (p.34), n490 (p.73), n492 (p.75)
+    here "and" at 3:42:8#0=pana
+    here "but" at 18:252:4#0=pana 18:252:14#0=pana 21:292:5#0=pana
+    here "however" at 19:271:5#0=pana
+VA-PLI1737	panudati~V	1	to drive away, remove	n451 (p.34)
+    here "to dispel" at 26:383:4#0=panuda
+VA-PLI1106	panta~N	1	remote, secluded	n451 (p.34)
+    here "secluded" at 14:185:8#0=Pantañca
+VA-PLI1793	panna~N	1	laid down, put down	n429 (p.), n451 (p.34)
+    here "put down" at 26:402:6#0=Pannabhāraṁ
+VA-PLI1849	pannarasa~N	1	fifteen	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1179	pannarasama~N	1	fifteenth	n452 (p.35)
+VA-PLI1135	papañca~N	2	proliferation, obstacle	n149 (p.126), n298 (p.99), n786 (p.193)
+    here "proliferation of thought" at 14:195:7#0=Papañcasamatikkante
+    here "proliferation" at 18:254:7#0=Papañcābhiratā
+VA-PLI1599	papatati~V	1	to fall off, drop	n452 (p.35)
+    here "to fall off" at 24:336:9#0=papatanti
+VA-PLI0362	papupphaka~N	1	flower-tipped (arrow)	n452 (p.35)
+VA-PLI0216	pappoti~V	1	to reach, to attain	n453 (p.36)
+    here "to attain" at 2:27:7#0=pappoti
+VA-PLI1467	pabujjhati~V	6	to wake up	n453 (p.36)
+VA-PLI1639	pabbaja~N	1	reed, rush (grass)	n453 (p.36)
+    here "reed grass" at 24:345:7#1=dārujapabbajañca
+VA-PLI0534	pabbajita~N	4	one gone forth, monastic	n453 (p.36), n454 (p.37)
+    here "one gone forth" at 5:74:4#0=pabbajitā 14:184:10#0=pabbajito 26:388:0#2=Aññatarabrāhmaṇapabbajitavatthu 26:388:9#0=pabbajito”ti
+VA-PLI0075	pabbata~N	6	mountain, hill	n453 (p.36), n611 (p.20)
+    here "mountain" at 1:8:15#0=pabbataṁ 2:28:10#0=Pabbataṭṭhova 9:127:6#0=pabbatānaṁ 9:128:6#0=pabbatānaṁ 14:188:5#0=pabbatāni 21:304:5#0=pabbato
+VA-PLI1750	pabbājeti~V	1	to banish, drive out	n454 (p.37)
+    here "to send away" at 26:388:6#0=Pabbājayamattano
+VA-PLI1796	pabbhāra~N	1	slope, hillside cave	n454 (p.37)
+    here "mountain slope" at 26:404:0#0=Pabbhāravāsitissattheravatthu
+VA-PLI0862	pabhaṅgura~N	2	fragile, perishable	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "perishable" at 10:139:11#0=pabhaṅguraṁ 11:148:4#0=pabhaṅguraṁ
+VA-PLI1042	pabhāseti~V	3	to illuminate, to light up	n455 (p.38)
+    here "to light up" at 13:172:10#0=pabhāseti 13:173:9#0=pabhāseti 25:382:9#0=pabhāseti
+VA-PLI1566	pabhinna~N	1	in rut (of an elephant)	n455 (p.38)
+VA-PLI1030	pamajjati~V	4	to be heedless, careless	n455 (p.38)
+    here "to be heedless" at 13:168:2#1=nappamajjeyya 13:172:4#0=pamajjitvā 13:172:7#1=nappamajjati
+    here "heedless" at 19:259:20#1=nappamajjati
+VA-PLI0149	pamatta~N	13	heedless, careless	n455 (p.38)
+    here "heedless" at 1:19:9#0=pamatto 2:21:5#1=Appamattā 2:21:9#0=pamattā 2:24:7#1=Appamattassa 2:27:4#1=Appamatto 2:29:0#0=Pamattāpamattadvesahāyakabhikkhuvatthu 2:29:0#2=Pamattāpamattadvesahāyakabhikkhuvatthu 2:29:1#1=Appamatto 2:29:2#0=pamattesu 21:292:8#0=pamattānaṁ 22:309:4#0=pamatto 24:334:1#0=pamattacārino 25:371:12#0=pamatto
+VA-PLI0168	pamāda~N	26	heedlessness, carelessness	n455 (p.38), n456 (p.39)
+    here "heedlessness" at 2:21:0#1=Appamādo 2:21:2#0=pamādo 2:22:3#1=appamādamhi 2:22:5#1=Appamāde 2:25:1#2=Uṭṭhānenappamādena 2:26:1#0=Pamādamanuyuñjanti 2:26:5#1=Appamādañca 2:27:1#0=pamādamanuyuñjetha 2:28:1#0=Pamādaṁ 2:28:2#1=appamādena 2:30:1#1=Appamādena 2:30:6#1=Appamādaṁ 2:30:8#0=pamādo 2:31:1#1=Appamādarato 2:31:3#0=pamāde 2:32:1#1=Appamādarato 2:32:3#0=pamāde 2:32:10#1=Appamādavaggo 4:57:3#1=appamādavihārinaṁ 13:167:4#0=pamādena 18:241:8#0=pamādo 23:327:1#1=Appamādaratā 25:371:3#0=pamādo 26:423:22#1=appamādavagge 26:423:83#2=Yamakappamādo 26:423:123#1=appamādamhi
+VA-PLI1122	pamuccati~V	4	to be released, freed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to be released" at 14:189:9#0=pamuccati 14:192:9#0=pamuccati
+    here "be released" at 20:276:5#0=pamokkhanti
+    here "to be freed" at 25:361:16#0=pamuccati
+VA-PLI1727	pamuñcati~V	1	to release, let go	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to shed" at 25:377:5#0=pamuñcati
+VA-PLI0129	pamodati~V	2	to rejoice greatly	n457 (p.40)
+VA-PLI1386	pamohana~N	1	delusion, bewilderment	n457 (p.40)
+    here "delusion" at 20:274:9#0=pamohanaṁ
+VA-PLI1768	paṁsukūla~N	1	rag-robe	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0467	payirupāsati~V	2	to attend on, to wait on	n457 (p.40)
+    here "to attend on" at 5:64:5#0=payirupāsati 5:65:5#0=payirupāsati
+VA-PLI0048	para~N	27	other, another; beyond	n458 (p.41), n460 (p.43), n493 (p.76), n508 (p.91)
+    here "other" at 1:6:1#0=Pare 1:19:13#0=paresaṁ 4:50:2#0=paresaṁ 4:50:5#0=paresaṁ 5:73:9#0=parakulesu 6:84:4#0=parassa 12:160:8#0=paro 12:166:2#0=paratthena 13:168:11#0=paramhi 13:169:12#0=paramhi 13:176:6#1=Vitiṇṇaparalokassa 14:184:11#0=parūpaghātī 14:184:15#0=paraṁ 25:380:7#0=paro
+    here "beyond" at 15:202:11#1=santiparaṁ 16:220:4#0=paraṁ
+    here "other (world)" at 18:242:12#0=paramhi
+    here "another" at 18:246:7#0=paradārañca 22:309:6#0=paradārūpasevī 22:310:17#0=paradāraṁ
+    here "others" at 18:249:11#0=paresaṁ 18:252:6#0=Paresaṁ 18:253:1#0=Paravajjānupassissa 19:257:4#0=pare 19:266:8#0=pare 21:291:1#0=Paradukkhūpadhānena
+    here "next" at 26:410:7#0=paramhi
+VA-PLI0180	parakkama~N	1	effort, exertion	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "effort" at 2:23:4#1=daḷhaparakkamā
+VA-PLI1515	parakkamati~V	2	to exert oneself, strive	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "strive" at 22:313:4#0=parakkame
+    here "to strive" at 26:383:2#0=parakkamma
+VA-PLI1069	parattha~P	2	in the next world, hereafter	n459 (p.42)
+    here "in the next world" at 13:177:18#0=parattha 22:306:16#0=parattha
+VA-PLI1005	parama~N	11	highest, supreme	n459 (p.42)
+    here "most" at 12:163:12#0=paramadukkaraṁ
+    here "highest" at 14:184:1#0=paramaṁ 14:184:5#0=paramaṁ 15:203:1#1=Jighacchāparamā 15:203:3#1=saṅkhāraparamā 15:203:9#0=paramaṁ 15:204:1#1=Ārogyaparamā 15:204:3#1=Santuṭṭhiparamaṁ 15:204:5#1=Vissāsaparamā 15:204:8#0=paramaṁ 18:243:4#0=paramaṁ
+VA-PLI1150	parājaya~N	2	defeat	n460 (p.43)
+VA-PLI1153	parājita~N	1	defeated	n460 (p.43), n750 (p.157)
+VA-PLI0859	parikkhaya~N	1	loss, ruin, exhaustion	n462 (p.45)
+    here "loss" at 10:139:6#0=Parikkhayaṁ
+VA-PLI0763	parikkhāra~N	1	requisite, equipment	n462 (p.45)
+    here "requisites" at 9:121:0#2=Asaññataparikkhāravatthu
+VA-PLI0663	parikkhīṇa~N	5	completely exhausted, destroyed	n462 (p.45)
+    here "completely exhausted" at 7:93:2#0=parikkhīṇā
+    here "exhausted" at 26:413:5#2=Nandībhavaparikkhīṇaṁ 26:415:6#2=Kāmabhavaparikkhīṇaṁ 26:416:6#2=Taṇhābhavaparikkhīṇaṁ 26:416:12#2=Taṇhābhavaparikkhīṇaṁ
+VA-PLI0724	paricarati~V	1	to tend, to serve	n463 (p.46)
+    here "to tend" at 8:107:7#0=paricare
+VA-PLI1442	pariccāga~N	1	giving up, abandoning	n464 (p.47)
+    here "giving up" at 21:290:0#2=Mattāsukhapariccāgā
+VA-PLI0919	parijiṇṇa~N	2	worn out, decayed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "worn out" at 11:148:1#0=Parijiṇṇamidaṁ 23:324:0#0=Parijiṇṇabrāhmaṇaputtavatthu
+VA-PLI0654	pariññāta~N	1	fully understood, fully known	n465 (p.48)
+    here "fully understood" at 7:92:5#0=pariññātabhojanā
+VA-PLI1773	paritassati~V	1	to tremble, worry	n465 (p.48)
+    here "to tremble" at 26:397:6#0=paritassati
+VA-PLI0080	paridahati~V	1	to put on, to wear	n466 (p.49)
+    here "to put on" at 1:9:5#0=paridahissati
+VA-PLI1138	parideva~N	1	lamentation	n466 (p.49)
+VA-PLI0798	parinibbāti~V	1	to be completely extinguished	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0426	parinibbāna~N	1	final nibbana, passing away	n467 (p.50)
+    here "final nibbana" at 4:57:0#2=Godhikattheraparinibbānavatthu
+VA-PLI0639	parinibbuta~N	1	fully extinguished, completely cooled	n468 (p.51)
+    here "fully extinguished" at 6:89:13#0=parinibbutā
+VA-PLI1349	paripakka~N	1	ripe, mature	n468 (p.51)
+    here "ripe" at 19:260:9#0=Paripakko
+VA-PLI0304	paripūrati~V	1	to become full, to be fulfilled	n469 (p.52)
+    here "to be fulfilled" at 3:38:7#0=paripūrati
+VA-PLI0302	pariplava~N	1	wavering, unsteady	n469 (p.52)
+    here "wavering" at 3:38:4#0=Pariplavapasādassa

@@ -1,0 +1,691 @@
+at	k	lemma	pos	here	ruling	reason
+8:106:5	0	ya	PRON	who	keep	
+8:106:6	0	yajati	V	to sacrifice	keep	
+8:106:9	0	eka	N	one	keep	
+8:106:10	0	bhāvita	N	developed	keep	
+8:106:10	1	attan	N	self	keep	
+8:106:11	1	api	P	even	keep	
+8:106:12	0	pūjeti	V	to honour	keep	
+8:106:13	0	ta	PRON	that	keep	
+8:106:13	1	eva	P	only	keep	
+8:106:14	0	pūjanā	N	honouring	keep	
+8:106:16	0	ya	PRON	which	keep	
+8:106:17	0	vassa	N	year	keep	
+8:106:18	0	huta	N	sacrificed	keep	
+8:107:0	1	thera	N	elder	keep	
+8:107:1	0	bhāgineyya	N	sister's son	keep	
+8:107:1	1	vatthu	N	story	keep	
+8:107:2	0	ya	PRON	who	keep	
+8:107:4	0	vassa	N	year	keep	
+8:107:5	0	jantu	N	person	keep	
+8:107:7	0	paricarati	V	to tend	keep	
+8:107:9	0	eka	N	one	keep	
+8:107:10	0	bhāvita	N	developed	keep	
+8:107:10	1	attan	N	self	keep	
+8:107:11	1	api	P	even	keep	
+8:107:12	0	pūjeti	V	to honour	keep	
+8:107:13	0	ta	PRON	that	keep	
+8:107:13	1	eva	P	only	keep	
+8:107:14	0	pūjanā	N	honouring	keep	
+8:107:16	0	ya	PRON	which	keep	
+8:107:17	0	vassa	N	year	keep	
+8:107:18	0	huta	N	sacrificed	keep	
+8:108:0	1	thera	N	elder	keep	
+8:108:1	0	sahāyaka	N	friend	keep	
+8:108:1	2	vatthu	N	story	keep	
+8:108:2	0	ya	PRON	whatever	keep	
+8:108:3	0	ka	PRON	whatever	keep	
+8:108:4	0	yiṭṭha	N	sacrificed	keep	
+8:108:6	0	huta	N	sacrificed	keep	
+8:108:10	0	yajati	V	to sacrifice	keep	
+8:108:11	0	puñña	N	merit	keep	
+8:108:11	1	apekkha	N	looking for	keep	
+8:108:12	0	sabba	N	all	keep	
+8:108:12	1	api	P	even	keep	
+8:108:13	0	ta	PRON	it	keep	
+8:108:15	1	bhāga	N	part	keep	
+8:108:15	2	eti	V	to come (to)	fix	catubhāgam eti: "comes to a quarter"; going does not fit
+8:108:16	0	abhivādana	N	respectful greeting	keep	
+8:108:17	0	uju	N	upright	keep	
+8:108:17	1	gata	N	gone	fix	ujju-gata: gone straight, upright ones; "being in" does not fit
+8:109:0	1	kumāra	N	boy	keep	
+8:109:0	2	vatthu	N	story	keep	
+8:109:1	0	abhivādana	N	respectful greeting	keep	
+8:109:1	1	sīlin	N	in the habit of	keep	
+8:109:2	0	nicca	N	always	keep	
+8:109:3	0	vuḍḍha	N	elder	keep	
+8:109:3	1	apacāyin	N	honouring	keep	
+8:109:5	0	dhamma	N	qualities	keep	
+8:109:6	0	vaḍḍhati	V	to grow	keep	
+8:109:7	0	āyu	N	life	keep	
+8:109:8	0	vaṇṇa	N	beauty	keep	
+8:109:9	0	sukha	N	happiness	keep	
+8:109:10	0	bala	N	strength	keep	
+8:110:0	2	vatthu	N	story	keep	
+8:110:1	0	ya	PRON	who	keep	
+8:110:3	0	vassa	N	year	keep	
+8:110:5	0	dussīla	N	immoral	keep	
+8:110:6	0	a	P	not	keep	
+8:110:6	1	samāhita	N	composed	keep	
+8:110:7	0	eka	N	one	keep	
+8:110:7	1	ahaṁ	PRON	day	fix	Ekāhaṁ = eka + aha (day), not the pronoun ahaṁ; "I" is wrong here (tag looks mis-split: flag for retag)
+8:110:10	0	sīlavant	N	virtuous	keep	
+8:110:11	0	jhāyin	N	meditator	keep	
+8:111:0	1	thera	N	elder	keep	
+8:111:0	2	vatthu	N	story	keep	
+8:111:1	0	ya	PRON	who	keep	
+8:111:3	0	vassa	N	year	keep	
+8:111:5	0	duppañña	N	unwise	keep	
+8:111:6	0	a	P	not	keep	
+8:111:6	1	samāhita	N	composed	keep	
+8:111:7	0	eka	N	one	keep	
+8:111:7	1	ahaṁ	PRON	day	fix	Ekāhaṁ = eka + aha (day), not the pronoun ahaṁ; "I" is wrong here (tag looks mis-split: flag for retag)
+8:111:11	0	jhāyin	N	meditator	keep	
+8:112:0	1	thera	N	elder	keep	
+8:112:0	2	vatthu	N	story	keep	
+8:112:1	0	ya	PRON	who	keep	
+8:112:3	0	vassa	N	year	keep	
+8:112:5	0	kusīta	N	lazy	keep	
+8:112:6	0	hīna	N	lacking	keep	
+8:112:6	1	vīriya	N	energy	keep	
+8:112:7	0	eka	N	one	keep	
+8:112:7	1	ahaṁ	PRON	day	fix	Ekāhaṁ = eka + aha (day), not the pronoun ahaṁ; "I" is wrong here (tag looks mis-split: flag for retag)
+8:112:10	0	vīriya	N	energy	keep	
+8:112:10	1	ārabhati	V	to arouse (effort)	keep	
+8:112:11	0	daḷha	N	firm	keep	
+8:113:0	2	vatthu	N	story	keep	
+8:113:1	0	ya	PRON	who	keep	
+8:113:3	0	vassa	N	year	keep	
+8:113:5	0	a	P	not	keep	
+8:113:6	0	udaya	N	arising	keep	
+8:113:6	1	vaya	N	passing away	keep	
+8:113:7	0	eka	N	one	keep	
+8:113:7	1	ahaṁ	PRON	day	fix	Ekāhaṁ = eka + aha (day), not the pronoun ahaṁ; "I" is wrong here (tag looks mis-split: flag for retag)
+8:113:11	0	udaya	N	arising	keep	
+8:113:11	1	vaya	N	passing away	keep	
+8:114:0	1	vatthu	N	story	keep	
+8:114:1	0	ya	PRON	who	keep	
+8:114:3	0	vassa	N	year	keep	
+8:114:5	0	a	P	not	keep	
+8:114:6	0	a	P	not	keep	
+8:114:7	0	pada	N	state	keep	
+8:114:8	0	eka	N	one	keep	
+8:114:8	1	ahaṁ	PRON	day	fix	Ekāhaṁ = eka + aha (day), not the pronoun ahaṁ; "I" is wrong here (tag looks mis-split: flag for retag)
+8:114:12	0	a	P	not	keep	
+8:114:13	0	pada	N	state	keep	
+8:115:0	2	vatthu	N	story	keep	
+8:115:1	0	ya	PRON	who	keep	
+8:115:3	0	vassa	N	year	keep	
+8:115:5	0	a	P	not	keep	
+8:115:6	0	dhamma	N	the Dhamma (teaching)	keep	
+8:115:6	1	uttama	N	highest	keep	
+8:115:7	0	eka	N	one	keep	
+8:115:7	1	ahaṁ	PRON	day	fix	Ekāhaṁ = eka + aha (day), not the pronoun ahaṁ; "I" is wrong here (tag looks mis-split: flag for retag)
+8:115:11	0	dhamma	N	the Dhamma (teaching)	keep	
+8:115:11	1	uttama	N	highest	keep	
+8:115:12	1	vagga	N	chapter	keep	
+9:116:0	0	abhittharati	V	to hasten	keep	
+9:116:1	0	kalyāṇa	N	good	keep	
+9:116:2	0	pāpa	N	evil	keep	
+9:116:3	0	citta	N	mind	keep	
+9:116:4	0	nivāreti	V	to restrain	keep	
+9:116:5	0	dandha	N	slow	keep	
+9:116:5	1	hi	P	for	fix	gives the reason for the first line: "for of one slow in doing merit..."
+9:116:6	0	karoti	V	to do	fix	one sense only; puññaṁ karoto = doing merit
+9:116:7	0	puñña	N	merit	keep	
+9:116:8	0	pāpa	N	evil	keep	
+9:116:9	0	ramati	V	to delight	keep	
+9:117:0	1	thera	N	elder	keep	
+9:117:0	2	vatthu	N	story	keep	
+9:117:1	0	pāpa	N	evil	keep	
+9:117:2	0	purisa	N	person	keep	
+9:117:3	0	karoti	V	to do	keep	
+9:117:5	0	ta	PRON	it	keep	
+9:117:6	0	karoti	V	to do	keep	
+9:117:9	0	ta	PRON	in it	keep	
+9:117:10	0	chanda	N	desire	keep	
+9:117:11	0	karoti	V	to make	fix	one sense only; chandaṁ kayirātha = make (form) a desire
+9:117:12	0	dukkha	N	painful	fix	dukkho agrees with uccayo as an adjective: the heap of evil is painful
+9:117:13	0	pāpa	N	evil	keep	
+9:117:14	0	uccaya	N	accumulation	keep	
+9:118:0	1	devadhītā	N	goddess	keep	
+9:118:0	2	vatthu	N	story	keep	
+9:118:1	0	puñña	N	merit	keep	
+9:118:2	0	purisa	N	person	keep	
+9:118:3	0	karoti	V	to do	keep	
+9:118:4	0	karoti	V	to do	keep	
+9:118:5	0	ta	PRON	it	keep	
+9:118:7	0	ta	PRON	in it	keep	
+9:118:8	0	chanda	N	desire	keep	
+9:118:9	0	karoti	V	to make	fix	one sense only; chandaṁ kayirātha = make (form) a desire
+9:118:10	0	sukha	N	happy	fix	sukho agrees with uccayo as an adjective: the heap of merit is happy (pleasant)
+9:118:11	0	puñña	N	merit	keep	
+9:118:12	0	uccaya	N	accumulation	keep	
+9:119:0	1	seṭṭhi	N	wealthy merchant	keep	
+9:119:0	2	vatthu	N	story	keep	
+9:119:1	0	pāpa	N	evil person	fix	pāpo (masc. nom.) is the evil-doer who sees good
+9:119:1	1	api	P	even	keep	
+9:119:3	0	bhadra	N	good	keep	
+9:119:4	0	yāva	P	as long as	keep	
+9:119:5	0	pāpa	N	evil	keep	
+9:119:7	0	paccati	V	to ripen	keep	
+9:119:10	0	paccati	V	to ripen	keep	
+9:119:11	0	pāpa	N	evil	keep	
+9:119:12	0	atha	P	then	keep	
+9:119:13	0	pāpa	N	evil person	fix	pāpo (masc. nom.) is the evil-doer
+9:119:14	0	pāpa	N	evil deeds	fix	pāpāni (neut. pl.): the evil deeds/things he then sees
+9:120:0	0	bhadra	N	good person	fix	bhadro (masc. nom.) is the good person who sees evil
+9:120:0	1	api	P	even	keep	
+9:120:2	0	pāpa	N	evil	keep	
+9:120:3	0	yāva	P	as long as	keep	
+9:120:4	0	bhadra	N	good	keep	
+9:120:6	0	paccati	V	to ripen	keep	
+9:120:9	0	paccati	V	to ripen	keep	
+9:120:10	0	bhadra	N	good	keep	
+9:120:11	0	atha	P	then	keep	
+9:120:12	0	bhadra	N	good person	fix	bhadro (masc. nom.) is the good person
+9:120:13	0	bhadra	N	good things	fix	bhadrāni (neut. pl.): the good things he then sees
+9:121:0	0	a	P	not	keep	
+9:121:0	1	saññata	N	restrained	keep	
+9:121:0	2	parikkhāra	N	requisites	keep	
+9:121:0	3	vatthu	N	story	keep	
+9:121:1	1	avamaññati	V	to think lightly of	keep	
+9:121:2	0	pāpa	N	evil	keep	
+9:121:4	0	ahaṁ	PRON	to me	keep	
+9:121:4	1	ta	PRON	it	keep	
+9:121:5	0	āgacchati	V	to come	keep	
+9:121:7	1	kumbha	N	pot	keep	
+9:121:7	2	api	P	even	keep	
+9:121:8	0	pūrati	V	to be filled	keep	
+9:121:9	0	bāla	N	fool	keep	
+9:121:10	0	pūrati	V	to be filled	keep	
+9:121:11	0	pāpa	N	evil	keep	
+9:121:12	0	thoka	N	little	keep	
+9:121:13	0	thoka	N	little	keep	
+9:121:13	1	api	P	even	keep	
+9:121:14	0	ācināti	V	to accumulate	keep	
+9:122:0	1	seṭṭhi	N	wealthy merchant	keep	
+9:122:0	2	vatthu	N	story	keep	
+9:122:1	1	avamaññati	V	to think lightly of	keep	
+9:122:2	0	puñña	N	merit	keep	
+9:122:4	0	ahaṁ	PRON	to me	keep	
+9:122:4	1	ta	PRON	it	keep	
+9:122:5	0	āgacchati	V	to come	keep	
+9:122:7	1	kumbha	N	pot	keep	
+9:122:7	2	api	P	even	keep	
+9:122:8	0	pūrati	V	to be filled	keep	
+9:122:9	0	dhīra	N	wise one	keep	
+9:122:10	0	pūrati	V	to be filled	keep	
+9:122:11	0	puñña	N	merit	keep	
+9:122:12	0	thoka	N	little	keep	
+9:122:13	0	thoka	N	little	keep	
+9:122:13	1	api	P	even	keep	
+9:122:14	0	ācināti	V	to accumulate	keep	
+9:123:0	0	Mahādhana	NAME	Mahādhana (a merchant)	fix	in this story title the name is the merchant (vāṇija), not the rich man's son
+9:123:0	1	vāṇija	N	merchant	keep	
+9:123:0	2	vatthu	N	story	keep	
+9:123:1	0	vāṇija	N	merchant	keep	
+9:123:1	1	iva	P	like	keep	
+9:123:2	0	bhaya	N	danger	keep	
+9:123:4	0	appa	N	little	keep	
+9:123:4	1	sattha	N	caravan	keep	
+9:123:5	0	mahant	N	great	keep	
+9:123:5	1	dhana	N	wealth	keep	
+9:123:7	1	kāma	N	desiring	keep	
+9:123:7	2	iva	P	like	keep	
+9:123:8	0	pāpa	N	evil	keep	
+9:123:9	0	parivajjeti	V	to avoid	keep	
+9:124:0	2	vatthu	N	story	keep	
+9:124:3	0	vaṇa	N	wound	keep	
+9:124:4	1	atthi	V	to be	keep	
+9:124:5	0	harati	V	to carry	keep	
+9:124:8	1	a	P	not	keep	
+9:124:8	2	vaṇa	N	wound	keep	
+9:124:10	1	atthi	V	there is	keep	
+9:124:11	0	pāpa	N	evil	keep	
+9:124:12	0	a	P	not	keep	
+9:124:12	1	karoti	V	to do	keep	
+9:125:0	3	vatthu	N	story	keep	
+9:125:1	0	ya	PRON	who	keep	
+9:125:2	0	a	P	not	keep	
+9:125:2	1	paduṭṭha	N	corrupt	keep	
+9:125:3	0	nara	N	man	keep	
+9:125:4	0	dussati	V	to wrong	keep	
+9:125:5	0	suddha	N	pure	keep	
+9:125:6	0	posa	N	person	keep	
+9:125:7	0	a	P	not	keep	
+9:125:7	1	aṅgaṇa	N	blemish	keep	
+9:125:8	0	ta	PRON	that	fix	taṁ (acc.) with bālaṁ: "that fool"; "very" belongs to eva
+9:125:8	1	eva	P	indeed	keep	
+9:125:9	0	bāla	N	fool	keep	
+9:125:10	0	pacceti	V	to come back to	keep	
+9:125:11	0	pāpa	N	evil	keep	
+9:125:12	0	sukhuma	N	fine	keep	
+9:125:13	0	rajo	N	dust	keep	
+9:125:14	1	iva	P	like	keep	
+9:125:15	0	khitta	N	thrown	keep	
+9:126:0	3	thera	N	elder	keep	
+9:126:0	4	vatthu	N	story	keep	
+9:126:1	1	eka	N	some	keep	
+9:126:2	0	uppajjati	V	to be reborn	keep	
+9:126:3	0	niraya	N	hell	keep	
+9:126:4	0	pāpa	N	evil	keep	
+9:126:5	0	sagga	N	heaven	keep	
+9:126:6	0	sugatin	N	of good conduct	keep	
+9:126:9	0	a	P	not	keep	
+9:126:9	1	āsava	N	taint	keep	
+9:127:0	1	jana	N	people	keep	
+9:127:0	2	vatthu	N	story	keep	
+9:127:2	0	antalikkha	N	sky	keep	
+9:127:4	0	samudda	N	ocean	keep	
+9:127:6	0	pabbata	N	mountain	keep	
+9:127:7	0	vivara	N	cleft	keep	
+9:127:10	0	vijjati	V	to be found	keep	
+9:127:11	0	ta	PRON	that	keep	
+9:127:12	0	jagatī	N	earth	keep	
+9:127:12	1	padesa	N	place	keep	
+9:127:13	1	ṭhita	N	standing	keep	
+9:127:14	0	muccati	V	to be freed	keep	
+9:127:15	0	pāpa	N	evil	keep	
+9:127:15	1	kamma	N	deed	keep	
+9:128:0	2	vatthu	N	story	keep	
+9:128:2	0	antalikkha	N	sky	keep	
+9:128:4	0	samudda	N	ocean	keep	
+9:128:6	0	pabbata	N	mountain	keep	
+9:128:7	0	vivara	N	cleft	keep	
+9:128:10	0	vijjati	V	to be found	keep	
+9:128:11	0	ta	PRON	that	keep	
+9:128:12	0	jagatī	N	earth	keep	
+9:128:12	1	padesa	N	place	keep	
+9:128:13	1	ṭhita	N	standing	keep	
+9:128:14	1	pasahati	V	to overpower	keep	
+9:128:16	0	pāpa	N	evil	keep	
+9:128:16	1	vagga	N	chapter	keep	
+10:129:0	0	sabba	N	all	keep	
+10:129:1	0	tasati	V	to tremble	keep	
+10:129:2	0	daṇḍa	N	punishment	keep	
+10:129:3	0	sabba	N	all	keep	
+10:129:4	0	bhāyati	V	to fear	keep	
+10:129:6	0	attan	N	self	keep	
+10:129:7	0	upamā	N	comparison	keep	
+10:129:8	0	karoti	V	to make	fix	upamaṁ katvā = making (oneself) the example
+10:129:10	0	hanati	V	to kill	keep	
+10:129:12	0	ghāteti	V	to cause to kill	keep	
+10:130:0	2	vatthu	N	story	keep	
+10:130:1	0	sabba	N	all	keep	
+10:130:2	0	tasati	V	to tremble	keep	
+10:130:3	0	daṇḍa	N	punishment	keep	
+10:130:4	0	sabba	N	all	keep	
+10:130:6	0	piya	N	dear	keep	
+10:130:7	0	attan	N	self	keep	
+10:130:8	0	upamā	N	comparison	keep	
+10:130:9	0	karoti	V	to make	fix	upamaṁ katvā = making (oneself) the example
+10:130:11	0	hanati	V	to kill	keep	
+10:130:13	0	ghāteti	V	to cause to kill	keep	
+10:131:0	0	sambahula	N	many	keep	
+10:131:0	1	kumāraka	N	boy	keep	
+10:131:0	2	vatthu	N	story	keep	
+10:131:1	0	sukha	N	happiness	keep	
+10:131:1	1	kāma	N	desiring	keep	
+10:131:2	0	bhūta	N	being	keep	
+10:131:3	0	ya	PRON	who	keep	
+10:131:4	0	daṇḍa	N	violence	fix	daṇḍena vihiṁsati = harms with the rod/violence, not punishment
+10:131:5	0	vihiṁsati	V	to harm	keep	
+10:131:6	0	attan	N	self	keep	
+10:131:7	0	sukha	N	happiness	keep	
+10:131:8	0	pecca	P	after death	keep	
+10:131:9	0	ta	PRON	he	keep	
+10:131:11	0	labhati	V	to obtain	keep	
+10:131:12	0	sukha	N	happiness	keep	
+10:132:0	0	sukha	N	happiness	keep	
+10:132:0	1	kāma	N	desiring	keep	
+10:132:1	0	bhūta	N	being	keep	
+10:132:2	0	ya	PRON	who	keep	
+10:132:3	0	daṇḍa	N	violence	fix	daṇḍena hiṁsati = harms with the rod/violence, not punishment
+10:132:5	0	hiṁsati	V	to harm	keep	
+10:132:6	0	attan	N	self	keep	
+10:132:7	0	sukha	N	happiness	keep	
+10:132:8	0	pecca	P	after death	keep	
+10:132:9	0	ta	PRON	he	keep	
+10:132:10	0	labhati	V	to obtain	keep	
+10:132:11	0	sukha	N	happiness	keep	
+10:133:0	1	thera	N	elder	keep	
+10:133:0	2	vatthu	N	story	keep	
+10:133:1	1	vacati	V	to speak	keep	
+10:133:2	0	pharusa	N	harsh	keep	
+10:133:3	0	ka	PRON	anyone	keep	
+10:133:4	0	vutta	N	spoken to	keep	
+10:133:5	0	paṭivadati	V	to answer back	keep	
+10:133:6	0	tvaṁ	PRON	you	keep	
+10:133:7	0	dukkha	N	painful	keep	
+10:133:8	0	hi	P	for	keep	
+10:133:9	0	sārambha	N	heated rivalry	keep	
+10:133:9	1	kathā	N	talk	keep	
+10:133:10	0	paṭidaṇḍa	N	retaliation	keep	
+10:133:11	0	phusati	V	to reach	fix	one sense only; retaliation would reach you
+10:133:12	0	tvaṁ	PRON	you	keep	
+10:134:1	1	ereti	V	to stir	fix	one sense only; (if) you do not stir yourself, like a broken gong
+10:134:2	0	attan	N	self	keep	
+10:134:3	0	kaṁsa	N	bronze gong	keep	
+10:134:4	0	upahata	N	broken	keep	
+10:134:5	0	yathā	P	as	fix	one sense only; kaṁso upahato yathā = as a broken gong
+10:134:6	0	eta	PRON	this (you)	keep	
+10:134:7	0	patta	N	attained	keep	
+10:134:7	1	atthi	V	to be	keep	
+10:134:8	0	nibbāna	N	nibbana, extinguishing (of greed, hatred, delusion)	keep	
+10:134:9	0	sārambha	N	heated rivalry	keep	
+10:134:10	0	tvaṁ	PRON	in you	fix	sārambho te na vijjati = no contention is found in you; "to you" misreads te here
+10:134:12	0	vijjati	V	to be found	keep	
+10:135:0	2	vatthu	N	story	keep	
+10:135:1	0	yathā	P	just as	keep	
+10:135:2	0	daṇḍa	N	stick	fix	the herdsman drives cows with a stick; punishment does not fit
+10:135:4	0	go	N	cow	keep	
+10:135:5	0	pājeti	V	to drive	keep	
+10:135:6	0	gocara	N	pasture	keep	
+10:135:7	0	eva	P	thus	keep	
+10:135:8	0	jarā	N	old age	keep	
+10:135:12	0	āyu	N	life	keep	
+10:135:13	0	pājeti	V	to drive	keep	
+10:136:0	1	peta	N	ghost	keep	
+10:136:0	2	vatthu	N	story	keep	
+10:136:1	0	atha	P	then	keep	
+10:136:2	0	pāpa	N	evil	keep	
+10:136:3	0	kamma	N	deed	keep	
+10:136:4	0	karoti	V	to do	keep	
+10:136:5	0	bāla	N	fool	keep	
+10:136:7	0	bujjhati	V	to understand	keep	
+10:136:9	0	kamma	N	deed	keep	
+10:136:10	0	dummedha	N	unwise	keep	
+10:136:11	2	iva	P	like	keep	
+10:136:12	0	tappati	V	to be tormented	keep	
+10:137:0	1	thera	N	elder	keep	
+10:137:0	2	vatthu	N	story	keep	
+10:137:1	0	ya	PRON	who	keep	
+10:137:2	0	daṇḍa	N	violence	fix	daṇḍena ... dussati = wrongs with violence (the rod)
+10:137:3	0	a	P	not	keep	
+10:137:3	1	daṇḍa	N	violence	fix	adaṇḍesu = those without violence (who bear no rod)
+10:137:4	0	a	P	not	keep	
+10:137:4	1	paduṭṭha	N	corrupt	keep	
+10:137:5	0	dussati	V	to wrong	keep	
+10:137:6	1	aññatara	N	one of	fix	dasannam aññataraṁ = one of the ten (states)
+10:137:7	0	ṭhāna	N	state	keep	
+10:137:8	0	khippa	N	quickly	keep	
+10:137:8	1	eva	P	indeed	keep	
+10:137:9	0	nigacchati	V	to come to	keep	
+10:138:0	0	vedanā	N	pain	keep	
+10:138:1	0	pharusa	N	harsh	keep	
+10:138:5	0	bhedana	N	injury	keep	
+10:138:6	0	garuka	N	serious	keep	
+10:138:7	1	api	P	even	keep	
+10:138:8	0	ābādha	N	illness	keep	
+10:138:9	0	citta	N	mind	keep	
+10:138:9	1	khepa	N	disturbance	fix	one sense, from the short meaning; citta-kkhepa = disturbance of mind
+10:138:11	0	pāpuṇāti	V	to incur	fix	one sense only; he would incur (suffering etc.)
+10:139:2	0	upasagga	N	trouble	keep	
+10:139:3	0	abbhakkhāna	N	false accusation	keep	
+10:139:5	0	dāruṇa	N	terrible	keep	
+10:139:6	0	parikkhaya	N	loss	keep	
+10:139:8	0	ñāti	N	relative	keep	
+10:139:9	0	bhoga	N	wealth	keep	
+10:139:11	0	pabhaṅgura	N	perishable	keep	
+10:140:0	0	atha	P	then	keep	
+10:140:1	1	ima	PRON	his	keep	
+10:140:2	0	agāra	N	house	keep	
+10:140:7	0	bheda	N	breaking up	keep	
+10:140:8	0	duppañña	N	unwise	keep	
+10:140:9	0	niraya	N	hell	keep	
+10:140:10	0	ta	PRON	he	keep	
+10:140:10	1	upapajjati	V	to be reborn	keep	
+10:141:0	0	bahu	N	many	keep	
+10:141:0	1	bhaṇḍika	N	goods	keep	
+10:141:0	3	vatthu	N	story	keep	
+10:141:2	1	cariyā	N	practice	keep	
+10:141:4	0	jaṭā	N	matted hair	keep	
+10:141:6	0	paṅka	N	mud	keep	
+10:141:7	1	a	P	not	keep	
+10:141:8	1	sāyikā	N	sleeping	keep	
+10:141:10	0	rajo	N	dust	keep	
+10:141:10	1	jalla	N	dirt	keep	
+10:141:11	1	padhāna	N	striving	fix	one sense only; ukkuṭika-ppadhāna = striving in the squatting posture
+10:141:12	0	sodheti	V	to purify	keep	
+10:141:13	0	macca	N	mortal	keep	
+10:141:14	0	a	P	not	keep	
+10:141:14	1	vitiṇṇa	N	overcome	keep	
+10:142:0	1	mahāmatta	N	minister	keep	
+10:142:0	2	vatthu	N	story	keep	
+10:142:1	0	alaṅkata	N	adorned	keep	
+10:142:2	1	api	P	even	keep	
+10:142:3	0	sama	N	calmly	fix	one sense only; samaṁ careyya = live calmly
+10:142:4	0	carati	V	to live	fix	one sense only; careyya = should live
+10:142:5	0	santa	N	peaceful	keep	
+10:142:6	0	danta	N	tamed	keep	
+10:142:7	0	niyata	N	restrained	fix	one sense only; niyato among santo danto = restrained
+10:142:8	0	brahmacārin	N	living the holy life	keep	
+10:142:9	0	sabba	N	all	keep	
+10:142:10	0	bhūta	N	being	keep	
+10:142:11	0	nidahati	V	to lay down	keep	
+10:142:12	0	daṇḍa	N	violence	fix	nidhāya daṇḍaṁ = laying down the rod (violence) toward all beings; not punishment
+10:142:13	0	ta	PRON	he	keep	
+10:142:15	0	ta	PRON	he	keep	
+10:142:16	0	samaṇa	N	ascetic	keep	
+10:142:17	0	ta	PRON	he	keep	
+10:143:0	2	thera	N	elder	keep	
+10:143:0	3	vatthu	N	story	keep	
+10:143:1	0	hirī	N	sense of shame	keep	
+10:143:1	1	nisedha	N	restraint	keep	
+10:143:2	0	purisa	N	person	keep	
+10:143:3	0	ka	PRON	anyone	keep	
+10:143:5	0	vijjati	V	to be found	keep	
+10:143:6	0	ya	PRON	who	keep	
+10:143:8	0	apabodheti	V	to ward off	keep	
+10:143:10	0	bhadra	N	good	keep	
+10:143:11	1	iva	P	like	keep	
+10:144:1	0	yathā	P	just as	keep	
+10:144:2	0	bhadra	N	good	keep	
+10:144:3	1	niviṭṭha	N	touched	fix	niviṭṭha does not mean struck; kasā-niviṭṭha = touched by the whip
+10:144:4	0	ātāpin	N	ardent	keep	
+10:144:5	0	saṁvegin	N	stirred by urgency	keep	
+10:144:6	0	bhavati	V	to be	keep	
+10:144:7	0	saddhā	N	faith	keep	
+10:144:10	0	vīriya	N	energy	keep	
+10:144:12	0	samādhi	N	concentration	keep	
+10:144:13	0	dhamma	N	the Dhamma (teaching)	keep	
+10:144:13	1	vinicchaya	N	investigation	keep	
+10:144:15	0	sampanna	N	accomplished in	keep	
+10:144:15	1	vijjā	N	knowledge	keep	
+10:144:15	2	caraṇa	N	conduct	keep	
+10:144:17	0	jahati	V	to abandon	keep	
+10:144:18	0	dukkha	N	suffering	keep	
+10:144:18	1	ima	PRON	this	keep	
+10:144:19	0	a	P	not	keep	
+10:144:19	1	appaka	N	little	keep	
+10:145:0	2	vatthu	N	story	keep	
+10:145:1	1	hi	P	indeed	fix	opening statement, no reason given before it: emphatic hi
+10:145:2	0	neti	V	to lead	keep	
+10:145:3	0	nettika	N	irrigator	keep	
+10:145:4	0	usukāra	N	arrow-maker	keep	
+10:145:5	0	nameti	V	to shape	fix	fletchers shape (straighten) the arrow shaft
+10:145:6	0	tejana	N	arrow	keep	
+10:145:7	0	dāru	N	wood	keep	
+10:145:8	0	nameti	V	to shape	fix	carpenters shape the wood
+10:145:10	0	attan	N	self	keep	
+10:145:11	0	dameti	V	to tame	keep	
+10:145:12	0	subbata	N	of good conduct	keep	
+10:145:13	0	daṇḍa	N	violence	fix	chapter title of the rod (violence), not punishment
+10:145:13	1	vagga	N	chapter	keep	
+11:146:0	0	ka	PRON	what	keep	
+11:146:1	0	nu	P	now, then (in questions)	keep	
+11:146:2	0	hāsa	N	laughter	keep	
+11:146:3	0	ka	PRON	what	keep	
+11:146:3	1	ānanda	N	joy	keep	
+11:146:4	0	nicca	N	always	keep	
+11:146:5	0	pajjalita	N	burning	keep	
+11:146:6	0	atthi	V	while being	keep	
+11:146:8	0	onaddha	N	covered	keep	
+11:146:9	0	padīpa	N	lamp	keep	
+11:146:11	0	gavesati	V	to seek	keep	
+11:147:0	1	vatthu	N	story	keep	
+11:147:2	0	citta	N	decorated, painted	fix	citta-kataṁ bimbaṁ = a painted (adorned) image; "mind" is wrong here (homograph citta "variegated": flag tag)
+11:147:2	1	kata	N	made	keep	
+11:147:3	0	bimba	N	image	keep	
+11:147:4	0	aru	N	wound	keep	
+11:147:5	0	samussita	N	raised up	keep	
+11:147:6	0	ātura	N	sick	keep	
+11:147:7	0	bahu	N	many	keep	
+11:147:7	1	saṅkappa	N	thought	keep	
+11:147:8	0	ya	PRON	whose	keep	
+11:147:9	1	atthi	V	there is	fix	this component is atthi; the "not" is the na in natthi
+11:147:10	0	dhuva	N	permanent	keep	
+11:147:11	0	ṭhiti	N	lasting	keep	
+11:148:0	0	Uttarā	NAME	Uttarā (a nun)	fix	therī in the story title: the nun Uttarā
+11:148:0	2	vatthu	N	story	keep	
+11:148:1	0	parijiṇṇa	N	worn out	keep	
+11:148:1	1	ima	PRON	this	keep	
+11:148:2	0	rūpa	N	body	keep	
+11:148:3	0	roga	N	disease	keep	
+11:148:4	0	pabhaṅgura	N	perishable	keep	
+11:148:5	0	bhijjati	V	to break	keep	
+11:148:6	0	pūti	N	rotten	keep	
+11:148:6	1	sandeha	N	body	fix	one sense only; pūti-sandeha = putrid body
+11:148:7	1	anta	N	end	keep	
+11:148:7	2	hi	P	for	fix	maraṇantañhi jīvitaṁ = for life ends in death (gives the reason)
+11:149:0	0	sambahula	N	many	keep	
+11:149:0	3	vatthu	N	story	keep	
+11:149:1	0	ya	PRON	which	keep	
+11:149:1	1	ima	PRON	these	keep	
+11:149:2	0	apattha	N	thrown away	keep	
+11:149:3	1	iva	P	like	keep	
+11:149:4	0	sārada	N	of autumn	keep	
+11:149:5	0	kāpotaka	N	dove-coloured	keep	
+11:149:7	0	ta	PRON	them	keep	
+11:149:9	0	ka	PRON	what	keep	
+11:149:10	0	rati	N	delight	keep	
+11:150:0	3	vatthu	N	story	keep	
+11:150:3	0	kata	N	made	keep	
+11:150:4	0	maṁsa	N	flesh	keep	
+11:150:4	2	lepana	N	plaster	keep	
+11:150:6	0	jarā	N	old age	keep	
+11:150:10	0	māna	N	pride	keep	
+11:150:11	0	makkha	N	contempt	keep	
+11:150:13	0	ohita	N	stored	fix	one sense only; ohito = stored, deposited
+11:151:0	1	devī	N	queen	keep	
+11:151:0	2	vatthu	N	story	keep	
+11:151:1	0	jīrati	V	to grow old	keep	
+11:151:2	0	ve	P	indeed	keep	
+11:151:4	0	sucitta	N	well painted	keep	
+11:151:5	0	atho	P	and also	keep	
+11:151:6	1	api	P	also	fix	sarīram pi = the body too (also) comes to old age
+11:151:7	0	jarā	N	old age	keep	
+11:151:8	0	upeti	V	to come to	keep	
+11:151:9	0	sant	N	the good	keep	
+11:151:10	0	dhamma	N	Dhamma (the teaching)	keep	
+11:151:12	0	jarā	N	old age	keep	
+11:151:13	0	upeti	V	to come to	keep	
+11:151:14	0	sant	N	the good	keep	
+11:151:15	0	have	P	indeed	keep	
+11:151:16	0	sant	N	the good	keep	
+11:151:17	0	pavedeti	V	to make known	keep	
+11:152:0	1	thera	N	elder	keep	
+11:152:0	2	vatthu	N	story	keep	
+11:152:1	0	appa	N	little	keep	
+11:152:1	1	suta	N	learning	keep	
+11:152:1	2	ima	PRON	this	keep	
+11:152:2	0	purisa	N	person	keep	
+11:152:3	0	balībadda	N	ox	keep	
+11:152:3	1	iva	P	like	keep	
+11:152:4	0	jīrati	V	to grow old	keep	
+11:152:5	0	maṁsa	N	flesh	keep	
+11:152:6	0	ta	PRON	his	keep	
+11:152:7	0	vaḍḍhati	V	to grow	keep	
+11:152:8	0	paññā	N	wisdom	keep	
+11:152:9	0	ta	PRON	his	keep	
+11:152:11	0	vaḍḍhati	V	to grow	keep	
+11:153:0	1	vatthu	N	story	keep	
+11:153:1	0	a	P	not	keep	
+11:153:1	1	eka	N	one	keep	
+11:153:1	3	saṁsāra	N	round of rebirth	keep	
+11:153:2	0	sandhāvati	V	to wander	keep	
+11:153:3	0	a	P	not	keep	
+11:153:3	1	nibbisati	V	to find	keep	
+11:153:4	1	kāra	N	maker	keep	
+11:153:5	0	gavesati	V	to seek	keep	
+11:153:6	0	dukkha	N	painful	fix	dukkhā jāti = birth is painful (predicate adjective)
+11:154:0	1	kāraka	N	maker	keep	
+11:154:1	1	atthi	V	to be	keep	
+11:154:3	0	geha	N	house	keep	
+11:154:5	0	karoti	V	to make	fix	puna gehaṁ na kāhasi = you will not make the house again
+11:154:6	0	sabba	N	all	keep	
+11:154:7	0	tvaṁ	PRON	your	keep	
+11:154:10	1	kūṭa	N	ridgepole	keep	
+11:154:11	0	visaṅkhata	N	dismantled	keep	
+11:154:12	1	gata	N	gone	keep	
+11:154:13	0	citta	N	mind	keep	
+11:154:15	0	khaya	N	ending	fix	one sense only; taṇhānaṁ khayaṁ = the ending of cravings
+11:154:15	1	adhigacchati	V	to attain	keep	
+11:155:0	0	Mahādhana	NAME	Mahādhana (a rich man's son)	fix	the title is the rich man's son (seṭṭhi-putta), not the merchant
+11:155:0	1	seṭṭhi	N	wealthy merchant	keep	
+11:155:0	2	putta	N	son	keep	
+11:155:0	3	vatthu	N	story	keep	
+11:155:1	0	a	P	not	keep	
+11:155:1	1	carati	V	to practise	fix	one sense only; acaritvā brahmacariyaṁ = not having practised the holy life
+11:155:2	0	brahmacariya	N	holy life	keep	
+11:155:3	0	a	P	not	keep	
+11:155:3	1	labhati	V	to obtain	keep	
+11:155:5	0	dhana	N	wealth	keep	
+11:155:6	0	jiṇṇa	N	old	keep	
+11:155:6	1	koñca	N	heron	keep	
+11:155:6	2	iva	P	like	keep	
+11:155:7	0	jhāyati	V	to pine	fix	"brood" is not the dictionary sense; the old herons waste away, pine
+11:155:8	0	khīṇa	N	depleted	keep	
+11:155:8	2	iva	P	like	keep	
+11:155:9	0	pallala	N	pond	keep	
+11:156:0	0	a	P	not	keep	
+11:156:0	1	carati	V	to practise	fix	one sense only; acaritvā brahmacariyaṁ = not having practised the holy life
+11:156:1	0	brahmacariya	N	holy life	keep	
+11:156:2	0	a	P	not	keep	
+11:156:2	1	labhati	V	to obtain	keep	
+11:156:4	0	dhana	N	wealth	keep	
+11:156:5	0	seti	V	to lie	keep	
+11:156:6	1	atikhīṇa	N	worn out	keep	
+11:156:6	2	iva	P	like	keep	
+11:156:7	0	purāṇa	N	former	fix	one sense only; purāṇāni = former (things), the past
+11:156:8	0	anutthunāti	V	to lament	keep	
+11:156:9	0	jarā	N	old age	keep	
+11:156:9	1	vagga	N	chapter	keep	
+12:157:0	0	attan	N	self	keep	
+12:157:1	0	piya	N	dear	keep	
+12:157:3	0	rakkhati	V	to protect	keep	
+12:157:4	0	ta	PRON	it	keep	
+12:157:5	0	surakkhita	N	well protected	keep	
+12:157:7	0	aññatara	N	one of	fix	tiṇṇaṁ aññataraṁ yāmaṁ = one of the three watches
+12:157:9	0	paṭijaggati	V	to watch over	keep	
+12:157:10	0	paṇḍita	N	wise one	keep	
+12:158:0	2	putta	N	son	keep	
+12:158:0	3	thera	N	elder	keep	
+12:158:0	4	vatthu	N	story	keep	
+12:158:1	0	attan	N	self	keep	
+12:158:1	1	eva	P	just	fix	attānam eva paṭhamaṁ = oneself first (emphatic); "only" does not fit
+12:158:3	0	patirūpa	N	proper	fix	one sense only
+12:158:4	0	niveseti	V	to establish	keep	
+12:158:5	0	atha	P	then	keep	
+12:158:5	1	añña	N	another	keep	
+12:158:5	2	anusāsati	V	to instruct	keep	
+12:158:7	0	kilissati	V	to be blamed	keep	
+12:158:8	0	paṇḍita	N	wise one	keep	
+12:159:0	0	padhānika	N	devoted to effort	keep	
+12:159:0	2	thera	N	elder	keep	
+12:159:0	3	vatthu	N	story	keep	
+12:159:1	0	attan	N	self	keep	
+12:159:2	0	tathā	P	so	keep	
+12:159:3	0	karoti	V	to make	keep	
+12:159:4	0	yathā	P	as	keep	
+12:159:4	1	añña	N	another	keep	
+12:159:4	2	anusāsati	V	to instruct	keep	
+12:159:5	0	sudanta	N	well tamed	keep	
+12:159:6	0	vata	P	indeed	keep	
+12:159:7	0	dameti	V	to tame	keep	
+12:159:8	0	attan	N	self	keep	
+12:159:9	0	hi	P	for	keep	
+12:159:10	0	kira	P	truly (reportedly)	keep	
+12:160:0	3	vatthu	N	story	keep	
+12:160:1	0	attan	N	self	keep	

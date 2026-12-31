@@ -1,0 +1,38 @@
+at	k	lemma	pos	old	here	ped	reason
+21:294:3	0	hanati	V	kill	to kill	n781	wording: the sense is "to kill" (killing in the verse)
+21:294:10	0	hanati	V	kill	to kill	n781	wording: the sense is "to kill" (killing in the verse)
+21:295:2	0	hanati	V	kill	to kill	n781	wording: the sense is "to kill" (killing in the verse)
+21:295:8	0	hanati	V	kill	to kill	n781	wording: the sense is "to kill" (killing in the verse)
+1:5:2	0	hi	P	for	indeed	n783; Dh 5 (na hi, Na2)	na hi = emphatic "certainly not"; PED Na2 3 cites na hi Dh 5 (n381)
+5:62:9	0	hi	P	for	indeed	n783	emphatic: "even oneself is not one's own"; no reason given for anything before
+5:71:2	0	hi	P	for	indeed	n783	na hi = emphatic "certainly not" (PED Na2 3, n381), not causal
+5:75:2	0	hi	P	for	indeed	n783	emphatic at the start of the verse; no preceding statement it explains
+6:83:6	1	kāma	N	desiring	desire	n230	wording: "desiring" is not a sense; -kāma = desire (PED kāma 2)
+9:123:7	1	kāma	N	desiring	desire	n230	wording: "desiring" is not a sense; -kāma = desire (PED kāma 2)
+10:131:1	1	kāma	N	desiring	desire	n230	wording: "desiring" is not a sense; -kāma = desire (PED kāma 2)
+10:132:0	1	kāma	N	desiring	desire	n230	wording: "desiring" is not a sense; -kāma = desire (PED kāma 2)
+14:186:4	0	kāma	N	sensual pleasures	sensual pleasure	n230	wording: plural "sensual pleasures" -> the sense "sensual pleasure"
+14:186:8	0	kāma	N	sensual pleasures	sensual pleasure	n230	wording: plural "sensual pleasures" -> the sense "sensual pleasure"
+14:187:2	0	kāma	N	sensual pleasures	sensual pleasure	n230; Dh 187	wording: plural "sensual pleasures" -> the sense "sensual pleasure" (PED cites Dh 187 for the pleasures, n230)
+16:215:1	0	kāma	N	sensual pleasures	sensual pleasure	n230	wording: plural "sensual pleasures" -> the sense "sensual pleasure"
+24:346:11	0	kāma	N	sensual desire	sensual pleasure	n230	kāmasukha: "sensual desire" is not a sense; the pleasure of the senses
+26:415:6	0	kāma	N	sensual desire	sensual pleasure	n230	kāmabhava: "sensual desire" is not a sense; kāma-bhava = world of sense pleasures (PED n231)
+2:24:3	1	kamma	N	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"
+9:127:15	1	kamma	N	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"
+10:136:3	0	kamma	N	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"
+10:136:9	0	kamma	N	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"
+13:173:4	0	kamma	N	deed	deed (kamma)	n218; Dh 173	wording: "deed" alone is not a part of the short meaning; "deed (kamma)" (PED 2(d) cites Dh 173, n218)
+18:240:10	0	kamma	N	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"
+22:306:14	1	kamma	N	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"
+22:307:7	0	kamma	N	deed	deed (kamma)	n218	wording: "deed" alone is not a part of the short meaning; "deed (kamma)"
+22:312:3	0	kamma	N	deed	action	n218; Dh 312	PED 2(a) "doing in general, acting, action" cites Dh 312 (n218)
+25:376:6	1	kusala	N	skilful	good	n250; Dh 376	PED Kusala: "ācāra-k° good in conduct Dh 376" (n250)
+11:154:10	1	kūṭa	N	ridgepole	peak	n252; Dh 154	"ridgepole" is not a sense; PED Kūṭa2 (b) top of a house, roof, pinnacle, gaha° Dh 154 (n252)
+18:240:11	0	nayati	V	lead	to lead	n414; Dh 240	wording: "lead" -> "to lead"
+19:256:6	0	nayati	V	judge	to judge	n414; Dh 256	wording: "judge" -> "to judge"; PED Neti: pot. naye Dh 256 "to lead a cause = vinicchineyya" (n414)
+19:257:3	0	nayati	V	lead	to lead	n414; Dh 257	wording: "lead" -> "to lead"
+23:321:1	0	nayati	V	lead	to lead	n414	wording: "lead" -> "to lead"
+10:134:8	0	nibbāna	N	nibbana, extinguishing (of greed, hatred, delusion)	nibbana	n400	one part only: "nibbana", not the whole short meaning
+9:117:1	0	pāpa	N	evil	wrongdoing	n492; Dh 117	PED Pāpa 3 (nt.) evil, wrong doing, sin cites Dh 117 (n492)
+9:117:13	0	pāpa	N	evil	wrongdoing	n492; Dh 117	PED Pāpa 3 (nt.) wrong doing cites Dh 117 (n492)
+14:183:1	1	pāpa	N	evil	wrongdoing	n492; Dh 183	PED Pāpa 3 (nt.) wrong doing cites Dh 183 (n492)

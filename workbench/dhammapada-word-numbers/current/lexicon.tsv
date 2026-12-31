@@ -1,0 +1,1870 @@
+id	lemma	pos	count	first	gloss
+VA-PLI0001	mano	N	29	1:1:0	mind
+VA-PLI0002	pubbaṅgama	N	2	1:1:0	directed by
+VA-PLI0003	dhamma	N	60	1:1:1	Dhamma (the teaching); thing, phenomenon; nature, quality
+VA-PLI0004	seṭṭha	N	6	1:1:2	best
+VA-PLI0005	maya	N	3	1:1:3	made of, consisting of
+VA-PLI0006	ce	P	23	1:1:5	if
+VA-PLI0007	paduṭṭha	N	3	1:1:6	corrupt
+VA-PLI0008	bhāsati	V	8	1:1:7	to speak
+VA-PLI0009	vā	P	44	1:1:8	or
+VA-PLI0010	karoti	V	47	1:1:9	to do; to make
+VA-PLI0011	tato	P	13	1:1:11	from that; further
+VA-PLI0012	ta	PRON	187	1:1:12	that; he, she, it
+VA-PLI0013	dukkha	N	42	1:1:13	suffering, pain
+VA-PLI0014	anveti	V	4	1:1:13	to follow
+VA-PLI0015	cakka	N	1	1:1:14	wheel
+VA-PLI0016	iva	P	80	1:1:14	like
+VA-PLI0017	vahati	V	2	1:1:15	to carry
+VA-PLI0018	pada	N	21	1:1:16	foot; track; path; word
+VA-PLI0019	Maṭṭhakuṇḍalī	NAME	1	1:2:0	Maṭṭhakuṇḍalī (a brahmin's young son)
+VA-PLI0020	vatthu	N	281	1:2:0	story
+VA-PLI0021	pasanna	N	3	1:2:7	believing
+VA-PLI0022	sukha	N	55	1:2:14	happiness; pleasant
+VA-PLI0023	chāyā	N	1	1:2:15	shadow
+VA-PLI0024	a	P	241	1:2:16	not
+VA-PLI0025	apāyin	N	1	1:2:16	going away
+VA-PLI0026	Tissa	NAME	13	1:3:0	Tissa (name of several monks)
+VA-PLI0027	thera	N	81	1:3:0	senior
+VA-PLI0028	akkosati	V	2	1:3:1	to abuse
+VA-PLI0029	ahaṁ	PRON	57	1:3:2	I, me
+VA-PLI0030	vadhati	V	2	1:3:3	to strike
+VA-PLI0031	jināti	V	12	1:3:5	to conquer; to surpass
+VA-PLI0032	harati	V	3	1:3:7	to carry; to steal
+VA-PLI0033	ya	PRON	138	1:3:9	who; which
+VA-PLI0034	ca	P	205	1:3:10	and; but
+VA-PLI0035	upanayhati	V	2	1:3:12	to bear a grudge
+VA-PLI0036	vera	N	8	1:3:13	hatred
+VA-PLI0037	na	P	219	1:3:15	not
+VA-PLI0038	sammati	V	5	1:3:16	to cease
+VA-PLI0039	upasammati	V	4	1:4:13	to grow calm
+VA-PLI0040	Kāḷī	NAME	1	1:5:0	Kāḷī (a female yakkha)
+VA-PLI0041	yakkhinī	N	1	1:5:0	female yakkha
+VA-PLI0042	hi	P	40	1:5:2	for; indeed
+VA-PLI0043	idha	P	16	1:5:5	here; in this world
+VA-PLI0044	kudācanaṁ	P	2	1:5:6	at any time
+VA-PLI0045	eta	PRON	41	1:5:10	this
+VA-PLI0046	sanantana	N	1	1:5:12	eternal
+VA-PLI0047	Kosambaka	NAME	1	1:6:0	of Kosambī (the Kosambī monks)
+VA-PLI0048	para	N	27	1:6:1	other; beyond
+VA-PLI0049	vijānāti	V	10	1:6:4	to understand
+VA-PLI0050	ettha	P	4	1:6:5	here
+VA-PLI0051	yamati	V	1	1:6:6	to restrain
+VA-PLI0052	tattha	P	5	1:6:9	there; in that
+VA-PLI0053	medhaga	N	1	1:6:13	quarrel
+VA-PLI0054	Mahākāḷa	NAME	1	1:7:0	Mahākāḷa (a monk)
+VA-PLI0055	subha	N	6	1:7:1	beautiful; pleasant
+VA-PLI0056	anupassin	N	4	1:7:1	observing
+VA-PLI0057	viharati	V	7	1:7:2	to dwell
+VA-PLI0058	indriya	N	4	1:7:3	sense faculty
+VA-PLI0059	saṁvuta	N	11	1:7:4	restrained
+VA-PLI0060	bhojana	N	5	1:7:5	food
+VA-PLI0061	mattaññu	N	2	1:7:6	moderate
+VA-PLI0062	kusīta	N	3	1:7:7	indolent
+VA-PLI0063	hīna	N	3	1:7:8	low; lacking
+VA-PLI0064	vīriya	N	5	1:7:8	energy
+VA-PLI0065	ve	P	27	1:7:10	indeed
+VA-PLI0066	pasahati	V	3	1:7:11	to overcome
+VA-PLI0067	Māra	NAME	17	1:7:12	Māra (the tempter)
+VA-PLI0068	vāta	N	3	1:7:13	wind
+VA-PLI0069	rukkha	N	4	1:7:14	tree
+VA-PLI0070	dubbala	N	1	1:7:15	weak
+VA-PLI0071	susaṁvuta	N	2	1:8:3	well restrained
+VA-PLI0072	saddha	N	3	1:8:7	faithful; credulous
+VA-PLI0073	āraddha	N	1	1:8:8	begun
+VA-PLI0074	sela	N	2	1:8:14	rock; rocky
+VA-PLI0075	pabbata	N	6	1:8:15	mountain
+VA-PLI0076	Devadatta	NAME	3	1:9:0	Devadatta (the Buddha's cousin)
+VA-PLI0077	nikkasāva	N	1	1:9:1	free from impurity
+VA-PLI0078	kāsāva	N	4	1:9:2	yellow robe
+VA-PLI0079	vattha	N	1	1:9:4	garment
+VA-PLI0080	paridahati	V	1	1:9:5	to put on
+VA-PLI0081	apeta	N	3	1:9:6	without
+VA-PLI0082	dama	N	4	1:9:7	self-control
+VA-PLI0083	sacca	N	11	1:9:7	truth; true
+VA-PLI0084	arahati	V	3	1:9:10	to deserve
+VA-PLI0085	vanta	N	5	1:10:2	given up
+VA-PLI0086	kasāva	N	1	1:10:2	fault
+VA-PLI0087	sīla	N	12	1:10:3	ethical conduct
+VA-PLI0088	susamāhita	N	2	1:10:4	steadfast
+VA-PLI0089	upeta	N	2	1:10:5	endowed with
+VA-PLI0090	Sāriputta	NAME	10	1:11:0	Sāriputta (a chief disciple)
+VA-PLI0091	sāra	N	10	1:11:1	essence
+VA-PLI0092	mati	N	2	1:11:2	opinion
+VA-PLI0093	dassin	N	7	1:11:4	seeing
+VA-PLI0094	adhigacchati	V	10	1:11:7	to attain
+VA-PLI0095	micchā	P	6	1:11:8	wrong
+VA-PLI0096	saṅkappa	N	6	1:11:8	thought
+VA-PLI0097	gocara	N	8	1:11:8	pasture; range
+VA-PLI0098	jānāti	V	12	1:12:2	to know
+VA-PLI0099	sammā	P	10	1:12:8	rightly
+VA-PLI0100	Nanda	NAME	2	1:13:0	Nanda (a monk; a cowherd)
+VA-PLI0101	yathā	P	32	1:13:1	as
+VA-PLI0102	agāra	N	9	1:13:2	house
+VA-PLI0103	ducchanna	N	1	1:13:3	badly thatched
+VA-PLI0104	vuṭṭhi	N	2	1:13:4	rain
+VA-PLI0105	samativijjhati	V	4	1:13:5	to penetrate
+VA-PLI0106	evaṁ	P	18	1:13:6	thus
+VA-PLI0107	bhāvita	N	3	1:13:7	developed
+VA-PLI0108	citta	N	30	1:13:8	heart
+VA-PLI0109	rāga	N	14	1:13:9	passion
+VA-PLI0110	suchanna	N	1	1:14:2	well covered
+VA-PLI0111	subhāvita	N	2	1:14:7	well developed
+VA-PLI0112	Cunda	NAME	1	1:15:0	Cunda (a pork butcher)
+VA-PLI0113	sūkarika	N	1	1:15:0	pork-butcher
+VA-PLI0114	socati	V	8	1:15:2	to grieve
+VA-PLI0115	pecca	P	7	1:15:3	after death
+VA-PLI0116	pāpa	N	47	1:15:5	evil; wrongdoing
+VA-PLI0117	kārin	N	4	1:15:5	doing
+VA-PLI0118	ubhayattha	P	4	1:15:6	in both places
+VA-PLI0119	vihaññati	V	2	1:15:11	to be vexed
+VA-PLI0120	passati	V	29	1:15:12	to see
+VA-PLI0121	kamma	N	18	1:15:13	action, deed (kamma)
+VA-PLI0122	kiliṭṭha	N	1	1:15:13	unclean
+VA-PLI0123	attan	N	77	1:15:13	self, oneself
+VA-PLI0124	Dhammika	NAME	2	1:16:0	Dhammika (a lay follower; a monk)
+VA-PLI0125	upāsaka	N	8	1:16:0	lay devotee
+VA-PLI0126	modati	V	4	1:16:2	to rejoice
+VA-PLI0127	kata	N	24	1:16:5	done
+VA-PLI0128	puñña	N	18	1:16:5	merit
+VA-PLI0129	pamodati	V	2	1:16:11	to rejoice
+VA-PLI0130	visuddhi	N	5	1:16:13	purity
+VA-PLI0131	tappati	V	7	1:17:2	to be tormented
+VA-PLI0132	iti	P	30	1:17:10	thus
+VA-PLI0133	bhiyyo	P	4	1:17:12	more
+VA-PLI0134	duggati	N	5	1:17:14	realm of misery
+VA-PLI0135	gata	N	17	1:17:15	gone
+VA-PLI0136	Sumanā	NAME	1	1:18:0	Sumanā (Anāthapiṇḍika's daughter)
+VA-PLI0137	devī	N	2	1:18:0	queen; goddess
+VA-PLI0138	nandati	V	5	1:18:2	to rejoice
+VA-PLI0139	suggati	N	2	1:18:14	happy fate
+VA-PLI0140	dvi	N	5	1:19:0	two
+VA-PLI0141	sahāyaka	N	3	1:19:0	friend
+VA-PLI0142	bhikkhu	N	68	1:19:0	monk (bhikkhu)
+VA-PLI0143	bahu	N	14	1:19:1	much
+VA-PLI0144	api	P	50	1:19:1	even; also
+VA-PLI0145	saṁhita	N	5	1:19:3	connected with; to the point
+VA-PLI0146	kara	N	1	1:19:6	doing
+VA-PLI0147	hoti	V	41	1:19:7	to be
+VA-PLI0148	nara	N	12	1:19:8	man
+VA-PLI0149	pamatta	N	13	1:19:9	careless
+VA-PLI0150	gopa	N	1	1:19:10	cowherd
+VA-PLI0151	go	N	2	1:19:11	cow
+VA-PLI0152	gaṇeti	V	1	1:19:12	to count
+VA-PLI0153	bhāgavant	N	2	1:19:15	sharing in
+VA-PLI0154	sāmañña	N	3	1:19:16	recluseship
+VA-PLI0155	appa	N	11	1:20:0	little
+VA-PLI0156	anudhamma	N	1	1:20:6	in accordance with the Dhamma
+VA-PLI0157	cārin	N	7	1:20:6	living
+VA-PLI0158	dosa	N	9	1:20:8	hatred
+VA-PLI0159	pajahati	V	8	1:20:9	to give up
+VA-PLI0160	moha	N	5	1:20:10	delusion
+VA-PLI0161	pajānāti	V	2	1:20:11	to understand
+VA-PLI0162	suvimutta	N	1	1:20:12	well freed
+VA-PLI0163	upādiyati	V	3	1:20:13	to cling
+VA-PLI0164	huraṁ	P	3	1:20:16	in the other world
+VA-PLI0165	yamaka	N	4	1:20:22	pair
+VA-PLI0166	vagga	N	68	1:20:22	chapter
+VA-PLI0167	paṭhama	N	4	1:20:23	first
+VA-PLI0168	pamāda	N	26	2:21:0	carelessness
+VA-PLI0169	mata	N	4	2:21:1	dead
+VA-PLI0170	maccu	N	10	2:21:3	death
+VA-PLI0171	mīyati	V	1	2:21:7	to die
+VA-PLI0172	visesa	N	1	2:22:1	distinction
+VA-PLI0173	paṇḍita	N	29	2:22:4	wise
+VA-PLI0174	ariya	N	10	2:22:7	noble; noble one
+VA-PLI0175	rata	N	12	2:22:9	delighting in
+VA-PLI0176	jhāyin	N	7	2:23:1	meditating
+VA-PLI0177	sātatika	N	1	2:23:2	persevering
+VA-PLI0178	nicca	N	15	2:23:3	always; permanent
+VA-PLI0179	daḷha	N	8	2:23:4	firm
+VA-PLI0180	parakkama	N	2	2:23:4	effort
+VA-PLI0181	phusati	V	3	2:23:5	to touch; to reach
+VA-PLI0182	dhīra	N	18	2:23:6	wise
+VA-PLI0183	nibbāna	N	12	2:23:7	nibbana, extinguishing (of greed, hatred, delusion)
+VA-PLI0184	yogakkhema	N	1	2:23:8	peace from bondage
+VA-PLI0185	uttara	N	2	2:23:9	higher
+VA-PLI0186	Kumbaghosaka	NAME	1	2:24:0	Kumbhaghosaka (a rich man's son)
+VA-PLI0187	seṭṭhi	N	10	2:24:0	wealthy merchant
+VA-PLI0188	uṭṭhānavant	N	1	2:24:1	strenuous
+VA-PLI0189	satimant	N	5	2:24:2	mindful
+VA-PLI0190	suci	N	4	2:24:3	pure
+VA-PLI0191	nisāmeti	V	1	2:24:4	to observe
+VA-PLI0192	saṁyata	N	11	2:24:5	restrained
+VA-PLI0193	jīvin	N	2	2:24:6	living
+VA-PLI0194	yaso	N	2	2:24:8	fame
+VA-PLI0195	abhivaḍḍhati	V	1	2:24:8	to increase
+VA-PLI0196	Cūḷapanthaka	NAME	1	2:25:0	Cūḷapanthaka (a monk)
+VA-PLI0197	uṭṭhāna	N	3	2:25:1	rising; exertion
+VA-PLI0198	saṁyama	N	2	2:25:2	restraint
+VA-PLI0199	dīpa	N	3	2:25:5	island
+VA-PLI0200	medhāvin	N	10	2:25:7	wise
+VA-PLI0201	ogha	N	4	2:25:9	flood
+VA-PLI0202	abhikīrati	V	1	2:25:10	to overwhelm
+VA-PLI0203	bāla	N	31	2:26:0	foolish
+VA-PLI0204	nakkhatta	N	2	2:26:0	constellation; festival
+VA-PLI0205	saṅghuṭṭha	N	1	2:26:0	proclaimed
+VA-PLI0206	anuyuñjati	V	3	2:26:1	to pursue
+VA-PLI0207	dummedhin	N	1	2:26:3	foolish
+VA-PLI0208	jana	N	9	2:26:4	people
+VA-PLI0209	dhana	N	8	2:26:7	wealth
+VA-PLI0210	rakkhati	V	8	2:26:9	to guard; to protect
+VA-PLI0211	mā	P	14	2:27:0	do not
+VA-PLI0212	kāma	N	25	2:27:3	sensual pleasure; desire
+VA-PLI0213	rati	N	12	2:27:3	pleasure
+VA-PLI0214	santhava	N	1	2:27:3	intimacy
+VA-PLI0215	jhāyati	V	5	2:27:6	to meditate; to waste away
+VA-PLI0216	pappoti	V	1	2:27:7	to attain
+VA-PLI0217	vipula	N	3	2:27:8	great
+VA-PLI0218	Mahākassapa	NAME	4	2:28:0	Mahākassapa (a great disciple)
+VA-PLI0219	yadā	P	10	2:28:3	when
+VA-PLI0220	nudati	V	1	2:28:4	to drive away
+VA-PLI0221	paññā	N	18	2:28:6	wisdom
+VA-PLI0222	pāsāda	N	1	2:28:6	palace
+VA-PLI0223	āruhati	V	1	2:28:6	to climb
+VA-PLI0224	soka	N	15	2:28:7	grief
+VA-PLI0225	sokin	N	1	2:28:8	sorrowful
+VA-PLI0226	pajā	N	10	2:28:9	beings
+VA-PLI0227	ṭha	N	3	2:28:10	standing
+VA-PLI0228	bhūmi	N	3	2:28:11	ground; level
+VA-PLI0229	avekkhati	V	3	2:28:14	to look at
+VA-PLI0230	sutta	N	3	2:29:3	asleep
+VA-PLI0231	jāgara	N	1	2:29:4	watchful
+VA-PLI0232	bala	N	4	2:29:5	strength
+VA-PLI0233	assa	N	6	2:29:5	horse
+VA-PLI0234	sīgha	N	1	2:29:6	swift
+VA-PLI0235	jahati	V	14	2:29:7	to leave
+VA-PLI0236	yāti	V	9	2:29:8	to go
+VA-PLI0237	sumedhasa	N	1	2:29:9	wise
+VA-PLI0238	Magha	NAME	1	2:30:0	Magha (a young man, later Sakka)
+VA-PLI0239	Maghavant	NAME	1	2:30:2	Maghavā (Sakka, king of the gods)
+VA-PLI0240	deva	N	12	2:30:3	god, deity
+VA-PLI0241	seṭṭhatā	N	1	2:30:4	supremacy
+VA-PLI0242	pasaṁsati	V	5	2:30:7	to praise
+VA-PLI0243	garahita	N	1	2:30:9	blameworthy
+VA-PLI0244	sadā	P	11	2:30:10	always
+VA-PLI0245	aññatara	N	18	2:31:0	a certain
+VA-PLI0246	bhaya	N	22	2:31:4	fear
+VA-PLI0247	saṁyojana	N	4	2:31:6	fetter
+VA-PLI0248	aṇu	N	4	2:31:7	small
+VA-PLI0249	thūla	N	3	2:31:8	gross
+VA-PLI0250	ḍahati	V	3	2:31:9	to burn
+VA-PLI0251	aggi	N	8	2:31:10	fire
+VA-PLI0252	gacchati	V	17	2:31:11	to go
+VA-PLI0253	nigama	N	1	2:32:0	market town
+VA-PLI0254	vāsin	N	4	2:32:0	dwelling in
+VA-PLI0255	bhabba	N	1	2:32:6	capable
+VA-PLI0256	parihāna	N	1	2:32:7	decay
+VA-PLI0257	eva	P	34	2:32:8	just
+VA-PLI0258	santika	N	4	2:32:9	presence
+VA-PLI0259	dutiya	N	1	2:32:11	second
+VA-PLI0260	phandana	N	1	3:33:0	trembling
+VA-PLI0261	capala	N	1	3:33:1	fickle
+VA-PLI0262	dūrakkha	N	1	3:33:3	hard to guard
+VA-PLI0263	dunnivāraya	N	2	3:33:4	hard to check
+VA-PLI0264	uju	N	2	3:33:5	straight
+VA-PLI0265	usu	N	2	3:33:8	arrow
+VA-PLI0266	kāra	N	3	3:33:8	doer
+VA-PLI0267	tejana	N	3	3:33:9	arrow
+VA-PLI0268	vārija	N	1	3:34:0	fish
+VA-PLI0269	thala	N	2	3:34:1	dry land
+VA-PLI0270	khitta	N	3	3:34:2	thrown
+VA-PLI0271	oka	N	7	3:34:3	dwelling
+VA-PLI0272	ubbhata	N	1	3:34:3	pulled out
+VA-PLI0273	pariphandati	V	1	3:34:4	to tremble
+VA-PLI0274	ima	PRON	44	3:34:4	this
+VA-PLI0275	dheyya	N	2	3:34:6	realm
+VA-PLI0276	dunniggaha	N	1	3:35:1	hard to control
+VA-PLI0277	lahu	N	2	3:35:2	quick; quickly
+VA-PLI0278	yattha	P	12	3:35:3	where
+VA-PLI0279	nipātin	N	2	3:35:3	flying down
+VA-PLI0280	damatha	N	1	3:35:5	taming
+VA-PLI0281	sādhu	N	20	3:35:6	good; well
+VA-PLI0282	danta	N	11	3:35:8	tamed
+VA-PLI0283	āvaha	N	2	3:35:9	bringing
+VA-PLI0284	ukkaṇṭhita	N	1	3:36:0	dissatisfied
+VA-PLI0285	sududdasa	N	1	3:36:1	very hard to see
+VA-PLI0286	sunipuṇa	N	1	3:36:2	very subtle
+VA-PLI0287	gutta	N	4	3:36:8	guarded; guardian
+VA-PLI0288	Saṅgharakkhita	NAME	1	3:37:0	Saṅgharakkhita (a monk)
+VA-PLI0289	bhāgineyya	N	2	3:37:0	nephew
+VA-PLI0290	dūraṅgama	N	1	3:37:1	going far
+VA-PLI0291	eka	N	31	3:37:2	one; alone; a certain
+VA-PLI0292	cara	N	1	3:37:2	wandering
+VA-PLI0293	sarīra	N	5	3:37:3	body
+VA-PLI0294	guhā	N	1	3:37:4	cave
+VA-PLI0295	āsaya	N	1	3:37:4	abode
+VA-PLI0296	saṁyamati	V	2	3:37:7	to restrain
+VA-PLI0297	muccati	V	2	3:37:8	to be freed
+VA-PLI0298	bandhana	N	8	3:37:9	bond
+VA-PLI0299	Cittahattha	NAME	1	3:38:0	Cittahattha (a monk)
+VA-PLI0300	avaṭṭhita	N	1	3:38:1	settled
+VA-PLI0301	saddhamma	N	5	3:38:2	true Dhamma
+VA-PLI0302	pariplava	N	1	3:38:4	wavering
+VA-PLI0303	pasāda	N	1	3:38:4	faith
+VA-PLI0304	paripūrati	V	1	3:38:7	to become full
+VA-PLI0305	avassuta	N	1	3:39:0	lustful
+VA-PLI0306	anvāhata	N	1	3:39:1	struck
+VA-PLI0307	ceto	N	2	3:39:1	heart
+VA-PLI0308	pahīna	N	3	3:39:2	given up
+VA-PLI0309	atthi	V	69	3:39:3	to be
+VA-PLI0310	jāgarati	V	3	3:39:4	to be awake
+VA-PLI0311	pañca	N	16	3:40:0	five
+VA-PLI0312	sata	N	21	3:40:0	hundred
+VA-PLI0313	kumbha	N	3	3:40:1	jar
+VA-PLI0314	upama	N	6	3:40:1	like
+VA-PLI0315	kāya	N	18	3:40:2	body
+VA-PLI0316	vindati	V	6	3:40:3	to know; to find
+VA-PLI0317	nagara	N	3	3:40:4	city
+VA-PLI0318	ṭhapeti	V	1	3:40:6	to set up
+VA-PLI0319	yodheti	V	1	3:40:7	to fight
+VA-PLI0320	āvudha	N	1	3:40:9	weapon
+VA-PLI0321	jita	N	5	3:40:10	conquered; victory
+VA-PLI0322	nivesana	N	1	3:40:12	attachment
+VA-PLI0323	pūti	N	2	3:41:0	putrid
+VA-PLI0324	gatta	N	1	3:41:0	body
+VA-PLI0325	cira	N	4	3:41:1	long (time)
+VA-PLI0326	vata	P	6	3:41:2	indeed
+VA-PLI0327	pathavī	N	5	3:41:4	earth
+VA-PLI0328	adhiseti	V	1	3:41:5	to lie on
+VA-PLI0329	chuddha	N	1	3:41:6	thrown away
+VA-PLI0330	viññāṇa	N	1	3:41:7	consciousness
+VA-PLI0331	nirattha	N	1	3:41:8	useless
+VA-PLI0332	kaliṅgara	N	1	3:41:9	log
+VA-PLI0333	gopālaka	N	1	3:42:0	cowherd
+VA-PLI0334	disa	N	3	3:42:1	enemy
+VA-PLI0335	verin	N	7	3:42:6	hostile
+VA-PLI0336	pana	P	5	3:42:8	but
+VA-PLI0337	paṇihita	N	2	3:42:10	directed
+VA-PLI0338	pāpiya	N	2	3:42:12	worse
+VA-PLI0339	Soreyya	NAME	1	3:43:0	Soreyya (a man of Soreyya town)
+VA-PLI0340	mātar	N	7	3:43:3	mother
+VA-PLI0341	pitar	N	5	3:43:4	father
+VA-PLI0342	añña	N	12	3:43:6	other
+VA-PLI0343	ñātaka	N	1	3:43:9	relative
+VA-PLI0344	seyya	N	21	3:43:12	better
+VA-PLI0345	tatiya	N	2	3:43:17	third
+VA-PLI0346	ka	PRON	23	4:44:0	who; what
+VA-PLI0347	vicinati	V	2	4:44:3	to examine
+VA-PLI0348	Yama	NAME	4	4:44:4	Yama (lord of the dead)
+VA-PLI0349	loka	N	38	4:44:4	world
+VA-PLI0350	sadevaka	N	2	4:44:6	together with the gods
+VA-PLI0351	dhammapada	N	6	4:44:8	stanza of Dhamma; Dhammapada (book)
+VA-PLI0352	sudesita	N	2	4:44:9	well taught
+VA-PLI0353	kusala	N	7	4:44:10	skilful; good
+VA-PLI0354	puppha	N	14	4:44:11	flower
+VA-PLI0355	pacinati	V	4	4:44:12	to gather; to discern
+VA-PLI0356	sekha	N	2	4:45:0	learner (in training)
+VA-PLI0357	marīci	N	2	4:46:0	mirage
+VA-PLI0358	kammaṭṭhānika	N	1	4:46:0	meditator
+VA-PLI0359	pheṇa	N	1	4:46:1	foam
+VA-PLI0360	abhisambujjhati	V	1	4:46:5	to understand
+VA-PLI0361	chindati	V	13	4:46:6	to cut
+VA-PLI0362	papupphaka	N	1	4:46:8	flower-tipped (arrow)
+VA-PLI0363	dassana	N	7	4:46:9	seeing
+VA-PLI0364	rājan	N	13	4:46:10	king
+VA-PLI0365	Viṭaṭūbha	NAME	1	4:47:0	Viṭaṭūbha (a Kosalan king)
+VA-PLI0366	byāsatta	N	3	4:47:4	attached
+VA-PLI0367	gāma	N	4	4:47:7	village
+VA-PLI0368	mahant	N	16	4:47:8	great
+VA-PLI0369	ādiyati	V	6	4:47:10	to take
+VA-PLI0370	Patipūjikā	NAME	1	4:48:0	Patipūjikā (a devoted wife)
+VA-PLI0371	kumārī	N	1	4:48:0	girl
+VA-PLI0372	titta	N	1	4:48:6	satisfied
+VA-PLI0373	antaka	N	2	4:48:8	death
+VA-PLI0374	vasa	N	2	4:48:10	power
+VA-PLI0375	macchariya	N	2	4:49:0	stinginess
+VA-PLI0376	Kosiya	NAME	1	4:49:0	Kosiya (a stingy rich man)
+VA-PLI0377	bhamara	N	1	4:49:2	bee
+VA-PLI0378	vaṇṇa	N	4	4:49:4	colour; beauty
+VA-PLI0379	gandha	N	9	4:49:4	scent
+VA-PLI0380	heṭheti	V	1	4:49:4	to injure
+VA-PLI0381	paleti	V	1	4:49:5	to run away
+VA-PLI0382	rasa	N	8	4:49:6	flavour; juice
+VA-PLI0383	muni	N	7	4:49:9	sage
+VA-PLI0384	carati	V	21	4:49:10	to go about; to live
+VA-PLI0385	Pāveyya	NAME	1	4:50:0	of Pāvā (a town)
+VA-PLI0386	ājīvaka	N	2	4:50:0	Ajivaka ascetic
+VA-PLI0387	viloma	N	1	4:50:3	wrong
+VA-PLI0388	Chattapāṇi	NAME	1	4:51:0	Chattapāṇi (a lay follower)
+VA-PLI0389	rucira	N	2	4:51:2	beautiful
+VA-PLI0390	vaṇṇavant	N	2	4:51:4	beautiful
+VA-PLI0391	subhāsita	N	2	4:51:7	well spoken
+VA-PLI0392	vācā	N	12	4:51:8	speech
+VA-PLI0393	phala	N	11	4:51:9	fruit; result
+VA-PLI0394	sagandhaka	N	1	4:52:4	fragrant
+VA-PLI0395	saphala	N	1	4:52:8	bearing fruit
+VA-PLI0396	Visākhā	NAME	2	4:53:0	Visākhā (a chief lay woman)
+VA-PLI0397	rāsi	N	1	4:53:2	heap
+VA-PLI0398	mālā	N	1	4:53:4	garland
+VA-PLI0399	guṇa	N	2	4:53:4	strand; cluster
+VA-PLI0400	jāta	N	5	4:53:7	born; arisen; kind
+VA-PLI0401	macca	N	3	4:53:8	mortal
+VA-PLI0402	kattabba	N	1	4:53:9	to be done
+VA-PLI0403	Ānanda	NAME	5	4:54:0	Ānanda (the Buddha's attendant)
+VA-PLI0404	pañha	N	5	4:54:0	question
+VA-PLI0405	paṭivāta	N	3	4:54:3	against the wind
+VA-PLI0406	eti	V	8	4:54:3	to go; to come
+VA-PLI0407	candana	N	3	4:54:5	sandalwood
+VA-PLI0408	tagara	N	3	4:54:6	tagara (a fragrant shrub)
+VA-PLI0409	mallikā	N	1	4:54:6	jasmine
+VA-PLI0410	sant	N	11	4:54:8	good; existing
+VA-PLI0411	sabba	N	37	4:54:11	all
+VA-PLI0412	disā	N	2	4:54:12	direction
+VA-PLI0413	sappurisa	N	3	4:54:13	good man
+VA-PLI0414	pavāyati	V	1	4:54:14	to diffuse (a scent)
+VA-PLI0415	uppala	N	1	4:55:3	blue lotus
+VA-PLI0416	atha	P	16	4:55:4	then; but
+VA-PLI0417	vassikā	N	2	4:55:5	jasmine
+VA-PLI0418	piṇḍapāta	N	1	4:56:0	almsfood
+VA-PLI0419	dinna	N	7	4:56:0	given
+VA-PLI0420	matta	N	4	4:56:1	measure; mere
+VA-PLI0421	sīlavant	N	4	4:56:8	virtuous
+VA-PLI0422	vāti	V	1	4:56:10	to blow
+VA-PLI0423	uttama	N	12	4:56:12	highest
+VA-PLI0424	Godhika	NAME	1	4:57:0	Godhika (a monk)
+VA-PLI0425	parinibbāna	N	1	4:57:0	complete nibbana
+VA-PLI0426	sampanna	N	5	4:57:2	endowed with
+VA-PLI0427	vihārin	N	4	4:57:3	dwelling
+VA-PLI0428	aññā	N	2	4:57:4	perfect knowledge
+VA-PLI0429	vimutta	N	4	4:57:4	freed
+VA-PLI0430	magga	N	19	4:57:6	path
+VA-PLI0431	Garahadinna	NAME	1	4:58:0	Garahadinna (a follower of naked ascetics)
+VA-PLI0432	saṅkāra	N	2	4:58:2	rubbish
+VA-PLI0433	dhāna	N	1	4:58:2	receptacle
+VA-PLI0434	ujjhita	N	1	4:58:3	thrown out
+VA-PLI0435	patha	N	5	4:58:4	path
+VA-PLI0436	paduma	N	1	4:58:5	lotus
+VA-PLI0437	jāyati	V	16	4:58:7	to be born; to arise
+VA-PLI0438	rama	N	1	4:58:9	delighting
+VA-PLI0439	bhūta	N	9	4:59:1	become; beings; true
+VA-PLI0440	andha	N	2	4:59:2	blind
+VA-PLI0441	puthujjana	N	2	4:59:3	worldling
+VA-PLI0442	atirocati	V	1	4:59:4	to surpass in splendour
+VA-PLI0443	sammāsambuddha	N	3	4:59:6	perfectly enlightened one
+VA-PLI0444	sāvaka	N	11	4:59:6	disciple
+VA-PLI0445	catuttha	N	2	4:59:8	fourth
+VA-PLI0446	dīgha	N	5	5:60:0	long
+VA-PLI0447	ratti	N	11	5:60:2	night
+VA-PLI0448	santa	N	9	5:60:4	peaceful; tired
+VA-PLI0449	yojana	N	1	5:60:5	measure of length
+VA-PLI0450	saṁsāra	N	4	5:60:8	transmigration
+VA-PLI0451	saddhivihārika	N	1	5:61:0	co-resident
+VA-PLI0452	sadisa	N	2	5:61:4	equal
+VA-PLI0453	cariyā	N	3	5:61:5	conduct
+VA-PLI0454	sahāyatā	N	2	5:61:10	companionship
+VA-PLI0455	putta	N	13	5:62:1	son
+VA-PLI0456	kuto	P	8	5:62:12	from where
+VA-PLI0457	gaṇṭhi	N	1	5:63:0	block
+VA-PLI0458	bhedaka	N	1	5:63:0	breaking
+VA-PLI0459	cora	N	1	5:63:0	thief
+VA-PLI0460	maññati	V	3	5:63:3	to think
+VA-PLI0461	bālya	N	1	5:63:4	foolishness
+VA-PLI0462	mānin	N	1	5:63:11	proud
+VA-PLI0463	vuccati	V	11	5:63:15	to be called
+VA-PLI0464	Udāyin	NAME	1	5:64:0	Udāyī (a monk)
+VA-PLI0465	yāvajīvaṁ	P	1	5:64:1	all one's life
+VA-PLI0466	payirupāsati	V	2	5:64:5	to attend on
+VA-PLI0467	dabbī	N	1	5:64:10	spoon
+VA-PLI0468	sūpa	N	2	5:64:11	soup
+VA-PLI0469	tiṁsa	N	2	5:65:0	thirty
+VA-PLI0470	Pāveyyaka	NAME	2	5:65:0	of Pāvā (the thirty monks)
+VA-PLI0471	muhutta	N	3	5:65:1	moment
+VA-PLI0472	viññu	N	2	5:65:3	wise
+VA-PLI0473	khippa	N	5	5:65:6	quickly
+VA-PLI0474	jivhā	N	2	5:65:9	tongue
+VA-PLI0475	Suppabuddha	NAME	2	5:66:0	Suppabuddha (a leper)
+VA-PLI0476	kuṭṭhin	N	1	5:66:0	leper
+VA-PLI0477	dummedha	N	7	5:66:3	stupid
+VA-PLI0478	mitta	N	6	5:66:4	friend
+VA-PLI0479	pāpaka	N	6	5:66:7	bad
+VA-PLI0480	kaṭuka	N	2	5:66:11	bitter
+VA-PLI0481	kassaka	N	1	5:67:0	farmer
+VA-PLI0482	anutappati	V	3	5:67:8	to regret
+VA-PLI0483	assu	N	1	5:67:10	tear (crying)
+VA-PLI0484	mukha	N	3	5:67:10	mouth; face; entrance
+VA-PLI0485	rodati	V	1	5:67:11	to weep
+VA-PLI0486	vipāka	N	2	5:67:12	result
+VA-PLI0487	paṭisevati	V	2	5:67:13	to indulge in
+VA-PLI0488	Sumana	NAME	2	5:68:0	Sumana (a garland maker)
+VA-PLI0489	mālākāra	N	1	5:68:0	garland-maker
+VA-PLI0490	patīta	N	1	5:68:9	pleased
+VA-PLI0491	sumana	N	1	5:68:10	glad
+VA-PLI0492	Uppalavaṇṇā	NAME	2	5:69:0	Uppalavaṇṇā (a chief nun)
+VA-PLI0493	therī	N	10	5:69:0	female thera
+VA-PLI0494	madhu	N	1	5:69:1	honey
+VA-PLI0495	yāva	P	6	5:69:4	as long as; as far as
+VA-PLI0496	paccati	V	6	5:69:7	to suffer
+VA-PLI0497	nigacchati	V	2	5:69:14	to undergo
+VA-PLI0498	Jambuka	NAME	1	5:70:0	Jambuka (a monk)
+VA-PLI0499	māsa	N	4	5:70:1	month
+VA-PLI0500	kusa	N	2	5:70:3	kusa grass
+VA-PLI0501	agga	N	4	5:70:3	tip; best part
+VA-PLI0502	bhuñjati	V	3	5:70:5	to eat
+VA-PLI0503	saṅkhāta	N	1	5:70:9	recognized
+VA-PLI0504	kalā	N	1	5:70:10	fraction
+VA-PLI0505	agghati	V	1	5:70:11	to be worth
+VA-PLI0506	soḷasa	N	5	5:70:12	sixteen; sixteenth
+VA-PLI0507	ahi	N	1	5:71:0	snake
+VA-PLI0508	peta	N	4	5:71:0	ghost
+VA-PLI0509	sajju	P	1	5:71:6	newly
+VA-PLI0510	khīra	N	1	5:71:6	milk
+VA-PLI0511	mucchati	V	1	5:71:7	to curdle
+VA-PLI0512	bhasman	N	1	5:71:10	ashes
+VA-PLI0513	channa	N	1	5:71:10	covered
+VA-PLI0514	pāvaka	N	2	5:71:11	fire
+VA-PLI0515	saṭṭhi	N	1	5:72:0	sixty
+VA-PLI0516	kūṭa	N	2	5:72:0	hammer; peak
+VA-PLI0517	attha	N	20	5:72:2	welfare; need; meaning; case
+VA-PLI0518	ñatta	N	1	5:72:3	intelligence
+VA-PLI0519	hanati	V	10	5:72:6	to kill; to destroy
+VA-PLI0520	sukka	N	2	5:72:8	bright; good
+VA-PLI0521	aṁsa	N	1	5:72:8	part
+VA-PLI0522	muddhan	N	1	5:72:9	head
+VA-PLI0523	vipāteti	V	1	5:72:10	to tear open
+VA-PLI0524	Citta	NAME	2	5:73:0	Citta (a householder)
+VA-PLI0525	gahapati	N	2	5:73:0	householder
+VA-PLI0526	bhāvanā	N	2	5:73:2	cultivation
+VA-PLI0527	icchati	V	7	5:73:2	to wish
+VA-PLI0528	purekkhāra	N	1	5:73:3	deference
+VA-PLI0529	āvāsa	N	1	5:73:5	dwelling
+VA-PLI0530	issariya	N	1	5:73:7	rulership
+VA-PLI0531	pūjā	N	2	5:73:8	honour
+VA-PLI0532	kula	N	3	5:73:9	family; household
+VA-PLI0533	gihin	N	1	5:74:3	householder
+VA-PLI0534	pabbajita	N	4	5:74:4	one gone forth
+VA-PLI0535	ubha	N	5	5:74:5	both
+VA-PLI0536	ativasa	N	1	5:74:6	under the rule of
+VA-PLI0537	kicca	N	8	5:74:8	duty
+VA-PLI0538	ci	P	10	5:74:9	any (indefinite)
+VA-PLI0539	icchā	N	5	5:74:13	desire
+VA-PLI0540	māna	N	5	5:74:14	pride
+VA-PLI0541	vaḍḍhati	V	7	5:74:16	to grow
+VA-PLI0542	vana	N	13	5:75:0	forest
+VA-PLI0543	sāmaṇera	N	8	5:75:0	novice
+VA-PLI0544	lābha	N	8	5:75:3	gain
+VA-PLI0545	upanisā	N	1	5:75:3	means
+VA-PLI0546	gāmin	N	3	5:75:5	leading to; going
+VA-PLI0547	abhijānāti	V	4	5:75:7	to know fully
+VA-PLI0548	buddha	N	24	5:75:9	Buddha, awakened one
+VA-PLI0549	sakkāra	N	1	5:75:11	honour
+VA-PLI0550	abhinandati	V	2	5:75:12	to rejoice at
+VA-PLI0551	viveka	N	2	5:75:13	seclusion
+VA-PLI0552	anubrūheti	V	1	5:75:13	to devote oneself to
+VA-PLI0553	pañcama	N	2	5:75:15	fifth
+VA-PLI0554	nidhi	N	1	6:76:0	treasure
+VA-PLI0555	pavattar	N	1	6:76:1	expounder
+VA-PLI0556	vajja	N	12	6:76:4	fault
+VA-PLI0557	niggaṇhāti	V	2	6:76:5	to restrain; to rebuke
+VA-PLI0558	vādin	N	5	6:76:5	speaking
+VA-PLI0559	tādisa	N	4	6:76:7	such
+VA-PLI0560	bhajati	V	9	6:76:9	to associate with
+VA-PLI0561	Assaji	NAME	1	6:77:0	Assaji (a monk)
+VA-PLI0562	Punabbasuka	NAME	1	6:77:0	Punabbasuka (a monk)
+VA-PLI0563	ovadati	V	1	6:77:1	to advise
+VA-PLI0564	anusāsati	V	3	6:77:1	to instruct
+VA-PLI0565	sabbha	N	1	6:77:2	courteous
+VA-PLI0566	nivāreti	V	2	6:77:4	to hold back
+VA-PLI0567	piya	N	23	6:77:7	dear; pleasant
+VA-PLI0568	Channa	NAME	1	6:78:0	Channa (the Buddha's charioteer, later a monk)
+VA-PLI0569	purisa	N	11	6:78:7	man
+VA-PLI0570	adhama	N	1	6:78:7	lowest
+VA-PLI0571	kalyāṇa	N	3	6:78:10	good
+VA-PLI0572	Mahākappina	NAME	1	6:79:0	Mahākappina (a monk, once a king)
+VA-PLI0573	pīti	N	4	6:79:1	joy
+VA-PLI0574	seti	V	6	6:79:3	to lie down
+VA-PLI0575	vippasanna	N	3	6:79:4	clear
+VA-PLI0576	pavedita	N	2	6:79:6	made known
+VA-PLI0577	ramati	V	6	6:79:9	to delight
+VA-PLI0578	Paṇḍita	NAME	1	6:80:0	Paṇḍita (a novice)
+VA-PLI0579	udaka	N	2	6:80:1	water
+VA-PLI0580	neti	V	5	6:80:2	to lead
+VA-PLI0581	nettika	N	2	6:80:3	one who makes conduits
+VA-PLI0582	nameti	V	4	6:80:5	to bend
+VA-PLI0583	dāru	N	3	6:80:7	wood
+VA-PLI0584	tacchaka	N	2	6:80:9	carpenter
+VA-PLI0585	dameti	V	4	6:80:11	to tame
+VA-PLI0586	Lakuṇḍakabhaddiya	NAME	3	6:81:0	Lakuṇḍaka Bhaddiya (a monk)
+VA-PLI0587	ghana	N	1	6:81:3	solid
+VA-PLI0588	samīrati	V	1	6:81:6	to be moved
+VA-PLI0589	nindā	N	2	6:81:8	blame
+VA-PLI0590	pasaṁsā	N	1	6:81:8	praise
+VA-PLI0591	samiñjati	V	1	6:81:10	to be shaken
+VA-PLI0592	Kāṇā	NAME	1	6:82:0	Kāṇā (a young woman; her mother's story)
+VA-PLI0593	rahada	N	2	6:82:2	lake
+VA-PLI0594	gambhīra	N	2	6:82:3	deep
+VA-PLI0595	āvila	N	2	6:82:5	disturbed
+VA-PLI0596	suṇāti	V	5	6:82:8	to hear
+VA-PLI0597	vippasīdati	V	1	6:82:9	to be pleased
+VA-PLI0598	sabbattha	P	5	6:83:1	everywhere
+VA-PLI0599	cajati	V	2	6:83:4	to give up
+VA-PLI0600	lapeti	V	1	6:83:7	to talk
+VA-PLI0601	phuṭṭha	N	1	6:83:10	touched
+VA-PLI0602	ucca	N	1	6:83:15	high
+VA-PLI0603	avaca	N	1	6:83:15	low
+VA-PLI0604	dasseti	V	1	6:83:17	to point out
+VA-PLI0605	hetu	N	2	6:84:2	for the sake of
+VA-PLI0606	raṭṭha	N	4	6:84:11	kingdom
+VA-PLI0607	samiddhi	N	1	6:84:15	success
+VA-PLI0608	paññavant	N	2	6:84:18	wise
+VA-PLI0609	dhammika	N	1	6:84:19	righteous
+VA-PLI0610	savana	N	3	6:85:0	hearing; flowing
+VA-PLI0611	appaka	N	2	6:85:1	few; little
+VA-PLI0612	manussa	N	7	6:85:3	human being
+VA-PLI0613	pāra	N	8	6:85:6	the other shore
+VA-PLI0614	itara	N	3	6:85:8	other
+VA-PLI0615	tīra	N	1	6:85:10	shore
+VA-PLI0616	anudhāvati	V	1	6:85:10	to run after
+VA-PLI0617	kho	P	5	6:86:2	indeed
+VA-PLI0618	akkhāta	N	3	6:86:3	proclaimed
+VA-PLI0619	anuvattin	N	1	6:86:5	following
+VA-PLI0620	suduttara	N	1	6:86:10	very hard to escape
+VA-PLI0621	āgantuka	N	1	6:87:0	newcomer
+VA-PLI0622	kaṇha	N	1	6:87:1	dark
+VA-PLI0623	vippajahati	V	2	6:87:3	to give up
+VA-PLI0624	bhāveti	V	3	6:87:5	to develop
+VA-PLI0625	āgacchati	V	5	6:87:8	to come to
+VA-PLI0626	dūrama	N	1	6:87:11	absence of enjoyment
+VA-PLI0627	tatra	P	2	6:88:0	there; in this
+VA-PLI0628	abhirati	N	1	6:88:0	delight
+VA-PLI0629	kiñcana	N	7	6:88:3	attachment
+VA-PLI0630	pariyodapeti	V	1	6:88:4	to cleanse
+VA-PLI0631	kilesa	N	1	6:88:6	impurity
+VA-PLI0632	sambodhi	N	1	6:89:1	highest enlightenment
+VA-PLI0633	aṅga	N	1	6:89:1	constituent part
+VA-PLI0634	ādāna	N	6	6:89:5	attachment
+VA-PLI0635	paṭinissagga	N	1	6:89:5	giving up
+VA-PLI0636	khīṇa	N	4	6:89:9	destroyed
+VA-PLI0637	āsava	N	13	6:89:9	outflow
+VA-PLI0638	jutimant	N	1	6:89:10	brilliant
+VA-PLI0639	parinibbuta	N	1	6:89:13	completely calmed
+VA-PLI0640	chaṭṭha	N	1	6:89:15	sixth
+VA-PLI0641	addhan	N	2	7:90:0	journey; time
+VA-PLI0642	visoka	N	1	7:90:1	free from grief
+VA-PLI0643	vippamutta	N	6	7:90:2	released
+VA-PLI0644	sabbadhi	P	2	7:90:3	everywhere
+VA-PLI0645	gantha	N	2	7:90:4	bond
+VA-PLI0646	pariḷāha	N	1	7:90:5	fever
+VA-PLI0647	vijjati	V	13	7:90:7	to be found
+VA-PLI0648	uyyuñjati	V	1	7:91:1	to depart
+VA-PLI0649	niketa	N	1	7:91:4	abode
+VA-PLI0650	haṁsa	N	3	7:91:7	swan
+VA-PLI0651	pallala	N	2	7:91:8	pond
+VA-PLI0652	Belaṭṭhasīsa	NAME	1	7:92:0	Belaṭṭhasīsa (an elder monk)
+VA-PLI0653	sannicaya	N	1	7:92:2	hoarding
+VA-PLI0654	pariññāta	N	1	7:92:5	well understood
+VA-PLI0655	suññata	N	2	7:92:6	emptiness
+VA-PLI0656	nimitta	N	2	7:92:7	mark
+VA-PLI0657	vimokkha	N	2	7:92:9	deliverance
+VA-PLI0658	ākāsa	N	5	7:92:12	sky
+VA-PLI0659	sakunta	N	2	7:92:13	bird
+VA-PLI0660	gati	N	4	7:92:14	course; destiny; state
+VA-PLI0661	durannaya	N	2	7:92:16	hard to trace
+VA-PLI0662	Anuruddha	NAME	1	7:93:0	Anuruddha (the Buddha's cousin, a monk)
+VA-PLI0663	parikkhīṇa	N	5	7:93:2	exhausted
+VA-PLI0664	āhāra	N	1	7:93:3	food
+VA-PLI0665	nissita	N	2	7:93:5	attached to
+VA-PLI0666	Mahākaccāyana	NAME	1	7:94:0	Mahākaccāyana (a chief disciple)
+VA-PLI0667	samatha	N	1	7:94:2	calm
+VA-PLI0668	sārathi	N	2	7:94:5	charioteer
+VA-PLI0669	sudanta	N	4	7:94:6	well tamed
+VA-PLI0670	piheti	V	5	7:94:11	to envy
+VA-PLI0671	tādin	N	4	7:94:12	such
+VA-PLI0672	sama	N	10	7:95:1	equal; impartially
+VA-PLI0673	virujjhati	V	1	7:95:3	to be obstructed
+VA-PLI0674	indakhīla	N	1	7:95:4	Indra's post
+VA-PLI0675	subbata	N	2	7:95:6	devout
+VA-PLI0676	kaddama	N	1	7:95:8	mud
+VA-PLI0677	bhavati	V	11	7:95:11	to be
+VA-PLI0678	Kosambī	NAME	1	7:96:0	Kosambī (a city)
+VA-PLI0679	upasanta	N	3	7:96:11	calmed
+VA-PLI0680	kataññu	N	1	7:97:2	grateful
+VA-PLI0681	sandhi	N	1	7:97:4	connection
+VA-PLI0682	cheda	N	1	7:97:4	cutting
+VA-PLI0683	hata	N	1	7:97:8	destroyed
+VA-PLI0684	avakāsa	N	1	7:97:8	opportunity
+VA-PLI0685	āsā	N	2	7:97:9	longing
+VA-PLI0686	porisa	N	1	7:97:12	man
+VA-PLI0687	khadiravaniya	N	1	7:98:0	of the acacia forest
+VA-PLI0688	Revata	NAME	2	7:98:0	Revata (an elder monk)
+VA-PLI0689	yadi	P	3	7:98:3	or
+VA-PLI0690	arañña	N	4	7:98:4	forest
+VA-PLI0691	ninna	N	1	7:98:5	low ground
+VA-PLI0692	arahant	N	7	7:98:11	perfected one (arahant)
+VA-PLI0693	rāmaṇeyyaka	N	1	7:98:14	pleasant
+VA-PLI0694	itthī	N	4	7:99:0	woman
+VA-PLI0695	ramaṇīya	N	1	7:99:1	delightful
+VA-PLI0696	vīta	N	7	7:99:7	free from
+VA-PLI0697	gavesin	N	3	7:99:11	seeking
+VA-PLI0698	sattama	N	1	7:99:13	seventh
+VA-PLI0699	sahassa	N	9	8:100:0	thousand
+VA-PLI0700	Bāhiya	NAME	1	8:101:0	Bāhiya (a monk)
+VA-PLI0701	dārucīriya	N	1	8:101:0	wood-barked
+VA-PLI0702	gāthā	N	11	8:101:3	verse
+VA-PLI0703	Kuṇḍalakesī	NAME	1	8:102:0	Kuṇḍalakesī (a nun)
+VA-PLI0704	saṅgāma	N	2	8:103:3	battle
+VA-PLI0705	mānusa	N	3	8:103:4	human
+VA-PLI0706	saṅgāmaji	N	1	8:103:10	victorious in battle
+VA-PLI0707	pucchaka	N	1	8:104:0	asking
+VA-PLI0708	brāhmaṇa	N	71	8:104:0	brahmin
+VA-PLI0709	have	P	4	8:104:2	indeed
+VA-PLI0710	posa	N	3	8:104:10	man
+VA-PLI0711	gandhabba	N	2	8:105:3	gandhabba (heavenly musician)
+VA-PLI0712	saha	P	2	8:105:6	together with
+VA-PLI0713	brahman	N	2	8:105:7	Brahmā (a high deity)
+VA-PLI0714	apajita	N	1	8:105:9	defeat
+VA-PLI0715	tathārūpa	N	1	8:105:11	such
+VA-PLI0716	jantu	N	6	8:105:12	creature
+VA-PLI0717	mātula	N	1	8:106:1	mother's brother
+VA-PLI0718	yajati	V	2	8:106:6	to sacrifice
+VA-PLI0719	samā	N	1	8:106:8	year
+VA-PLI0720	pūjeti	V	4	8:106:12	to honour
+VA-PLI0721	pūjanā	N	2	8:106:14	veneration
+VA-PLI0722	vassa	N	11	8:106:17	year; rain
+VA-PLI0723	huta	N	3	8:106:18	sacrificed
+VA-PLI0724	paricarati	V	1	8:107:7	to worship
+VA-PLI0725	yiṭṭha	N	1	8:108:4	offered
+VA-PLI0726	saṁvacchara	N	1	8:108:9	year
+VA-PLI0727	apekkha	N	1	8:108:11	looking for
+VA-PLI0728	catu	N	8	8:108:15	four
+VA-PLI0729	bhāga	N	1	8:108:15	part
+VA-PLI0730	abhivādana	N	2	8:108:16	respectful greeting
+VA-PLI0731	Āyuvaḍḍhana	NAME	1	8:109:0	Āyuvaḍḍhana (a boy)
+VA-PLI0732	kumāra	N	3	8:109:0	boy; son
+VA-PLI0733	sīlin	N	1	8:109:1	having the disposition
+VA-PLI0734	vuḍḍha	N	1	8:109:3	old
+VA-PLI0735	apacāyin	N	1	8:109:3	honouring
+VA-PLI0736	āyu	N	2	8:109:7	life
+VA-PLI0737	Saṅkicca	NAME	1	8:110:0	Saṅkicca (a novice monk)
+VA-PLI0738	jīvati	V	11	8:110:4	to live
+VA-PLI0739	dussīla	N	3	8:110:5	of bad character
+VA-PLI0740	samāhita	N	4	8:110:6	composed
+VA-PLI0741	aha	N	6	8:110:7	day
+VA-PLI0742	jīvita	N	11	8:110:8	life
+VA-PLI0743	Khāṇukoṇḍañña	NAME	1	8:111:0	Khāṇukoṇḍañña (an elder monk)
+VA-PLI0744	duppañña	N	2	8:111:5	unwise
+VA-PLI0745	Sabbadāsa	NAME	1	8:112:0	Sabbadāsa (an elder monk)
+VA-PLI0746	ārabhati	V	1	8:112:10	to begin
+VA-PLI0747	Paṭācārā	NAME	2	8:113:0	Paṭācārā (a nun)
+VA-PLI0748	udaya	N	3	8:113:6	rise
+VA-PLI0749	vaya	N	5	8:113:6	decay; age
+VA-PLI0750	Kisāgotamī	NAME	3	8:114:0	Kisāgotamī (a nun)
+VA-PLI0751	Bahuputtikā	NAME	1	8:115:0	Bahuputtikā (a nun)
+VA-PLI0752	aṭṭhama	N	1	8:115:13	eighth
+VA-PLI0753	abhittharati	V	1	9:116:0	to make haste
+VA-PLI0754	dandha	N	1	9:116:5	slow
+VA-PLI0755	Seyyasaka	NAME	1	9:117:0	Seyyasaka (a monk)
+VA-PLI0756	punappunaṁ	P	6	9:117:7	again and again
+VA-PLI0757	chanda	N	3	9:117:10	desire
+VA-PLI0758	uccaya	N	2	9:117:14	accumulation
+VA-PLI0759	Lājā	NAME	1	9:118:0	Lājā (a goddess)
+VA-PLI0760	devadhītā	N	1	9:118:0	female deva
+VA-PLI0761	Anāthapiṇḍika	NAME	2	9:119:0	Anāthapiṇḍika (a wealthy lay supporter)
+VA-PLI0762	bhadra	N	10	9:119:3	good; good deed; hail to thee
+VA-PLI0763	parikkhāra	N	1	9:121:0	requisite
+VA-PLI0764	avamaññati	V	2	9:121:1	to disregard
+VA-PLI0765	uda	N	5	9:121:6	water
+VA-PLI0766	bindu	N	3	9:121:6	drop
+VA-PLI0767	nipāta	N	3	9:121:6	falling
+VA-PLI0768	pūrati	V	4	9:121:8	to become full
+VA-PLI0769	thoka	N	6	9:121:12	little
+VA-PLI0770	ācināti	V	2	9:121:14	to accumulate
+VA-PLI0771	Biḷālapādaka	NAME	1	9:122:0	Biḷālapādaka (a merchant)
+VA-PLI0772	Mahādhana	NAME	3	9:123:0	Mahādhana (a merchant; a rich man's son)
+VA-PLI0773	vāṇija	N	4	9:123:0	merchant
+VA-PLI0774	sattha	N	1	9:123:4	caravan
+VA-PLI0775	visa	N	3	9:123:6	poison
+VA-PLI0776	parivajjeti	V	2	9:123:9	to avoid
+VA-PLI0777	Kukkuṭamitta	NAME	1	9:124:0	Kukkuṭamitta (a hunter)
+VA-PLI0778	nesāda	N	1	9:124:0	hunter
+VA-PLI0779	pāṇi	N	3	9:124:1	hand
+VA-PLI0780	vaṇa	N	2	9:124:3	wound
+VA-PLI0781	Koka	NAME	1	9:125:0	Koka (a hunter)
+VA-PLI0782	sunakha	N	1	9:125:0	dog
+VA-PLI0783	luddaka	N	1	9:125:0	hunter
+VA-PLI0784	dussati	V	2	9:125:4	to do wrong
+VA-PLI0785	suddha	N	6	9:125:5	pure
+VA-PLI0786	aṅgaṇa	N	4	9:125:7	blemish
+VA-PLI0787	pacceti	V	1	9:125:10	to come back to
+VA-PLI0788	sukhuma	N	1	9:125:12	subtle
+VA-PLI0789	rajo	N	3	9:125:13	dust; impurity
+VA-PLI0790	maṇikāra	N	1	9:126:0	jeweller
+VA-PLI0791	kulūpaka	N	1	9:126:0	frequenting a family
+VA-PLI0792	gabbha	N	2	9:126:1	womb
+VA-PLI0793	uppajjati	V	2	9:126:2	to arise; to be reborn
+VA-PLI0794	niraya	N	11	9:126:3	hell
+VA-PLI0795	kammin	N	1	9:126:4	doing
+VA-PLI0796	sagga	N	4	9:126:5	heaven
+VA-PLI0797	sugatin	N	1	9:126:6	righteous
+VA-PLI0798	parinibbāti	V	1	9:126:8	to become emancipated
+VA-PLI0799	ti	N	6	9:127:0	three
+VA-PLI0800	antalikkha	N	2	9:127:2	air
+VA-PLI0801	samudda	N	2	9:127:4	ocean
+VA-PLI0802	majjha	N	4	9:127:4	middle
+VA-PLI0803	vivara	N	2	9:127:7	cleft
+VA-PLI0804	pavisati	V	2	9:127:8	to enter
+VA-PLI0805	jagatī	N	2	9:127:12	world
+VA-PLI0806	padesa	N	3	9:127:12	place
+VA-PLI0807	ṭhita	N	2	9:127:13	standing
+VA-PLI0808	Sakya	NAME	2	9:128:0	Sakya (the Buddha's clan)
+VA-PLI0809	navama	N	1	9:128:17	ninth
+VA-PLI0810	tasati	V	2	10:129:1	to tremble
+VA-PLI0811	daṇḍa	N	15	10:129:2	stick; punishment
+VA-PLI0812	bhāyati	V	1	10:129:4	to fear
+VA-PLI0813	upamā	N	2	10:129:7	example
+VA-PLI0814	ghāteti	V	3	10:129:12	to kill
+VA-PLI0815	cha	N	1	10:130:0	six
+VA-PLI0816	vaggiya	N	1	10:130:0	belonging to a group
+VA-PLI0817	sambahula	N	9	10:131:0	many
+VA-PLI0818	kumāraka	N	1	10:131:0	boy
+VA-PLI0819	vihiṁsati	V	1	10:131:5	to hurt
+VA-PLI0820	esati	V	2	10:131:7	to seek
+VA-PLI0821	labhati	V	8	10:131:11	to get
+VA-PLI0822	hiṁsati	V	2	10:132:5	to hurt; to kill
+VA-PLI0823	Koṇḍadhāna	NAME	1	10:133:0	Koṇḍadhāna (an elder monk)
+VA-PLI0824	vatti	V	1	10:133:1	to say
+VA-PLI0825	pharusa	N	2	10:133:2	harsh
+VA-PLI0826	vutta	N	1	10:133:4	said
+VA-PLI0827	paṭivadati	V	1	10:133:5	to answer
+VA-PLI0828	tvaṁ	PRON	22	10:133:6	you
+VA-PLI0829	sārambha	N	2	10:133:9	anger
+VA-PLI0830	kathā	N	1	10:133:9	talk
+VA-PLI0831	paṭidaṇḍa	N	1	10:133:10	retribution
+VA-PLI0832	sace	P	3	10:134:0	if
+VA-PLI0833	ereti	V	1	10:134:1	to move
+VA-PLI0834	kaṁsa	N	1	10:134:3	bronze gong
+VA-PLI0835	upahata	N	1	10:134:4	spoilt
+VA-PLI0836	patta	N	4	10:134:7	attained; leaf
+VA-PLI0837	uposathika	N	1	10:135:0	observing the fast day
+VA-PLI0838	gopāla	N	1	10:135:3	cowherd
+VA-PLI0839	pājeti	V	2	10:135:5	to drive
+VA-PLI0840	jarā	N	12	10:135:8	old age
+VA-PLI0841	pāṇin	N	1	10:135:14	living being
+VA-PLI0842	ajagara	N	1	10:136:0	python
+VA-PLI0843	bujjhati	V	2	10:136:7	to understand
+VA-PLI0844	sa	N	7	10:136:8	own
+VA-PLI0845	daḍḍha	N	1	10:136:11	burnt
+VA-PLI0846	Mahāmoggallāna	NAME	3	10:137:0	Mahāmoggallāna (a chief disciple)
+VA-PLI0847	dasa	N	8	10:137:6	ten
+VA-PLI0848	ṭhāna	N	5	10:137:7	place; condition; ground
+VA-PLI0849	vedanā	N	1	10:138:0	pain
+VA-PLI0850	jāni	N	1	10:138:2	loss
+VA-PLI0851	bhedana	N	2	10:138:5	breaking; destruction
+VA-PLI0852	garuka	N	2	10:138:6	heavy; serious
+VA-PLI0853	ābādha	N	1	10:138:8	illness
+VA-PLI0854	khepa	N	1	10:138:9	throwing
+VA-PLI0855	pāpuṇāti	V	1	10:138:11	to reach
+VA-PLI0856	upasagga	N	1	10:139:2	trouble
+VA-PLI0857	abbhakkhāna	N	1	10:139:3	accusation
+VA-PLI0858	dāruṇa	N	1	10:139:5	severe
+VA-PLI0859	parikkhaya	N	1	10:139:6	loss
+VA-PLI0860	ñāti	N	6	10:139:8	relative
+VA-PLI0861	bhoga	N	4	10:139:9	wealth
+VA-PLI0862	pabhaṅgura	N	2	10:139:11	perishable
+VA-PLI0863	bheda	N	2	10:140:7	breaking
+VA-PLI0864	upapajjati	V	2	10:140:10	to be reborn
+VA-PLI0865	bhaṇḍa	N	1	10:141:0	goods
+VA-PLI0866	nagga	N	1	10:141:2	naked
+VA-PLI0867	jaṭā	N	3	10:141:4	matted hair
+VA-PLI0868	paṅka	N	2	10:141:6	mud
+VA-PLI0869	āsaka	N	1	10:141:7	having food
+VA-PLI0870	thaṇḍila	N	1	10:141:8	bare ground
+VA-PLI0871	sāyika	N	1	10:141:8	lying
+VA-PLI0872	jalla	N	1	10:141:10	dirt
+VA-PLI0873	ukkuṭika	N	1	10:141:11	squatting
+VA-PLI0874	padhāna	N	2	10:141:11	striving
+VA-PLI0875	sodheti	V	1	10:141:12	to purify
+VA-PLI0876	vitiṇṇa	N	2	10:141:14	overcome; given up
+VA-PLI0877	kaṅkhā	N	1	10:141:14	doubt
+VA-PLI0878	Santati	NAME	1	10:142:0	Santati (a king's minister)
+VA-PLI0879	mahāmatta	N	1	10:142:0	chief minister
+VA-PLI0880	alaṅkata	N	1	10:142:1	adorned
+VA-PLI0881	sama#2	N	2	10:142:3	calmness
+VA-PLI0882	niyata	N	1	10:142:7	restrained
+VA-PLI0883	brahmacārin	N	1	10:142:8	leading a holy life
+VA-PLI0884	nidahati	V	2	10:142:11	to lay down
+VA-PLI0885	samaṇa	N	8	10:142:16	recluse
+VA-PLI0886	Pilotika	NAME	1	10:143:0	Pilotika (an elder monk)
+VA-PLI0887	hirī	N	1	10:143:1	sense of shame
+VA-PLI0888	nisedha	N	2	10:143:1	restraining
+VA-PLI0889	niddā	N	1	10:143:7	sleep
+VA-PLI0890	apabodheti	V	1	10:143:8	to ward off, to avoid
+VA-PLI0891	kasā	N	2	10:143:11	whip
+VA-PLI0892	niviṭṭha	N	1	10:144:3	touched
+VA-PLI0893	ātāpin	N	1	10:144:4	ardent
+VA-PLI0894	saṁvega	N	1	10:144:5	religious emotion
+VA-PLI0895	saddhā	N	3	10:144:7	faith
+VA-PLI0896	samādhi	N	5	10:144:12	concentration
+VA-PLI0897	vinicchaya	N	1	10:144:13	discrimination
+VA-PLI0898	vijjā	N	2	10:144:15	knowledge
+VA-PLI0899	caraṇa	N	1	10:144:15	conduct
+VA-PLI0900	patissata	N	1	10:144:16	mindful
+VA-PLI0901	Sukha	NAME	1	10:145:0	Sukha (a novice monk)
+VA-PLI0902	usukāra	N	1	10:145:4	arrow-maker
+VA-PLI0903	dasama	N	1	10:145:14	tenth
+VA-PLI0904	nu	P	1	11:146:1	then
+VA-PLI0905	hāsa	N	1	11:146:2	laughter
+VA-PLI0906	ānanda	N	1	11:146:3	joy
+VA-PLI0907	pajjalita	N	1	11:146:5	burning
+VA-PLI0908	andhakāra	N	1	11:146:7	darkness
+VA-PLI0909	onaddha	N	1	11:146:8	covered
+VA-PLI0910	padīpa	N	1	11:146:9	light
+VA-PLI0911	gavesati	V	2	11:146:11	to seek
+VA-PLI0912	Sirimā	NAME	1	11:147:0	Sirimā (a courtesan)
+VA-PLI0913	citta#2	N	2	11:147:2	variegated
+VA-PLI0914	bimba	N	1	11:147:3	image
+VA-PLI0915	aru	N	1	11:147:4	sore
+VA-PLI0916	samussita	N	1	11:147:5	proud
+VA-PLI0917	ātura	N	5	11:147:6	sick
+VA-PLI0918	dhuva	N	1	11:147:10	permanent
+VA-PLI0919	ṭhiti	N	1	11:147:11	duration
+VA-PLI0920	Uttarā	NAME	2	11:148:0	Uttarā (a nun; a laywoman)
+VA-PLI0921	parijiṇṇa	N	2	11:148:1	worn out
+VA-PLI0922	rūpa	N	4	11:148:2	form
+VA-PLI0923	roga	N	2	11:148:3	illness
+VA-PLI0924	nīḷa	N	1	11:148:3	nest
+VA-PLI0925	bhijjati	V	1	11:148:5	to break
+VA-PLI0926	sandeha	N	1	11:148:6	body
+VA-PLI0927	maraṇa	N	1	11:148:7	death
+VA-PLI0928	anta	N	6	11:148:7	end; edge
+VA-PLI0929	adhimānika	N	1	11:149:0	conceited
+VA-PLI0930	apattha	N	1	11:149:2	thrown away
+VA-PLI0931	alābu	N	1	11:149:3	gourd
+VA-PLI0932	sārada	N	1	11:149:4	autumnal
+VA-PLI0933	kāpotaka	N	1	11:149:5	pigeon-coloured
+VA-PLI0934	aṭṭhi	N	2	11:149:6	bone
+VA-PLI0935	Janapadakalyāṇī	NAME	1	11:150:0	Janapadakalyāṇī (the country's beauty)
+VA-PLI0936	Rūpanandā	NAME	1	11:150:0	Rūpanandā (a nun)
+VA-PLI0937	maṁsa	N	2	11:150:4	flesh
+VA-PLI0938	lohita	N	1	11:150:4	blood
+VA-PLI0939	lepana	N	1	11:150:4	plastering
+VA-PLI0940	makkha	N	2	11:150:11	hypocrisy
+VA-PLI0941	ohita	N	1	11:150:13	deposited
+VA-PLI0942	Mallikā	NAME	1	11:151:0	Mallikā (a queen)
+VA-PLI0943	jīrati	V	2	11:151:1	to get old
+VA-PLI0944	ratha	N	3	11:151:3	chariot
+VA-PLI0945	sucitta	N	1	11:151:4	variegated
+VA-PLI0946	atho	P	4	11:151:5	and also
+VA-PLI0947	upeti	V	8	11:151:8	to come to
+VA-PLI0948	pavedeti	V	1	11:151:17	to make known
+VA-PLI0949	Lāḷudāyī	NAME	2	11:152:0	Lāḷudāyī (a monk)
+VA-PLI0950	suta	N	2	11:152:1	learning
+VA-PLI0951	balībadda	N	1	11:152:3	ox
+VA-PLI0952	udāna	N	1	11:153:0	solemn utterance
+VA-PLI0953	jāti	N	7	11:153:1	birth
+VA-PLI0954	sandhāvati	V	1	11:153:2	to run through
+VA-PLI0955	nibbisati	V	1	11:153:3	to find
+VA-PLI0956	gaha	N	3	11:153:4	house
+VA-PLI0957	kāraka	N	1	11:154:0	doer
+VA-PLI0958	diṭṭha	N	1	11:154:1	seen
+VA-PLI0959	puna	P	7	11:154:2	again
+VA-PLI0960	geha	N	1	11:154:3	house
+VA-PLI0961	phāsukā	N	1	11:154:8	rib
+VA-PLI0962	bhagga	N	1	11:154:9	broken
+VA-PLI0963	visaṅkhita	N	1	11:154:11	destroyed
+VA-PLI0964	visaṅkhāra	N	1	11:154:12	divestment
+VA-PLI0965	taṇhā	N	25	11:154:14	craving
+VA-PLI0966	khaya	N	9	11:154:15	destruction
+VA-PLI0967	brahmacariya	N	3	11:155:2	holy life
+VA-PLI0968	yobbana	N	2	11:155:4	youth
+VA-PLI0969	jiṇṇa	N	2	11:155:6	old
+VA-PLI0970	koñca	N	1	11:155:6	heron
+VA-PLI0971	maccha	N	1	11:155:8	fish
+VA-PLI0972	cāpa	N	2	11:156:6	bow
+VA-PLI0973	atikhīṇa	N	1	11:156:6	broken
+VA-PLI0974	purāṇa	N	1	11:156:7	ancient
+VA-PLI0975	anutthunāti	V	1	11:156:8	to lament
+VA-PLI0976	ekādasama	N	1	11:156:10	eleventh
+VA-PLI0977	surakkhita	N	1	12:157:5	well guarded
+VA-PLI0978	yāma	N	1	12:157:8	watch (of the night)
+VA-PLI0979	paṭijaggati	V	1	12:157:9	to watch over
+VA-PLI0980	Upananda	NAME	1	12:158:0	Upananda (a monk of the Sakya clan)
+VA-PLI0981	patirūpa	N	1	12:158:3	proper
+VA-PLI0982	niveseti	V	2	12:158:4	to establish
+VA-PLI0983	kilissati	V	1	12:158:7	to do wrong
+VA-PLI0984	padhānika	N	1	12:159:0	making efforts
+VA-PLI0985	tathā	P	4	12:159:2	so
+VA-PLI0986	kira	P	1	12:159:10	truly
+VA-PLI0987	duddama	N	1	12:159:11	hard to tame
+VA-PLI0988	Kumārakassapa	NAME	1	12:160:0	Kumārakassapa (an elder monk)
+VA-PLI0989	nātha	N	5	12:160:4	protector
+VA-PLI0990	dullabha	N	2	12:160:15	hard to get
+VA-PLI0991	Mahākāla	NAME	1	12:161:0	Mahākāla (a lay follower)
+VA-PLI0992	ja	N	2	12:161:5	born of
+VA-PLI0993	sambhava	N	2	12:161:6	origin
+VA-PLI0994	abhimatthati	V	1	12:161:7	to crush
+VA-PLI0995	vajira	N	1	12:161:9	diamond
+VA-PLI0996	asman	N	1	12:161:9	stone
+VA-PLI0997	maṇi	N	2	12:161:10	gem
+VA-PLI0998	accanta	N	1	12:162:2	extremely
+VA-PLI0999	dussīlya	N	1	12:162:2	bad behaviour
+VA-PLI1000	māluvā	N	2	12:162:3	creeper
+VA-PLI1001	sāla	N	1	12:162:4	sal tree
+VA-PLI1002	otthata	N	1	12:162:4	spread over
+VA-PLI1003	saṅgha	N	4	12:163:0	Sangha, community (of monks)
+VA-PLI1004	parisakkati	V	1	12:163:0	to try
+VA-PLI1005	sukara	N	1	12:163:1	easy
+VA-PLI1006	hita	N	2	12:163:4	beneficial
+VA-PLI1007	parama	N	11	12:163:12	highest
+VA-PLI1008	dukkara	N	1	12:163:12	hard to do
+VA-PLI1009	Kāla	NAME	2	12:164:0	Kāla (a monk; a lay son)
+VA-PLI1010	sāsana	N	6	12:164:2	teaching
+VA-PLI1011	paṭikkosati	V	1	12:164:6	to scorn
+VA-PLI1012	diṭṭhi	N	6	12:164:8	view
+VA-PLI1013	nissayati	V	1	12:164:9	to rely on
+VA-PLI1014	kaṭṭhaka	N	1	12:164:12	kind of reed
+VA-PLI1015	ghāta	N	1	12:164:13	destruction
+VA-PLI1016	phalati	V	1	12:164:14	to ripen
+VA-PLI1017	Cūḷakāla	NAME	1	12:165:0	Cūḷakāla (a lay follower)
+VA-PLI1018	saṅkilissati	V	1	12:165:6	to become impure
+VA-PLI1019	visujjhati	V	1	12:165:11	to be cleansed
+VA-PLI1020	suddhi	N	2	12:165:12	purity
+VA-PLI1021	paccatta	N	1	12:165:14	individual
+VA-PLI1022	visodheti	V	3	12:165:17	to purify
+VA-PLI1023	Attadattha	NAME	1	12:166:0	Attadattha (an elder monk)
+VA-PLI1024	hāpeti	V	1	12:166:5	to neglect
+VA-PLI1025	pasuta	N	2	12:166:7	intent upon
+VA-PLI1026	dvādasama	N	1	12:166:10	twelfth
+VA-PLI1027	sevati	V	4	13:167:3	to practise
+VA-PLI1028	saṁvasati	V	1	13:167:6	to associate
+VA-PLI1029	vaḍḍhana	N	1	13:167:12	indulgence in
+VA-PLI1030	Suddhodana	NAME	1	13:168:0	Suddhodana (the Buddha's father)
+VA-PLI1031	uṭṭhahati	V	3	13:168:1	to rise; to exert oneself
+VA-PLI1032	pamajjati	V	4	13:168:2	to be careless
+VA-PLI1033	sucarita	N	5	13:168:4	good conduct
+VA-PLI1034	duccarita	N	6	13:169:5	bad conduct
+VA-PLI1035	vipassaka	N	1	13:170:0	contemplating
+VA-PLI1036	pubbuḷaka	N	1	13:170:2	bubble
+VA-PLI1037	marīcikā	N	1	13:170:6	mirage
+VA-PLI1038	Abhaya	NAME	1	13:171:0	Abhaya (a prince)
+VA-PLI1039	visīdati	V	1	13:171:8	to sink down
+VA-PLI1040	saṅga	N	5	13:171:10	attachment
+VA-PLI1041	Sammajjana	NAME	1	13:172:0	Sammajjana (an elder monk)
+VA-PLI1042	pubbe	P	2	13:172:3	before
+VA-PLI1043	pacchā	P	3	13:172:5	afterwards
+VA-PLI1044	pabhāseti	V	3	13:172:10	to illumine
+VA-PLI1045	abbha	N	3	13:172:11	cloud
+VA-PLI1046	mutta	N	6	13:172:12	freed
+VA-PLI1047	candimā	N	5	13:172:13	moon
+VA-PLI1048	Aṅgulimāla	NAME	2	13:173:0	Aṅgulimāla (a robber turned monk)
+VA-PLI1049	pidhīyati	V	1	13:173:6	to be covered
+VA-PLI1050	pesakāra	N	1	13:174:0	weaver
+VA-PLI1051	dhītar	N	1	13:174:0	daughter
+VA-PLI1052	tanuka	N	1	13:174:4	little
+VA-PLI1053	vipassati	V	2	13:174:5	to see clearly
+VA-PLI1054	sakuṇa	N	1	13:174:6	bird
+VA-PLI1055	jāla	N	3	13:174:7	net
+VA-PLI1056	ādicca	N	4	13:175:1	sun
+VA-PLI1057	iddhi	N	1	13:175:5	power
+VA-PLI1058	nīyati	V	1	13:175:6	to be led
+VA-PLI1059	sa#2	P	6	13:175:11	with
+VA-PLI1060	vāhinī	N	1	13:175:11	army
+VA-PLI1061	Ciñcā	NAME	1	13:176:0	Ciñcā (a young woman)
+VA-PLI1062	māṇavikā	N	1	13:176:0	brahmin girl
+VA-PLI1063	atīta	N	2	13:176:3	past; transgressed
+VA-PLI1064	musā	P	1	13:176:4	falsely
+VA-PLI1065	kāriya	N	1	13:176:9	to be done
+VA-PLI1066	dāna	N	6	13:177:0	giving
+VA-PLI1067	kadariya	N	2	13:177:3	stingy
+VA-PLI1068	vajati	V	2	13:177:5	to go
+VA-PLI1069	anumodati	V	1	13:177:13	to rejoice in
+VA-PLI1070	sukhin	N	2	13:177:17	happy
+VA-PLI1071	parattha	P	2	13:177:18	hereafter
+VA-PLI1072	rajja	N	1	13:178:2	kingship
+VA-PLI1073	gamana	N	2	13:178:4	going
+VA-PLI1074	ādhipacca	N	1	13:178:6	lordship
+VA-PLI1075	sotāpatti	N	1	13:178:7	stream-entry
+VA-PLI1076	vara	N	4	13:178:8	best; better
+VA-PLI1077	terasama	N	1	13:178:10	thirteenth
+VA-PLI1078	avajīyati	V	1	14:179:2	to be undone
+VA-PLI1079	no	P	3	14:179:5	not
+VA-PLI1080	jālin	N	1	14:180:1	ensnaring
+VA-PLI1081	visattikā	N	2	14:180:2	clinging
+VA-PLI1082	kuhiṁ	P	1	14:180:5	anywhere
+VA-PLI1083	orohaṇa	N	1	14:181:0	descent
+VA-PLI1084	jhāna	N	3	14:181:2	meditation (jhāna)
+VA-PLI1085	nekkhamma	N	2	14:181:4	renunciation
+VA-PLI1086	upasama	N	6	14:181:4	calm
+VA-PLI1087	sambuddha	N	1	14:181:9	enlightened one
+VA-PLI1088	Erakapatta	NAME	1	14:182:0	Erakapatta (a nāga king)
+VA-PLI1089	nāga	N	10	14:182:0	elephant; serpent (nāga)
+VA-PLI1090	kiccha	N	4	14:182:1	difficult
+VA-PLI1091	paṭilābha	N	2	14:182:2	obtaining
+VA-PLI1092	uppāda	N	2	14:182:9	appearance
+VA-PLI1093	karaṇa	N	2	14:183:2	doing
+VA-PLI1094	upasampadā	N	1	14:183:4	undertaking
+VA-PLI1095	pariyodapana	N	1	14:183:5	purification
+VA-PLI1096	khanti	N	2	14:184:0	patience
+VA-PLI1097	tapo	N	2	14:184:2	self-control
+VA-PLI1098	titikkhā	N	1	14:184:3	endurance
+VA-PLI1099	vadati	V	2	14:184:6	to say
+VA-PLI1100	upaghātin	N	1	14:184:11	hurting
+VA-PLI1101	viheṭheti	V	1	14:184:16	to hurt
+VA-PLI1102	upavāda	N	1	14:185:0	blaming
+VA-PLI1103	upaghāta	N	1	14:185:1	injury
+VA-PLI1104	pātimokkha	N	2	14:185:2	code of precepts (pātimokkha)
+VA-PLI1105	saṁvara	N	10	14:185:4	restraint
+VA-PLI1106	mattaññutā	N	1	14:185:5	moderation
+VA-PLI1107	bhatta	N	1	14:185:7	food
+VA-PLI1108	panta	N	1	14:185:8	secluded
+VA-PLI1109	sayana	N	2	14:185:9	bed
+VA-PLI1110	āsana	N	2	14:185:9	seat
+VA-PLI1111	adhicitta	N	1	14:185:10	higher thought
+VA-PLI1112	āyoga	N	1	14:185:12	devotion
+VA-PLI1113	abhirata	N	2	14:186:0	finding delight in
+VA-PLI1114	kahāpaṇa	N	1	14:186:2	coin (kahāpaṇa)
+VA-PLI1115	titti	N	1	14:186:3	satisfaction
+VA-PLI1116	assāda	N	1	14:186:6	enjoyment
+VA-PLI1117	dibba	N	3	14:187:1	divine
+VA-PLI1118	Aggidatta	NAME	1	14:188:0	Aggidatta (a brahmin)
+VA-PLI1119	saraṇa	N	8	14:188:3	refuge
+VA-PLI1120	ārāma	N	2	14:188:8	park; pleasure
+VA-PLI1121	cetiya	N	2	14:188:8	monument
+VA-PLI1122	tajjita	N	1	14:188:10	frightened
+VA-PLI1123	khema	N	2	14:189:3	safe
+VA-PLI1124	pamuccati	V	4	14:189:9	to be freed
+VA-PLI1125	samuppāda	N	1	14:191:1	origin
+VA-PLI1126	atikkama	N	1	14:191:4	overcoming
+VA-PLI1127	aṭṭhaṅgika	N	2	14:191:6	eightfold
+VA-PLI1128	ājānīya	N	2	14:193:2	thoroughbred
+VA-PLI1129	edhati	V	1	14:193:13	to prosper
+VA-PLI1130	desanā	N	1	14:194:4	instruction
+VA-PLI1131	sāmaggī	N	1	14:194:7	concord
+VA-PLI1132	samagga	N	1	14:194:8	harmonious
+VA-PLI1133	Kassapa	NAME	1	14:195:0	Kassapa (a former Buddha)
+VA-PLI1134	dasabala	N	1	14:195:0	endowed with ten powers
+VA-PLI1135	suvaṇṇa	N	1	14:195:0	gold
+VA-PLI1136	araha	N	1	14:195:1	worthy
+VA-PLI1137	papañca	N	2	14:195:7	obsession
+VA-PLI1138	samatikkanta	N	1	14:195:7	crossed over
+VA-PLI1139	tiṇṇa	N	3	14:195:8	gone through
+VA-PLI1140	parideva	N	1	14:195:8	lamentation
+VA-PLI1141	nibbuta	N	3	14:196:3	appeased
+VA-PLI1142	sakkā	P	1	14:196:6	possible
+VA-PLI1143	saṅkhāti	V	2	14:196:8	to calculate; to consider
+VA-PLI1144	ettaka	N	1	14:196:9	this much
+VA-PLI1145	cuddasama	N	1	14:196:12	fourteenth
+VA-PLI1146	bhāṇavāra	N	1	14:196:13	recitation section
+VA-PLI1147	susukha	N	4	15:197:0	very happy
+VA-PLI1148	ussuka	N	4	15:199:3	greedy
+VA-PLI1149	bhakkha	N	1	15:200:8	feeding on
+VA-PLI1150	ābhassara	N	1	15:200:11	the radiant gods
+VA-PLI1151	Kosala	NAME	3	15:201:0	Kosala (a kingdom)
+VA-PLI1152	parājaya	N	2	15:201:0	defeat
+VA-PLI1153	jaya	N	2	15:201:1	victory
+VA-PLI1154	pasavati	V	1	15:201:3	to beget
+VA-PLI1155	parājita	N	1	15:201:6	defeated
+VA-PLI1156	dārikā	N	1	15:202:0	young girl
+VA-PLI1157	kali	N	2	15:202:6	unlucky die; bad luck
+VA-PLI1158	khandha	N	2	15:202:8	aggregate
+VA-PLI1159	santi	N	2	15:202:11	peace
+VA-PLI1160	jighacchā	N	1	15:203:1	hunger
+VA-PLI1161	saṅkhāra	N	7	15:203:3	conditioned thing
+VA-PLI1162	Pasenadi	NAME	2	15:204:0	Pasenadi (king of Kosala)
+VA-PLI1163	ārogya	N	1	15:204:1	health
+VA-PLI1164	santuṭṭhi	N	2	15:204:3	contentment
+VA-PLI1165	vissāsa	N	2	15:204:5	trust
+VA-PLI1166	paviveka	N	1	15:205:1	seclusion
+VA-PLI1167	pivati	V	2	15:205:2	to drink
+VA-PLI1168	niddara	N	1	15:205:6	free from fear
+VA-PLI1169	nippāpa	N	1	15:205:8	free from sin
+VA-PLI1170	Sakka	NAME	2	15:206:0	Sakka (king of the gods)
+VA-PLI1171	sannivāsa	N	1	15:206:3	living with
+VA-PLI1172	saṅgata	N	1	15:207:0	association
+VA-PLI1173	saṁvāsa	N	3	15:207:6	living with
+VA-PLI1174	sabbadā	P	1	15:207:8	always
+VA-PLI1175	samāgama	N	1	15:207:13	meeting
+VA-PLI1176	tasmā	P	11	15:208:0	therefore
+VA-PLI1177	pañña	N	2	15:208:3	endowed with knowledge
+VA-PLI1178	dhorayha	N	1	15:208:5	carrying a yoke
+VA-PLI1179	vatavant	N	2	15:208:6	devout
+VA-PLI1180	sumedha	N	1	15:208:10	wise
+VA-PLI1181	pannarasama	N	1	15:208:15	fifteenth
+VA-PLI1182	yoga	N	7	16:209:0	concentration; connection; bond
+VA-PLI1183	yuñjati	V	2	16:209:1	to engage in
+VA-PLI1184	yojeti	V	1	16:209:3	to engage
+VA-PLI1185	gāhin	N	1	16:209:6	grasping
+VA-PLI1186	anuyogin	N	1	16:209:7	devoted to
+VA-PLI1187	samāgacchati	V	1	16:210:2	to meet
+VA-PLI1188	apāya	N	2	16:211:4	loss; state of woe
+VA-PLI1189	kuṭumbika	N	1	16:212:0	landlord
+VA-PLI1190	pema	N	3	16:213:1	affection
+VA-PLI1191	Licchavi	NAME	1	16:214:0	Licchavi (a clan of Vesālī)
+VA-PLI1192	Anitthigandha	NAME	1	16:215:0	Anitthigandha (a young man)
+VA-PLI1193	dāraka	N	1	16:217:0	boy
+VA-PLI1194	vedin	N	1	16:217:3	knowing
+VA-PLI1195	anāgāmin	N	1	16:218:0	non-returner
+VA-PLI1196	phuṭa	N	1	16:218:5	pervaded
+VA-PLI1197	paṭibaddha	N	2	16:218:9	bound to
+VA-PLI1198	uddhaṁ	P	1	16:218:10	up
+VA-PLI1199	sota	N	7	16:218:10	stream; ear
+VA-PLI1200	Nandiya	NAME	1	16:219:0	Nandiya (a lay follower)
+VA-PLI1201	pavāsin	N	1	16:219:1	living away from home
+VA-PLI1202	dūra	N	2	16:219:3	far
+VA-PLI1203	sotthi	N	1	16:219:4	safety
+VA-PLI1204	āgata	N	3	16:219:4	arrived
+VA-PLI1205	suhajja	N	1	16:219:6	friend
+VA-PLI1206	paṭigaṇhāti	V	1	16:220:7	to receive
+VA-PLI1207	soḷasama	N	1	16:220:12	sixteenth
+VA-PLI1208	kodha	N	8	17:221:0	anger
+VA-PLI1209	atikkamati	V	1	17:221:5	to overcome
+VA-PLI1210	nāmarūpa	N	2	17:221:7	name and body
+VA-PLI1211	sajjati	V	1	17:221:7	to cling
+VA-PLI1212	anupatati	V	2	17:221:9	to befall; to follow
+VA-PLI1213	uppatita	N	1	17:222:3	arisen
+VA-PLI1214	bhanta	N	1	17:222:6	swerving
+VA-PLI1215	vāreti	V	1	17:222:7	to hinder
+VA-PLI1216	brūti	V	35	17:222:10	to call
+VA-PLI1217	rasmi	N	1	17:222:11	rein
+VA-PLI1218	gāha	N	1	17:222:11	holding
+VA-PLI1219	upāsikā	N	1	17:223:0	female lay devotee
+VA-PLI1220	alika	N	2	17:223:10	a lie
+VA-PLI1221	bhaṇati	V	2	17:224:2	to speak
+VA-PLI1222	kujjhati	V	1	17:224:4	to be angry
+VA-PLI1223	dadāti	V	3	17:224:5	to give
+VA-PLI1224	yācita	N	1	17:224:7	asked
+VA-PLI1225	hiṁsaka	N	1	17:225:1	injuring
+VA-PLI1226	cuta	N	1	17:225:9	passed away
+VA-PLI1227	Puṇṇā	NAME	1	17:226:0	Puṇṇā (a slave woman)
+VA-PLI1228	dāsī	N	1	17:226:0	female servant
+VA-PLI1229	ahoratta	N	2	17:226:3	day and night
+VA-PLI1230	anusikkhin	N	1	17:226:3	learning
+VA-PLI1231	adhimutta	N	2	17:226:5	intent on
+VA-PLI1868	attha#2	N	3	17:226:6	disappearance
+VA-PLI1232	Atula	NAME	2	17:227:0	Atula (a lay follower)
+VA-PLI1233	porāṇa	N	1	17:227:1	ancient
+VA-PLI1234	ajjatana	N	1	17:227:4	of today
+VA-PLI1235	nindati	V	4	17:227:5	to blame
+VA-PLI1236	tuṇhī	P	1	17:227:6	silently
+VA-PLI1237	āsīna	N	2	17:227:6	sitting
+VA-PLI1238	bhāṇin	N	3	17:227:8	speaking
+VA-PLI1239	mita	N	1	17:227:9	measured
+VA-PLI1240	nindita	N	2	17:227:13	blamed
+VA-PLI1241	etarahi	P	1	17:228:6	now
+VA-PLI1242	ekanta	N	2	17:228:8	absolutely
+VA-PLI1243	pasaṁsita	N	2	17:228:13	praised
+VA-PLI1244	anuvijjati	V	1	17:229:3	to find out
+VA-PLI1245	suve	P	2	17:229:4	tomorrow
+VA-PLI1246	chidda	N	1	17:229:6	flaw
+VA-PLI1247	vutti	N	2	17:229:6	conduct
+VA-PLI1248	nikkha	N	1	17:230:0	golden ornament
+VA-PLI1249	jambonada	N	1	17:230:1	special gold
+VA-PLI1250	chabbaggiya	N	2	17:231:0	of the group of six
+VA-PLI1251	pakopa	N	3	17:231:1	agitation
+VA-PLI1252	vacī	N	2	17:232:0	speech
+VA-PLI1253	suparisaṁvuta	N	1	17:234:11	well restrained
+VA-PLI1254	sattarasama	N	1	17:234:13	seventeenth
+VA-PLI1255	paṇḍu	N	1	18:235:0	yellow
+VA-PLI1256	palāsa	N	1	18:235:0	leaf
+VA-PLI1257	dāni	P	2	18:235:1	now
+VA-PLI1258	upaṭṭhita	N	1	18:235:5	present
+VA-PLI1259	uyyoga	N	1	18:235:6	departure
+VA-PLI1260	tiṭṭhati	V	2	18:235:8	to stand; to stay
+VA-PLI1261	pātheyya	N	2	18:235:9	provisions for a journey
+VA-PLI1262	vāyamati	V	2	18:236:4	to strive
+VA-PLI1263	niddhanta	N	2	18:236:7	removed
+VA-PLI1264	mala	N	21	18:236:7	stain
+VA-PLI1265	upanīta	N	1	18:237:0	brought up to
+VA-PLI1266	sampayāta	N	1	18:237:3	gone forth
+VA-PLI1267	vāsa	N	1	18:237:6	home
+VA-PLI1268	antarā	P	1	18:237:9	meanwhile
+VA-PLI1269	anupubba	N	1	18:239:1	gradual
+VA-PLI1270	khaṇa	N	4	18:239:5	moment
+VA-PLI1271	kammāra	N	1	18:239:7	smith
+VA-PLI1272	rajata	N	1	18:239:8	silver
+VA-PLI1273	niddhamati	V	1	18:239:9	to blow away
+VA-PLI1274	ayo	N	2	18:240:1	iron
+VA-PLI1275	samuṭṭhita	N	2	18:240:3	arisen
+VA-PLI1276	khādati	V	1	18:240:6	to eat
+VA-PLI1277	atidhona	N	1	18:240:8	excessive use of requisites
+VA-PLI1278	nayati	V	4	18:240:11	to lead; to judge
+VA-PLI1279	sajjhāya	N	1	18:241:1	repetition
+VA-PLI1280	manta	N	2	18:241:2	the Scriptures; wisdom
+VA-PLI1281	ghara	N	2	18:241:4	house
+VA-PLI1282	kosajja	N	1	18:241:7	idleness
+VA-PLI1283	kulaputta	N	1	18:242:0	man of good family
+VA-PLI1284	nimmala	N	1	18:243:9	stainless
+VA-PLI1285	Cūḷasāri	NAME	1	18:244:0	Cūḷasāri (a monk)
+VA-PLI1286	sujīva	N	1	18:244:1	easy to live
+VA-PLI1287	hirika	N	1	18:244:2	having shame
+VA-PLI1288	kāka	N	1	18:244:3	crow
+VA-PLI1289	sūra	N	1	18:244:3	valiant
+VA-PLI1290	dhaṁsin	N	1	18:244:4	bold
+VA-PLI1291	pakkhandin	N	1	18:244:5	bold
+VA-PLI1292	pagabbha	N	2	18:244:6	bold
+VA-PLI1293	saṅkiliṭṭha	N	2	18:244:7	impure
+VA-PLI1294	hirīmant	N	1	18:245:0	modest
+VA-PLI1295	dujjīva	N	1	18:245:2	hard to live
+VA-PLI1296	līna	N	1	18:245:5	sluggish
+VA-PLI1297	ājīva	N	2	18:245:6	livelihood
+VA-PLI1298	pāṇa	N	3	18:246:2	living being
+VA-PLI1299	atipāteti	V	1	18:246:2	to kill
+VA-PLI1300	musāvāda	N	1	18:246:3	lying
+VA-PLI1301	dāra	N	4	18:246:7	wife
+VA-PLI1302	surā	N	1	18:247:0	liquor
+VA-PLI1303	meraya	N	1	18:247:0	intoxicating liquor
+VA-PLI1304	pāna	N	2	18:247:0	drink
+VA-PLI1305	mūla	N	6	18:247:7	root; origin
+VA-PLI1306	khaṇati	V	2	18:247:8	to dig up
+VA-PLI1307	bho	P	2	18:248:1	sir
+VA-PLI1308	lobha	N	2	18:248:8	greed
+VA-PLI1309	randheti	V	1	18:248:13	to oppress
+VA-PLI1310	dahara	N	2	18:249:0	young
+VA-PLI1311	pasādana	N	1	18:249:4	happy state
+VA-PLI1312	maṅku	N	1	18:249:9	discontented
+VA-PLI1313	divā	P	9	18:249:15	by day
+VA-PLI1314	samucchinna	N	2	18:250:2	cut off
+VA-PLI1315	ghacca	N	2	18:250:3	destruction
+VA-PLI1316	samūhata	N	2	18:250:4	removed
+VA-PLI1317	gaha#2	N	2	18:251:6	grasping
+VA-PLI1318	nadī	N	1	18:251:12	river
+VA-PLI1319	Meṇḍaka	NAME	1	18:252:0	Meṇḍaka (a rich merchant)
+VA-PLI1320	sudassa	N	1	18:252:1	easy to see
+VA-PLI1321	duddasa	N	1	18:252:5	hard to see
+VA-PLI1322	opunāti	V	1	18:252:10	to expose
+VA-PLI1323	bhusa	N	2	18:252:12	chaff; strong
+VA-PLI1324	chādeti	V	1	18:252:15	to conceal
+VA-PLI1325	kitava	N	1	18:252:17	cheat
+VA-PLI1326	saṭha	N	2	18:252:18	crafty
+VA-PLI1327	Ujjhānasaññin	NAME	1	18:253:0	Ujjhānasaññin (a fault-finding monk)
+VA-PLI1328	ujjhāna	N	1	18:253:3	taking offence
+VA-PLI1329	saññin	N	1	18:253:3	perceiving
+VA-PLI1330	ārā	P	1	18:253:7	far from
+VA-PLI1331	Subhadda	NAME	1	18:254:0	Subhadda (a wanderer, last disciple)
+VA-PLI1332	paribbājaka	N	1	18:254:0	wandering mendicant
+VA-PLI1333	bāhira	N	4	18:254:6	external
+VA-PLI1334	nippapañca	N	1	18:254:9	free from diffuseness
+VA-PLI1335	tathāgata	N	2	18:254:10	Tathagata (the Buddha)
+VA-PLI1336	sassata	N	1	18:255:7	eternal
+VA-PLI1337	iñjita	N	1	18:255:10	shaking
+VA-PLI1338	aṭṭhārasama	N	1	18:255:12	eighteenth
+VA-PLI1339	dhammaṭṭha	N	6	19:256:3	just
+VA-PLI1340	sāhasa	N	2	19:256:5	violence
+VA-PLI1341	nicchināti	V	1	19:256:12	to discriminate
+VA-PLI1342	pavuccati	V	6	19:257:9	to be called
+VA-PLI1343	yāvatā	P	3	19:258:5	because
+VA-PLI1344	khemin	N	1	19:258:8	secure
+VA-PLI1345	Ekudāna	NAME	1	19:259:0	Ekudāna (a monk knowing one verse)
+VA-PLI1346	tāvatā	P	2	19:259:2	on that account
+VA-PLI1347	dhara	N	3	19:259:3	wearing; knowing by heart
+VA-PLI1348	palita	N	1	19:260:7	grey (of hair)
+VA-PLI1349	siro	N	1	19:260:8	head
+VA-PLI1350	paripakka	N	1	19:260:9	ripe
+VA-PLI1351	mogha	N	1	19:260:12	vain
+VA-PLI1352	hiṁsā	N	4	19:261:4	injury
+VA-PLI1353	vākkaraṇa	N	1	19:262:2	speaking
+VA-PLI1354	pokkharatā	N	1	19:262:3	splendidness
+VA-PLI1355	issukin	N	1	19:262:8	envious
+VA-PLI1356	maccharin	N	1	19:262:9	selfish
+VA-PLI1357	Hatthaka	NAME	1	19:264:0	Hatthaka (a monk)
+VA-PLI1358	muṇḍaka	N	1	19:264:2	shaven
+VA-PLI1359	vata#2	N	3	19:264:4	observance
+VA-PLI1360	samāpanna	N	1	19:264:7	given to
+VA-PLI1361	sāmeti	V	1	19:265:2	to appease
+VA-PLI1362	sabbaso	P	3	19:265:5	altogether
+VA-PLI1363	samitatta	N	1	19:265:6	being quieted
+VA-PLI1364	bhikkhati	V	1	19:266:7	to beg
+VA-PLI1365	vissa	N	1	19:266:9	all
+VA-PLI1366	samādiyati	V	1	19:266:11	to undertake
+VA-PLI1367	bāheti	V	1	19:267:3	to keep away
+VA-PLI1368	brahmacariyavant	N	1	19:267:4	living the holy life
+VA-PLI1369	titthiya	N	2	19:268:0	follower of another sect
+VA-PLI1370	mona	N	1	19:268:2	wisdom
+VA-PLI1371	mūḷha	N	1	19:268:5	foolish
+VA-PLI1372	viddasu	N	1	19:268:6	wise
+VA-PLI1373	tulā	N	1	19:268:9	scales
+VA-PLI1374	paggaṇhāti	V	1	19:268:10	to hold up
+VA-PLI1375	munāti	V	1	19:269:8	to know
+VA-PLI1376	bālisika	N	1	19:270:0	fisherman
+VA-PLI1377	ādi	N	2	19:271:0	beginning; and so on
+VA-PLI1378	bāhusacca	N	1	19:271:3	great learning
+VA-PLI1379	vivitta	N	1	19:271:9	secluded
+VA-PLI1380	sevita	N	1	19:272:2	practised
+VA-PLI1381	āpajjati	V	2	19:272:4	to undergo
+VA-PLI1382	ekūnavīsatima	N	1	19:272:8	nineteenth
+VA-PLI1383	virāga	N	2	20:273:5	dispassion
+VA-PLI1384	dvipada	N	1	20:273:8	biped
+VA-PLI1385	cakkhumant	N	1	20:273:9	having eyes
+VA-PLI1386	paṭipajjati	V	1	20:274:7	to enter upon
+VA-PLI1387	pamohana	N	1	20:274:9	delusion
+VA-PLI1388	paṭipanna	N	2	20:275:2	entering on
+VA-PLI1389	ājānāti	V	2	20:275:9	to understand
+VA-PLI1390	salla	N	2	20:275:10	arrow
+VA-PLI1391	kantana	N	1	20:275:10	removal
+VA-PLI1392	ātappa	N	1	20:276:1	ardour
+VA-PLI1393	akkhātar	N	1	20:276:2	preacher
+VA-PLI1394	lakkhaṇa	N	3	20:277:0	characteristic
+VA-PLI1395	nibbindati	V	3	20:277:8	to grow weary of
+VA-PLI1396	kammika	N	1	20:280:0	one who does
+VA-PLI1397	kāla	N	1	20:280:1	time
+VA-PLI1398	yuvan	N	1	20:280:3	youth
+VA-PLI1399	balin	N	1	20:280:4	strong
+VA-PLI1400	ālasiya	N	1	20:280:5	sloth
+VA-PLI1401	saṁsanna	N	1	20:280:7	depressed
+VA-PLI1402	alasa	N	1	20:280:11	lazy
+VA-PLI1403	sūkara	N	2	20:281:0	pig
+VA-PLI1404	anurakkhin	N	1	20:281:1	guarding
+VA-PLI1405	ārādheti	V	1	20:281:12	to attain
+VA-PLI1406	isi	N	2	20:281:13	sage
+VA-PLI1407	Poṭṭhila	NAME	1	20:282:0	Poṭṭhila (a learned monk)
+VA-PLI1408	bhūrī	N	3	20:282:4	knowledge
+VA-PLI1409	saṅkhaya	N	2	20:282:6	destruction
+VA-PLI1410	dvedhā	P	1	20:282:8	in two
+VA-PLI1411	bhava	N	7	20:282:10	existence
+VA-PLI1412	vibhava	N	1	20:282:11	non-existence
+VA-PLI1413	pavaḍḍhati	V	3	20:282:17	to grow
+VA-PLI1414	mahallaka	N	1	20:283:0	old
+VA-PLI1415	vanatha	N	2	20:283:10	thicket; desire
+VA-PLI1416	nibbana	N	1	20:283:11	without cravings
+VA-PLI1417	chijjati	V	1	20:284:4	to be cut
+VA-PLI1418	nārī	N	1	20:284:7	woman
+VA-PLI1419	tāva	P	1	20:284:9	so long
+VA-PLI1420	vaccha	N	1	20:284:11	calf
+VA-PLI1421	khīrapaka	N	1	20:284:12	drinking milk
+VA-PLI1422	suvaṇṇakāra	N	1	20:285:0	goldsmith
+VA-PLI1423	ucchindati	V	1	20:285:1	to destroy
+VA-PLI1424	sineha	N	1	20:285:2	affection
+VA-PLI1425	kumuda	N	1	20:285:3	white lotus
+VA-PLI1426	sāradika	N	1	20:285:4	autumnal
+VA-PLI1427	brūheti	V	1	20:285:7	to develop
+VA-PLI1428	sugata	N	2	20:285:9	the Buddha; faring well
+VA-PLI1429	desita	N	4	20:285:10	taught
+VA-PLI1430	vasati	V	1	20:286:3	to live
+VA-PLI1431	hemanta	N	1	20:286:5	winter
+VA-PLI1432	gimha	N	1	20:286:5	summer
+VA-PLI1433	vicinteti	V	1	20:286:8	to think
+VA-PLI1434	antarāya	N	1	20:286:9	danger
+VA-PLI1435	pasu	N	1	20:287:2	cattle
+VA-PLI1436	sammatta	N	1	20:287:2	intoxicated
+VA-PLI1437	tāṇa	N	1	20:288:4	protection
+VA-PLI1438	bandhava	N	1	20:288:8	kinsman
+VA-PLI1439	adhipanna	N	1	20:288:9	seized by
+VA-PLI1440	tāṇatā	N	1	20:288:12	protection
+VA-PLI1441	vīsatima	N	1	20:289:9	twentieth
+VA-PLI1442	mattā	N	2	21:290:0	measure
+VA-PLI1443	pariccāga	N	1	21:290:0	giving up
+VA-PLI1444	sampassati	V	1	21:290:8	to see
+VA-PLI1445	kukkuṭa	N	1	21:291:0	cock
+VA-PLI1446	aṇḍa	N	1	21:291:0	egg
+VA-PLI1447	khādaka	N	1	21:291:0	eater
+VA-PLI1448	upadhāna	N	1	21:291:1	causing
+VA-PLI1449	saṁsagga	N	1	21:291:4	contact
+VA-PLI1450	saṁsaṭṭha	N	2	21:291:4	associating with; living in society
+VA-PLI1451	parimuccati	V	1	21:291:8	to be freed
+VA-PLI1452	Bhaddiya	NAME	1	21:292:0	Bhaddiya (a town)
+VA-PLI1453	apaviddha	N	1	21:292:3	thrown away
+VA-PLI1454	karīyati	V	1	21:292:6	to be done
+VA-PLI1455	unnaḷa	N	1	21:292:7	arrogant
+VA-PLI1456	susamāraddha	N	1	21:293:1	thoroughly undertaken
+VA-PLI1457	sati	N	5	21:293:4	mindfulness
+VA-PLI1458	sātacca	N	1	21:293:10	perseverance
+VA-PLI1459	sata#2	N	2	21:293:11	mindful
+VA-PLI1460	sampajāna	N	1	21:293:12	attentive
+VA-PLI1461	khattiya	N	2	21:294:7	member of the highest social rank
+VA-PLI1462	anucara	N	1	21:294:9	follower
+VA-PLI1463	nīgha	N	2	21:294:11	trembling
+VA-PLI1464	sotthiya	N	1	21:295:6	learned brahmin
+VA-PLI1465	veyyaggha	N	1	21:295:7	of a tiger
+VA-PLI1466	sākaṭika	N	1	21:296:0	carter
+VA-PLI1467	suppabuddha	N	6	21:296:1	well awakened
+VA-PLI1468	pabujjhati	V	6	21:296:2	to wake up
+VA-PLI1469	Gotama	NAME	6	21:296:4	Gotama (the Buddha's clan name)
+VA-PLI1470	Vajjiputtaka	NAME	1	21:302:0	Vajjiputtaka (a monk of the Vajjis)
+VA-PLI1471	duppabbajja	N	1	21:302:1	hard to go forth
+VA-PLI1472	durabhirama	N	1	21:302:2	hard to delight in
+VA-PLI1473	durāvāsa	N	1	21:302:3	hard to live in
+VA-PLI1474	samāna	N	1	21:302:6	equal
+VA-PLI1475	anupatita	N	2	21:302:7	oppressed by
+VA-PLI1476	addhagū	N	2	21:302:7	traveller
+VA-PLI1477	samappita	N	2	21:303:4	possessed of; consigned
+VA-PLI1478	pūjita	N	1	21:303:11	honoured
+VA-PLI1479	Cūḷasubhaddā	NAME	1	21:304:0	Cūḷasubhaddā (Anāthapiṇḍika's daughter)
+VA-PLI1480	pakāseti	V	1	21:304:3	to show up
+VA-PLI1481	himavant	N	1	21:304:4	Himalaya
+VA-PLI1482	dissati	V	1	21:304:8	to be seen
+VA-PLI1483	sara	N	2	21:304:12	arrow
+VA-PLI1484	Ekavihārin	NAME	1	21:305:0	Ekavihārin (a monk who lived alone)
+VA-PLI1485	seyyā	N	2	21:305:2	bed
+VA-PLI1486	tandita	N	3	21:305:4	lazy
+VA-PLI1487	ramita	N	1	21:305:8	delighting in
+VA-PLI1488	pakiṇṇaka	N	2	21:305:10	miscellaneous
+VA-PLI1489	ekavīsatima	N	1	21:305:11	twenty-first
+VA-PLI1490	āha	V	4	22:306:8	to say
+VA-PLI1491	nihīna	N	1	22:306:14	low
+VA-PLI1492	manuja	N	2	22:306:15	human being
+VA-PLI1493	pīḷita	N	1	22:307:0	oppressed
+VA-PLI1494	kaṇṭha	N	1	22:307:1	neck
+VA-PLI1495	Vaggumudā	NAME	1	22:308:0	Vaggumudā (a river)
+VA-PLI1496	tīriya	N	1	22:308:0	living on the bank (of)
+VA-PLI1497	guḷa	N	2	22:308:2	ball
+VA-PLI1498	bhutta	N	1	22:308:3	eaten
+VA-PLI1499	tatta	N	1	22:308:4	heated
+VA-PLI1500	sikhā	N	1	22:308:5	point
+VA-PLI1501	piṇḍa	N	1	22:308:9	almsfood
+VA-PLI1502	Khemaka	NAME	1	22:309:0	Khemaka (a merchant's son)
+VA-PLI1503	upasevin	N	1	22:309:6	pursuing
+VA-PLI1504	nikāma	N	1	22:309:9	pleasure
+VA-PLI1505	bhīta	N	2	22:310:5	frightened
+VA-PLI1506	thokaka	N	1	22:310:9	little
+VA-PLI1507	paṇeti	V	1	22:310:14	to decree
+VA-PLI1508	dubbaca	N	1	22:311:0	difficult to admonish
+VA-PLI1509	duggahita	N	1	22:311:3	wrongly grasped
+VA-PLI1510	hattha	N	2	22:311:4	hand
+VA-PLI1511	anukantati	V	1	22:311:4	to cut
+VA-PLI1512	dupparāmaṭṭha	N	1	22:311:6	wrongly grasped
+VA-PLI1513	upakaḍḍhati	V	1	22:311:7	to drag down
+VA-PLI1514	sithila	N	3	22:312:2	loose
+VA-PLI1515	saṅkassara	N	1	22:312:7	doubtful
+VA-PLI1516	paribbāja	N	1	22:313:7	wandering mendicant
+VA-PLI1517	ākirati	V	1	22:313:9	to scatter
+VA-PLI1518	issā	N	1	22:314:0	envy
+VA-PLI1519	pakata	N	1	22:314:0	by nature
+VA-PLI1520	dukkaṭa	N	3	22:314:2	badness
+VA-PLI1521	sukata	N	1	22:314:8	good deed
+VA-PLI1522	paccanta	N	1	22:315:3	bordering
+VA-PLI1523	antara	N	1	22:315:5	inside
+VA-PLI1524	gopeti	V	1	22:315:7	to guard
+VA-PLI1525	upātigacchati	V	3	22:315:12	to pass by; to overcome
+VA-PLI1526	nigaṇṭha	N	1	22:316:0	Jain ascetic (nigaṇṭha)
+VA-PLI1527	lajjita	N	2	22:316:1	ashamed
+VA-PLI1528	lajjati	V	2	22:316:2	to be ashamed
+VA-PLI1529	samādāna	N	4	22:316:6	undertaking
+VA-PLI1530	satta	N	5	22:316:7	living being
+VA-PLI1531	dvāvīsatima	N	1	22:319:10	twenty-second
+VA-PLI1532	patita	N	1	23:320:4	fallen
+VA-PLI1533	ativākya	N	2	23:320:6	abuse
+VA-PLI1534	titikkhati	V	3	23:320:7	to endure
+VA-PLI1535	samiti	N	1	23:321:2	assembly
+VA-PLI1536	abhirūhati	V	1	23:321:4	to mount
+VA-PLI1537	assatara	N	1	23:322:0	mule
+VA-PLI1538	sindhava	N	1	23:322:4	Sindh horse
+VA-PLI1539	kuñjara	N	4	23:322:5	elephant
+VA-PLI1540	hatthin	N	3	23:323:0	elephant
+VA-PLI1541	ācariya	N	1	23:323:0	teacher
+VA-PLI1542	pubbaka	N	1	23:323:0	former
+VA-PLI1543	yāna	N	1	23:323:4	vehicle
+VA-PLI1544	Dhanapāla	NAME	1	23:324:1	Dhanapāla (an elephant)
+VA-PLI1545	nāma	N	2	23:324:2	name; by name
+VA-PLI1546	baddha	N	1	23:324:6	bound
+VA-PLI1547	kabaḷa	N	1	23:324:7	mouthful
+VA-PLI1548	sumarati	V	1	23:324:10	to remember
+VA-PLI1549	middhin	N	1	23:325:1	torpid
+VA-PLI1550	ghasa	N	1	23:325:4	eating
+VA-PLI1551	niddāyitar	N	1	23:325:6	sleepy person
+VA-PLI1552	samparivatta	N	1	23:325:7	rolling about
+VA-PLI1553	sāyin	N	1	23:325:7	lying
+VA-PLI1554	varāha	N	1	23:325:8	boar
+VA-PLI1555	nivāpa	N	1	23:325:9	fodder
+VA-PLI1556	puṭṭha	N	1	23:325:9	nourished
+VA-PLI1557	manda	N	1	23:325:12	dull
+VA-PLI1558	Sānu	NAME	1	23:326:0	Sānu (a novice)
+VA-PLI1559	pure	P	3	23:326:2	formerly
+VA-PLI1560	cārikā	N	1	23:326:4	wandering
+VA-PLI1561	icchaka	N	1	23:326:5	after one's wish
+VA-PLI1562	ajja	P	1	23:326:8	today
+VA-PLI1563	yoniso	P	1	23:326:10	wisely
+VA-PLI1564	pabhinna	N	1	23:326:11	in rut (of an elephant)
+VA-PLI1565	aṅkusa	N	1	23:326:13	elephant hook
+VA-PLI1566	anurakkhati	V	1	23:327:3	to guard
+VA-PLI1567	dugga	N	2	23:327:4	difficult road
+VA-PLI1568	uddharati	V	1	23:327:5	to pull out
+VA-PLI1569	sanna	N	1	23:327:7	sunk
+VA-PLI1570	nipaka	N	2	23:328:3	prudent
+VA-PLI1571	sahāya	N	3	23:328:4	companion
+VA-PLI1572	saddhiṁ	P	2	23:328:5	together with
+VA-PLI1573	abhibhavati	V	1	23:328:8	to overcome
+VA-PLI1574	parissaya	N	1	23:328:10	danger
+VA-PLI1575	attamana	N	1	23:328:12	pleased
+VA-PLI1576	vijita	N	1	23:329:10	conquered
+VA-PLI1577	mātaṅga	N	2	23:329:14	elephant
+VA-PLI1578	carita	N	1	23:330:1	conduct
+VA-PLI1579	ussukka	N	1	23:330:12	zeal
+VA-PLI1580	tuṭṭhi	N	1	23:331:5	pleasure
+VA-PLI1581	itarītara	N	1	23:331:8	of one kind or another
+VA-PLI1582	pahāna	N	1	23:331:15	abandoning
+VA-PLI1583	matteyyatā	N	1	23:332:1	filial love
+VA-PLI1584	petteyyatā	N	1	23:332:4	reverence for one's father
+VA-PLI1585	sāmaññatā	N	1	23:332:7	recluseship
+VA-PLI1586	brahmaññatā	N	1	23:332:10	state of a brahman
+VA-PLI1587	patiṭṭhita	N	1	23:333:6	established
+VA-PLI1588	tevīsatima	N	1	23:333:14	twenty-third
+VA-PLI1589	viya	P	2	24:334:5	like
+VA-PLI1590	plavati	V	1	24:334:7	to move quickly
+VA-PLI1591	vānara	N	1	24:334:12	monkey
+VA-PLI1592	sahati	V	2	24:335:2	to overcome
+VA-PLI1593	jamma	N	2	24:335:3	wretched
+VA-PLI1594	abhivaṭṭa	N	1	24:335:10	rained upon
+VA-PLI1595	bīraṇa	N	2	24:335:11	fragrant grass
+VA-PLI1596	duraccaya	N	1	24:336:6	hard to get beyond
+VA-PLI1597	papatati	V	1	24:336:9	to fall down
+VA-PLI1598	pokkhara	N	2	24:336:11	lotus
+VA-PLI1599	yāvant	N	1	24:337:5	as many as
+VA-PLI1600	samāgata	N	1	24:337:6	assembled
+VA-PLI1601	usīra	N	1	24:337:10	fragrant root
+VA-PLI1602	naḷa	N	1	24:337:14	reed
+VA-PLI1603	bhañjati	V	1	24:337:17	to break
+VA-PLI1604	potikā	N	1	24:338:0	young of an animal
+VA-PLI1605	upaddava	N	1	24:338:3	misfortune
+VA-PLI1606	chinna	N	1	24:338:5	cut off
+VA-PLI1607	rūhati	V	1	24:338:8	to grow
+VA-PLI1608	anusaya	N	1	24:338:10	tendency
+VA-PLI1609	ūhata	N	1	24:338:11	pulled out
+VA-PLI1610	nibbattati	V	1	24:338:12	to arise
+VA-PLI1611	chattiṁsati	N	1	24:339:1	thirty-six
+VA-PLI1612	manāpa	N	1	24:339:3	pleasing
+VA-PLI1613	duddiṭṭhi	N	1	24:339:6	wrong view
+VA-PLI1614	savati	V	1	24:340:0	to flow
+VA-PLI1615	latā	N	2	24:340:3	creeper
+VA-PLI1616	sarita	N	1	24:341:0	set in motion
+VA-PLI1617	sinehita	N	1	24:341:1	lustful
+VA-PLI1618	somanassa	N	1	24:341:3	joy
+VA-PLI1619	sāta	N	1	24:341:7	pleasure
+VA-PLI1620	sita	N	1	24:341:7	bound
+VA-PLI1621	esin	N	1	24:341:8	seeking
+VA-PLI1622	upaga	N	1	24:341:11	going to
+VA-PLI1623	tasiṇā	N	3	24:342:0	craving
+VA-PLI1624	purakkhata	N	2	24:342:1	preferred
+VA-PLI1625	parisappati	V	2	24:342:3	to run about
+VA-PLI1626	sasa	N	2	24:342:4	hare
+VA-PLI1627	bādhita	N	2	24:342:5	oppressed
+VA-PLI1628	satta#2	N	2	24:342:6	attached
+VA-PLI1629	vinodeti	V	1	24:343:8	to dispel
+VA-PLI1630	ākaṅkhati	V	1	24:343:9	to wish for
+VA-PLI1631	vibbhanta	N	1	24:344:0	strayed
+VA-PLI1632	nibbanatha	N	1	24:344:2	free from cravings
+VA-PLI1633	dhāvati	V	2	24:344:6	to run
+VA-PLI1634	puggala	N	1	24:344:8	person
+VA-PLI1635	āyasa	N	1	24:345:6	made of iron
+VA-PLI1636	dāruja	N	1	24:345:7	made of wood
+VA-PLI1637	pabbaja	N	1	24:345:7	reed
+VA-PLI1638	sāratta	N	1	24:345:8	impassioned
+VA-PLI1639	ratta	N	2	24:345:8	infatuated
+VA-PLI1640	kuṇḍala	N	1	24:345:9	earring
+VA-PLI1641	apekkhā	N	1	24:345:14	longing
+VA-PLI1642	ohārin	N	1	24:346:4	dragging down
+VA-PLI1643	duppamuñca	N	1	24:346:6	hard to free oneself from
+VA-PLI1644	paribbajati	V	4	24:346:9	to wander about
+VA-PLI1645	apekkhin	N	2	24:346:10	looking for
+VA-PLI1646	Khemā	NAME	2	24:347:0	Khemā (a queen, then a nun)
+VA-PLI1647	sayaṁ	P	2	24:347:4	by oneself
+VA-PLI1648	makkaṭaka	N	1	24:347:5	spider
+VA-PLI1649	Uggasena	NAME	2	24:348:0	Uggasena (an acrobat)
+VA-PLI1650	muñcati	V	5	24:348:1	to give up; to let loose
+VA-PLI1651	pacchato	P	1	24:348:4	behind
+VA-PLI1652	pāragū	N	2	24:348:8	gone beyond
+VA-PLI1653	mānasa	N	1	24:348:10	mind
+VA-PLI1654	Cūḷadhanuggaha	NAME	1	24:349:0	Cūḷadhanuggaha (a young archer)
+VA-PLI1655	vitakka	N	2	24:349:1	thought
+VA-PLI1656	mathita	N	1	24:349:1	upset
+VA-PLI1657	tibba	N	1	24:349:3	dense
+VA-PLI1658	vyanta	N	1	24:350:10	end
+VA-PLI1659	niṭṭhā	N	1	24:351:1	perfection
+VA-PLI1660	santāsin	N	1	24:351:2	trembling
+VA-PLI1661	antima	N	3	24:351:7	last
+VA-PLI1662	samussaya	N	1	24:351:8	body
+VA-PLI1663	nirutti	N	1	24:352:2	dialect
+VA-PLI1664	kovida	N	2	24:352:2	wise
+VA-PLI1665	akkhara	N	1	24:352:3	word
+VA-PLI1666	sannipāta	N	1	24:352:4	collocation
+VA-PLI1667	pubba	N	1	24:352:6	former
+VA-PLI1668	apara	N	2	24:352:6	following
+VA-PLI1669	Upaka	NAME	1	24:353:0	Upaka (an Ājīvaka ascetic)
+VA-PLI1670	abhibhū	N	2	24:353:1	overcoming
+VA-PLI1671	vidū	N	1	24:353:2	knowing
+VA-PLI1672	upalitta	N	1	24:353:5	stained
+VA-PLI1673	jaha	N	1	24:353:6	leaving behind
+VA-PLI1674	uddisati	V	1	24:353:11	to point out
+VA-PLI1675	puttaka	N	1	24:355:0	little son
+VA-PLI1676	Aṅkura	NAME	1	24:356:0	Aṅkura (a deity)
+VA-PLI1677	tiṇa	N	4	24:356:1	weed
+VA-PLI1678	dosa#2	N	8	24:356:1	fault
+VA-PLI1679	khetta	N	4	24:356:2	field
+VA-PLI1680	vigata	N	1	24:359:7	gone away
+VA-PLI1681	catuvīsatima	N	1	24:359:12	twenty-fourth
+VA-PLI1682	cakkhu	N	1	25:360:0	eye
+VA-PLI1683	ghāna	N	1	25:360:6	nose
+VA-PLI1684	ghātaka	N	1	25:362:0	killer
+VA-PLI1685	pāda	N	1	25:362:2	foot
+VA-PLI1686	ajjhatta	N	1	25:362:5	inward
+VA-PLI1687	santusita	N	1	25:362:8	contented
+VA-PLI1688	Kokālika	NAME	1	25:363:0	Kokālika (a monk)
+VA-PLI1689	uddhata	N	1	25:363:5	agitated
+VA-PLI1690	dīpeti	V	1	25:363:8	to explain
+VA-PLI1691	madhura	N	1	25:363:9	sweetness
+VA-PLI1692	bhāsita	N	1	25:363:11	speech
+VA-PLI1693	Dhammārāma	NAME	1	25:364:0	Dhammārāma (a monk)
+VA-PLI1694	anuvicinteti	V	1	25:364:4	to ponder over
+VA-PLI1695	anussarati	V	1	25:364:6	to remember
+VA-PLI1696	parihāyati	V	1	25:364:10	to fall away
+VA-PLI1697	vipakkha	N	1	25:365:0	hostile
+VA-PLI1698	sevaka	N	1	25:365:0	following
+VA-PLI1699	atimaññati	V	2	25:365:2	to despise
+VA-PLI1700	ājīvin	N	1	25:366:9	living (by)
+VA-PLI1701	dāyaka	N	1	25:367:0	donor
+VA-PLI1702	mamāyita	N	1	25:367:5	attachment
+VA-PLI1703	mettā	N	1	25:368:1	friendliness
+VA-PLI1704	siñcati	V	1	25:369:0	to bale out
+VA-PLI1705	nāvā	N	1	25:369:3	boat
+VA-PLI1706	sitta	N	1	25:369:4	sprinkled
+VA-PLI1707	uttari	P	1	25:370:5	further
+VA-PLI1708	atiga	N	2	25:370:8	overcoming
+VA-PLI1709	loha	N	1	25:371:10	metal
+VA-PLI1710	gilati	V	1	25:371:11	to swallow
+VA-PLI1711	kandati	V	1	25:371:14	to cry
+VA-PLI1712	dayhati	V	1	25:371:16	to be burnt
+VA-PLI1713	suñña	N	1	25:373:0	empty
+VA-PLI1714	paviṭṭha	N	1	25:373:1	entered
+VA-PLI1715	yato	P	4	25:374:0	from which
+VA-PLI1716	sammasati	V	1	25:374:2	to know thoroughly
+VA-PLI1717	pāmojja	N	3	25:374:6	joy
+VA-PLI1718	amata	N	2	25:374:7	the deathless
+VA-PLI1719	gutti	N	1	25:375:5	protection
+VA-PLI1720	paṭisanthāra	N	1	25:376:5	friendly welcome
+VA-PLI1721	ācāra	N	1	25:376:6	conduct
+VA-PLI1722	bahula	N	2	25:376:9	full of
+VA-PLI1723	maddava	N	1	25:377:4	withered
+VA-PLI1724	pamuñcati	V	1	25:377:5	to shed
+VA-PLI1725	vippamuñcati	V	1	25:377:9	to release
+VA-PLI1726	Santakāya	NAME	1	25:378:0	Santakāya (a monk)
+VA-PLI1727	santavant	N	1	25:378:3	tranquil
+VA-PLI1728	āmisa	N	1	25:378:5	material things
+VA-PLI1729	Naṅgalakula	NAME	1	25:379:0	Naṅgalakula (a monk, former ploughman)
+VA-PLI1730	codeti	V	1	25:379:2	to urge
+VA-PLI1731	paṭimāseti	V	1	25:379:3	to restrain
+VA-PLI1732	Vakkali	NAME	1	25:381:0	Vakkali (a monk)
+VA-PLI1733	pañcavīsatima	N	1	25:382:14	twenty-fifth
+VA-PLI1734	parakkamati	V	1	26:383:2	to exert oneself
+VA-PLI1735	panudati	V	1	26:383:4	to dispel
+VA-PLI1736	ññū	N	1	26:383:9	knowing
+VA-PLI1737	dvaya	N	1	26:384:2	twofold
+VA-PLI1738	saṁyoga	N	1	26:384:9	bond
+VA-PLI1739	dara	N	1	26:385:8	fear
+VA-PLI1740	visaṁyutta	N	5	26:385:9	detached
+VA-PLI1741	viraja	N	2	26:386:2	stainless
+VA-PLI1742	anuppatta	N	3	26:386:4	reached
+VA-PLI1743	tapati	V	4	26:387:2	to shine
+VA-PLI1744	ābhāti	V	1	26:387:4	to shine
+VA-PLI1745	sannaddha	N	1	26:387:6	armed
+VA-PLI1746	tejo	N	1	26:387:16	radiance
+VA-PLI1747	bāhita	N	1	26:388:1	kept away
+VA-PLI1748	pabbājeti	V	1	26:388:6	to drive out
+VA-PLI1749	paharati	V	1	26:389:3	to strike
+VA-PLI1750	dhī	P	2	26:389:7	shame (on)!
+VA-PLI1751	hantar	N	1	26:389:9	killer
+VA-PLI1752	nivattati	V	1	26:390:10	to turn back
+VA-PLI1753	Mahāpajāpatī	NAME	1	26:391:0	Mahāpajāpatī (the Buddha's foster-mother)
+VA-PLI1754	Gotamī	NAME	1	26:391:0	Gotamī (woman of the Gotama clan)
+VA-PLI1755	sakkaccaṁ	P	1	26:392:5	respectfully
+VA-PLI1756	namassati	V	1	26:392:7	to venerate
+VA-PLI1757	hutta	N	1	26:392:8	sacrifice
+VA-PLI1758	jaṭila	N	1	26:393:0	matted-hair ascetic
+VA-PLI1759	gotta	N	1	26:393:4	clan
+VA-PLI1760	kuhaka	N	1	26:394:0	deceitful
+VA-PLI1761	ajina	N	1	26:394:7	antelope skin
+VA-PLI1762	sāṭī	N	1	26:394:7	garment
+VA-PLI1763	abbhantara	N	1	26:394:8	interior
+VA-PLI1764	gahana	N	1	26:394:10	thicket
+VA-PLI1765	parimajjati	V	1	26:394:12	to stroke
+VA-PLI1766	paṁsukūla	N	1	26:395:1	rags from a dust heap
+VA-PLI1767	kisa	N	1	26:395:3	lean
+VA-PLI1768	dhamani	N	1	26:395:4	vein
+VA-PLI1769	santhata	N	1	26:395:4	strewn
+VA-PLI1770	yoni	N	1	26:396:5	womb
+VA-PLI1771	paritassati	V	1	26:397:6	to be worried
+VA-PLI1772	nandhi	N	1	26:398:2	strap
+VA-PLI1773	varattā	N	1	26:398:3	strap
+VA-PLI1774	sandāna	N	1	26:398:4	cord
+VA-PLI1775	anukkama	N	1	26:398:5	bridle
+VA-PLI1776	ukkhitta	N	1	26:398:6	lifted up
+VA-PLI1777	paligha	N	1	26:398:6	cross-bar
+VA-PLI1778	akkosaka	N	1	26:399:0	reviler
+VA-PLI1779	Bhāradvāja	NAME	1	26:399:0	Bhāradvāja (a brahmin clan)
+VA-PLI1780	akkosa	N	1	26:399:1	abuse
+VA-PLI1781	vadha	N	1	26:399:2	killing
+VA-PLI1782	bandha	N	1	26:399:2	bond
+VA-PLI1783	duṭṭha	N	1	26:399:3	corrupt
+VA-PLI1784	anīka	N	1	26:399:7	army
+VA-PLI1785	kodhana	N	1	26:400:1	angry
+VA-PLI1786	ussada	N	1	26:400:4	arrogance
+VA-PLI1787	vāri	N	1	26:401:1	water
+VA-PLI1788	āra	N	2	26:401:3	awl
+VA-PLI1789	sāsapa	N	2	26:401:4	mustard seed
+VA-PLI1790	limpati	V	1	26:401:7	to be soiled
+VA-PLI1791	panna	N	1	26:402:6	put down
+VA-PLI1792	bhāra	N	1	26:402:6	burden
+VA-PLI1793	bhikkhunī	N	1	26:403:0	nun (bhikkhuni)
+VA-PLI1794	pabbhāra	N	1	26:404:0	cave
+VA-PLI1795	gahaṭṭha	N	1	26:404:2	householder
+VA-PLI1796	ubhaya	N	1	26:404:4	both
+VA-PLI1797	sārin	N	1	26:404:5	wandering
+VA-PLI1798	tasa	N	1	26:405:4	moving
+VA-PLI1799	thāvara	N	1	26:405:5	immovable
+VA-PLI1800	viruddha	N	2	26:406:1	obstructed
+VA-PLI1869	atta#2	N	1	26:406:3	taken up
+VA-PLI1801	Mahāpanthaka	NAME	1	26:407:0	Mahāpanthaka (a monk)
+VA-PLI1802	pātita	N	1	26:407:9	brought to fall
+VA-PLI1803	Pilindavaccha	NAME	1	26:408:0	Pilindavaccha (a monk)
+VA-PLI1804	kakkasa	N	1	26:408:1	harsh
+VA-PLI1805	viññāpana	N	1	26:408:2	instructive
+VA-PLI1806	girā	N	1	26:408:3	speech
+VA-PLI1807	udīreti	V	1	26:408:4	to utter
+VA-PLI1808	abhisajjati	V	1	26:408:6	to curse
+VA-PLI1809	rassa	N	1	26:409:4	short
+VA-PLI1810	nirāsāsa	N	1	26:410:9	desireless
+VA-PLI1811	ālaya	N	1	26:411:1	attachment
+VA-PLI1812	kathaṅkathin	N	2	26:411:5	doubting
+VA-PLI1813	ogadha	N	1	26:411:6	diving into
+VA-PLI1814	Candābha	NAME	1	26:413:0	Candābha (a monk)
+VA-PLI1815	canda	N	1	26:413:1	moon
+VA-PLI1816	vimala	N	1	26:413:2	stainless
+VA-PLI1817	nandī	N	1	26:413:5	delight
+VA-PLI1818	Sīvali	NAME	1	26:414:0	Sīvali (a monk)
+VA-PLI1819	palipatha	N	1	26:414:2	obstacle
+VA-PLI1820	atigacchati	V	1	26:414:5	to overcome
+VA-PLI1821	ejā	N	2	26:414:9	craving
+VA-PLI1822	Sundarasamudda	NAME	1	26:415:0	Sundarasamudda (a monk)
+VA-PLI1823	Jaṭila	NAME	1	26:416:0	Jaṭila (a monk)
+VA-PLI1824	Naṭaputtaka	NAME	2	26:417:0	Naṭaputtaka (a monk, dancer's son)
+VA-PLI1825	mānusaka	N	1	26:417:2	human
+VA-PLI1826	sītibhūta	N	1	26:418:4	tranquillized
+VA-PLI1827	nirūpadhi	N	1	26:418:5	free from attachments
+VA-PLI1828	vīra	N	2	26:418:7	hero
+VA-PLI1829	Vaṅgīsa	NAME	1	26:419:0	Vaṅgīsa (a monk and poet)
+VA-PLI1830	cuti	N	1	26:419:1	passing away
+VA-PLI1831	upapatti	N	1	26:419:5	rebirth
+VA-PLI1832	Dhammadinnā	NAME	1	26:421:0	Dhammadinnā (a nun)
+VA-PLI1833	usabha	N	1	26:422:1	bull
+VA-PLI1834	pavara	N	1	26:422:2	excellent
+VA-PLI1835	vijitāvin	N	1	26:422:5	victorious
+VA-PLI1836	nahātaka	N	1	26:422:7	one who has bathed
+VA-PLI1837	Devahita	NAME	1	26:423:0	Devahita (a brahmin)
+VA-PLI1838	nivāsa	N	1	26:423:1	abode
+VA-PLI1839	vosita	N	2	26:423:9	perfected
+VA-PLI1840	vosāna	N	1	26:423:11	perfection
+VA-PLI1841	chabbīsatima	N	1	26:423:16	twenty-sixth
+VA-PLI1842	ettāvatā	P	1	26:423:17	so far
+VA-PLI1843	cuddasa	N	5	26:423:20	fourteen
+VA-PLI1844	nava	N	7	26:423:23	nine
+VA-PLI1845	dvādasa	N	9	26:423:27	twelve
+VA-PLI1846	pannarasa	N	1	26:423:29	fifteen
+VA-PLI1847	ekādasa	N	5	26:423:31	eleven
+VA-PLI1848	aṭṭha	N	3	26:423:49	eight
+VA-PLI1849	cattālīsa	N	1	26:423:71	forty
+VA-PLI1850	adhika	N	2	26:423:72	plus
+VA-PLI1851	tevīsati	N	3	26:423:75	twenty-three
+VA-PLI1852	vibhāvin	N	1	26:423:76	wise
+VA-PLI1853	taya	N	1	26:423:77	triad
+VA-PLI1854	uddāna	N	2	26:423:82	summary
+VA-PLI1855	vīsati	N	2	26:423:107	twenty
+VA-PLI1856	pakiṇṇa	N	2	26:423:108	miscellaneous
+VA-PLI1857	chabbīsati	N	2	26:423:116	twenty-six
+VA-PLI1858	bandhu	N	2	26:423:118	kinsman
+VA-PLI1859	terasa	N	1	26:423:141	thirteen
+VA-PLI1860	satta#3	N	1	26:423:145	seven
+VA-PLI1861	aṭṭhārasa	N	1	26:423:156	eighteen
+VA-PLI1862	ekavīsati	N	1	26:423:166	twenty-one
+VA-PLI1863	sattarasa	N	2	26:423:167	seventeen
+VA-PLI1864	vaggika	N	1	26:423:182	belonging to a chapter
+VA-PLI1865	ekacattālīsa	N	1	26:423:183	forty-one
+VA-PLI1866	pāḷi	N	1	26:423:194	canonical text
+VA-PLI1867	samatta	N	1	26:423:195	completed

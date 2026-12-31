@@ -1,0 +1,755 @@
+# Check packet 4: chapters 13-16. Each verse, then each word: place<TAB>word<TAB>components (lemma ~ pos ~ meaning shown here), split by " | "
+
+## 13:167  Hīnaṁ dhammaṁ na seveyya, pamādena na saṁvase; Micchādiṭṭhiṁ na seveyya, na siyā lokavaḍḍhano.
+13:167:0	Hīnaṁ	hīna ~ N ~ low
+13:167:1	dhammaṁ	dhamma ~ N ~ thing
+13:167:2	na	na ~ P ~ not
+13:167:3	seveyya	sevati ~ V ~ to follow
+13:167:4	pamādena	pamāda ~ N ~ heedlessness
+13:167:5	na	na ~ P ~ not
+13:167:6	saṁvase	saṁvasati ~ V ~ to live with
+13:167:7	Micchādiṭṭhiṁ	micchā ~ P ~ wrong | diṭṭhi ~ N ~ view
+13:167:8	na	na ~ P ~ not
+13:167:9	seveyya	sevati ~ V ~ to follow
+13:167:10	na	na ~ P ~ not
+13:167:11	siyā	atthi ~ V ~ to be
+13:167:12	lokavaḍḍhano	loka ~ N ~ world | vaḍḍhana ~ N ~ increasing
+
+## 13:168  Suddhodanavatthu Uttiṭṭhe nappamajjeyya, dhammaṁ sucaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+13:168:0	Suddhodanavatthu	Suddhodana ~ NAME ~ Suddhodana (the Buddha's father) | vatthu ~ N ~ story
+13:168:1	Uttiṭṭhe	uttiṭṭhati ~ V ~ to rise up
+13:168:2	nappamajjeyya	na ~ P ~ not | pamajjati ~ V ~ to be heedless
+13:168:3	dhammaṁ	dhamma ~ N ~ the Dhamma (teaching)
+13:168:4	sucaritaṁ	sucarita ~ N ~ good conduct
+13:168:5	care	carati ~ V ~ to practise
+13:168:6	Dhammacārī	dhamma ~ N ~ the Dhamma (teaching) | cārin ~ N ~ practising
+13:168:7	sukhaṁ	sukha ~ N ~ happily
+13:168:8	seti	seti ~ V ~ to sleep
+13:168:9	asmiṁ	ima ~ PRON ~ this
+13:168:10	loke	loka ~ N ~ world
+13:168:11	paramhi	para ~ N ~ other
+13:168:12	ca	ca ~ P ~ and
+
+## 13:169  Dhammaṁ care sucaritaṁ, na naṁ duccaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+13:169:0	Dhammaṁ	dhamma ~ N ~ the Dhamma (teaching)
+13:169:1	care	carati ~ V ~ to practise
+13:169:2	sucaritaṁ	sucarita ~ N ~ good conduct
+13:169:3	na	na ~ P ~ not
+13:169:4	naṁ	ta ~ PRON ~ it
+13:169:5	duccaritaṁ	duccarita ~ N ~ bad conduct
+13:169:6	care	carati ~ V ~ to practise
+13:169:7	Dhammacārī	dhamma ~ N ~ the Dhamma (teaching) | cārin ~ N ~ practising
+13:169:8	sukhaṁ	sukha ~ N ~ happily
+13:169:9	seti	seti ~ V ~ to sleep
+13:169:10	asmiṁ	ima ~ PRON ~ this
+13:169:11	loke	loka ~ N ~ world
+13:169:12	paramhi	para ~ N ~ other
+13:169:13	ca	ca ~ P ~ and
+
+## 13:170  Pañcasatavipassakabhikkhuvatthu Yathā pubbuḷakaṁ passe, yathā passe marīcikaṁ; Evaṁ lokaṁ avekkhantaṁ, maccurājā na passati.
+13:170:0	Pañcasatavipassakabhikkhuvatthu	pañca ~ N ~ five | sata ~ N ~ hundred | vipassaka ~ N ~ practising insight | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+13:170:1	Yathā	yathā ~ P ~ as
+13:170:2	pubbuḷakaṁ	pubbuḷaka ~ N ~ bubble
+13:170:3	passe	passati ~ V ~ to see
+13:170:4	yathā	yathā ~ P ~ as
+13:170:5	passe	passati ~ V ~ to see
+13:170:6	marīcikaṁ	marīcikā ~ N ~ mirage
+13:170:7	Evaṁ	eva ~ P ~ thus
+13:170:8	lokaṁ	loka ~ N ~ world
+13:170:9	avekkhantaṁ	avekkhati ~ V ~ to look upon
+13:170:10	maccurājā	maccu ~ N ~ death | rājan ~ N ~ king
+13:170:11	na	na ~ P ~ not
+13:170:12	passati	passati ~ V ~ to see
+
+## 13:171  Abhayarājakumāravatthu Etha passathimaṁ lokaṁ, cittaṁ rājarathūpamaṁ; Yattha bālā visīdanti, natthi saṅgo vijānataṁ.
+13:171:0	Abhayarājakumāravatthu	Abhaya ~ NAME ~ Abhaya (a prince) | rājan ~ N ~ king | kumāra ~ N ~ prince | vatthu ~ N ~ story
+13:171:1	Etha	eti ~ V ~ to come
+13:171:2	passathimaṁ	passati ~ V ~ to see | ima ~ PRON ~ this
+13:171:3	lokaṁ	loka ~ N ~ world
+13:171:4	cittaṁ	citta ~ N ~ decorated
+13:171:5	rājarathūpamaṁ	rājan ~ N ~ king | ratha ~ N ~ chariot | upama ~ N ~ like
+13:171:6	Yattha	yattha ~ P ~ where
+13:171:7	bālā	bāla ~ N ~ fool
+13:171:8	visīdanti	visīdati ~ V ~ to sink down
+13:171:9	natthi	na ~ P ~ not | atthi ~ V ~ to be
+13:171:10	saṅgo	saṅga ~ N ~ attachment
+13:171:11	vijānataṁ	vijānāti ~ V ~ to understand
+
+## 13:172  Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+13:172:0	Sammajjanattheravatthu	Sammajjana ~ NAME ~ Sammajjana (an elder monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+13:172:1	Yo	ya ~ PRON ~ who
+13:172:2	ca	ca ~ P ~ and
+13:172:3	pubbe	pubbe ~ P ~ before
+13:172:4	pamajjitvā	pamajjati ~ V ~ to be heedless
+13:172:5	pacchā	pacchā ~ P ~ afterwards
+13:172:6	so	ta ~ PRON ~ he
+13:172:7	nappamajjati	na ~ P ~ not | pamajjati ~ V ~ to be heedless
+13:172:8	Somaṁ	ta ~ PRON ~ he | ima ~ PRON ~ this
+13:172:9	lokaṁ	loka ~ N ~ world
+13:172:10	pabhāseti	pabhāseti ~ V ~ to light up
+13:172:11	abbhā	abbha ~ N ~ cloud
+13:172:12	muttova	mutta ~ N ~ freed | iva ~ P ~ like
+13:172:13	candimā	candimā ~ N ~ moon
+
+## 13:173  Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.
+13:173:0	Aṅgulimālattheravatthu	Aṅgulimāla ~ NAME ~ Aṅgulimāla (a robber turned monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+13:173:1	Yassa	ya ~ PRON ~ whose
+13:173:2	pāpaṁ	pāpa ~ N ~ evil
+13:173:3	kataṁ	kata ~ N ~ done
+13:173:4	kammaṁ	kamma ~ N ~ deed
+13:173:5	kusalena	kusala ~ N ~ good
+13:173:6	pidhīyati	pidhīyati ~ V ~ to be covered
+13:173:7	Somaṁ	ta ~ PRON ~ he | ima ~ PRON ~ this
+13:173:8	lokaṁ	loka ~ N ~ world
+13:173:9	pabhāseti	pabhāseti ~ V ~ to light up
+13:173:10	abbhā	abbha ~ N ~ cloud
+13:173:11	muttova	mutta ~ N ~ freed | iva ~ P ~ like
+13:173:12	candimā	candimā ~ N ~ moon
+
+## 13:174  Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.
+13:174:0	Pesakāradhītāvatthu	pesakāra ~ N ~ weaver | dhītar ~ N ~ daughter | vatthu ~ N ~ story
+13:174:1	Andhabhūto	andha ~ N ~ blind | bhūta ~ N ~ become
+13:174:2	ayaṁ	ima ~ PRON ~ this
+13:174:3	loko	loka ~ N ~ world
+13:174:4	tanukettha	tanuka ~ N ~ few | ettha ~ P ~ here
+13:174:5	vipassati	vipassati ~ V ~ to see clearly
+13:174:6	Sakuṇo	sakuṇa ~ N ~ bird
+13:174:7	jālamuttova	jāla ~ N ~ net | mutta ~ N ~ freed | iva ~ P ~ like
+13:174:8	appo	appa ~ N ~ few
+13:174:9	saggāya	sagga ~ N ~ heaven
+13:174:10	gacchati	gacchati ~ V ~ to go
+
+## 13:175  Tiṁsabhikkhuvatthu Haṁsādiccapathe yanti, ākāse yanti iddhiyā; Nīyanti dhīrā lokamhā, jetvā māraṁ savāhiniṁ.
+13:175:0	Tiṁsabhikkhuvatthu	tiṁsa ~ N ~ thirty | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+13:175:1	Haṁsādiccapathe	haṁsa ~ N ~ swan | ādicca ~ N ~ sun | patha ~ N ~ path
+13:175:2	yanti	yāti ~ V ~ to go
+13:175:3	ākāse	ākāsa ~ N ~ sky
+13:175:4	yanti	yāti ~ V ~ to go
+13:175:5	iddhiyā	iddhi ~ N ~ psychic power
+13:175:6	Nīyanti	nīyati ~ V ~ to be led
+13:175:7	dhīrā	dhīra ~ N ~ wise one
+13:175:8	lokamhā	loka ~ N ~ world
+13:175:9	jetvā	jināti ~ V ~ to conquer
+13:175:10	māraṁ	Māra ~ NAME ~ Māra (the tempter)
+13:175:11	savāhiniṁ	sa ~ N ~ own | vāhinī ~ N ~ army
+
+## 13:176  Ciñcamāṇavikāvatthu Ekaṁ dhammaṁ atītassa, musāvādissa jantuno; Vitiṇṇaparalokassa, natthi pāpaṁ akāriyaṁ.
+13:176:0	Ciñcamāṇavikāvatthu	Ciñcā ~ NAME ~ Ciñcā (a young woman) | māṇavikā ~ N ~ young woman | vatthu ~ N ~ story
+13:176:1	Ekaṁ	eka ~ N ~ one
+13:176:2	dhammaṁ	dhamma ~ N ~ duty
+13:176:3	atītassa	atīta ~ N ~ transgressed
+13:176:4	musāvādissa	musā ~ P ~ falsely | vādin ~ N ~ speaking
+13:176:5	jantuno	jantu ~ N ~ person
+13:176:6	Vitiṇṇaparalokassa	vitiṇṇa ~ N ~ given up | para ~ N ~ other | loka ~ N ~ world
+13:176:7	natthi	na ~ P ~ not | atthi ~ V ~ to be
+13:176:8	pāpaṁ	pāpa ~ N ~ evil
+13:176:9	akāriyaṁ	a ~ P ~ not | kāriya ~ N ~ to be done
+
+## 13:177  Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha.
+13:177:0	Asadisadānavatthu	a ~ P ~ not | sadisa ~ N ~ equal | dāna ~ N ~ giving | vatthu ~ N ~ story
+13:177:1	Na	na ~ P ~ not
+13:177:2	ve	ve ~ P ~ indeed
+13:177:3	kadariyā	kadariya ~ N ~ miser
+13:177:4	devalokaṁ	deva ~ N ~ god | loka ~ N ~ world
+13:177:5	vajanti	vajati ~ V ~ to go
+13:177:6	Bālā	bāla ~ N ~ fool
+13:177:7	have	have ~ P ~ indeed
+13:177:8	nappasaṁsanti	na ~ P ~ not | pasaṁsati ~ V ~ to praise
+13:177:9	dānaṁ	dāna ~ N ~ giving
+13:177:10	Dhīro	dhīra ~ N ~ wise one
+13:177:11	ca	ca ~ P ~ and
+13:177:12	dānaṁ	dāna ~ N ~ giving
+13:177:13	anumodamāno	anumodati ~ V ~ to rejoice in
+13:177:14	Teneva	ta ~ PRON ~ by that | eva ~ P ~ indeed
+13:177:15	so	ta ~ PRON ~ he
+13:177:16	hoti	hoti ~ V ~ to become
+13:177:17	sukhī	sukhin ~ N ~ happy
+13:177:18	parattha	parattha ~ P ~ in the next world
+
+## 13:178  Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.
+13:178:0	Anāthapiṇḍikaputtakālavatthu	Anāthapiṇḍika ~ NAME ~ Anāthapiṇḍika (a wealthy lay supporter) | putta ~ N ~ son | Kāla ~ NAME ~ Kāla (a lay son) | vatthu ~ N ~ story
+13:178:1	Pathabyā	pathavī ~ N ~ earth
+13:178:2	ekarajjena	eka ~ N ~ one | rajja ~ N ~ kingship
+13:178:3	saggassa	sagga ~ N ~ heaven
+13:178:4	gamanena	gamana ~ N ~ going
+13:178:5	vā	vā ~ P ~ or
+13:178:6	Sabbalokādhipaccena	sabba ~ N ~ all | loka ~ N ~ world | ādhipacca ~ N ~ lordship
+13:178:7	sotāpattiphalaṁ	sotāpatti ~ N ~ stream-entry | phala ~ N ~ fruit
+13:178:8	varaṁ	vara ~ N ~ better
+13:178:9	Lokavaggo	loka ~ N ~ world | vagga ~ N ~ chapter
+13:178:10	terasamo	terasama ~ N ~ thirteenth
+
+## 14:179  Yassa jitaṁ nāvajīyati, Jitaṁ yassa noyāti koci loke; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+14:179:0	Yassa	ya ~ PRON ~ whose
+14:179:1	jitaṁ	jita ~ N ~ conquest
+14:179:2	nāvajīyati	na ~ P ~ not | avajīyati ~ V ~ to be undone
+14:179:3	Jitaṁ	jita ~ N ~ conquest
+14:179:4	yassa	ya ~ PRON ~ whose
+14:179:5	noyāti	no ~ P ~ not | yāti ~ V ~ to go
+14:179:6	koci	ka ~ PRON ~ anyone | ci ~ P ~ any (indefinite)
+14:179:7	loke	loka ~ N ~ world
+14:179:8	Taṁ	ta ~ PRON ~ that
+14:179:9	buddhamanantagocaraṁ	buddha ~ N ~ Buddha | a ~ P ~ not | anta ~ N ~ end | gocara ~ N ~ range
+14:179:10	Apadaṁ	a ~ P ~ not | pada ~ N ~ track
+14:179:11	kena	ka ~ PRON ~ by what
+14:179:12	padena	pada ~ N ~ track
+14:179:13	nessatha	neti ~ V ~ to lead
+
+## 14:180  Yassa jālinī visattikā, Taṇhā natthi kuhiñci netave; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha.
+14:180:0	Yassa	ya ~ PRON ~ whose
+14:180:1	jālinī	jālin ~ N ~ ensnaring
+14:180:2	visattikā	visattikā ~ N ~ clinging
+14:180:3	Taṇhā	taṇhā ~ N ~ craving
+14:180:4	natthi	na ~ P ~ not | atthi ~ V ~ to be
+14:180:5	kuhiñci	kuhiṁ ~ P ~ anywhere | ci ~ P ~ any (indefinite)
+14:180:6	netave	neti ~ V ~ to lead
+14:180:7	Taṁ	ta ~ PRON ~ that
+14:180:8	buddhamanantagocaraṁ	buddha ~ N ~ Buddha | a ~ P ~ not | anta ~ N ~ end | gocara ~ N ~ range
+14:180:9	Apadaṁ	a ~ P ~ not | pada ~ N ~ track
+14:180:10	kena	ka ~ PRON ~ by what
+14:180:11	padena	pada ~ N ~ track
+14:180:12	nessatha	neti ~ V ~ to lead
+
+## 14:181  Devorohaṇavatthu Ye jhānapasutā dhīrā, nekkhammūpasame ratā; Devāpi tesaṁ pihayanti, sambuddhānaṁ satīmataṁ.
+14:181:0	Devorohaṇavatthu	deva ~ N ~ god | orohaṇa ~ N ~ descent | vatthu ~ N ~ story
+14:181:1	Ye	ya ~ PRON ~ those who
+14:181:2	jhānapasutā	jhāna ~ N ~ meditation | pasuta ~ N ~ intent on
+14:181:3	dhīrā	dhīra ~ N ~ wise one
+14:181:4	nekkhammūpasame	nekkhamma ~ N ~ renunciation | upasama ~ N ~ stilling
+14:181:5	ratā	rata ~ N ~ delighting in
+14:181:6	Devāpi	deva ~ N ~ god | api ~ P ~ even
+14:181:7	tesaṁ	ta ~ PRON ~ them
+14:181:8	pihayanti	piheti ~ V ~ to envy
+14:181:9	sambuddhānaṁ	sambuddha ~ N ~ fully awakened one
+14:181:10	satīmataṁ	satimant ~ N ~ mindful
+
+## 14:182  Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.
+14:182:0	Erakapattanāgarājavatthu	Erakapatta ~ NAME ~ Erakapatta (a nāga king) | nāga ~ N ~ serpent (nāga) | rājan ~ N ~ king | vatthu ~ N ~ story
+14:182:1	Kiccho	kiccha ~ N ~ difficult
+14:182:2	manussapaṭilābho	manussa ~ N ~ human being | paṭilābha ~ N ~ obtaining
+14:182:3	kicchaṁ	kiccha ~ N ~ difficult
+14:182:4	maccāna	macca ~ N ~ mortal
+14:182:5	jīvitaṁ	jīvita ~ N ~ life
+14:182:6	Kicchaṁ	kiccha ~ N ~ difficult
+14:182:7	saddhammassavanaṁ	saddhamma ~ N ~ true Dhamma | savana ~ N ~ hearing
+14:182:8	kiccho	kiccha ~ N ~ difficult
+14:182:9	buddhānamuppādo	buddha ~ N ~ Buddha | uppāda ~ N ~ arising
+
+## 14:183  Ānandattherapañhavatthu Sabbapāpassa akaraṇaṁ, kusalassa upasampadā; Sacittapariyodapanaṁ, etaṁ buddhāna sāsanaṁ.
+14:183:0	Ānandattherapañhavatthu	Ānanda ~ NAME ~ Ānanda (the Buddha's attendant) | thera ~ N ~ elder | pañha ~ N ~ question | vatthu ~ N ~ story
+14:183:1	Sabbapāpassa	sabba ~ N ~ all | pāpa ~ N ~ evil
+14:183:2	akaraṇaṁ	a ~ P ~ not | karaṇa ~ N ~ doing
+14:183:3	kusalassa	kusala ~ N ~ good
+14:183:4	upasampadā	upasampadā ~ N ~ undertaking
+14:183:5	Sacittapariyodapanaṁ	sa ~ N ~ own | citta ~ N ~ mind | pariyodapana ~ N ~ purification
+14:183:6	etaṁ	eta ~ PRON ~ this
+14:183:7	buddhāna	buddha ~ N ~ Buddha
+14:183:8	sāsanaṁ	sāsana ~ N ~ teaching
+
+## 14:184  Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.
+14:184:0	Khantī	khanti ~ N ~ patience
+14:184:1	paramaṁ	parama ~ N ~ highest
+14:184:2	tapo	tapo ~ N ~ ascetic practice
+14:184:3	titikkhā	titikkhā ~ N ~ endurance
+14:184:4	Nibbānaṁ	nibbāna ~ N ~ nibbana
+14:184:5	paramaṁ	parama ~ N ~ highest
+14:184:6	vadanti	vadati ~ V ~ to say
+14:184:7	buddhā	buddha ~ N ~ Buddha
+14:184:8	Na	na ~ P ~ not
+14:184:9	hi	hi ~ P ~ indeed
+14:184:10	pabbajito	pabbajita ~ N ~ one gone forth
+14:184:11	parūpaghātī	para ~ N ~ other | upaghātin ~ N ~ harming
+14:184:12	Na	na ~ P ~ not
+14:184:13	samaṇo	samaṇa ~ N ~ ascetic
+14:184:14	hoti	hoti ~ V ~ to be
+14:184:15	paraṁ	para ~ N ~ other
+14:184:16	viheṭhayanto	viheṭheti ~ V ~ to harass
+
+## 14:185  Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.
+14:185:0	Anūpavādo	a ~ P ~ not | upavāda ~ N ~ blame
+14:185:1	anūpaghāto	a ~ P ~ not | upaghāta ~ N ~ harming
+14:185:2	Pātimokkhe	pātimokkha ~ N ~ monastic code (pātimokkha)
+14:185:3	ca	ca ~ P ~ and
+14:185:4	saṁvaro	saṁvara ~ N ~ restraint
+14:185:5	Mattaññutā	mattaññutā ~ N ~ moderation
+14:185:6	ca	ca ~ P ~ and
+14:185:7	bhattasmiṁ	bhatta ~ N ~ food
+14:185:8	Pantañca	panta ~ N ~ secluded | ca ~ P ~ and
+14:185:9	sayanāsanaṁ	sayana ~ N ~ lodging | āsana ~ N ~ seat
+14:185:10	Adhicitte	adhicitta ~ N ~ higher mind
+14:185:11	ca	ca ~ P ~ and
+14:185:12	āyogo	āyoga ~ N ~ devotion
+14:185:13	Etaṁ	eta ~ PRON ~ this
+14:185:14	buddhāna	buddha ~ N ~ Buddha
+14:185:15	sāsanaṁ	sāsana ~ N ~ teaching
+
+## 14:186  Anabhiratabhikkhuvatthu Na kahāpaṇavassena, titti kāmesu vijjati; Appassādā dukhā kāmā, iti viññāya paṇḍito.
+14:186:0	Anabhiratabhikkhuvatthu	a ~ P ~ not | abhirata ~ N ~ delighting | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+14:186:1	Na	na ~ P ~ not
+14:186:2	kahāpaṇavassena	kahāpaṇa ~ N ~ coin (kahāpaṇa) | vassa ~ N ~ rain
+14:186:3	titti	titti ~ N ~ satisfaction
+14:186:4	kāmesu	kāma ~ N ~ sensual pleasures
+14:186:5	vijjati	vijjati ~ V ~ to be found
+14:186:6	Appassādā	appa ~ N ~ little | assāda ~ N ~ enjoyment
+14:186:7	dukhā	dukkha ~ N ~ painful
+14:186:8	kāmā	kāma ~ N ~ sensual pleasures
+14:186:9	iti	iti ~ P ~ thus (quotation mark)
+14:186:10	viññāya	vijānāti ~ V ~ to understand
+14:186:11	paṇḍito	paṇḍita ~ N ~ wise one
+
+## 14:187  Api dibbesu kāmesu, ratiṁ so nādhigacchati; Taṇhakkhayarato hoti, sammāsambuddhasāvako.
+14:187:0	Api	api ~ P ~ even
+14:187:1	dibbesu	dibba ~ N ~ heavenly
+14:187:2	kāmesu	kāma ~ N ~ sensual pleasures
+14:187:3	ratiṁ	rati ~ N ~ delight
+14:187:4	so	ta ~ PRON ~ he
+14:187:5	nādhigacchati	na ~ P ~ not | adhigacchati ~ V ~ to find
+14:187:6	Taṇhakkhayarato	taṇhā ~ N ~ craving | khaya ~ N ~ ending | rata ~ N ~ delighting in
+14:187:7	hoti	hoti ~ V ~ to be
+14:187:8	sammāsambuddhasāvako	sammāsambuddha ~ N ~ perfectly awakened one (the Buddha) | sāvaka ~ N ~ disciple
+
+## 14:188  Aggidattabrāhmaṇavatthu Bahuṁ ve saraṇaṁ yanti, pabbatāni vanāni ca; Ārāmarukkhacetyāni, manussā bhayatajjitā.
+14:188:0	Aggidattabrāhmaṇavatthu	Aggidatta ~ NAME ~ Aggidatta (a brahmin) | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+14:188:1	Bahuṁ	bahu ~ N ~ many
+14:188:2	ve	ve ~ P ~ indeed
+14:188:3	saraṇaṁ	saraṇa ~ N ~ refuge
+14:188:4	yanti	yāti ~ V ~ to go
+14:188:5	pabbatāni	pabbata ~ N ~ mountain
+14:188:6	vanāni	vana ~ N ~ forest
+14:188:7	ca	ca ~ P ~ and
+14:188:8	Ārāmarukkhacetyāni	ārāma ~ N ~ park | rukkha ~ N ~ tree | cetiya ~ N ~ shrine
+14:188:9	manussā	manussa ~ N ~ human being
+14:188:10	bhayatajjitā	bhaya ~ N ~ fear | tajjita ~ N ~ frightened
+
+## 14:189  Netaṁ kho saraṇaṁ khemaṁ, netaṁ saraṇamuttamaṁ; Netaṁ saraṇamāgamma, sabbadukkhā pamuccati.
+14:189:0	Netaṁ	na ~ P ~ not | eta ~ PRON ~ this
+14:189:1	kho	kho ~ P ~ indeed (emphasis)
+14:189:2	saraṇaṁ	saraṇa ~ N ~ refuge
+14:189:3	khemaṁ	khema ~ N ~ secure
+14:189:4	netaṁ	na ~ P ~ not | eta ~ PRON ~ this
+14:189:5	saraṇamuttamaṁ	saraṇa ~ N ~ refuge | uttama ~ N ~ highest
+14:189:6	Netaṁ	na ~ P ~ not | eta ~ PRON ~ this
+14:189:7	saraṇamāgamma	saraṇa ~ N ~ refuge | āgacchati ~ V ~ to come to
+14:189:8	sabbadukkhā	sabba ~ N ~ all | dukkha ~ N ~ suffering
+14:189:9	pamuccati	pamuccati ~ V ~ to be released
+
+## 14:190  Yo ca buddhañca dhammañca, saṅghañca saraṇaṁ gato; Cattāri ariyasaccāni, sammappaññāya passati.
+14:190:0	Yo	ya ~ PRON ~ who
+14:190:1	ca	ca ~ P ~ and
+14:190:2	buddhañca	buddha ~ N ~ Buddha | ca ~ P ~ and
+14:190:3	dhammañca	dhamma ~ N ~ the Dhamma (teaching) | ca ~ P ~ and
+14:190:4	saṅghañca	saṅgha ~ N ~ Sangha | ca ~ P ~ and
+14:190:5	saraṇaṁ	saraṇa ~ N ~ refuge
+14:190:6	gato	gata ~ N ~ gone to
+14:190:7	Cattāri	catu ~ N ~ four
+14:190:8	ariyasaccāni	ariya ~ N ~ noble | sacca ~ N ~ truth
+14:190:9	sammappaññāya	sammā ~ P ~ rightly | paññā ~ N ~ wisdom
+14:190:10	passati	passati ~ V ~ to see
+
+## 14:191  Dukkhaṁ dukkhasamuppādaṁ, dukkhassa ca atikkamaṁ; Ariyaṁ caṭṭhaṅgikaṁ maggaṁ, dukkhūpasamagāminaṁ.
+14:191:0	Dukkhaṁ	dukkha ~ N ~ suffering
+14:191:1	dukkhasamuppādaṁ	dukkha ~ N ~ suffering | samuppāda ~ N ~ arising
+14:191:2	dukkhassa	dukkha ~ N ~ suffering
+14:191:3	ca	ca ~ P ~ and
+14:191:4	atikkamaṁ	atikkama ~ N ~ overcoming
+14:191:5	Ariyaṁ	ariya ~ N ~ noble
+14:191:6	caṭṭhaṅgikaṁ	ca ~ P ~ and | aṭṭhaṅgika ~ N ~ eightfold
+14:191:7	maggaṁ	magga ~ N ~ path
+14:191:8	dukkhūpasamagāminaṁ	dukkha ~ N ~ suffering | upasama ~ N ~ stilling | gāmin ~ N ~ leading to
+
+## 14:192  Etaṁ kho saraṇaṁ khemaṁ, etaṁ saraṇamuttamaṁ; Etaṁ saraṇamāgamma, sabbadukkhā pamuccati.
+14:192:0	Etaṁ	eta ~ PRON ~ this
+14:192:1	kho	kho ~ P ~ indeed (emphasis)
+14:192:2	saraṇaṁ	saraṇa ~ N ~ refuge
+14:192:3	khemaṁ	khema ~ N ~ secure
+14:192:4	etaṁ	eta ~ PRON ~ this
+14:192:5	saraṇamuttamaṁ	saraṇa ~ N ~ refuge | uttama ~ N ~ highest
+14:192:6	Etaṁ	eta ~ PRON ~ this
+14:192:7	saraṇamāgamma	saraṇa ~ N ~ refuge | āgacchati ~ V ~ to come to
+14:192:8	sabbadukkhā	sabba ~ N ~ all | dukkha ~ N ~ suffering
+14:192:9	pamuccati	pamuccati ~ V ~ to be released
+
+## 14:193  Ānandattherapañhavatthu Dullabho purisājañño, na so sabbattha jāyati; Yattha so jāyati dhīro, taṁ kulaṁ sukhamedhati.
+14:193:0	Ānandattherapañhavatthu	Ānanda ~ NAME ~ Ānanda (the Buddha's attendant) | thera ~ N ~ elder | pañha ~ N ~ question | vatthu ~ N ~ story
+14:193:1	Dullabho	dullabha ~ N ~ hard to find
+14:193:2	purisājañño	purisa ~ N ~ man | ājañña ~ N ~ thoroughbred
+14:193:3	na	na ~ P ~ not
+14:193:4	so	ta ~ PRON ~ he
+14:193:5	sabbattha	sabbattha ~ P ~ everywhere
+14:193:6	jāyati	jāyati ~ V ~ to be born
+14:193:7	Yattha	yattha ~ P ~ where
+14:193:8	so	ta ~ PRON ~ that
+14:193:9	jāyati	jāyati ~ V ~ to be born
+14:193:10	dhīro	dhīra ~ N ~ wise one
+14:193:11	taṁ	ta ~ PRON ~ that
+14:193:12	kulaṁ	kula ~ N ~ family
+14:193:13	sukhamedhati	sukha ~ N ~ happily | edhati ~ V ~ to prosper
+
+## 14:194  Sambahulabhikkhuvatthu Sukho buddhānamuppādo, sukhā saddhammadesanā; Sukhā saṅghassa sāmaggī, samaggānaṁ tapo sukho.
+14:194:0	Sambahulabhikkhuvatthu	sambahula ~ N ~ many | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+14:194:1	Sukho	sukha ~ N ~ happy
+14:194:2	buddhānamuppādo	buddha ~ N ~ Buddha
+14:194:3	sukhā	sukha ~ N ~ happy
+14:194:4	saddhammadesanā	saddhamma ~ N ~ true Dhamma | desanā ~ N ~ teaching
+14:194:5	Sukhā	sukha ~ N ~ happy
+14:194:6	saṅghassa	saṅgha ~ N ~ Sangha
+14:194:7	sāmaggī	sāmaggī ~ N ~ harmony
+14:194:8	samaggānaṁ	samagga ~ N ~ united
+14:194:9	tapo	tapo ~ N ~ ascetic practice
+14:194:10	sukho	sukha ~ N ~ happy
+
+## 14:195  Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave.
+14:195:0	Kassapadasabalassasuvaṇṇacetiyavatthu	Kassapa ~ NAME ~ Kassapa (a former Buddha) | dasabala ~ N ~ possessor of the ten powers | suvaṇṇa ~ N ~ gold | cetiya ~ N ~ shrine | vatthu ~ N ~ story
+14:195:1	Pūjārahe	pūjā ~ N ~ honour | araha ~ N ~ worthy of
+14:195:2	pūjayato	pūjeti ~ V ~ to honour
+14:195:3	buddhe	buddha ~ N ~ Buddha
+14:195:4	yadi	yadi ~ P ~ whether
+14:195:5	va	vā ~ P ~ or
+14:195:6	sāvake	sāvaka ~ N ~ disciple
+14:195:7	Papañcasamatikkante	papañca ~ N ~ proliferation of thought | samatikkanta ~ N ~ having gone beyond
+14:195:8	tiṇṇasokapariddave	tiṇṇa ~ N ~ crossed over | soka ~ N ~ grief | parideva ~ N ~ lamentation
+
+## 14:196  Te tādise pūjayato, nibbute akutobhaye; Na sakkā puññaṁ saṅkhātuṁ, imettamapi kenaci. Buddhavaggo cuddasamo. Paṭhamabhāṇavāraṁ.
+14:196:0	Te	ta ~ PRON ~ those (people)
+14:196:1	tādise	tādisa ~ N ~ such
+14:196:2	pūjayato	pūjeti ~ V ~ to honour
+14:196:3	nibbute	nibbuta ~ N ~ at peace
+14:196:4	akutobhaye	a ~ P ~ not | kuto ~ P ~ from where | bhaya ~ N ~ fear
+14:196:5	Na	na ~ P ~ not
+14:196:6	sakkā	sakkā ~ P ~ possible
+14:196:7	puññaṁ	puñña ~ N ~ merit
+14:196:8	saṅkhātuṁ	saṅkhāti ~ V ~ to reckon
+14:196:9	imettamapi	ima ~ PRON ~ this | matta ~ N ~ measure | api ~ P ~ even
+14:196:10	kenaci	ka ~ PRON ~ by anyone | ci ~ P ~ any (indefinite)
+14:196:11	Buddhavaggo	buddha ~ N ~ Buddha | vagga ~ N ~ chapter
+14:196:12	cuddasamo	cuddasama ~ N ~ fourteenth
+14:196:13	Paṭhamabhāṇavāraṁ	paṭhama ~ N ~ first | bhāṇavāra ~ N ~ recitation section
+
+## 15:197  Susukhaṁ vata jīvāma, verinesu averino; Verinesu manussesu, viharāma averino.
+15:197:0	Susukhaṁ	susukha ~ N ~ very happy
+15:197:1	vata	vata ~ P ~ indeed
+15:197:2	jīvāma	jīvati ~ V ~ to live
+15:197:3	verinesu	verin ~ N ~ hostile
+15:197:4	averino	a ~ P ~ not | verin ~ N ~ hostile
+15:197:5	Verinesu	verin ~ N ~ hostile
+15:197:6	manussesu	manussa ~ N ~ human being
+15:197:7	viharāma	viharati ~ V ~ to live
+15:197:8	averino	a ~ P ~ not | verin ~ N ~ hostile
+
+## 15:198  Susukhaṁ vata jīvāma, āturesu anāturā; Āturesu manussesu, viharāma anāturā.
+15:198:0	Susukhaṁ	susukha ~ N ~ very happy
+15:198:1	vata	vata ~ P ~ indeed
+15:198:2	jīvāma	jīvati ~ V ~ to live
+15:198:3	āturesu	ātura ~ N ~ sick
+15:198:4	anāturā	a ~ P ~ not | ātura ~ N ~ sick
+15:198:5	Āturesu	ātura ~ N ~ sick
+15:198:6	manussesu	manussa ~ N ~ human being
+15:198:7	viharāma	viharati ~ V ~ to live
+15:198:8	anāturā	a ~ P ~ not | ātura ~ N ~ sick
+
+## 15:199  Susukhaṁ vata jīvāma, ussukesu anussukā; Ussukesu manussesu, viharāma anussukā.
+15:199:0	Susukhaṁ	susukha ~ N ~ very happy
+15:199:1	vata	vata ~ P ~ indeed
+15:199:2	jīvāma	jīvati ~ V ~ to live
+15:199:3	ussukesu	ussuka ~ N ~ anxious
+15:199:4	anussukā	a ~ P ~ not | ussuka ~ N ~ anxious
+15:199:5	Ussukesu	ussuka ~ N ~ anxious
+15:199:6	manussesu	manussa ~ N ~ human being
+15:199:7	viharāma	viharati ~ V ~ to live
+15:199:8	anussukā	a ~ P ~ not | ussuka ~ N ~ anxious
+
+## 15:200  Māravatthu Susukhaṁ vata jīvāma, yesaṁ no natthi kiñcanaṁ; Pītibhakkhā bhavissāma, devā ābhassarā yathā.
+15:200:0	Māravatthu	Māra ~ NAME ~ Māra (the tempter) | vatthu ~ N ~ story
+15:200:1	Susukhaṁ	susukha ~ N ~ very happy
+15:200:2	vata	jīvati ~ V ~ to live
+15:200:3	jīvāma	jīvati ~ V ~ to live
+15:200:4	yesaṁ	ya ~ PRON ~ whose
+15:200:5	no	ahaṁ ~ PRON ~ our
+15:200:6	natthi	na ~ P ~ not | atthi ~ V ~ to be
+15:200:7	kiñcanaṁ	kiñcana ~ N ~ possession
+15:200:8	Pītibhakkhā	pīti ~ N ~ joy | bhakkha ~ N ~ feeding on
+15:200:9	bhavissāma	bhavati ~ V ~ to be
+15:200:10	devā	deva ~ N ~ god
+15:200:11	ābhassarā	ābhassara ~ N ~ radiant gods (Ābhassara)
+15:200:12	yathā	yathā ~ P ~ as
+
+## 15:201  Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+15:201:0	Kosalaraññoparājayavatthu	Kosala ~ NAME ~ Kosala (a kingdom) | rājan ~ N ~ king | parājaya ~ N ~ defeat | vatthu ~ N ~ story
+15:201:1	Jayaṁ	jaya ~ N ~ victory
+15:201:2	veraṁ	vera ~ N ~ hatred
+15:201:3	pasavati	pasavati ~ V ~ to breed
+15:201:4	dukkhaṁ	dukkha ~ N ~ in pain
+15:201:5	seti	seti ~ V ~ to sleep
+15:201:6	parājito	parājita ~ N ~ defeated
+15:201:7	Upasanto	upasanta ~ N ~ peaceful
+15:201:8	sukhaṁ	sukha ~ N ~ happily
+15:201:9	seti	seti ~ V ~ to sleep
+15:201:10	hitvā	jahati ~ V ~ to give up
+15:201:11	jayaparājayaṁ	jaya ~ N ~ victory | parājaya ~ N ~ defeat
+
+## 15:202  Aññatarakuladārikāvatthu Natthi rāgasamo aggi, Natthi dosasamo kali; Natthi khandhasamā dukkhā, Natthi santiparaṁ sukhaṁ.
+15:202:0	Aññatarakuladārikāvatthu	aññatara ~ N ~ a certain | kula ~ N ~ family | dārikā ~ N ~ girl | vatthu ~ N ~ story
+15:202:1	Natthi	na ~ P ~ not | atthi ~ V ~ to be
+15:202:2	rāgasamo	rāga ~ N ~ lust | sama ~ N ~ equal to
+15:202:3	aggi	aggi ~ N ~ fire
+15:202:4	Natthi	na ~ P ~ not | atthi ~ V ~ to be
+15:202:5	dosasamo	dosa ~ N ~ hatred | sama ~ N ~ equal to
+15:202:6	kali	kali ~ N ~ losing throw
+15:202:7	Natthi	na ~ P ~ not | atthi ~ V ~ to be
+15:202:8	khandhasamā	khandha ~ N ~ aggregate | sama ~ N ~ equal to
+15:202:9	dukkhā	dukkha ~ N ~ suffering
+15:202:10	Natthi	na ~ P ~ not | atthi ~ V ~ to be
+15:202:11	santiparaṁ	santi ~ N ~ peace | para ~ N ~ beyond
+15:202:12	sukhaṁ	sukha ~ N ~ happiness
+
+## 15:203  Ekaupāsakavatthu Jighacchāparamā rogā, saṅkhāraparamā dukhā; Etaṁ ñatvā yathābhūtaṁ, nibbānaṁ paramaṁ sukhaṁ.
+15:203:0	Ekaupāsakavatthu	eka ~ N ~ one | upāsaka ~ N ~ lay follower | vatthu ~ N ~ story
+15:203:1	Jighacchāparamā	jighacchā ~ N ~ hunger | parama ~ N ~ highest
+15:203:2	rogā	roga ~ N ~ disease
+15:203:3	saṅkhāraparamā	saṅkhāra ~ N ~ conditioned things | parama ~ N ~ highest
+15:203:4	dukhā	dukkha ~ N ~ suffering
+15:203:5	Etaṁ	eta ~ PRON ~ this
+15:203:6	ñatvā	jānāti ~ V ~ to know
+15:203:7	yathābhūtaṁ	yathā ~ P ~ as | bhūta ~ N ~ become
+15:203:8	nibbānaṁ	nibbāna ~ N ~ nibbana
+15:203:9	paramaṁ	parama ~ N ~ highest
+15:203:10	sukhaṁ	sukha ~ N ~ happiness
+
+## 15:204  Pasenadikosalavatthu Ārogyaparamā lābhā, Santuṭṭhiparamaṁ dhanaṁ; Vissāsaparamā ñāti, Nibbānaṁ paramaṁ sukhaṁ.
+15:204:0	Pasenadikosalavatthu	Pasenadi ~ NAME ~ Pasenadi (king of Kosala) | Kosala ~ NAME ~ Kosala (a kingdom) | vatthu ~ N ~ story
+15:204:1	Ārogyaparamā	ārogya ~ N ~ health | parama ~ N ~ highest
+15:204:2	lābhā	lābha ~ N ~ gain
+15:204:3	Santuṭṭhiparamaṁ	santuṭṭhi ~ N ~ contentment | parama ~ N ~ highest
+15:204:4	dhanaṁ	dhana ~ N ~ wealth
+15:204:5	Vissāsaparamā	vissāsa ~ N ~ trust | parama ~ N ~ highest
+15:204:6	ñāti	ñāti ~ N ~ relative
+15:204:7	Nibbānaṁ	nibbāna ~ N ~ nibbana
+15:204:8	paramaṁ	parama ~ N ~ highest
+15:204:9	sukhaṁ	sukha ~ N ~ happiness
+
+## 15:205  Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+15:205:0	Tissattheravatthu	Tissa ~ NAME ~ Tissa (name of several monks) | thera ~ N ~ elder | vatthu ~ N ~ story
+15:205:1	Pavivekarasaṁ	paviveka ~ N ~ seclusion | rasa ~ N ~ taste
+15:205:2	pitvā	pivati ~ V ~ to drink
+15:205:3	rasaṁ	rasa ~ N ~ taste
+15:205:4	upasamassa	upasama ~ N ~ stilling
+15:205:5	ca	ca ~ P ~ and
+15:205:6	Niddaro	niddara ~ N ~ free from distress
+15:205:7	hoti	hoti ~ V ~ to become
+15:205:8	nippāpo	nippāpa ~ N ~ free from evil
+15:205:9	dhammapītirasaṁ	dhamma ~ N ~ the Dhamma (teaching) | pīti ~ N ~ joy | rasa ~ N ~ taste
+15:205:10	pivaṁ	pivati ~ V ~ to drink
+
+## 15:206  Sakkavatthu Sāhu dassanamariyānaṁ, sannivāso sadā sukho; Adassanena bālānaṁ, niccameva sukhī siyā.
+15:206:0	Sakkavatthu	Sakka ~ NAME ~ Sakka (king of the gods) | vatthu ~ N ~ story
+15:206:1	Sāhu	sādhu ~ N ~ good
+15:206:2	dassanamariyānaṁ	dassana ~ N ~ seeing | ariya ~ N ~ noble one
+15:206:3	sannivāso	sannivāsa ~ N ~ living together
+15:206:4	sadā	sadā ~ P ~ always
+15:206:5	sukho	sukha ~ N ~ happy
+15:206:6	Adassanena	a ~ P ~ not | dassana ~ N ~ seeing
+15:206:7	bālānaṁ	bāla ~ N ~ fool
+15:206:8	niccameva	nicca ~ N ~ always | eva ~ P ~ indeed
+15:206:9	sukhī	sukhin ~ N ~ happy
+15:206:10	siyā	atthi ~ V ~ to be
+
+## 15:207  Bālasaṅgatacārī hi, dīghamaddhāna socati; Dukkho bālehi saṁvāso, amitteneva sabbadā; Dhīro ca sukhasaṁvāso, ñātīnaṁva samāgamo.
+15:207:0	Bālasaṅgatacārī	bāla ~ N ~ fool | saṅgata ~ N ~ associated with | cārin ~ N ~ going
+15:207:1	hi	hi ~ P ~ indeed
+15:207:2	dīghamaddhāna	dīgha ~ N ~ long | addhan ~ N ~ long time
+15:207:3	socati	socati ~ V ~ to grieve
+15:207:4	Dukkho	dukkha ~ N ~ painful
+15:207:5	bālehi	bāla ~ N ~ fool
+15:207:6	saṁvāso	saṁvāsa ~ N ~ living together
+15:207:7	amitteneva	a ~ P ~ not | mitta ~ N ~ friend | iva ~ P ~ like
+15:207:8	sabbadā	sabbadā ~ P ~ always
+15:207:9	Dhīro	dhīra ~ N ~ wise one
+15:207:10	ca	ca ~ P ~ and
+15:207:11	sukhasaṁvāso	sukha ~ N ~ happy | saṁvāsa ~ N ~ living together
+15:207:12	ñātīnaṁva	ñāti ~ N ~ relative | iva ~ P ~ like
+15:207:13	samāgamo	samāgama ~ N ~ meeting
+
+## 15:208  Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.
+15:208:0	Tasmā	tasmā ~ P ~ therefore
+15:208:1	hi	hi ~ P ~ indeed
+15:208:2	Dhīrañca	dhīra ~ N ~ wise one | ca ~ P ~ and
+15:208:3	paññañca	pañña ~ N ~ wise | ca ~ P ~ and
+15:208:4	bahussutañca	bahu ~ N ~ to associate with | suta ~ N ~ learning | ca ~ P ~ and
+15:208:5	Dhorayhasīlaṁ	dhorayha ~ N ~ bearing the yoke | sīla ~ N ~ ethical conduct
+15:208:6	vatavantamariyaṁ	vatavant ~ N ~ observant of duties | ariya ~ N ~ noble one
+15:208:7	Taṁ	ta ~ PRON ~ that
+15:208:8	tādisaṁ	tādisa ~ N ~ such
+15:208:9	sappurisaṁ	sappurisa ~ N ~ good person
+15:208:10	sumedhaṁ	sumedha ~ N ~ wise
+15:208:11	Bhajetha	bhajati ~ V ~ to associate with
+15:208:12	nakkhattapathaṁva	nakkhatta ~ N ~ star | patha ~ N ~ path | iva ~ P ~ like
+15:208:13	candimā	candimā ~ N ~ moon
+15:208:14	Sukhavaggo	sukha ~ N ~ happiness | vagga ~ N ~ chapter
+15:208:15	pannarasamo	pannarasama ~ N ~ fifteenth
+
+## 16:209  Ayoge yuñjamattānaṁ, yogasmiñca ayojayaṁ; Atthaṁ hitvā piyaggāhī, pihetattānuyoginaṁ.
+16:209:0	Ayoge	a ~ P ~ not | yoga ~ N ~ spiritual practice
+16:209:1	yuñjamattānaṁ	yuñjati ~ V ~ to engage in | attan ~ N ~ self
+16:209:2	yogasmiñca	yoga ~ N ~ spiritual practice | ca ~ P ~ and
+16:209:3	ayojayaṁ	a ~ P ~ not | yojeti ~ V ~ to engage in
+16:209:4	Atthaṁ	attha ~ N ~ welfare
+16:209:5	hitvā	jahati ~ V ~ to give up
+16:209:6	piyaggāhī	piya ~ N ~ dear | gāhin ~ N ~ grasping at
+16:209:7	pihetattānuyoginaṁ	piheti ~ V ~ to envy | attan ~ N ~ self | anuyogin ~ N ~ devoted to
+
+## 16:210  Mā piyehi samāgañchi, appiyehi kudācanaṁ; Piyānaṁ adassanaṁ dukkhaṁ, appiyānañca dassanaṁ.
+16:210:0	Mā	mā ~ P ~ do not
+16:210:1	piyehi	piya ~ N ~ dear
+16:210:2	samāgañchi	samāgacchati ~ V ~ to meet
+16:210:3	appiyehi	a ~ P ~ not | piya ~ N ~ dear
+16:210:4	kudācanaṁ	kudācanaṁ ~ P ~ ever
+16:210:5	Piyānaṁ	piya ~ N ~ dear
+16:210:6	adassanaṁ	a ~ P ~ not | dassana ~ N ~ seeing
+16:210:7	dukkhaṁ	dukkha ~ N ~ painful
+16:210:8	appiyānañca	a ~ P ~ not | piya ~ N ~ dear | ca ~ P ~ and
+16:210:9	dassanaṁ	dassana ~ N ~ seeing
+
+## 16:211  Tasmā piyaṁ na kayirātha, piyāpāyo hi pāpako; Ganthā tesaṁ na vijjanti, yesaṁ natthi piyāppiyaṁ.
+16:211:0	Tasmā	tasmā ~ P ~ therefore
+16:211:1	piyaṁ	piya ~ N ~ dear
+16:211:2	na	na ~ P ~ not
+16:211:3	kayirātha	karoti ~ V ~ to make
+16:211:4	piyāpāyo	piya ~ N ~ dear | apāya ~ N ~ loss
+16:211:5	hi	hi ~ P ~ for
+16:211:6	pāpako	pāpaka ~ N ~ evil
+16:211:7	Ganthā	gantha ~ N ~ tie
+16:211:8	tesaṁ	ta ~ PRON ~ for them
+16:211:9	na	na ~ P ~ not
+16:211:10	vijjanti	vijjati ~ V ~ to be found
+16:211:11	yesaṁ	ya ~ PRON ~ whose
+16:211:12	natthi	na ~ P ~ not | atthi ~ V ~ to be
+16:211:13	piyāppiyaṁ	piya ~ N ~ dear | a ~ P ~ not | piya ~ N ~ dear
+
+## 16:212  Aññatarakuṭumbikavatthu Piyato jāyatī soko, piyato jāyatī bhayaṁ; Piyato vippamuttassa, natthi soko kuto bhayaṁ.
+16:212:0	Aññatarakuṭumbikavatthu	aññatara ~ N ~ a certain | kuṭumbika ~ N ~ householder | vatthu ~ N ~ story
+16:212:1	Piyato	piya ~ N ~ dear
+16:212:2	jāyatī	jāyati ~ V ~ to arise
+16:212:3	soko	soka ~ N ~ grief
+16:212:4	piyato	piya ~ N ~ dear
+16:212:5	jāyatī	jāyati ~ V ~ to arise
+16:212:6	bhayaṁ	bhaya ~ N ~ fear
+16:212:7	Piyato	piya ~ N ~ dear
+16:212:8	vippamuttassa	vippamutta ~ N ~ freed
+16:212:9	natthi	na ~ P ~ not | atthi ~ V ~ to be
+16:212:10	soko	soka ~ N ~ grief
+16:212:11	kuto	kuto ~ P ~ from where
+16:212:12	bhayaṁ	bhaya ~ N ~ fear
+
+## 16:213  Visākhāvatthu Pemato jāyatī soko, pemato jāyatī bhayaṁ; Pemato vippamuttassa, natthi soko kuto bhayaṁ.
+16:213:0	Visākhāvatthu	Visākhā ~ NAME ~ Visākhā (a chief lay woman) | vatthu ~ N ~ story
+16:213:1	Pemato	pema ~ N ~ affection
+16:213:2	jāyatī	jāyati ~ V ~ to arise
+16:213:3	soko	soka ~ N ~ grief
+16:213:4	pemato	pema ~ N ~ affection
+16:213:5	jāyatī	jāyati ~ V ~ to arise
+16:213:6	bhayaṁ	bhaya ~ N ~ fear
+16:213:7	Pemato	pema ~ N ~ affection
+16:213:8	vippamuttassa	vippamutta ~ N ~ freed
+16:213:9	natthi	na ~ P ~ not | atthi ~ V ~ to be
+16:213:10	soko	soka ~ N ~ grief
+16:213:11	kuto	kuto ~ P ~ from where
+16:213:12	bhayaṁ	bhaya ~ N ~ fear
+
+## 16:214  Licchavīvatthu Ratiyā jāyatī soko, ratiyā jāyatī bhayaṁ; Ratiyā vippamuttassa, natthi soko kuto bhayaṁ.
+16:214:0	Licchavīvatthu	Licchavi ~ NAME ~ Licchavi (a clan of Vesālī) | vatthu ~ N ~ story
+16:214:1	Ratiyā	rati ~ N ~ delight
+16:214:2	jāyatī	jāyati ~ V ~ to arise
+16:214:3	soko	soka ~ N ~ grief
+16:214:4	ratiyā	rati ~ N ~ delight
+16:214:5	jāyatī	jāyati ~ V ~ to arise
+16:214:6	bhayaṁ	bhaya ~ N ~ fear
+16:214:7	Ratiyā	rati ~ N ~ delight
+16:214:8	vippamuttassa	vippamutta ~ N ~ freed
+16:214:9	natthi	na ~ P ~ not | atthi ~ V ~ to be
+16:214:10	soko	soka ~ N ~ grief
+16:214:11	kuto	kuto ~ P ~ from where
+16:214:12	bhayaṁ	bhaya ~ N ~ fear
+
+## 16:215  Anitthigandhakumāravatthu Kāmato jāyatī soko, kāmato jāyatī bhayaṁ; Kāmato vippamuttassa, natthi soko kuto bhayaṁ.
+16:215:0	Anitthigandhakumāravatthu	Anitthigandha ~ NAME ~ Anitthigandha (a young man) | kumāra ~ N ~ youth | vatthu ~ N ~ story
+16:215:1	Kāmato	kāma ~ N ~ sensual pleasures
+16:215:2	jāyatī	jāyati ~ V ~ is born
+16:215:3	soko	soka ~ N ~ sorrow
+16:215:4	kāmato	kāma ~ N ~ sensual desire
+16:215:5	jāyatī	jāyati ~ V ~ is born
+16:215:6	bhayaṁ	bhaya ~ N ~ fear
+16:215:7	Kāmato	kāma ~ N ~ sensual desire
+16:215:8	vippamuttassa	vippamutta ~ N ~ fully freed
+16:215:9	natthi	na ~ P ~ not | atthi ~ V ~ is
+16:215:10	soko	soka ~ N ~ sorrow
+16:215:11	kuto	kuto ~ P ~ from where
+16:215:12	bhayaṁ	bhaya ~ N ~ fear
+
+## 16:216  Aññatarabrāhmaṇavatthu Taṇhāya jāyatī soko, taṇhāya jāyatī bhayaṁ; Taṇhāya vippamuttassa, natthi soko kuto bhayaṁ.
+16:216:0	Aññatarabrāhmaṇavatthu	aññatara ~ N ~ a certain | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+16:216:1	Taṇhāya	taṇhā ~ N ~ craving
+16:216:2	jāyatī	jāyati ~ V ~ is born
+16:216:3	soko	soka ~ N ~ sorrow
+16:216:4	taṇhāya	taṇhā ~ N ~ craving
+16:216:5	jāyatī	jāyati ~ V ~ is born
+16:216:6	bhayaṁ	bhaya ~ N ~ fear
+16:216:7	Taṇhāya	taṇhā ~ N ~ craving
+16:216:8	vippamuttassa	vippamutta ~ N ~ fully freed
+16:216:9	natthi	na ~ P ~ not | atthi ~ V ~ is
+16:216:10	soko	soka ~ N ~ sorrow
+16:216:11	kuto	kuto ~ P ~ from where
+16:216:12	bhayaṁ	bhaya ~ N ~ fear
+
+## 16:217  Pañcasatadārakavatthu Sīladassanasampannaṁ, dhammaṭṭhaṁ saccavedinaṁ; Attano kamma kubbānaṁ, taṁ jano kurute piyaṁ.
+16:217:0	Pañcasatadārakavatthu	pañca ~ N ~ five | sata ~ N ~ hundred | dāraka ~ N ~ child | vatthu ~ N ~ story
+16:217:1	Sīladassanasampannaṁ	sīla ~ N ~ ethical conduct | dassana ~ N ~ seeing | sampanna ~ N ~ accomplished
+16:217:2	dhammaṭṭhaṁ	dhamma ~ N ~ the Dhamma (teaching) | ṭha ~ N ~ standing
+16:217:3	saccavedinaṁ	sacca ~ N ~ truth | vedin ~ N ~ knowing
+16:217:4	Attano	attan ~ N ~ oneself
+16:217:5	kamma	kamma ~ N ~ action
+16:217:6	kubbānaṁ	karoti ~ V ~ doing
+16:217:7	taṁ	ta ~ PRON ~ him
+16:217:8	jano	jana ~ N ~ people
+16:217:9	kurute	karoti ~ V ~ make
+16:217:10	piyaṁ	piya ~ N ~ dear
+
+## 16:218  Ekaanāgāmittheravatthu Chandajāto anakkhāte, Manasā ca phuṭo siyā; Kāmesu ca appaṭibaddhacitto, Uddhaṁsototi vuccati.
+16:218:0	Ekaanāgāmittheravatthu	eka ~ N ~ one | anāgāmin ~ N ~ non-returner | thera ~ N ~ senior monk | vatthu ~ N ~ story
+16:218:1	Chandajāto	chanda ~ N ~ wish | jāta ~ N ~ arisen
+16:218:2	anakkhāte	a ~ P ~ not | akkhāta ~ N ~ declared
+16:218:3	Manasā	mano ~ N ~ mind
+16:218:4	ca	ca ~ P ~ and
+16:218:5	phuṭo	phuṭa ~ N ~ pervaded
+16:218:6	siyā	atthi ~ V ~ be
+16:218:7	Kāmesu	kāma ~ N ~ sensual pleasure
+16:218:8	ca	ca ~ P ~ and
+16:218:9	appaṭibaddhacitto	a ~ P ~ not | paṭibaddha ~ N ~ bound | citta ~ N ~ mind
+16:218:10	Uddhaṁsototi	uddhaṁ ~ P ~ upward | sota ~ N ~ stream | iti ~ P ~ thus (quotation mark)
+16:218:11	vuccati	vuccati ~ V ~ to be called
+
+## 16:219  Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.
+16:219:0	Nandiyavatthu	Nandiya ~ NAME ~ Nandiya (a lay follower) | vatthu ~ N ~ story
+16:219:1	Cirappavāsiṁ	cira ~ N ~ long (time) | pavāsin ~ N ~ living away
+16:219:2	purisaṁ	purisa ~ N ~ man
+16:219:3	dūrato	dūra ~ N ~ far
+16:219:4	sotthimāgataṁ	sotthi ~ N ~ safety | āgata ~ N ~ arrived
+16:219:5	Ñātimittā	ñāti ~ N ~ relative | mitta ~ N ~ friend
+16:219:6	suhajjā	suhajja ~ N ~ friend
+16:219:7	ca	ca ~ P ~ and
+16:219:8	abhinandanti	abhinandati ~ V ~ welcome
+16:219:9	āgataṁ	āgata ~ N ~ arrived
+
+## 16:220  Tatheva katapuññampi, asmā lokā paraṁ gataṁ; Puññāni paṭigaṇhanti, piyaṁ ñātīva āgataṁ. Piyavaggo soḷasamo.
+16:220:0	Tatheva	tathā ~ P ~ likewise | eva ~ P ~ just
+16:220:1	katapuññampi	kata ~ N ~ done | puñña ~ N ~ merit | api ~ P ~ also
+16:220:2	asmā	ima ~ PRON ~ from this
+16:220:3	lokā	loka ~ N ~ world
+16:220:4	paraṁ	para ~ N ~ beyond
+16:220:5	gataṁ	gata ~ N ~ gone to
+16:220:6	Puññāni	puñña ~ N ~ good deeds
+16:220:7	paṭigaṇhanti	paṭigaṇhāti ~ V ~ receive
+16:220:8	piyaṁ	piya ~ N ~ dear
+16:220:9	ñātīva	ñāti ~ N ~ relative | iva ~ P ~ like
+16:220:10	āgataṁ	āgata ~ N ~ arrived
+16:220:11	Piyavaggo	piya ~ N ~ dear | vagga ~ N ~ chapter
+16:220:12	soḷasamo	soḷasama ~ N ~ sixteenth

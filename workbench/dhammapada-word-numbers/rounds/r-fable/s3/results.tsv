@@ -1,0 +1,32 @@
+n	at	lemma	result	ped_headword	part_page_leaf	seen	ped_sense	why
+1	5:75:0	vana	ok	Vana¹	VII p58 n649	scan	the forest; -vāsin forest-dweller	
+2	1:12:5	ta	ok	Ta°	IV p125-126 n326-327	scan	demonstr. pron.; nom. pl. m. te	nom. pl. 'they' fits
+3	21:294:6	ca	ok	Ca	III p89 n288	scan	copulative: and; disjunctive: but	
+4	8:102:2	ca	ok	Ca	III p89 n288	scan	copulative: and	'yo ca' adds a further case to vv.100-101; a concessive/conditional reading (PED sense 3 'if') is possible but 'and' is defensible
+5	16:214:6	bhaya	ok	Bhaya	V p122 n543	scan	fear, fright, dread; Dh 212 sq.	
+6	2:28:10	iva	ok	Iva	I p123 n146	scan	part. of comparison: like	
+7	1:20:4	dhamma	ok	Dhamma	IV p172 n373	scan	C. the Dhamma, truth propounded by Gotama; also phenomenon, thing; quality	
+8	19:267:6	loka	ok	Loka	VII p44 n635	scan	world	
+9	22:313:3	ta	ok	Na³ / Ena	IV p180 n381; II p162 n185	scan	na³ (=ta°) acc. sg. naṁ, fuller form enaṁ him, her, that one; Ena cites Dh 313	acc. sg. 'it' fits
+10	24:337:0	ta	ok	Ta°	IV p126 n327	scan	this, that; this now (taṁ ... vadāmi)	acc. sg. demonstrative
+11	8:108:14	na	ok	Na²	IV p180 n381	scan	negative particle 'not'	
+12	14:179:8	ta	ok	Ta°	IV p125-126 n326-327	scan	acc. m. taṁ; this, that	acc. sg. 'that (Buddha)'
+13	11:156:2	a	ok	A-²	I p1 n22	scan	neg. part. prefixed to verbal forms	
+14	20:284:1	hi	wrong	Hi	VIII p190 n783	scan	for, because; indeed, surely	meaning_here: v.284 gives the reason for v.283's command ('for as long as the brushwood is not cut...'); hi here is causal 'for', not emphatic 'indeed' (judgment call)
+15	17:225:12	gacchati	ok	Gacchati	III p69 n268	scan	to go; ger. gantvā; go to, arrive at	
+16	5:71:10	iva	ok	Iva	I p123 n146	scan	like	
+17	23:322:8	attan	ok	Attan	I p22 n43	scan	oneself; -danta self-restrained Dh 104, 322	
+18	2:23:6	dhīra	ok	Dhīra	IV p177 n378	scan	wise; Dh 23, 28	
+19	26:413:0	thera	ok	Thera	IV p144 n345	scan	(adj.) senior; t.t. of bhikkhus	
+20	21:294:11	a	ok	A-²	I p1 n22	scan	neg. part. prefixed to nouns and adjectives	
+21	5:70:4	bāla	ok	Bāla¹	V p108 n529	scan	ignorant, foolish; Dh 63, 64, 71 sq.	
+22	17:233:2	mano	ok	Mano & Mana(s)	V p144 n565	scan	instr. manasā; mind, thought	
+23	26:423:91	daṇḍa	ok	Daṇḍa	IV p147 n348	scan	3. stick as means of punishment; Dh 129 (the vagga's theme)	here the title of the Daṇḍavagga, whose theme verse (129) PED puts under 'punishment'
+24	22:316:1	a	ok	A-²	I p1 n22	scan	neg. part. prefixed to nouns and adjectives	
+25	22:312:0	ya	ok	Ya°	VII p1 n592	scan	which, whichever; nt. what, whatever; yaṁ kiñci	nom. sg. nt. 'whatever'
+26	10:129:2	daṇḍa	ok	Daṇḍa	IV p147 n348	scan	stick as means of punishment; Dh 129 cited	
+27	18:247:6	loka	ok	Loka	VII p44 n635	scan	world	
+28	1:19:1	api	ok	Api	I p54 n75	scan	moreover, even; also	
+29	10:130:9	karoti	wrong	Karoti	II p25-26 n224-225	scan	2. act, perform, make, do; 8. to use as (with two acc.)	meaning_here: 'attānaṁ upamaṁ katvā' = taking oneself as the comparison, PED sense 8 'to use as (two acc.)' / make; 'to do' is not that sense
+30	23:331:14	sukha	ok	Sukha	VIII p175 n768	scan	agreeable, pleasant; Dh 331 cited; nt. happiness	
+#DONE ok=28 wrong=2 not_found=0

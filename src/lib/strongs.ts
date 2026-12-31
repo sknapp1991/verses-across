@@ -116,6 +116,10 @@ export const BETA_LINKED: Record<string, Record<string, Set<string>>> = {
   // 30/30) and round n (after the review's wording fixes: a fresh sample, 29 content words checked on Lane, 29/30);
   // the tags file holds only those surahs (data/strongs/tanzil/quran.json)
   quran: { tanzil: new Set(["quran"]) },
+  // Dec 31: the Dhammapada (Pali): first samples failed (4 and 3 wrong); repair round q (two new samples 30/30, pools
+  // without the failed words); round r after Fable's NO-GO, then a common-word sample (failed words included) 28/30
+  // (bar: 2 wrong); round s fixed what Fable's second review found
+  dhammapada: { pli: new Set(["dhp"]) },
 };
 /**
  * Every beta-numbered text, wired or not: its work → its version, its books, its open record (the workbench whose
@@ -138,6 +142,10 @@ export const BETA_RECORDS: Record<string, { version: string; books: string[]; re
   // the Quran's Arabic (Tanzil, shown unchanged; the numbers only point at its words): VA-ARA ids, lemmas, roots and
   // meanings all written by AI (no open lemma data could be used: workbench/quran-word-numbers/SOURCES.md)
   quran: { version: "tanzil", books: ["quran"], record: "workbench/quran-word-numbers", note: "AI-built, beta: not checked by a fluent reader", unit: "surah", total: 114 },
+  // the Dhammapada's Pali (Mahāsaṅgīti, SuttaCentral, CC0; addressed vagga:verse, verses 1-423 through the book): VA-PLI
+  // ids, lemmas and meanings all written by AI (the Digital Pāḷi Dictionary is CC BY-NC-SA: linked from the card only;
+  // workbench/dhammapada-word-numbers/SOURCES.md)
+  dhammapada: { version: "pli", books: ["dhp"], record: "workbench/dhammapada-word-numbers", note: "AI-built, beta: not checked by a fluent reader", unit: "chapter", total: 26 },
 };
 /** The beta record of a version (its BETA_RECORDS entry), wired or not. */
 export const betaRecord = (version: string) => Object.values(BETA_RECORDS).find((r) => r.version === version) ?? null;
@@ -202,8 +210,9 @@ export function lexiconShard(num: string): string | null {
 }
 /** Not one of Strong's own numbers: STEPBible's extended Greek (above G5624), ours (VA-), or a Kangxi place (KX). */
 export const extendedNum = (num: string) => num.startsWith("VA-") || KX.test(num) || (num[0] === "G" && Number(num.slice(1)) > 5624);
-/** The language of a number's original word (its lang attribute): Hebrew, Sanskrit, Arabic, Chinese (traditional) or Greek. */
-export const numLang = (num: string) => (num[0] === "H" ? "he" : num.startsWith("VA-SAN") ? "sa" : num.startsWith("VA-ARA") ? "ar" : KX.test(num) ? "zh-Hant" : "el");
+/** The language of a number's original word (its lang attribute): Hebrew, Sanskrit, Arabic, Pali, Chinese (traditional) or Greek. */
+export const numLang = (num: string) =>
+  num[0] === "H" ? "he" : num.startsWith("VA-SAN") ? "sa" : num.startsWith("VA-ARA") ? "ar" : num.startsWith("VA-PLI") ? "pi" : KX.test(num) ? "zh-Hant" : "el";
 
 const tagCache = new Map<string, Promise<BookTags | null>>();
 export function loadTags(version: string, book: string): Promise<BookTags | null> {

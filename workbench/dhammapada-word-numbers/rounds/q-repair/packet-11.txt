@@ -1,0 +1,294 @@
+# Review packet 11: entries in Pali alphabetical order. Each: id<TAB>lemma~pos<TAB>count<TAB>short meaning<TAB>PED leaves where the OCR has it capitalised
+#   then each here meaning shown at its places: chapter:verse:word#component=printed word (the verse number is the Dh number the PED cites)
+
+VA-PLI1617	savati~V	1	to flow	n723 (p.130), n751 (p.158)
+VA-PLI0610	savana~N	3	hearing, listening	n381 (p.180), n576 (p.155), n751 (p.158), n759 (p.166)
+    here "hearing" at 6:85:0#1=Dhammassavanattheravatthu 14:182:7#1=saddhammassavanaṁ
+    here "flowing" at 24:339:3#1=manāpasavanā
+VA-PLI1629	sasa~N	2	hare	n752 (p.159), n759 (p.166)
+VA-PLI1335	sassata~N	1	eternal, permanent	n752 (p.159)
+    here "eternal" at 18:255:7#0=sassatā
+VA-PLI0712	saha~P	2	with, together with	n723 (p.130), n752 (p.159), n753 (p.160), n759 (p.166)
+    here "together with" at 8:105:6#0=saha
+    here "along with" at 26:398:5#0=sahanukkamaṁ
+VA-PLI1594	sahati~V	2	to overcome, conquer	n753 (p.160)
+    here "to overcome" at 24:335:2#0=sahate 24:336:2#0=sahate
+VA-PLI0699	sahassa~N	9	thousand	n753 (p.160)
+VA-PLI1573	sahāya~N	3	companion, friend	n753 (p.160)
+    here "companion" at 23:328:4#0=sahāyaṁ 23:329:4#0=sahāyaṁ 23:331:4#0=sahāyā
+VA-PLI0141	sahāyaka~N	3	friend, companion	n753 (p.160)
+    here "friend" at 1:19:0#1=Dvesahāyakabhikkhuvatthu 2:29:0#4=Pamattāpamattadvesahāyakabhikkhuvatthu 8:108:1#0=sahāyakabrāhmaṇavatthu
+VA-PLI0455	sahāyatā~N	2	companionship	n753 (p.160)
+VA-PLI1465	sākaṭika~N	1	carter	n754 (p.161)
+VA-PLI1764	sāṭī~N	1	cloth, garment	n381 (p.180), n724 (p.131)
+    here "cloth" at 26:394:7#1=ajinasāṭiyā
+VA-PLI1622	sāta~N	1	pleasant, agreeable	n724 (p.131), n754 (p.161)
+    here "pleasant" at 24:341:7#0=sātasitā
+VA-PLI1457	sātacca~N	1	perseverance, persistence	n755 (p.162)
+    here "persistence" at 21:293:10#0=sātaccakārino
+VA-PLI0177	sātatika~N	1	persevering, constant	n755 (p.162)
+    here "persevering" at 2:23:2#0=sātatikā
+VA-PLI0281	sādhu~N	20	good; well	n755 (p.162)
+    here "good" at 3:35:6#0=sādhu 5:67:5#0=sādhu 5:68:4#0=sādhu 12:163:2#1=asādhūni 12:163:9#0=sādhuñca 15:206:1#0=Sāhu 17:223:4#1=asādhuṁ 17:223:5#0=sādhunā 19:262:5#0=Sādhurūpo 19:263:8#0=sādhurūpo”ti 23:328:7#0=sādhuvihāridhīraṁ 23:329:7#0=sādhuvihāridhīraṁ 25:360:2#0=sādhu 25:360:3#0=sādhu 25:360:8#0=sādhu 25:360:9#0=sādhu 25:361:2#0=sādhu 25:361:3#0=sādhu 25:361:8#0=sādhu 25:361:9#0=sādhu
+VA-PLI1129	sāmaggī~N	1	concord, unity	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "harmony" at 14:194:7#0=sāmaggī
+VA-PLI0154	sāmañña~N	3	recluseship, monastic life	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "monastic life" at 1:19:16#0=sāmaññassa 1:20:20#0=sāmaññassa 22:311:5#0=Sāmaññaṁ
+VA-PLI1587	sāmaññatā~N	1	reverence for ascetics	n734 (p.141), n756 (p.163)
+VA-PLI0543	sāmaṇera~N	8	novice	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0871	sāyikā~N	1	lying, sleeping	n757 (p.164)
+    here "sleeping" at 10:141:8#1=thaṇḍilasāyikā
+VA-PLI1555	sāyin~N	1	lying, sleeping	n757 (p.164)
+    here "lying" at 23:325:7#1=samparivattasāyī
+VA-PLI0091	sāra~N	10	core, essence; heartwood	n203 (p.), n749 (p.156), n757 (p.164)
+    here "essence" at 1:11:1#1=Asāre 1:11:2#0=sāramatino 1:11:3#0=sāre 1:11:4#2=cāsāradassino 1:11:6#0=sāraṁ 1:12:0#0=Sārañca 1:12:1#0=sārato 1:12:3#1=asārañca 1:12:4#1=asārato 1:12:6#0=sāraṁ
+VA-PLI1640	sāratta~N	1	infatuated, passionate	n757 (p.164)
+    here "passionately attached" at 24:345:8#0=Sārattarattā
+VA-PLI0668	sārathi~N	2	charioteer, driver	n757 (p.164)
+    here "charioteer" at 7:94:5#0=sārathinā 17:222:9#0=sārathiṁ
+VA-PLI0930	sārada~N	1	autumnal, of autumn	n750 (p.157), n758 (p.165)
+    here "of autumn" at 11:149:4#0=sārade
+VA-PLI1425	sāradika~N	1	autumnal	n758 (p.165)
+VA-PLI0829	sārambha~N	2	angry dispute, contention	n758 (p.165)
+    here "heated rivalry" at 10:133:9#0=sārambhakathā 10:134:9#0=sārambho
+VA-PLI1799	sārin~N	1	going, moving	n758 (p.165), n774 (p.181), n750 (p.157)
+    here "going" at 26:404:5#2=Anokasārimappicchaṁ
+VA-PLI1671	sārīra~N	2	bodily; one bearing a body	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "body" at 24:352:10#1=antimasārīro 26:400:6#1=antimasārīraṁ
+VA-PLI0999	sāla~N	1	sal tree	n749 (p.156), n758 (p.165)
+VA-PLI0445	sāvaka~N	11	disciple, hearer	n751 (p.158), n759 (p.166)
+    here "disciple" at 4:59:6#1=sammāsambuddhasāvako 5:75:10#0=sāvako 14:187:8#1=sammāsambuddhasāvako 14:195:6#0=sāvake 21:296:4#1=gotamasāvakā 21:297:3#1=gotamasāvakā 21:298:3#1=gotamasāvakā 21:299:3#1=gotamasāvakā 21:300:3#1=gotamasāvakā 21:301:3#1=gotamasāvakā 22:318:0#1=Titthiyasāvakavatthu
+VA-PLI1008	sāsana~N	6	teaching, instruction	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "teaching" at 12:164:2#0=sāsanaṁ 14:183:8#0=sāsanaṁ 14:185:15#0=sāsanaṁ 25:368:5#1=buddhasāsane 25:381:4#1=buddhasāsane 25:382:6#1=buddhasāsane
+VA-PLI1791	sāsapa~N	2	mustard seed	n246 (p.47)
+VA-PLI1339	sāhasa~N	2	rashness, violence	n753 (p.160), n759 (p.166)
+    here "rashness" at 19:256:5#0=sāhasā
+    here "violence" at 19:257:0#1=Asāhasena
+VA-PLI1499	sikhā~N	1	flame; crest	n760 (p.167)
+    here "flame" at 22:308:5#1=aggisikhūpamo
+VA-PLI1707	siñcati~V	1	to bail out; to sprinkle	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to bail out" at 25:369:0#0=Siñca
+VA-PLI1623	sita~N	1	dependent on, attached to	n761 (p.168), n764 (p.171), n776 (p.183)
+    here "attached to" at 24:341:7#1=sātasitā
+VA-PLI1709	sitta~N	1	bailed out; sprinkled	n761 (p.168)
+    here "bailed out" at 25:369:4#0=sittā
+VA-PLI1513	sithila~N	3	loose, lax, slack	n761 (p.168)
+    here "lax" at 22:312:2#0=sithilaṁ 22:313:5#0=Sithilo
+    here "loose" at 24:346:5#0=sithilaṁ
+VA-PLI1423	sineha~N	1	affection, love; oil	n762 (p.169)
+    here "affection" at 20:285:2#0=sinehamattano
+VA-PLI1620	sinehita~N	1	loved; moistened	n762 (p.169)
+    here "moistened" at 24:341:1#0=sinehitāni
+VA-PLI1540	sindhava~N	1	Sindh horse	n762 (p.169)
+VA-PLI1348	siro~N	1	head	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0234	sīgha~N	1	swift, fast	n763 (p.170)
+    here "swift" at 2:29:6#0=sīghasso
+VA-PLI1828	sītibhūta~N	1	cooled, calm	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "become cool" at 26:418:4#0=sītibhūtaṁ
+VA-PLI0087	sīla~N	12	ethical conduct	n174 (p.151), n748 (p.155), n763 (p.170), n765 (p.172)
+VA-PLI0422	sīlavant~N	4	virtuous, ethical	n765 (p.172)
+    here "virtuous" at 4:56:8#0=sīlavataṁ 6:84:17#0=sīlavā 8:110:10#0=sīlavantassa 26:400:3#0=sīlavantaṁ
+VA-PLI0733	sīlin~N	1	in the habit of, practising	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "in the habit of" at 8:109:1#1=Abhivādanasīlissa
+VA-PLI1522	sukata~N	1	well done; good deed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "good deed" at 22:314:8#0=sukataṁ
+VA-PLI1003	sukara~N	1	easy to do	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0520	sukka~N	2	bright, white; good	n767 (p.174)
+    here "good" at 5:72:8#0=sukkaṁsaṁ
+    here "bright, white" at 6:87:4#0=Sukkaṁ
+VA-PLI0022	sukha~N	55	happiness, ease; happy	n360 (p.159)
+    here "happiness" at 1:2:14#0=sukhamanveti 2:27:9#0=sukhaṁ 3:35:9#0=sukhāvahaṁ 3:36:9#0=sukhāvahaṁ 6:79:2#0=sukhaṁ 6:83:9#0=Sukhena 8:109:9#0=sukhaṁ 10:131:1#0=Sukhakāmāni 10:131:7#0=sukhamesāno 10:131:12#0=sukhaṁ 10:132:0#0=Sukhakāmāni 10:132:7#0=sukhamesāno 10:132:11#0=sukhaṁ 15:202:12#0=sukhaṁ 15:203:10#0=sukhaṁ 15:204:9#0=sukhaṁ 15:208:14#0=Sukhavaggo 19:272:1#1=nekkhammasukhaṁ 21:290:0#1=Mattāsukhapariccāgā 21:290:4#0=sukhaṁ 21:290:6#1=mattāsukhaṁ 21:290:10#0=sukhaṁ 21:291:3#0=sukhamicchati 24:341:8#0=sukhesino 24:346:11#1=kāmasukhaṁ 26:423:48#0=sukhavagge 26:423:100#0=sukhaṁ 26:423:157#0=Sukhe
+    here "happy" at 9:118:10#0=sukho 14:194:1#0=Sukho 14:194:3#0=sukhā 14:194:5#0=Sukhā 14:194:10#0=sukho 15:206:5#0=sukho 15:207:11#0=sukhasaṁvāso 23:331:3#0=sukhā 23:331:6#0=sukhā 23:331:10#0=sukhaṁ 23:331:14#0=sukhaṁ 23:332:0#0=Sukhā 23:332:5#0=sukhā 23:332:6#0=Sukhā 23:332:11#0=sukhā 23:333:0#0=Sukhaṁ 23:333:4#0=sukhā 23:333:7#0=Sukho 23:333:12#0=sukhaṁ 25:368:10#0=sukhaṁ 25:381:9#0=sukhaṁ
+    here "happily" at 13:168:7#0=sukhaṁ 13:169:8#0=sukhaṁ 14:193:13#0=sukhamedhati 15:201:8#0=sukhaṁ 25:379:8#0=sukhaṁ
+    here "ease" at 23:326:7#1=yathāsukhaṁ
+VA-PLI1068	sukhin~N	2	happy	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0788	sukhuma~N	1	fine, subtle	n768 (p.175)
+    here "fine" at 9:125:12#0=Sukhumo
+VA-PLI1427	sugata~N	2	Sugata, well-gone (the Buddha)	n270 (p.71), n768 (p.175)
+    here "Sugata (the Buddha)" at 20:285:9#0=sugatena
+    here "well-gone (the Buddha)" at 26:419:8#0=sugataṁ
+VA-PLI0797	sugatin~N	1	well-faring, of good conduct	n768 (p.175), n233 (p.34)
+    here "of good conduct" at 9:126:6#0=sugatino
+VA-PLI0139	suggati~N	2	happy destination, good state	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "happy destination" at 1:18:14#0=suggatiṁ
+    here "good state" at 22:319:8#0=suggatiṁ
+VA-PLI1031	sucarita~N	5	good conduct	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0190	suci~N	4	pure, clean	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "pure" at 2:24:3#0=Sucikammassa 4:58:8#0=sucigandhaṁ 18:245:4#0=sucigavesinā 26:393:14#0=sucī
+VA-PLI0943	sucitta~N	1	well painted, decorated	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "well painted" at 11:151:4#0=sucittā
+VA-PLI0110	suchanna~N	1	well roofed	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1285	sujīva~N	1	easy to live; an easy life	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "easy to live" at 18:244:1#0=Sujīvaṁ
+VA-PLI1716	suñña~N	1	empty	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0655	suññata~N	2	emptiness	n769 (p.176)
+VA-PLI0596	suṇāti~V	5	to hear, to listen	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to hear" at 6:82:8#0=sutvāna 8:100:8#0=sutvā 8:101:9#0=sutvā 8:102:11#0=sutvā
+    here "hear" at 19:259:10#0=sutvāna
+VA-PLI0948	suta~N	2	heard; learning	n670 (p.79), n769 (p.176), n770 (p.177)
+    here "learning" at 11:152:1#1=Appassutāyaṁ 15:208:4#1=bahussutañca
+VA-PLI0230	sutta~N	3	asleep, sleeping	n68 (p.47), n189 (p.166), n258 (p.59), n284 (p.85)
+    here "asleep" at 2:29:3#0=suttesu 4:47:6#0=Suttaṁ
+    here "sleeping" at 20:287:5#0=Suttaṁ
+VA-PLI0669	sudanta~N	4	well tamed, well trained	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "well tamed" at 7:94:6#0=sudantā 12:159:5#0=Sudanto 12:160:12#0=sudantena 23:323:9#0=sudantena
+VA-PLI1319	sudassa~N	1	easy to see	n770 (p.177)
+VA-PLI0620	suduttara~N	1	very hard to cross	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0285	sududdasa~N	1	very hard to see	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0352	sudesita~N	2	well taught	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0785	suddha~N	6	pure, clean	n770 (p.177)
+    here "pure" at 9:125:5#0=Suddhassa 18:245:6#0=suddhājīvena 25:366:9#0=suddhājīviṁ 25:376:3#0=suddhājīve 26:412:8#0=suddhaṁ 26:413:3#0=suddhaṁ
+VA-PLI1018	suddhi~N	2	purity	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0782	sunakha~N	1	dog	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0286	sunipuṇa~N	1	very subtle	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1251	suparisaṁvuta~N	1	well restrained, well guarded	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "well restrained" at 17:234:11#0=suparisaṁvutā
+VA-PLI1466	suppabuddha~N	6	well awakened	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0675	subbata~N	2	devout, of good conduct	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "of good conduct" at 7:95:6#0=subbato 10:145:12#0=subbatā
+VA-PLI0055	subha~N	6	beautiful, pleasant; the attractive	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "the attractive" at 1:7:1#0=Subhānupassiṁ 1:8:0#1=Asubhānupassiṁ
+    here "beautiful" at 24:349:4#0=subhānupassino 24:350:4#1=Asubhaṁ 26:409:8#0=subhāsubhaṁ 26:409:8#2=subhāsubhaṁ
+VA-PLI0111	subhāvita~N	2	well developed	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0392	subhāsita~N	2	well spoken	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0492	sumana~N	1	glad, happy-minded; jasmine	n355 (p.154), n533 (p.112), n772 (p.179)
+    here "glad" at 5:68:10#0=sumano
+VA-PLI1550	sumarati~V	1	to remember	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1178	sumedha~N	1	wise, intelligent	n533 (p.112)
+    here "wise" at 15:208:10#0=sumedhaṁ
+VA-PLI0237	sumedhasa~N	1	very wise	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0975	surakkhita~N	1	well guarded, well protected	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "well protected" at 12:157:5#0=surakkhitaṁ
+VA-PLI1301	surā~N	1	liquor, spirits	n772 (p.179), n774 (p.181)
+    here "liquor" at 18:247:0#0=Surāmerayapānañca
+VA-PLI1133	suvaṇṇa~N	1	gold	n454 (p.37)
+VA-PLI1421	suvaṇṇakāra~N	1	goldsmith	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0162	suvimutta~N	1	well freed	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1243	suve~P	2	tomorrow	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1455	susamāraddha~N	1	well established, well undertaken	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "well established" at 21:293:1#0=susamāraddhā
+VA-PLI0088	susamāhita~N	2	well composed, well concentrated	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "well composed" at 1:10:4#0=susamāhito 25:378:4#0=susamāhito
+VA-PLI0071	susaṁvuta~N	2	well restrained	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1145	susukha~N	4	very happy	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1203	suhajja~N	1	friend	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1402	sūkara~N	2	pig, hog	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "pig" at 20:281:0#0=Sūkarapetavatthu 24:338:0#0=Sūkarapotikāvatthu
+VA-PLI0113	sūkarika~N	1	pork butcher, pig-killer	n773 (p.180)
+    here "pork butcher" at 1:15:0#1=Cundasūkarikavatthu
+VA-PLI0469	sūpa~N	2	soup, curry	n773 (p.180)
+    here "soup" at 5:64:11#0=sūparasaṁ 5:65:10#0=sūparasaṁ
+VA-PLI1288	sūra~N	1	brave, hero	n772 (p.179), n774 (p.181)
+    here "brave" at 18:244:3#1=kākasūrena
+VA-PLI0356	sekha~N	2	learner (in training)	n774 (p.181)
+VA-PLI0004	seṭṭha~N	6	best, foremost, chief	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "chief" at 1:1:2#1=manoseṭṭhā 1:2:3#1=manoseṭṭhā
+    here "best" at 2:26:8#0=seṭṭhaṁva 20:273:1#0=seṭṭho 20:273:6#0=seṭṭho 23:321:6#0=seṭṭho
+VA-PLI0241	seṭṭhatā~N	1	supremacy, leadership	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "supremacy" at 2:30:4#0=seṭṭhataṁ
+VA-PLI0187	seṭṭhi~N	10	rich merchant, banker	n587 (p.166), n774 (p.181)
+    here "rich merchant" at 2:24:0#1=Kumbaghosakaseṭṭhivatthu 4:49:0#2=Macchariyakosiyaseṭṭhivatthu 5:62:0#1=Ānandaseṭṭhivatthu 18:252:0#1=Meṇḍakaseṭṭhivatthu 22:309:0#1=Khemakaseṭṭhiputtavatthu
+    here "wealthy merchant" at 9:119:0#1=Anāthapiṇḍikaseṭṭhivatthu 9:122:0#1=Biḷālapādakaseṭṭhivatthu 11:155:0#1=Mahādhanaseṭṭhiputtavatthu 24:355:0#2=Aputtakaseṭṭhivatthu 26:397:0#1=Uggasenaseṭṭhiputtavatthu
+VA-PLI0574	seti~V	6	to lie, to sleep	n774 (p.181)
+    here "to lie" at 6:79:3#0=seti 11:156:5#0=Senti
+    here "to sleep" at 13:168:8#0=seti 13:169:9#0=seti 15:201:5#0=seti 15:201:9#0=seti
+VA-PLI0344	seyya~N	21	better	n775 (p.182)
+VA-PLI1484	seyyā~N	2	bed; lying down	n775 (p.182)
+    here "lying down" at 21:305:2#1=ekaseyyaṁ 22:309:9#1=nikāmaseyyaṁ
+VA-PLI0074	sela~N	2	rock, stone	n775 (p.182)
+    here "rock" at 1:8:14#0=selaṁva 6:81:1#0=Selo
+VA-PLI1701	sevaka~N	1	associating with, serving	n776 (p.183)
+    here "follower" at 25:365:0#1=Vipakkhasevakabhikkhuvatthu
+VA-PLI1025	sevati~V	4	to follow, to practise; to associate with	n776 (p.183)
+    here "to follow" at 13:167:3#0=seveyya 13:167:9#0=seveyya
+    here "practise" at 21:293:8#0=sevanti
+    here "associate with" at 22:310:19#0=seve
+VA-PLI1379	sevita~N	1	practised, frequented, followed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "practised" at 19:272:2#2=aputhujjanasevitaṁ
+VA-PLI0224	soka~N	15	sorrow, grief	n776 (p.183)
+    here "sorrow" at 2:28:7#1=asoko 16:215:3#0=soko 16:215:10#0=soko 16:216:3#0=soko 16:216:10#0=soko 24:335:7#0=Sokā 24:336:7#0=Sokā 26:412:6#1=Asokaṁ
+    here "grief" at 14:195:8#1=tiṇṇasokapariddave 16:212:3#0=soko 16:212:10#0=soko 16:213:3#0=soko 16:213:10#0=soko 16:214:3#0=soko 16:214:10#0=soko
+VA-PLI0225	sokin~N	1	sorrowing	n776 (p.183)
+VA-PLI0114	socati~V	8	to grieve, to sorrow	n776 (p.183)
+    here "to grieve" at 1:15:2#0=socati 1:15:4#0=socati 1:15:7#0=socati 1:15:9#0=socati 15:207:3#0=socati 25:367:9#0=socati
+    here "grieve" at 17:225:14#0=socare 22:315:15#0=socanti
+VA-PLI1197	sota~N	7	stream, current; ear	n777 (p.184)
+    here "stream" at 16:218:10#1=Uddhaṁsototi 24:337:15#0=sotova 24:339:2#0=sotā 24:340:2#0=sotā 24:347:3#0=sotaṁ 26:383:1#0=sotaṁ
+    here "ear" at 25:360:4#0=sotena
+VA-PLI1073	sotāpatti~N	1	stream-entry	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1201	sotthi~N	1	safety, well-being	n777 (p.184)
+    here "safety" at 16:219:4#0=sotthimāgataṁ
+VA-PLI1463	sotthiya~N	1	learned brahmin	n777 (p.184)
+VA-PLI0875	sodheti~V	1	to purify, to cleanse	n777 (p.184)
+    here "to purify" at 10:141:12#0=Sodhenti
+VA-PLI1621	somanassa~N	1	joy, happiness	n778 (p.185)
+    here "joy" at 24:341:3#0=Somanassāni
+VA-PLI0507	soḷasa~N	5	sixteen; sixteenth	n778 (p.185)
+    here "sixteenth" at 5:70:12#0=soḷasiṁ
+    here "sixteen" at 26:423:128#0=soḷasa 26:423:131#0=soḷasa 26:423:140#0=soḷasa 26:423:173#0=soḷasa
+VA-PLI1205	soḷasama~N	1	sixteenth	n778 (p.185)
+VA-PLI0683	hata~N	1	struck, killed, destroyed	n779 (p.186)
+    here "destroyed" at 7:97:8#0=Hatāvakāso
+VA-PLI1509	hattha~N	2	hand	n381 (p.180), n779 (p.186), n780 (p.187)
+VA-PLI1542	hatthin~N	3	elephant	n780 (p.187)
+VA-PLI0519	hanati~V	10	to strike, to kill, to destroy	n781 (p.188)
+    here "to destroy" at 5:72:6#0=Hanti 24:355:1#0=Hananti 24:355:9#0=hanti
+    here "to kill" at 10:129:10#0=haneyya 10:130:11#0=haneyya 26:405:9#0=hanti
+    here "kill" at 21:294:3#0=hantvā 21:294:10#0=hantvā 21:295:2#0=hantvā 21:295:8#0=hantvā
+VA-PLI1753	hantar~N	1	striker, killer	n781 (p.188)
+    here "killer" at 26:389:9#0=hantāraṁ
+VA-PLI0650	haṁsa~N	3	swan, goose	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "swan" at 7:91:7#0=Haṁsāva 13:175:1#0=Haṁsādiccapathe
+    here "swan, goose" at 25:362:0#0=Haṁsaghātakabhikkhuvatthu
+VA-PLI0032	harati~V	3	to carry off, to take away; to rob	n781 (p.188)
+    here "to rob" at 1:3:7#0=ahāsi 1:4:6#0=ahāsi
+    here "to carry" at 9:124:5#0=hareyya
+VA-PLI0709	have~P	4	truly, indeed	n240 (p.41), n782 (p.189)
+    here "indeed" at 8:104:2#0=have 11:151:15#0=have 13:177:7#0=have 25:382:2#0=have
+VA-PLI1022	hāpeti~V	1	to neglect, to give up	n782 (p.189)
+    here "to neglect" at 12:166:5#0=hāpaye
+VA-PLI0904	hāsa~N	1	laughter, mirth	n570 (p.149), n576 (p.155), n783 (p.190)
+    here "laughter" at 11:146:2#0=hāso
+VA-PLI0042	hi~P	40	for, because; indeed	n28 (p.7), n30 (p.9), n35 (p.14), n43 (p.22)
+    here "for" at 1:5:2#0=hi 2:27:5#0=hi 5:62:9#0=hi 5:71:2#0=hi 5:75:2#0=hi 6:77:5#1=Satañhi 9:116:5#1=Dandhañhi 10:133:8#0=hi 11:148:7#2=maraṇantañhi 12:159:9#0=hi 16:211:5#0=hi 19:265:7#0=hi 22:313:6#0=hi 22:315:14#0=hi 23:320:9#0=hi
+    here "indeed" at 4:47:2#0=heva 4:48:2#0=heva 6:80:1#1=Udakañhi 10:145:1#1=Udakañhi 12:160:2#0=hi 12:160:6#0=hi 12:160:11#0=hi 12:161:2#0=hi 12:165:2#0=hi 14:184:9#0=hi 15:207:1#0=hi 15:208:1#0=hi 18:252:7#0=hi 20:274:5#1=Etañhi 20:275:0#1=Etañhi 20:284:1#0=hi 21:292:1#1=Yañhi 23:323:2#0=hi 24:356:7#0=hi 24:357:6#0=hi 24:358:6#0=hi 24:359:6#0=hi 25:380:1#0=hi 25:380:5#0=hi 25:380:10#0=hi
+VA-PLI1004	hita~N	2	beneficial, good; welfare	n783 (p.190)
+    here "beneficial" at 12:163:4#1=ahitāni 12:163:8#0=hitañca
+VA-PLI1480	himavant~N	1	Himalaya; snowy	n207 (p.), n307 (p.106), n567 (p.146), n568 (p.147)
+    here "Himalaya" at 21:304:4#0=himavantova
+VA-PLI1223	hiṁsaka~N	1	harming, violent	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "harming" at 17:225:1#1=Ahiṁsakā
+VA-PLI0822	hiṁsati~V	2	to hurt, to harm	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to harm" at 10:132:5#0=hiṁsati
+    here "harm" at 19:270:7#0=hiṁsati
+VA-PLI1351	hiṁsā~N	4	harm, injury, violence	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "harm" at 19:261:4#1=ahiṁsā 19:270:8#1=Ahiṁsā 21:300:9#1=ahiṁsāya
+    here "harming" at 26:390:9#0=hiṁsamano
+VA-PLI1286	hirika~N	1	having shame, conscientious	n784 (p.191)
+    here "having shame" at 18:244:2#1=ahirikena
+VA-PLI0886	hirī~N	1	shame, conscience	n784 (p.191)
+    here "sense of shame" at 10:143:1#0=Hirīnisedho
+VA-PLI1293	hirīmant~N	1	conscientious, having shame	n784 (p.191)
+    here "having shame" at 18:245:0#0=Hirīmatā
+VA-PLI0063	hīna~N	3	low, inferior; lacking	n784 (p.191)
+    here "lacking" at 1:7:8#0=hīnavīriyaṁ 8:112:6#0=hīnavīriyo
+    here "low" at 13:167:0#0=Hīnaṁ
+VA-PLI0723	huta~N	3	offered, sacrificed; oblation	n784 (p.191)
+    here "sacrificed" at 8:106:18#0=hutaṁ 8:107:18#0=hutaṁ 8:108:6#0=hutaṁ
+VA-PLI1759	hutta~N	1	sacrifice, oblation	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "sacrifice" at 26:392:8#1=aggihuttaṁva
+VA-PLI0164	huraṁ~P	3	beyond, in the next world	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "in the next world" at 1:20:16#0=huraṁ
+    here "beyond (from existence to existence)" at 24:334:8#0=hurā
+    here "beyond" at 24:334:9#0=huraṁ
+VA-PLI0380	heṭheti~V	1	to harm, to injure	n785 (p.192)
+    here "to harm" at 4:49:4#3=vaṇṇagandhamaheṭhayaṁ
+VA-PLI0605	hetu~N	2	cause, reason; for the sake of	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "for the sake of" at 6:84:2#1=attahetu 6:84:5#0=hetu
+VA-PLI1430	hemanta~N	1	winter	n785 (p.192)
+VA-PLI0147	hoti~V	41	to be, to become	n785 (p.192)
+    here "to be" at 1:19:7#0=hoti 1:19:17#0=hoti 1:20:5#0=hoti 1:20:21#0=hoti 4:51:10#0=hoti 4:52:9#0=hoti 5:66:10#0=hoti 6:76:13#0=hoti 6:77:8#0=hoti 6:77:10#0=hoti 7:96:4#0=hoti 14:184:14#0=hoti 14:187:7#0=hoti 24:356:10#0=hoti 24:357:9#0=hoti 24:358:9#0=hoti 24:359:9#0=hoti 25:373:6#0=hoti 26:384:5#0=hoti 26:393:7#0=hoti 26:396:10#0=hoti 26:396:12#0=hoti 26:423:139#0=honti 26:423:162#0=honti
+    here "to become" at 13:177:16#0=hoti 15:205:7#0=hoti
+    here "was" at 17:228:1#1=cāhu
+    here "be" at 18:243:10#0=hotha 20:283:12#0=hotha 23:327:2#0=hotha
+    here "is" at 19:256:2#0=hoti 19:258:4#0=hoti 19:259:17#0=hoti 19:260:5#0=hoti 19:262:7#0=hoti 19:266:5#0=hoti 19:266:13#0=hoti 19:268:4#0=hoti 19:270:4#0=hoti 22:312:11#0=hoti 23:325:3#0=hoti

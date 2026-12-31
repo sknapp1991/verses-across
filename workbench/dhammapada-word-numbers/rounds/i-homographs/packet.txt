@@ -1,0 +1,739 @@
+# Round i: one word, one id. A: 88 groups with one spelling once diacritics and doubled letters are set aside. B: 74 groups with one short meaning.
+
+A1
+   VA-PLI0018 pada~N "foot; step, track; word, verse; state, place" (21x; 1:1:16 padaṁ | Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce paduṭṭhena, bhāsati vā karoti vā; Tato naṁ dukkhamanveti, cakkaṁva vahato padaṁ. || 2:21:1 amatapadaṁ | Appamādo amatapadaṁ, pamādo maccuno padaṁ; Appamattā na mīyanti, ye pamattā yathā matā.)
+   VA-PLI1686 pāda~N "foot" (1x; 25:362:2 pādasaṁyato | Haṁsaghātakabhikkhuvatthu Hatthasaṁyato pādasaṁyato, Vācāsaṁyato saṁyatuttamo; Ajjhattarato samāhito, Eko santusito tamāhu bhikkhuṁ.)
+
+A2
+   VA-PLI0022 sukha~N "happiness, ease; happy" (55x; 1:2:14 sukhamanveti | Maṭṭhakuṇḍalīvatthu Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce pasannena, bhāsati vā karoti vā; Tato naṁ sukhamanveti, chāyāva anapāyinī. || 2:27:9 sukhaṁ | Mā pamādamanuyuñjetha, mā kāmaratisanthavaṁ; Appamatto hi jhāyanto, pappoti vipulaṁ sukhaṁ.)
+   VA-PLI0900 Sukha~NAME "Sukha (a novice monk)" (1x; 10:145:0 Sukhasāmaṇeravatthu | Sukhasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti subbatā. Daṇḍavaggo dasamo.)
+
+A3
+   VA-PLI0029 ahaṁ~PRON "I, me" (57x; 1:3:2 maṁ | Tissattheravatthu Akkocchi maṁ avadhi maṁ, ajini maṁ ahāsi me; Ye ca taṁ upanayhanti, veraṁ tesaṁ na sammati. || 1:3:4 maṁ | Tissattheravatthu Akkocchi maṁ avadhi maṁ, ajini maṁ ahāsi me; Ye ca taṁ upanayhanti, veraṁ tesaṁ na sammati.)
+   VA-PLI0741 aha~N "" (6x; 8:110:7 Ekāhaṁ | Saṅkiccasāmaṇeravatthu Yo ca vassasataṁ jīve, dussīlo asamāhito; Ekāhaṁ jīvitaṁ seyyo, sīlavantassa jhāyino. || 8:111:7 Ekāhaṁ | Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.)
+   VA-PLI1486 āha~V "to say" (4x; 22:306:8 cāha | Abhūtavādī nirayaṁ upeti, Yo vāpi katvā na karomi cāha; Ubhopi te pecca samā bhavanti, Nihīnakammā manujā parattha. || 24:345:4 bandhanamāhu | Bandhanāgāravatthu Na taṁ daḷhaṁ bandhanamāhu dhīrā, Yadāyasaṁ dārujapabbajañca; Sārattarattā maṇikuṇḍalesu, Puttesu dāresu ca yā apekkhā.)
+
+A4
+   VA-PLI0030 vadhati~V "to strike, to kill" (2x; 1:3:3 avadhi | Tissattheravatthu Akkocchi maṁ avadhi maṁ, ajini maṁ ahāsi me; Ye ca taṁ upanayhanti, veraṁ tesaṁ na sammati. || 1:4:2 avadhi | Akkocchi maṁ avadhi maṁ, ajini maṁ ahāsi me; Ye ca taṁ nupanayhanti, veraṁ tesūpasammati.)
+   VA-PLI0541 vaḍḍhati~V "to grow, to increase" (7x; 5:74:16 vaḍḍhati | Mameva kata maññantu, gihī pabbajitā ubho; Mamevātivasā assu, kiccākiccesu kismici; Iti bālassa saṅkappo, icchā māno ca vaḍḍhati. || 8:109:6 vaḍḍhanti | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.)
+
+A5
+   VA-PLI0040 Kāḷī~NAME "Kāḷī (a female yakkha)" (1x; 1:5:0 Kāḷayakkhinīvatthu | Kāḷayakkhinīvatthu Na hi verena verāni, sammantīdha kudācanaṁ; Averena ca sammanti, esa dhammo sanantano.)
+   VA-PLI1154 kali~N "losing throw (at dice); misfortune" (2x; 15:202:6 kali | Aññatarakuladārikāvatthu Natthi rāgasamo aggi, Natthi dosasamo kali; Natthi khandhasamā dukkhā, Natthi santiparaṁ sukhaṁ. || 18:252:16 kaliṁva | Meṇḍakaseṭṭhivatthu Sudassaṁ vajjamaññesaṁ, attano pana duddasaṁ; Paresaṁ hi so vajjāni, opunāti yathā bhusaṁ; Attano pana chādeti, kaliṁva kitavā saṭho.)
+
+A6
+   VA-PLI0048 para~N "other, another; beyond" (27x; 1:6:1 Pare | Kosambakavatthu Pare ca na vijānanti, mayamettha yamāmase; Ye ca tattha vijānanti, tato sammanti medhagā. || 1:19:13 paresaṁ | Dvesahāyakabhikkhuvatthu Bahumpi ce saṁhita bhāsamāno, Na takkaro hoti naro pamatto; Gopova gāvo gaṇayaṁ paresaṁ, Na bhāgavā sāmaññassa hoti.)
+   VA-PLI0613 pāra~N "the far shore, beyond" (8x; 6:85:6 pāragāmino | Dhammassavanattheravatthu Appakā te manussesu, ye janā pāragāmino; Athāyaṁ itarā pajā, tīramevānudhāvati. || 6:86:8 pāramessanti | Ye ca kho sammadakkhāte, dhamme dhammānuvattino; Te janā pāramessanti, maccudheyyaṁ suduttaraṁ.)
+
+A7
+   VA-PLI0052 tattha~P "there, in that" (5x; 1:6:9 tattha | Kosambakavatthu Pare ca na vijānanti, mayamettha yamāmase; Ye ca tattha vijānanti, tato sammanti medhagā. || 4:58:6 tattha | Garahadinnavatthu Yathā saṅkāradhānasmiṁ, ujjhitasmiṁ mahāpathe; Padumaṁ tattha jāyetha, sucigandhaṁ manoramaṁ.)
+   VA-PLI0983 tathā~P "so, thus, likewise" (4x; 12:159:2 tathā | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo. || 12:162:7 tathattānaṁ | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.)
+
+A8
+   VA-PLI0054 Mahākāḷa~NAME "Mahākāḷa (a monk)" (1x; 1:7:0 Mahākāḷattheravatthu | Mahākāḷattheravatthu Subhānupassiṁ viharantaṁ, indriyesu asaṁvutaṁ; Bhojanamhi cāmattaññuṁ, kusītaṁ hīnavīriyaṁ; Taṁ ve pasahati māro, vāto rukkhaṁva dubbalaṁ.)
+   VA-PLI0989 Mahākāla~NAME "Mahākāla (a lay follower)" (1x; 12:161:0 Mahākālaupāsakavatthu | Mahākālaupāsakavatthu Attanā hi kataṁ pāpaṁ, Attajaṁ attasambhavaṁ; Abhimatthati dummedhaṁ, Vajiraṁvasmamayaṁ maṇiṁ.)
+
+A9
+   VA-PLI0068 vāta~N "wind" (3x; 1:7:13 vāto | Mahākāḷattheravatthu Subhānupassiṁ viharantaṁ, indriyesu asaṁvutaṁ; Bhojanamhi cāmattaññuṁ, kusītaṁ hīnavīriyaṁ; Taṁ ve pasahati māro, vāto rukkhaṁva dubbalaṁ. || 1:8:13 Vāto | Asubhānupassiṁ viharantaṁ, Indriyesu susaṁvutaṁ; Bhojanamhi ca mattaññuṁ, Saddhaṁ āraddhavīriyaṁ; Taṁ ve nappasahati māro, Vāto selaṁva pabbataṁ.)
+   VA-PLI0326 vata~P "surely, indeed, alas" (9x; 3:41:2 vatayaṁ | Pūtigattatissattheravatthu Aciraṁ vatayaṁ kāyo, pathaviṁ adhisessati; Chuddho apetaviññāṇo, niratthaṁva kaliṅgaraṁ. || 12:159:6 vata | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.)
+
+A10
+   VA-PLI0072 saddha~N "faithful, having faith" (3x; 1:8:7 Saddhaṁ | Asubhānupassiṁ viharantaṁ, Indriyesu susaṁvutaṁ; Bhojanamhi ca mattaññuṁ, Saddhaṁ āraddhavīriyaṁ; Taṁ ve nappasahati māro, Vāto selaṁva pabbataṁ. || 7:97:1 Assaddho | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.)
+   VA-PLI0894 saddhā~N "faith, trust" (3x; 10:144:7 Saddhāya | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ. || 18:249:3 yathāsaddhaṁ | Tissadaharavatthu Dadāti ve yathāsaddhaṁ, yathāpasādanaṁ jano; Tattha yo ca maṅku bhavati, paresaṁ pānabhojane; Na so divā vā rattiṁ vā, samādhimadhigacchati.)
+
+A11
+   VA-PLI0078 kāsāva~N "saffron robe, ochre robe" (4x; 1:9:2 kāsāvaṁ | Devadattavatthu Anikkasāvo kāsāvaṁ, yo vatthaṁ paridahissati; Apeto damasaccena, na so kāsāvamarahati. || 1:9:10 kāsāvamarahati | Devadattavatthu Anikkasāvo kāsāvaṁ, yo vatthaṁ paridahissati; Apeto damasaccena, na so kāsāvamarahati.)
+   VA-PLI0086 kasāva~N "impurity, stain" (1x; 1:10:2 vantakasāvassa | Yo ca vantakasāvassa, sīlesu susamāhito; Upeto damasaccena, sa ve kāsāvamarahati.)
+
+A12
+   VA-PLI0091 sāra~N "core, essence; heartwood" (10x; 1:11:1 Asāre | Sāriputtattheravatthu Asāre sāramatino, sāre cāsāradassino; Te sāraṁ nādhigacchanti, micchāsaṅkappagocarā. || 1:11:2 sāramatino | Sāriputtattheravatthu Asāre sāramatino, sāre cāsāradassino; Te sāraṁ nādhigacchanti, micchāsaṅkappagocarā.)
+   VA-PLI1479 sara~N "arrow; lake; sound" (2x; 21:304:12 sarā | Cūḷasubhaddāvatthu Dūre santo pakāsenti, himavantova pabbato; Asantettha na dissanti, rattiṁ khittā yathā sarā. || 23:320:5 saraṁ | Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano.)
+
+A13
+   VA-PLI0099 sammā~P "rightly, properly, right" (10x; 1:12:8 sammāsaṅkappagocarā | Sārañca sārato ñatvā, asārañca asārato; Te sāraṁ adhigacchanti, sammāsaṅkappagocarā. || 1:20:11 Sammappajāno | Appampi ce saṁhita bhāsamāno, Dhammassa hoti anudhammacārī; Rāgañca dosañca pahāya mohaṁ, Sammappajāno suvimuttacitto; Anupādiyāno idha vā huraṁ vā, Sa bhāgavā sāmaññassa hoti. Yamakavaggo paṭhamo.)
+   VA-PLI0672 sama~N "equal, like; even, calm" (12x; 7:95:1 Pathavisamo | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino. || 10:142:3 samaṁ | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu.)
+   VA-PLI0719 samā~N "year" (1x; 8:106:8 samaṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.)
+
+A14
+   VA-PLI0101 yathā~P "as, just as" (32x; 1:13:1 Yathā | Nandattheravatthu Yathā agāraṁ ducchannaṁ, vuṭṭhī samativijjhati; Evaṁ abhāvitaṁ cittaṁ, rāgo samativijjhati. || 1:14:0 Yathā | Yathā agāraṁ suchannaṁ, vuṭṭhī na samativijjhati; Evaṁ subhāvitaṁ cittaṁ, rāgo na samativijjhati.)
+   VA-PLI0278 yattha~P "where" (12x; 3:35:3 yatthakāmanipātino | Aññatarabhikkhuvatthu Dunniggahassa lahuno, yatthakāmanipātino; Cittassa damatho sādhu, cittaṁ dantaṁ sukhāvahaṁ. || 3:36:3 yatthakāmanipātinaṁ | Aññataraukkaṇṭhitabhikkhuvatthu Sududdasaṁ sunipuṇaṁ, yatthakāmanipātinaṁ; Cittaṁ rakkhetha medhāvī, cittaṁ guttaṁ sukhāvahaṁ.)
+
+A15
+   VA-PLI0106 evaṁ~P "" (18x; 1:13:6 Evaṁ | Nandattheravatthu Yathā agāraṁ ducchannaṁ, vuṭṭhī samativijjhati; Evaṁ abhāvitaṁ cittaṁ, rāgo samativijjhati. || 1:14:6 Evaṁ | Yathā agāraṁ suchannaṁ, vuṭṭhī na samativijjhati; Evaṁ subhāvitaṁ cittaṁ, rāgo na samativijjhati.)
+   VA-PLI0257 eva~P "only, just; indeed; thus, so" (34x; 2:32:8 nibbānasseva | Nigamavāsitissattheravatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Abhabbo parihānāya, nibbānasseva santike. Appamādavaggo dutiyo. || 4:47:2 heva | Viṭaṭūbhavatthu Pupphāni heva pacinantaṁ, byāsattamanasaṁ naraṁ; Suttaṁ gāmaṁ mahoghova, maccu ādāya gacchati.)
+
+A16
+   VA-PLI0108 citta~N "mind, heart" (32x; 1:13:8 cittaṁ | Nandattheravatthu Yathā agāraṁ ducchannaṁ, vuṭṭhī samativijjhati; Evaṁ abhāvitaṁ cittaṁ, rāgo samativijjhati. || 1:14:8 cittaṁ | Yathā agāraṁ suchannaṁ, vuṭṭhī na samativijjhati; Evaṁ subhāvitaṁ cittaṁ, rāgo na samativijjhati.)
+   VA-PLI0524 Citta~NAME "Citta (a householder)" (2x; 5:73:0 Cittagahapativatthu | Cittagahapativatthu Asantaṁ bhāvanamiccheyya, Purekkhārañca bhikkhusu; Āvāsesu ca issariyaṁ, Pūjaṁ parakulesu ca. || 21:303:0 Cittagahapativatthu | Cittagahapativatthu Saddho sīlena sampanno, yasobhogasamappito; Yaṁ yaṁ padesaṁ bhajati, tattha tattheva pūjito.)
+
+A17
+   VA-PLI0121 kamma~N "action, deed (kamma)" (18x; 1:15:13 kammakiliṭṭhamattano | Cundasūkarikavatthu Idha socati pecca socati, Pāpakārī ubhayattha socati; So socati so vihaññati, Disvā kammakiliṭṭhamattano. || 1:16:13 kammavisuddhimattano | Dhammikaupāsakavatthu Idha modati pecca modati, Katapuñño ubhayattha modati; So modati so pamodati, Disvā kammavisuddhimattano.)
+   VA-PLI0212 kāma~N "sensual pleasure, desire" (25x; 2:27:3 kāmaratisanthavaṁ | Mā pamādamanuyuñjetha, mā kāmaratisanthavaṁ; Appamatto hi jhāyanto, pappoti vipulaṁ sukhaṁ. || 3:35:3 yatthakāmanipātino | Aññatarabhikkhuvatthu Dunniggahassa lahuno, yatthakāmanipātino; Cittassa damatho sādhu, cittaṁ dantaṁ sukhāvahaṁ.)
+
+A18
+   VA-PLI0124 Dhammika~NAME "Dhammika (a lay follower; a monk)" (2x; 1:16:0 Dhammikaupāsakavatthu | Dhammikaupāsakavatthu Idha modati pecca modati, Katapuñño ubhayattha modati; So modati so pamodati, Disvā kammavisuddhimattano. || 6:84:0 Dhammikattheravatthu | Dhammikattheravatthu Na attahetu na parassa hetu, Na puttamicche na dhanaṁ na raṭṭhaṁ; Na iccheyya adhammena samiddhimattano, Sa sīlavā paññavā dhammiko siyā.)
+   VA-PLI0609 dhammika~N "righteous, just" (1x; 6:84:19 dhammiko | Dhammikattheravatthu Na attahetu na parassa hetu, Na puttamicche na dhanaṁ na raṭṭhaṁ; Na iccheyya adhammena samiddhimattano, Sa sīlavā paññavā dhammiko siyā.)
+
+A19
+   VA-PLI0128 puñña~N "merit, good deed" (18x; 1:16:5 Katapuñño | Dhammikaupāsakavatthu Idha modati pecca modati, Katapuñño ubhayattha modati; So modati so pamodati, Disvā kammavisuddhimattano. || 1:18:5 Katapuñño | Sumanadevīvatthu Idha nandati pecca nandati, Katapuñño ubhayattha nandati; “Puññaṁ me katan”ti nandati, Bhiyyo nandati suggatiṁ gato.)
+   VA-PLI0957 puna~P "again" (7x; 11:154:2 puna | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā. || 18:238:10 punaṁ | So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Na punaṁ jātijaraṁ upehisi.)
+   VA-PLI1224 Puṇṇā~NAME "Puṇṇā (a slave woman)" (1x; 17:226:0 Puṇṇadāsīvatthu | Puṇṇadāsīvatthu Sadā jāgaramānānaṁ, ahorattānusikkhinaṁ; Nibbānaṁ adhimuttānaṁ, atthaṁ gacchanti āsavā.)
+
+A20
+   VA-PLI0131 tappati~V "to be tormented, to burn; to regret" (7x; 1:17:2 tappati | Devadattavatthu Idha tappati pecca tappati, Pāpakārī ubhayattha tappati; “Pāpaṁ me katan”ti tappati, Bhiyyo tappati duggatiṁ gato. || 1:17:4 tappati | Devadattavatthu Idha tappati pecca tappati, Pāpakārī ubhayattha tappati; “Pāpaṁ me katan”ti tappati, Bhiyyo tappati duggatiṁ gato.)
+   VA-PLI1744 tapati~V "to shine; to burn" (4x; 26:387:2 tapati | Ānandattheravatthu Divā tapati ādicco, rattimābhāti candimā; Sannaddho khattiyo tapati, jhāyī tapati brāhmaṇo; Atha sabbamahorattiṁ, buddho tapati tejasā. || 26:387:8 tapati | Ānandattheravatthu Divā tapati ādicco, rattimābhāti candimā; Sannaddho khattiyo tapati, jhāyī tapati brāhmaṇo; Atha sabbamahorattiṁ, buddho tapati tejasā.)
+
+A21
+   VA-PLI0135 gata~N "gone; gone to, being in" (17x; 1:17:15 gato | Devadattavatthu Idha tappati pecca tappati, Pāpakārī ubhayattha tappati; “Pāpaṁ me katan”ti tappati, Bhiyyo tappati duggatiṁ gato. || 1:18:15 gato | Sumanadevīvatthu Idha nandati pecca nandati, Katapuñño ubhayattha nandati; “Puññaṁ me katan”ti nandati, Bhiyyo nandati suggatiṁ gato.)
+   VA-PLI0324 gatta~N "body, limb" (1x; 3:41:0 Pūtigattatissattheravatthu | Pūtigattatissattheravatthu Aciraṁ vatayaṁ kāyo, pathaviṁ adhisessati; Chuddho apetaviññāṇo, niratthaṁva kaliṅgaraṁ.)
+
+A22
+   VA-PLI0136 Sumanā~NAME "Sumanā (Anāthapiṇḍika's daughter)" (1x; 1:18:0 Sumanadevīvatthu | Sumanadevīvatthu Idha nandati pecca nandati, Katapuñño ubhayattha nandati; “Puññaṁ me katan”ti nandati, Bhiyyo nandati suggatiṁ gato.)
+   VA-PLI0489 Sumana~NAME "Sumana (a garland maker)" (2x; 5:68:0 Sumanamālākāravatthu | Sumanamālākāravatthu Tañca kammaṁ kataṁ sādhu, yaṁ katvā nānutappati; Yassa patīto sumano, vipākaṁ paṭisevati. || 25:382:0 Sumanasāmaṇeravatthu | Sumanasāmaṇeravatthu Yo have daharo bhikkhu, yuñjati buddhasāsane; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā. Bhikkhuvaggo pañcavīsatimo.)
+   VA-PLI0492 sumana~N "glad, happy-minded; jasmine" (1x; 5:68:10 sumano | Sumanamālākāravatthu Tañca kammaṁ kataṁ sādhu, yaṁ katvā nānutappati; Yassa patīto sumano, vipākaṁ paṭisevati.)
+
+A23
+   VA-PLI0146 kara~N "doer, doing" (1x; 1:19:6 takkaro | Dvesahāyakabhikkhuvatthu Bahumpi ce saṁhita bhāsamāno, Na takkaro hoti naro pamatto; Gopova gāvo gaṇayaṁ paresaṁ, Na bhāgavā sāmaññassa hoti.)
+   VA-PLI0266 kāra~N "maker, doer" (3x; 3:33:8 usukārova | Phandanaṁ capalaṁ cittaṁ, dūrakkhaṁ dunnivārayaṁ; Ujuṁ karoti medhāvī, usukārova tejanaṁ. || 6:80:4 Usukārā | Paṇḍitasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti paṇḍitā.)
+
+A24
+   VA-PLI0154 sāmañña~N "recluseship, monastic life" (3x; 1:19:16 sāmaññassa | Dvesahāyakabhikkhuvatthu Bahumpi ce saṁhita bhāsamāno, Na takkaro hoti naro pamatto; Gopova gāvo gaṇayaṁ paresaṁ, Na bhāgavā sāmaññassa hoti. || 1:20:20 sāmaññassa | Appampi ce saṁhita bhāsamāno, Dhammassa hoti anudhammacārī; Rāgañca dosañca pahāya mohaṁ, Sammappajāno suvimuttacitto; Anupādiyāno idha vā huraṁ vā, Sa bhāgavā sāmaññassa hoti. Yamakavaggo paṭhamo.)
+   VA-PLI0884 samaṇa~N "ascetic, recluse" (8x; 10:142:16 samaṇo | Santatimahāmattavatthu Alaṅkato cepi samaṁ careyya, Santo danto niyato brahmacārī; Sabbesu bhūtesu nidhāya daṇḍaṁ, So brāhmaṇo so samaṇo sa bhikkhu. || 14:184:13 samaṇo | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto.)
+   VA-PLI1470 samāna~N "equal, same" (1x; 21:302:6 Dukkhosamānasaṁvāso | Vajjiputtakabhikkhuvatthu Duppabbajjaṁ durabhiramaṁ, Durāvāsā gharā dukhā; Dukkhosamānasaṁvāso, Dukkhānupatitaddhagū; Tasmā na caddhagū siyā, Na ca dukkhānupatito siyā.)
+
+A25
+   VA-PLI0169 mata~N "dead" (4x; 2:21:1 amatapadaṁ | Appamādo amatapadaṁ, pamādo maccuno padaṁ; Appamattā na mīyanti, ye pamattā yathā matā. || 2:21:11 matā | Appamādo amatapadaṁ, pamādo maccuno padaṁ; Appamattā na mīyanti, ye pamattā yathā matā.)
+   VA-PLI0421 matta~N "measure, amount; mere, only" (4x; 4:56:1 Appamatto | Mahākassapattherapiṇḍapātadinnavatthu Appamatto ayaṁ gandho, yāyaṁ tagaracandanī; Yo ca sīlavataṁ gandho, vāti devesu uttamo. || 19:262:2 vākkaraṇamattena | Sambahulabhikkhuvatthu Na vākkaraṇamattena, vaṇṇapokkharatāya vā; Sādhurūpo naro hoti, issukī maccharī saṭho.)
+   VA-PLI1439 mattā~N "measure; small amount" (2x; 21:290:0 Mattāsukhapariccāgā | Mattāsukhapariccāgā, passe ce vipulaṁ sukhaṁ; Caje mattāsukhaṁ dhīro, sampassaṁ vipulaṁ sukhaṁ. || 21:290:6 mattāsukhaṁ | Mattāsukhapariccāgā, passe ce vipulaṁ sukhaṁ; Caje mattāsukhaṁ dhīro, sampassaṁ vipulaṁ sukhaṁ.)
+
+A26
+   VA-PLI0173 paṇḍita~N "wise; wise person" (29x; 2:22:4 paṇḍitā | Evaṁ visesato ñatvā, appamādamhi paṇḍitā; Appamāde pamodanti, ariyānaṁ gocare ratā. || 2:28:5 paṇḍito | Mahākassapattheravatthu Pamādaṁ appamādena, yadā nudati paṇḍito; Paññāpāsādamāruyha, asoko sokiniṁ pajaṁ; Pabbataṭṭhova bhūmaṭṭhe, dhīro bāle avekkhati.)
+   VA-PLI0578 Paṇḍita~NAME "Paṇḍita (a novice)" (1x; 6:80:0 Paṇḍitasāmaṇeravatthu | Paṇḍitasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti paṇḍitā.)
+
+A27
+   VA-PLI0175 rata~N "delighting in, devoted to" (12x; 2:22:9 ratā | Evaṁ visesato ñatvā, appamādamhi paṇḍitā; Appamāde pamodanti, ariyānaṁ gocare ratā. || 2:31:1 Appamādarato | Aññatarabhikkhuvatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Saṁyojanaṁ aṇuṁ thūlaṁ, ḍahaṁ aggīva gacchati.)
+   VA-PLI1639 ratta~N "impassioned, attached; red" (2x; 24:345:8 Sārattarattā | Bandhanāgāravatthu Na taṁ daḷhaṁ bandhanamāhu dhīrā, Yadāyasaṁ dārujapabbajañca; Sārattarattā maṇikuṇḍalesu, Puttesu dāresu ca yā apekkhā. || 24:347:2 rāgarattānupatanti | Khemātherīvatthu Ye rāgarattānupatanti sotaṁ, Sayaṅkataṁ makkaṭakova jālaṁ; Etampi chetvāna vajanti dhīrā, Anapekkhino sabbadukkhaṁ pahāya.)
+
+A28
+   VA-PLI0183 nibbāna~N "nibbana, extinguishing (of greed, hatred, delusion)" (12x; 2:23:7 nibbānaṁ | Te jhāyino sātatikā, niccaṁ daḷhaparakkamā; Phusanti dhīrā nibbānaṁ, yogakkhemaṁ anuttaraṁ. || 2:32:8 nibbānasseva | Nigamavāsitissattheravatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Abhabbo parihānāya, nibbānasseva santike. Appamādavaggo dutiyo.)
+   VA-PLI1413 nibbana~N "free from the forest (of desire)" (1x; 20:283:11 nibbanā | Pañcamahallakabhikkhuvatthu Vanaṁ chindatha mā rukkhaṁ, vanato jāyate bhayaṁ; Chetvā vanañca vanathañca, nibbanā hotha bhikkhavo.)
+
+A29
+   VA-PLI0185 uttara~N "higher, superior; northern" (2x; 2:23:9 anuttaraṁ | Te jhāyino sātatikā, niccaṁ daḷhaparakkamā; Phusanti dhīrā nibbānaṁ, yogakkhemaṁ anuttaraṁ. || 4:55:9 anuttaro | Candanaṁ tagaraṁ vāpi, uppalaṁ atha vassikī; Etesaṁ gandhajātānaṁ, sīlagandho anuttaro.)
+   VA-PLI0918 Uttarā~NAME "Uttarā (a nun; a laywoman)" (2x; 11:148:0 Uttarātherīvatthu | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ. || 17:223:0 Uttarāupāsikavatthu | Uttarāupāsikavatthu Akkodhena jine kodhaṁ, asādhuṁ sādhunā jine; Jine kadariyaṁ dānena, saccenālikavādinaṁ.)
+
+A30
+   VA-PLI0203 bāla~N "fool; foolish" (31x; 2:26:0 Bālanakkhattasaṅghuṭṭhavatthu | Bālanakkhattasaṅghuṭṭhavatthu Pamādamanuyuñjanti, bālā dummedhino janā; Appamādañca medhāvī, dhanaṁ seṭṭhaṁva rakkhati. || 2:26:2 bālā | Bālanakkhattasaṅghuṭṭhavatthu Pamādamanuyuñjanti, bālā dummedhino janā; Appamādañca medhāvī, dhanaṁ seṭṭhaṁva rakkhati.)
+   VA-PLI0232 bala~N "strength, power; army" (4x; 2:29:5 Abalassaṁva | Pamattāpamattadvesahāyakabhikkhuvatthu Appamatto pamattesu, suttesu bahujāgaro; Abalassaṁva sīghasso, hitvā yāti sumedhaso. || 8:109:10 balaṁ | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.)
+
+A31
+   VA-PLI0209 dhana~N "wealth, treasure" (8x; 2:26:7 dhanaṁ | Bālanakkhattasaṅghuṭṭhavatthu Pamādamanuyuñjanti, bālā dummedhino janā; Appamādañca medhāvī, dhanaṁ seṭṭhaṁva rakkhati. || 5:62:3 dhanaṁ | Ānandaseṭṭhivatthu Puttā matthi dhanaṁ matthi, iti bālo vihaññati; Attā hi attano natthi, kuto puttā kuto dhanaṁ.)
+   VA-PLI0434 dhāna~N "container, receptacle" (1x; 4:58:2 saṅkāradhānasmiṁ | Garahadinnavatthu Yathā saṅkāradhānasmiṁ, ujjhitasmiṁ mahāpathe; Padumaṁ tattha jāyetha, sucigandhaṁ manoramaṁ.)
+
+A32
+   VA-PLI0213 rati~N "delight, pleasure" (12x; 2:27:3 kāmaratisanthavaṁ | Mā pamādamanuyuñjetha, mā kāmaratisanthavaṁ; Appamatto hi jhāyanto, pappoti vipulaṁ sukhaṁ. || 11:149:10 rati | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.)
+   VA-PLI0448 ratti~N "night" (11x; 5:60:2 ratti | Dīghā jāgarato ratti, dīghaṁ santassa yojanaṁ; Dīgho bālāna saṁsāro, saddhammaṁ avijānataṁ. || 18:249:17 rattiṁ | Tissadaharavatthu Dadāti ve yathāsaddhaṁ, yathāpasādanaṁ jano; Tattha yo ca maṅku bhavati, paresaṁ pānabhojane; Na so divā vā rattiṁ vā, samādhimadhigacchati.)
+
+A33
+   VA-PLI0221 paññā~N "wisdom, understanding" (18x; 2:28:6 Paññāpāsādamāruyha | Mahākassapattheravatthu Pamādaṁ appamādena, yadā nudati paṇḍito; Paññāpāsādamāruyha, asoko sokiniṁ pajaṁ; Pabbataṭṭhova bhūmaṭṭhe, dhīro bāle avekkhati. || 3:38:5 paññā | Cittahatthattheravatthu Anavaṭṭhitacittassa, saddhammaṁ avijānato; Pariplavapasādassa, paññā na paripūrati.)
+   VA-PLI0336 pana~P "but, however; and" (5x; 3:42:8 pana | Nandagopālakavatthu Diso disaṁ yaṁ taṁ kayirā, verī vā pana verinaṁ; Micchāpaṇihitaṁ cittaṁ, pāpiyo naṁ tato kare. || 18:252:4 pana | Meṇḍakaseṭṭhivatthu Sudassaṁ vajjamaññesaṁ, attano pana duddasaṁ; Paresaṁ hi so vajjāni, opunāti yathā bhusaṁ; Attano pana chādeti, kaliṁva kitavā saṭho.)
+   VA-PLI1174 pañña~N "wise" (2x; 15:208:3 paññañca | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo. || 25:375:3 paññassa | Tatrāyamādi bhavati, idha paññassa bhikkhuno; Indriyagutti santuṭṭhi, pātimokkhe ca saṁvaro.)
+   VA-PLI1297 pāṇa~N "living being; breath, life" (3x; 18:246:2 pāṇamatipāteti | Pañcaupāsakavatthu Yo pāṇamatipāteti, musāvādañca bhāsati; Loke adinnamādiyati, paradārañca gacchati. || 19:270:6 pāṇāni | Bālisikavatthu Na tena ariyo hoti, yena pāṇāni hiṁsati; Ahiṁsā sabbapāṇānaṁ, “ariyo”ti pavuccati.)
+   VA-PLI1303 pāna~N "drink, drinking" (2x; 18:247:0 Surāmerayapānañca | Surāmerayapānañca, yo naro anuyuñjati; Idheva meso lokasmiṁ, mūlaṁ khaṇati attano. || 18:249:12 pānabhojane | Tissadaharavatthu Dadāti ve yathāsaddhaṁ, yathāpasādanaṁ jano; Tattha yo ca maṅku bhavati, paresaṁ pānabhojane; Na so divā vā rattiṁ vā, samādhimadhigacchati.)
+   VA-PLI1792 panna~N "laid down, put down" (1x; 26:402:6 Pannabhāraṁ | Aññatarabrāhmaṇavatthu Yo dukkhassa pajānāti, idheva khayamattano; Pannabhāraṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+A34
+   VA-PLI0222 pāsāda~N "palace, mansion; tower" (1x; 2:28:6 Paññāpāsādamāruyha | Mahākassapattheravatthu Pamādaṁ appamādena, yadā nudati paṇḍito; Paññāpāsādamāruyha, asoko sokiniṁ pajaṁ; Pabbataṭṭhova bhūmaṭṭhe, dhīro bāle avekkhati.)
+   VA-PLI0303 pasāda~N "clarity; serene faith, confidence" (1x; 3:38:4 Pariplavapasādassa | Cittahatthattheravatthu Anavaṭṭhitacittassa, saddhammaṁ avijānato; Pariplavapasādassa, paññā na paripūrati.)
+
+A35
+   VA-PLI0230 sutta~N "asleep, sleeping" (3x; 2:29:3 suttesu | Pamattāpamattadvesahāyakabhikkhuvatthu Appamatto pamattesu, suttesu bahujāgaro; Abalassaṁva sīghasso, hitvā yāti sumedhaso. || 4:47:6 Suttaṁ | Viṭaṭūbhavatthu Pupphāni heva pacinantaṁ, byāsattamanasaṁ naraṁ; Suttaṁ gāmaṁ mahoghova, maccu ādāya gacchati.)
+   VA-PLI0948 suta~N "heard; learning" (2x; 11:152:1 Appassutāyaṁ | Lāḷudāyītheravatthu Appassutāyaṁ puriso, balībaddhova jīrati; Maṁsāni tassa vaḍḍhanti, paññā tassa na vaḍḍhati. || 15:208:4 bahussutañca | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.)
+
+A36
+   VA-PLI0233 assa~N "horse" (6x; 2:29:5 Abalassaṁva | Pamattāpamattadvesahāyakabhikkhuvatthu Appamatto pamattesu, suttesu bahujāgaro; Abalassaṁva sīghasso, hitvā yāti sumedhaso. || 2:29:6 sīghasso | Pamattāpamattadvesahāyakabhikkhuvatthu Appamatto pamattesu, suttesu bahujāgaro; Abalassaṁva sīghasso, hitvā yāti sumedhaso.)
+   VA-PLI0685 āsā~N "hope, longing, desire" (2x; 7:97:9 vantāso | Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso. || 26:410:1 Āsā | Sāriputtattheravatthu Āsā yassa na vijjanti, asmiṁ loke paramhi ca; Nirāsāsaṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+A37
+   VA-PLI0293 sarīra~N "body" (3x; 3:37:3 asarīraṁ | Saṅgharakkhitabhāgineyyattheravatthu Dūraṅgamaṁ ekacaraṁ, asarīraṁ guhāsayaṁ; Ye cittaṁ saṁyamissanti, mokkhanti mārabandhanā. || 10:138:3 sarīrassa | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.)
+   VA-PLI1669 sārīra~N "bodily; one bearing a body" (2x; 24:352:10 antimasārīro | Vītataṇho anādāno, Niruttipadakovido; Akkharānaṁ sannipātaṁ, Jaññā pubbāparāni ca; Sa ve “antimasārīro, Mahāpañño mahāpuriso”ti vuccati. || 26:400:6 antimasārīraṁ | Sāriputtattheravatthu Akkodhanaṁ vatavantaṁ, sīlavantaṁ anussadaṁ; Dantaṁ antimasārīraṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+A38
+   VA-PLI0309 atthi~V "to be, to exist" (69x; 3:39:3 natthi | Anavassutacittassa, ananvāhatacetaso; Puññapāpapahīnassa, natthi jāgarato bhayaṁ. || 3:40:13 siyā | Pañcasatabhikkhuvatthu Kumbhūpamaṁ kāyamimaṁ viditvā, Nagarūpamaṁ cittamidaṁ ṭhapetvā; Yodhetha māraṁ paññāvudhena, Jitañca rakkhe anivesano siyā.)
+   VA-PLI0932 aṭṭhi~N "bone" (2x; 11:149:6 aṭṭhīni | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati. || 11:150:1 Aṭṭhīnaṁ | Janapadakalyāṇīrūpanandātherīvatthu Aṭṭhīnaṁ nagaraṁ kataṁ, maṁsalohitalepanaṁ; Yattha jarā ca maccu ca, māno makkho ca ohito.)
+
+A39
+   VA-PLI0312 sata~N "hundred" (23x; 3:40:0 Pañcasatabhikkhuvatthu | Pañcasatabhikkhuvatthu Kumbhūpamaṁ kāyamimaṁ viditvā, Nagarūpamaṁ cittamidaṁ ṭhapetvā; Yodhetha māraṁ paññāvudhena, Jitañca rakkhe anivesano siyā. || 6:83:0 Pañcasatabhikkhuvatthu | Pañcasatabhikkhuvatthu Sabbattha ve sappurisā cajanti, Na kāmakāmā lapayanti santo; Sukhena phuṭṭhā atha vā dukhena, Na uccāvacaṁ paṇḍitā dassayanti.)
+   VA-PLI1528 satta~N "living being, creature" (8x; 22:316:7 sattā | Nigaṇṭhavatthu Alajjitāye lajjanti, lajjitāye na lajjare; Micchādiṭṭhisamādānā, sattā gacchanti duggatiṁ. || 22:317:5 sattā | Abhaye bhayadassino, bhaye cābhayadassino; Micchādiṭṭhisamādānā, sattā gacchanti duggatiṁ.)
+   VA-PLI1620 sāta~N "pleasant, agreeable" (1x; 24:341:7 sātasitā | Saritāni sinehitāni ca, Somanassāni bhavanti jantuno; Te sātasitā sukhesino, Te ve jātijarūpagā narā.)
+
+A40
+   VA-PLI0314 upama~N "like, resembling" (6x; 3:40:1 Kumbhūpamaṁ | Pañcasatabhikkhuvatthu Kumbhūpamaṁ kāyamimaṁ viditvā, Nagarūpamaṁ cittamidaṁ ṭhapetvā; Yodhetha māraṁ paññāvudhena, Jitañca rakkhe anivesano siyā. || 3:40:4 Nagarūpamaṁ | Pañcasatabhikkhuvatthu Kumbhūpamaṁ kāyamimaṁ viditvā, Nagarūpamaṁ cittamidaṁ ṭhapetvā; Yodhetha māraṁ paññāvudhena, Jitañca rakkhe anivesano siyā.)
+   VA-PLI0813 upamā~N "comparison, example" (2x; 10:129:7 upamaṁ | Sabbe tasanti daṇḍassa, sabbe bhāyanti maccuno; Attānaṁ upamaṁ katvā, na haneyya na ghātaye. || 10:130:8 upamaṁ | Chabbaggiyavatthu Sabbe tasanti daṇḍassa, sabbesaṁ jīvitaṁ piyaṁ; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.)
+
+A41
+   VA-PLI0334 disa~N "enemy" (3x; 3:42:1 Diso | Nandagopālakavatthu Diso disaṁ yaṁ taṁ kayirā, verī vā pana verinaṁ; Micchāpaṇihitaṁ cittaṁ, pāpiyo naṁ tato kare. || 3:42:2 disaṁ | Nandagopālakavatthu Diso disaṁ yaṁ taṁ kayirā, verī vā pana verinaṁ; Micchāpaṇihitaṁ cittaṁ, pāpiyo naṁ tato kare.)
+   VA-PLI0413 disā~N "direction, quarter" (2x; 4:54:12 disā | Ānandattherapañhavatthu Na pupphagandho paṭivātameti, Na candanaṁ tagaramallikā vā; Satañca gandho paṭivātameti, Sabbā disā sappuriso pavāyati. || 23:323:7 disaṁ | Hatthācariyapubbakabhikkhuvatthu Na hi etehi yānehi, gaccheyya agataṁ disaṁ; Yathāttanā sudantena, danto dantena gacchati.)
+
+A42
+   VA-PLI0342 añña~N "other, another" (12x; 3:43:6 aññe | Soreyyavatthu Na taṁ mātā pitā kayirā, aññe vāpi ca ñātakā; Sammāpaṇihitaṁ cittaṁ, seyyaso naṁ tato kare. Cittavaggo tatiyo. || 5:75:1 Aññā | Vanavāsitissasāmaṇeravatthu Aññā hi lābhūpanisā, aññā nibbānagāminī; Evametaṁ abhiññāya, bhikkhu buddhassa sāvako; Sakkāraṁ nābhinandeyya, vivekamanubrūhaye. Bālavaggo pañcamo.)
+   VA-PLI0429 aññā~N "final knowledge" (2x; 4:57:4 Sammadaññāvimuttānaṁ | Godhikattheraparinibbānavatthu Tesaṁ sampannasīlānaṁ, appamādavihārinaṁ; Sammadaññāvimuttānaṁ, māro maggaṁ na vindati. || 7:96:10 Sammadaññāvimuttassa | Kosambivāsitissattherasāmaṇeravatthu Santaṁ tassa manaṁ hoti, santā vācā ca kamma ca; Sammadaññāvimuttassa, upasantassa tādino.)
+
+A43
+   VA-PLI0344 seyya~N "better" (21x; 3:43:12 seyyaso | Soreyyavatthu Na taṁ mātā pitā kayirā, aññe vāpi ca ñātakā; Sammāpaṇihitaṁ cittaṁ, seyyaso naṁ tato kare. Cittavaggo tatiyo. || 5:61:3 Seyyaṁ | Mahākassapasaddhivihārikavatthu Carañce nādhigaccheyya, Seyyaṁ sadisamattano; Ekacariyaṁ daḷhaṁ kayirā, Natthi bāle sahāyatā.)
+   VA-PLI1481 seyyā~N "bed; lying down" (2x; 21:305:2 ekaseyyaṁ | Ekavihārittheravatthu Ekāsanaṁ ekaseyyaṁ, eko caramatandito; Eko damayamattānaṁ, vanante ramito siyā. Pakiṇṇakavaggo ekavīsatimo. || 22:309:9 nikāmaseyyaṁ | Khemakaseṭṭhiputtavatthu Cattāri ṭhānāni naro pamatto, Āpajjati paradārūpasevī; Apuññalābhaṁ na nikāmaseyyaṁ, Nindaṁ tatīyaṁ nirayaṁ catutthaṁ.)
+
+A44
+   VA-PLI0348 Yama~NAME "Yama (lord of the dead)" (4x; 4:44:4 Yamalokañca | Ko imaṁ pathaviṁ vicessati, Yamalokañca imaṁ sadevakaṁ; Ko dhammapadaṁ sudesitaṁ, Kusalo pupphamiva pacessati. || 4:45:3 Yamalokañca | Sekho pathaviṁ vicessati, Yamalokañca imaṁ sadevakaṁ; Sekho dhammapadaṁ sudesitaṁ, Kusalo pupphamiva pacessati.)
+   VA-PLI0976 yāma~N "watch (of the night)" (1x; 12:157:8 yāmaṁ | Attānañce piyaṁ jaññā, rakkheyya naṁ surakkhitaṁ; Tiṇṇaṁ aññataraṁ yāmaṁ, paṭijaggeyya paṇḍito.)
+
+A45
+   VA-PLI0364 rājan~N "king" (13x; 4:46:10 maccurājassa | Marīcikammaṭṭhānikabhikkhuvatthu Pheṇūpamaṁ kāyamimaṁ viditvā, Marīcidhammaṁ abhisambudhāno; Chetvāna mārassa papupphakāni, Adassanaṁ maccurājassa gacche. || 10:139:0 Rājato | Rājato vā upasaggaṁ, Abbhakkhānaṁ va dāruṇaṁ; Parikkhayaṁ va ñātīnaṁ, Bhogānaṁ va pabhaṅguraṁ.)
+   VA-PLI1069 rajja~N "kingship, sovereignty" (1x; 13:178:2 ekarajjena | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.)
+   VA-PLI1515 raja~N "dust; defilement" (1x; 22:313:10 rajaṁ | Kayirā ce kayirāthenaṁ, daḷhamenaṁ parakkame; Sithilo hi paribbājo, bhiyyo ākirate rajaṁ.)
+
+A46
+   VA-PLI0374 vasa~N "power, control" (2x; 4:48:10 vasaṁ | Patipūjikakumārivatthu Pupphāni heva pacinantaṁ, byāsattamanasaṁ naraṁ; Atittaññeva kāmesu, antako kurute vasaṁ. || 20:289:0 Etamatthavasaṁ | Etamatthavasaṁ ñatvā, paṇḍito sīlasaṁvuto; Nibbānagamanaṁ maggaṁ, khippameva visodhaye. Maggavaggo vīsatimo.)
+   VA-PLI0722 vassa~N "year; rain, rainy season" (11x; 8:106:17 vassasataṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ. || 8:107:4 vassasataṁ | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.)
+   VA-PLI1264 vāsa~N "dwelling, stay; resting place" (1x; 18:237:6 Vāso | Upanītavayo ca dānisi, Sampayātosi yamassa santikaṁ; Vāso te natthi antarā, Pātheyyampi ca te na vijjati.)
+
+A47
+   VA-PLI0378 vaṇṇa~N "colour; beauty; praise; class" (4x; 4:49:4 vaṇṇagandhamaheṭhayaṁ | Macchariyakosiyaseṭṭhivatthu Yathāpi bhamaro pupphaṁ, vaṇṇagandhamaheṭhayaṁ; Paleti rasamādāya, evaṁ gāme munī care. || 8:109:8 vaṇṇo | Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.)
+   VA-PLI0542 vana~N "forest" (13x; 5:75:0 Vanavāsitissasāmaṇeravatthu | Vanavāsitissasāmaṇeravatthu Aññā hi lābhūpanisā, aññā nibbānagāminī; Evametaṁ abhiññāya, bhikkhu buddhassa sāvako; Sakkāraṁ nābhinandeyya, vivekamanubrūhaye. Bālavaggo pañcamo. || 8:107:8 vane | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.)
+   VA-PLI0780 vaṇa~N "wound, sore" (2x; 9:124:3 vaṇo | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato. || 9:124:8 Nābbaṇaṁ | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.)
+
+A48
+   VA-PLI0382 rasa~N "taste, flavour; juice, nectar" (8x; 4:49:6 rasamādāya | Macchariyakosiyaseṭṭhivatthu Yathāpi bhamaro pupphaṁ, vaṇṇagandhamaheṭhayaṁ; Paleti rasamādāya, evaṁ gāme munī care. || 5:64:11 sūparasaṁ | Udāyittheravatthu Yāvajīvampi ce bālo, paṇḍitaṁ payirupāsati; Na so dhammaṁ vijānāti, dabbī sūparasaṁ yathā.)
+   VA-PLI1810 rassa~N "short" (1x; 26:409:4 rassaṁ | Aññatarattheravatthu Yodha dīghaṁ va rassaṁ vā, aṇuṁ thūlaṁ subhāsubhaṁ; Loke adinnaṁ nādiyati, tamahaṁ brūmi brāhmaṇaṁ.)
+
+A49
+   VA-PLI0399 mālā~N "garland" (1x; 4:53:4 mālāguṇe | Visākhāvatthu Yathāpi puppharāsimhā, kayirā mālāguṇe bahū; Evaṁ jātena maccena, kattabbaṁ kusalaṁ bahuṁ.)
+   VA-PLI1261 mala~N "stain, impurity, dirt" (21x; 18:236:7 Niddhantamalo | So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Dibbaṁ ariyabhūmiṁ upehisi. || 18:238:7 Niddhantamalo | So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Na punaṁ jātijaraṁ upehisi.)
+
+A50
+   VA-PLI0401 jāta~N "born; become" (5x; 4:53:7 jātena | Visākhāvatthu Yathāpi puppharāsimhā, kayirā mālāguṇe bahū; Evaṁ jātena maccena, kattabbaṁ kusalaṁ bahuṁ. || 4:55:7 gandhajātānaṁ | Candanaṁ tagaraṁ vāpi, uppalaṁ atha vassikī; Etesaṁ gandhajātānaṁ, sīlagandho anuttaro.)
+   VA-PLI0867 jaṭā~N "matted hair; tangle" (3x; 10:141:4 jaṭā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ. || 26:393:2 jaṭāhi | Jaṭilabrāhmaṇavatthu Na jaṭāhi na gottena, na jaccā hoti brāhmaṇo; Yamhi saccañca dhammo ca, so sucī so ca brāhmaṇo.)
+
+A51
+   VA-PLI0404 Ānanda~NAME "Ānanda (the Buddha's attendant)" (5x; 4:54:0 Ānandattherapañhavatthu | Ānandattherapañhavatthu Na pupphagandho paṭivātameti, Na candanaṁ tagaramallikā vā; Satañca gandho paṭivātameti, Sabbā disā sappuriso pavāyati. || 5:62:0 Ānandaseṭṭhivatthu | Ānandaseṭṭhivatthu Puttā matthi dhanaṁ matthi, iti bālo vihaññati; Attā hi attano natthi, kuto puttā kuto dhanaṁ.)
+   VA-PLI0905 ānanda~N "joy, delight" (1x; 11:146:3 kimānando | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.)
+
+A52
+   VA-PLI0410 mallikā~N "jasmine" (1x; 4:54:6 tagaramallikā | Ānandattherapañhavatthu Na pupphagandho paṭivātameti, Na candanaṁ tagaramallikā vā; Satañca gandho paṭivātameti, Sabbā disā sappuriso pavāyati.)
+   VA-PLI0940 Mallikā~NAME "Mallikā (a queen)" (1x; 11:151:0 Mallikādevīvatthu | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti.)
+
+A53
+   VA-PLI0417 atha~P "then; and, also" (16x; 4:55:4 atha | Candanaṁ tagaraṁ vāpi, uppalaṁ atha vassikī; Etesaṁ gandhajātānaṁ, sīlagandho anuttaro. || 5:69:12 atha | Uppalavaṇṇattherīvatthu Madhuṁvā maññati bālo, yāva pāpaṁ na paccati; Yadā ca paccati pāpaṁ, atha dukkhaṁ nigacchati.)
+   VA-PLI0517 attha~N "welfare, benefit; meaning; goal" (23x; 5:72:2 anatthāya | Saṭṭhikūṭapetavatthu Yāvadeva anatthāya, ñattaṁ bālassa jāyati; Hanti bālassa sukkaṁsaṁ, muddhamassa vipātayaṁ. || 8:100:3 anatthapadasaṁhitā | Sahassamapi ce vācā, anatthapadasaṁhitā; Ekaṁ atthapadaṁ seyyo, yaṁ sutvā upasammati.)
+   VA-PLI1850 aṭṭha~N "eight" (3x; 26:423:49 aṭṭha | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā. || 26:423:53 aṭṭha | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.)
+
+A54
+   VA-PLI0440 bhūta~N "become, being; creature" (9x; 4:59:1 saṅkārabhūtesu | Evaṁ saṅkārabhūtesu, andhabhūte puthujjane; Atirocati paññāya, sammāsambuddhasāvako. Pupphavaggo catuttho. || 4:59:2 andhabhūte | Evaṁ saṅkārabhūtesu, andhabhūte puthujjane; Atirocati paññāya, sammāsambuddhasāvako. Pupphavaggo catuttho.)
+   VA-PLI1494 bhutta~N "eaten" (1x; 22:308:3 bhutto | Vaggumudātīriyabhikkhuvatthu Seyyo ayoguḷo bhutto, tatto aggisikhūpamo; Yañce bhuñjeyya dussīlo, raṭṭhapiṇḍamasaññato.)
+
+A55
+   VA-PLI0476 Suppabuddha~NAME "Suppabuddha (a leper)" (2x; 5:66:0 Suppabuddhakuṭṭhivatthu | Suppabuddhakuṭṭhivatthu Caranti bālā dummedhā, amitteneva attanā; Karontā pāpakaṁ kammaṁ, yaṁ hoti kaṭukapphalaṁ. || 9:128:0 Suppabuddhasakyavatthu | Suppabuddhasakyavatthu Na antalikkhe na samuddamajjhe, Na pabbatānaṁ vivaraṁ pavissa; Na vijjatī so jagatippadeso, Yatthaṭṭhitaṁ nappasaheyya maccu. Pāpavaggo navamo.)
+   VA-PLI1463 suppabuddha~N "well awakened" (6x; 21:296:1 Suppabuddhaṁ | Dārusākaṭikaputtavatthu Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ buddhagatā sati. || 21:297:0 Suppabuddhaṁ | Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ dhammagatā sati.)
+
+A56
+   VA-PLI0479 mitta~N "friend" (6x; 5:66:4 amitteneva | Suppabuddhakuṭṭhivatthu Caranti bālā dummedhā, amitteneva attanā; Karontā pāpakaṁ kammaṁ, yaṁ hoti kaṭukapphalaṁ. || 6:78:4 mitte | Channattheravatthu Na bhaje pāpake mitte, na bhaje purisādhame; Bhajetha mitte kalyāṇe, bhajetha purisuttame.)
+   VA-PLI1236 mita~N "measured, moderate" (1x; 17:227:9 Mitabhāṇimpi | Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.)
+
+A57
+   VA-PLI0491 patīta~N "pleased, glad" (1x; 5:68:9 patīto | Sumanamālākāravatthu Tañca kammaṁ kataṁ sādhu, yaṁ katvā nānutappati; Yassa patīto sumano, vipākaṁ paṭisevati.)
+   VA-PLI1530 patita~N "fallen" (1x; 23:320:4 patitaṁ | Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano.)
+   VA-PLI1803 pātita~N "dropped, made to fall" (1x; 26:407:9 pātito | Mahāpanthakattheravatthu Yassa rāgo ca doso ca, māno makkho ca pātito; Sāsaporiva āraggā, tamahaṁ brūmi brāhmaṇaṁ.)
+
+A58
+   VA-PLI0505 kalā~N "part, fraction" (1x; 5:70:10 kalaṁ | Jambukattheravatthu Māse māse kusaggena, bālo bhuñjeyya bhojanaṁ; Na so saṅkhātadhammānaṁ, kalaṁ agghati soḷasiṁ.)
+   VA-PLI1007 Kāla~NAME "Kāla (a monk; a lay son)" (2x; 12:164:0 Kālattheravatthu | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati. || 13:178:0 Anāthapiṇḍikaputtakālavatthu | Anāthapiṇḍikaputtakālavatthu Pathabyā ekarajjena, saggassa gamanena vā; Sabbalokādhipaccena, sotāpattiphalaṁ varaṁ. Lokavaggo terasamo.)
+   VA-PLI1394 kāla~N "time" (1x; 20:280:1 Uṭṭhānakālamhi | Padhānakammikatissattheravatthu Uṭṭhānakālamhi anuṭṭhahāno, Yuvā balī ālasiyaṁ upeto; Saṁsannasaṅkappamano kusīto, Paññāya maggaṁ alaso na vindati.)
+
+A59
+   VA-PLI0513 channa~N "covered" (1x; 5:71:10 Bhasmacchannova | Ahipetavatthu Na hi pāpaṁ kataṁ kammaṁ, Sajjukhīraṁva muccati; Ḍahantaṁ bālamanveti, Bhasmacchannova pāvako.)
+   VA-PLI0568 Channa~NAME "Channa (the Buddha's charioteer, later a monk)" (1x; 6:78:0 Channattheravatthu | Channattheravatthu Na bhaje pāpake mitte, na bhaje purisādhame; Bhajetha mitte kalyāṇe, bhajetha purisuttame.)
+
+A60
+   VA-PLI0587 ghana~N "solid, dense" (1x; 6:81:3 ekaghano | Lakuṇḍakabhaddiyattheravatthu Selo yathā ekaghano, vātena na samīrati; Evaṁ nindāpasaṁsāsu, na samiñjanti paṇḍitā.)
+   VA-PLI1683 ghāna~N "nose" (1x; 25:360:6 Ghānena | Cakkhunā saṁvaro sādhu, sādhu sotena saṁvaro; Ghānena saṁvaro sādhu, sādhu jivhāya saṁvaro.)
+
+A61
+   VA-PLI0606 raṭṭha~N "kingdom, country" (4x; 6:84:11 raṭṭhaṁ | Dhammikattheravatthu Na attahetu na parassa hetu, Na puttamicche na dhanaṁ na raṭṭhaṁ; Na iccheyya adhammena samiddhimattano, Sa sīlavā paññavā dhammiko siyā. || 21:294:8 Raṭṭhaṁ | Lakuṇḍakabhaddiyavatthu Mātaraṁ pitaraṁ hantvā, rājāno dve ca khattiye; Raṭṭhaṁ sānucaraṁ hantvā, anīgho yāti brāhmaṇo.)
+   VA-PLI0942 ratha~N "chariot" (3x; 11:151:3 rājarathā | Mallikādevīvatthu Jīranti ve rājarathā sucittā, Atho sarīrampi jaraṁ upeti; Satañca dhammo na jaraṁ upeti, Santo have sabbhi pavedayanti. || 13:171:5 rājarathūpamaṁ | Abhayarājakumāravatthu Etha passathimaṁ lokaṁ, cittaṁ rājarathūpamaṁ; Yattha bālā visīdanti, natthi saṅgo vijānataṁ.)
+
+A62
+   VA-PLI0612 manussa~N "human being" (7x; 6:85:3 manussesu | Dhammassavanattheravatthu Appakā te manussesu, ye janā pāragāmino; Athāyaṁ itarā pajā, tīramevānudhāvati. || 14:182:2 manussapaṭilābho | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.)
+   VA-PLI0705 mānusa~N "human" (3x; 8:103:4 mānuse | Yo sahassaṁ sahassena, saṅgāme mānuse jine; Ekañca jeyyamattānaṁ, sa ve saṅgāmajuttamo. || 25:373:4 Amānusī | Suññāgāraṁ paviṭṭhassa, santacittassa bhikkhuno; Amānusī rati hoti, sammā dhammaṁ vipassato.)
+
+A63
+   VA-PLI0699 sahassa~N "thousand" (9x; 8:100:0 Sahassamapi | Sahassamapi ce vācā, anatthapadasaṁhitā; Ekaṁ atthapadaṁ seyyo, yaṁ sutvā upasammati. || 8:101:1 Sahassamapi | Bāhiyadārucīriyattheravatthu Sahassamapi ce gāthā, anatthapadasaṁhitā; Ekaṁ gāthāpadaṁ seyyo, yaṁ sutvā upasammati.)
+   VA-PLI1338 sāhasa~N "rashness, violence" (2x; 19:256:5 sāhasā | Na tena hoti dhammaṭṭho, yenatthaṁ sāhasā naye; Yo ca atthaṁ anatthañca, ubho niccheyya paṇḍito. || 19:257:0 Asāhasena | Asāhasena dhammena, samena nayatī pare; Dhammassa gutto medhāvī, “dhammaṭṭho”ti pavuccati.)
+
+A64
+   VA-PLI0723 huta~N "offered, sacrificed; oblation" (3x; 8:106:18 hutaṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ. || 8:107:18 hutaṁ | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.)
+   VA-PLI1758 hutta~N "sacrifice, oblation" (1x; 26:392:8 aggihuttaṁva | Sāriputtattheravatthu Yamhā dhammaṁ vijāneyya, sammāsambuddhadesitaṁ; Sakkaccaṁ taṁ namasseyya, aggihuttaṁva brāhmaṇo.)
+
+A65
+   VA-PLI0727 apekkha~N "expecting, looking for" (1x; 8:108:11 puññapekkho | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.)
+   VA-PLI1641 apekkhā~N "longing, attachment" (1x; 24:345:14 apekkhā | Bandhanāgāravatthu Na taṁ daḷhaṁ bandhanamāhu dhīrā, Yadāyasaṁ dārujapabbajañca; Sārattarattā maṇikuṇḍalesu, Puttesu dāresu ca yā apekkhā.)
+
+A66
+   VA-PLI0729 bhāga~N "part, share, portion" (1x; 8:108:15 catubhāgameti | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.)
+   VA-PLI0960 bhagga~N "broken" (1x; 11:154:9 bhaggā | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.)
+
+A67
+   VA-PLI0774 sattha~N "caravan; company" (1x; 9:123:4 appasattho | Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye.)
+   VA-PLI1324 saṭha~N "deceitful, crafty" (2x; 18:252:18 saṭho | Meṇḍakaseṭṭhivatthu Sudassaṁ vajjamaññesaṁ, attano pana duddasaṁ; Paresaṁ hi so vajjāni, opunāti yathā bhusaṁ; Attano pana chādeti, kaliṁva kitavā saṭho. || 19:262:10 saṭho | Sambahulabhikkhuvatthu Na vākkaraṇamattena, vaṇṇapokkharatāya vā; Sādhurūpo naro hoti, issukī maccharī saṭho.)
+
+A68
+   VA-PLI0775 visa~N "poison" (3x; 9:123:6 Visaṁ | Mahādhanavāṇijavatthu Vāṇijova bhayaṁ maggaṁ, appasattho mahaddhano; Visaṁ jīvitukāmova, pāpāni parivajjaye. || 9:124:7 visaṁ | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.)
+   VA-PLI1362 vissa~N "foul-smelling; all" (1x; 19:266:9 Vissaṁ | Aññatarabrāhmaṇavatthu Na tena bhikkhu so hoti, yāvatā bhikkhate pare; Vissaṁ dhammaṁ samādāya, bhikkhu hoti na tāvatā.)
+
+A69
+   VA-PLI0866 nagga~N "naked" (1x; 10:141:2 naggacariyā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.)
+   VA-PLI1086 nāga~N "elephant; serpent (nāga)" (10x; 14:182:0 Erakapattanāgarājavatthu | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo. || 23:320:1 nāgova | Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano.)
+
+A70
+   VA-PLI0872 jalla~N "dirt, grime" (1x; 10:141:10 Rajojallaṁ | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.)
+   VA-PLI1053 jāla~N "net" (3x; 13:174:7 jālamuttova | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati. || 18:251:9 jālaṁ | Pañcaupāsakavatthu Natthi rāgasamo aggi, natthi dosasamo gaho; Natthi mohasamaṁ jālaṁ, natthi taṇhāsamā nadī.)
+
+A71
+   VA-PLI0903 nu~P "then, now (question particle)" (1x; 11:146:1 nu | Ko nu hāso kimānando, niccaṁ pajjalite sati; Andhakārena onaddhā, padīpaṁ na gavesatha.)
+   VA-PLI1737 ññū~N "knowing" (1x; 26:383:9 akataññūsi | Chinda sotaṁ parakkamma, kāme panuda brāhmaṇa; Saṅkhārānaṁ khayaṁ ñatvā, akataññūsi brāhmaṇa.)
+
+A72
+   VA-PLI0950 udāna~N "inspired utterance" (1x; 11:153:0 Udānavatthu | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.)
+   VA-PLI1856 uddāna~N "summary list" (2x; 26:423:82 vaggānamuddānaṁ | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā. || 26:423:119 Gāthānamuddānaṁ | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.)
+
+A73
+   VA-PLI0954 gaha~N "house" (4x; 11:153:4 Gahakāraṁ | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ. || 11:154:0 Gahakāraka | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.)
+   VA-PLI1215 gāha~N "holding, grasping" (1x; 17:222:11 rasmiggāho | Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.)
+   VA-PLI1565 gaha#2~N "seizing, grasping; holder" (1x; 23:326:13 aṅkusaggaho | Sānusāmaṇeravatthu Idaṁ pure cittamacāri cārikaṁ, Yenicchakaṁ yatthakāmaṁ yathāsukhaṁ; Tadajjahaṁ niggahessāmi yoniso, Hatthippabhinnaṁ viya aṅkusaggaho.)
+
+A74
+   VA-PLI0999 sāla~N "sal tree" (1x; 12:162:4 sālamivotthataṁ | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.)
+   VA-PLI1387 salla~N "dart, arrow" (2x; 20:275:10 sallakantanaṁ | Etañhi tumhe paṭipannā, dukkhassantaṁ karissatha; Akkhāto vo mayā maggo, aññāya sallakantanaṁ. || 24:351:6 bhavasallāni | Māravatthu Niṭṭhaṅgato asantāsī, vītataṇho anaṅgaṇo; Acchindi bhavasallāni, antimoyaṁ samussayo.)
+
+A75
+   VA-PLI1003 sukara~N "easy to do" (1x; 12:163:1 Sukarāni | Saṅghabhedaparisakkanavatthu Sukarāni asādhūni, attano ahitāni ca; Yaṁ ve hitañca sādhuñca, taṁ ve paramadukkaraṁ.)
+   VA-PLI1400 sūkara~N "pig, hog" (2x; 20:281:0 Sūkarapetavatthu | Sūkarapetavatthu Vācānurakkhī manasā susaṁvuto, Kāyena ca nākusalaṁ kayirā; Ete tayo kammapathe visodhaye, Ārādhaye maggamisippaveditaṁ. || 24:338:0 Sūkarapotikāvatthu | Sūkarapotikāvatthu Yathāpi mūle anupaddave daḷhe, Chinnopi rukkho punareva rūhati; Evampi taṇhānusaye anūhate, Nibbattatī dukkhamidaṁ punappunaṁ.)
+
+A76
+   VA-PLI1120 khema~N "safe, secure; safety" (2x; 14:189:3 khemaṁ | Netaṁ kho saraṇaṁ khemaṁ, netaṁ saraṇamuttamaṁ; Netaṁ saraṇamāgamma, sabbadukkhā pamuccati. || 14:192:3 khemaṁ | Etaṁ kho saraṇaṁ khemaṁ, etaṁ saraṇamuttamaṁ; Etaṁ saraṇamāgamma, sabbadukkhā pamuccati.)
+   VA-PLI1646 Khemā~NAME "Khemā (a queen, then a nun)" (2x; 24:347:0 Khemātherīvatthu | Khemātherīvatthu Ye rāgarattānupatanti sotaṁ, Sayaṅkataṁ makkaṭakova jālaṁ; Etampi chetvāna vajanti dhīrā, Anapekkhino sabbadukkhaṁ pahāya. || 26:403:0 Khemābhikkhunīvatthu | Khemābhikkhunīvatthu Gambhīrapaññaṁ medhāviṁ, maggāmaggassa kovidaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+A77
+   VA-PLI1136 tiṇṇa~N "crossed over" (3x; 14:195:8 tiṇṇasokapariddave | Kassapadasabalassasuvaṇṇacetiyavatthu Pūjārahe pūjayato, buddhe yadi va sāvake; Papañcasamatikkante, tiṇṇasokapariddave. || 25:370:10 oghatiṇṇo”ti | Pañca chinde pañca jahe, pañca cuttari bhāvaye; Pañca saṅgātigo bhikkhu, “oghatiṇṇo”ti vuccati.)
+   VA-PLI1678 tiṇa~N "grass, weed" (4x; 24:356:1 Tiṇadosāni | Aṅkuravatthu Tiṇadosāni khettāni, rāgadosā ayaṁ pajā; Tasmā hi vītarāgesu, dinnaṁ hoti mahapphalaṁ. || 24:357:0 Tiṇadosāni | Tiṇadosāni khettāni, dosadosā ayaṁ pajā; Tasmā hi vītadosesu, dinnaṁ hoti mahapphalaṁ.)
+
+A78
+   VA-PLI1139 sakkā~P "possible" (1x; 14:196:6 sakkā | Te tādise pūjayato, nibbute akutobhaye; Na sakkā puññaṁ saṅkhātuṁ, imettamapi kenaci. Buddhavaggo cuddasamo. Paṭhamabhāṇavāraṁ.)
+   VA-PLI1167 Sakka~NAME "Sakka (king of the gods)" (2x; 15:206:0 Sakkavatthu | Sakkavatthu Sāhu dassanamariyānaṁ, sannivāso sadā sukho; Adassanena bālānaṁ, niccameva sukhī siyā. || 24:354:0 Sakkapañhavatthu | Sakkapañhavatthu Sabbadānaṁ dhammadānaṁ jināti, Sabbarasaṁ dhammaraso jināti; Sabbaratiṁ dhammarati jināti, Taṇhakkhayo sabbadukkhaṁ jināti.)
+
+A79
+   VA-PLI1145 ussuka~N "eager, troubled, anxious" (4x; 15:199:3 ussukesu | Susukhaṁ vata jīvāma, ussukesu anussukā; Ussukesu manussesu, viharāma anussukā. || 15:199:4 anussukā | Susukhaṁ vata jīvāma, ussukesu anussukā; Ussukesu manussesu, viharāma anussukā.)
+   VA-PLI1579 ussukka~N "eagerness, zeal; concern" (1x; 23:330:12 Appossukko | Ekassa caritaṁ seyyo, Natthi bāle sahāyatā; Eko care na ca pāpāni kayirā, Appossukko mātaṅgaraññeva nāgo.)
+
+A80
+   VA-PLI1265 antarā~P "in between, on the way" (1x; 18:237:9 antarā | Upanītavayo ca dānisi, Sampayātosi yamassa santikaṁ; Vāso te natthi antarā, Pātheyyampi ca te na vijjati.)
+   VA-PLI1521 antara~N "inside, inner; interval" (1x; 22:315:5 santarabāhiraṁ | Sambahulabhikkhuvatthu Nagaraṁ yathā paccantaṁ, guttaṁ santarabāhiraṁ; Evaṁ gopetha attānaṁ, khaṇo vo mā upaccagā; Khaṇātītā hi socanti, nirayamhi samappitā.)
+
+A81
+   VA-PLI1288 sūra~N "brave, hero" (1x; 18:244:3 kākasūrena | Cūḷasāribhikkhuvatthu Sujīvaṁ ahirikena, kākasūrena dhaṁsinā; Pakkhandinā pagabbhena, saṅkiliṭṭhena jīvitaṁ.)
+   VA-PLI1301 surā~N "liquor, spirits" (1x; 18:247:0 Surāmerayapānañca | Surāmerayapānañca, yo naro anuyuñjati; Idheva meso lokasmiṁ, mūlaṁ khaṇati attano.)
+
+A82
+   VA-PLI1300 dāra~N "wife" (4x; 18:246:7 paradārañca | Pañcaupāsakavatthu Yo pāṇamatipāteti, musāvādañca bhāsati; Loke adinnamādiyati, paradārañca gacchati. || 22:309:6 paradārūpasevī | Khemakaseṭṭhiputtavatthu Cattāri ṭhānāni naro pamatto, Āpajjati paradārūpasevī; Apuññalābhaṁ na nikāmaseyyaṁ, Nindaṁ tatīyaṁ nirayaṁ catutthaṁ.)
+   VA-PLI1740 dara~N "distress, anxiety" (1x; 26:385:8 Vītaddaraṁ | Māravatthu Yassa pāraṁ apāraṁ vā, pārāpāraṁ na vijjati; Vītaddaraṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+A83
+   VA-PLI1328 ārā~P "far from" (1x; 18:253:7 ārā | Ujjhānasaññittheravatthu Paravajjānupassissa, niccaṁ ujjhānasaññino; Āsavā tassa vaḍḍhanti, ārā so āsavakkhayā.)
+   VA-PLI1789 āra~N "awl, point of an awl" (2x; 26:401:3 āraggeriva | Uppalavaṇṇāttherīvatthu Vāri pokkharapatteva, āraggeriva sāsapo; Yo na limpati kāmesu, tamahaṁ brūmi brāhmaṇaṁ. || 26:407:11 āraggā | Mahāpanthakattheravatthu Yassa rāgo ca doso ca, māno makkho ca pātito; Sāsaporiva āraggā, tamahaṁ brūmi brāhmaṇaṁ.)
+
+A84
+   VA-PLI1433 sammatta~N "intoxicated, infatuated" (1x; 20:287:2 puttapasusammattaṁ | Kisāgotamīvatthu Taṁ puttapasusammattaṁ, byāsattamanasaṁ naraṁ; Suttaṁ gāmaṁ mahoghova, maccu ādāya gacchati.)
+   VA-PLI1869 samatta~N "finished, completed" (1x; 26:423:195 samattā | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.)
+
+A85
+   VA-PLI1454 sati~N "mindfulness" (5x; 21:293:4 sati | Yesañca susamāraddhā, niccaṁ kāyagatā sati; Akiccaṁ te na sevanti, kicce sātaccakārino; Satānaṁ sampajānānaṁ, atthaṁ gacchanti āsavā. || 21:296:12 sati | Dārusākaṭikaputtavatthu Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ buddhagatā sati.)
+   VA-PLI1763 sāṭī~N "cloth, garment" (1x; 26:394:7 ajinasāṭiyā | Kuhakabrāhmaṇavatthu Kiṁ te jaṭāhi dummedha, kiṁ te ajinasāṭiyā; Abbhantaraṁ te gahanaṁ, bāhiraṁ parimajjasi.)
+
+A86
+   VA-PLI1621 sita~N "dependent on, attached to" (1x; 24:341:7 sātasitā | Saritāni sinehitāni ca, Somanassāni bhavanti jantuno; Te sātasitā sukhesino, Te ve jātijarūpagā narā.)
+   VA-PLI1707 sitta~N "bailed out; sprinkled" (1x; 25:369:4 sittā | Siñca bhikkhu imaṁ nāvaṁ, sittā te lahumessati; Chetvā rāgañca dosañca, tato nibbānamehisi.)
+
+A87
+   VA-PLI1706 nāvā~N "boat, ship" (1x; 25:369:3 nāvaṁ | Siñca bhikkhu imaṁ nāvaṁ, sittā te lahumessati; Chetvā rāgañca dosañca, tato nibbānamehisi.)
+   VA-PLI1846 nava~N "nine" (7x; 26:423:23 nava | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā. || 26:423:25 nava | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.)
+
+A88
+   VA-PLI1759 jaṭila~N "matted-hair ascetic" (1x; 26:393:0 Jaṭilabrāhmaṇavatthu | Jaṭilabrāhmaṇavatthu Na jaṭāhi na gottena, na jaccā hoti brāhmaṇo; Yamhi saccañca dhammo ca, so sucī so ca brāhmaṇo.)
+   VA-PLI1824 Jaṭila~NAME "Jaṭila (a monk)" (1x; 26:416:0 Jaṭilattheravatthu | Jaṭilattheravatthu Yodha taṇhaṁ pahantvāna, anāgāro paribbaje; Taṇhābhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ. anāgāro paribbaje; Taṇhābhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B1
+   VA-PLI0001 mano~N "mind" (29x; 1:1:0 Manopubbaṅgamā | Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce paduṭṭhena, bhāsati vā karoti vā; Tato naṁ dukkhamanveti, cakkaṁva vahato padaṁ. || 1:1:2 manoseṭṭhā | Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce paduṭṭhena, bhāsati vā karoti vā; Tato naṁ dukkhamanveti, cakkaṁva vahato padaṁ.)
+   VA-PLI1653 mānasa~N "mind" (1x; 24:348:10 vimuttamānaso | Uggasenavatthu Muñca pure muñca pacchato, Majjhe muñca bhavassa pāragū; Sabbattha vimuttamānaso, Na punaṁ jātijaraṁ upehisi.)
+
+B2
+   VA-PLI0006 ce~P "if" (23x; 1:1:5 ce | Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce paduṭṭhena, bhāsati vā karoti vā; Tato naṁ dukkhamanveti, cakkaṁva vahato padaṁ. || 1:2:6 ce | Maṭṭhakuṇḍalīvatthu Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce pasannena, bhāsati vā karoti vā; Tato naṁ sukhamanveti, chāyāva anapāyinī.)
+   VA-PLI0832 sace~P "if" (3x; 10:134:0 Sace | Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati. || 23:328:1 Sace | Sambahulabhikkhuvatthu Sace labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Abhibhuyya sabbāni parissayāni, Careyya tenattamano satīmā.)
+
+B3
+   VA-PLI0008 bhāsati~V "to speak, to say" (8x; 1:1:7 bhāsati | Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce paduṭṭhena, bhāsati vā karoti vā; Tato naṁ dukkhamanveti, cakkaṁva vahato padaṁ. || 1:2:8 bhāsati | Maṭṭhakuṇḍalīvatthu Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce pasannena, bhāsati vā karoti vā; Tato naṁ sukhamanveti, chāyāva anapāyinī.)
+   VA-PLI1218 bhaṇati~V "to speak, to say" (2x; 17:224:2 bhaṇe | Mahāmoggallānapañhavatthu Saccaṁ bhaṇe na kujjheyya, dajjā appampi yācito; Etehi tīhi ṭhānehi, gacche devāna santike. || 19:264:6 bhaṇaṁ | Hatthakavatthu Na muṇḍakena samaṇo, abbato alikaṁ bhaṇaṁ; Icchālobhasamāpanno, samaṇo kiṁ bhavissati.)
+
+B4
+   VA-PLI0016 iva~P "like, as" (80x; 1:1:14 cakkaṁva | Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce paduṭṭhena, bhāsati vā karoti vā; Tato naṁ dukkhamanveti, cakkaṁva vahato padaṁ. || 1:2:15 chāyāva | Maṭṭhakuṇḍalīvatthu Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce pasannena, bhāsati vā karoti vā; Tato naṁ sukhamanveti, chāyāva anapāyinī.)
+   VA-PLI1589 viya~P "like, as" (2x; 24:334:5 viya | Manujassa pamattacārino, Taṇhā vaḍḍhati māluvā viya; So plavatī hurā huraṁ, Phalamicchaṁva vanasmi vānaro. || 25:377:2 viya | Pañcasatabhikkhuvatthu Vassikā viya pupphāni, maddavāni pamuñcati; Evaṁ rāgañca dosañca, vippamuñcetha bhikkhavo.)
+
+B5
+   VA-PLI0037 na~P "not" (219x; 1:3:15 na | Tissattheravatthu Akkocchi maṁ avadhi maṁ, ajini maṁ ahāsi me; Ye ca taṁ upanayhanti, veraṁ tesaṁ na sammati. || 1:4:11 nupanayhanti | Akkocchi maṁ avadhi maṁ, ajini maṁ ahāsi me; Ye ca taṁ nupanayhanti, veraṁ tesūpasammati.)
+   VA-PLI1076 no~P "not" (3x; 14:179:5 noyāti | Yassa jitaṁ nāvajīyati, Jitaṁ yassa noyāti koci loke; Taṁ buddhamanantagocaraṁ, Apadaṁ kena padena nessatha. || 23:329:0 No | No ce labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Rājāva raṭṭhaṁ vijitaṁ pahāya, Eko care mātaṅgaraññeva nāgo.)
+
+B6
+   VA-PLI0060 bhojana~N "food, meal" (5x; 1:7:5 Bhojanamhi | Mahākāḷattheravatthu Subhānupassiṁ viharantaṁ, indriyesu asaṁvutaṁ; Bhojanamhi cāmattaññuṁ, kusītaṁ hīnavīriyaṁ; Taṁ ve pasahati māro, vāto rukkhaṁva dubbalaṁ. || 1:8:4 Bhojanamhi | Asubhānupassiṁ viharantaṁ, Indriyesu susaṁvutaṁ; Bhojanamhi ca mattaññuṁ, Saddhaṁ āraddhavīriyaṁ; Taṁ ve nappasahati māro, Vāto selaṁva pabbataṁ.)
+   VA-PLI1104 bhatta~N "food, meal" (1x; 14:185:7 bhattasmiṁ | Anūpavādo anūpaghāto, Pātimokkhe ca saṁvaro; Mattaññutā ca bhattasmiṁ, Pantañca sayanāsanaṁ; Adhicitte ca āyogo, Etaṁ buddhāna sāsanaṁ.)
+
+B7
+   VA-PLI0062 kusīta~N "lazy, idle" (3x; 1:7:7 kusītaṁ | Mahākāḷattheravatthu Subhānupassiṁ viharantaṁ, indriyesu asaṁvutaṁ; Bhojanamhi cāmattaññuṁ, kusītaṁ hīnavīriyaṁ; Taṁ ve pasahati māro, vāto rukkhaṁva dubbalaṁ. || 8:112:5 kusīto | Sabbadāsattheravatthu Yo ca vassasataṁ jīve, kusīto hīnavīriyo; Ekāhaṁ jīvitaṁ seyyo, vīriyamārabhato daḷhaṁ.)
+   VA-PLI1399 alasa~N "lazy, idle" (1x; 20:280:11 alaso | Padhānakammikatissattheravatthu Uṭṭhānakālamhi anuṭṭhahāno, Yuvā balī ālasiyaṁ upeto; Saṁsannasaṅkappamano kusīto, Paññāya maggaṁ alaso na vindati.)
+
+B8
+   VA-PLI0079 vattha~N "cloth, garment" (1x; 1:9:4 vatthaṁ | Devadattavatthu Anikkasāvo kāsāvaṁ, yo vatthaṁ paridahissati; Apeto damasaccena, na so kāsāvamarahati.)
+   VA-PLI1763 sāṭī~N "cloth, garment" (1x; 26:394:7 ajinasāṭiyā | Kuhakabrāhmaṇavatthu Kiṁ te jaṭāhi dummedha, kiṁ te ajinasāṭiyā; Abbhantaraṁ te gahanaṁ, bāhiraṁ parimajjasi.)
+
+B9
+   VA-PLI0089 upeta~N "endowed with, possessed of" (2x; 1:10:5 Upeto | Yo ca vantakasāvassa, sīlesu susamāhito; Upeto damasaccena, sa ve kāsāvamarahati. || 20:280:6 upeto | Padhānakammikatissattheravatthu Uṭṭhānakālamhi anuṭṭhahāno, Yuvā balī ālasiyaṁ upeto; Saṁsannasaṅkappamano kusīto, Paññāya maggaṁ alaso na vindati.)
+   VA-PLI1473 samappita~N "endowed with, possessed of" (2x; 21:303:4 yasobhogasamappito | Cittagahapativatthu Saddho sīlena sampanno, yasobhogasamappito; Yaṁ yaṁ padesaṁ bhajati, tattha tattheva pūjito. || 22:315:17 samappitā | Sambahulabhikkhuvatthu Nagaraṁ yathā paccantaṁ, guttaṁ santarabāhiraṁ; Evaṁ gopetha attānaṁ, khaṇo vo mā upaccagā; Khaṇātītā hi socanti, nirayamhi samappitā.)
+
+B10
+   VA-PLI0094 adhigacchati~V "to reach, to attain" (10x; 1:11:7 nādhigacchanti | Sāriputtattheravatthu Asāre sāramatino, sāre cāsāradassino; Te sāraṁ nādhigacchanti, micchāsaṅkappagocarā. || 1:12:7 adhigacchanti | Sārañca sārato ñatvā, asārañca asārato; Te sāraṁ adhigacchanti, sammāsaṅkappagocarā.)
+   VA-PLI0216 pappoti~V "to reach, to attain" (1x; 2:27:7 pappoti | Mā pamādamanuyuñjetha, mā kāmaratisanthavaṁ; Appamatto hi jhāyanto, pappoti vipulaṁ sukhaṁ.)
+
+B11
+   VA-PLI0102 agāra~N "house, home" (9x; 1:13:2 agāraṁ | Nandattheravatthu Yathā agāraṁ ducchannaṁ, vuṭṭhī samativijjhati; Evaṁ abhāvitaṁ cittaṁ, rāgo samativijjhati. || 1:14:1 agāraṁ | Yathā agāraṁ suchannaṁ, vuṭṭhī na samativijjhati; Evaṁ subhāvitaṁ cittaṁ, rāgo na samativijjhati.)
+   VA-PLI0958 geha~N "house, home" (1x; 11:154:3 gehaṁ | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.)
+   VA-PLI1279 ghara~N "house, home" (2x; 18:241:4 gharā | Lāḷudāyīvatthu Asajjhāyamalā mantā, anuṭṭhānamalā gharā; Malaṁ vaṇṇassa kosajjaṁ, pamādo rakkhato malaṁ. || 21:302:4 gharā | Vajjiputtakabhikkhuvatthu Duppabbajjaṁ durabhiramaṁ, Durāvāsā gharā dukhā; Dukkhosamānasaṁvāso, Dukkhānupatitaddhagū; Tasmā na caddhagū siyā, Na ca dukkhānupatito siyā.)
+
+B12
+   VA-PLI0108 citta~N "mind, heart" (32x; 1:13:8 cittaṁ | Nandattheravatthu Yathā agāraṁ ducchannaṁ, vuṭṭhī samativijjhati; Evaṁ abhāvitaṁ cittaṁ, rāgo samativijjhati. || 1:14:8 cittaṁ | Yathā agāraṁ suchannaṁ, vuṭṭhī na samativijjhati; Evaṁ subhāvitaṁ cittaṁ, rāgo na samativijjhati.)
+   VA-PLI0307 ceto~N "mind, heart" (2x; 3:39:1 ananvāhatacetaso | Anavassutacittassa, ananvāhatacetaso; Puññapāpapahīnassa, natthi jāgarato bhayaṁ. || 6:79:5 cetasā | Mahākappinattheravatthu Dhammapīti sukhaṁ seti, vippasannena cetasā; Ariyappavedite dhamme, sadā ramati paṇḍito.)
+
+B13
+   VA-PLI0117 kārin~N "doer, doing" (4x; 1:15:5 Pāpakārī | Cundasūkarikavatthu Idha socati pecca socati, Pāpakārī ubhayattha socati; So socati so vihaññati, Disvā kammakiliṭṭhamattano. || 1:17:5 Pāpakārī | Devadattavatthu Idha tappati pecca tappati, Pāpakārī ubhayattha tappati; “Pāpaṁ me katan”ti tappati, Bhiyyo tappati duggatiṁ gato.)
+   VA-PLI0146 kara~N "doer, doing" (1x; 1:19:6 takkaro | Dvesahāyakabhikkhuvatthu Bahumpi ce saṁhita bhāsamāno, Na takkaro hoti naro pamatto; Gopova gāvo gaṇayaṁ paresaṁ, Na bhāgavā sāmaññassa hoti.)
+
+B14
+   VA-PLI0122 kiliṭṭha~N "defiled, impure" (1x; 1:15:13 kammakiliṭṭhamattano | Cundasūkarikavatthu Idha socati pecca socati, Pāpakārī ubhayattha socati; So socati so vihaññati, Disvā kammakiliṭṭhamattano.)
+   VA-PLI1292 saṅkiliṭṭha~N "defiled, impure" (2x; 18:244:7 saṅkiliṭṭhena | Cūḷasāribhikkhuvatthu Sujīvaṁ ahirikena, kākasūrena dhaṁsinā; Pakkhandinā pagabbhena, saṅkiliṭṭhena jīvitaṁ. || 22:312:4 saṅkiliṭṭhañca | Yaṁ kiñci sithilaṁ kammaṁ, saṅkiliṭṭhañca yaṁ vataṁ; Saṅkassaraṁ brahmacariyaṁ, na taṁ hoti mahapphalaṁ.)
+
+B15
+   VA-PLI0148 nara~N "man, person" (12x; 1:19:8 naro | Dvesahāyakabhikkhuvatthu Bahumpi ce saṁhita bhāsamāno, Na takkaro hoti naro pamatto; Gopova gāvo gaṇayaṁ paresaṁ, Na bhāgavā sāmaññassa hoti. || 4:47:5 naraṁ | Viṭaṭūbhavatthu Pupphāni heva pacinantaṁ, byāsattamanasaṁ naraṁ; Suttaṁ gāmaṁ mahoghova, maccu ādāya gacchati.)
+   VA-PLI0569 purisa~N "man, person" (11x; 6:78:7 purisādhame | Channattheravatthu Na bhaje pāpake mitte, na bhaje purisādhame; Bhajetha mitte kalyāṇe, bhajetha purisuttame. || 6:78:12 purisuttame | Channattheravatthu Na bhaje pāpake mitte, na bhaje purisādhame; Bhajetha mitte kalyāṇe, bhajetha purisuttame.)
+   VA-PLI0710 posa~N "man, person" (3x; 8:104:10 posassa | Anatthapucchakabrāhmaṇavatthu Attā have jitaṁ seyyo, yā cāyaṁ itarā pajā; Attadantassa posassa, niccaṁ saññatacārino. || 9:125:6 posassa | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.)
+
+B16
+   VA-PLI0150 gopa~N "cowherd" (1x; 1:19:10 Gopova | Dvesahāyakabhikkhuvatthu Bahumpi ce saṁhita bhāsamāno, Na takkaro hoti naro pamatto; Gopova gāvo gaṇayaṁ paresaṁ, Na bhāgavā sāmaññassa hoti.)
+   VA-PLI0333 gopālaka~N "cowherd" (1x; 3:42:0 Nandagopālakavatthu | Nandagopālakavatthu Diso disaṁ yaṁ taṁ kayirā, verī vā pana verinaṁ; Micchāpaṇihitaṁ cittaṁ, pāpiyo naṁ tato kare.)
+   VA-PLI0838 gopāla~N "cowherd" (1x; 10:135:3 gopālo | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.)
+
+B17
+   VA-PLI0159 pajahati~V "to give up, to abandon" (8x; 1:20:9 pahāya | Appampi ce saṁhita bhāsamāno, Dhammassa hoti anudhammacārī; Rāgañca dosañca pahāya mohaṁ, Sammappajāno suvimuttacitto; Anupādiyāno idha vā huraṁ vā, Sa bhāgavā sāmaññassa hoti. Yamakavaggo paṭhamo. || 3:34:7 pahātave | Vārijova thale khitto, okamokataubbhato; Pariphandatidaṁ cittaṁ, māradheyyaṁ pahātave.)
+   VA-PLI0623 vippajahati~V "to give up, to abandon" (2x; 6:87:3 vippahāya | Pañcasataāgantukabhikkhuvatthu Kaṇhaṁ dhammaṁ vippahāya, Sukkaṁ bhāvetha paṇḍito; Okā anokamāgamma, Viveke yattha dūramaṁ. || 17:221:2 vippajaheyya | Kodhaṁ jahe vippajaheyya mānaṁ, Saṁyojanaṁ sabbamatikkameyya; Taṁ nāmarūpasmimasajjamānaṁ, Akiñcanaṁ nānupatanti dukkhā.)
+
+B18
+   VA-PLI0170 maccu~N "death" (10x; 2:21:3 maccuno | Appamādo amatapadaṁ, pamādo maccuno padaṁ; Appamattā na mīyanti, ye pamattā yathā matā. || 4:46:10 maccurājassa | Marīcikammaṭṭhānikabhikkhuvatthu Pheṇūpamaṁ kāyamimaṁ viditvā, Marīcidhammaṁ abhisambudhāno; Chetvāna mārassa papupphakāni, Adassanaṁ maccurājassa gacche.)
+   VA-PLI0925 maraṇa~N "death" (1x; 11:148:7 maraṇantañhi | Uttarātherīvatthu Parijiṇṇamidaṁ rūpaṁ, roganīḷaṁ pabhaṅguraṁ; Bhijjati pūtisandeho, maraṇantañhi jīvitaṁ.)
+
+B19
+   VA-PLI0175 rata~N "delighting in, devoted to" (12x; 2:22:9 ratā | Evaṁ visesato ñatvā, appamādamhi paṇḍitā; Appamāde pamodanti, ariyānaṁ gocare ratā. || 2:31:1 Appamādarato | Aññatarabhikkhuvatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Saṁyojanaṁ aṇuṁ thūlaṁ, ḍahaṁ aggīva gacchati.)
+   VA-PLI1110 abhirata~N "delighting in, devoted to" (2x; 14:186:0 Anabhiratabhikkhuvatthu | Anabhiratabhikkhuvatthu Na kahāpaṇavassena, titti kāmesu vijjati; Appassādā dukhā kāmā, iti viññāya paṇḍito. || 18:254:7 Papañcābhiratā | Subhaddaparibbājakavatthu Ākāseva padaṁ natthi, samaṇo natthi bāhire; Papañcābhiratā pajā, nippapañcā tathāgatā.)
+
+B20
+   VA-PLI0189 satimant~N "mindful" (5x; 2:24:2 satīmato | Kumbaghosakaseṭṭhivatthu Uṭṭhānavato satīmato, Sucikammassa nisammakārino; Saññatassa dhammajīvino, Appamattassa yasobhivaḍḍhati. || 7:91:2 satīmanto | Mahākassapattheravatthu Uyyuñjanti satīmanto, na nikete ramanti te; Haṁsāva pallalaṁ hitvā, okamokaṁ jahanti te.)
+   VA-PLI0899 patissata~N "mindful" (1x; 10:144:16 patissatā | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.)
+
+B21
+   VA-PLI0190 suci~N "pure, clean" (4x; 2:24:3 Sucikammassa | Kumbaghosakaseṭṭhivatthu Uṭṭhānavato satīmato, Sucikammassa nisammakārino; Saññatassa dhammajīvino, Appamattassa yasobhivaḍḍhati. || 4:58:8 sucigandhaṁ | Garahadinnavatthu Yathā saṅkāradhānasmiṁ, ujjhitasmiṁ mahāpathe; Padumaṁ tattha jāyetha, sucigandhaṁ manoramaṁ.)
+   VA-PLI0785 suddha~N "pure, clean" (6x; 9:125:5 Suddhassa | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto. || 18:245:6 suddhājīvena | Hirīmatā ca dujjīvaṁ, niccaṁ sucigavesinā; Alīnenāppagabbhena, suddhājīvena passatā.)
+
+B22
+   VA-PLI0200 medhāvin~N "wise, intelligent" (10x; 2:25:7 medhāvī | Cūḷapanthakavatthu Uṭṭhānenappamādena, saṁyamena damena ca; Dīpaṁ kayirātha medhāvī, yaṁ ogho nābhikīrati. || 2:26:6 medhāvī | Bālanakkhattasaṅghuṭṭhavatthu Pamādamanuyuñjanti, bālā dummedhino janā; Appamādañca medhāvī, dhanaṁ seṭṭhaṁva rakkhati.)
+   VA-PLI0473 viññu~N "wise, intelligent" (2x; 5:65:3 viññū | Tiṁsapāveyyakabhikkhuvatthu Muhuttamapi ce viññū, paṇḍitaṁ payirupāsati; Khippaṁ dhammaṁ vijānāti, jivhā sūparasaṁ yathā. || 17:229:1 viññū | Yañce viññū pasaṁsanti, anuvicca suve suve; Acchiddavuttiṁ medhāviṁ, paññāsīlasamāhitaṁ.)
+   VA-PLI1177 sumedha~N "wise, intelligent" (1x; 15:208:10 sumedhaṁ | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo.)
+
+B23
+   VA-PLI0236 yāti~V "to go" (9x; 2:29:8 yāti | Pamattāpamattadvesahāyakabhikkhuvatthu Appamatto pamattesu, suttesu bahujāgaro; Abalassaṁva sīghasso, hitvā yāti sumedhaso. || 9:126:7 yanti | Maṇikārakulūpakatissattheravatthu Gabbhameke uppajjanti, nirayaṁ pāpakammino; Saggaṁ sugatino yanti, parinibbanti anāsavā.)
+   VA-PLI0252 gacchati~V "to go" (17x; 2:31:11 gacchati | Aññatarabhikkhuvatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Saṁyojanaṁ aṇuṁ thūlaṁ, ḍahaṁ aggīva gacchati. || 4:46:11 gacche | Marīcikammaṭṭhānikabhikkhuvatthu Pheṇūpamaṁ kāyamimaṁ viditvā, Marīcidhammaṁ abhisambudhāno; Chetvāna mārassa papupphakāni, Adassanaṁ maccurājassa gacche.)
+   VA-PLI1065 vajati~V "to go" (2x; 13:177:5 vajanti | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha. || 24:347:9 vajanti | Khemātherīvatthu Ye rāgarattānupatanti sotaṁ, Sayaṅkataṁ makkaṭakova jālaṁ; Etampi chetvāna vajanti dhīrā, Anapekkhino sabbadukkhaṁ pahāya.)
+
+B24
+   VA-PLI0244 sadā~P "always" (11x; 2:30:10 sadā | Maghavatthu Appamādena maghavā, devānaṁ seṭṭhataṁ gato; Appamādaṁ pasaṁsanti, pamādo garahito sadā. || 6:79:8 sadā | Mahākappinattheravatthu Dhammapīti sukhaṁ seti, vippasannena cetasā; Ariyappavedite dhamme, sadā ramati paṇḍito.)
+   VA-PLI1171 sabbadā~P "always" (1x; 15:207:8 sabbadā | Bālasaṅgatacārī hi, dīghamaddhāna socati; Dukkho bālehi saṁvāso, amitteneva sabbadā; Dhīro ca sukhasaṁvāso, ñātīnaṁva samāgamo.)
+
+B25
+   VA-PLI0251 aggi~N "fire" (8x; 2:31:10 aggīva | Aññatarabhikkhuvatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Saṁyojanaṁ aṇuṁ thūlaṁ, ḍahaṁ aggīva gacchati. || 8:107:6 aggiṁ | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.)
+   VA-PLI0514 pāvaka~N "fire" (2x; 5:71:11 pāvako | Ahipetavatthu Na hi pāpaṁ kataṁ kammaṁ, Sajjukhīraṁva muccati; Ḍahantaṁ bālamanveti, Bhasmacchannova pāvako. || 10:140:5 pāvako | Atha vāssa agārāni, aggi ḍahati pāvako; Kāyassa bhedā duppañño, nirayaṁ sopapajjati.)
+
+B26
+   VA-PLI0254 vāsin~N "dwelling, living (in)" (4x; 2:32:0 Nigamavāsitissattheravatthu | Nigamavāsitissattheravatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Abhabbo parihānāya, nibbānasseva santike. Appamādavaggo dutiyo. || 5:75:0 Vanavāsitissasāmaṇeravatthu | Vanavāsitissasāmaṇeravatthu Aññā hi lābhūpanisā, aññā nibbānagāminī; Evametaṁ abhiññāya, bhikkhu buddhassa sāvako; Sakkāraṁ nābhinandeyya, vivekamanubrūhaye. Bālavaggo pañcamo.)
+   VA-PLI0428 vihārin~N "dwelling, living (in)" (4x; 4:57:3 appamādavihārinaṁ | Godhikattheraparinibbānavatthu Tesaṁ sampannasīlānaṁ, appamādavihārinaṁ; Sammadaññāvimuttānaṁ, māro maggaṁ na vindati. || 23:328:7 sādhuvihāridhīraṁ | Sambahulabhikkhuvatthu Sace labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Abhibhuyya sabbāni parissayāni, Careyya tenattamano satīmā.)
+
+B27
+   VA-PLI0266 kāra~N "maker, doer" (3x; 3:33:8 usukārova | Phandanaṁ capalaṁ cittaṁ, dūrakkhaṁ dunnivārayaṁ; Ujuṁ karoti medhāvī, usukārova tejanaṁ. || 6:80:4 Usukārā | Paṇḍitasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti paṇḍitā.)
+   VA-PLI0955 kāraka~N "maker, doer" (1x; 11:154:0 Gahakāraka | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.)
+
+B28
+   VA-PLI0293 sarīra~N "body" (3x; 3:37:3 asarīraṁ | Saṅgharakkhitabhāgineyyattheravatthu Dūraṅgamaṁ ekacaraṁ, asarīraṁ guhāsayaṁ; Ye cittaṁ saṁyamissanti, mokkhanti mārabandhanā. || 10:138:3 sarīrassa | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.)
+   VA-PLI0315 kāya~N "body" (18x; 3:40:2 kāyamimaṁ | Pañcasatabhikkhuvatthu Kumbhūpamaṁ kāyamimaṁ viditvā, Nagarūpamaṁ cittamidaṁ ṭhapetvā; Yodhetha māraṁ paññāvudhena, Jitañca rakkhe anivesano siyā. || 3:41:3 kāyo | Pūtigattatissattheravatthu Aciraṁ vatayaṁ kāyo, pathaviṁ adhisessati; Chuddho apetaviññāṇo, niratthaṁva kaliṅgaraṁ.)
+
+B29
+   VA-PLI0298 bandhana~N "bond, fetter" (8x; 3:37:9 mārabandhanā | Saṅgharakkhitabhāgineyyattheravatthu Dūraṅgamaṁ ekacaraṁ, asarīraṁ guhāsayaṁ; Ye cittaṁ saṁyamissanti, mokkhanti mārabandhanā. || 20:276:7 mārabandhanā | Tumhehi kiccamātappaṁ, akkhātāro tathāgatā; Paṭipannā pamokkhanti, jhāyino mārabandhanā.)
+   VA-PLI1739 saṁyoga~N "bond, fetter" (1x; 26:384:9 saṁyogā | Sambahulabhikkhuvatthu Yadā dvayesu dhammesu, pāragū hoti brāhmaṇo; Athassa sabbe saṁyogā, atthaṁ gacchanti jānato.)
+
+B30
+   VA-PLI0343 ñātaka~N "relative, kinsman" (1x; 3:43:9 ñātakā | Soreyyavatthu Na taṁ mātā pitā kayirā, aññe vāpi ca ñātakā; Sammāpaṇihitaṁ cittaṁ, seyyaso naṁ tato kare. Cittavaggo tatiyo.)
+   VA-PLI1435 bandhava~N "relative, kinsman" (1x; 20:288:8 bandhavā | Paṭācārāvatthu Na santi puttā tāṇāya, na pitā nāpi bandhavā; Antakenādhipannassa, natthi ñātīsu tāṇatā.)
+
+B31
+   VA-PLI0357 marīci~N "mirage" (2x; 4:46:0 Marīcikammaṭṭhānikabhikkhuvatthu | Marīcikammaṭṭhānikabhikkhuvatthu Pheṇūpamaṁ kāyamimaṁ viditvā, Marīcidhammaṁ abhisambudhāno; Chetvāna mārassa papupphakāni, Adassanaṁ maccurājassa gacche. || 4:46:4 Marīcidhammaṁ | Marīcikammaṭṭhānikabhikkhuvatthu Pheṇūpamaṁ kāyamimaṁ viditvā, Marīcidhammaṁ abhisambudhāno; Chetvāna mārassa papupphakāni, Adassanaṁ maccurājassa gacche.)
+   VA-PLI1035 marīcikā~N "mirage" (1x; 13:170:6 marīcikaṁ | Pañcasatavipassakabhikkhuvatthu Yathā pubbuḷakaṁ passe, yathā passe marīcikaṁ; Evaṁ lokaṁ avekkhantaṁ, maccurājā na passati.)
+
+B32
+   VA-PLI0361 chindati~V "to cut" (13x; 4:46:6 Chetvāna | Marīcikammaṭṭhānikabhikkhuvatthu Pheṇūpamaṁ kāyamimaṁ viditvā, Marīcidhammaṁ abhisambudhāno; Chetvāna mārassa papupphakāni, Adassanaṁ maccurājassa gacche. || 20:283:2 chindatha | Pañcamahallakabhikkhuvatthu Vanaṁ chindatha mā rukkhaṁ, vanato jāyate bhayaṁ; Chetvā vanañca vanathañca, nibbanā hotha bhikkhavo.)
+   VA-PLI1507 anukantati~V "to cut" (1x; 22:311:4 hatthamevānukantati | Dubbacabhikkhuvatthu Kuso yathā duggahito, hatthamevānukantati; Sāmaññaṁ dupparāmaṭṭhaṁ, nirayāyupakaḍḍhati.)
+
+B33
+   VA-PLI0375 macchariya~N "stinginess, avarice" (1x; 4:49:0 Macchariyakosiyaseṭṭhivatthu | Macchariyakosiyaseṭṭhivatthu Yathāpi bhamaro pupphaṁ, vaṇṇagandhamaheṭhayaṁ; Paleti rasamādāya, evaṁ gāme munī care.)
+   VA-PLI1282 macchera~N "stinginess, avarice" (1x; 18:242:3 maccheraṁ | Aññatarakulaputtavatthu Malitthiyā duccaritaṁ, maccheraṁ dadato malaṁ; Malā ve pāpakā dhammā, asmiṁ loke paramhi ca.)
+
+B34
+   VA-PLI0393 vācā~N "speech, word" (12x; 4:51:8 vācā | Chattapāṇiupāsakavatthu Yathāpi ruciraṁ pupphaṁ, vaṇṇavantaṁ agandhakaṁ; Evaṁ subhāsitā vācā, aphalā hoti akubbato. || 4:52:7 vācā | Yathāpi ruciraṁ pupphaṁ, Vaṇṇavantaṁ sagandhakaṁ; Evaṁ subhāsitā vācā, Saphalā hoti kubbato.)
+   VA-PLI1249 vacī~N "speech, word" (2x; 17:232:0 Vacīpakopaṁ | Vacīpakopaṁ rakkheyya, vācāya saṁvuto siyā; Vacīduccaritaṁ hitvā, vācāya sucaritaṁ care. || 17:232:5 Vacīduccaritaṁ | Vacīpakopaṁ rakkheyya, vācāya saṁvuto siyā; Vacīduccaritaṁ hitvā, vācāya sucaritaṁ care.)
+   VA-PLI1807 girā~N "speech, word" (1x; 26:408:3 giraṁ | Pilindavacchattheravatthu Akakkasaṁ viññāpaniṁ, giraṁ saccamudīraye; Yāya nābhisaje kañci, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B35
+   VA-PLI0403 kattabba~N "to be done" (1x; 4:53:9 kattabbaṁ | Visākhāvatthu Yathāpi puppharāsimhā, kayirā mālāguṇe bahū; Evaṁ jātena maccena, kattabbaṁ kusalaṁ bahuṁ.)
+   VA-PLI1062 kāriya~N "to be done" (1x; 13:176:9 akāriyaṁ | Ciñcamāṇavikāvatthu Ekaṁ dhammaṁ atītassa, musāvādissa jantuno; Vitiṇṇaparalokassa, natthi pāpaṁ akāriyaṁ.)
+   VA-PLI1451 karīyati~V "to be done" (1x; 21:292:6 karīyati | Bhaddiyānaṁbhikkhūnaṁvatthu Yañhi kiccaṁ apaviddhaṁ, akiccaṁ pana karīyati; Unnaḷānaṁ pamattānaṁ, tesaṁ vaḍḍhanti āsavā.)
+
+B36
+   VA-PLI0410 mallikā~N "jasmine" (1x; 4:54:6 tagaramallikā | Ānandattherapañhavatthu Na pupphagandho paṭivātameti, Na candanaṁ tagaramallikā vā; Satañca gandho paṭivātameti, Sabbā disā sappuriso pavāyati.)
+   VA-PLI0418 vassikī~N "jasmine" (1x; 4:55:5 vassikī | Candanaṁ tagaraṁ vāpi, uppalaṁ atha vassikī; Etesaṁ gandhajātānaṁ, sīlagandho anuttaro.)
+   VA-PLI1724 vassikā~N "jasmine" (1x; 25:377:1 Vassikā | Pañcasatabhikkhuvatthu Vassikā viya pupphāni, maddavāni pamuñcati; Evaṁ rāgañca dosañca, vippamuñcetha bhikkhavo.)
+
+B37
+   VA-PLI0430 vimutta~N "freed, released" (4x; 4:57:4 Sammadaññāvimuttānaṁ | Godhikattheraparinibbānavatthu Tesaṁ sampannasīlānaṁ, appamādavihārinaṁ; Sammadaññāvimuttānaṁ, māro maggaṁ na vindati. || 7:96:10 Sammadaññāvimuttassa | Kosambivāsitissattherasāmaṇeravatthu Santaṁ tassa manaṁ hoti, santā vācā ca kamma ca; Sammadaññāvimuttassa, upasantassa tādino.)
+   VA-PLI1044 mutta~N "freed, released" (6x; 13:172:12 muttova | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā. || 13:173:11 muttova | Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.)
+
+B38
+   VA-PLI0435 ujjhita~N "thrown away, discarded" (1x; 4:58:3 ujjhitasmiṁ | Garahadinnavatthu Yathā saṅkāradhānasmiṁ, ujjhitasmiṁ mahāpathe; Padumaṁ tattha jāyetha, sucigandhaṁ manoramaṁ.)
+   VA-PLI0928 apattha~N "thrown away, discarded" (1x; 11:149:2 apatthāni | Sambahulaadhimānikabhikkhuvatthu Yānimāni apatthāni, alābūneva sārade; Kāpotakāni aṭṭhīni, tāni disvāna kā rati.)
+
+B39
+   VA-PLI0479 mitta~N "friend" (6x; 5:66:4 amitteneva | Suppabuddhakuṭṭhivatthu Caranti bālā dummedhā, amitteneva attanā; Karontā pāpakaṁ kammaṁ, yaṁ hoti kaṭukapphalaṁ. || 6:78:4 mitte | Channattheravatthu Na bhaje pāpake mitte, na bhaje purisādhame; Bhajetha mitte kalyāṇe, bhajetha purisuttame.)
+   VA-PLI1202 suhajja~N "friend" (1x; 16:219:6 suhajjā | Nandiyavatthu Cirappavāsiṁ purisaṁ, dūrato sotthimāgataṁ; Ñātimittā suhajjā ca, abhinandanti āgataṁ.)
+
+B40
+   VA-PLI0522 muddhan~N "head" (1x; 5:72:9 muddhamassa | Saṭṭhikūṭapetavatthu Yāvadeva anatthāya, ñattaṁ bālassa jāyati; Hanti bālassa sukkaṁsaṁ, muddhamassa vipātayaṁ.)
+   VA-PLI1347 siro~N "head" (1x; 19:260:8 siro | Lakuṇḍakabhaddiyattheravatthu Na tena thero so hoti, yenassa palitaṁ siro; Paripakko vayo tassa, “moghajiṇṇo”ti vuccati.)
+
+B41
+   VA-PLI0525 gahapati~N "householder" (2x; 5:73:0 Cittagahapativatthu | Cittagahapativatthu Asantaṁ bhāvanamiccheyya, Purekkhārañca bhikkhusu; Āvāsesu ca issariyaṁ, Pūjaṁ parakulesu ca. || 21:303:0 Cittagahapativatthu | Cittagahapativatthu Saddho sīlena sampanno, yasobhogasamappito; Yaṁ yaṁ padesaṁ bhajati, tattha tattheva pūjito.)
+   VA-PLI1796 gahaṭṭha~N "householder" (1x; 26:404:2 gahaṭṭhehi | Pabbhāravāsitissattheravatthu Asaṁsaṭṭhaṁ gahaṭṭhehi, anāgārehi cūbhayaṁ; Anokasārimappicchaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B42
+   VA-PLI0535 ubha~N "both" (5x; 5:74:5 ubho | Mameva kata maññantu, gihī pabbajitā ubho; Mamevātivasā assu, kiccākiccesu kismici; Iti bālassa saṅkappo, icchā māno ca vaḍḍhati. || 19:256:11 ubho | Na tena hoti dhammaṭṭho, yenatthaṁ sāhasā naye; Yo ca atthaṁ anatthañca, ubho niccheyya paṇḍito.)
+   VA-PLI1797 ubhaya~N "both" (1x; 26:404:4 cūbhayaṁ | Pabbhāravāsitissattheravatthu Asaṁsaṭṭhaṁ gahaṭṭhehi, anāgārehi cūbhayaṁ; Anokasārimappicchaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B43
+   VA-PLI0579 udaka~N "water" (2x; 6:80:1 Udakañhi | Paṇḍitasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti paṇḍitā. || 10:145:1 Udakañhi | Sukhasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti subbatā. Daṇḍavaggo dasamo.)
+   VA-PLI0765 uda~N "water" (5x; 9:121:6 Udabindunipātena | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ. || 9:121:7 udakumbhopi | Asaññataparikkhāravatthu Māvamaññetha pāpassa, na mantaṁ āgamissati; Udabindunipātena, udakumbhopi pūrati; Bālo pūrati pāpassa, thokaṁ thokampi ācinaṁ.)
+   VA-PLI1788 vāri~N "water" (1x; 26:401:1 Vāri | Uppalavaṇṇāttherīvatthu Vāri pokkharapatteva, āraggeriva sāsapo; Yo na limpati kāmesu, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B44
+   VA-PLI0608 paññavant~N "wise" (2x; 6:84:18 paññavā | Dhammikattheravatthu Na attahetu na parassa hetu, Na puttamicche na dhanaṁ na raṭṭhaṁ; Na iccheyya adhammena samiddhimattano, Sa sīlavā paññavā dhammiko siyā. || 8:111:10 paññavantassa | Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.)
+   VA-PLI1174 pañña~N "wise" (2x; 15:208:3 paññañca | Tasmā hi— Dhīrañca paññañca bahussutañca, Dhorayhasīlaṁ vatavantamariyaṁ; Taṁ tādisaṁ sappurisaṁ sumedhaṁ, Bhajetha nakkhattapathaṁva candimā. Sukhavaggo pannarasamo. || 25:375:3 paññassa | Tatrāyamādi bhavati, idha paññassa bhikkhuno; Indriyagutti santuṭṭhi, pātimokkhe ca saṁvaro.)
+
+B45
+   VA-PLI0612 manussa~N "human being" (7x; 6:85:3 manussesu | Dhammassavanattheravatthu Appakā te manussesu, ye janā pāragāmino; Athāyaṁ itarā pajā, tīramevānudhāvati. || 14:182:2 manussapaṭilābho | Erakapattanāgarājavatthu Kiccho manussapaṭilābho, kicchaṁ maccāna jīvitaṁ; Kicchaṁ saddhammassavanaṁ, kiccho buddhānamuppādo.)
+   VA-PLI1488 manuja~N "human being" (2x; 22:306:15 manujā | Abhūtavādī nirayaṁ upeti, Yo vāpi katvā na karomi cāha; Ubhopi te pecca samā bhavanti, Nihīnakammā manujā parattha. || 24:334:0 Manujassa | Manujassa pamattacārino, Taṇhā vaḍḍhati māluvā viya; So plavatī hurā huraṁ, Phalamicchaṁva vanasmi vānaro.)
+
+B46
+   VA-PLI0626 dūrama~N "hard to delight in" (1x; 6:87:11 dūramaṁ | Pañcasataāgantukabhikkhuvatthu Kaṇhaṁ dhammaṁ vippahāya, Sukkaṁ bhāvetha paṇḍito; Okā anokamāgamma, Viveke yattha dūramaṁ.)
+   VA-PLI1468 durabhirama~N "hard to delight in" (1x; 21:302:2 durabhiramaṁ | Vajjiputtakabhikkhuvatthu Duppabbajjaṁ durabhiramaṁ, Durāvāsā gharā dukhā; Dukkhosamānasaṁvāso, Dukkhānupatitaddhagū; Tasmā na caddhagū siyā, Na ca dukkhānupatito siyā.)
+
+B47
+   VA-PLI0659 sakunta~N "bird" (2x; 7:92:13 sakuntānaṁ | Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā. || 7:93:13 sakuntānaṁ | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.)
+   VA-PLI1052 sakuṇa~N "bird" (1x; 13:174:6 Sakuṇo | Pesakāradhītāvatthu Andhabhūto ayaṁ loko, tanukettha vipassati; Sakuṇo jālamuttova, appo saggāya gacchati.)
+
+B48
+   VA-PLI0665 nissita~N "dependent on, attached to" (2x; 7:93:5 anissito | Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ. || 24:339:8 rāganissitā | Yassa chattiṁsati sotā, manāpasavanā bhusā; Mahāvahanti duddiṭṭhiṁ, saṅkappā rāganissitā.)
+   VA-PLI1621 sita~N "dependent on, attached to" (1x; 24:341:7 sātasitā | Saritāni sinehitāni ca, Somanassāni bhavanti jantuno; Te sātasitā sukhesino, Te ve jātijarūpagā narā.)
+
+B49
+   VA-PLI0676 kaddama~N "mud, mire" (1x; 7:95:8 apetakaddamo | Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.)
+   VA-PLI0868 paṅka~N "mud, mire" (2x; 10:141:6 paṅkā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ. || 23:327:6 paṅke | Pāveyyakahatthivatthu Appamādaratā hotha, sacittamanurakkhatha; Duggā uddharathattānaṁ, paṅke sannova kuñjaro.)
+
+B50
+   VA-PLI0694 itthī~N "woman" (4x; 7:99:0 Aññataraitthivatthu | Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo. || 10:135:0 Uposathikaitthīnaṁvatthu | Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.)
+   VA-PLI1415 nārī~N "woman" (1x; 20:284:7 nārisu | Yāva hi vanatho na chijjati, Aṇumattopi narassa nārisu; Paṭibaddhamanova tāva so, Vaccho khīrapakova mātari.)
+
+B51
+   VA-PLI0705 mānusa~N "human" (3x; 8:103:4 mānuse | Yo sahassaṁ sahassena, saṅgāme mānuse jine; Ekañca jeyyamattānaṁ, sa ve saṅgāmajuttamo. || 25:373:4 Amānusī | Suññāgāraṁ paviṭṭhassa, santacittassa bhikkhuno; Amānusī rati hoti, sammā dhammaṁ vipassato.)
+   VA-PLI1826 mānusaka~N "human" (1x; 26:417:2 mānusakaṁ | Naṭaputtakattheravatthu Hitvā mānusakaṁ yogaṁ, dibbaṁ yogaṁ upaccagā; Sabbayogavisaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B52
+   VA-PLI0719 samā~N "year" (1x; 8:106:8 samaṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.)
+   VA-PLI0726 saṁvacchara~N "year" (1x; 8:108:9 Saṁvaccharaṁ | Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.)
+
+B53
+   VA-PLI0778 nesāda~N "hunter" (1x; 9:124:0 Kukkuṭamittanesādavatthu | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.)
+   VA-PLI0783 luddaka~N "hunter" (1x; 9:125:0 Kokasunakhaluddakavatthu | Kokasunakhaluddakavatthu Yo appaduṭṭhassa narassa dussati, Suddhassa posassa anaṅgaṇassa; Tameva bālaṁ pacceti pāpaṁ, Sukhumo rajo paṭivātaṁva khitto.)
+
+B54
+   VA-PLI0779 pāṇi~N "hand" (3x; 9:124:1 Pāṇimhi | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato. || 9:124:6 pāṇinā | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.)
+   VA-PLI1506 hattha~N "hand" (2x; 22:311:4 hatthamevānukantati | Dubbacabhikkhuvatthu Kuso yathā duggahito, hatthamevānukantati; Sāmaññaṁ dupparāmaṭṭhaṁ, nirayāyupakaḍḍhati. || 25:362:1 Hatthasaṁyato | Haṁsaghātakabhikkhuvatthu Hatthasaṁyato pādasaṁyato, Vācāsaṁyato saṁyatuttamo; Ajjhattarato samāhito, Eko santusito tamāhu bhikkhuṁ.)
+
+B55
+   VA-PLI0780 vaṇa~N "wound, sore" (2x; 9:124:3 vaṇo | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato. || 9:124:8 Nābbaṇaṁ | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.)
+   VA-PLI0913 aru~N "wound, sore" (1x; 11:147:4 arukāyaṁ | Sirimāvatthu Passa cittakataṁ bimbaṁ, arukāyaṁ samussitaṁ; Āturaṁ bahusaṅkappaṁ, yassa natthi dhuvaṁ ṭhiti.)
+
+B56
+   VA-PLI0819 vihiṁsati~V "to hurt, to harm" (1x; 10:131:5 vihiṁsati | Sambahulakumārakavatthu Sukhakāmāni bhūtāni, yo daṇḍena vihiṁsati; Attano sukhamesāno, pecca so na labhate sukhaṁ.)
+   VA-PLI0822 hiṁsati~V "to hurt, to harm" (2x; 10:132:5 hiṁsati | Sukhakāmāni bhūtāni, yo daṇḍena na hiṁsati; Attano sukhamesāno, pecca so labhate sukhaṁ. || 19:270:7 hiṁsati | Bālisikavatthu Na tena ariyo hoti, yena pāṇāni hiṁsati; Ahiṁsā sabbapāṇānaṁ, “ariyo”ti pavuccati.)
+
+B57
+   VA-PLI0824 vacati~V "to say, to speak" (1x; 10:133:1 Māvoca | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ.)
+   VA-PLI1096 vadati~V "to say, to speak" (2x; 14:184:6 vadanti | Khantī paramaṁ tapo titikkhā, Nibbānaṁ paramaṁ vadanti buddhā; Na hi pabbajito parūpaghātī, Na samaṇo hoti paraṁ viheṭhayanto. || 24:337:2 vadāmi | Taṁ vo vadāmi bhaddaṁ vo, yāvantettha samāgatā; Taṇhāya mūlaṁ khaṇatha, usīratthova bīraṇaṁ; Mā vo naḷaṁva sotova, māro bhañji punappunaṁ.)
+
+B58
+   VA-PLI0825 pharusa~N "harsh, rough" (2x; 10:133:2 pharusaṁ | Koṇḍadhānattheravatthu Māvoca pharusaṁ kañci, vuttā paṭivadeyyu taṁ; Dukkhā hi sārambhakathā, paṭidaṇḍā phuseyyu taṁ. || 10:138:1 pharusaṁ | Vedanaṁ pharusaṁ jāniṁ, sarīrassa va bhedanaṁ; Garukaṁ vāpi ābādhaṁ, cittakkhepaṁ va pāpuṇe.)
+   VA-PLI1805 kakkasa~N "harsh, rough" (1x; 26:408:1 Akakkasaṁ | Pilindavacchattheravatthu Akakkasaṁ viññāpaniṁ, giraṁ saccamudīraye; Yāya nābhisaje kañci, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B59
+   VA-PLI0836 patta~N "attained, reached" (4x; 10:134:7 pattosi | Sace neresi attānaṁ, kaṁso upahato yathā; Esa pattosi nibbānaṁ, sārambho te na vijjati. || 19:272:5 appatto | Phusāmi nekkhammasukhaṁ, aputhujjanasevitaṁ; Bhikkhu vissāsamāpādi, appatto āsavakkhayaṁ. Dhammaṭṭhavaggo ekūnavīsatimo.)
+   VA-PLI1743 anuppatta~N "attained, reached" (3x; 26:386:4 Uttamatthamanuppattaṁ | Aññatarabrāhmaṇavatthu Jhāyiṁ virajamāsīnaṁ, katakiccamanāsavaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ. || 26:403:5 Uttamatthamanuppattaṁ | Khemābhikkhunīvatthu Gambhīrapaññaṁ medhāviṁ, maggāmaggassa kovidaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B60
+   VA-PLI0871 sāyikā~N "lying, sleeping" (1x; 10:141:8 thaṇḍilasāyikā | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.)
+   VA-PLI1552 sāyin~N "lying, sleeping" (1x; 23:325:7 samparivattasāyī | Pasenadikosalavatthu Middhī yadā hoti mahagghaso ca, Niddāyitā samparivattasāyī; Mahāvarāhova nivāpapuṭṭho, Punappunaṁ gabbhamupeti mando.)
+
+B61
+   VA-PLI0875 sodheti~V "to purify, to cleanse" (1x; 10:141:12 Sodhenti | Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.)
+   VA-PLI1020 visodheti~V "to purify, to cleanse" (3x; 12:165:17 visodhaye | Cūḷakālaupāsakavatthu Attanā hi kataṁ pāpaṁ, attanā saṅkilissati; Attanā akataṁ pāpaṁ, attanāva visujjhati; Suddhī asuddhi paccattaṁ, nāñño aññaṁ visodhaye. || 20:281:11 visodhaye | Sūkarapetavatthu Vācānurakkhī manasā susaṁvuto, Kāyena ca nākusalaṁ kayirā; Ete tayo kammapathe visodhaye, Ārādhaye maggamisippaveditaṁ.)
+
+B62
+   VA-PLI0998 māluvā~N "creeper, vine" (2x; 12:162:3 māluvā | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso. || 24:334:4 māluvā | Manujassa pamattacārino, Taṇhā vaḍḍhati māluvā viya; So plavatī hurā huraṁ, Phalamicchaṁva vanasmi vānaro.)
+   VA-PLI1616 latā~N "creeper, vine" (2x; 24:340:3 latā | Savanti sabbadhi sotā, latā uppajja tiṭṭhati; Tañca disvā lataṁ jātaṁ, mūlaṁ paññāya chindatha. || 24:340:8 lataṁ | Savanti sabbadhi sotā, latā uppajja tiṭṭhati; Tañca disvā lataṁ jātaṁ, mūlaṁ paññāya chindatha.)
+
+B63
+   VA-PLI1008 sāsana~N "teaching, instruction" (6x; 12:164:2 sāsanaṁ | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati. || 14:183:8 sāsanaṁ | Ānandattherapañhavatthu Sabbapāpassa akaraṇaṁ, kusalassa upasampadā; Sacittapariyodapanaṁ, etaṁ buddhāna sāsanaṁ.)
+   VA-PLI1127 desanā~N "teaching, instruction" (1x; 14:194:4 saddhammadesanā | Sambahulabhikkhuvatthu Sukho buddhānamuppādo, sukhā saddhammadesanā; Sukhā saṅghassa sāmaggī, samaggānaṁ tapo sukho.)
+
+B64
+   VA-PLI1013 ghāta~N "destruction, killing" (1x; 12:164:13 attaghātāya | Kālattheravatthu Yo sāsanaṁ arahataṁ, ariyānaṁ dhammajīvinaṁ; Paṭikkosati dummedho, diṭṭhiṁ nissāya pāpikaṁ; Phalāni kaṭṭhakasseva, attaghātāya phallati.)
+   VA-PLI1314 ghacca~N "destruction, killing" (2x; 18:250:3 mūlaghaccaṁ | Yassa cetaṁ samucchinnaṁ, mūlaghaccaṁ samūhataṁ; Sa ve divā vā rattiṁ vā, samādhimadhigacchati. || 19:263:3 mūlaghaccaṁ | Yassa cetaṁ samucchinnaṁ, mūlaghaccaṁ samūhataṁ; Sa vantadoso medhāvī, “sādhurūpo”ti vuccati.)
+
+B65
+   VA-PLI1040 pubbe~P "before, formerly" (2x; 13:172:3 pubbe | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā. || 26:423:1 Pubbenivāsaṁ | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.)
+   VA-PLI1558 pure~P "before, formerly" (3x; 23:326:2 pure | Sānusāmaṇeravatthu Idaṁ pure cittamacāri cārikaṁ, Yenicchakaṁ yatthakāmaṁ yathāsukhaṁ; Tadajjahaṁ niggahessāmi yoniso, Hatthippabhinnaṁ viya aṅkusaggaho. || 24:348:2 pure | Uggasenavatthu Muñca pure muñca pacchato, Majjhe muñca bhavassa pāragū; Sabbattha vimuttamānaso, Na punaṁ jātijaraṁ upehisi.)
+
+B66
+   VA-PLI1045 candimā~N "moon" (5x; 13:172:13 candimā | Sammajjanattheravatthu Yo ca pubbe pamajjitvā, pacchā so nappamajjati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā. || 13:173:12 candimā | Aṅgulimālattheravatthu Yassa pāpaṁ kataṁ kammaṁ, kusalena pidhīyati; Somaṁ lokaṁ pabhāseti, abbhā muttova candimā.)
+   VA-PLI1816 canda~N "moon" (1x; 26:413:1 Candaṁva | Candābhattheravatthu Candaṁva vimalaṁ suddhaṁ, vippasannamanāvilaṁ; Nandībhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B67
+   VA-PLI1064 kadariya~N "stingy, miserly" (2x; 13:177:3 kadariyā | Asadisadānavatthu Na ve kadariyā devalokaṁ vajanti, Bālā have nappasaṁsanti dānaṁ; Dhīro ca dānaṁ anumodamāno, Teneva so hoti sukhī parattha. || 17:223:8 kadariyaṁ | Uttarāupāsikavatthu Akkodhena jine kodhaṁ, asādhuṁ sādhunā jine; Jine kadariyaṁ dānena, saccenālikavādinaṁ.)
+   VA-PLI1354 maccharin~N "stingy, miserly" (1x; 19:262:9 maccharī | Sambahulabhikkhuvatthu Na vākkaraṇamattena, vaṇṇapokkharatāya vā; Sādhurūpo naro hoti, issukī maccharī saṭho.)
+
+B68
+   VA-PLI1283 nimmala~N "stainless, pure" (1x; 18:243:9 nimmalā | Tato malā malataraṁ, avijjā paramaṁ malaṁ; Etaṁ malaṁ pahantvāna, nimmalā hotha bhikkhavo.)
+   VA-PLI1817 vimala~N "stainless, pure" (1x; 26:413:2 vimalaṁ | Candābhattheravatthu Candaṁva vimalaṁ suddhaṁ, vippasannamanāvilaṁ; Nandībhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B69
+   VA-PLI1315 samūhata~N "uprooted, removed" (2x; 18:250:4 samūhataṁ | Yassa cetaṁ samucchinnaṁ, mūlaghaccaṁ samūhataṁ; Sa ve divā vā rattiṁ vā, samādhimadhigacchati. || 19:263:4 samūhataṁ | Yassa cetaṁ samucchinnaṁ, mūlaghaccaṁ samūhataṁ; Sa vantadoso medhāvī, “sādhurūpo”ti vuccati.)
+   VA-PLI1610 ūhata~N "uprooted, removed" (1x; 24:338:11 anūhate | Sūkarapotikāvatthu Yathāpi mūle anupaddave daḷhe, Chinnopi rukkho punareva rūhati; Evampi taṇhānusaye anūhate, Nibbattatī dukkhamidaṁ punappunaṁ.)
+
+B70
+   VA-PLI1444 khādaka~N "eater, eating" (1x; 21:291:0 Kukkuṭaṇḍakhādikāvatthu | Kukkuṭaṇḍakhādikāvatthu Paradukkhūpadhānena, attano sukhamicchati; Verasaṁsaggasaṁsaṭṭho, verā so na parimuccati.)
+   VA-PLI1549 ghasa~N "eater, eating" (1x; 23:325:4 mahagghaso | Pasenadikosalavatthu Middhī yadā hoti mahagghaso ca, Niddāyitā samparivattasāyī; Mahāvarāhova nivāpapuṭṭho, Punappunaṁ gabbhamupeti mando.)
+
+B71
+   VA-PLI1522 gopeti~V "to guard, protect" (1x; 22:315:7 gopetha | Sambahulabhikkhuvatthu Nagaraṁ yathā paccantaṁ, guttaṁ santarabāhiraṁ; Evaṁ gopetha attānaṁ, khaṇo vo mā upaccagā; Khaṇātītā hi socanti, nirayamhi samappitā.)
+   VA-PLI1566 anurakkhati~V "to guard, protect" (1x; 23:327:3 sacittamanurakkhatha | Pāveyyakahatthivatthu Appamādaratā hotha, sacittamanurakkhatha; Duggā uddharathattānaṁ, paṅke sannova kuñjaro.)
+
+B72
+   VA-PLI1531 ativākya~N "abuse, insult" (2x; 23:320:6 Ativākyaṁ | Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano. || 23:321:8 yotivākyaṁ | Dantaṁ nayanti samitiṁ, dantaṁ rājābhirūhati; Danto seṭṭho manussesu, yotivākyaṁ titikkhati.)
+   VA-PLI1781 akkosa~N "abuse, insult" (1x; 26:399:1 Akkosaṁ | Akkosakabhāradvājavatthu Akkosaṁ vadhabandhañca, aduṭṭho yo titikkhati; Khantībalaṁ balānīkaṁ, tamahaṁ brūmi brāhmaṇaṁ.)
+
+B73
+   VA-PLI1538 kuñjara~N "elephant" (4x; 23:322:5 Kuñjarā | Varamassatarā dantā, ājānīyā ca sindhavā; Kuñjarā ca mahānāgā, attadanto tato varaṁ. || 23:324:3 kuñjaro | Parijiṇṇabrāhmaṇaputtavatthu Dhanapālo nāma kuñjaro, Kaṭukabhedano dunnivārayo; Baddho kabaḷaṁ na bhuñjati, Sumarati nāgavanassa kuñjaro.)
+   VA-PLI1539 hatthin~N "elephant" (3x; 23:323:0 Hatthācariyapubbakabhikkhuvatthu | Hatthācariyapubbakabhikkhuvatthu Na hi etehi yānehi, gaccheyya agataṁ disaṁ; Yathāttanā sudantena, danto dantena gacchati. || 23:326:11 Hatthippabhinnaṁ | Sānusāmaṇeravatthu Idaṁ pure cittamacāri cārikaṁ, Yenicchakaṁ yatthakāmaṁ yathāsukhaṁ; Tadajjahaṁ niggahessāmi yoniso, Hatthippabhinnaṁ viya aṅkusaggaho.)
+   VA-PLI1577 mātaṅga~N "elephant" (2x; 23:329:14 mātaṅgaraññeva | No ce labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Rājāva raṭṭhaṁ vijitaṁ pahāya, Eko care mātaṅgaraññeva nāgo. || 23:330:13 mātaṅgaraññeva | Ekassa caritaṁ seyyo, Natthi bāle sahāyatā; Eko care na ca pāpāni kayirā, Appossukko mātaṅgaraññeva nāgo.)
+
+B74
+   VA-PLI1845 cuddasa~N "fourteen" (4x; 26:423:20 cuddasa | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā. || 26:423:35 cuddasa | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.)
+   VA-PLI1861 catuddasa~N "fourteen" (1x; 26:423:134 catuddasa | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.)
+
+C1  (the check rulings (h) say sa- "with" (= saha) at 13:175:11, 21:294:9, 22:315:5, 26:396:13, 26:406:5, 26:423:75 is a different word from sa "own")
+   VA-PLI0844 sa~N "own", every place:
+      10:136:8 k=0 Sehi | Ajagarapetavatthu Atha pāpāni kammāni, karaṁ bālo na bujjhati; Sehi kammehi dummedho, aggidaḍḍhova tappati.
+      12:166:7 k=0 sadatthapasuto | Attadatthattheravatthu Attadatthaṁ paratthena, bahunāpi na hāpaye; Attadatthamabhiññāya, sadatthapasuto siyā. Attavaggo dvādasamo.
+      13:175:11 k=0 savāhiniṁ | Tiṁsabhikkhuvatthu Haṁsādiccapathe yanti, ākāse yanti iddhiyā; Nīyanti dhīrā lokamhā, jetvā māraṁ savāhiniṁ.
+      14:183:5 k=0 Sacittapariyodapanaṁ | Ānandattherapañhavatthu Sabbapāpassa akaraṇaṁ, kusalassa upasampadā; Sacittapariyodapanaṁ, etaṁ buddhāna sāsanaṁ.
+      18:240:9 k=0 Sāni | Tissattheravatthu Ayasāva malaṁ samuṭṭhitaṁ, Tatuṭṭhāya tameva khādati; Evaṁ atidhonacārinaṁ, Sāni kammāni nayanti duggatiṁ.
+      21:294:9 k=0 sānucaraṁ | Lakuṇḍakabhaddiyavatthu Mātaraṁ pitaraṁ hantvā, rājāno dve ca khattiye; Raṭṭhaṁ sānucaraṁ hantvā, anīgho yāti brāhmaṇo.
+      22:315:5 k=0 santarabāhiraṁ | Sambahulabhikkhuvatthu Nagaraṁ yathā paccantaṁ, guttaṁ santarabāhiraṁ; Evaṁ gopetha attānaṁ, khaṇo vo mā upaccagā; Khaṇātītā hi socanti, nirayamhi samappitā.
+      23:327:3 k=0 sacittamanurakkhatha | Pāveyyakahatthivatthu Appamādaratā hotha, sacittamanurakkhatha; Duggā uddharathattānaṁ, paṅke sannova kuñjaro.
+      25:365:1 k=0 Salābhaṁ | Vipakkhasevakabhikkhuvatthu Salābhaṁ nātimaññeyya, nāññesaṁ pihayaṁ care; Aññesaṁ pihayaṁ bhikkhu, samādhiṁ nādhigacchati.
+      25:366:3 k=0 salābhaṁ | Appalābhopi ce bhikkhu, salābhaṁ nātimaññati; Taṁ ve devā pasaṁsanti, suddhājīviṁ atanditaṁ.
+      26:396:13 k=0 sakiñcano | Ekabrāhmaṇavatthu Na cāhaṁ brāhmaṇaṁ brūmi, yonijaṁ mattisambhavaṁ; Bhovādi nāma so hoti, sace hoti sakiñcano; Akiñcanaṁ anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+      26:406:5 k=0 Sādānesu | Sāmaṇerānaṁvatthu Aviruddhaṁ viruddhesu, attadaṇḍesu nibbutaṁ; Sādānesu anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+      26:423:75 k=0 Satevīsacatussatā | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+
+C2  (the check rulings say vata "vow, observance" (a noun) at 19:264:4, 19:271:2, 22:312:6 is a different word from the particle vata "surely, alas"; N and P share one entry)
+   VA-PLI0326 vata~P "surely, indeed, alas", every place:
+      3:41:2 k=0 vatayaṁ | Pūtigattatissattheravatthu Aciraṁ vatayaṁ kāyo, pathaviṁ adhisessati; Chuddho apetaviññāṇo, niratthaṁva kaliṅgaraṁ.
+      12:159:6 k=0 vata | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.
+      15:197:1 k=0 vata | Susukhaṁ vata jīvāma, verinesu averino; Verinesu manussesu, viharāma averino.
+      15:198:1 k=0 vata | Susukhaṁ vata jīvāma, āturesu anāturā; Āturesu manussesu, viharāma anāturā.
+      15:199:1 k=0 vata | Susukhaṁ vata jīvāma, ussukesu anussukā; Ussukesu manussesu, viharāma anussukā.
+      15:200:2 k=0 vata | Māravatthu Susukhaṁ vata jīvāma, yesaṁ no natthi kiñcanaṁ; Pītibhakkhā bhavissāma, devā ābhassarā yathā.
+      19:264:4 k=1 abbato | Hatthakavatthu Na muṇḍakena samaṇo, abbato alikaṁ bhaṇaṁ; Icchālobhasamāpanno, samaṇo kiṁ bhavissati.
+      19:271:2 k=1 sīlabbatamattena | Sambahulasīlādisampannabhikkhuvatthu Na sīlabbatamattena, bāhusaccena vā pana; Atha vā samādhilābhena, vivittasayanena vā.
+      22:312:6 k=0 vataṁ | Yaṁ kiñci sithilaṁ kammaṁ, saṅkiliṭṭhañca yaṁ vataṁ; Saṅkassaraṁ brahmacariyaṁ, na taṁ hoti mahapphalaṁ.
+
+C3  (the check rulings gave sata "mindful" (past participle of sarati) as a here meaning at 21:293:11 and 24:350:7, while the entry is the numeral "hundred")
+   VA-PLI0312 sata~N "hundred", every place:
+      3:40:0 k=1 Pañcasatabhikkhuvatthu | Pañcasatabhikkhuvatthu Kumbhūpamaṁ kāyamimaṁ viditvā, Nagarūpamaṁ cittamidaṁ ṭhapetvā; Yodhetha māraṁ paññāvudhena, Jitañca rakkhe anivesano siyā.
+      6:83:0 k=1 Pañcasatabhikkhuvatthu | Pañcasatabhikkhuvatthu Sabbattha ve sappurisā cajanti, Na kāmakāmā lapayanti santo; Sukhena phuṭṭhā atha vā dukhena, Na uccāvacaṁ paṇḍitā dassayanti.
+      6:87:0 k=1 Pañcasataāgantukabhikkhuvatthu | Pañcasataāgantukabhikkhuvatthu Kaṇhaṁ dhammaṁ vippahāya, Sukkaṁ bhāvetha paṇḍito; Okā anokamāgamma, Viveke yattha dūramaṁ.
+      8:102:4 k=0 sataṁ | Kuṇḍalakesitherīvatthu Yo ca gāthā sataṁ bhāse, anatthapadasaṁhitā; Ekaṁ dhammapadaṁ seyyo, yaṁ sutvā upasammati.
+      8:106:7 k=0 sataṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+      8:106:17 k=1 vassasataṁ | Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+      8:107:4 k=1 vassasataṁ | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+      8:107:17 k=1 vassasataṁ | Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+      8:110:3 k=1 vassasataṁ | Saṅkiccasāmaṇeravatthu Yo ca vassasataṁ jīve, dussīlo asamāhito; Ekāhaṁ jīvitaṁ seyyo, sīlavantassa jhāyino.
+      8:111:3 k=1 vassasataṁ | Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.
+      8:112:3 k=1 vassasataṁ | Sabbadāsattheravatthu Yo ca vassasataṁ jīve, kusīto hīnavīriyo; Ekāhaṁ jīvitaṁ seyyo, vīriyamārabhato daḷhaṁ.
+      8:113:3 k=1 vassasataṁ | Paṭācārātherīvatthu Yo ca vassasataṁ jīve, apassaṁ udayabbayaṁ; Ekāhaṁ jīvitaṁ seyyo, passato udayabbayaṁ.
+      8:114:3 k=1 vassasataṁ | Kisāgotamīvatthu Yo ca vassasataṁ jīve, apassaṁ amataṁ padaṁ; Ekāhaṁ jīvitaṁ seyyo, passato amataṁ padaṁ.
+      8:115:3 k=1 vassasataṁ | Bahuputtikattherīvatthu Yo ca vassasataṁ jīve, apassaṁ dhammamuttamaṁ; Ekāhaṁ jīvitaṁ seyyo, passato dhammamuttamaṁ. Sahassavaggo aṭṭhamo.
+      13:170:0 k=1 Pañcasatavipassakabhikkhuvatthu | Pañcasatavipassakabhikkhuvatthu Yathā pubbuḷakaṁ passe, yathā passe marīcikaṁ; Evaṁ lokaṁ avekkhantaṁ, maccurājā na passati.
+      16:217:0 k=1 Pañcasatadārakavatthu | Pañcasatadārakavatthu Sīladassanasampannaṁ, dhammaṭṭhaṁ saccavedinaṁ; Attano kamma kubbānaṁ, taṁ jano kurute piyaṁ.
+      21:293:11 k=0 Satānaṁ | Yesañca susamāraddhā, niccaṁ kāyagatā sati; Akiccaṁ te na sevanti, kicce sātaccakārino; Satānaṁ sampajānānaṁ, atthaṁ gacchanti āsavā.
+      24:350:7 k=0 sato | Vitakkūpasame ca yo rato, Asubhaṁ bhāvayate sadā sato; Esa kho byanti kāhiti, Esa checchati mārabandhanaṁ.
+      25:377:0 k=1 Pañcasatabhikkhuvatthu | Pañcasatabhikkhuvatthu Vassikā viya pupphāni, maddavāni pamuñcati; Evaṁ rāgañca dosañca, vippamuñcetha bhikkhavo.
+      26:423:74 k=1 vatthusatāni | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+      26:423:75 k=3 Satevīsacatussatā | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+      26:423:77 k=0 Satattayañca | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+      26:423:186 k=1 Gāthāsatāni | Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+
+C4  (the check rulings say gaha at 18:251:6 is "seizing, seizer" (now gaha#2 at 23:326:13), not gaha "house")
+   VA-PLI0954 gaha~N "house", every place:
+      11:153:4 k=0 Gahakāraṁ | Udānavatthu Anekajātisaṁsāraṁ, sandhāvissaṁ anibbisaṁ; Gahakāraṁ gavesanto, dukkhā jāti punappunaṁ.
+      11:154:0 k=0 Gahakāraka | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+      11:154:10 k=0 gahakūṭaṁ | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+      18:251:6 k=0 gaho | Pañcaupāsakavatthu Natthi rāgasamo aggi, natthi dosasamo gaho; Natthi mohasamaṁ jālaṁ, natthi taṇhāsamā nadī.
+

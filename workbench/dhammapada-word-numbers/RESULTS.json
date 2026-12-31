@@ -1,0 +1,117 @@
+{
+ "scope": "All 26 chapters (vaggas), verses 1-423, of data/texts/dhammapada/pli/dhp/<ch>.json: every surface word (FORMAT.md), story titles included.",
+ "date": "2026-12-31",
+ "lines": {
+  "coverage": {
+   "words": 5510,
+   "withId": 5510,
+   "skipped": 0,
+   "passed": true
+  },
+  "agreement": {
+   "lemmaShare": 0.9619,
+   "min": 0.85,
+   "strictIdKeyShare": 0.9679,
+   "wholeWordShare": 0.9534,
+   "perChapter": {
+    "1": 0.9579,
+    "2": 0.9069,
+    "3": 0.9511,
+    "4": 0.9373,
+    "5": 0.936,
+    "6": 0.9365,
+    "7": 0.9067,
+    "8": 0.9333,
+    "9": 0.9494,
+    "10": 0.9556,
+    "11": 0.9639,
+    "12": 0.9839,
+    "13": 0.9766,
+    "14": 0.967,
+    "15": 0.9797,
+    "16": 0.9898,
+    "17": 0.9865,
+    "18": 0.9756,
+    "19": 0.9826,
+    "20": 0.9727,
+    "21": 0.9699,
+    "22": 0.9764,
+    "23": 0.9472,
+    "24": 0.9808,
+    "25": 0.9767,
+    "26": 0.9676
+   },
+   "passed": true
+  },
+  "plants": {
+   "caught": 20,
+   "of": 20,
+   "min": 18,
+   "missed": [],
+   "byKind": {
+    "lemma": "6/6",
+    "meaning": "5/5",
+    "drop": "5/5",
+    "swap": "4/4"
+   },
+   "drops": {
+    "inKey": 5,
+    "realised": 5,
+    "caught": 5,
+    "movedToAMultiComponentWord": 2
+   },
+   "passed": true
+  },
+  "hereMeanings": {
+   "placesWithoutOne": 0,
+   "passed": true
+  },
+  "sample1": {
+   "ok": 26,
+   "wrong": 3,
+   "notFound": 1,
+   "maxWrong": 2,
+   "passed": false
+  },
+  "sample2": {
+   "ok": 27,
+   "wrong": 3,
+   "notFound": 0,
+   "maxWrong": 2,
+   "passed": false
+  }
+ },
+ "firstRecord": "FAILED (samples 1 and 2); kept as it is",
+ "repair": {
+  "sample1": {
+   "ok": 30,
+   "wrong": 0,
+   "notFound": 0,
+   "maxWrong": 2,
+   "passed": true,
+   "seed": "dhammapada-pli-repair-places-2026-12-31"
+  },
+  "sample2": {
+   "ok": 30,
+   "wrong": 0,
+   "notFound": 0,
+   "maxWrong": 2,
+   "passed": true,
+   "seed": "dhammapada-pli-repair-meanings-2026-12-31"
+  }
+ },
+ "commonWordSample": {
+  "ok": 28,
+  "wrong": 2,
+  "notFound": 0,
+  "maxWrong": 2,
+  "passed": true,
+  "seed": "dhammapada-pli-common-words-2026-12-31",
+  "read": true
+ },
+ "lemmas": 1869,
+ "components": 7730,
+ "passed": true,
+ "readyToShip": true,
+ "note": "the first samples failed; after repair round q both new samples passed, and after round r (Fable's NO-GO) the common-word sample passed; wired behind the numbers switch, labelled beta"
+}

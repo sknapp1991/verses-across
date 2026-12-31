@@ -1,0 +1,331 @@
+# Review packet 9: entries in Pali alphabetical order. Each: id<TAB>lemma~pos<TAB>count<TAB>short meaning<TAB>PED leaves where the OCR has it capitalised
+#   then each here meaning shown at its places: chapter:verse:word#component=printed word (the verse number is the Dh number the PED cites)
+
+VA-PLI0606	raṭṭha~N	4	kingdom, country	n611 (p.20)
+    here "kingdom" at 6:84:11#0=raṭṭhaṁ 21:294:8#0=Raṭṭhaṁ 23:329:9#0=raṭṭhaṁ
+    here "country" at 22:308:9#0=raṭṭhapiṇḍamasaññato
+VA-PLI0175	rata~N	12	delighting in, devoted to	n612 (p.21), n622 (p.31)
+    here "delighting in" at 2:22:9#0=ratā 2:31:1#2=Appamādarato 2:32:1#2=Appamādarato 6:89:8#0=ratā 14:181:5#0=ratā 14:187:6#2=Taṇhakkhayarato 21:300:10#0=rato 21:301:10#0=rato 23:327:1#2=Appamādaratā 24:350:3#0=rato 25:362:5#1=Ajjhattarato 25:364:2#1=dhammarato
+VA-PLI0213	rati~N	12	delight, pleasure	n612 (p.21)
+    here "delight" at 2:27:3#1=kāmaratisanthavaṁ 11:149:10#0=rati 14:187:3#0=ratiṁ 16:214:1#0=Ratiyā 16:214:4#0=ratiyā 16:214:7#0=Ratiyā 22:310:7#0=ratī 24:354:7#1=Sabbaratiṁ 24:354:8#1=dhammarati 25:373:5#0=rati 26:418:2#0=ratiñca 26:418:3#1=aratiñca
+VA-PLI1641	ratta~N	2	impassioned, attached; red	n622 (p.31)
+    here "excited, infatuated" at 24:345:8#1=Sārattarattā
+    here "excited by" at 24:347:2#1=rāgarattānupatanti
+VA-PLI0448	ratti~N	11	night	n613 (p.22)
+VA-PLI0942	ratha~N	3	chariot	n386 (p.185), n613 (p.22), n614 (p.23)
+VA-PLI1308	randheti~V	1	to torment, oppress	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "torment" at 18:248:13#0=randhayuṁ
+VA-PLI0439	rama~N	1	delighting, pleasing	n387 (p.186), n614 (p.23), n618 (p.27)
+    here "delighting" at 4:58:9#1=manoramaṁ
+VA-PLI0695	ramaṇīya~N	1	delightful, lovely	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "delightful" at 7:99:1#0=Ramaṇīyāni
+VA-PLI0577	ramati~V	6	to delight, to enjoy	n614 (p.23)
+    here "to delight" at 6:79:9#0=ramati 7:91:5#0=ramanti 7:99:5#0=ramatī 7:99:8#0=ramissanti 9:116:9#0=ramatī 25:371:7#0=ramessu
+VA-PLI1486	ramita~N	1	delighted	n614 (p.23)
+VA-PLI0382	rasa~N	8	taste, flavour; juice, nectar	n615 (p.24), n616 (p.25)
+    here "nectar" at 4:49:6#0=rasamādāya
+    here "taste, flavour" at 5:64:11#1=sūparasaṁ 5:65:10#1=sūparasaṁ 24:354:4#1=Sabbarasaṁ 24:354:5#1=dhammaraso
+    here "taste" at 15:205:1#1=Pavivekarasaṁ 15:205:3#0=rasaṁ 15:205:9#2=dhammapītirasaṁ
+VA-PLI1215	rasmi~N	1	rein; ray	n609 (p.18), n616 (p.25)
+    here "rein" at 17:222:11#0=rasmiggāho
+VA-PLI1811	rassa~N	1	short	n616 (p.25)
+VA-PLI0593	rahada~N	2	lake, pool	n616 (p.25)
+    here "lake" at 6:82:2#0=rahado 7:95:7#0=Rahadova
+VA-PLI0109	rāga~N	14	lust, passion	n616 (p.25)
+    here "lust" at 1:13:9#0=rāgo 1:14:9#0=rāgo 1:20:7#0=Rāgañca 15:202:2#0=rāgasamo
+    here "passion" at 7:99:7#1=Vītarāgā 18:251:2#0=rāgasamo 24:339:8#0=rāganissitā 24:347:2#0=rāgarattānupatanti 24:349:3#1=Tibbarāgassa 24:356:3#0=rāgadosā 24:356:8#1=vītarāgesu 25:369:8#0=rāgañca 25:377:7#0=rāgañca 26:407:2#0=rāgo
+VA-PLI0364	rājan~N	13	king	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0693	rāmaṇeyyaka~N	1	delightful, pleasant	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "delightful" at 7:98:14#1=bhūmirāmaṇeyyakaṁ
+VA-PLI0398	rāsi~N	1	heap, pile	n619 (p.28)
+    here "heap" at 4:53:2#1=puppharāsimhā
+VA-PLI0069	rukkha~N	4	tree	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0389	rucira~N	2	beautiful, pleasing	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "beautiful" at 4:51:2#0=ruciraṁ 4:52:1#0=ruciraṁ
+VA-PLI0920	rūpa~N	5	form, body; shape	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "body" at 11:148:2#0=rūpaṁ
+    here "form" at 19:262:5#1=Sādhurūpo 19:263:8#1=sādhurūpo”ti 19:268:5#1=mūḷharūpo
+    here "form, body" at 25:367:2#1=nāmarūpasmiṁ
+VA-PLI1610	rūhati~V	1	to grow, sprout	n621 (p.30), n625 (p.34)
+    here "to sprout" at 24:338:8#0=rūhati
+VA-PLI0921	roga~N	2	illness, disease	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "disease" at 11:148:3#0=roganīḷaṁ 15:203:2#0=rogā
+VA-PLI0486	rodati~V	1	to weep, to cry	n622 (p.31)
+    here "to weep" at 5:67:11#0=rodaṁ
+VA-PLI1393	lakkhaṇa~N	3	mark, characteristic	n425 (p.), n627 (p.36)
+    here "characteristic" at 20:277:0#2=Aniccalakkhaṇavatthu 20:278:0#1=Dukkhalakkhaṇavatthu 20:279:0#2=Anattalakkhaṇavatthu
+VA-PLI1529	lajjati~V	2	to be ashamed	n628 (p.37)
+VA-PLI1528	lajjita~N	2	ashamed	n629 (p.38)
+VA-PLI1618	latā~N	2	creeper, vine	n629 (p.38), n634 (p.43)
+    here "creeper" at 24:340:3#0=latā 24:340:8#0=lataṁ
+VA-PLI0600	lapeti~V	1	to talk, to chatter	n632 (p.41)
+    here "to chatter" at 6:83:7#0=lapayanti
+VA-PLI0821	labhati~V	8	to get, to obtain	n630 (p.39)
+    here "to obtain" at 10:131:11#0=labhate 10:132:10#0=labhate 11:155:3#1=aladdhā 11:156:2#1=aladdhā 12:160:14#0=labhati 25:374:5#0=Labhatī
+    here "get" at 23:328:2#0=labhetha
+    here "to get" at 23:329:2#0=labhetha
+VA-PLI0277	lahu~N	2	light, quick	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "quick" at 3:35:2#0=lahuno
+    here "lightly" at 25:369:6#0=lahumessati
+VA-PLI0544	lābha~N	8	gain, acquisition	n630 (p.39), n632 (p.41)
+    here "gain" at 5:75:3#0=lābhūpanisā 15:204:2#0=lābhā 19:271:8#1=samādhilābhena 22:309:7#2=Apuññalābhaṁ 22:310:0#2=Apuññalābho 25:365:1#1=Salābhaṁ 25:366:0#1=Appalābhopi 25:366:3#1=salābhaṁ
+VA-PLI1792	limpati~V	1	to smear, cling	n633 (p.42)
+    here "to cling" at 26:401:7#0=limpati
+VA-PLI1295	līna~N	1	sluggish, timid; clinging	n633 (p.42)
+    here "sluggish" at 18:245:5#1=Alīnenāppagabbhena
+VA-PLI0783	luddaka~N	1	hunter	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0937	lepana~N	1	plastering, coating	n635 (p.44)
+    here "plaster" at 11:150:4#2=maṁsalohitalepanaṁ
+VA-PLI0349	loka~N	38	world	n635 (p.44), n636 (p.45)
+VA-PLI1307	lobha~N	2	greed	n637 (p.46)
+VA-PLI1712	loha~N	1	metal, copper	n638 (p.47)
+    here "iron" at 25:371:10#0=lohaguḷaṁ
+VA-PLI0936	lohita~N	1	blood	n638 (p.47)
+VA-PLI0166	vagga~N	68	chapter; group	n494 (p.77), n640 (p.49)
+    here "chapter" at 1:20:22#1=Yamakavaggo 2:32:10#2=Appamādavaggo 3:43:16#1=Cittavaggo 4:59:7#1=Pupphavaggo 5:75:14#1=Bālavaggo 6:89:14#1=Paṇḍitavaggo 7:99:12#1=Arahantavaggo 8:115:12#1=Sahassavaggo 9:128:16#1=Pāpavaggo 10:145:13#1=Daṇḍavaggo 11:156:9#1=Jarāvaggo 12:166:9#1=Attavaggo 13:178:9#1=Lokavaggo 14:196:11#1=Buddhavaggo 15:208:14#1=Sukhavaggo 16:220:11#1=Piyavaggo 17:234:12#1=Kodhavaggo 18:255:11#1=Malavaggo 19:272:7#1=Dhammaṭṭhavaggo 20:289:8#1=Maggavaggo 21:305:10#1=Pakiṇṇakavaggo 22:319:9#1=Nirayavaggo 23:333:13#1=Nāgavaggo 24:359:11#1=Taṇhāvaggo 25:382:13#1=Bhikkhuvaggo 26:423:15#1=Brāhmaṇavaggo 26:423:19#1=yamakavagge 26:423:22#2=appamādavagge 26:423:24#1=cittavagge 26:423:26#1=pupphavagge 26:423:28#1=bālavagge 26:423:30#1=paṇḍitavagge 26:423:32#1=arahantavagge 26:423:34#1=sahassavagge 26:423:36#1=pāpavagge 26:423:38#1=daṇḍavagge 26:423:40#1=jarāvagge 26:423:42#1=attavagge 26:423:44#1=lokavagge 26:423:46#1=buddhavagge 26:423:48#1=sukhavagge 26:423:50#1=piyavagge 26:423:52#1=kodhavagge 26:423:54#1=malavagge 26:423:56#1=dhammaṭṭhavagge 26:423:58#1=maggavagge 26:423:60#1=pakiṇṇakavagge 26:423:62#1=nirayavagge 26:423:64#1=nāgavagge 26:423:66#1=taṇhāvagge 26:423:68#1=bhikkhuvagge 26:423:70#1=brāhmaṇavagge 26:423:82#0=vaggānamuddānaṁ 26:423:106#1=maggavaggena 26:423:117#0=vaggā 26:423:126#1=cittavagge 26:423:127#1=pupphavaggamhi 26:423:142#1=pāpavaggamhi 26:423:149#0=vagge 26:423:150#1=attavaggamhi 26:423:154#1=lokavaggamhi 26:423:155#1=buddhavaggamhi 26:423:159#1=piyavagge 26:423:165#1=kodhavaggamhi 26:423:166#1=malavaggekavīsati 26:423:170#1=maggavagge 26:423:180#1=taṇhāvaggamhi 26:423:185#0=vaggamuttame
+VA-PLI1866	vaggika~N	1	belonging to a chapter	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0816	vaggiya~N	1	belonging to a group	n640 (p.49)
+VA-PLI0824	vacati~V	1	to say, to speak	n642 (p.51)
+    here "to speak" at 10:133:1#1=Māvoca
+VA-PLI1250	vacī~N	2	speech, word	n641 (p.50)
+    here "speech" at 17:232:0#0=Vacīpakopaṁ 17:232:5#0=Vacīduccaritaṁ
+VA-PLI1419	vaccha~N	1	calf	n641 (p.50)
+VA-PLI1066	vajati~V	2	to go	n642 (p.51)
+VA-PLI0993	vajira~N	1	diamond; thunderbolt	n594 (p.), n642 (p.51)
+    here "diamond" at 12:161:9#0=Vajiraṁvasmamayaṁ
+VA-PLI0556	vajja~N	12	fault, blame	n642 (p.51)
+    here "fault" at 6:76:4#0=vajjadassinaṁ 18:252:2#0=vajjamaññesaṁ 18:252:9#0=vajjāni 18:253:1#1=Paravajjānupassissa 22:318:1#1=Avajje 22:318:2#0=vajjamatino 22:318:3#0=vajje 22:318:4#2=cāvajjadassino 22:319:0#0=Vajjañca 22:319:1#0=vajjato 22:319:3#1=avajjañca 22:319:4#1=avajjato
+VA-PLI0541	vaḍḍhati~V	7	to grow, to increase	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to grow" at 5:74:16#0=vaḍḍhati 8:109:6#0=vaḍḍhanti 11:152:7#0=vaḍḍhanti 11:152:11#0=vaḍḍhati 24:334:3#0=vaḍḍhati
+    here "grow" at 18:253:6#0=vaḍḍhanti 21:292:10#0=vaḍḍhanti
+VA-PLI1027	vaḍḍhana~N	1	increasing, growth	n648 (p.57)
+    here "increasing" at 13:167:12#1=lokavaḍḍhano
+VA-PLI0780	vaṇa~N	2	wound, sore	n649 (p.58), n654 (p.63), n657 (p.66)
+    here "wound" at 9:124:3#0=vaṇo 9:124:8#2=Nābbaṇaṁ
+VA-PLI0378	vaṇṇa~N	4	colour; beauty; praise; class	n645 (p.54)
+    here "colour" at 4:49:4#0=vaṇṇagandhamaheṭhayaṁ 19:262:3#0=vaṇṇapokkharatāya
+    here "beauty" at 8:109:8#0=vaṇṇo 18:241:6#0=vaṇṇassa
+VA-PLI0390	vaṇṇavant~N	2	colourful, beautiful	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "colourful" at 4:51:4#0=vaṇṇavantaṁ 4:52:3#0=Vaṇṇavantaṁ
+VA-PLI0326	vata~P	6	surely, indeed, alas	n81 (p.60), n642 (p.51), n646 (p.55), n656 (p.65)
+    here "alas" at 3:41:2#0=vatayaṁ
+    here "indeed" at 12:159:6#0=vata 15:197:1#0=vata 15:198:1#0=vata 15:199:1#0=vata 15:200:2#0=vata
+VA-PLI1358	vata#2~N	3	vow, observance	n81 (p.60), n642 (p.51), n646 (p.55), n656 (p.65)
+    here "vow" at 19:264:4#1=abbato
+    here "observance" at 19:271:2#1=sīlabbatamattena 22:312:6#0=vataṁ
+VA-PLI1177	vatavant~N	2	devout, observant	n646 (p.55)
+    here "observant of duties" at 15:208:6#0=vatavantamariyaṁ
+    here "dutiful, observant" at 26:400:2#0=vatavantaṁ
+VA-PLI0079	vattha~N	1	cloth, garment	n647 (p.56), n696 (p.103)
+    here "garment" at 1:9:4#0=vatthaṁ
+VA-PLI0020	vatthu~N	281	story; ground, basis; thing	n282 (p.83), n347 (p.146), n406 (p.205), n459 (p.42)
+    here "story" at 1:2:0#1=Maṭṭhakuṇḍalīvatthu 1:3:0#2=Tissattheravatthu 1:5:0#2=Kāḷayakkhinīvatthu 1:6:0#1=Kosambakavatthu 1:7:0#2=Mahākāḷattheravatthu 1:9:0#1=Devadattavatthu 1:11:0#2=Sāriputtattheravatthu 1:13:0#2=Nandattheravatthu 1:15:0#2=Cundasūkarikavatthu 1:16:0#2=Dhammikaupāsakavatthu 1:17:0#1=Devadattavatthu 1:18:0#2=Sumanadevīvatthu 1:19:0#3=Dvesahāyakabhikkhuvatthu 2:24:0#2=Kumbaghosakaseṭṭhivatthu 2:25:0#1=Cūḷapanthakavatthu 2:26:0#3=Bālanakkhattasaṅghuṭṭhavatthu 2:28:0#2=Mahākassapattheravatthu 2:29:0#6=Pamattāpamattadvesahāyakabhikkhuvatthu 2:30:0#1=Maghavatthu 2:31:0#2=Aññatarabhikkhuvatthu 2:32:0#4=Nigamavāsitissattheravatthu 3:35:0#2=Aññatarabhikkhuvatthu 3:36:0#3=Aññataraukkaṇṭhitabhikkhuvatthu 3:37:0#3=Saṅgharakkhitabhāgineyyattheravatthu 3:38:0#2=Cittahatthattheravatthu 3:40:0#3=Pañcasatabhikkhuvatthu 3:41:0#4=Pūtigattatissattheravatthu 3:42:0#2=Nandagopālakavatthu 3:43:0#1=Soreyyavatthu 4:46:0#3=Marīcikammaṭṭhānikabhikkhuvatthu 4:47:0#1=Viṭaṭūbhavatthu 4:48:0#2=Patipūjikakumārivatthu 4:49:0#3=Macchariyakosiyaseṭṭhivatthu 4:50:0#2=Pāveyyaājīvakavatthu 4:51:0#2=Chattapāṇiupāsakavatthu 4:53:0#1=Visākhāvatthu 4:54:0#3=Ānandattherapañhavatthu 4:56:0#4=Mahākassapattherapiṇḍapātadinnavatthu 4:57:0#3=Godhikattheraparinibbānavatthu 4:58:0#1=Garahadinnavatthu 5:61:0#2=Mahākassapasaddhivihārikavatthu 5:62:0#2=Ānandaseṭṭhivatthu 5:63:0#3=Gaṇṭhibhedakacoravatthu 5:64:0#2=Udāyittheravatthu 5:65:0#3=Tiṁsapāveyyakabhikkhuvatthu 5:66:0#2=Suppabuddhakuṭṭhivatthu 5:67:0#1=Kassakavatthu 5:68:0#2=Sumanamālākāravatthu 5:69:0#2=Uppalavaṇṇattherīvatthu 5:70:0#2=Jambukattheravatthu 5:71:0#2=Ahipetavatthu 5:72:0#3=Saṭṭhikūṭapetavatthu 5:73:0#2=Cittagahapativatthu 5:75:0#4=Vanavāsitissasāmaṇeravatthu 6:77:0#2=Assajipunabbasukavatthu 6:78:0#2=Channattheravatthu 6:79:0#2=Mahākappinattheravatthu 6:80:0#2=Paṇḍitasāmaṇeravatthu 6:81:0#2=Lakuṇḍakabhaddiyattheravatthu 6:82:0#2=Kāṇamātāvatthu 6:83:0#3=Pañcasatabhikkhuvatthu 6:84:0#2=Dhammikattheravatthu 6:85:0#3=Dhammassavanattheravatthu 6:87:0#4=Pañcasataāgantukabhikkhuvatthu 7:91:0#2=Mahākassapattheravatthu 7:92:0#2=Belaṭṭhasīsattheravatthu 7:93:0#2=Anuruddhattheravatthu 7:94:0#2=Mahākaccāyanattheravatthu 7:95:0#2=Sāriputtattheravatthu 7:96:0#5=Kosambivāsitissattherasāmaṇeravatthu 7:97:0#2=Sāriputtattheravatthu 7:98:0#3=Khadiravaniyarevatattheravatthu 7:99:0#2=Aññataraitthivatthu 8:101:0#3=Bāhiyadārucīriyattheravatthu 8:102:0#2=Kuṇḍalakesitherīvatthu 8:104:0#4=Anatthapucchakabrāhmaṇavatthu 8:106:1#2=mātulabrāhmaṇavatthu 8:107:1#1=bhāgineyyavatthu 8:108:1#2=sahāyakabrāhmaṇavatthu 8:109:0#2=Āyuvaḍḍhanakumāravatthu 8:110:0#2=Saṅkiccasāmaṇeravatthu 8:111:0#2=Khāṇukoṇḍaññattheravatthu 8:112:0#2=Sabbadāsattheravatthu 8:113:0#2=Paṭācārātherīvatthu 8:114:0#1=Kisāgotamīvatthu 8:115:0#2=Bahuputtikattherīvatthu 9:117:0#2=Seyyasakattheravatthu 9:118:0#2=Lājadevadhītāvatthu 9:119:0#2=Anāthapiṇḍikaseṭṭhivatthu 9:121:0#3=Asaññataparikkhāravatthu 9:122:0#2=Biḷālapādakaseṭṭhivatthu 9:123:0#2=Mahādhanavāṇijavatthu 9:124:0#2=Kukkuṭamittanesādavatthu 9:125:0#3=Kokasunakhaluddakavatthu 9:126:0#4=Maṇikārakulūpakatissattheravatthu 9:127:0#2=Tayojanavatthu 9:128:0#2=Suppabuddhasakyavatthu 10:130:0#2=Chabbaggiyavatthu 10:131:0#2=Sambahulakumārakavatthu 10:133:0#2=Koṇḍadhānattheravatthu 10:135:0#2=Uposathikaitthīnaṁvatthu 10:136:0#2=Ajagarapetavatthu 10:137:0#2=Mahāmoggallānattheravatthu 10:141:0#3=Bahubhaṇḍikabhikkhuvatthu 10:142:0#2=Santatimahāmattavatthu 10:143:0#3=Pilotikatissattheravatthu 10:145:0#2=Sukhasāmaṇeravatthu 11:147:0#1=Sirimāvatthu 11:148:0#2=Uttarātherīvatthu 11:149:0#3=Sambahulaadhimānikabhikkhuvatthu 11:150:0#3=Janapadakalyāṇīrūpanandātherīvatthu 11:151:0#2=Mallikādevīvatthu 11:152:0#2=Lāḷudāyītheravatthu 11:153:0#1=Udānavatthu 11:155:0#3=Mahādhanaseṭṭhiputtavatthu 12:158:0#4=Upanandasakyaputtattheravatthu 12:159:0#3=Padhānikatissattheravatthu 12:160:0#3=Kumārakassapamātuttherivatthu 12:161:0#2=Mahākālaupāsakavatthu 12:162:0#1=Devadattavatthu 12:163:0#3=Saṅghabhedaparisakkanavatthu 12:164:0#2=Kālattheravatthu 12:165:0#2=Cūḷakālaupāsakavatthu 12:166:0#2=Attadatthattheravatthu 13:168:0#1=Suddhodanavatthu 13:170:0#4=Pañcasatavipassakabhikkhuvatthu 13:171:0#3=Abhayarājakumāravatthu 13:172:0#2=Sammajjanattheravatthu 13:173:0#2=Aṅgulimālattheravatthu 13:174:0#2=Pesakāradhītāvatthu 13:175:0#2=Tiṁsabhikkhuvatthu 13:176:0#2=Ciñcamāṇavikāvatthu 13:177:0#3=Asadisadānavatthu 13:178:0#3=Anāthapiṇḍikaputtakālavatthu 14:181:0#2=Devorohaṇavatthu 14:182:0#3=Erakapattanāgarājavatthu 14:183:0#3=Ānandattherapañhavatthu 14:186:0#3=Anabhiratabhikkhuvatthu 14:188:0#2=Aggidattabrāhmaṇavatthu 14:193:0#3=Ānandattherapañhavatthu 14:194:0#2=Sambahulabhikkhuvatthu 14:195:0#4=Kassapadasabalassasuvaṇṇacetiyavatthu 15:200:0#1=Māravatthu 15:201:0#3=Kosalaraññoparājayavatthu 15:202:0#3=Aññatarakuladārikāvatthu 15:203:0#2=Ekaupāsakavatthu 15:204:0#2=Pasenadikosalavatthu 15:205:0#2=Tissattheravatthu 15:206:0#1=Sakkavatthu 16:212:0#2=Aññatarakuṭumbikavatthu 16:213:0#1=Visākhāvatthu 16:214:0#1=Licchavīvatthu 16:215:0#2=Anitthigandhakumāravatthu 16:216:0#2=Aññatarabrāhmaṇavatthu 16:217:0#3=Pañcasatadārakavatthu 16:218:0#3=Ekaanāgāmittheravatthu 16:219:0#1=Nandiyavatthu 17:222:0#2=Aññatarabhikkhuvatthu 17:223:0#2=Uttarāupāsikavatthu 17:224:0#2=Mahāmoggallānapañhavatthu 17:225:0#3=Buddhapitubrāhmaṇavatthu 17:226:0#2=Puṇṇadāsīvatthu 17:227:0#2=Atulaupāsakavatthu 17:231:0#1=Chabbaggiyavatthu 18:239:0#2=Aññatarabrāhmaṇavatthu 18:240:0#2=Tissattheravatthu 18:241:0#1=Lāḷudāyīvatthu 18:242:0#2=Aññatarakulaputtavatthu 18:244:0#2=Cūḷasāribhikkhuvatthu 18:246:0#2=Pañcaupāsakavatthu 18:249:0#2=Tissadaharavatthu 18:251:0#2=Pañcaupāsakavatthu 18:252:0#2=Meṇḍakaseṭṭhivatthu 18:253:0#2=Ujjhānasaññittheravatthu 18:254:0#2=Subhaddaparibbājakavatthu 19:258:0#1=Chabbaggiyavatthu 19:259:0#3=Ekudānakhīṇāsavavatthu 19:260:0#2=Lakuṇḍakabhaddiyattheravatthu 19:262:0#2=Sambahulabhikkhuvatthu 19:264:0#1=Hatthakavatthu 19:266:0#2=Aññatarabrāhmaṇavatthu 19:268:0#1=Titthiyavatthu 19:270:0#1=Bālisikavatthu 19:271:0#5=Sambahulasīlādisampannabhikkhuvatthu 20:277:0#3=Aniccalakkhaṇavatthu 20:278:0#2=Dukkhalakkhaṇavatthu 20:279:0#3=Anattalakkhaṇavatthu 20:280:0#4=Padhānakammikatissattheravatthu 20:281:0#2=Sūkarapetavatthu 20:282:0#2=Poṭṭhilattheravatthu 20:283:0#3=Pañcamahallakabhikkhuvatthu 20:285:0#2=Suvaṇṇakārattheravatthu 20:286:0#2=Mahādhanavāṇijavatthu 20:287:0#1=Kisāgotamīvatthu 20:288:0#1=Paṭācārāvatthu 21:291:0#3=Kukkuṭaṇḍakhādikāvatthu 21:292:0#2=Bhaddiyānaṁbhikkhūnaṁvatthu 21:294:0#1=Lakuṇḍakabhaddiyavatthu 21:296:0#3=Dārusākaṭikaputtavatthu 21:302:0#2=Vajjiputtakabhikkhuvatthu 21:303:0#2=Cittagahapativatthu 21:304:0#1=Cūḷasubhaddāvatthu 21:305:0#2=Ekavihārittheravatthu 22:307:0#3=Duccaritaphalapīḷitavatthu 22:308:0#3=Vaggumudātīriyabhikkhuvatthu 22:309:0#3=Khemakaseṭṭhiputtavatthu 22:311:0#2=Dubbacabhikkhuvatthu 22:314:0#3=Issāpakataitthivatthu 22:315:0#2=Sambahulabhikkhuvatthu 22:316:0#1=Nigaṇṭhavatthu 22:318:0#2=Titthiyasāvakavatthu 23:323:0#4=Hatthācariyapubbakabhikkhuvatthu 23:324:0#3=Parijiṇṇabrāhmaṇaputtavatthu 23:325:0#2=Pasenadikosalavatthu 23:326:0#2=Sānusāmaṇeravatthu 23:327:0#2=Pāveyyakahatthivatthu 23:328:0#2=Sambahulabhikkhuvatthu 23:331:0#1=Māravatthu 24:338:0#2=Sūkarapotikāvatthu 24:344:0#2=Vibbhantabhikkhuvatthu 24:345:0#2=Bandhanāgāravatthu 24:347:0#2=Khemātherīvatthu 24:348:0#1=Uggasenavatthu 24:349:0#2=Cūḷadhanuggahapaṇḍitavatthu 24:351:0#1=Māravatthu 24:353:0#2=Upakājīvakavatthu 24:354:0#2=Sakkapañhavatthu 24:355:0#3=Aputtakaseṭṭhivatthu 24:356:0#1=Aṅkuravatthu 25:362:0#3=Haṁsaghātakabhikkhuvatthu 25:363:0#1=Kokālikavatthu 25:364:0#2=Dhammārāmattheravatthu 25:365:0#3=Vipakkhasevakabhikkhuvatthu 25:367:0#4=Pañcaggadāyakabrāhmaṇavatthu 25:368:0#2=Sambahulabhikkhuvatthu 25:377:0#3=Pañcasatabhikkhuvatthu 25:378:0#2=Santakāyattheravatthu 25:379:0#2=Naṅgalakulattheravatthu 25:381:0#2=Vakkalittheravatthu 25:382:0#2=Sumanasāmaṇeravatthu 26:384:0#2=Sambahulabhikkhuvatthu 26:385:0#1=Māravatthu 26:386:0#2=Aññatarabrāhmaṇavatthu 26:387:0#2=Ānandattheravatthu 26:388:0#3=Aññatarabrāhmaṇapabbajitavatthu 26:389:0#2=Sāriputtattheravatthu 26:391:0#2=Mahāpajāpatigotamīvatthu 26:392:0#2=Sāriputtattheravatthu 26:393:0#2=Jaṭilabrāhmaṇavatthu 26:394:0#2=Kuhakabrāhmaṇavatthu 26:395:0#1=Kisāgotamīvatthu 26:396:0#2=Ekabrāhmaṇavatthu 26:397:0#3=Uggasenaseṭṭhiputtavatthu 26:398:0#2=Dvebrāhmaṇavatthu 26:399:0#2=Akkosakabhāradvājavatthu 26:400:0#2=Sāriputtattheravatthu 26:401:0#2=Uppalavaṇṇāttherīvatthu 26:402:0#2=Aññatarabrāhmaṇavatthu 26:403:0#2=Khemābhikkhunīvatthu 26:404:0#4=Pabbhāravāsitissattheravatthu 26:405:0#2=Aññatarabhikkhuvatthu 26:406:0#1=Sāmaṇerānaṁvatthu 26:407:0#2=Mahāpanthakattheravatthu 26:408:0#2=Pilindavacchattheravatthu 26:409:0#2=Aññatarattheravatthu 26:410:0#2=Sāriputtattheravatthu 26:411:0#2=Mahāmoggallānattheravatthu 26:412:0#2=Revatattheravatthu 26:413:0#2=Candābhattheravatthu 26:414:0#2=Sīvalittheravatthu 26:415:0#2=Sundarasamuddattheravatthu 26:416:0#2=Jaṭilattheravatthu 26:417:0#2=Naṭaputtakattheravatthu 26:418:0#2=Naṭaputtakattheravatthu 26:419:0#2=Vaṅgīsattheravatthu 26:421:0#2=Dhammadinnāttherīvatthu 26:422:0#2=Aṅgulimālattheravatthu 26:423:0#2=Devahitabrāhmaṇavatthu 26:423:21#0=vatthūni 26:423:74#0=vatthusatāni 26:423:78#0=vatthūnaṁ
+VA-PLI1097	vadati~V	2	to say, to speak	n648 (p.57)
+    here "to say" at 14:184:6#0=vadanti 24:337:2#0=vadāmi
+VA-PLI1783	vadha~N	1	killing; beating	n649 (p.58)
+    here "beating" at 26:399:2#0=vadhabandhañca
+VA-PLI0030	vadhati~V	2	to strike, to kill	n649 (p.58)
+    here "to strike" at 1:3:3#0=avadhi 1:4:2#0=avadhi
+VA-PLI0542	vana~N	13	forest	n649 (p.58), n654 (p.63), n657 (p.66)
+VA-PLI1414	vanatha~N	2	undergrowth, thicket; desire	n649 (p.58)
+    here "undergrowth" at 20:283:10#0=vanathañca
+    here "desire" at 20:284:2#0=vanatho
+VA-PLI0085	vanta~N	5	vomited, thrown off, given up	n650 (p.59)
+    here "thrown off" at 1:10:2#0=vantakasāvassa 7:97:9#0=vantāso 19:261:9#0=vantamalo 19:263:6#0=vantadoso
+    here "vomited, given up" at 25:378:5#0=Vantalokāmiso
+VA-PLI0749	vaya~N	5	passing away, decay; age	n651 (p.60), n658 (p.67)
+    here "passing away" at 8:113:6#1=udayabbayaṁ 8:113:11#1=udayabbayaṁ 25:374:4#1=udayabbayaṁ
+    here "age" at 18:237:0#1=Upanītavayo 19:260:10#0=vayo
+VA-PLI1074	vara~N	4	best, excellent	n651 (p.60), n654 (p.63)
+    here "better" at 13:178:8#0=varaṁ 23:322:10#0=varaṁ
+    here "best" at 19:268:11#0=varamādāya
+    here "excellent" at 23:322:0#0=Varamassatarā
+VA-PLI1775	varattā~N	1	thong, strap	n651 (p.60)
+    here "thong" at 26:398:3#0=varattañca
+VA-PLI1556	varāha~N	1	boar, hog	n651 (p.60)
+    here "boar" at 23:325:8#1=Mahāvarāhova
+VA-PLI0374	vasa~N	2	power, control	n653 (p.62), n654 (p.63), n659 (p.68)
+    here "power" at 4:48:10#0=vasaṁ 20:289:0#2=Etamatthavasaṁ
+VA-PLI1429	vasati~V	1	to live, dwell, stay	n653 (p.62), n659 (p.68)
+    here "live" at 20:286:3#0=vasissāmi
+VA-PLI0722	vassa~N	11	year; rain, rainy season	n210 (p.), n483 (p.66), n654 (p.63)
+    here "year" at 8:106:17#0=vassasataṁ 8:107:4#0=vassasataṁ 8:107:17#0=vassasataṁ 8:110:3#0=vassasataṁ 8:111:3#0=vassasataṁ 8:112:3#0=vassasataṁ 8:113:3#0=vassasataṁ 8:114:3#0=vassasataṁ 8:115:3#0=vassasataṁ
+    here "rain" at 14:186:2#1=kahāpaṇavassena
+    here "rainy season" at 20:286:2#0=vassaṁ
+VA-PLI0418	vassikā~N	2	jasmine	n655 (p.64)
+VA-PLI0017	vahati~V	2	to carry, to draw; to flow	n655 (p.64)
+    here "to draw" at 1:1:15#0=vahato
+    here "to carry" at 24:339:5#1=Mahāvahanti
+VA-PLI0009	vā~P	44	or	n430 (p.13), n639 (p.48), n655 (p.64), n766 (p.173)
+VA-PLI1352	vākkaraṇa~N	1	speech, eloquence	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "eloquence" at 19:262:2#0=vākkaraṇamattena
+VA-PLI0393	vācā~N	12	speech, word	n641 (p.50), n656 (p.65)
+    here "speech" at 4:51:8#0=vācā 4:52:7#0=vācā 7:96:6#0=vācā 17:232:2#0=vācāya 17:232:7#0=vācāya 17:234:4#0=vācāya 20:281:1#0=Vācānurakkhī 25:361:4#0=vācāya 25:362:3#0=Vācāsaṁyato 25:378:2#1=santavāco 26:391:3#0=vācāya
+    here "speech, word" at 8:100:2#0=vācā
+VA-PLI0773	vāṇija~N	4	merchant, trader	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "merchant" at 9:123:0#1=Mahādhanavāṇijavatthu 9:123:1#0=Vāṇijova 20:286:0#1=Mahādhanavāṇijavatthu 25:380:17#0=vāṇijo
+VA-PLI0068	vāta~N	3	wind	n81 (p.60), n642 (p.51), n646 (p.55), n656 (p.65)
+VA-PLI0423	vāti~V	1	to blow	n646 (p.55), n657 (p.66)
+VA-PLI0558	vādin~N	5	speaking; speaker	n657 (p.66)
+    here "speaking" at 6:76:5#1=Niggayhavādiṁ 13:176:4#1=musāvādissa
+    here "speaker" at 17:223:10#2=saccenālikavādinaṁ 22:306:0#2=Abhūtavādī
+    here "one who says" at 26:396:7#1=Bhovādi
+VA-PLI1593	vānara~N	1	monkey	n657 (p.66)
+VA-PLI1260	vāyamati~V	2	to strive, make effort	n658 (p.67)
+    here "strive" at 18:236:4#0=vāyama 18:238:4#0=vāyama
+VA-PLI1789	vāri~N	1	water	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0268	vārija~N	1	fish (born in water)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1213	vāreti~V	1	to hold back, to restrain	n658 (p.67)
+    here "hold back" at 17:222:7#0=vāraye
+VA-PLI1265	vāsa~N	1	dwelling, stay; resting place	n653 (p.62), n654 (p.63), n659 (p.68)
+    here "resting place" at 18:237:6#0=Vāso
+VA-PLI0254	vāsin~N	4	dwelling, living (in)	n659 (p.68), n660 (p.69)
+    here "dwelling" at 2:32:0#1=Nigamavāsitissattheravatthu
+    here "living (in)" at 5:75:0#1=Vanavāsitissasāmaṇeravatthu 7:96:0#1=Kosambivāsitissattherasāmaṇeravatthu
+    here "dweller" at 26:404:0#1=Pabbhāravāsitissattheravatthu
+VA-PLI1058	vāhinī~N	1	army	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1682	vigata~N	1	gone, free from	n663 (p.72)
+    here "gone, removed" at 24:359:7#0=vigaticchesu
+VA-PLI0347	vicinati~V	2	to examine, to search out; to pick	n665 (p.74)
+    here "to examine" at 4:44:3#0=vicessati 4:45:2#0=vicessati
+VA-PLI1432	vicinteti~V	1	to think, plan, reflect	n665 (p.74)
+    here "think" at 20:286:8#0=vicinteti
+VA-PLI0049	vijānāti~V	10	to understand, to know	n666 (p.75)
+    here "to understand" at 1:6:4#0=vijānanti 1:6:10#0=vijānanti 3:38:3#1=avijānato 5:60:10#1=avijānataṁ 5:64:9#0=vijānāti 5:65:8#0=vijānāti 13:171:11#0=vijānataṁ 14:186:10#0=viññāya
+    here "to know" at 25:374:9#0=vijānataṁ
+    here "to learn" at 26:392:3#0=vijāneyya
+VA-PLI1578	vijita~N	1	conquered; kingdom	n666 (p.75), n695 (p.102)
+    here "conquered" at 23:329:10#0=vijitaṁ
+VA-PLI1837	vijitāvin~N	1	victorious, conqueror	n666 (p.75)
+    here "victorious" at 26:422:5#0=vijitāvinaṁ
+VA-PLI0647	vijjati~V	13	to be found, to exist	n666 (p.75)
+    here "to exist" at 7:90:7#0=vijjati 26:385:7#0=vijjati 26:410:4#0=vijjanti 26:411:3#0=vijjanti
+    here "to be found" at 9:127:10#0=vijjatī 9:128:10#0=vijjatī 10:134:12#0=vijjati 10:143:5#0=vijjati 14:186:5#0=vijjati 16:211:10#0=vijjanti
+    here "is found" at 17:228:7#0=vijjati 18:235:13#0=vijjati 18:237:14#0=vijjati
+VA-PLI0897	vijjā~N	2	knowledge, true knowledge	n666 (p.75), n667 (p.76)
+    here "knowledge" at 10:144:15#1=Sampannavijjācaraṇā
+    here "true knowledge" at 18:243:3#1=avijjā
+VA-PLI0330	viññāṇa~N	1	consciousness	n668 (p.77)
+VA-PLI1807	viññāpana~N	1	instructive, informative	n668 (p.77)
+    here "instructive" at 26:408:2#0=viññāpaniṁ
+VA-PLI0473	viññu~N	2	wise, intelligent	n668 (p.77)
+    here "wise" at 5:65:3#0=viññū 17:229:1#0=viññū
+VA-PLI1657	vitakka~N	2	thought, reasoning	n669 (p.78)
+    here "thought" at 24:349:1#0=Vitakkamathitassa 24:350:0#0=Vitakkūpasame
+VA-PLI0876	vitiṇṇa~N	2	crossed over, gone beyond	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "overcome" at 10:141:14#1=avitiṇṇakaṅkhaṁ
+    here "given up" at 13:176:6#0=Vitiṇṇaparalokassa
+VA-PLI1674	vidū~N	1	knowing, knower	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "knowing" at 24:353:2#1=sabbavidūhamasmi
+VA-PLI1371	viddasu~N	1	wise, knowing	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "wise" at 19:268:6#1=aviddasu
+VA-PLI0896	vinicchaya~N	1	discernment, judgement	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "investigation" at 10:144:13#1=dhammavinicchayena
+VA-PLI1631	vinodeti~V	1	to dispel, remove	n674 (p.83)
+    here "to dispel" at 24:343:8#0=vinodaye
+VA-PLI0316	vindati~V	6	to know; to find, to obtain	n674 (p.83)
+    here "to know" at 3:40:3#0=viditvā 4:46:3#0=viditvā 26:419:3#0=vedi 26:423:3#0=vedi
+    here "to find" at 4:57:8#0=vindati
+    here "find" at 20:280:13#0=vindati
+VA-PLI1700	vipakkha~N	1	opposing, hostile side	n675 (p.84)
+    here "the opposing side" at 25:365:0#0=Vipakkhasevakabhikkhuvatthu
+VA-PLI1033	vipassaka~N	1	one who sees, observer	n676 (p.85)
+    here "practising insight" at 13:170:0#2=Pañcasatavipassakabhikkhuvatthu
+VA-PLI1051	vipassati~V	2	to see clearly	n676 (p.85)
+VA-PLI0487	vipāka~N	2	result, fruit (of action)	n676 (p.85)
+    here "result, fruit (of action)" at 5:67:12#0=vipākaṁ 5:68:11#0=vipākaṁ
+VA-PLI0523	vipāteti~V	1	to split, to destroy	n676 (p.85)
+    here "to split" at 5:72:10#0=vipātayaṁ
+VA-PLI0217	vipula~N	3	great, abundant	n454 (p.37), n676 (p.85)
+    here "abundant" at 2:27:8#0=vipulaṁ
+    here "great" at 21:290:3#0=vipulaṁ 21:290:9#0=vipulaṁ
+VA-PLI0623	vippajahati~V	2	to give up, to abandon	n677 (p.86)
+    here "to abandon" at 6:87:3#0=vippahāya
+    here "give up" at 17:221:2#0=vippajaheyya
+VA-PLI1728	vippamuñcati~V	1	to shed, release completely	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to cast off" at 25:377:9#0=vippamuñcetha
+VA-PLI0643	vippamutta~N	6	released, fully freed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "fully freed" at 7:90:2#0=vippamuttassa 16:215:8#0=vippamuttassa 16:216:8#0=vippamuttassa
+    here "freed" at 16:212:8#0=vippamuttassa 16:213:8#0=vippamuttassa 16:214:8#0=vippamuttassa
+VA-PLI0575	vippasanna~N	3	clear, serene	n677 (p.86)
+    here "clear, serene" at 6:79:4#0=vippasannena
+    here "clear" at 6:82:4#0=vippasanno 26:413:4#0=vippasannamanāvilaṁ
+VA-PLI0597	vippasīdati~V	1	to become clear, to become calm	n677 (p.86)
+    here "to become calm" at 6:82:9#0=vippasīdanti
+VA-PLI1633	vibbhanta~N	1	strayed, lapsed (from monkhood)	n678 (p.87)
+    here "lapsed (from monkhood)" at 24:344:0#0=Vibbhantabhikkhuvatthu
+VA-PLI1411	vibhava~N	1	decline, loss; non-existence; wealth	n329 (p.128), n678 (p.87)
+    here "decline" at 20:282:11#0=vibhavāya
+VA-PLI1855	vibhāvin~N	1	revealer, one who makes clear	n679 (p.88)
+    here "explaining" at 26:423:76#2=catusaccavibhāvinā
+VA-PLI1818	vimala~N	1	stainless, pure	n682 (p.89)
+    here "stainless" at 26:413:2#0=vimalaṁ
+VA-PLI0430	vimutta~N	4	freed, released	n683 (p.90)
+    here "freed" at 4:57:4#2=Sammadaññāvimuttānaṁ 7:96:10#2=Sammadaññāvimuttassa 24:348:10#0=vimuttamānaso 24:353:8#0=vimutto
+VA-PLI0657	vimokkha~N	2	liberation, release	n683 (p.90)
+    here "liberation" at 7:92:9#0=vimokkho 7:93:9#0=vimokkho
+VA-PLI1591	viya~P	2	like, as	n684 (p.91)
+    here "like" at 24:334:5#0=viya 25:377:2#0=viya
+VA-PLI1743	viraja~N	2	stainless, free from dust	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "free from impurity" at 26:386:2#0=virajamāsīnaṁ 26:412:7#0=virajaṁ
+VA-PLI1382	virāga~N	2	dispassion, fading of desire	n685 (p.92)
+    here "dispassion" at 20:273:5#0=Virāgo 24:343:10#0=virāgamattano
+VA-PLI0673	virujjhati~V	1	to oppose; to be angry, resent	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to be angry, resent" at 7:95:3#0=virujjhati
+VA-PLI1802	viruddha~N	2	hostile, opposed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "hostile, opposing" at 26:406:1#1=Aviruddhaṁ 26:406:2#0=viruddhesu
+VA-PLI0387	viloma~N	1	contrary, offensive (word)	n688 (p.95)
+    here "offensive (word)" at 4:50:3#0=vilomāni
+VA-PLI0803	vivara~N	2	cleft, opening, hollow	n689 (p.96)
+    here "cleft" at 9:127:7#0=vivaraṁ 9:128:7#0=vivaraṁ
+VA-PLI1378	vivitta~N	1	secluded, solitary	n689 (p.96)
+    here "secluded" at 19:271:9#0=vivittasayanena
+VA-PLI0551	viveka~N	2	seclusion, detachment	n689 (p.96)
+    here "seclusion" at 5:75:13#0=vivekamanubrūhaye 6:87:9#0=Viveke
+VA-PLI0775	visa~N	3	poison	n131 (p.108), n690 (p.97)
+VA-PLI0961	visaṅkhata~N	1	dismantled, shattered	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "dismantled" at 11:154:11#0=visaṅkhataṁ
+VA-PLI0962	visaṅkhāra~N	1	the unconditioned	n690 (p.97)
+VA-PLI1079	visattikā~N	2	clinging, attachment	n690 (p.97)
+    here "clinging" at 14:180:2#0=visattikā 24:335:6#0=visattikā
+VA-PLI1742	visaṁyutta~N	5	unfettered, detached	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "unbound" at 26:385:9#0=visaṁyuttaṁ 26:397:8#0=visaṁyuttaṁ 26:402:7#0=visaṁyuttaṁ 26:410:10#0=visaṁyuttaṁ 26:417:7#2=Sabbayogavisaṁyuttaṁ
+VA-PLI1037	visīdati~V	1	to sink, to founder	n691 (p.98)
+    here "to sink down" at 13:171:8#0=visīdanti
+VA-PLI1017	visujjhati~V	1	to become pure	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0130	visuddhi~N	5	purity, purification	n197 (p.), n786 (p.193)
+    here "purity" at 1:16:13#1=kammavisuddhimattano
+    here "purification" at 20:274:4#0=visuddhiyā 20:277:12#0=visuddhiyā 20:278:12#0=visuddhiyā 20:279:12#0=visuddhiyā
+VA-PLI0172	visesa~N	1	distinction, difference	n692 (p.99)
+    here "distinction" at 2:22:1#0=visesato
+VA-PLI0642	visoka~N	1	free from sorrow	n692 (p.99)
+VA-PLI1020	visodheti~V	3	to purify, to cleanse	n692 (p.99)
+    here "to purify" at 12:165:17#0=visodhaye
+    here "purify" at 20:281:11#0=visodhaye 20:289:7#0=visodhaye
+VA-PLI1364	vissa~N	1	foul-smelling; all	n693 (p.100)
+    here "all" at 19:266:9#0=Vissaṁ
+VA-PLI1163	vissāsa~N	2	trust, confidence	n693 (p.100)
+    here "trust" at 15:204:5#0=Vissāsaparamā
+    here "confidence" at 19:272:4#0=vissāsamāpādi
+VA-PLI0119	vihaññati~V	2	to be troubled, to be vexed	n693 (p.100)
+    here "to be troubled" at 1:15:11#0=vihaññati
+    here "to be vexed" at 5:62:7#0=vihaññati
+VA-PLI0057	viharati~V	7	to live, to dwell	n694 (p.101)
+    here "to live" at 1:7:2#0=viharantaṁ 1:8:1#0=viharantaṁ 7:98:12#0=viharanti 15:197:7#0=viharāma 15:198:7#0=viharāma 15:199:7#0=viharāma 25:379:10#0=vihāhisi
+VA-PLI0428	vihārin~N	4	dwelling, living (in)	n694 (p.101)
+    here "living (in)" at 4:57:3#2=appamādavihārinaṁ
+    here "living" at 23:328:7#1=sādhuvihāridhīraṁ 23:329:7#1=sādhuvihāridhīraṁ
+    here "living in" at 25:368:1#1=Mettāvihārī
+VA-PLI0819	vihiṁsati~V	1	to hurt, to harm	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to harm" at 10:131:5#0=vihiṁsati
+VA-PLI1099	viheṭheti~V	1	to harass, to hurt	n694 (p.101)
+    here "to harass" at 14:184:16#0=viheṭhayanto
+VA-PLI0696	vīta~N	7	free from, without	n695 (p.102)
+    here "free from" at 7:99:7#0=Vītarāgā 24:351:3#0=vītataṇho 24:352:0#0=Vītataṇho 24:356:8#0=vītarāgesu 24:357:7#0=vītadosesu 24:358:7#0=vītamohesu 26:385:8#0=Vītaddaraṁ
+VA-PLI1830	vīra~N	2	hero; heroic	n696 (p.103)
+    here "hero" at 26:418:7#0=vīraṁ 26:422:3#0=vīraṁ
+VA-PLI0064	vīriya~N	5	energy, effort	n686 (p.93)
+    here "energy" at 1:7:8#1=hīnavīriyaṁ 1:8:8#1=āraddhavīriyaṁ 8:112:6#1=hīnavīriyo 8:112:10#0=vīriyamārabhato 10:144:10#0=vīriyena
+VA-PLI1858	vīsati~N	2	twenty	n690 (p.97), n696 (p.103)
+VA-PLI1440	vīsatima~N	1	twentieth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0464	vuccati~V	11	to be called	no OCR hit: find by alphabet (ped-find.mts heads)

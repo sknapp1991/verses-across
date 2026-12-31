@@ -1,0 +1,691 @@
+at	k	lemma	pos	here
+1:1:0	1	pubbaṅgama	N	leading
+1:1:1	0	dhamma	N	things, phenomena
+1:1:2	1	seṭṭha	N	chief
+1:1:3	1	maya	N	made of
+1:1:6	0	paduṭṭha	N	corrupted
+1:1:7	0	bhāsati	V	to speak
+1:1:9	0	karoti	V	to do
+1:1:11	0	tato	P	from that
+1:1:12	0	ta	PRON	him
+1:1:13	0	dukkha	N	suffering
+1:1:14	1	iva	P	like
+1:1:15	0	vahati	V	to draw
+1:1:16	0	pada	N	foot
+1:2:0	1	vatthu	N	story
+1:2:1	1	pubbaṅgama	N	leading
+1:2:2	0	dhamma	N	things, phenomena
+1:2:3	1	seṭṭha	N	chief
+1:2:4	1	maya	N	made of
+1:2:7	0	pasanna	N	serene
+1:2:8	0	bhāsati	V	to speak
+1:2:10	0	karoti	V	to do
+1:2:12	0	tato	P	from that
+1:2:13	0	ta	PRON	him
+1:2:14	0	sukha	N	happiness
+1:2:15	0	chāyā	N	shadow
+1:2:15	1	iva	P	like
+1:2:16	0	a	P	not
+1:2:16	1	apāyin	N	departing
+1:3:0	1	thera	N	elder
+1:3:0	2	vatthu	N	story
+1:3:1	0	akkosati	V	to abuse
+1:3:2	0	ahaṁ	PRON	me
+1:3:3	0	vadhati	V	to strike
+1:3:4	0	ahaṁ	PRON	me
+1:3:5	0	jināti	V	to conquer
+1:3:6	0	ahaṁ	PRON	me
+1:3:7	0	harati	V	to rob
+1:3:8	0	ahaṁ	PRON	my
+1:3:9	0	ya	PRON	those who
+1:3:11	0	ta	PRON	it
+1:3:13	0	vera	N	hatred
+1:3:14	0	ta	PRON	their
+1:3:16	0	sammati	V	to cease
+1:4:0	0	akkosati	V	to abuse
+1:4:1	0	ahaṁ	PRON	me
+1:4:2	0	vadhati	V	to strike
+1:4:3	0	ahaṁ	PRON	me
+1:4:4	0	jināti	V	to conquer
+1:4:5	0	ahaṁ	PRON	me
+1:4:6	0	harati	V	to rob
+1:4:7	0	ahaṁ	PRON	my
+1:4:8	0	ya	PRON	those who
+1:4:10	0	ta	PRON	it
+1:4:12	0	vera	N	hatred
+1:4:13	0	ta	PRON	in them
+1:4:13	1	upasammati	V	to be calmed
+1:5:0	1	yakkhinī	N	ogress
+1:5:0	2	vatthu	N	story
+1:5:2	0	hi	P	for
+1:5:3	0	vera	N	hatred
+1:5:4	0	vera	N	hatred
+1:5:5	0	sammati	V	to cease
+1:5:5	1	idha	P	here, in this world
+1:5:6	0	kudācanaṁ	P	ever
+1:5:7	0	a	P	not
+1:5:7	1	vera	N	hatred
+1:5:9	0	sammati	V	to cease
+1:5:10	0	eta	PRON	this
+1:5:11	0	dhamma	N	nature, quality
+1:5:12	0	sanantana	N	eternal
+1:6:0	1	vatthu	N	story
+1:6:1	0	para	N	other
+1:6:4	0	vijānāti	V	to understand
+1:6:5	0	ahaṁ	PRON	we
+1:6:5	1	ettha	P	here
+1:6:6	0	yamati	V	to come to an end
+1:6:7	0	ya	PRON	those who
+1:6:9	0	tattha	P	there
+1:6:10	0	vijānāti	V	to understand
+1:6:11	0	tato	P	from that
+1:6:12	0	sammati	V	to cease
+1:6:13	0	medhaga	N	quarrel
+1:7:0	1	thera	N	elder
+1:7:0	2	vatthu	N	story
+1:7:1	0	subha	N	the attractive
+1:7:1	1	anupassin	N	contemplating
+1:7:2	0	viharati	V	to live
+1:7:4	0	a	P	un-
+1:7:4	1	saṁvuta	N	restrained
+1:7:5	0	bhojana	N	food
+1:7:6	1	a	P	not
+1:7:7	0	kusīta	N	lazy
+1:7:8	0	hīna	N	lacking
+1:7:8	1	vīriya	N	energy
+1:7:9	0	ta	PRON	him
+1:7:10	0	ve	P	indeed
+1:7:11	0	pasahati	V	to overpower
+1:7:14	1	iva	P	like
+1:8:0	0	a	P	not
+1:8:0	1	subha	N	the attractive
+1:8:0	2	anupassin	N	contemplating
+1:8:1	0	viharati	V	to live
+1:8:4	0	bhojana	N	food
+1:8:7	0	saddha	N	faithful
+1:8:8	0	āraddha	N	roused
+1:8:8	1	vīriya	N	energy
+1:8:9	0	ta	PRON	him
+1:8:10	0	ve	P	indeed
+1:8:11	1	pasahati	V	to overpower
+1:8:14	0	sela	N	rock
+1:8:14	1	iva	P	like
+1:8:15	0	pabbata	N	mountain
+1:9:0	1	vatthu	N	story
+1:9:1	0	a	P	not
+1:9:1	1	nikkasāva	N	free from impurity
+1:9:2	0	kāsāva	N	saffron robe
+1:9:3	0	ya	PRON	he who
+1:9:4	0	vattha	N	garment
+1:9:5	0	paridahati	V	to put on
+1:9:6	0	apeta	N	devoid of
+1:9:7	0	dama	N	self-control
+1:9:7	1	sacca	N	truth
+1:9:9	0	ta	PRON	he
+1:9:10	0	kāsāva	N	saffron robe
+1:9:10	1	arahati	V	to deserve
+1:10:0	0	ya	PRON	he who
+1:10:2	0	vanta	N	thrown off
+1:10:2	1	kasāva	N	impurity
+1:10:4	0	susamāhita	N	well composed
+1:10:5	0	upeta	N	endowed with
+1:10:6	0	dama	N	self-control
+1:10:6	1	sacca	N	truth
+1:10:7	0	ta	PRON	he
+1:10:8	0	ve	P	indeed
+1:10:9	0	kāsāva	N	saffron robe
+1:10:9	1	arahati	V	to deserve
+1:11:0	1	thera	N	elder
+1:11:0	2	vatthu	N	story
+1:11:1	0	a	P	not
+1:11:1	1	sāra	N	essence
+1:11:2	0	sāra	N	essence
+1:11:2	1	matin	N	imagining (as)
+1:11:3	0	sāra	N	essence
+1:11:4	1	a	P	not
+1:11:4	2	sāra	N	essence
+1:11:4	3	dassin	N	seeing
+1:11:5	0	ta	PRON	they
+1:11:6	0	sāra	N	essence
+1:11:7	1	adhigacchati	V	to attain
+1:11:8	0	micchā	P	wrongly, false
+1:11:8	1	saṅkappa	N	thought
+1:11:8	2	gocara	N	pasture, range
+1:12:0	0	sāra	N	essence
+1:12:1	0	sāra	N	essence
+1:12:3	0	a	P	not
+1:12:3	1	sāra	N	essence
+1:12:4	0	a	P	not
+1:12:4	1	sāra	N	essence
+1:12:5	0	ta	PRON	they
+1:12:6	0	sāra	N	essence
+1:12:7	0	adhigacchati	V	to attain
+1:12:8	0	sammā	P	right
+1:12:8	1	saṅkappa	N	thought
+1:12:8	2	gocara	N	pasture, range
+1:13:0	0	Nanda	NAME	Nanda (a monk)
+1:13:0	1	thera	N	elder
+1:13:0	2	vatthu	N	story
+1:13:1	0	yathā	P	just as
+1:13:2	0	agāra	N	house
+1:13:5	0	samativijjhati	V	to penetrate
+1:13:6	0	eva	P	so
+1:13:7	0	a	P	un-
+1:13:7	1	bhāvita	N	developed
+1:13:8	0	citta	N	mind
+1:13:9	0	rāga	N	lust
+1:13:10	0	samativijjhati	V	to penetrate
+1:14:0	0	yathā	P	just as
+1:14:1	0	agāra	N	house
+1:14:5	0	samativijjhati	V	to penetrate
+1:14:6	0	eva	P	so
+1:14:8	0	citta	N	mind
+1:14:9	0	rāga	N	lust
+1:14:11	0	samativijjhati	V	to penetrate
+1:15:0	1	sūkarika	N	pork butcher
+1:15:0	2	vatthu	N	story
+1:15:1	0	idha	P	here, in this world
+1:15:2	0	socati	V	to grieve
+1:15:3	0	pecca	P	after death
+1:15:4	0	socati	V	to grieve
+1:15:5	0	pāpa	N	evil deed
+1:15:5	1	kārin	N	doer
+1:15:7	0	socati	V	to grieve
+1:15:8	0	ta	PRON	he
+1:15:9	0	socati	V	to grieve
+1:15:10	0	ta	PRON	he
+1:15:11	0	vihaññati	V	to be troubled
+1:15:13	0	kamma	N	deed (kamma)
+1:15:13	1	kiliṭṭha	N	defiled
+1:15:13	2	attan	N	oneself
+1:16:0	0	Dhammika	NAME	Dhammika (a lay follower)
+1:16:0	2	vatthu	N	story
+1:16:1	0	idha	P	here, in this world
+1:16:3	0	pecca	P	after death
+1:16:5	0	kata	N	done
+1:16:5	1	puñña	N	good deed
+1:16:8	0	ta	PRON	he
+1:16:10	0	ta	PRON	he
+1:16:13	0	kamma	N	deed (kamma)
+1:16:13	1	visuddhi	N	purity
+1:16:13	2	attan	N	oneself
+1:17:0	1	vatthu	N	story
+1:17:1	0	idha	P	here, in this world
+1:17:2	0	tappati	V	to be tormented
+1:17:3	0	pecca	P	after death
+1:17:4	0	tappati	V	to be tormented
+1:17:5	0	pāpa	N	evil deed
+1:17:5	1	kārin	N	doer
+1:17:7	0	tappati	V	to be tormented
+1:17:8	0	pāpa	N	evil
+1:17:9	0	ahaṁ	PRON	by me
+1:17:10	0	kata	N	done
+1:17:11	0	tappati	V	to be tormented
+1:17:12	0	bhiyyo	P	more
+1:17:13	0	tappati	V	to be tormented
+1:17:14	0	duggati	N	bad destination
+1:17:15	0	gata	N	gone to
+1:18:0	1	devī	N	lady
+1:18:0	2	vatthu	N	story
+1:18:1	0	idha	P	here, in this world
+1:18:2	0	nandati	V	to rejoice
+1:18:3	0	pecca	P	after death
+1:18:4	0	nandati	V	to rejoice
+1:18:5	0	kata	N	done
+1:18:5	1	puñña	N	good deed
+1:18:7	0	nandati	V	to rejoice
+1:18:8	0	puñña	N	merit
+1:18:9	0	ahaṁ	PRON	by me
+1:18:10	0	kata	N	done
+1:18:11	0	nandati	V	to rejoice
+1:18:12	0	bhiyyo	P	more
+1:18:13	0	nandati	V	to rejoice
+1:18:14	0	suggati	N	happy destination
+1:18:15	0	gata	N	gone to
+1:19:0	1	sahāyaka	N	friend
+1:19:0	3	vatthu	N	story
+1:19:1	0	bahu	N	much
+1:19:1	1	api	P	even
+1:19:3	0	saṁhita	N	sacred text
+1:19:4	0	bhāsati	V	to speak
+1:19:6	0	ta	PRON	that
+1:19:6	1	kara	N	doer
+1:19:7	0	hoti	V	to be
+1:19:8	0	nara	N	man
+1:19:9	0	pamatta	N	heedless
+1:19:10	1	iva	P	like
+1:19:11	0	go	N	cow
+1:19:13	0	para	N	other
+1:19:15	0	bhāgavant	N	partaker
+1:19:16	0	sāmañña	N	monastic life
+1:19:17	0	hoti	V	to be
+1:20:0	0	appa	N	little
+1:20:0	1	api	P	even
+1:20:2	0	saṁhita	N	sacred text
+1:20:3	0	bhāsati	V	to speak
+1:20:4	0	dhamma	N	the Dhamma (teaching)
+1:20:5	0	hoti	V	to be
+1:20:6	1	cārin	N	practising
+1:20:7	0	rāga	N	lust
+1:20:8	0	dosa	N	hatred
+1:20:9	0	pajahati	V	to give up
+1:20:11	0	sammā	P	rightly
+1:20:11	1	pajānāti	V	to understand
+1:20:12	1	citta	N	mind
+1:20:13	0	a	P	not
+1:20:13	1	upādiyati	V	to cling
+1:20:14	0	idha	P	here, in this world
+1:20:16	0	huraṁ	P	in the next world
+1:20:18	0	ta	PRON	he
+1:20:19	0	bhāgavant	N	partaker
+1:20:20	0	sāmañña	N	monastic life
+1:20:21	0	hoti	V	to be
+1:20:22	0	yamaka	N	pair
+1:20:22	1	vagga	N	chapter
+2:21:0	0	a	P	not
+2:21:0	1	pamāda	N	heedlessness
+2:21:1	0	a	P	not
+2:21:1	2	pada	N	state, place
+2:21:2	0	pamāda	N	heedlessness
+2:21:4	0	pada	N	state, place
+2:21:5	0	a	P	not
+2:21:5	1	pamatta	N	heedless
+2:21:8	0	ya	PRON	those who
+2:21:9	0	pamatta	N	heedless
+2:21:10	0	yathā	P	just as
+2:22:0	0	eva	P	thus
+2:22:1	0	visesa	N	distinction
+2:22:3	0	a	P	not
+2:22:3	1	pamāda	N	heedlessness
+2:22:4	0	paṇḍita	N	wise person
+2:22:5	0	a	P	not
+2:22:5	1	pamāda	N	heedlessness
+2:22:7	0	ariya	N	noble one
+2:22:8	0	gocara	N	sphere
+2:22:9	0	rata	N	delighting in
+2:23:0	0	ta	PRON	they
+2:23:1	0	jhāyin	N	meditating
+2:23:2	0	sātatika	N	persevering
+2:23:3	0	nicca	N	always
+2:23:4	0	daḷha	N	firm
+2:23:4	1	parakkama	N	effort
+2:23:5	0	phusati	V	to reach
+2:23:6	0	dhīra	N	wise
+2:23:7	0	nibbāna	N	nibbana
+2:23:8	0	yogakkhema	N	security from bondage
+2:23:9	0	a	P	un-
+2:23:9	1	uttara	N	higher
+2:24:0	1	seṭṭhi	N	rich merchant
+2:24:0	2	vatthu	N	story
+2:24:1	0	uṭṭhānavant	N	energetic
+2:24:3	0	suci	N	pure
+2:24:3	1	kamma	N	deed
+2:24:4	0	nisāmeti	V	to consider
+2:24:4	1	kārin	N	doer
+2:24:5	0	saññata	N	self-controlled
+2:24:6	0	dhamma	N	the Dhamma (teaching)
+2:24:7	0	a	P	not
+2:24:7	1	pamatta	N	heedless
+2:24:8	0	yaso	N	fame
+2:24:8	1	abhivaḍḍhati	V	to grow
+2:25:0	1	vatthu	N	story
+2:25:1	0	uṭṭhāna	N	effort
+2:25:1	1	a	P	not
+2:25:1	2	pamāda	N	heedlessness
+2:25:2	0	saṁyama	N	restraint
+2:25:3	0	dama	N	self-control
+2:25:5	0	dīpa	N	island
+2:25:6	0	karoti	V	to make
+2:25:7	0	medhāvin	N	wise
+2:25:8	0	ya	PRON	which
+2:25:10	1	abhikīrati	V	to overwhelm
+2:26:0	0	bāla	N	fool
+2:26:0	1	nakkhatta	N	festival
+2:26:0	2	saṅghuṭṭha	N	proclaimed
+2:26:0	3	vatthu	N	story
+2:26:1	0	pamāda	N	heedlessness
+2:26:1	1	anuyuñjati	V	to devote oneself to
+2:26:2	0	bāla	N	fool
+2:26:3	0	dummedhin	N	unwise
+2:26:4	0	jana	N	people
+2:26:5	0	a	P	not
+2:26:5	1	pamāda	N	heedlessness
+2:26:6	0	medhāvin	N	wise
+2:26:7	0	dhana	N	wealth
+2:26:8	0	seṭṭha	N	best
+2:26:8	1	iva	P	like
+2:26:9	0	rakkhati	V	to guard
+2:27:1	0	pamāda	N	heedlessness
+2:27:1	1	anuyuñjati	V	to devote oneself to
+2:27:3	0	kāma	N	sensual pleasure
+2:27:3	1	rati	N	delight
+2:27:3	2	santhava	N	intimacy
+2:27:4	0	a	P	not
+2:27:4	1	pamatta	N	heedless
+2:27:5	0	hi	P	for
+2:27:6	0	jhāyati	V	to meditate
+2:27:7	0	pappoti	V	to attain
+2:27:8	0	vipula	N	abundant
+2:27:9	0	sukha	N	happiness
+2:28:0	1	thera	N	elder
+2:28:0	2	vatthu	N	story
+2:28:1	0	pamāda	N	heedlessness
+2:28:2	0	a	P	not
+2:28:2	1	pamāda	N	heedlessness
+2:28:4	0	nudati	V	to drive away
+2:28:5	0	paṇḍita	N	wise person
+2:28:6	0	paññā	N	wisdom
+2:28:6	1	pāsāda	N	palace
+2:28:6	2	āruhati	V	to climb
+2:28:7	0	a	P	not
+2:28:7	1	soka	N	sorrow
+2:28:9	0	pajā	N	people
+2:28:10	0	pabbata	N	mountain
+2:28:10	1	ṭha	N	standing (on)
+2:28:10	2	iva	P	like
+2:28:11	0	bhūmi	N	ground
+2:28:11	1	ṭha	N	standing (on)
+2:28:12	0	dhīra	N	wise
+2:28:13	0	bāla	N	fool
+2:28:14	0	avekkhati	V	to look at
+2:29:0	0	pamatta	N	heedless
+2:29:0	1	a	P	not
+2:29:0	2	pamatta	N	heedless
+2:29:0	4	sahāyaka	N	friend
+2:29:0	6	vatthu	N	story
+2:29:1	0	a	P	not
+2:29:1	1	pamatta	N	heedless
+2:29:2	0	pamatta	N	heedless
+2:29:3	0	sutta	N	asleep
+2:29:4	0	bahu	N	much
+2:29:4	1	jāgara	N	watchful
+2:29:5	0	a	P	not
+2:29:5	1	bala	N	strength
+2:29:5	3	iva	P	like
+2:29:6	0	sīgha	N	swift
+2:29:7	0	jahati	V	to leave
+2:30:0	0	Magha	NAME	Magha (a young man, later Sakka)
+2:30:0	1	vatthu	N	story
+2:30:1	0	a	P	not
+2:30:1	1	pamāda	N	heedlessness
+2:30:2	0	Maghavant	NAME	Maghavā (Sakka, king of the gods)
+2:30:3	0	deva	N	god
+2:30:4	0	seṭṭhatā	N	supremacy
+2:30:5	0	gata	N	gone to
+2:30:6	0	a	P	not
+2:30:6	1	pamāda	N	heedlessness
+2:30:8	0	pamāda	N	heedlessness
+2:30:9	0	garahita	N	blamed
+2:31:0	0	aññatara	N	a certain
+2:31:0	2	vatthu	N	story
+2:31:1	0	a	P	not
+2:31:1	1	pamāda	N	heedlessness
+2:31:1	2	rata	N	delighting in
+2:31:3	0	pamāda	N	heedlessness
+2:31:4	0	bhaya	N	danger
+2:31:4	1	dassin	N	seeing
+2:31:6	0	saṁyojana	N	fetter
+2:31:7	0	aṇu	N	small
+2:31:8	0	thūla	N	coarse, large
+2:31:10	1	iva	P	like
+2:32:0	1	vāsin	N	dwelling
+2:32:0	3	thera	N	elder
+2:32:0	4	vatthu	N	story
+2:32:1	0	a	P	not
+2:32:1	1	pamāda	N	heedlessness
+2:32:1	2	rata	N	delighting in
+2:32:3	0	pamāda	N	heedlessness
+2:32:4	0	bhaya	N	danger
+2:32:4	1	dassin	N	seeing
+2:32:6	0	a	P	not
+2:32:6	1	bhabba	N	capable
+2:32:7	0	parihāna	N	falling away
+2:32:8	0	nibbāna	N	nibbana
+2:32:8	1	eva	P	indeed
+2:32:9	0	santika	N	presence
+2:32:10	0	a	P	not
+2:32:10	1	pamāda	N	heedlessness
+2:32:10	2	vagga	N	chapter
+3:33:0	0	phandana	N	trembling
+3:33:1	0	capala	N	fickle
+3:33:2	0	citta	N	mind
+3:33:5	0	uju	N	straight
+3:33:6	0	karoti	V	to make
+3:33:7	0	medhāvin	N	wise
+3:33:8	1	kāra	N	maker
+3:33:8	2	iva	P	like
+3:33:9	0	tejana	N	arrow
+3:34:0	1	iva	P	like
+3:34:2	0	khitta	N	thrown
+3:34:3	0	oka	N	water
+3:34:3	1	oka	N	home
+3:34:3	2	ubbhata	N	pulled out
+3:34:4	0	pariphandati	V	to quiver
+3:34:4	1	ima	PRON	this
+3:34:5	0	citta	N	mind
+3:34:6	1	dheyya	N	realm
+3:34:7	0	pajahati	V	to abandon
+3:35:0	0	aññatara	N	a certain
+3:35:0	2	vatthu	N	story
+3:35:2	0	lahu	N	quick
+3:35:3	1	kāma	N	desire
+3:35:3	2	nipātin	N	alighting (on)
+3:35:4	0	citta	N	mind
+3:35:5	0	damatha	N	taming
+3:35:6	0	sādhu	N	good
+3:35:7	0	citta	N	mind
+3:35:8	0	danta	N	tamed
+3:35:9	0	sukha	N	happiness
+3:36:0	0	aññatara	N	a certain
+3:36:0	1	ukkaṇṭhita	N	discontented
+3:36:0	3	vatthu	N	story
+3:36:3	1	kāma	N	desire
+3:36:3	2	nipātin	N	alighting (on)
+3:36:4	0	citta	N	mind
+3:36:5	0	rakkhati	V	to guard
+3:36:6	0	medhāvin	N	wise
+3:36:7	0	citta	N	mind
+3:36:8	0	gutta	N	guarded
+3:36:9	0	sukha	N	happiness
+3:37:0	1	bhāgineyya	N	sister's son
+3:37:0	2	thera	N	elder
+3:37:0	3	vatthu	N	story
+3:37:2	0	eka	N	alone
+3:37:2	1	cara	N	wandering
+3:37:3	0	a	P	not
+3:37:4	1	sayaṁ	P	oneself
+3:37:5	0	ya	PRON	those who
+3:37:6	0	citta	N	mind
+3:37:7	0	saṁyamati	V	to restrain
+3:37:8	0	muccati	V	to be freed
+3:37:9	1	bandhana	N	bond
+3:38:0	1	thera	N	elder
+3:38:0	2	vatthu	N	story
+3:38:1	0	a	P	un-
+3:38:1	1	avaṭṭhita	N	steady
+3:38:1	2	citta	N	mind
+3:38:2	0	saddhamma	N	true Dhamma
+3:38:3	0	a	P	not
+3:38:3	1	vijānāti	V	to understand
+3:38:4	0	pariplava	N	wavering
+3:38:4	1	pasāda	N	serene faith
+3:38:5	0	paññā	N	wisdom
+3:38:7	0	paripūrati	V	to be fulfilled
+3:39:0	0	a	P	not
+3:39:0	1	avassuta	N	soaked (with lust)
+3:39:0	2	citta	N	mind
+3:39:1	0	a	P	not
+3:39:1	1	anvāhata	N	assailed
+3:39:1	2	ceto	N	mind
+3:39:2	0	puñña	N	merit
+3:39:2	1	pāpa	N	evil
+3:39:2	2	pahīna	N	given up
+3:39:3	1	atthi	V	to be
+3:39:4	0	jāgarati	V	to be awake
+3:39:5	0	bhaya	N	fear
+3:40:0	3	vatthu	N	story
+3:40:1	0	kumbha	N	pot
+3:40:1	1	upama	N	like
+3:40:2	1	ima	PRON	this
+3:40:3	0	vindati	V	to know
+3:40:4	1	upama	N	like
+3:40:5	0	citta	N	mind
+3:40:5	1	ima	PRON	this
+3:40:6	0	ṭhapeti	V	to set up
+3:40:9	0	paññā	N	wisdom
+3:40:10	0	jita	N	what is won
+3:40:11	0	rakkhati	V	to guard
+3:40:12	0	a	P	not
+3:40:12	1	nivesana	N	attachment
+3:40:13	0	atthi	V	to be
+3:41:0	0	pūti	N	putrid
+3:41:0	1	gatta	N	body
+3:41:0	3	thera	N	elder
+3:41:0	4	vatthu	N	story
+3:41:1	0	a	P	not
+3:41:2	0	vata	P	alas
+3:41:2	1	ima	PRON	this
+3:41:4	0	pathavī	N	earth
+3:41:6	0	chuddha	N	cast away
+3:41:7	0	apeta	N	devoid of
+3:41:8	0	nirattha	N	useless
+3:41:8	1	iva	P	like
+3:41:9	0	kaliṅgara	N	log
+3:42:0	0	Nanda	NAME	Nanda (a cowherd)
+3:42:0	2	vatthu	N	story
+3:42:3	0	ya	PRON	which
+3:42:4	0	ta	PRON	that
+3:42:5	0	karoti	V	to do
+3:42:6	0	verin	N	enemy
+3:42:8	0	pana	P	and
+3:42:9	0	verin	N	enemy
+3:42:10	0	micchā	P	wrongly
+3:42:10	1	paṇihita	N	directed
+3:42:11	0	citta	N	mind
+3:42:13	0	ta	PRON	him
+3:42:14	0	tato	P	than that
+3:42:15	0	karoti	V	to do
+3:43:0	1	vatthu	N	story
+3:43:2	0	ta	PRON	that
+3:43:5	0	karoti	V	to do
+3:43:6	0	añña	N	other
+3:43:7	1	api	P	even
+3:43:9	0	ñātaka	N	relative
+3:43:10	0	sammā	P	rightly
+3:43:10	1	paṇihita	N	directed
+3:43:11	0	citta	N	mind
+3:43:13	0	ta	PRON	him
+3:43:14	0	tato	P	than that
+3:43:15	0	karoti	V	to make
+3:43:16	0	citta	N	mind
+3:43:16	1	vagga	N	chapter
+4:44:0	0	ka	PRON	who
+4:44:1	0	ima	PRON	this
+4:44:2	0	pathavī	N	earth
+4:44:3	0	vicinati	V	to examine
+4:44:5	0	ima	PRON	this
+4:44:7	0	ka	PRON	who
+4:44:8	0	dhammapada	N	verse of Dhamma
+4:44:10	0	kusala	N	skilful
+4:44:11	1	iva	P	like
+4:44:12	0	pacinati	V	to pick
+4:45:1	0	pathavī	N	earth
+4:45:2	0	vicinati	V	to examine
+4:45:4	0	ima	PRON	this
+4:45:7	0	dhammapada	N	verse of Dhamma
+4:45:9	0	kusala	N	skilful
+4:45:10	1	iva	P	like
+4:45:11	0	pacinati	V	to pick
+4:46:0	3	vatthu	N	story
+4:46:1	1	upama	N	like
+4:46:2	1	ima	PRON	this
+4:46:3	0	vindati	V	to know
+4:46:4	1	dhamma	N	nature, quality
+4:46:5	0	abhisambujjhati	V	to awaken
+4:46:9	0	a	P	not
+4:46:9	1	dassana	N	sight
+4:47:0	1	vatthu	N	story
+4:47:2	0	hi	P	indeed
+4:47:2	1	eva	P	only
+4:47:3	0	pacinati	V	to gather
+4:47:4	0	byāsatta	N	attached
+4:47:5	0	nara	N	man
+4:47:6	0	sutta	N	asleep
+4:47:8	0	mahant	N	great
+4:47:8	2	iva	P	like
+4:47:10	0	ādiyati	V	to seize
+4:48:0	1	kumārī	N	maiden
+4:48:0	2	vatthu	N	story
+4:48:2	0	hi	P	indeed
+4:48:2	1	eva	P	only
+4:48:3	0	pacinati	V	to gather
+4:48:4	0	byāsatta	N	attached
+4:48:5	0	nara	N	man
+4:48:6	0	a	P	not
+4:48:6	2	eva	P	indeed
+4:48:7	0	kāma	N	sensual pleasure
+4:48:8	0	antaka	N	death
+4:48:9	0	karoti	V	to make
+4:48:10	0	vasa	N	power
+4:49:0	0	macchariya	N	stinginess
+4:49:0	2	seṭṭhi	N	rich merchant
+4:49:0	3	vatthu	N	story
+4:49:1	0	yathā	P	just as
+4:49:1	1	api	P	even
+4:49:4	0	vaṇṇa	N	colour
+4:49:4	1	gandha	N	scent
+4:49:4	2	a	P	not
+4:49:4	3	heṭheti	V	to harm
+4:49:5	0	paleti	V	to depart
+4:49:6	0	rasa	N	nectar
+4:49:6	1	ādiyati	V	to take
+4:49:7	0	eva	P	so
+4:49:10	0	carati	V	to go about
+4:50:0	2	vatthu	N	story
+4:50:2	0	para	N	other
+4:50:3	0	viloma	N	offensive (word)
+4:50:5	0	para	N	other
+4:50:6	0	kata	N	done
+4:50:6	1	a	P	not
+4:50:6	2	kata	N	done
+4:50:7	0	attan	N	oneself
+4:50:7	1	eva	P	only
+4:50:8	0	avekkhati	V	to look at
+4:50:9	0	kata	N	done
+4:50:10	0	a	P	not
+4:50:10	1	kata	N	done
+4:51:0	2	vatthu	N	story
+4:51:1	0	yathā	P	just as
+4:51:1	1	api	P	even
+4:51:2	0	rucira	N	beautiful
+4:51:4	0	vaṇṇavant	N	colourful
+4:51:5	0	a	P	not
+4:51:6	0	eva	P	so
+4:51:8	0	vācā	N	speech
+4:51:9	0	a	P	not
+4:51:9	1	phala	N	fruit
+4:51:10	0	hoti	V	to be
+4:51:11	0	a	P	not
+4:51:11	1	karoti	V	to do
+4:52:0	0	yathā	P	just as
+4:52:0	1	api	P	even
+4:52:1	0	rucira	N	beautiful
+4:52:3	0	vaṇṇavant	N	colourful
+4:52:5	0	eva	P	so
+4:52:7	0	vācā	N	speech
+4:52:9	0	hoti	V	to be
+4:52:10	0	karoti	V	to do
+4:53:0	1	vatthu	N	story
+4:53:1	0	yathā	P	just as
+4:53:1	1	api	P	even
+4:53:2	1	rāsi	N	heap
+4:53:3	0	karoti	V	to make
+4:53:4	1	guṇa	N	string
+4:53:5	0	bahu	N	much
+4:53:6	0	eva	P	so
+4:53:7	0	jāta	N	born
+4:53:8	0	macca	N	mortal
+4:53:10	0	kusala	N	wholesome
+4:53:11	0	bahu	N	much
+4:54:0	1	thera	N	elder
+4:54:0	3	vatthu	N	story

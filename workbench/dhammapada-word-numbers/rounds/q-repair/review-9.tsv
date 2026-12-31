@@ -1,0 +1,161 @@
+id	lemma	pos	old_gloss	new_gloss	ped	reason
+VA-PLI0606	raṭṭha	N	kingdom, country	kingdom	Raṭṭha p.20 n611	one sense: kingdom (country is the same sense; raṭṭha-piṇḍa Dh 308)
+VA-PLI0175	rata	N	delighting in, devoted to	delighting in	Rata p.21 n612	synonym cut to one sense
+VA-PLI0213	rati	N	delight, pleasure	pleasure	Rati p.21 n612	synonym cut to one PED sense
+VA-PLI1641	ratta	N	impassioned, attached; red	infatuated	Ratta1 p.22 n613	one sense used here (Dh 345, 347); red not used
+VA-PLI0448	ratti	N	night	night	Ratti p.22 n613	
+VA-PLI0942	ratha	N	chariot	chariot	Ratha1 p.22-23 n613-614	
+VA-PLI1308	randheti	V	to torment, oppress	to oppress	Randhati (Caus. randheti; mā randhayuṁ Dh 248) p.23 n614	one PED sense
+VA-PLI0439	rama	N	delighting, pleasing	delighting	Rama p.23 n614	synonym cut
+VA-PLI0695	ramaṇīya	N	delightful, lovely	delightful	Ramaṇīya p.23 n614	synonym cut
+VA-PLI0577	ramati	V	to delight, to enjoy	to delight	Ramati p.23 n614 (Dh 79)	synonym cut
+VA-PLI1486	ramita	N	delighted	delighting in	Ramita p.23 n614 (Dh 305)	PED: having enjoyed, taking delight in
+VA-PLI0382	rasa	N	taste, flavour; juice, nectar	taste; juice	Rasa1 p.24 n615	two senses used: taste (Dh 64, 65, 205, 354) and juice of flowers (Dh 49); flavour/nectar cut
+VA-PLI1215	rasmi	N	rein; ray	rein	Raṁsi (Rasmi see raṁsi p.25) p.18 n609	one sense used (Dh 222)
+VA-PLI1811	rassa	N	short	short	Rassa p.25 n616 (Dh 409)	
+VA-PLI0593	rahada	N	lake, pool	lake	Rahada p.25 n616	synonym cut
+VA-PLI0109	rāga	N	lust, passion	passion	Rāga 2 p.25 n616	synonym cut to one sense
+VA-PLI0364	rājan	N	king	king	Rājā/Rājan p.26-27 n617-618	
+VA-PLI0693	rāmaṇeyyaka	N	delightful, pleasant	delightful	Rāmaṇeyyaka p.28 n619	synonym cut
+VA-PLI0398	rāsi	N	heap, pile	heap	Rāsi p.28 n619	synonym cut
+VA-PLI0069	rukkha	N	tree	tree	Rukkha p.29 n620	
+VA-PLI0389	rucira	N	beautiful, pleasing	beautiful	Rucira p.30 n621	synonym cut
+VA-PLI0920	rūpa	N	form, body; shape	form	Rūpa p.32 n623	one sense: form (B, C: -rūpa "of such a form"; nāmarūpa)
+VA-PLI1610	rūhati	V	to grow, sprout	to grow	Rūhati p.34 n625	synonym cut
+VA-PLI0921	roga	N	illness, disease	illness	Roga p.34 n625	synonym cut
+VA-PLI0486	rodati	V	to weep, to cry	to weep	Rudati & Rodati p.31 n622	synonym cut
+VA-PLI1393	lakkhaṇa	N	mark, characteristic	characteristic	Lakkhaṇa p.36 n627	one sense used (anicca-lakkhaṇa etc.)
+VA-PLI1529	lajjati	V	to be ashamed	to be ashamed	Lajjati p.37 n628	
+VA-PLI1528	lajjita	N	ashamed	ashamed	Lajjita p.38 n629	
+VA-PLI1618	latā	N	creeper, vine	creeper	Latā p.38 n629	synonym cut
+VA-PLI0600	lapeti	V	to talk, to chatter	to talk	Lapati (Caus. lapeti) p.40 n631	synonym cut
+VA-PLI0821	labhati	V	to get, to obtain	to get	Labhati p.39 n630	synonym cut
+VA-PLI0277	lahu	N	light, quick	light; quick	Lahu p.41 n632	two senses used: quick (Dh 35), light (Dh 369)
+VA-PLI0544	lābha	N	gain, acquisition	gain	Lābha p.41 n632	synonym cut
+VA-PLI1792	limpati	V	to smear, cling	to smear	Limpati p.42 n633	one PED sense
+VA-PLI1295	līna	N	sluggish, timid; clinging	sluggish	Līna p.42 n633	one sense used (a° Dh 245)
+VA-PLI0783	luddaka	N	hunter	hunter	Luddaka p.43 n634	
+VA-PLI0937	lepana	N	plastering, coating	plastering	Lepana p.44 n635	synonym cut
+VA-PLI0349	loka	N	world	world	Loka p.44-45 n635-636	
+VA-PLI1307	lobha	N	greed	greed	Lobha p.46 n637	
+VA-PLI1712	loha	N	metal, copper	metal	Loha p.47 n638	one sense
+VA-PLI0936	lohita	N	blood	blood	Lohita p.47 n638	
+VA-PLI0166	vagga	N	chapter; group	chapter	Vagga p.49 n640	one sense used here (chapter names); group = vaggiya entry
+VA-PLI1866	vaggika	N	belonging to a chapter	belonging to a chapter	not in PED (p.49 n640 has Vagga, Vaggiya, no Vaggika)	
+VA-PLI0816	vaggiya	N	belonging to a group	belonging to a group	Vaggiya p.49 n640 (cha°)	
+VA-PLI0824	vacati	V	to say, to speak	to say	*Vacati see vatti p.50 n641; avoca under Vatti p.52 n643	retagged to vatti (PED headword)
+VA-PLI1250	vacī	N	speech, word	speech	Vacī p.50 n641	synonym cut
+VA-PLI1419	vaccha	N	calf	calf	Vaccha p.50 n641	
+VA-PLI1066	vajati	V	to go	to go	Vajati p.51 n642	
+VA-PLI0993	vajira	N	diamond; thunderbolt	diamond	Vajira p.51 n642	one sense used (Dh 161)
+VA-PLI0556	vajja	N	fault, blame	fault	Vajja p.51 n642	synonym cut
+VA-PLI0541	vaḍḍhati	V	to grow, to increase	to grow	Vaḍḍhati p.57 n648	synonym cut
+VA-PLI1027	vaḍḍhana	N	increasing, growth	indulgence in	Vaḍḍhana 2 p.57 n648 (loka° Dh 167)	sense PED gives for this compound
+VA-PLI0780	vaṇa	N	wound, sore	wound	Vaṇa p.58 n649	synonym cut
+VA-PLI0378	vaṇṇa	N	colour; beauty; praise; class	colour; beauty	Vaṇṇa p.54 n645	two senses used (Dh 49, 262 colour; Dh 109, 241 beauty); praise, class not used
+VA-PLI0390	vaṇṇavant	N	colourful, beautiful	beautiful	Vaṇṇavant p.55 n646	synonym cut
+VA-PLI0326	vata	P	surely, indeed, alas	indeed	Vata3 (indecl.) p.51 n642	one sense: indeed (Dh 41 too); alas cut
+VA-PLI1358	vata#2	N	vow, observance	observance	Vata2 p.51 n642	synonym cut to one sense
+VA-PLI1177	vatavant	N	devout, observant	devout	Vatavant p.52 n643	synonym cut
+VA-PLI0079	vattha	N	cloth, garment	garment	Vattha p.56 n647	synonym cut
+VA-PLI0020	vatthu	N	story; ground, basis; thing	story	Vatthu p.56-57 n647-648	one sense used (story titles)
+VA-PLI1097	vadati	V	to say, to speak	to say	Vadati p.57 n648	synonym cut
+VA-PLI1783	vadha	N	killing; beating	killing	Vadha p.58 n649	one sense
+VA-PLI0030	vadhati	V	to strike, to kill	to strike	Vadhati p.58 n649	synonym cut
+VA-PLI0542	vana	N	forest	forest	Vana p.58 n649	
+VA-PLI1414	vanatha	N	undergrowth, thicket; desire	thicket; desire	Vanatha p.58 n649	two senses used (Dh 283 thicket, 284 desire); PED says thicket
+VA-PLI0085	vanta	N	vomited, thrown off, given up	given up	Vanta p.59 n650	one sense used (all places figurative)
+VA-PLI0749	vaya	N	passing away, decay; age	decay; age	Vaya p.60 n651	two senses used: decay (udayabbaya Dh 113, 374), age (Dh 237, 260)
+VA-PLI1074	vara	N	best, excellent	best; better	Vara p.60 n651	two senses used: varaṁ "better" (Dh 178, 322), best (Dh 268)
+VA-PLI1775	varattā	N	thong, strap	strap	Varattā p.60 n651	synonym cut
+VA-PLI1556	varāha	N	boar, hog	boar	Varāha p.60 n651	synonym cut
+VA-PLI0374	vasa	N	power, control	power	Vasa p.62 n653	synonym cut
+VA-PLI1429	vasati	V	to live, dwell, stay	to live	Vasati2 p.62 n653	synonym cut
+VA-PLI0722	vassa	N	year; rain, rainy season	year; rain	Vassa p.63 n654	kept: two senses used
+VA-PLI0418	vassikā	N	jasmine	jasmine	Vassikā p.64 n655 (Dh 377)	
+VA-PLI0017	vahati	V	to carry, to draw; to flow	to carry	Vahati p.64 n655	one sense
+VA-PLI0009	vā	P	or	or	Vā p.64 n655	
+VA-PLI1352	vākkaraṇa	N	speech, eloquence	speaking	Vāk -karaṇa p.64 n655	one PED sense
+VA-PLI0393	vācā	N	speech, word	speech	Vācā p.65 n656	synonym cut
+VA-PLI0773	vāṇija	N	merchant, trader	merchant	Vāṇija p.65 n656	synonym cut
+VA-PLI0068	vāta	N	wind	wind	Vāta p.65 n656	
+VA-PLI0423	vāti	V	to blow	to blow	Vāti see vāyati p.66 n657; Vāyati2 p.67 n658	
+VA-PLI0558	vādin	N	speaking; speaker	speaking	Vādin p.66 n657	one sense
+VA-PLI1593	vānara	N	monkey	monkey	Vānara p.66 n657 (Dh 334)	
+VA-PLI1260	vāyamati	V	to strive, make effort	to strive	Vāyamati p.67 n658	synonym cut
+VA-PLI1789	vāri	N	water	water	Vāri p.67 n658	
+VA-PLI0268	vārija	N	fish (born in water)	fish	Vāri -ja (2) p.67 n658 (Dh 34)	note cut to the PED sense
+VA-PLI1213	vāreti	V	to hold back, to restrain	to hinder	Vāreti p.67 n658	one PED sense
+VA-PLI1265	vāsa	N	dwelling, stay; resting place	home	Vāsa2 2 p.68 n659	one sense
+VA-PLI0254	vāsin	N	dwelling, living (in)	dwelling in	Vāsin2 p.69 n660	synonym cut
+VA-PLI1058	vāhinī	N	army	army	Vāhinī p.69 n660	
+VA-PLI1682	vigata	N	gone, free from	gone away	Vigata p.72 n663 (°icchā Dh 359)	one PED sense
+VA-PLI0347	vicinati	V	to examine, to search out; to pick	to examine	Vicinati p.74 n665	one sense used (Dh 44, 45)
+VA-PLI1432	vicinteti	V	to think, plan, reflect	to think	Vicinteti p.74 n665	synonym cut
+VA-PLI0049	vijānāti	V	to understand, to know	to understand	Vijānāti p.75 n666 (Dh 38, 60, 64, 65)	synonym cut
+VA-PLI1578	vijita	N	conquered; kingdom	conquered	Vijita p.75 n666	one sense used (Dh 329)
+VA-PLI1837	vijitāvin	N	victorious, conqueror	victorious	Vijitāvin p.75 n666	synonym cut
+VA-PLI0647	vijjati	V	to be found, to exist	to be found	Vijjati see vindati p.75 n666; Pass. under Vindati p.83 n674	synonym cut
+VA-PLI0897	vijjā	N	knowledge, true knowledge	knowledge	Vijjā p.75 n666	synonym cut
+VA-PLI0330	viññāṇa	N	consciousness	consciousness	Viññāṇa p.77 n668	
+VA-PLI1807	viññāpana	N	instructive, informative	instructive	Viññāpana f. -ī p.77 n668 (Dh 408)	synonym cut
+VA-PLI0473	viññu	N	wise, intelligent	wise	Viññū p.77 n668	synonym cut
+VA-PLI1657	vitakka	N	thought, reasoning	thought	Vitakka p.78 n669	synonym cut
+VA-PLI0876	vitiṇṇa	N	crossed over, gone beyond	overcome; given up	Vitiṇṇa p.78 n669 (Dh 141, 176)	the two senses used; PED senses
+VA-PLI1674	vidū	N	knowing, knower	knowing	Vidū p.79 n670	synonym cut
+VA-PLI1371	viddasu	N	wise, knowing	wise	Viddasu p.80 n671 (a° Dh 268)	synonym cut
+VA-PLI0896	vinicchaya	N	discernment, judgement	discrimination	Vinicchaya 1 p.82 n673 (dhamma°)	one PED sense
+VA-PLI1631	vinodeti	V	to dispel, remove	to dispel	Vinodeti p.83 n674	synonym cut
+VA-PLI0316	vindati	V	to know; to find, to obtain	to know; to find	Vindati A (vedi Dh 419, 423) and B p.83 n674	kept: two senses used
+VA-PLI1700	vipakkha	N	opposing, hostile side	hostile	Vipakkha p.84 n675	one PED sense
+VA-PLI1033	vipassaka	N	one who sees, observer	contemplating	Vipassaka p.85 n676	one PED sense
+VA-PLI1051	vipassati	V	to see clearly	to see clearly	Vipassati p.85 n676	
+VA-PLI0487	vipāka	N	result, fruit (of action)	result	Vipāka p.85 n676	one PED sense
+VA-PLI0523	vipāteti	V	to split, to destroy	to tear open	Vipāṭeti 1 p.85 n676	one PED sense
+VA-PLI0217	vipula	N	great, abundant	great	Vipula p.85 n676	synonym cut
+VA-PLI0623	vippajahati	V	to give up, to abandon	to give up	Vippajahati p.86 n677	synonym cut
+VA-PLI1728	vippamuñcati	V	to shed, release completely	to release	not in PED (p.86 n677: Vippamutta, no Vippamuñcati)	kept, cut to one sense; PED lacks the word
+VA-PLI0643	vippamutta	N	released, fully freed	released	Vippamutta p.86 n677	one PED sense
+VA-PLI0575	vippasanna	N	clear, serene	clear	Vippasanna p.86 n677 (Dh 82, 413)	synonym cut
+VA-PLI0597	vippasīdati	V	to become clear, to become calm	to become bright	Vippasīdati p.86 n677 (Dh 82)	PED sense for Dh 82
+VA-PLI1633	vibbhanta	N	strayed, lapsed (from monkhood)	strayed	Vibbhanta p.87 n678	one PED sense
+VA-PLI1411	vibhava	N	decline, loss; non-existence; wealth	non-existence	Vibhava 2 p.87 n678	one sense used (Dh 282)
+VA-PLI1855	vibhāvin	N	revealer, one who makes clear	wise	Vibhāvin p.88 n679	PED sense
+VA-PLI1818	vimala	N	stainless, pure	stainless	Vimala p.89 n682	synonym cut
+VA-PLI0430	vimutta	N	freed, released	freed	Vimutta p.90 n683	synonym cut
+VA-PLI0657	vimokkha	N	liberation, release	deliverance	Vimokkha p.90-91 n683-684	one PED sense
+VA-PLI1591	viya	P	like, as	like	Viya p.91 n684	one sense used
+VA-PLI1743	viraja	N	stainless, free from dust	stainless	Viraja p.91 n684	synonym cut
+VA-PLI1382	virāga	N	dispassion, fading of desire	dispassion	Virāga 1 p.92 n685 (Dh 273)	synonym cut
+VA-PLI0673	virujjhati	V	to oppose; to be angry, resent	to be obstructed	Virujjhati p.93 n686	the only PED sense
+VA-PLI1802	viruddha	N	hostile, opposed	obstructed	Viruddha p.93 n686 (a° Dh 406)	PED sense
+VA-PLI0387	viloma	N	contrary, offensive (word)	wrong	Viloma p.95 n688	one PED sense
+VA-PLI0803	vivara	N	cleft, opening, hollow	cleft	Vivara 1 p.96 n689 (Dh 127)	synonym cut
+VA-PLI1378	vivitta	N	secluded, solitary	secluded	Vivitta p.96 n689	synonym cut
+VA-PLI0551	viveka	N	seclusion, detachment	seclusion	Viveka p.96 n689	synonym cut
+VA-PLI0775	visa	N	poison	poison	Visa p.97 n690	
+VA-PLI0961	visaṅkhata	N	dismantled, shattered	destroyed	Visankhita p.97 n690 (Dh 154); no Visaṅkhata	retagged to visaṅkhita, the PED form
+VA-PLI0962	visaṅkhāra	N	the unconditioned	divestment	Visankhāra p.97 n690 (Dh 154)	PED sense
+VA-PLI1079	visattikā	N	clinging, attachment	clinging	Visattikā p.97 n690	synonym cut
+VA-PLI1742	visaṁyutta	N	unfettered, detached	detached	Visaṁyutta 2 p.97 n690	synonym cut
+VA-PLI1037	visīdati	V	to sink, to founder	to sink down	Visīdati 1 p.98 n691	one PED sense
+VA-PLI1017	visujjhati	V	to become pure	to be cleansed	Visujjhati p.99 n692	PED sense
+VA-PLI0130	visuddhi	N	purity, purification	purity	Visuddhi p.99 n692 (kamma° Dh 16)	synonym cut
+VA-PLI0172	visesa	N	distinction, difference	distinction	Visesa p.99 n692	synonym cut
+VA-PLI0642	visoka	N	free from sorrow	free from grief	Visoka p.99 n692 (Dh 90)	
+VA-PLI1020	visodheti	V	to purify, to cleanse	to purify	Visodheti p.99 n692	synonym cut
+VA-PLI1364	vissa	N	foul-smelling; all	all	Vissa1 p.100 n693 (Dh 266)	one sense used
+VA-PLI1163	vissāsa	N	trust, confidence	trust	Vissāsa p.100 n693	synonym cut
+VA-PLI0119	vihaññati	V	to be troubled, to be vexed	to be vexed	Vihaññati p.100 n693	synonym cut
+VA-PLI0057	viharati	V	to live, to dwell	to dwell	Viharati p.101 n694	synonym cut
+VA-PLI0428	vihārin	N	dwelling, living (in)	dwelling	Vihārin p.101 n694	synonym cut
+VA-PLI0819	vihiṁsati	V	to hurt, to harm	to hurt	Vihiṁsati p.101 n694	synonym cut
+VA-PLI1099	viheṭheti	V	to harass, to hurt	to harass	Viheṭheti p.101 n694	synonym cut
+VA-PLI0696	vīta	N	free from, without	free from	Vīta1 p.102 n695	synonym cut
+VA-PLI1830	vīra	N	hero; heroic	hero	Vīra p.103 n696	one sense used
+VA-PLI0064	vīriya	N	energy, effort	energy	Viriya p.93 n686	synonym cut
+VA-PLI1858	vīsati	N	twenty	twenty	Vīsati p.103 n696	
+VA-PLI1440	vīsatima	N	twentieth	twentieth	not in PED (p.103 n696: Vīsati, no Vīsatima)	
+VA-PLI0464	vuccati	V	to be called	to be called	Vuccati p.103 n696	
+new	vatti	V		to say	Vatti p.52 n643 (avoca)	PED headword for avoca (Dh 133)
+new	visaṅkhita	N		destroyed	Visankhita p.97 n690 (Dh 154)	PED form for Dh 154

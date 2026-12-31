@@ -1,0 +1,16 @@
+{
+ "textSha256": "0d524ab3d891d36e5464bbec817347748007625af0f60111f153a759f188ec05",
+ "chapters": "1-26",
+ "verses": 423,
+ "words": 5510,
+ "wordsThatDoNotJoinBack": 0,
+ "punctuationLeftOut": {
+  ",": 933,
+  ";": 475,
+  ".": 464,
+  "“": 21,
+  "—": 1,
+  "”": 2
+ },
+ "storyTitleWords": 278
+}

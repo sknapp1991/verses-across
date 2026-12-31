@@ -1,0 +1,862 @@
+# Packet 2: chapters 5-8. Each verse, then its words: place<TAB>word.
+
+## 5:60  Dīghā jāgarato ratti, dīghaṁ santassa yojanaṁ; Dīgho bālāna saṁsāro, saddhammaṁ avijānataṁ.
+5:60:0	Dīghā
+5:60:1	jāgarato
+5:60:2	ratti
+5:60:3	dīghaṁ
+5:60:4	santassa
+5:60:5	yojanaṁ
+5:60:6	Dīgho
+5:60:7	bālāna
+5:60:8	saṁsāro
+5:60:9	saddhammaṁ
+5:60:10	avijānataṁ
+
+## 5:61  Mahākassapasaddhivihārikavatthu Carañce nādhigaccheyya, Seyyaṁ sadisamattano; Ekacariyaṁ daḷhaṁ kayirā, Natthi bāle sahāyatā.
+5:61:0	Mahākassapasaddhivihārikavatthu
+5:61:1	Carañce
+5:61:2	nādhigaccheyya
+5:61:3	Seyyaṁ
+5:61:4	sadisamattano
+5:61:5	Ekacariyaṁ
+5:61:6	daḷhaṁ
+5:61:7	kayirā
+5:61:8	Natthi
+5:61:9	bāle
+5:61:10	sahāyatā
+
+## 5:62  Ānandaseṭṭhivatthu Puttā matthi dhanaṁ matthi, iti bālo vihaññati; Attā hi attano natthi, kuto puttā kuto dhanaṁ.
+5:62:0	Ānandaseṭṭhivatthu
+5:62:1	Puttā
+5:62:2	matthi
+5:62:3	dhanaṁ
+5:62:4	matthi
+5:62:5	iti
+5:62:6	bālo
+5:62:7	vihaññati
+5:62:8	Attā
+5:62:9	hi
+5:62:10	attano
+5:62:11	natthi
+5:62:12	kuto
+5:62:13	puttā
+5:62:14	kuto
+5:62:15	dhanaṁ
+
+## 5:63  Gaṇṭhibhedakacoravatthu Yo bālo maññati bālyaṁ, paṇḍito vāpi tena so; Bālo ca paṇḍitamānī, sa ve “bālo”ti vuccati.
+5:63:0	Gaṇṭhibhedakacoravatthu
+5:63:1	Yo
+5:63:2	bālo
+5:63:3	maññati
+5:63:4	bālyaṁ
+5:63:5	paṇḍito
+5:63:6	vāpi
+5:63:7	tena
+5:63:8	so
+5:63:9	Bālo
+5:63:10	ca
+5:63:11	paṇḍitamānī
+5:63:12	sa
+5:63:13	ve
+5:63:14	bālo”ti
+5:63:15	vuccati
+
+## 5:64  Udāyittheravatthu Yāvajīvampi ce bālo, paṇḍitaṁ payirupāsati; Na so dhammaṁ vijānāti, dabbī sūparasaṁ yathā.
+5:64:0	Udāyittheravatthu
+5:64:1	Yāvajīvampi
+5:64:2	ce
+5:64:3	bālo
+5:64:4	paṇḍitaṁ
+5:64:5	payirupāsati
+5:64:6	Na
+5:64:7	so
+5:64:8	dhammaṁ
+5:64:9	vijānāti
+5:64:10	dabbī
+5:64:11	sūparasaṁ
+5:64:12	yathā
+
+## 5:65  Tiṁsapāveyyakabhikkhuvatthu Muhuttamapi ce viññū, paṇḍitaṁ payirupāsati; Khippaṁ dhammaṁ vijānāti, jivhā sūparasaṁ yathā.
+5:65:0	Tiṁsapāveyyakabhikkhuvatthu
+5:65:1	Muhuttamapi
+5:65:2	ce
+5:65:3	viññū
+5:65:4	paṇḍitaṁ
+5:65:5	payirupāsati
+5:65:6	Khippaṁ
+5:65:7	dhammaṁ
+5:65:8	vijānāti
+5:65:9	jivhā
+5:65:10	sūparasaṁ
+5:65:11	yathā
+
+## 5:66  Suppabuddhakuṭṭhivatthu Caranti bālā dummedhā, amitteneva attanā; Karontā pāpakaṁ kammaṁ, yaṁ hoti kaṭukapphalaṁ.
+5:66:0	Suppabuddhakuṭṭhivatthu
+5:66:1	Caranti
+5:66:2	bālā
+5:66:3	dummedhā
+5:66:4	amitteneva
+5:66:5	attanā
+5:66:6	Karontā
+5:66:7	pāpakaṁ
+5:66:8	kammaṁ
+5:66:9	yaṁ
+5:66:10	hoti
+5:66:11	kaṭukapphalaṁ
+
+## 5:67  Kassakavatthu Na taṁ kammaṁ kataṁ sādhu, yaṁ katvā anutappati; Yassa assumukho rodaṁ, vipākaṁ paṭisevati.
+5:67:0	Kassakavatthu
+5:67:1	Na
+5:67:2	taṁ
+5:67:3	kammaṁ
+5:67:4	kataṁ
+5:67:5	sādhu
+5:67:6	yaṁ
+5:67:7	katvā
+5:67:8	anutappati
+5:67:9	Yassa
+5:67:10	assumukho
+5:67:11	rodaṁ
+5:67:12	vipākaṁ
+5:67:13	paṭisevati
+
+## 5:68  Sumanamālākāravatthu Tañca kammaṁ kataṁ sādhu, yaṁ katvā nānutappati; Yassa patīto sumano, vipākaṁ paṭisevati.
+5:68:0	Sumanamālākāravatthu
+5:68:1	Tañca
+5:68:2	kammaṁ
+5:68:3	kataṁ
+5:68:4	sādhu
+5:68:5	yaṁ
+5:68:6	katvā
+5:68:7	nānutappati
+5:68:8	Yassa
+5:68:9	patīto
+5:68:10	sumano
+5:68:11	vipākaṁ
+5:68:12	paṭisevati
+
+## 5:69  Uppalavaṇṇattherīvatthu Madhuṁvā maññati bālo, yāva pāpaṁ na paccati; Yadā ca paccati pāpaṁ, atha dukkhaṁ nigacchati.
+5:69:0	Uppalavaṇṇattherīvatthu
+5:69:1	Madhuṁvā
+5:69:2	maññati
+5:69:3	bālo
+5:69:4	yāva
+5:69:5	pāpaṁ
+5:69:6	na
+5:69:7	paccati
+5:69:8	Yadā
+5:69:9	ca
+5:69:10	paccati
+5:69:11	pāpaṁ
+5:69:12	atha
+5:69:13	dukkhaṁ
+5:69:14	nigacchati
+
+## 5:70  Jambukattheravatthu Māse māse kusaggena, bālo bhuñjeyya bhojanaṁ; Na so saṅkhātadhammānaṁ, kalaṁ agghati soḷasiṁ.
+5:70:0	Jambukattheravatthu
+5:70:1	Māse
+5:70:2	māse
+5:70:3	kusaggena
+5:70:4	bālo
+5:70:5	bhuñjeyya
+5:70:6	bhojanaṁ
+5:70:7	Na
+5:70:8	so
+5:70:9	saṅkhātadhammānaṁ
+5:70:10	kalaṁ
+5:70:11	agghati
+5:70:12	soḷasiṁ
+
+## 5:71  Ahipetavatthu Na hi pāpaṁ kataṁ kammaṁ, Sajjukhīraṁva muccati; Ḍahantaṁ bālamanveti, Bhasmacchannova pāvako.
+5:71:0	Ahipetavatthu
+5:71:1	Na
+5:71:2	hi
+5:71:3	pāpaṁ
+5:71:4	kataṁ
+5:71:5	kammaṁ
+5:71:6	Sajjukhīraṁva
+5:71:7	muccati
+5:71:8	Ḍahantaṁ
+5:71:9	bālamanveti
+5:71:10	Bhasmacchannova
+5:71:11	pāvako
+
+## 5:72  Saṭṭhikūṭapetavatthu Yāvadeva anatthāya, ñattaṁ bālassa jāyati; Hanti bālassa sukkaṁsaṁ, muddhamassa vipātayaṁ.
+5:72:0	Saṭṭhikūṭapetavatthu
+5:72:1	Yāvadeva
+5:72:2	anatthāya
+5:72:3	ñattaṁ
+5:72:4	bālassa
+5:72:5	jāyati
+5:72:6	Hanti
+5:72:7	bālassa
+5:72:8	sukkaṁsaṁ
+5:72:9	muddhamassa
+5:72:10	vipātayaṁ
+
+## 5:73  Cittagahapativatthu Asantaṁ bhāvanamiccheyya, Purekkhārañca bhikkhusu; Āvāsesu ca issariyaṁ, Pūjaṁ parakulesu ca.
+5:73:0	Cittagahapativatthu
+5:73:1	Asantaṁ
+5:73:2	bhāvanamiccheyya
+5:73:3	Purekkhārañca
+5:73:4	bhikkhusu
+5:73:5	Āvāsesu
+5:73:6	ca
+5:73:7	issariyaṁ
+5:73:8	Pūjaṁ
+5:73:9	parakulesu
+5:73:10	ca
+
+## 5:74  Mameva kata maññantu, gihī pabbajitā ubho; Mamevātivasā assu, kiccākiccesu kismici; Iti bālassa saṅkappo, icchā māno ca vaḍḍhati.
+5:74:0	Mameva
+5:74:1	kata
+5:74:2	maññantu
+5:74:3	gihī
+5:74:4	pabbajitā
+5:74:5	ubho
+5:74:6	Mamevātivasā
+5:74:7	assu
+5:74:8	kiccākiccesu
+5:74:9	kismici
+5:74:10	Iti
+5:74:11	bālassa
+5:74:12	saṅkappo
+5:74:13	icchā
+5:74:14	māno
+5:74:15	ca
+5:74:16	vaḍḍhati
+
+## 5:75  Vanavāsitissasāmaṇeravatthu Aññā hi lābhūpanisā, aññā nibbānagāminī; Evametaṁ abhiññāya, bhikkhu buddhassa sāvako; Sakkāraṁ nābhinandeyya, vivekamanubrūhaye. Bālavaggo pañcamo.
+5:75:0	Vanavāsitissasāmaṇeravatthu
+5:75:1	Aññā
+5:75:2	hi
+5:75:3	lābhūpanisā
+5:75:4	aññā
+5:75:5	nibbānagāminī
+5:75:6	Evametaṁ
+5:75:7	abhiññāya
+5:75:8	bhikkhu
+5:75:9	buddhassa
+5:75:10	sāvako
+5:75:11	Sakkāraṁ
+5:75:12	nābhinandeyya
+5:75:13	vivekamanubrūhaye
+5:75:14	Bālavaggo
+5:75:15	pañcamo
+
+## 6:76  Nidhīnaṁva pavattāraṁ, yaṁ passe vajjadassinaṁ; Niggayhavādiṁ medhāviṁ, tādisaṁ paṇḍitaṁ bhaje; Tādisaṁ bhajamānassa, seyyo hoti na pāpiyo.
+6:76:0	Nidhīnaṁva
+6:76:1	pavattāraṁ
+6:76:2	yaṁ
+6:76:3	passe
+6:76:4	vajjadassinaṁ
+6:76:5	Niggayhavādiṁ
+6:76:6	medhāviṁ
+6:76:7	tādisaṁ
+6:76:8	paṇḍitaṁ
+6:76:9	bhaje
+6:76:10	Tādisaṁ
+6:76:11	bhajamānassa
+6:76:12	seyyo
+6:76:13	hoti
+6:76:14	na
+6:76:15	pāpiyo
+
+## 6:77  Assajipunabbasukavatthu Ovadeyyānusāseyya, asabbhā ca nivāraye; Satañhi so piyo hoti, asataṁ hoti appiyo.
+6:77:0	Assajipunabbasukavatthu
+6:77:1	Ovadeyyānusāseyya
+6:77:2	asabbhā
+6:77:3	ca
+6:77:4	nivāraye
+6:77:5	Satañhi
+6:77:6	so
+6:77:7	piyo
+6:77:8	hoti
+6:77:9	asataṁ
+6:77:10	hoti
+6:77:11	appiyo
+
+## 6:78  Channattheravatthu Na bhaje pāpake mitte, na bhaje purisādhame; Bhajetha mitte kalyāṇe, bhajetha purisuttame.
+6:78:0	Channattheravatthu
+6:78:1	Na
+6:78:2	bhaje
+6:78:3	pāpake
+6:78:4	mitte
+6:78:5	na
+6:78:6	bhaje
+6:78:7	purisādhame
+6:78:8	Bhajetha
+6:78:9	mitte
+6:78:10	kalyāṇe
+6:78:11	bhajetha
+6:78:12	purisuttame
+
+## 6:79  Mahākappinattheravatthu Dhammapīti sukhaṁ seti, vippasannena cetasā; Ariyappavedite dhamme, sadā ramati paṇḍito.
+6:79:0	Mahākappinattheravatthu
+6:79:1	Dhammapīti
+6:79:2	sukhaṁ
+6:79:3	seti
+6:79:4	vippasannena
+6:79:5	cetasā
+6:79:6	Ariyappavedite
+6:79:7	dhamme
+6:79:8	sadā
+6:79:9	ramati
+6:79:10	paṇḍito
+
+## 6:80  Paṇḍitasāmaṇeravatthu Udakañhi nayanti nettikā, Usukārā namayanti tejanaṁ; Dāruṁ namayanti tacchakā, Attānaṁ damayanti paṇḍitā.
+6:80:0	Paṇḍitasāmaṇeravatthu
+6:80:1	Udakañhi
+6:80:2	nayanti
+6:80:3	nettikā
+6:80:4	Usukārā
+6:80:5	namayanti
+6:80:6	tejanaṁ
+6:80:7	Dāruṁ
+6:80:8	namayanti
+6:80:9	tacchakā
+6:80:10	Attānaṁ
+6:80:11	damayanti
+6:80:12	paṇḍitā
+
+## 6:81  Lakuṇḍakabhaddiyattheravatthu Selo yathā ekaghano, vātena na samīrati; Evaṁ nindāpasaṁsāsu, na samiñjanti paṇḍitā.
+6:81:0	Lakuṇḍakabhaddiyattheravatthu
+6:81:1	Selo
+6:81:2	yathā
+6:81:3	ekaghano
+6:81:4	vātena
+6:81:5	na
+6:81:6	samīrati
+6:81:7	Evaṁ
+6:81:8	nindāpasaṁsāsu
+6:81:9	na
+6:81:10	samiñjanti
+6:81:11	paṇḍitā
+
+## 6:82  Kāṇamātāvatthu Yathāpi rahado gambhīro, vippasanno anāvilo; Evaṁ dhammāni sutvāna, vippasīdanti paṇḍitā.
+6:82:0	Kāṇamātāvatthu
+6:82:1	Yathāpi
+6:82:2	rahado
+6:82:3	gambhīro
+6:82:4	vippasanno
+6:82:5	anāvilo
+6:82:6	Evaṁ
+6:82:7	dhammāni
+6:82:8	sutvāna
+6:82:9	vippasīdanti
+6:82:10	paṇḍitā
+
+## 6:83  Pañcasatabhikkhuvatthu Sabbattha ve sappurisā cajanti, Na kāmakāmā lapayanti santo; Sukhena phuṭṭhā atha vā dukhena, Na uccāvacaṁ paṇḍitā dassayanti.
+6:83:0	Pañcasatabhikkhuvatthu
+6:83:1	Sabbattha
+6:83:2	ve
+6:83:3	sappurisā
+6:83:4	cajanti
+6:83:5	Na
+6:83:6	kāmakāmā
+6:83:7	lapayanti
+6:83:8	santo
+6:83:9	Sukhena
+6:83:10	phuṭṭhā
+6:83:11	atha
+6:83:12	vā
+6:83:13	dukhena
+6:83:14	Na
+6:83:15	uccāvacaṁ
+6:83:16	paṇḍitā
+6:83:17	dassayanti
+
+## 6:84  Dhammikattheravatthu Na attahetu na parassa hetu, Na puttamicche na dhanaṁ na raṭṭhaṁ; Na iccheyya adhammena samiddhimattano, Sa sīlavā paññavā dhammiko siyā.
+6:84:0	Dhammikattheravatthu
+6:84:1	Na
+6:84:2	attahetu
+6:84:3	na
+6:84:4	parassa
+6:84:5	hetu
+6:84:6	Na
+6:84:7	puttamicche
+6:84:8	na
+6:84:9	dhanaṁ
+6:84:10	na
+6:84:11	raṭṭhaṁ
+6:84:12	Na
+6:84:13	iccheyya
+6:84:14	adhammena
+6:84:15	samiddhimattano
+6:84:16	Sa
+6:84:17	sīlavā
+6:84:18	paññavā
+6:84:19	dhammiko
+6:84:20	siyā
+
+## 6:85  Dhammassavanattheravatthu Appakā te manussesu, ye janā pāragāmino; Athāyaṁ itarā pajā, tīramevānudhāvati.
+6:85:0	Dhammassavanattheravatthu
+6:85:1	Appakā
+6:85:2	te
+6:85:3	manussesu
+6:85:4	ye
+6:85:5	janā
+6:85:6	pāragāmino
+6:85:7	Athāyaṁ
+6:85:8	itarā
+6:85:9	pajā
+6:85:10	tīramevānudhāvati
+
+## 6:86  Ye ca kho sammadakkhāte, dhamme dhammānuvattino; Te janā pāramessanti, maccudheyyaṁ suduttaraṁ.
+6:86:0	Ye
+6:86:1	ca
+6:86:2	kho
+6:86:3	sammadakkhāte
+6:86:4	dhamme
+6:86:5	dhammānuvattino
+6:86:6	Te
+6:86:7	janā
+6:86:8	pāramessanti
+6:86:9	maccudheyyaṁ
+6:86:10	suduttaraṁ
+
+## 6:87  Pañcasataāgantukabhikkhuvatthu Kaṇhaṁ dhammaṁ vippahāya, Sukkaṁ bhāvetha paṇḍito; Okā anokamāgamma, Viveke yattha dūramaṁ.
+6:87:0	Pañcasataāgantukabhikkhuvatthu
+6:87:1	Kaṇhaṁ
+6:87:2	dhammaṁ
+6:87:3	vippahāya
+6:87:4	Sukkaṁ
+6:87:5	bhāvetha
+6:87:6	paṇḍito
+6:87:7	Okā
+6:87:8	anokamāgamma
+6:87:9	Viveke
+6:87:10	yattha
+6:87:11	dūramaṁ
+
+## 6:88  Tatrābhiratimiccheyya, hitvā kāme akiñcano; Pariyodapeyya attānaṁ, cittaklesehi paṇḍito.
+6:88:0	Tatrābhiratimiccheyya
+6:88:1	hitvā
+6:88:2	kāme
+6:88:3	akiñcano
+6:88:4	Pariyodapeyya
+6:88:5	attānaṁ
+6:88:6	cittaklesehi
+6:88:7	paṇḍito
+
+## 6:89  Yesaṁ sambodhiyaṅgesu, sammā cittaṁ subhāvitaṁ; Ādānapaṭinissagge, anupādāya ye ratā; Khīṇāsavā jutimanto, te loke parinibbutā. Paṇḍitavaggo chaṭṭho.
+6:89:0	Yesaṁ
+6:89:1	sambodhiyaṅgesu
+6:89:2	sammā
+6:89:3	cittaṁ
+6:89:4	subhāvitaṁ
+6:89:5	Ādānapaṭinissagge
+6:89:6	anupādāya
+6:89:7	ye
+6:89:8	ratā
+6:89:9	Khīṇāsavā
+6:89:10	jutimanto
+6:89:11	te
+6:89:12	loke
+6:89:13	parinibbutā
+6:89:14	Paṇḍitavaggo
+6:89:15	chaṭṭho
+
+## 7:90  Gataddhino visokassa, vippamuttassa sabbadhi; Sabbaganthappahīnassa, pariḷāho na vijjati.
+7:90:0	Gataddhino
+7:90:1	visokassa
+7:90:2	vippamuttassa
+7:90:3	sabbadhi
+7:90:4	Sabbaganthappahīnassa
+7:90:5	pariḷāho
+7:90:6	na
+7:90:7	vijjati
+
+## 7:91  Mahākassapattheravatthu Uyyuñjanti satīmanto, na nikete ramanti te; Haṁsāva pallalaṁ hitvā, okamokaṁ jahanti te.
+7:91:0	Mahākassapattheravatthu
+7:91:1	Uyyuñjanti
+7:91:2	satīmanto
+7:91:3	na
+7:91:4	nikete
+7:91:5	ramanti
+7:91:6	te
+7:91:7	Haṁsāva
+7:91:8	pallalaṁ
+7:91:9	hitvā
+7:91:10	okamokaṁ
+7:91:11	jahanti
+7:91:12	te
+
+## 7:92  Belaṭṭhasīsattheravatthu Yesaṁ sannicayo natthi, ye pariññātabhojanā; Suññato animitto ca, vimokkho yesaṁ gocaro; Ākāseva sakuntānaṁ, gati tesaṁ durannayā.
+7:92:0	Belaṭṭhasīsattheravatthu
+7:92:1	Yesaṁ
+7:92:2	sannicayo
+7:92:3	natthi
+7:92:4	ye
+7:92:5	pariññātabhojanā
+7:92:6	Suññato
+7:92:7	animitto
+7:92:8	ca
+7:92:9	vimokkho
+7:92:10	yesaṁ
+7:92:11	gocaro
+7:92:12	Ākāseva
+7:92:13	sakuntānaṁ
+7:92:14	gati
+7:92:15	tesaṁ
+7:92:16	durannayā
+
+## 7:93  Anuruddhattheravatthu Yassāsavā parikkhīṇā, āhāre ca anissito; Suññato animitto ca, vimokkho yassa gocaro; Ākāseva sakuntānaṁ, padaṁ tassa durannayaṁ.
+7:93:0	Anuruddhattheravatthu
+7:93:1	Yassāsavā
+7:93:2	parikkhīṇā
+7:93:3	āhāre
+7:93:4	ca
+7:93:5	anissito
+7:93:6	Suññato
+7:93:7	animitto
+7:93:8	ca
+7:93:9	vimokkho
+7:93:10	yassa
+7:93:11	gocaro
+7:93:12	Ākāseva
+7:93:13	sakuntānaṁ
+7:93:14	padaṁ
+7:93:15	tassa
+7:93:16	durannayaṁ
+
+## 7:94  Mahākaccāyanattheravatthu Yassindriyāni samathaṅgatāni, Assā yathā sārathinā sudantā; Pahīnamānassa anāsavassa, Devāpi tassa pihayanti tādino.
+7:94:0	Mahākaccāyanattheravatthu
+7:94:1	Yassindriyāni
+7:94:2	samathaṅgatāni
+7:94:3	Assā
+7:94:4	yathā
+7:94:5	sārathinā
+7:94:6	sudantā
+7:94:7	Pahīnamānassa
+7:94:8	anāsavassa
+7:94:9	Devāpi
+7:94:10	tassa
+7:94:11	pihayanti
+7:94:12	tādino
+
+## 7:95  Sāriputtattheravatthu Pathavisamo no virujjhati, Indakhilupamo tādi subbato; Rahadova apetakaddamo, Saṁsārā na bhavanti tādino.
+7:95:0	Sāriputtattheravatthu
+7:95:1	Pathavisamo
+7:95:2	no
+7:95:3	virujjhati
+7:95:4	Indakhilupamo
+7:95:5	tādi
+7:95:6	subbato
+7:95:7	Rahadova
+7:95:8	apetakaddamo
+7:95:9	Saṁsārā
+7:95:10	na
+7:95:11	bhavanti
+7:95:12	tādino
+
+## 7:96  Kosambivāsitissattherasāmaṇeravatthu Santaṁ tassa manaṁ hoti, santā vācā ca kamma ca; Sammadaññāvimuttassa, upasantassa tādino.
+7:96:0	Kosambivāsitissattherasāmaṇeravatthu
+7:96:1	Santaṁ
+7:96:2	tassa
+7:96:3	manaṁ
+7:96:4	hoti
+7:96:5	santā
+7:96:6	vācā
+7:96:7	ca
+7:96:8	kamma
+7:96:9	ca
+7:96:10	Sammadaññāvimuttassa
+7:96:11	upasantassa
+7:96:12	tādino
+
+## 7:97  Sāriputtattheravatthu Assaddho akataññū ca, sandhicchedo ca yo naro; Hatāvakāso vantāso, sa ve uttamaporiso.
+7:97:0	Sāriputtattheravatthu
+7:97:1	Assaddho
+7:97:2	akataññū
+7:97:3	ca
+7:97:4	sandhicchedo
+7:97:5	ca
+7:97:6	yo
+7:97:7	naro
+7:97:8	Hatāvakāso
+7:97:9	vantāso
+7:97:10	sa
+7:97:11	ve
+7:97:12	uttamaporiso
+
+## 7:98  Khadiravaniyarevatattheravatthu Gāme vā yadi vāraññe, Ninne vā yadi vā thale; Yattha arahanto viharanti, Taṁ bhūmirāmaṇeyyakaṁ.
+7:98:0	Khadiravaniyarevatattheravatthu
+7:98:1	Gāme
+7:98:2	vā
+7:98:3	yadi
+7:98:4	vāraññe
+7:98:5	Ninne
+7:98:6	vā
+7:98:7	yadi
+7:98:8	vā
+7:98:9	thale
+7:98:10	Yattha
+7:98:11	arahanto
+7:98:12	viharanti
+7:98:13	Taṁ
+7:98:14	bhūmirāmaṇeyyakaṁ
+
+## 7:99  Aññataraitthivatthu Ramaṇīyāni araññāni, yattha na ramatī jano; Vītarāgā ramissanti, na te kāmagavesino. Arahantavaggo sattamo.
+7:99:0	Aññataraitthivatthu
+7:99:1	Ramaṇīyāni
+7:99:2	araññāni
+7:99:3	yattha
+7:99:4	na
+7:99:5	ramatī
+7:99:6	jano
+7:99:7	Vītarāgā
+7:99:8	ramissanti
+7:99:9	na
+7:99:10	te
+7:99:11	kāmagavesino
+7:99:12	Arahantavaggo
+7:99:13	sattamo
+
+## 8:100  Sahassamapi ce vācā, anatthapadasaṁhitā; Ekaṁ atthapadaṁ seyyo, yaṁ sutvā upasammati.
+8:100:0	Sahassamapi
+8:100:1	ce
+8:100:2	vācā
+8:100:3	anatthapadasaṁhitā
+8:100:4	Ekaṁ
+8:100:5	atthapadaṁ
+8:100:6	seyyo
+8:100:7	yaṁ
+8:100:8	sutvā
+8:100:9	upasammati
+
+## 8:101  Bāhiyadārucīriyattheravatthu Sahassamapi ce gāthā, anatthapadasaṁhitā; Ekaṁ gāthāpadaṁ seyyo, yaṁ sutvā upasammati.
+8:101:0	Bāhiyadārucīriyattheravatthu
+8:101:1	Sahassamapi
+8:101:2	ce
+8:101:3	gāthā
+8:101:4	anatthapadasaṁhitā
+8:101:5	Ekaṁ
+8:101:6	gāthāpadaṁ
+8:101:7	seyyo
+8:101:8	yaṁ
+8:101:9	sutvā
+8:101:10	upasammati
+
+## 8:102  Kuṇḍalakesitherīvatthu Yo ca gāthā sataṁ bhāse, anatthapadasaṁhitā; Ekaṁ dhammapadaṁ seyyo, yaṁ sutvā upasammati.
+8:102:0	Kuṇḍalakesitherīvatthu
+8:102:1	Yo
+8:102:2	ca
+8:102:3	gāthā
+8:102:4	sataṁ
+8:102:5	bhāse
+8:102:6	anatthapadasaṁhitā
+8:102:7	Ekaṁ
+8:102:8	dhammapadaṁ
+8:102:9	seyyo
+8:102:10	yaṁ
+8:102:11	sutvā
+8:102:12	upasammati
+
+## 8:103  Yo sahassaṁ sahassena, saṅgāme mānuse jine; Ekañca jeyyamattānaṁ, sa ve saṅgāmajuttamo.
+8:103:0	Yo
+8:103:1	sahassaṁ
+8:103:2	sahassena
+8:103:3	saṅgāme
+8:103:4	mānuse
+8:103:5	jine
+8:103:6	Ekañca
+8:103:7	jeyyamattānaṁ
+8:103:8	sa
+8:103:9	ve
+8:103:10	saṅgāmajuttamo
+
+## 8:104  Anatthapucchakabrāhmaṇavatthu Attā have jitaṁ seyyo, yā cāyaṁ itarā pajā; Attadantassa posassa, niccaṁ saññatacārino.
+8:104:0	Anatthapucchakabrāhmaṇavatthu
+8:104:1	Attā
+8:104:2	have
+8:104:3	jitaṁ
+8:104:4	seyyo
+8:104:5	yā
+8:104:6	cāyaṁ
+8:104:7	itarā
+8:104:8	pajā
+8:104:9	Attadantassa
+8:104:10	posassa
+8:104:11	niccaṁ
+8:104:12	saññatacārino
+
+## 8:105  Neva devo na gandhabbo, na māro saha brahmunā; Jitaṁ apajitaṁ kayirā, tathārūpassa jantuno.
+8:105:0	Neva
+8:105:1	devo
+8:105:2	na
+8:105:3	gandhabbo
+8:105:4	na
+8:105:5	māro
+8:105:6	saha
+8:105:7	brahmunā
+8:105:8	Jitaṁ
+8:105:9	apajitaṁ
+8:105:10	kayirā
+8:105:11	tathārūpassa
+8:105:12	jantuno
+
+## 8:106  Sāriputtattherassa mātulabrāhmaṇavatthu Māse māse sahassena, yo yajetha sataṁ samaṁ; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+8:106:0	Sāriputtattherassa
+8:106:1	mātulabrāhmaṇavatthu
+8:106:2	Māse
+8:106:3	māse
+8:106:4	sahassena
+8:106:5	yo
+8:106:6	yajetha
+8:106:7	sataṁ
+8:106:8	samaṁ
+8:106:9	Ekañca
+8:106:10	bhāvitattānaṁ
+8:106:11	muhuttamapi
+8:106:12	pūjaye
+8:106:13	Sāyeva
+8:106:14	pūjanā
+8:106:15	seyyo
+8:106:16	yañce
+8:106:17	vassasataṁ
+8:106:18	hutaṁ
+
+## 8:107  Sāriputtattherassa bhāgineyyavatthu Yo ca vassasataṁ jantu, aggiṁ paricare vane; Ekañca bhāvitattānaṁ, muhuttamapi pūjaye; Sāyeva pūjanā seyyo, yañce vassasataṁ hutaṁ.
+8:107:0	Sāriputtattherassa
+8:107:1	bhāgineyyavatthu
+8:107:2	Yo
+8:107:3	ca
+8:107:4	vassasataṁ
+8:107:5	jantu
+8:107:6	aggiṁ
+8:107:7	paricare
+8:107:8	vane
+8:107:9	Ekañca
+8:107:10	bhāvitattānaṁ
+8:107:11	muhuttamapi
+8:107:12	pūjaye
+8:107:13	Sāyeva
+8:107:14	pūjanā
+8:107:15	seyyo
+8:107:16	yañce
+8:107:17	vassasataṁ
+8:107:18	hutaṁ
+
+## 8:108  Sāriputtatherassa sahāyakabrāhmaṇavatthu Yaṁ kiñci yiṭṭhaṁ va hutaṁ va loke, Saṁvaccharaṁ yajetha puññapekkho; Sabbampi taṁ na catubhāgameti, Abhivādanā ujjugatesu seyyo.
+8:108:0	Sāriputtatherassa
+8:108:1	sahāyakabrāhmaṇavatthu
+8:108:2	Yaṁ
+8:108:3	kiñci
+8:108:4	yiṭṭhaṁ
+8:108:5	va
+8:108:6	hutaṁ
+8:108:7	va
+8:108:8	loke
+8:108:9	Saṁvaccharaṁ
+8:108:10	yajetha
+8:108:11	puññapekkho
+8:108:12	Sabbampi
+8:108:13	taṁ
+8:108:14	na
+8:108:15	catubhāgameti
+8:108:16	Abhivādanā
+8:108:17	ujjugatesu
+8:108:18	seyyo
+
+## 8:109  Āyuvaḍḍhanakumāravatthu Abhivādanasīlissa, niccaṁ vuḍḍhāpacāyino; Cattāro dhammā vaḍḍhanti, āyu vaṇṇo sukhaṁ balaṁ.
+8:109:0	Āyuvaḍḍhanakumāravatthu
+8:109:1	Abhivādanasīlissa
+8:109:2	niccaṁ
+8:109:3	vuḍḍhāpacāyino
+8:109:4	Cattāro
+8:109:5	dhammā
+8:109:6	vaḍḍhanti
+8:109:7	āyu
+8:109:8	vaṇṇo
+8:109:9	sukhaṁ
+8:109:10	balaṁ
+
+## 8:110  Saṅkiccasāmaṇeravatthu Yo ca vassasataṁ jīve, dussīlo asamāhito; Ekāhaṁ jīvitaṁ seyyo, sīlavantassa jhāyino.
+8:110:0	Saṅkiccasāmaṇeravatthu
+8:110:1	Yo
+8:110:2	ca
+8:110:3	vassasataṁ
+8:110:4	jīve
+8:110:5	dussīlo
+8:110:6	asamāhito
+8:110:7	Ekāhaṁ
+8:110:8	jīvitaṁ
+8:110:9	seyyo
+8:110:10	sīlavantassa
+8:110:11	jhāyino
+
+## 8:111  Khāṇukoṇḍaññattheravatthu Yo ca vassasataṁ jīve, duppañño asamāhito; Ekāhaṁ jīvitaṁ seyyo, paññavantassa jhāyino.
+8:111:0	Khāṇukoṇḍaññattheravatthu
+8:111:1	Yo
+8:111:2	ca
+8:111:3	vassasataṁ
+8:111:4	jīve
+8:111:5	duppañño
+8:111:6	asamāhito
+8:111:7	Ekāhaṁ
+8:111:8	jīvitaṁ
+8:111:9	seyyo
+8:111:10	paññavantassa
+8:111:11	jhāyino
+
+## 8:112  Sabbadāsattheravatthu Yo ca vassasataṁ jīve, kusīto hīnavīriyo; Ekāhaṁ jīvitaṁ seyyo, vīriyamārabhato daḷhaṁ.
+8:112:0	Sabbadāsattheravatthu
+8:112:1	Yo
+8:112:2	ca
+8:112:3	vassasataṁ
+8:112:4	jīve
+8:112:5	kusīto
+8:112:6	hīnavīriyo
+8:112:7	Ekāhaṁ
+8:112:8	jīvitaṁ
+8:112:9	seyyo
+8:112:10	vīriyamārabhato
+8:112:11	daḷhaṁ
+
+## 8:113  Paṭācārātherīvatthu Yo ca vassasataṁ jīve, apassaṁ udayabbayaṁ; Ekāhaṁ jīvitaṁ seyyo, passato udayabbayaṁ.
+8:113:0	Paṭācārātherīvatthu
+8:113:1	Yo
+8:113:2	ca
+8:113:3	vassasataṁ
+8:113:4	jīve
+8:113:5	apassaṁ
+8:113:6	udayabbayaṁ
+8:113:7	Ekāhaṁ
+8:113:8	jīvitaṁ
+8:113:9	seyyo
+8:113:10	passato
+8:113:11	udayabbayaṁ
+
+## 8:114  Kisāgotamīvatthu Yo ca vassasataṁ jīve, apassaṁ amataṁ padaṁ; Ekāhaṁ jīvitaṁ seyyo, passato amataṁ padaṁ.
+8:114:0	Kisāgotamīvatthu
+8:114:1	Yo
+8:114:2	ca
+8:114:3	vassasataṁ
+8:114:4	jīve
+8:114:5	apassaṁ
+8:114:6	amataṁ
+8:114:7	padaṁ
+8:114:8	Ekāhaṁ
+8:114:9	jīvitaṁ
+8:114:10	seyyo
+8:114:11	passato
+8:114:12	amataṁ
+8:114:13	padaṁ
+
+## 8:115  Bahuputtikattherīvatthu Yo ca vassasataṁ jīve, apassaṁ dhammamuttamaṁ; Ekāhaṁ jīvitaṁ seyyo, passato dhammamuttamaṁ. Sahassavaggo aṭṭhamo.
+8:115:0	Bahuputtikattherīvatthu
+8:115:1	Yo
+8:115:2	ca
+8:115:3	vassasataṁ
+8:115:4	jīve
+8:115:5	apassaṁ
+8:115:6	dhammamuttamaṁ
+8:115:7	Ekāhaṁ
+8:115:8	jīvitaṁ
+8:115:9	seyyo
+8:115:10	passato
+8:115:11	dhammamuttamaṁ
+8:115:12	Sahassavaggo
+8:115:13	aṭṭhamo

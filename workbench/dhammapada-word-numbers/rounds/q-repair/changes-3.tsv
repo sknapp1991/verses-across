@@ -1,0 +1,136 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file
+g3.1	gloss	VA-PLI0045	eta~PRON		this, that	this	Etad p.161 n184	PED "this"; "that" not given	review-3.tsv
+g3.2	gloss	VA-PLI1239	etarahi~P		now, at present	now	Etarahi p.161 n184	synonym cut	review-3.tsv
+g3.3	gloss	VA-PLI0407	eti~V		to go, to come	to go; to come	Eti p.161 n184	comma -> two PED senses (go, go to; come), both used	review-3.tsv
+g3.4	gloss	VA-PLI1142	ettaka~N		so much, this much	this much	Ettaka p.161 n184	synonym cut	review-3.tsv
+g3.5	gloss	VA-PLI1845	ettāvatā~P		so far, thus far	so far	Ettāvatā p.161 n184	synonym cut	review-3.tsv
+g3.6	gloss	VA-PLI0050	ettha~P		here, in this	here	Ettha p.161-162 n184-185	"in this" cut; PED "here, in this place"	review-3.tsv
+g3.7	gloss	VA-PLI1127	edhati~V		to prosper, to grow	to prosper	Edhati p.162 n185 (Dh 193)	second part cut	review-3.tsv
+g3.8	gloss	VA-PLI0833	ereti~V		to move, to stir	to move	Ereti p.162 n185	synonym cut	review-3.tsv
+g3.9	gloss	VA-PLI0257	eva~P		only, just; indeed	just	Eva p.162 n185	PED emphatic "so, even, just"; "only"/"indeed" not PED senses	review-3.tsv
+g3.10	gloss	VA-PLI0106	evaṁ~P		thus, so, in this way	thus	Evaṁ p.162 n185	one sense; PED "so, thus"	review-3.tsv
+g3.13	gloss	VA-PLI0271	oka~N		water; home, abode	dwelling	Oka p.163 n186 (Dh 34, 87, 91)	PED: house, dwelling at Dh 34/87/91; "water" is Bdhgh's reading, "not warranted"	review-3.tsv
+g3.14	gloss	VA-PLI1815	ogadha~N		plunged into, merged in	diving into	Ogadha p.164 n187	PED "immersed, merging into, diving into"; Amatogadha	review-3.tsv
+g3.16	gloss	VA-PLI1000	otthata~N		overspread, smothered	spread over	Otthata = Otthaṭa 1 p.167 n190 (Dh 162)	PED sense 1 "spread over"	review-3.tsv
+g3.17	gloss	VA-PLI0908	onaddha~N		covered, enveloped	covered	Onaddha p.168 n191 (Dh 146)	one sense	review-3.tsv
+g3.18	gloss	VA-PLI1321	opunāti~V		to winnow, sift out	to winnow	Opunāti p.169 n192 (Dh 252)	one sense	review-3.tsv
+g3.20	gloss	VA-PLI0563	ovadati~V		to advise, to admonish	to advise	Ovadati p.171 n194	PED "to give advice, to admonish"; one sense	review-3.tsv
+g3.22	gloss	VA-PLI0939	ohita~N		deposited, laid down	deposited	Ohita 1 p.173 n196 (Dh 150)	"laid down" is PED sense 2; Dh 150 cited under 1	review-3.tsv
+g3.23	gloss	VA-PLI0346	ka~PRON		who, what	who; what	Ka° p.1 n200 (Dh 146); Kiṁ p.40 n239	comma -> two senses (ko who, kiṁ what)	review-3.tsv
+g3.24	gloss	VA-PLI1806	kakkasa~N		harsh, rough	harsh	Kakkasa p.2 n201	PED "rough, hard, harsh, esp. of speech"; one sense	review-3.tsv
+g3.26	gloss	VA-PLI0481	kaṭuka~N		bitter, sharp	bitter	Kaṭuka p.5 n204 (Dh 66, 324)	PED: bitter or pungent of taste, -pphala Dh 66, -pabhedana Dh 324; one sense	review-3.tsv
+g3.27	gloss	VA-PLI1012	kaṭṭhaka~N		kaṭṭhaka reed	kind of reed	Kaṭṭhaka¹ p.5 n204 (Dh 164)	PED "a kind of reed"	review-3.tsv
+g3.28	gloss	VA-PLI1493	kaṇṭha~N		neck, throat	neck	Kaṇṭha 2 p.7 n206 (Dh 307)	PED cites Dh 307 under neck	review-3.tsv
+g3.29	gloss	VA-PLI0622	kaṇha~N		dark, black	dark	Kaṇha p.8 n207 (Dh 87)	synonym cut	review-3.tsv
+g3.30	gloss	VA-PLI0127	kata~N		done, made	done	Kata p.9 n208	PED "done, made"; one sense	review-3.tsv
+g3.33	gloss	VA-PLI1814	kathaṅkathin~N		doubting, a doubter	doubting	Kathaṁ -kathin p.12 n211 (Dh 414)	PED "having doubts"; one sense	review-3.tsv
+g3.34	gloss	VA-PLI0830	kathā~N		talk, speech	talk	Kathā p.12 n211	one sense	review-3.tsv
+g3.35	gloss	VA-PLI1065	kadariya~N		stingy, miserly	stingy	Kadariya p.13 n212 (Dh 177, 223)	synonym cut	review-3.tsv
+g3.36	gloss	VA-PLI0676	kaddama~N		mud, mire	mud	Kaddama p.13 n212	synonym cut	review-3.tsv
+g3.37	gloss	VA-PLI1390	kantana~N		cutting out, removing	cutting	not seen as headword; Kantati² p.14 n213 "to cut"	PED lacks kantana (Salla p.158 n751 reads salla-santhana at Dh 275); kept, one sense from Kantati	review-3.tsv
+g3.38	gloss	VA-PLI1714	kandati~V		to cry, wail	to cry	Kandati p.14 n213 (Dh 371)	synonym cut	review-3.tsv
+g3.41	gloss	VA-PLI0358	kammaṭṭhānika~N		meditator (with a meditation subject)	meditator	Kamma -ṭṭhānika p.21 n220	PED "a person practising kammaṭṭhāna"; shortened	review-3.tsv
+g3.42	gloss	VA-PLI1269	kammāra~N		smith, metalworker	smith	Kammāra p.23 n222 (Dh 239)	synonym cut	review-3.tsv
+g3.43	gloss	VA-PLI1395	kammika~N		worker; devoted to (a task)	one who does	Kammika p.23 n222	PED "one who does or looks after"; "devoted to" not PED	review-3.tsv
+g3.44	gloss	VA-PLI0795	kammin~N		doer (of deeds)	doing	Kammin p.23 n222	PED "doing, performing"	review-3.tsv
+g3.45	gloss	VA-PLI0834	kaṁsa~N		gong, bronze vessel	bronze gong	Kaṁsa 2 p.1 n200 (Dh 134)	PED cites Dh 134 under "a bronze gong"	review-3.tsv
+g3.46	gloss	VA-PLI0146	kara~N		doer, doing	doing	Kara p.23 n222	PED "making, doing"; one sense	review-3.tsv
+g3.47	gloss	VA-PLI1091	karaṇa~N		doing, making	doing	Karaṇa p.24 n223	one sense	review-3.tsv
+g3.49	gloss	VA-PLI0010	karoti~V		to do; to make	to do	Karoti p.25-26 n224-225	one sense; PED "act, perform, make, do"	review-3.tsv
+g3.50	gloss	VA-PLI0505	kalā~N		part, fraction	fraction	Kalā p.26 n225 (Dh 70)	synonym cut	review-3.tsv
+g3.51	gloss	VA-PLI1155	kali~N		losing throw (at dice); misfortune	unlucky die; bad luck	Kali 1, 2 p.27 n226 (Dh 252 under 1, Dh 202 under 2)	PED senses; Dh uses both	review-3.tsv
+g3.52	gloss	VA-PLI0332	kaliṅgara~N		log, piece of wood	log	Kaliṅgara p.27 n226 (Dh 41)	one PED sense	review-3.tsv
+g3.53	gloss	VA-PLI0571	kalyāṇa~N		good, lovely	good	Kalyāṇa 1 p.27 n226 (Dh 78, 116)	synonym cut	review-3.tsv
+g3.55	gloss	VA-PLI0086	kasāva~N		impurity, stain	fault	Kasāya/Kasāva p.29 n228 (Dh 10)	PED cites Dh 10 under the ethical faults sense	review-3.tsv
+g3.59	gloss	VA-PLI0931	kāpotaka~N		dove-coloured, grey	pigeon-coloured	Kāpotaka p.31 n230 (Dh 149)	PED "pigeon-coloured, grey"; one sense in PED wording	review-3.tsv
+g3.60	gloss	VA-PLI0212	kāma~N		sensual pleasure, desire	sensual pleasure; desire	Kāma 1, 2 p.31-33 n230-232	comma -> two PED senses (objective pleasure; subjective desire)	review-3.tsv
+g3.62	gloss	VA-PLI0266	kāra~N		maker, doer	doer	Kāra 2(c) p.37 n236	PED "one who does"; synonym cut	review-3.tsv
+g3.63	gloss	VA-PLI0955	kāraka~N		maker, doer	doer	Kāraka p.38 n237	PED "the doer (of)"; synonym cut	review-3.tsv
+g3.64	gloss	VA-PLI0117	kārin~N		doer, doing	doing	Kārin p.38 n237	PED "doing"; one sense	review-3.tsv
+g3.67	gloss	VA-PLI0078	kāsāva~N		saffron robe, ochre robe	yellow robe	Kāsāva 2 p.40 n239 (Dh 9, 10, 307)	PED "yellow robe"; "ochre" cut	review-3.tsv
+g3.68	gloss	VA-PLI0537	kicca~N		duty, task, what is to be done	duty	Kicca 2 p.41 n240 (Dh 276, 292, 293; kiccākicca Dh 74)	PED cites these under duty	review-3.tsv
+g3.69	gloss	VA-PLI1088	kiccha~N		difficult, hard	difficult	Kiccha 1(b) p.41 n240 (Dh 182)	synonym cut	review-3.tsv
+g3.70	gloss	VA-PLI0629	kiñcana~N		something; attachment, possession	attachment	Kiñcana p.42 n241 (Dh 200, 421)	PED cites Dh 200 and 421 under the moral sense	review-3.tsv
+g3.71	gloss	VA-PLI1324	kitava~N		gambler, cheat	cheat	Kitava p.42 n241 (Dh 252)	PED "a cheat"	review-3.tsv
+g3.72	gloss	VA-PLI0984	kira~P		indeed, truly (reportedly)	truly	Kira 1 p.43 n242 (Dh 159)	PED emphatic "really, truly"	review-3.tsv
+g3.73	gloss	VA-PLI0122	kiliṭṭha~N		defiled, impure	unclean	Kiliṭṭha 2 p.44 n243; Kamma -kiliṭṭha (Dh 15) p.21 n220	PED "unclean, (morally) bad"	review-3.tsv
+g3.74	gloss	VA-PLI0981	kilissati~V		to be defiled, to be blamed	to do wrong	Kilissati p.44 n243 (Dh 158)	PED cites Dh 158 kilisseyya "to do wrong"	review-3.tsv
+g3.75	gloss	VA-PLI0631	kilesa~N		defilement, impurity	impurity	Kilesa p.44 n243	PED "stain, soil, impurity"; one sense	review-3.tsv
+g3.76	gloss	VA-PLI1769	kisa~N		lean, thin	lean	Kisa p.45 n244 (Dh 395)	synonym cut	review-3.tsv
+g3.77	gloss	VA-PLI1444	kukkuṭa~N		hen, chicken	cock	Kukkuṭa p.46 n245	PED "a cock"; -aṇḍa a hen's egg	review-3.tsv
+g3.80	gloss	VA-PLI1187	kuṭumbika~N		householder, landowner	landlord	Kuṭumbika = Kuṭimbika p.47 n246	PED "a man of property, a landlord"	review-3.tsv
+g3.83	gloss	VA-PLI0457	kuto~P		from where; how	from where	Ku 1 p.46 n245 (Dh 62, 212)	all places "from where"; "how" cut	review-3.tsv
+g3.84	gloss	VA-PLI0044	kudācanaṁ~P		ever, at any time	at any time	Ku 2 p.46 n245 (Dh 5, 210)	PED "at any time"; one sense	review-3.tsv
+g3.85	gloss	VA-PLI0732	kumāra~N		boy, youth; prince	boy; son	Kumāra p.49 n248	PED "young boy, son"; "a son of" (rāja°) used at 13:171	review-3.tsv
+g3.86	gloss	VA-PLI0818	kumāraka~N		boy, little boy	boy	Kumāraka p.49 n248	synonym cut	review-3.tsv
+g3.87	gloss	VA-PLI0371	kumārī~N		girl, maiden	girl	Kumārī p.49 n248	PED "a young girl"	review-3.tsv
+g3.88	gloss	VA-PLI1424	kumuda~N		white water lily	white lotus	Kumuda p.49 n248 (Dh 285)	PED wording	review-3.tsv
+g3.89	gloss	VA-PLI0313	kumbha~N		pot, jar	jar	Kumbha p.49 n248 (Dh 40, 121)	PED "round jar, waterpot"	review-3.tsv
+g3.90	gloss	VA-PLI0532	kula~N		family, household	family; household	Kula 1, 2 p.50 n249 (Dh 193 under 1; parakulesu Dh 73 under 2)	PED senses; Dh uses both	review-3.tsv
+g3.91	gloss	VA-PLI1282	kulaputta~N		son of a good family	man of good family	Kula -putta p.51 n250	PED wording	review-3.tsv
+g3.92	gloss	VA-PLI0791	kulūpaka~N		family's visiting monk	frequenting a family	Kula -ūpaka p.51 n250	PED wording	review-3.tsv
+g3.94	gloss	VA-PLI0353	kusala~N		skilful, good; wholesome	skilful; good	Kusala 1, 2 p.51-52 n250 (Dh 44 skilful; Dh 53, 173, 183 good)	"wholesome" not the PED wording; PED senses kept	review-3.tsv
+g3.95	gloss	VA-PLI0062	kusīta~N		lazy, idle	indolent	Kusīta p.52 n251 (Dh 7, 112, 280)	PED "indolent"	review-3.tsv
+g3.96	gloss	VA-PLI1762	kuhaka~N		deceiver, hypocrite	deceitful	Kuhaka p.52 n251	PED "deceitful, cheating"	review-3.tsv
+g3.97	gloss	VA-PLI1080	kuhiṁ~P		where; anywhere	anywhere	Ku 5 p.46 n245 (kuhiñci Dh 180)	only place is kuhiñci "anywhere"	review-3.tsv
+g3.99	gloss	VA-PLI0968	koñca~N		heron, crane	heron	Koñca¹ p.55 n254 (Dh 155)	synonym cut	review-3.tsv
+g3.101	gloss	VA-PLI1787	kodhana~N		angry, irritable	angry	Kodhana p.57 n256	PED "having anger, angry"	review-3.tsv
+g3.102	gloss	VA-PLI1666	kovida~N		skilled, expert	wise	Kovida p.58 n257 (Dh 403)	PED cites Dh 403 "one in possession of right wisdom"	review-3.tsv
+g3.103	gloss	VA-PLI1281	kosajja~N		laziness, idleness	idleness	Kosajja p.58 n257 (Dh 241)	PED "idleness"	review-3.tsv
+g3.104	gloss	VA-PLI1268	khaṇa~N		moment, instant	moment	Khaṇa¹ p.59 n258 (Dh 315)	synonym cut	review-3.tsv
+g3.105	gloss	VA-PLI1305	khaṇati~V		to dig, dig up	to dig up	Khaṇati p.59-60 n258-259 (Dh 247, 337)	one PED sense	review-3.tsv
+g3.106	gloss	VA-PLI1460	khattiya~N		warrior noble, khattiya	khattiya	Khattiya p.60 n259	"warrior noble" not PED wording; PED "a member of the khattiya clan"	review-3.tsv
+g3.108	gloss	VA-PLI1094	khanti~N		patience, forbearance	patience	Khanti p.61 n260 (Dh 184, 399)	synonym cut	review-3.tsv
+g3.109	gloss	VA-PLI1156	khandha~N		aggregate; mass, heap	aggregate	Khandha II.B p.61-62 n260-261	both places (Dh 202, 374) aggregates; "mass, heap" cut	review-3.tsv
+g3.110	gloss	VA-PLI0964	khaya~N		destruction, ending	destruction	Khaya p.63 n262 (Dh 154, 383, 402)	PED "waste, destruction"; one sense	review-3.tsv
+g3.111	gloss	VA-PLI1446	khādaka~N		eater, eating	eater	Khādaka p.64 n263	one sense	review-3.tsv
+g3.112	gloss	VA-PLI1275	khādati~V		to eat, devour	to eat	Khādati p.64 n263 (Dh 240)	synonym cut	review-3.tsv
+g3.113	gloss	VA-PLI0270	khitta~N		thrown, cast	thrown	Khitta p.65 n264 (Dh 34, 125, 304)	one PED sense	review-3.tsv
+g3.114	gloss	VA-PLI0474	khippa~N		quick; quickly	quickly	Khippa p.65 n264 (Dh 65, 137, 236, 289)	all places adverb "quickly"	review-3.tsv
+g3.115	gloss	VA-PLI0636	khīṇa~N		exhausted, destroyed, wasted	destroyed	Khīṇa p.65-66 n264 (Dh 89, 420; -maccha Dh 155)	synonym cut	review-3.tsv
+g3.117	gloss	VA-PLI1420	khīrapaka~N		suckling, milk-drinking	drinking milk	Khīra -paka p.66 n265 (Dh 284)	PED wording	review-3.tsv
+g3.119	gloss	VA-PLI0854	khepa~N		throwing; disturbance	throwing	Khepa p.67 n266 (citta-kkhepa Dh 138)	"disturbance" not a PED sense of khepa	review-3.tsv
+g3.120	gloss	VA-PLI1121	khema~N		safe, secure; safety	safe	Khema 1 p.67 n266 (Dh 189)	one sense	review-3.tsv
+g3.121	gloss	VA-PLI1343	khemin~N		secure, at peace	secure	Khemin p.67 n266 (Dh 258)	PED "one who enjoys security"	review-3.tsv
+g3.122	gloss	VA-PLI0617	kho~P		indeed (emphasis)	indeed	Kho p.68 n267	one PED sense	review-3.tsv
+g3.125	gloss	VA-PLI0458	gaṇṭhi~N		knot; purse	knot	Gaṇṭhi 1 p.70 n269; -bhedaka cora p.71 n270	"purse" not a PED sense	review-3.tsv
+g3.126	gloss	VA-PLI0135	gata~N		gone; gone to, being in	gone	Gata p.71 n270 (Dh 190, 323)	one sense	review-3.tsv
+g3.127	gloss	VA-PLI0660	gati~N		going, course; destination; rebirth state	course; destiny; state	Gati 1, 2, 3 p.72 n271 (Dh 92 course; Dh 380, 420 destiny; Dh 310 state)	PED cites Dh verses under three senses	review-3.tsv
+g3.128	gloss	VA-PLI0324	gatta~N		body, limb	body	Gatta p.72 n271	synonym cut	review-3.tsv
+g3.129	gloss	VA-PLI0645	gantha~N		tie, bond, knot	bond	Gantha 1 p.73 n272 (Dh 211)	PED "a bond, fetter"	review-3.tsv
+g3.130	gloss	VA-PLI0379	gandha~N		smell, scent	scent	Gandha p.73 n272 (Dh 54-56)	one sense	review-3.tsv
+g3.136	gloss	VA-PLI0243	garahita~N		blamed, despised	blameworthy	Garahati pp. garahita p.75 n274 (Dh 30)	PED cites Dh 30 "blameworthy"	review-3.tsv
+g3.137	gloss	VA-PLI0852	garuka~N		heavy, serious	heavy; serious	Garuka 1, 2 p.75 n274 (Dh 310 heavy; Dh 138 serious)	comma -> two PED senses, PED cites both verses	review-3.tsv
+g3.138	gloss	VA-PLI0910	gavesati~V		to seek, to search for	to seek	Gavesati p.77 n276 (Dh 146, 153)	synonym cut	review-3.tsv
+g3.139	gloss	VA-PLI0697	gavesin~N		seeking, seeker	seeking	Gavesin p.77 n276 (Dh 99, 245, 355)	one sense	review-3.tsv
+g3.141	gloss	VA-PLI1316	gaha#2~N		seizing, grasping; holder	grasping	Gaha² p.77 n276 (Dh 251)	one sense; "holder" cut	review-3.tsv
+g3.143	gloss	VA-PLI1766	gahana~N		thicket, jungle	thicket	Gahana 2 p.77 n276 (Dh 394)	synonym cut	review-3.tsv
+g3.145	gloss	VA-PLI0702	gāthā~N		verse, stanza	verse	Gāthā p.78 n277 (Dh 101, 102)	synonym cut	review-3.tsv
+g3.147	gloss	VA-PLI0546	gāmin~N		going, leading to	leading to; going	°Gāmin (a), (b) p.79 n278 (Dh 191)	comma -> two PED senses, both used	review-3.tsv
+g3.148	gloss	VA-PLI1216	gāha~N		holding, grasping	holding	Gāha 2 p.79 n278 (Dh 222)	one sense	review-3.tsv
+g3.149	gloss	VA-PLI1183	gāhin~N		grasping, taking	grasping	Gāhin p.80 n279 (Dh 209)	one sense	review-3.tsv
+g3.150	gloss	VA-PLI1431	gimha~N		summer, hot season	summer	Gimha p.80 n279 (Dh 286)	synonym cut	review-3.tsv
+g3.151	gloss	VA-PLI1808	girā~N		speech, word	speech	Girā p.80 n279 (Dh 408)	one sense	review-3.tsv
+g3.153	gloss	VA-PLI0533	gihin~N		householder, lay person	householder	Gihin p.81 n280 (Dh 74)	synonym cut	review-3.tsv
+g3.154	gloss	VA-PLI0400	guṇa~N		string; quality, virtue	strand; cluster	Guṇa¹ 2 strand; Guṇa² mālāguṇa (Dh 53) p.81 n280	"string" and "quality" not used as given; Dh 53 cited under Guṇa²	review-3.tsv
+g3.155	gloss	VA-PLI0287	gutta~N		guarded, protected	guarded	Gutta p.82 n281 (Dh 36, 315)	synonym cut	review-3.tsv
+g3.156	gloss	VA-PLI1722	gutti~N		guarding, protection	protection	Gutti p.82 n281 (Dh 375)	PED "protection, defence, guard"	review-3.tsv
+h3.1	here		eta~PRON	10:134:6#0	this (you)	this	Etad p.161 n184	Esa nom. sg. "this"; "(you)" is not a sense	here-fixes-3.tsv
+h3.2	here		eti~V	8:108:15#2	to come (to)	to go	Eti p.161 n184	"na catubhāgameti": go to, reach is under "to go"	here-fixes-3.tsv
+h3.3	here		ka~PRON	5:74:9#0	anything	in anything	Ka°/Kiṁ p.1 n200, p.40 n239	kismici is locative singular	here-fixes-3.tsv
+h3.4	here		ka~PRON	22:312:1#0	what	whatever	Kiṁ p.40 n239	yaṁ kiñci: indefinite "whatever"	here-fixes-3.tsv
+h3.5	here		kali~N	15:202:6#0	losing throw	bad luck	Kali 2 p.27 n226 (Dh 202)	PED cites Dh 202 under sense 2	here-fixes-3.tsv
+h3.6	here		kali~N	18:252:16#0	losing throw	unlucky die	Kali 1 p.27 n226 (Dh 252)	PED cites Dh 252 under sense 1	here-fixes-3.tsv
+h3.7	here		kāma~N	6:83:6#1	desire	desiring	Kāma, °kāma adj. p.31-33 n230-232 (Dh 83)	second member °kāma "desiring"	here-fixes-3.tsv
+h3.8	here		kāma~N	16:215:4#0	sensual desire	sensual pleasure	Kāma 1 p.31-33 n230-232 (Dh 215)	PED cites Dh 215 under sense 1	here-fixes-3.tsv
+h3.9	here		kāma~N	16:215:7#0	sensual desire	sensual pleasure	Kāma 1 p.31-33 n230-232 (Dh 215)	PED cites Dh 215 under sense 1	here-fixes-3.tsv
+h3.10	here		kumāra~N	13:171:0#2	prince	son	Kumāra p.49 n248	PED "a son of (-°)", rāja-kumāra; "prince" is not the PED wording	here-fixes-3.tsv
+h3.11	here		kumāra~N	16:215:0#1	youth	boy	Kumāra p.49 n248	PED "young boy"; one of the short meaning's senses	here-fixes-3.tsv
+h3.12	here		kula~N	5:73:9#1	family	household	Kula 2 p.50 n249 (parakulesu Dh 73)	PED cites Dh 73 under household	here-fixes-3.tsv
+h3.13	here		kusala~N	4:53:10#0	wholesome	good	Kusala 2 p.51-52 n250 (Dh 53)	PED cites Dh 53 under the nt. "good"	here-fixes-3.tsv
+h3.14	here		kusala~N	20:281:6#2	wholesome	good	Kusala 2 p.51-52 n250	nt. akusala "bad", sense 2	here-fixes-3.tsv
+h3.15	here		kusala~N	25:376:6#1	skilled	skilful	Kusala 1 p.51 n250 (ācārakusala Dh 376)	PED cites Dh 376 under sense 1	here-fixes-3.tsv
+h3.16	here		gati~N	22:310:2#0	rebirth state	state	Gati 3 p.72 n271 (Dh 310)	PED cites Dh 310 under sense 3	here-fixes-3.tsv
+h3.17	here		gati~N	25:380:12#0	refuge	destiny	Gati 2 p.72 n271 (Dh 380)	PED cites Dh 380 under sense 2; "refuge" not a PED sense	here-fixes-3.tsv
+h3.18	here		gati~N	26:420:1#0	destination	destiny	Gati 2 p.72 n271 (Dh 420)	PED cites Dh 420 under sense 2	here-fixes-3.tsv
+h3.19	here		guṇa~N	4:53:4#1	string	cluster	Guṇa² p.81 n280 (mālāguṇa Dh 53)	PED cites Dh 53 under Guṇa² "cluster"	here-fixes-3.tsv

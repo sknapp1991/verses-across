@@ -1,0 +1,328 @@
+at	k	lemma	pos	now	verdict	ped
+1:6:1	0	para	N	opponents	keep	n458 Dh 6
+1:19:13	0	para	N	other	keep	n458
+4:50:2	0	para	N	other	keep	n458
+4:50:5	0	para	N	other	keep	n458
+5:73:9	0	para	N	other	keep	n458 Dh 73
+6:84:4	0	para	N	other	keep	n458
+12:160:8	0	para	N	other	keep	n458 Dh 160
+12:166:2	0	para	N	other	keep	n458 Dh 166
+13:168:11	0	para	N	beyond	keep	n458 Dh 168
+13:169:12	0	para	N	beyond	keep	n458
+13:176:6	1	para	N	beyond	keep	n458
+14:184:11	0	para	N	other	keep	n458 Dh 184
+14:184:15	0	para	N	other	keep	n458 Dh 184
+15:202:11	1	para	N	beyond	keep	n458 Dh 202
+16:220:4	0	para	N	beyond	keep	n458
+18:242:12	0	para	N	beyond	keep	n458
+18:246:7	0	para	N	another	keep	n458
+18:249:11	0	para	N	others	keep	n458
+18:252:6	0	para	N	others	keep	n458
+18:253:1	0	para	N	others	keep	n458
+19:257:4	0	para	N	others	keep	n458 Dh 257
+19:266:8	0	para	N	others	keep	n458
+21:291:1	0	para	N	others	keep	n458
+22:309:6	0	para	N	another	keep	n458
+22:310:17	0	para	N	another	keep	n458
+25:380:7	0	para	N	other	keep	n458
+26:410:7	0	para	N	beyond	keep	n458
+10:134:7	0	patta	N	attained	keep	n446 Dh 134
+19:272:5	1	patta	N	reached	change	n446 Dh 272
+26:401:2	1	patta	N	leaf	keep	n445 Dh 401
+26:423:8	0	patta	N	reached	change	n446 Dh 423
+4:51:9	1	phala	N	fruit	keep	n521
+5:66:11	1	phala	N	fruit	change	n521
+12:164:11	0	phala	N	fruit	keep	n521
+13:178:7	1	phala	N	fruit	keep	n521
+22:307:0	1	phala	N	result	keep	n521
+22:312:12	1	phala	N	fruit	keep	n521
+24:334:10	0	phala	N	fruit	keep	n521
+24:356:11	1	phala	N	fruit	keep	n521
+24:357:10	1	phala	N	fruit	keep	n521
+24:358:10	1	phala	N	fruit	keep	n521
+24:359:10	1	phala	N	fruit	keep	n521
+2:23:5	0	phusati	V	to reach	keep	n523
+10:133:11	0	phusati	V	to reach	change	n523
+19:272:0	0	phusati	V	reach	keep	n523
+6:77:7	0	piya	N	pleasant	keep	n499 Dh 77
+6:77:11	1	piya	N	pleasant	keep	n499 Dh 77
+10:130:6	0	piya	N	dear	keep	n499 Dh 130
+12:157:1	0	piya	N	dear	keep	n499 Dh 157
+16:209:6	0	piya	N	dear	change	n499 Dh 209
+16:210:1	0	piya	N	dear	keep	n499
+16:210:3	1	piya	N	dear	keep	n499
+16:210:5	0	piya	N	dear	keep	n499
+16:210:8	1	piya	N	dear	keep	n499
+16:211:1	0	piya	N	pleasant	keep	n499 Dh 211
+16:211:4	0	piya	N	dear	keep	n499 Dh 211
+16:211:13	0	piya	N	pleasant	keep	n499 Dh 211
+16:211:13	2	piya	N	pleasant	keep	n499 Dh 211
+16:212:1	0	piya	N	dear	keep	n499
+16:212:4	0	piya	N	dear	keep	n499
+16:212:7	0	piya	N	dear	keep	n499
+16:217:10	0	piya	N	dear	keep	n499
+16:220:8	0	piya	N	dear	keep	n499 Dh 220
+16:220:11	0	piya	N	dear	keep	n499 Dh 220
+26:390:6	0	piya	N	dear	change	n499
+26:423:50	0	piya	N	dear	keep	n499
+26:423:101	0	piya	N	dear	keep	n499
+26:423:159	0	piya	N	dear	keep	n499
+9:125:13	0	rajo	N	dust	keep	n611
+10:141:10	0	rajo	N	dust	keep	n611 Dh 141
+22:313:10	0	rajo	N	impurity	keep	n611
+2:26:9	0	rakkhati	V	to guard	change	n609
+3:36:5	0	rakkhati	V	to guard	keep	n609
+3:40:11	0	rakkhati	V	to guard	change	n609
+12:157:3	0	rakkhati	V	to protect	keep	n609
+17:231:2	0	rakkhati	V	guard	keep	n609
+17:232:1	0	rakkhati	V	guard	keep	n609
+17:233:1	0	rakkhati	V	guard	keep	n609
+18:241:9	0	rakkhati	V	guard	keep	n609
+4:49:6	0	rasa	N	juice	keep	n615
+5:64:11	1	rasa	N	taste	keep	n615
+5:65:10	1	rasa	N	taste	keep	n615
+15:205:1	1	rasa	N	taste	keep	n615
+15:205:3	0	rasa	N	taste	keep	n615
+15:205:9	2	rasa	N	taste	keep	n615
+24:354:4	1	rasa	N	taste	keep	n615
+24:354:5	1	rasa	N	taste	keep	n615
+1:9:7	1	sacca	N	truth	keep	n720
+1:10:6	1	sacca	N	truth	keep	n720
+14:190:8	1	sacca	N	truth	keep	n720
+16:217:3	0	sacca	N	truth	keep	n720 Dh 217
+17:223:10	0	sacca	N	truth	keep	n720
+17:224:1	0	sacca	N	truth	keep	n720
+19:261:1	0	sacca	N	truth	keep	n720
+20:273:2	0	sacca	N	truth	keep	n720
+26:393:10	0	sacca	N	truth	keep	n720 Dh 393
+26:408:4	0	sacca	N	true	keep	n720 Dh 408
+26:423:76	1	sacca	N	truth	keep	n720
+1:8:7	0	saddha	N	faithful	keep	n727 Dh 8
+7:97:1	1	saddha	N	credulous	keep	n727 Dh 97
+21:303:1	0	saddha	N	faithful	keep	n727
+3:35:6	0	sādhu	N	good	keep	n755 Dh 35
+5:67:5	0	sādhu	N	well	keep	n755 Dh 67
+5:68:4	0	sādhu	N	well	keep	n755
+12:163:2	1	sādhu	N	good	keep	n755 Dh 163
+12:163:9	0	sādhu	N	good	keep	n755 Dh 163
+15:206:1	0	sādhu	N	good	keep	n755 Dh 206
+17:223:4	1	sādhu	N	good	keep	n755 Dh 223
+17:223:5	0	sādhu	N	good	keep	n755 Dh 223
+19:262:5	0	sādhu	N	good	keep	n755 Dh 262
+19:263:8	0	sādhu	N	good	keep	n755
+23:328:7	0	sādhu	N	good	keep	n755
+23:329:7	0	sādhu	N	good	keep	n755
+25:360:2	0	sādhu	N	good	keep	n755
+25:360:3	0	sādhu	N	good	keep	n755
+25:360:8	0	sādhu	N	good	keep	n755
+25:360:9	0	sādhu	N	good	keep	n755
+25:361:2	0	sādhu	N	good	keep	n755
+25:361:3	0	sādhu	N	good	keep	n755
+25:361:8	0	sādhu	N	good	keep	n755
+25:361:9	0	sādhu	N	good	keep	n755
+7:95:1	1	sama	N	equal	keep	n733
+15:202:2	1	sama	N	equal	keep	n733
+15:202:5	1	sama	N	equal	keep	n733
+15:202:8	1	sama	N	equal	keep	n733
+18:251:2	1	sama	N	equal	keep	n733
+18:251:5	1	sama	N	equal	keep	n733
+18:251:8	1	sama	N	equal	keep	n733
+18:251:11	1	sama	N	equal	keep	n733
+19:257:2	0	sama	N	impartially	keep	n733 Dh 257
+22:306:12	0	sama	N	equal	keep	n733 Dh 306
+21:303:4	2	samappita	N	possessed of	keep	n735 Dh 303
+22:315:17	0	samappita	N	consigned	keep	n735 Dh 315
+1:19:3	0	saṁhita	N	to the point	keep	n711
+1:20:2	0	saṁhita	N	to the point	keep	n711
+8:100:3	3	saṁhita	N	connected with	keep	n711
+8:101:4	3	saṁhita	N	connected with	keep	n711 Dh 101
+8:102:6	3	saṁhita	N	connected with	keep	n711
+21:291:4	2	saṁsaṭṭha	N	associating with	keep	n710
+26:404:1	1	saṁsaṭṭha	N	living in society	keep	n710
+12:163:0	0	saṅgha	N	Sangha	keep	n719
+14:190:4	0	saṅgha	N	Sangha	keep	n719
+14:194:6	0	saṅgha	N	Sangha	keep	n719
+21:298:10	0	saṅgha	N	Sangha	keep	n719
+14:196:8	0	saṅkhāti	V	to calculate	keep	n716 Dh 196
+19:267:5	0	saṅkhāti	V	having considered	keep	n716 Dh 267
+4:54:8	0	sant	N	good	keep	n727
+5:73:1	1	sant	N	existing	keep	n727
+6:77:5	0	sant	N	good	keep	n727
+6:77:9	1	sant	N	good	keep	n727
+6:83:8	0	sant	N	good	keep	n727
+11:151:9	0	sant	N	good	keep	n727 Dh 151
+11:151:14	0	sant	N	good	keep	n727 Dh 151
+11:151:16	0	sant	N	good	keep	n727 Dh 151
+21:304:2	0	sant	N	good	keep	n727
+21:304:6	1	sant	N	good	keep	n727
+25:367:6	1	sant	N	existing	keep	n727
+5:60:4	0	santa	N	tired	keep	n728 Dh 60
+7:96:1	0	santa	N	peaceful	keep	n728
+7:96:5	0	santa	N	peaceful	keep	n728
+10:142:5	0	santa	N	peaceful	keep	n728
+25:368:8	0	santa	N	peaceful	keep	n728
+25:373:2	0	santa	N	peaceful	keep	n728
+25:378:1	0	santa	N	peaceful	keep	n728 Dh 378
+25:378:2	0	santa	N	peaceful	keep	n728 Dh 378
+25:381:7	0	santa	N	peaceful	keep	n728
+6:85:0	1	savana	N	hearing	keep	n751
+14:182:7	1	savana	N	hearing	keep	n751 Dh 182
+24:339:3	1	savana	N	flowing	keep	n751 Dh 339
+1:8:14	0	sela	N	rocky	keep	n775 Dh 8
+6:81:1	0	sela	N	rock	keep	n775 Dh 81
+5:70:12	0	soḷasa	N	sixteenth	keep	n778 Dh 70
+26:423:128	0	soḷasa	N	sixteen	keep	n778
+26:423:131	0	soḷasa	N	sixteen	keep	n778
+26:423:140	0	soḷasa	N	sixteen	keep	n778
+26:423:173	0	soḷasa	N	sixteen	keep	n778
+16:218:10	1	sota	N	stream	keep	n777
+24:337:15	0	sota	N	stream	keep	n777
+24:339:2	0	sota	N	stream	keep	n777
+24:340:2	0	sota	N	stream	keep	n777
+24:347:3	0	sota	N	stream	keep	n777
+25:360:4	0	sota	N	ear	keep	n777
+26:383:1	0	sota	N	stream	keep	n777
+20:285:9	0	sugata	N	the Buddha	keep	n768
+26:419:8	0	sugata	N	faring well	keep	n768
+1:2:14	0	sukha	N	happiness	keep	n768 Dh 2
+2:27:9	0	sukha	N	happiness	keep	n768
+3:35:9	0	sukha	N	happiness	keep	n768 Dh 35
+3:36:9	0	sukha	N	happiness	keep	n768
+6:79:2	0	sukha	N	happiness	keep	n768
+6:83:9	0	sukha	N	happiness	keep	n768
+8:109:9	0	sukha	N	happiness	keep	n768
+9:118:10	0	sukha	N	pleasant	keep	n768 Dh 118
+10:131:1	0	sukha	N	happiness	keep	n768
+10:131:7	0	sukha	N	happiness	keep	n768
+10:131:12	0	sukha	N	happiness	keep	n768
+10:132:0	0	sukha	N	happiness	keep	n768
+10:132:7	0	sukha	N	happiness	keep	n768
+10:132:11	0	sukha	N	happiness	keep	n768
+13:168:7	0	sukha	N	ease	change	n768
+13:169:8	0	sukha	N	ease	change	n768
+14:193:13	0	sukha	N	happily	keep	n768 Dh 193
+14:194:1	0	sukha	N	pleasant	keep	n768 Dh 194
+14:194:3	0	sukha	N	pleasant	keep	n768 Dh 194
+14:194:5	0	sukha	N	pleasant	keep	n768 Dh 194
+14:194:10	0	sukha	N	pleasant	keep	n768 Dh 194
+15:201:8	0	sukha	N	ease	keep	n768 Dh 201
+15:202:12	0	sukha	N	happiness	keep	n768
+15:203:10	0	sukha	N	happiness	keep	n768
+15:204:9	0	sukha	N	happiness	keep	n768
+15:206:5	0	sukha	N	happy	keep	n768
+15:207:11	0	sukha	N	happy	change	n768 Dh 207
+15:208:14	0	sukha	N	happiness	keep	n768
+19:272:1	1	sukha	N	happiness	keep	n768
+21:290:0	1	sukha	N	happiness	keep	n768
+21:290:4	0	sukha	N	happiness	keep	n768
+21:290:6	1	sukha	N	happiness	keep	n768
+21:290:10	0	sukha	N	happiness	keep	n768
+21:291:3	0	sukha	N	happiness	keep	n768
+23:326:7	1	sukha	N	ease	change	n768
+23:331:3	0	sukha	N	pleasant	keep	n768 Dh 331
+23:331:6	0	sukha	N	pleasant	keep	n768 Dh 331
+23:331:10	0	sukha	N	pleasant	keep	n768 Dh 331
+23:331:14	0	sukha	N	pleasant	keep	n768 Dh 331
+23:332:0	0	sukha	N	happy	keep	n768
+23:332:5	0	sukha	N	happy	keep	n768
+23:332:6	0	sukha	N	happy	keep	n768
+23:332:11	0	sukha	N	happy	keep	n768
+23:333:0	0	sukha	N	happy	keep	n768
+23:333:4	0	sukha	N	happy	keep	n768
+23:333:7	0	sukha	N	happy	keep	n768
+23:333:12	0	sukha	N	happy	keep	n768
+24:341:8	0	sukha	N	happiness	keep	n768 Dh 341
+24:346:11	1	sukha	N	happiness	keep	n768
+25:368:10	0	sukha	N	happy	keep	n768
+25:379:8	0	sukha	N	happily	keep	n768 Dh 379
+25:381:9	0	sukha	N	happy	keep	n768
+26:423:48	0	sukha	N	happiness	keep	n768
+26:423:100	0	sukha	N	happiness	keep	n768
+26:423:157	0	sukha	N	happiness	keep	n768
+5:72:8	0	sukka	N	bright	keep	n767 Dh 72
+6:87:4	0	sukka	N	good	keep	n767 Dh 87
+1:1:11	0	tato	P	from that	keep	n330
+1:2:12	0	tato	P	from that	keep	n330
+1:6:11	0	tato	P	from that	keep	n330
+3:42:14	0	tato	P	further	keep	n330 Dh 42
+3:43:14	0	tato	P	further	keep	n330
+18:240:4	0	tato	P	from that	keep	n330
+18:243:0	0	tato	P	from that	keep	n330
+23:322:9	0	tato	P	from that	keep	n330
+25:369:10	0	tato	P	further	keep	n330
+25:376:8	0	tato	P	further	keep	n330
+26:389:10	0	tato	P	further	keep	n330
+26:390:11	0	tato	P	from that	keep	n330
+26:390:12	0	tato	P	from that	keep	n330
+6:88:0	0	tatra	P	in this	keep	n330 Dh 88
+25:375:0	0	tatra	P	there	keep	n330 Dh 375
+1:6:9	0	tattha	P	there	keep	n330
+4:58:6	0	tattha	P	there	keep	n330 Dh 58
+18:249:6	0	tattha	P	in that	keep	n330 Dh 249
+21:303:9	0	tattha	P	there	keep	n330
+21:303:10	0	tattha	P	there	keep	n330
+10:137:7	0	ṭhāna	N	condition	keep	n324 Dh 137
+17:224:10	0	ṭhāna	N	ground	keep	n324 Dh 224
+17:225:10	0	ṭhāna	N	place	keep	n324 Dh 225
+22:309:2	0	ṭhāna	N	condition	keep	n324 Dh 309
+26:391:9	0	ṭhāna	N	ways	change	n324 Dh 391
+18:235:8	0	tiṭṭhati	V	to stand	keep	n336
+24:340:5	0	tiṭṭhati	V	to stay	keep	n336
+22:315:12	0	upātigacchati	V	pass by	keep	n164 Dh 315
+26:412:5	1	upātigacchati	V	to overcome	keep	n164 Dh 412
+26:417:6	0	upātigacchati	V	to overcome	keep	n164 Dh 417
+9:126:2	0	uppajjati	V	to be reborn	keep	n174
+24:340:4	0	uppajjati	V	to arise	keep	n174
+13:168:1	0	uṭṭhahati	V	to rise up	change	n152 Dh 168
+18:240:4	1	uṭṭhahati	V	arise	change	n152
+20:280:2	1	uṭṭhahati	V	exert oneself	keep	n152 Dh 280
+2:25:1	0	uṭṭhāna	N	exertion	keep	n152
+18:241:3	1	uṭṭhāna	N	exertion	keep	n152 Dh 241
+20:280:1	0	uṭṭhāna	N	rising	keep	n152 Dh 280
+20:283:10	0	vanatha	N	thicket	keep	n649 Dh 283
+20:284:2	0	vanatha	N	desire	keep	n649
+4:49:4	0	vaṇṇa	N	colour	keep	n645
+8:109:8	0	vaṇṇa	N	beauty	keep	n645
+18:241:6	0	vaṇṇa	N	beauty	keep	n645
+19:262:3	0	vaṇṇa	N	colour	keep	n645
+13:178:8	0	vara	N	better	keep	n651 Dh 178
+19:268:11	0	vara	N	best	keep	n651
+23:322:0	0	vara	N	better	change	n651 Dh 322
+23:322:10	0	vara	N	better	keep	n651 Dh 322
+8:106:17	0	vassa	N	year	keep	n654
+8:107:4	0	vassa	N	year	keep	n654
+8:107:17	0	vassa	N	year	keep	n654
+8:110:3	0	vassa	N	year	keep	n654
+8:111:3	0	vassa	N	year	keep	n654
+8:112:3	0	vassa	N	year	keep	n654
+8:113:3	0	vassa	N	year	keep	n654
+8:114:3	0	vassa	N	year	keep	n654
+8:115:3	0	vassa	N	year	keep	n654
+14:186:2	1	vassa	N	rain	keep	n654
+20:286:2	0	vassa	N	rainy season	change	n654
+8:113:6	1	vaya	N	decay	keep	n651
+8:113:11	1	vaya	N	decay	keep	n651
+18:237:0	1	vaya	N	age	keep	n651
+19:260:10	0	vaya	N	age	keep	n651 Dh 260
+25:374:4	1	vaya	N	decay	keep	n651
+3:40:3	0	vindati	V	to know	keep	n674
+4:46:3	0	vindati	V	to know	keep	n674
+4:57:8	0	vindati	V	to find	keep	n674
+20:280:13	0	vindati	V	find	keep	n674
+26:419:3	0	vindati	V	to know	keep	n674 Dh 419
+26:423:3	0	vindati	V	to know	keep	n674 Dh 423
+10:141:14	1	vitiṇṇa	N	overcome	keep	n669 Dh 141
+13:176:6	0	vitiṇṇa	N	given up	keep	n669 Dh 176
+5:69:4	0	yāva	P	as long as	keep	n603
+5:72:1	0	yāva	P	as far as	keep	n603 Dh 72
+9:119:4	0	yāva	P	as long as	keep	n603
+9:120:3	0	yāva	P	as long as	keep	n603
+20:284:0	0	yāva	P	as long as	keep	n603
+23:333:1	0	yāva	P	until	change	n603
+16:209:0	1	yoga	N	concentration	keep	n607 Dh 209
+16:209:2	0	yoga	N	concentration	keep	n607 Dh 209
+20:282:1	0	yoga	N	concentration	keep	n607 Dh 282
+20:282:5	1	yoga	N	concentration	keep	n607 Dh 282
+26:417:3	0	yoga	N	connection	keep	n607 Dh 417
+26:417:5	0	yoga	N	connection	keep	n607 Dh 417
+26:417:7	1	yoga	N	bond	keep	n607 Dh 417

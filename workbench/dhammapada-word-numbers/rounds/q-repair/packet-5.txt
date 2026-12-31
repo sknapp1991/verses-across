@@ -1,0 +1,309 @@
+# Review packet 5: entries in Pali alphabetical order. Each: id<TAB>lemma~pos<TAB>count<TAB>short meaning<TAB>PED leaves where the OCR has it capitalised
+#   then each here meaning shown at its places: chapter:verse:word#component=printed word (the verse number is the Dh number the PED cites)
+
+VA-PLI1075	terasama~N	1	thirteenth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1854	tevīsati~N	3	twenty-three	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1590	tevīsatima~N	1	twenty-third	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0828	tvaṁ~PRON	22	you	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "you" at 10:133:6#0=taṁ 10:133:12#0=taṁ 18:248:7#0=taṁ 20:274:6#0=tumhe 20:275:1#0=tumhe 22:315:10#0=vo 24:337:13#0=vo
+    here "in you" at 10:134:10#0=te
+    here "your" at 11:154:7#0=te 25:371:5#0=te 26:394:9#0=te
+    here "to you" at 18:235:4#0=te 20:275:6#0=vo 24:337:1#0=vo 24:337:4#0=vo 26:394:2#0=te 26:394:6#0=te
+    here "for you" at 18:235:11#0=te 18:237:7#0=te 18:237:12#0=te
+    here "by you" at 20:276:0#0=Tumhehi 25:369:5#0=te
+VA-PLI0870	thaṇḍila~N	1	bare ground	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0269	thala~N	2	dry land	n344 (p.143)
+VA-PLI1801	thāvara~N	1	firm, stationary	n344 (p.143)
+    here "standing firm" at 26:405:5#0=thāvaresu
+VA-PLI0249	thūla~N	3	gross, coarse, large	n345 (p.144)
+    here "gross" at 2:31:8#0=thūlaṁ
+    here "coarse" at 19:265:4#1=aṇuṁthūlāni
+    here "large" at 26:409:7#0=thūlaṁ
+VA-PLI0027	thera~N	81	elder, senior monk	n57 (p.36), n263 (p.64), n265 (p.66), n344 (p.143)
+    here "elder" at 1:3:0#1=Tissattheravatthu 1:7:0#1=Mahākāḷattheravatthu 1:11:0#1=Sāriputtattheravatthu 1:13:0#1=Nandattheravatthu 2:28:0#1=Mahākassapattheravatthu 2:32:0#3=Nigamavāsitissattheravatthu 3:37:0#2=Saṅgharakkhitabhāgineyyattheravatthu 3:38:0#1=Cittahatthattheravatthu 3:41:0#3=Pūtigattatissattheravatthu 4:54:0#1=Ānandattherapañhavatthu 4:56:0#1=Mahākassapattherapiṇḍapātadinnavatthu 4:57:0#1=Godhikattheraparinibbānavatthu 5:64:0#1=Udāyittheravatthu 5:70:0#1=Jambukattheravatthu 6:78:0#1=Channattheravatthu 6:79:0#1=Mahākappinattheravatthu 6:81:0#1=Lakuṇḍakabhaddiyattheravatthu 6:84:0#1=Dhammikattheravatthu 6:85:0#2=Dhammassavanattheravatthu 7:91:0#1=Mahākassapattheravatthu 7:92:0#1=Belaṭṭhasīsattheravatthu 7:93:0#1=Anuruddhattheravatthu 7:94:0#1=Mahākaccāyanattheravatthu 7:95:0#1=Sāriputtattheravatthu 7:96:0#3=Kosambivāsitissattherasāmaṇeravatthu 7:97:0#1=Sāriputtattheravatthu 7:98:0#2=Khadiravaniyarevatattheravatthu 8:101:0#2=Bāhiyadārucīriyattheravatthu 8:106:0#1=Sāriputtattherassa 8:107:0#1=Sāriputtattherassa 8:108:0#1=Sāriputtatherassa 8:111:0#1=Khāṇukoṇḍaññattheravatthu 8:112:0#1=Sabbadāsattheravatthu 9:117:0#1=Seyyasakattheravatthu 9:126:0#3=Maṇikārakulūpakatissattheravatthu 10:133:0#1=Koṇḍadhānattheravatthu 10:137:0#1=Mahāmoggallānattheravatthu 10:143:0#2=Pilotikatissattheravatthu 11:152:0#1=Lāḷudāyītheravatthu 12:158:0#3=Upanandasakyaputtattheravatthu 12:159:0#2=Padhānikatissattheravatthu 12:164:0#1=Kālattheravatthu 12:166:0#1=Attadatthattheravatthu 13:172:0#1=Sammajjanattheravatthu 13:173:0#1=Aṅgulimālattheravatthu 14:183:0#1=Ānandattherapañhavatthu 14:193:0#1=Ānandattherapañhavatthu 15:205:0#1=Tissattheravatthu 19:260:3#0=thero 19:261:11#0=thero 25:364:0#1=Dhammārāmattheravatthu 25:378:0#1=Santakāyattheravatthu 25:379:0#1=Naṅgalakulattheravatthu 25:381:0#1=Vakkalittheravatthu 26:387:0#1=Ānandattheravatthu 26:389:0#1=Sāriputtattheravatthu 26:392:0#1=Sāriputtattheravatthu 26:400:0#1=Sāriputtattheravatthu 26:404:0#3=Pabbhāravāsitissattheravatthu 26:407:0#1=Mahāpanthakattheravatthu 26:408:0#1=Pilindavacchattheravatthu 26:409:0#1=Aññatarattheravatthu 26:410:0#1=Sāriputtattheravatthu 26:411:0#1=Mahāmoggallānattheravatthu 26:412:0#1=Revatattheravatthu 26:413:0#1=Candābhattheravatthu 26:414:0#1=Sīvalittheravatthu 26:415:0#1=Sundarasamuddattheravatthu 26:416:0#1=Jaṭilattheravatthu 26:417:0#1=Naṭaputtakattheravatthu 26:418:0#1=Naṭaputtakattheravatthu 26:419:0#1=Vaṅgīsattheravatthu 26:422:0#1=Aṅgulimālattheravatthu
+    here "senior monk" at 16:218:0#2=Ekaanāgāmittheravatthu 18:240:0#1=Tissattheravatthu 18:253:0#1=Ujjhānasaññittheravatthu 19:260:0#1=Lakuṇḍakabhaddiyattheravatthu 20:280:0#3=Padhānakammikatissattheravatthu 20:282:0#1=Poṭṭhilattheravatthu 20:285:0#1=Suvaṇṇakārattheravatthu 21:305:0#1=Ekavihārittheravatthu
+VA-PLI0494	therī~N	10	elder nun	n346 (p.145)
+VA-PLI0769	thoka~N	6	little, small amount	n346 (p.145)
+    here "little" at 9:121:12#0=thokaṁ 9:121:13#0=thokampi 9:122:12#0=thokaṁ 9:122:13#0=thokampi 18:239:3#0=thokaṁ 18:239:4#0=thokaṁ
+VA-PLI1505	thokika~N	1	slight, brief	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "brief" at 22:310:9#0=thokikā
+VA-PLI0845	daḍḍha~N	1	burnt	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0811	daṇḍa~N	15	stick, rod; punishment; violence	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "punishment" at 10:129:2#0=daṇḍassa 10:130:3#0=daṇḍassa 22:310:12#0=daṇḍaṁ
+    here "violence" at 10:131:4#0=daṇḍena 10:132:3#0=daṇḍena 10:137:2#0=daṇḍena 10:137:3#1=adaṇḍesu 10:142:12#0=daṇḍaṁ 10:145:13#0=Daṇḍavaggo 26:405:2#0=daṇḍaṁ 26:423:38#0=daṇḍavagge 26:423:143#0=daṇḍamhi
+    here "stick" at 10:135:2#0=daṇḍena
+    here "stick, rod" at 26:406:3#1=attadaṇḍesu 26:423:91#0=daṇḍena
+VA-PLI1221	dadāti~V	3	to give	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0282	danta~N	11	tamed, controlled; tooth	n349 (p.148), n350 (p.149)
+    here "tamed" at 3:35:8#0=dantaṁ 8:104:9#1=Attadantassa 10:142:6#0=danto 23:321:0#0=Dantaṁ 23:321:3#0=dantaṁ 23:321:5#0=Danto 23:322:1#0=dantā 23:322:8#1=attadanto 23:323:10#0=danto 23:323:11#0=dantena 26:400:5#0=Dantaṁ
+VA-PLI0754	dandha~N	1	slow, sluggish	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "slow" at 9:116:5#0=Dandhañhi
+VA-PLI0468	dabbī~N	1	spoon, ladle	n350 (p.149)
+    here "spoon" at 5:64:10#0=dabbī
+VA-PLI0082	dama~N	4	self-control, taming	n350 (p.149), n355 (p.154), n363 (p.162)
+    here "self-control" at 1:9:7#0=damasaccena 1:10:6#0=damasaccena 2:25:3#0=damena 19:261:6#0=damo
+VA-PLI0280	damatha~N	1	taming, control	n350 (p.149)
+    here "taming" at 3:35:5#0=damatho
+VA-PLI0585	dameti~V	4	to tame, to control	n350 (p.149)
+    here "to tame" at 6:80:11#0=damayanti 10:145:11#0=damayanti 12:159:7#0=dametha
+    here "tame" at 21:305:6#0=damayamattānaṁ
+VA-PLI1715	dayhati~V	1	to burn, be burnt	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to be burnt" at 25:371:16#0=dayhamāno
+VA-PLI1741	dara~N	1	distress, anxiety	n351 (p.150), n355 (p.154)
+    here "distress" at 26:385:8#1=Vītaddaraṁ
+VA-PLI0847	dasa~N	8	ten	n351 (p.150), n352 (p.151)
+VA-PLI1132	dasabala~N	1	possessor of the ten powers	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0902	dasama~N	1	tenth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0363	dassana~N	7	seeing, sight	n353 (p.152)
+    here "sight" at 4:46:9#1=Adassanaṁ
+    here "seeing" at 15:206:2#0=dassanamariyānaṁ 15:206:6#1=Adassanena 16:210:6#1=adassanaṁ 16:210:9#0=dassanaṁ 16:217:1#1=Sīladassanasampannaṁ 20:274:3#0=Dassanassa
+VA-PLI0093	dassin~N	7	seeing, one who sees	n353 (p.152)
+    here "seeing" at 1:11:4#3=cāsāradassino 2:31:4#1=bhayadassi 2:32:4#1=bhayadassi 6:76:4#1=vajjadassinaṁ
+    here "one who sees" at 22:317:1#1=bhayadassino 22:317:3#3=cābhayadassino 22:318:4#3=cāvajjadassino
+VA-PLI0604	dasseti~V	1	to show	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1309	dahara~N	2	young	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0179	daḷha~N	8	firm, strong	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "firm" at 2:23:4#0=daḷhaparakkamā 5:61:6#0=daḷhaṁ 8:112:11#0=daḷhaṁ 22:313:3#0=daḷhamenaṁ 24:338:4#0=daḷhe
+    here "strong" at 24:345:3#0=daḷhaṁ 24:346:1#0=daḷhaṁ 24:349:10#0=daḷhaṁ
+VA-PLI1064	dāna~N	6	giving, gift	n354 (p.153)
+    here "giving" at 13:177:0#2=Asadisadānavatthu 13:177:9#0=dānaṁ 13:177:12#0=dānaṁ 17:223:9#0=dānena
+    here "gift" at 24:354:1#1=Sabbadānaṁ 24:354:2#1=dhammadānaṁ
+VA-PLI1255	dāni~P	2	now	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1704	dāyaka~N	1	giver, donor	n355 (p.154)
+    here "giver" at 25:367:0#2=Pañcaggadāyakabrāhmaṇavatthu
+VA-PLI1300	dāra~N	4	wife	n351 (p.150), n355 (p.154)
+VA-PLI1191	dāraka~N	1	child, boy	n355 (p.154)
+    here "child" at 16:217:0#2=Pañcasatadārakavatthu
+VA-PLI1154	dārikā~N	1	girl, young woman	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "girl" at 15:202:0#2=Aññatarakuladārikāvatthu
+VA-PLI0583	dāru~N	3	wood, timber	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "wood" at 6:80:7#0=Dāruṁ 10:145:7#0=Dāruṁ 21:296:0#0=Dārusākaṭikaputtavatthu
+VA-PLI0701	dārucīriya~N	1	wearing bark-cloth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1638	dāruja~N	1	made of wood	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0858	dāruṇa~N	1	harsh, terrible	n356 (p.155)
+    here "terrible" at 10:139:5#0=dāruṇaṁ
+VA-PLI1226	dāsī~N	1	slave woman, female servant	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "female servant" at 17:226:0#1=Puṇṇadāsīvatthu
+VA-PLI0956	diṭṭha~N	1	seen	n356 (p.155), n357 (p.156)
+VA-PLI1010	diṭṭhi~N	6	view, belief	n357 (p.156)
+    here "view" at 12:164:8#0=diṭṭhiṁ 13:167:7#1=Micchādiṭṭhiṁ 22:316:6#1=Micchādiṭṭhisamādānā 22:317:4#1=Micchādiṭṭhisamādānā 22:318:5#1=Micchādiṭṭhisamādānā 22:319:5#1=Sammādiṭṭhisamādānā
+VA-PLI0420	dinna~N	7	given	n357 (p.156), n358 (p.157)
+VA-PLI1115	dibba~N	3	divine, heavenly	n358 (p.157)
+    here "heavenly" at 14:187:1#0=dibbesu 18:236:9#0=Dibbaṁ
+    here "divine, heavenly" at 26:417:4#0=dibbaṁ
+VA-PLI1312	divā~P	9	by day	n356 (p.155), n358 (p.157)
+VA-PLI0334	disa~N	3	enemy	n359 (p.158)
+VA-PLI0413	disā~N	2	direction, quarter	n359 (p.158)
+    here "direction" at 4:54:12#0=disā 23:323:7#0=disaṁ
+VA-PLI1481	dissati~V	1	to be seen, appear	n359 (p.158)
+    here "be seen" at 21:304:8#0=dissanti
+VA-PLI0447	dīgha~N	5	long	n19 (p.XII), n52 (p.31), n54 (p.33), n85 (p.64)
+VA-PLI0199	dīpa~N	3	island; lamp	n359 (p.158), n360 (p.159)
+    here "island" at 2:25:5#0=Dīpaṁ 18:236:2#0=dīpamattano 18:238:2#0=dīpamattano
+VA-PLI1693	dīpeti~V	1	to explain, illuminate	n360 (p.159)
+    here "to explain" at 25:363:8#0=dīpeti
+VA-PLI1521	dukkaṭa~N	3	badly done; misdeed	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "misdeed" at 22:314:2#0=dukkaṭaṁ 22:314:6#0=dukkaṭaṁ
+    here "wrong action" at 26:391:6#0=dukkaṭaṁ
+VA-PLI1006	dukkara~N	1	hard to do	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0013	dukkha~N	42	suffering, pain	n360 (p.159), n361 (p.160), n362 (p.161)
+    here "suffering" at 1:1:13#0=dukkhamanveti 5:69:13#0=dukkhaṁ 6:83:13#0=dukhena 10:144:18#0=dukkhamidaṁ 14:189:8#1=sabbadukkhā 14:191:0#0=Dukkhaṁ 14:191:1#0=dukkhasamuppādaṁ 14:191:2#0=dukkhassa 14:191:8#0=dukkhūpasamagāminaṁ 14:192:8#1=sabbadukkhā 15:202:9#0=dukkhā 15:203:4#0=dukhā 17:221:10#0=dukkhā 18:248:12#0=dukkhāya 20:275:3#0=dukkhassantaṁ 20:277:9#0=dukkhe 20:278:0#0=Dukkhalakkhaṇavatthu 20:278:3#0=dukkhā”ti 20:278:9#0=dukkhe 20:279:9#0=dukkhe 21:291:1#1=Paradukkhūpadhānena 21:302:5#0=dukhā 21:302:6#0=Dukkhosamānasaṁvāso 21:302:7#0=Dukkhānupatitaddhagū 21:302:14#0=dukkhānupatito 23:331:13#0=dukkhassa 24:338:13#0=dukkhamidaṁ 24:342:7#0=Dukkhamupenti 24:347:12#1=sabbadukkhaṁ 24:354:11#1=sabbadukkhaṁ 25:361:15#1=sabbadukkhā 25:371:15#0=dukkhamidan”ti 25:376:10#0=dukkhassantaṁ 26:390:14#0=dukkhaṁ 26:402:2#0=dukkhassa
+    here "painful" at 9:117:12#0=Dukkho 10:133:7#0=Dukkhā 11:153:6#0=dukkhā 14:186:7#0=dukhā 15:207:4#0=Dukkho 16:210:7#0=dukkhaṁ
+    here "in pain" at 15:201:4#0=dukkhaṁ
+VA-PLI1569	dugga~N	2	hard to pass; rough place	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "rough place" at 23:327:4#0=Duggā
+    here "difficult path" at 26:414:3#0=duggaṁ
+VA-PLI0134	duggati~N	5	bad destination, woeful state	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "bad destination" at 1:17:14#0=duggatiṁ
+    here "woeful state" at 18:240:12#0=duggatiṁ 22:316:9#0=duggatiṁ 22:317:7#0=duggatiṁ 22:318:8#0=duggatiṁ
+VA-PLI1508	duggahita~N	1	wrongly grasped	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1032	duccarita~N	6	bad conduct, misconduct	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "bad conduct" at 13:169:5#0=duccaritaṁ
+    here "misconduct" at 17:231:6#1=Kāyaduccaritaṁ 17:232:5#1=Vacīduccaritaṁ 17:233:5#1=Manoduccaritaṁ 18:242:2#0=duccaritaṁ 22:307:0#0=Duccaritaphalapīḷitavatthu
+VA-PLI0103	ducchanna~N	1	badly roofed	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1294	dujjīva~N	1	hard to live; a hard life	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "hard to live" at 18:245:2#0=dujjīvaṁ
+VA-PLI1785	duṭṭha~N	1	angry, corrupt	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "angry" at 26:399:3#1=aduṭṭho
+VA-PLI0259	dutiya~N	1	second	n363 (p.162)
+VA-PLI0985	duddama~N	1	hard to tame	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1320	duddasa~N	1	hard to see	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1616	duddiṭṭhi~N	1	wrong view	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0276	dunniggaha~N	1	hard to hold back	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0263	dunnivāraya~N	2	hard to restrain	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0744	duppañña~N	2	foolish, unwise	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "unwise" at 8:111:5#0=duppañño 10:140:8#0=duppañño
+VA-PLI1470	duppabbajja~N	1	hard to go forth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1645	duppamuñca~N	1	hard to free oneself from	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1511	dupparāmaṭṭha~N	1	wrongly handled	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1507	dubbaca~N	1	difficult to admonish	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0070	dubbala~N	1	weak	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0478	dummedha~N	7	stupid, foolish	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "foolish" at 5:66:3#0=dummedhā 24:355:3#0=dummedhaṁ 26:394:4#0=dummedha
+    here "unwise" at 10:136:10#0=dummedho 12:161:8#0=dummedhaṁ 12:164:7#0=dummedho
+    here "fool" at 24:355:8#0=dummedho
+VA-PLI0207	dummedhin~N	1	stupid, unwise	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "unwise" at 2:26:3#0=dummedhino
+VA-PLI1598	duraccaya~N	1	hard to get beyond	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0661	durannaya~N	2	hard to trace	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1471	durabhirama~N	1	hard to delight in	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1472	durāvāsa~N	1	hard to live in	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0988	dullabha~N	2	hard to find, rare	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "hard to get" at 12:160:15#0=dullabhaṁ
+    here "hard to find" at 14:193:1#0=Dullabho
+VA-PLI0784	dussati~V	2	to offend, to wrong; to be hostile	n363 (p.162)
+    here "to wrong" at 9:125:4#0=dussati 10:137:5#0=dussati
+VA-PLI0739	dussīla~N	3	immoral, of bad conduct	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "immoral" at 8:110:5#0=dussīlo 22:308:8#0=dussīlo 23:320:8#0=dussīlo
+VA-PLI0997	dussīlya~N	1	bad conduct, immorality	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "immorality" at 12:162:2#1=accantadussilyaṁ
+VA-PLI1200	dūra~N	2	far, distant	n364 (p.163)
+    here "far" at 16:219:3#0=dūrato 21:304:1#0=Dūre
+VA-PLI0262	dūrakkha~N	1	hard to guard	n364 (p.163)
+VA-PLI0290	dūraṅgama~N	1	going far	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0626	dūrama~N	1	hard to delight in	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0240	deva~N	12	god, deity	n144 (p.121), n234 (p.35), n271 (p.72), n365 (p.164)
+    here "god" at 2:30:3#0=devānaṁ 4:56:11#0=devesu 7:94:9#0=Devāpi 8:105:1#0=devo 13:177:4#0=devalokaṁ 14:181:0#0=Devorohaṇavatthu 14:181:6#0=Devāpi 15:200:10#0=devā 17:224:12#0=devāna 17:230:5#0=Devāpi
+    here "god, deity" at 25:366:7#0=devā 26:420:4#0=devā
+VA-PLI0760	devadhītā~N	1	goddess, daughter of the gods	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "goddess" at 9:118:0#1=Lājadevadhītāvatthu
+VA-PLI0137	devī~N	2	queen; goddess, lady	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "lady" at 1:18:0#1=Sumanadevīvatthu
+    here "queen" at 11:151:0#1=Mallikādevīvatthu
+VA-PLI1128	desanā~N	1	teaching, instruction	n366 (p.165)
+    here "teaching" at 14:194:4#1=saddhammadesanā
+VA-PLI1428	desita~N	4	taught, pointed out	n367 (p.166)
+    here "taught" at 20:285:10#0=desitaṁ 26:392:4#1=sammāsambuddhadesitaṁ 26:423:118#0=desitādiccabandhunā 26:423:193#0=desitādiccabandhunāti
+VA-PLI0158	dosa~N	17	hatred, anger; fault	n367 (p.166), n368 (p.167)
+    here "hatred" at 1:20:8#0=dosañca 15:202:5#0=dosasamo 18:251:5#0=dosasamo 19:263:6#1=vantadoso 24:357:2#0=dosadosā 24:357:7#1=vītadosesu 25:369:9#0=dosañca 25:377:8#0=dosañca 26:407:4#0=doso
+    here "fault, blemish" at 24:356:1#1=Tiṇadosāni 24:356:3#1=rāgadosā 24:357:0#1=Tiṇadosāni 24:357:2#1=dosadosā 24:358:0#1=Tiṇadosāni 24:358:2#1=mohadosā 24:359:0#1=Tiṇadosāni 24:359:2#1=icchādosā
+VA-PLI1739	dvaya~N	1	pair, two	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "twofold" at 26:384:2#0=dvayesu
+VA-PLI1848	dvādasa~N	9	twelve	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1024	dvādasama~N	1	twelfth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1532	dvāvīsatima~N	1	twenty-second	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0140	dvi~N	5	two	n369 (p.168)
+VA-PLI1383	dvipada~N	1	two-footed (beings)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1409	dvedhā~P	1	in two ways, twofold	n370 (p.169)
+    here "twofold" at 20:282:8#0=dvedhāpathaṁ
+VA-PLI0209	dhana~N	8	wealth, treasure	n371 (p.170), n372 (p.171), n377 (p.176)
+    here "wealth" at 2:26:7#0=dhanaṁ 5:62:3#0=dhanaṁ 5:62:15#0=dhanaṁ 6:84:9#0=dhanaṁ 9:123:5#1=mahaddhano 11:155:5#0=dhanaṁ 11:156:4#0=dhanaṁ 15:204:4#0=dhanaṁ
+VA-PLI1770	dhamani~N	1	vein	n372 (p.171)
+VA-PLI0003	dhamma~N	60	Dhamma (the teaching); thing, phenomenon; nature, quality	n44 (p.23), n58 (p.37), n66 (p.45), n86 (p.65)
+    here "things, phenomena" at 1:1:1#0=dhammā 1:2:2#0=dhammā 20:279:2#0=dhammā 24:353:4#0=dhammesu 25:373:8#0=dhammaṁ 26:384:3#0=dhammesu
+    here "law, principle" at 1:5:11#0=dhammo
+    here "the Dhamma (teaching)" at 1:20:4#0=Dhammassa 5:64:8#0=dhammaṁ 5:65:7#0=dhammaṁ 5:70:9#1=saṅkhātadhammānaṁ 6:79:1#0=Dhammapīti 6:79:7#0=dhamme 6:82:7#0=dhammāni 6:85:0#0=Dhammassavanattheravatthu 6:86:4#0=dhamme 6:86:5#0=dhammānuvattino 8:115:6#0=dhammamuttamaṁ 8:115:11#0=dhammamuttamaṁ 10:144:13#0=dhammavinicchayena 13:168:3#0=dhammaṁ 13:168:6#0=Dhammacārī 13:169:0#0=Dhammaṁ 13:169:7#0=Dhammacārī 14:190:3#0=dhammañca 15:205:9#0=dhammapītirasaṁ 16:217:2#0=dhammaṭṭhaṁ 19:257:5#0=Dhammassa 19:259:3#0=dhammadharo 19:259:11#0=dhammaṁ 19:259:16#0=dhammadharo 19:259:19#0=dhammaṁ 21:297:10#0=dhammagatā 24:354:2#0=dhammadānaṁ 24:354:5#0=dhammaraso 24:354:8#0=dhammarati 25:363:7#0=dhammañca 25:364:1#0=Dhammārāmo 25:364:2#0=dhammarato 25:364:3#0=dhammaṁ 25:364:5#0=Dhammaṁ 26:392:2#0=dhammaṁ 26:393:11#0=dhammo
+    here "right conduct" at 2:24:6#0=dhammajīvino 18:248:9#1=adhammo 19:257:1#0=dhammena 19:261:2#0=dhammo 19:266:10#0=dhammaṁ
+    here "nature, quality" at 4:46:4#1=Marīcidhammaṁ 6:87:2#0=dhammaṁ 18:248:4#1=pāpadhammā 22:307:3#1=pāpadhammā
+    here "duty, right conduct" at 6:84:14#1=adhammena
+    here "qualities" at 8:109:5#0=dhammā
+    here "Dhamma (the teaching)" at 11:151:10#0=dhammo 12:164:5#0=dhammajīvinaṁ
+    here "thing" at 13:167:1#0=dhammaṁ
+    here "thing, phenomenon" at 13:176:2#0=dhammaṁ
+    here "quality" at 18:242:9#0=dhammā
+    here "phenomenon" at 20:273:7#0=dhammānaṁ
+VA-PLI1338	dhammaṭṭha~N	6	just, established in the Dhamma	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "just" at 19:256:3#0=dhammaṭṭho 19:257:8#0=dhammaṭṭho”ti 19:272:7#0=Dhammaṭṭhavaggo
+    here "just, righteous" at 26:423:56#0=dhammaṭṭhavagge 26:423:105#0=dhammaṭṭho 26:423:169#0=dhammaṭṭhe
+VA-PLI0351	dhammapada~N	6	verse of Dhamma; Dhamma path	n17 (p.), n19 (p.XII), n265 (p.66), n597 (p.)
+    here "verse of Dhamma" at 4:44:8#0=dhammapadaṁ 4:45:7#0=dhammapadaṁ 8:102:8#0=dhammapadaṁ
+    here "Dhammapada" at 26:423:81#0=Dhammapade 26:423:191#0=Dhammapade 26:423:194#0=Dhammapadapāḷi
+VA-PLI0609	dhammika~N	1	righteous, just	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "righteous" at 6:84:19#0=dhammiko
+VA-PLI1289	dhaṁsin~N	1	insolent, aggressive	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "insolent" at 18:244:4#0=dhaṁsinā
+VA-PLI1346	dhara~N	3	bearing, holding; one who bears	n376 (p.175), n377 (p.176)
+    here "one who bears" at 19:259:3#1=dhammadharo 19:259:16#1=dhammadharo
+    here "wearing" at 26:395:1#1=Paṁsukūladharaṁ
+VA-PLI0434	dhāna~N	1	container, receptacle	n371 (p.170), n372 (p.171), n377 (p.176)
+    here "container" at 4:58:2#1=saṅkāradhānasmiṁ
+VA-PLI1635	dhāvati~V	2	to run	n378 (p.177)
+VA-PLI1752	dhī~P	2	shame (on)!	n58 (p.37), n126 (p.103), n151 (p.128), n378 (p.177)
+VA-PLI1049	dhītar~N	1	daughter	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0182	dhīra~N	18	wise, steadfast	n378 (p.177)
+    here "wise" at 2:23:6#0=dhīrā 2:28:12#0=dhīro 17:234:2#0=dhīrā 17:234:8#0=dhīrā 19:261:10#0=dhīro 21:290:7#0=dhīro 24:345:5#0=dhīrā 24:346:3#0=dhīrā 24:347:10#0=dhīrā
+    here "wise one" at 9:122:9#0=Dhīro 13:175:7#0=dhīrā 13:177:10#0=Dhīro 14:181:3#0=dhīrā 14:193:10#0=dhīro 15:207:9#0=Dhīro 15:208:2#0=Dhīrañca
+    here "steadfast" at 23:328:7#2=sādhuvihāridhīraṁ 23:329:7#2=sādhuvihāridhīraṁ
+VA-PLI0916	dhuva~N	1	stable, lasting	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "permanent" at 11:147:10#0=dhuvaṁ
+VA-PLI0275	dheyya~N	2	realm, domain	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "realm" at 3:34:6#1=māradheyyaṁ 6:86:9#1=maccudheyyaṁ
+VA-PLI1176	dhorayha~N	1	bearing the burden; enduring	n380 (p.179)
+    here "bearing the yoke" at 15:208:5#0=Dhorayhasīlaṁ
+VA-PLI0037	na~P	219	not	n52 (p.31), n316 (p.115), n381 (p.180), n401 (p.200)
+VA-PLI0204	nakkhatta~N	2	constellation; festival	n139 (p.116), n381 (p.180)
+    here "festival" at 2:26:0#1=Bālanakkhattasaṅghuṭṭhavatthu
+    here "star" at 15:208:12#0=nakkhattapathaṁva
+VA-PLI0317	nagara~N	3	city	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0866	nagga~N	1	naked	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1317	nadī~N	1	river	n383 (p.182)
+VA-PLI1774	naddhi~N	1	strap, thong	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "strap" at 26:398:2#0=naddhiṁ
+VA-PLI0138	nandati~V	5	to rejoice, to delight	n383 (p.182)
+    here "to rejoice" at 1:18:2#0=nandati 1:18:4#0=nandati 1:18:7#0=nandati 1:18:11#0=nandati 1:18:13#0=nandati
+VA-PLI1819	nandī~N	1	delight, enjoyment	n383 (p.182)
+    here "delight" at 26:413:5#0=Nandībhavaparikkhīṇaṁ
+VA-PLI1758	namassati~V	1	to revere, pay homage	n384 (p.183)
+    here "to revere" at 26:392:7#0=namasseyya
+VA-PLI0582	nameti~V	4	to bend, to shape	n387 (p.186)
+    here "to shape" at 6:80:5#0=namayanti 6:80:8#0=namayanti 10:145:5#0=namayanti 10:145:8#0=namayanti
+VA-PLI1277	nayati~V	4	to lead, guide; to judge	n384 (p.183)
+    here "lead" at 18:240:11#0=nayanti 23:321:1#0=nayanti
+    here "judge" at 19:256:6#0=naye
+    here "leads" at 19:257:3#0=nayatī
+VA-PLI0148	nara~N	12	man, person	n384 (p.183)
+    here "man" at 1:19:8#0=naro 4:47:5#0=naraṁ 4:48:5#0=naraṁ 7:97:7#0=naro 9:125:3#0=narassa 18:247:2#0=naro 19:262:6#0=naro 20:284:6#0=narassa 20:287:4#0=naraṁ 22:309:3#0=naro 22:310:16#0=naro
+    here "person" at 24:341:12#0=narā
+VA-PLI1847	nava~N	7	nine	n385 (p.184), n387 (p.186)
+VA-PLI0809	navama~N	1	ninth	n385 (p.184)
+VA-PLI1605	naḷa~N	1	reed	n384 (p.183), n387 (p.186)
+VA-PLI1087	nāga~N	10	elephant; serpent (nāga)	n382 (p.181), n386 (p.185), n757 (p.164)
+    here "serpent (nāga)" at 14:182:0#1=Erakapattanāgarājavatthu
+    here "elephant" at 23:320:1#0=nāgova 23:322:7#1=mahānāgā 23:324:11#0=nāgavanassa 23:329:15#0=nāgo 23:330:14#0=nāgo 23:333:13#0=Nāgavaggo 26:423:64#0=nāgavagge 26:423:110#0=nāgo 26:423:176#0=nāge
+VA-PLI0987	nātha~N	5	protector, refuge	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "protector" at 12:160:4#0=nātho 12:160:7#0=nātho 12:160:13#0=nāthaṁ 25:380:3#0=nātho 25:380:6#0=nātho
+VA-PLI1547	nāma~N	3	name; by name	n384 (p.183), n694 (p.101)
+    here "by name" at 23:324:2#0=nāma 26:396:8#0=nāma
+    here "mind (mentality)" at 25:367:2#0=nāmarūpasmiṁ
+VA-PLI1208	nāmarūpa~N	1	mind and body, name-and-form	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "name-and-form" at 17:221:7#0=nāmarūpasmimasajjamānaṁ
+VA-PLI1417	nārī~N	1	woman	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1708	nāvā~N	1	boat, ship	n385 (p.184), n387 (p.186)
+    here "boat" at 25:369:3#0=nāvaṁ
+VA-PLI1503	nikāma~N	1	desire; as one wishes	n389 (p.188)
+    here "as one wishes" at 22:309:9#0=nikāmaseyyaṁ
+VA-PLI0649	niketa~N	1	home, dwelling	n389 (p.188)
+    here "home" at 7:91:4#0=nikete
+VA-PLI0077	nikkasāva~N	1	free from impurity, stainless	n389 (p.188)
+    here "free from impurity" at 1:9:1#1=Anikkasāvo
+VA-PLI1246	nikkha~N	1	gold coin, ornament of gold	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "ornament of gold" at 17:230:0#0=Nikkhaṁ
+VA-PLI0498	nigacchati~V	2	to undergo, to come to	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to come to" at 5:69:14#0=nigacchati 10:137:9#0=nigacchati
+VA-PLI1527	nigaṇṭha~N	1	Jain ascetic (nigaṇṭha)	n532 (p.111), n726 (p.133)
+VA-PLI0253	nigama~N	1	market town	n391 (p.190)
+VA-PLI0557	niggaṇhāti~V	2	to rebuke, to restrain	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to rebuke" at 6:76:5#0=Niggayhavādiṁ
+    here "restrain" at 23:326:9#0=niggahessāmi
+VA-PLI0178	nicca~N	15	constant, permanent; always	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "always" at 2:23:3#0=niccaṁ 8:104:11#0=niccaṁ 8:109:2#0=niccaṁ 11:146:4#0=niccaṁ 15:206:8#0=niccameva 17:225:4#0=niccaṁ 18:245:3#0=niccaṁ 18:253:2#0=niccaṁ 21:293:2#0=niccaṁ 21:296:10#0=niccaṁ 21:297:9#0=niccaṁ 21:298:9#0=niccaṁ 21:299:9#0=niccaṁ
+    here "permanent" at 20:277:0#1=Aniccalakkhaṇavatthu 20:277:3#1=aniccā”ti
+VA-PLI1340	nicchināti~V	1	to decide, discriminate	n393 (p.192)
+    here "decide" at 19:256:12#0=niccheyya
+VA-PLI1661	niṭṭhā~N	1	goal, completion	n394 (p.193)
+    here "perfection" at 24:351:1#0=Niṭṭhaṅgato
+VA-PLI0883	nidahati~V	2	to lay down, to put down	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to lay down" at 10:142:11#0=nidhāya
+    here "to put down" at 26:405:1#0=Nidhāya
+VA-PLI1166	niddara~N	1	free from distress	n395 (p.194)
+VA-PLI0888	niddā~N	1	sleep	n395 (p.194)
+VA-PLI1553	niddāyitar~N	1	sleeper, one who sleeps	n395 (p.194)
+    here "sleeper" at 23:325:6#0=Niddāyitā
+VA-PLI1261	niddhanta~N	2	blown off, removed (of impurities)	n395 (p.194)
+    here "removed" at 18:236:7#0=Niddhantamalo 18:238:7#0=Niddhantamalo
+VA-PLI1271	niddhamati~V	1	to blow away, remove	n395 (p.194)
+    here "blow away" at 18:239:9#0=niddhame
+VA-PLI0554	nidhi~N	1	treasure, hidden store	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "treasure" at 6:76:0#0=Nidhīnaṁva
+VA-PLI1233	nindati~V	4	to blame, to criticise	n396 (p.195)
+    here "blame" at 17:227:5#0=Nindanti 17:227:7#0=nindanti 17:227:10#0=nindanti 17:230:4#0=ninditumarahati

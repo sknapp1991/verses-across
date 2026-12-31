@@ -1,0 +1,145 @@
+n	ruling	fixed_new	seen	reason
+g9.1	yes		n611	Rattha: reign, kingdom, empire; country, realm
+g9.2	yes		n612	Rata: delighting in, intent on, devoted to
+g9.3	yes		n612	Rati: love, attachment, pleasure, liking for
+g9.4	yes		n613	Ratta1 3 (fig.): excited, infatuated, impassioned
+g9.7	yes		n614	Randhati 1: to harass, oppress (Caus. randheti), Dh 248
+g9.8	yes		n614	Rama: delighting, enjoyable
+g9.9	yes		n614	Ramaniya: delightful, pleasing, charming
+g9.10	yes		n614	Ramati 1: to enjoy oneself, to delight in; Dh 79
+g9.11	yes		n614	Ramita: having enjoyed, enjoying, taking delight in; Dh 305
+g9.12	yes		n615	Rasa1: 1 juice (puppha- of flower), 2 taste
+g9.13	yes		n609	Ransi & Rasmi: 1 rein, only as rasmi, Dh 222
+g9.15	yes		n616	Rahada: a (deep) pond, a lake
+g9.16	yes		n616	Raga 2: excitement, passion
+g9.18	fix	pleasant	n619	Ramaneyyaka: pleasant, agreeable, lovely, Dh 98 cited; "delightful" is not its PED wording
+g9.19	yes		n619	Rasi 1: heap, quantity, mass
+g9.21	yes		n621	Rucira: brilliant, beautiful, pleasant
+g9.22	yes		n623	Rupa B: appearance, form, figure
+g9.23	yes		n625	Ruhati1 1: to grow, spread
+g9.24	yes		n625	Roga: illness, disease
+g9.25	yes		n622	Rudati & Rodati: to cry, lament, weep, wail
+g9.26	yes		n627	Lakkhana 5: specific attribute, characteristic (anicca-lakkhana titles)
+g9.29	yes		n629	Lata 1: a creeping plant, creeper
+g9.30	yes		n630	Lapati: to talk; Caus. lapeti to talk to
+g9.31	yes		n630	Labhati 1: to get, to receive, obtain
+g9.32	yes		n631	Lahu (adj.): light, quick
+g9.33	yes		n632	Labha: receiving, getting, acquisition, gain
+g9.34	yes		n633	Limpati: to smear, plaster, stain
+g9.35	yes		n633	Lina: clinging; slow, sluggish (alina Dh 245)
+g9.37	yes		n635	Lepana: smearing, plastering
+g9.40	yes		n638	Loha: metal, esp. copper (loha-gula Dh 371)
+g9.42	yes		n640	Vagga1 2: a section or chapter of a canonical book
+g9.45	yes		n643	*Vacati see vatti (n641); avoca Dh 133 under Vatti (n643)
+g9.46	yes		n641	Vaci: speech, words
+g9.49	yes		n642	Vajira2: a diamond, Dh 161
+g9.50	yes		n642	Vajja1: that which should be avoided, a fault, sin
+g9.51	yes		n644	Vaddhati: to increase ... to grow
+g9.52	yes		n644	Vaddhana 2: indulgence in, attachment; here belong raja- & loka- (Dh 167 lokavaddhana); page is p.53 n644, not p.57
+g9.53	yes		n645	Vana: a wound, sore (p.54 n645, not p.58)
+g9.54	yes		n645	Vanna 1 colour, 4 beauty
+g9.55	yes		n646	Vannavant (adj.): beautiful
+g9.56	yes		n646	Vata1 (indecl.): surely, certainly, indeed, alas (p.55 n646)
+g9.57	yes		n646	Vata2 1: a religious duty, observance, rite (p.55 n646)
+g9.58	yes		n646	Vatavant: observant of religious duties, devout; Dh 400
+g9.59	yes		n647	Vattha1: cloth; clothing, garment
+g9.60	yes		n648	Vatthu1 5: subject-matter, subject, story, account
+g9.61	yes		n648	Vadati: to speak, say, tell
+g9.62	yes		n649	Vadha: striking, killing
+g9.63	yes		n649	Vadhati: to strike, punish; kill
+g9.65	yes		n649	Vanatha: underwood, brushwood, thicket; fig. lust, desire
+g9.66	yes		n650	Vanta 2 (fig.): given up, thrown up, renounced
+g9.67	yes		n651	Vaya1 age; Vaya2 2 decay (uppada-vaya)
+g9.68	yes		n651	Vara1 excellent, best; nt. varam better than, Dh 178, 322
+g9.69	yes		n651	Varatta: a strap, thong
+g9.70	yes		n651	Varaha: a boar, wild hog Dh 325
+g9.71	yes		n653	Vasa: power, authority, control
+g9.72	yes		n653	Vasati2: to live, dwell, stay
+g9.73	yes		n654	Vassa: rain, rainy season; 2 a year
+g9.75	yes		n655	Vahati 1: to carry, bear, transport
+g9.77	yes		n655	Vak: only in cpd. -karana talk, speaking
+g9.78	yes		n656	Vaca: word, saying, speech
+g9.79	yes		n656	Vanija: a merchant, trader
+g9.82	yes		n657	Vadin: speaking (of), saying
+g9.84	yes		n658	Vayamati: to struggle, strive
+g9.86	yes		n658	Vari -ja (2) a fish Dh 34
+g9.87	yes		n658	Vareti 1: to prevent, obstruct, hinder
+g9.88	yes		n659	Vasa2 2: home, house, habitation (Dh 237)
+g9.89	yes		n660	Vasin2: dwelling (in)
+g9.91	yes		n663	Vigata: gone away, disappeared
+g9.92	yes		n665	Vicinati 1: to investigate, examine (vicessati Dh 44, 45)
+g9.93	yes		n665	Vicinteti: to think, consider
+g9.94	yes		n666	Vijanati: ... to understand, know; Dh 64, 65; a- Dh 38, 60
+g9.95	yes		n666	Vijita 1: conquered, subdued (rattham vijitam Dh 329)
+g9.96	yes		n666	Vijitavin: victorious
+g9.97	yes		n674	Vindati A: Pass. vijjati to be found, to be known, to exist
+g9.98	yes		n666	Vijja: (higher, practical) knowledge
+g9.100	yes		n668	Vinnapana f. -i: instructive, making clear (of speech), Dh 408
+g9.101	yes		n668	Vinnu: intelligent, learned, wise
+g9.102	yes		n669	Vitakka: reflection, thought, thinking
+g9.103	yes		n669	Vitinna 1 overcome Dh 141; 2 given up Dh 176
+g9.104	yes		n670	Vidu: clever, wise, knowing
+g9.105	yes		n671	Viddasu: skilled, wise; aviddasu Dh 268
+g9.106	yes		n673	Vinicchaya 1: discrimination, distinction (dhamma- Sn 327)
+g9.107	yes		n674	Vinodeti: to drive out, dispel, remove
+g9.108	yes		n674	Vindati A to know (vedi Dh 419, 423); B to find
+g9.109	yes		n675	Vipakkha: opposite, hostile; enemy (-sevaka)
+g9.110	yes		n676	Vipassaka: qualified to win insight, contemplating
+g9.112	yes		n676	Vipaka: fruit ... result, effect, consequence (of action)
+g9.113	yes		n676	Vipateti 1: to rip or tear open (vipatayam Dh 72, transitive)
+g9.114	yes		n676	Vipula: large, extensive, great, abundant
+g9.115	yes		n677	Vippajahati: to give up, to abandon
+g9.116	yes		n677	no Vippamuncati between Vippamutta and Vippamokkha; PED lacks it; release matches pp. vippamutta
+g9.117	yes		n677	Vippamutta: released, set free, saved
+g9.118	yes		n677	Vippasanna: (quite) purified, clear; Dh 82, 413
+g9.119	fix	to be pleased	n677	Vippasidati: to become bright; fig. to be reconciled or pleased ... Dh 82: Dh 82 is cited right after the fig. sense, and the wise there are not literally bright
+g9.120	yes		n678	Vibbhanta 1: roaming, straying; strayed
+g9.121	yes		n678	Vibhava 2: non-existence (with bhava, as Sn 514); decline is not a PED sense
+g9.122	yes		n679	Vibhavin: intelligent, wise
+g9.123	yes		n682	Vimala: without stains, spotless, unstained, clean, pure
+g9.124	yes		n683	Vimutta: freed, released
+g9.125	yes		n683	Vimokkha: deliverance, release, emancipation
+g9.126	yes		n684	Viya 1: part. of comparison: like, as
+g9.127	yes		n684	Viraja: free from defilement, stainless
+g9.128	yes		n685	Viraga 1: dispassionateness, Dh 273
+g9.129	yes		n686	Virujjhati: to be obstructed (only sense given)
+g9.130	yes		n686	Viruddha: hindered, obstructed; a- Dh 406
+g9.131	yes		n688	Viloma: against the grain, discrepant, reversed, wrong
+g9.132	yes		n689	Vivara 1: opening, pore, cleft, leak, fissure Dh 127
+g9.133	yes		n689	Vivitta: separated, secluded, aloof, solitary
+g9.134	yes		n689	Viveka: detachment ... seclusion
+g9.136	yes		n690	Visankhita: destroyed, annihilated Dh 154; no Visankhata headword
+g9.137	yes		n690	Visankhara: divestment of all material things Dh 154
+g9.138	yes		n690	Visattika: clinging to, adhering, attachment
+g9.139	yes		n690	Visamyutta 2: detached from the world
+g9.140	yes		n691	Visidati 1: to sink down
+g9.141	yes		n692	Visujjhati: to be cleaned, to be cleansed, to be pure
+g9.142	yes		n692	Visuddhi: (ethically) purity; Dh 16 (kamma-)
+g9.143	yes		n692	Visesa 1/3: distinction (abl. visesato Dh 22)
+g9.144	yes		n692	Visoka: freed from grief Dh 90
+g9.145	yes		n692	Visodheti: to clean, cleanse, purify
+g9.146	yes		n693	Vissa1: all, every; Dh 266 cited under it (doubtful)
+g9.147	yes		n693	Vissasa: trust, confidence, intimacy
+g9.148	yes		n693	Vihannati: to be vexed or grieved
+g9.149	yes		n694	Viharati: to stay, abide, dwell
+g9.150	yes		n694	Viharin: dwelling, living
+g9.151	yes		n694	Vihimsati: to hurt, injure, harass
+g9.152	fix	to hurt	n694	Vihetheti: to oppress ... vex, annoy, plague, hurt; "harass" is not among its senses (only under vihethaka/vihethana); hurt fits Dh 184
+g9.153	yes		n695	Vita1: deprived of, free from, without
+g9.154	yes		n696	Vira: manly, heroic; a hero
+g9.155	yes		n686	Viriya: vigour, energy, effort
+g9.159	yes		n643	Vatti: to say, speak; aor. avoca (Dh 133)
+g9.160	yes		n690	Visankhita: destroyed, annihilated Dh 154
+h9.1	yes		n615	Rasa1 1 juice of flower (puppha-rasa)
+h9.2	yes		n615	Rasa1 2 taste
+h9.3	yes		n615	Rasa1 2 taste
+h9.4	yes		n615	Rasa1 2 taste
+h9.5	yes		n615	Rasa1 2 taste
+h9.6	yes		n631	Lahu adj. light (lahum essati Dh 369); PED does not cite Dh 369
+h9.7	yes		n649	Vanatha: thicket; DhA on Dh 283 literal
+h9.8	yes		n651	Vaya2 2 decay (uppada-vaya)
+h9.9	yes		n651	Vaya2 2 decay (uppada-vaya)
+h9.10	yes		n651	Vaya2 2 decay (uppada-vaya)
+h9.11	yes		n651	Vara1 nt. varam better than, Dh 322 cited
+r9.1	yes		n643	Vatti: avoca Dh 133 listed; *Vacati see vatti (n641)
+r9.2	yes		n690	Visankhita Dh 154 (PED form)

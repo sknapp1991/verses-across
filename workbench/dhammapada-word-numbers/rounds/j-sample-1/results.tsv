@@ -1,0 +1,32 @@
+n	at	lemma	result	ped_headword	part_page_leaf	seen	ped_sense	why
+1	4:57:4	sammā	ok	Sammā²	VIII p154 n747	scan	thoroughly, properly, rightly; samma-d-aññā, Dh 57 (°vimutta)	PED cites this very verse under samma° -aññā; "rightly" fits
+2	15:207:10	ca	wrong	Ca	III p89 n288	scan	2(a) copulative: and; 2(b) disjunctive: but	ca here contrasts the wise with the preceding fool line ("Dukkho bālehi saṁvāso ... Dhīro ca sukhasaṁvāso"): its use is adversative "but" (PED 2b), not "and"
+3	21:297:1	pabujjhati	ok	Pabujjhati	V p36 n453	scan	to wake up (intrs.), awake; Dh 296 sq.	PED cites Dh 296 sq.
+4	4:52:0	api	ok	Api	I p54 n75	scan	2(a) "moreover, further, and then, even"; yathā pi ... evaṁ just as ... so Dh 51-52 (Yathā, VII p6 n597)	api is the emphatic part of yathā pi "just/even as"; PED gives yathā pi for Dh 51-52
+5	11:148:1	ima	ok	Ayaṁ (stem im°)	I p75 n96	scan	demonstr. pron. "this"; nt. idaṁ & imaṁ "this, it"	idaṁ nom. nt. sg. "this" (rūpaṁ); ima is the im° stem in the Ayaṁ entry
+6	4:53:3	karoti	ok	Karoti	III p25-26 n224-n225	scan	Opt. kayirā Dh 53 (p25); meanings 2. to act, perform, make, do (p26)	PED lists kayirā at Dh 53; making garlands = "to make"
+7	3:43:9	ñātaka	ok	Ñātaka	IV p122 n323	scan	a relation, relative, kinsman; Dh 43	PED cites Dh 43
+8	26:423:164	cuddasa	ok	Cuddasa	IV p103 n304	scan	fourteen	"Cuddasa kodhavaggamhi" fourteen verses
+9	1:1:11	tato	ok	Ta° (abl. tato)	IV p125-126 n326-n327	scan	abl. tato (usually as adv.); tato (a) from there, thence (b) then	"from that" (from that cause) suffering follows; a PED sense of abl. tato
+10	19:269:2	ta	ok	Sa² (nom. of ta°; Ta° says "see also sa")	VIII p114 n707; IV p125 n326	scan	base of the nom. of the demonstr. pron. that, he, she; sg. m. sa rare (Dh 142)	sa is nom. m. sg.: "he" matches case and number
+11	4:45:7	dhammapada	wrong	Dhamma (cpd. -pada)	IV p174 n375	scan	-pada a line or stanza of the Dhamma, a sentence containing an ethical aphorism; a portion of the Dh.	here meaning "verse of Dhamma" holds, but the short meaning's second part "Dhamma path" is not a PED sense of dhamma-pada (PED gives only line/stanza/portion of the Dhamma and the book title)
+12	10:144:5	saṁvegin	not found	(none)	VIII p117 n710	scan	Saṁvega agitation, religious emotion; next entry Saṁvejana	no headword saṁvegin and no -in form listed under Saṁvega on the page where it would stand (between Saṁvega and Saṁvejana); finder has no OCR hit either
+13	24:351:7	ima	ok	Ayaṁ	I p75 n96	scan	nom. m. ayaṁ "this"	ayaṁ (antimo ayaṁ samussayo) nom. m. sg. "this"
+14	6:82:1	api	ok	Api	I p54 n75; Yathā VII p6 n597	scan	"even"; yathā pi ... evaṁ just as ... so	same use as item 4 (Dh 82 Yathāpi ... Evaṁ)
+15	19:272:4	vissāsa	ok	Vissāsa	VIII p100 n693	scan	trust, confidence, intimacy	"do not fall into confidence"; sense fits
+16	1:1:13	dukkha	ok	Dukkha	IV p159 n360	scan	B (nt.) pain/suffering used in default of an exact rendering; ill	"suffering" follows him
+17	14:193:13	sukha	ok	Sukha	VIII p175 n768	scan	acc. sukhaṁ comfortably, in happiness; s. edhati to thrive, Dh 193	PED cites Dh 193 for sukhaṁ edhati; "happily" fits
+18	22:319:7	gacchati	ok	Gacchati	III p69 n268	scan	to go; 4. with acc. to go to (fig. to go to heaven etc.)	gacchanti suggatiṁ "go to a good destination"
+19	23:331:1	attha	ok	Attha¹	I p23 n44	scan	2. need, want; °jāta when need has arisen	"atthamhi jātamhi" = when need has arisen; note PED itself lists Dh 331 under 5(b) affair/cause/case, but its sense-2 gloss covers this exact phrase; general meanings (welfare, meaning; aim/purpose) are PED senses
+20	10:144:8	sīla	ok	Sīla	VIII p171 n764	scan	2. moral practice, good character, Buddhist ethics	"ethical conduct" fits
+21	1:15:11	vihaññati	ok	Vihaññati	VIII p100 n693	scan	to be vexed or grieved, to be annoyed, suffer hardship	"to be troubled" fits
+22	26:420:0	ya	ok	Ya°	VII p1 n592	scan	rel. pron. "which", whoever; gen. yassa (e.g. yassa jātarūpa...)	yassa gen. sg. "whose" matches case
+23	26:423:174	gāthā	ok	Gāthā	III p78 n277	scan	a verse, stanza	"Pakiṇṇe soḷasa gāthā" sixteen verses
+24	26:423:160	ca	ok	Ca	III p89 n288	scan	2(a) copulative: and	"Sukhe ca piyavagge ca": in the Sukha and the Piya vagga, "and"
+25	6:87:4	sukka	wrong	Sukka²	VIII p174 n767	scan	white, bright; bright, pure, good Dh 87	PED puts Dh 87 under the moral sense "bright, pure, good"; the here meaning's part "white" (colour) is not the sense used here
+26	1:18:15	gata	ok	Gata	III p71 n270	scan	gone, arrived at, directed to (c. acc.); being in a state	suggatiṁ gato "gone to a happy state"
+27	26:400:3	sīlavant	ok	Sīlavant	VIII p172 n765	scan	virtuous, observing the moral precepts	fits
+28	16:219:6	suhajja	ok	Su² (cpd. -hajja)	VIII p174 n767	scan	-hajja friend Dh 219	PED cites Dh 219
+29	25:365:4	piheti	ok	Pihayati & Piheti	V p84 n501	scan	2. to envy, covet; Dh 365 (ppr. pihayaṁ)	PED cites this verse under "to envy"
+30	26:397:0	putta	ok	Putta	V p88 n505	scan	1. a son; 2. child	son of the merchant Uggasena
+#DONE ok=26 wrong=3 not_found=1

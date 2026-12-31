@@ -1,0 +1,843 @@
+# Packet 1: chapters 1-4. Each verse, then its words: place<TAB>word.
+
+## 1:1  Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce paduṭṭhena, bhāsati vā karoti vā; Tato naṁ dukkhamanveti, cakkaṁva vahato padaṁ.
+1:1:0	Manopubbaṅgamā
+1:1:1	dhammā
+1:1:2	manoseṭṭhā
+1:1:3	manomayā
+1:1:4	Manasā
+1:1:5	ce
+1:1:6	paduṭṭhena
+1:1:7	bhāsati
+1:1:8	vā
+1:1:9	karoti
+1:1:10	vā
+1:1:11	Tato
+1:1:12	naṁ
+1:1:13	dukkhamanveti
+1:1:14	cakkaṁva
+1:1:15	vahato
+1:1:16	padaṁ
+
+## 1:2  Maṭṭhakuṇḍalīvatthu Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce pasannena, bhāsati vā karoti vā; Tato naṁ sukhamanveti, chāyāva anapāyinī.
+1:2:0	Maṭṭhakuṇḍalīvatthu
+1:2:1	Manopubbaṅgamā
+1:2:2	dhammā
+1:2:3	manoseṭṭhā
+1:2:4	manomayā
+1:2:5	Manasā
+1:2:6	ce
+1:2:7	pasannena
+1:2:8	bhāsati
+1:2:9	vā
+1:2:10	karoti
+1:2:11	vā
+1:2:12	Tato
+1:2:13	naṁ
+1:2:14	sukhamanveti
+1:2:15	chāyāva
+1:2:16	anapāyinī
+
+## 1:3  Tissattheravatthu Akkocchi maṁ avadhi maṁ, ajini maṁ ahāsi me; Ye ca taṁ upanayhanti, veraṁ tesaṁ na sammati.
+1:3:0	Tissattheravatthu
+1:3:1	Akkocchi
+1:3:2	maṁ
+1:3:3	avadhi
+1:3:4	maṁ
+1:3:5	ajini
+1:3:6	maṁ
+1:3:7	ahāsi
+1:3:8	me
+1:3:9	Ye
+1:3:10	ca
+1:3:11	taṁ
+1:3:12	upanayhanti
+1:3:13	veraṁ
+1:3:14	tesaṁ
+1:3:15	na
+1:3:16	sammati
+
+## 1:4  Akkocchi maṁ avadhi maṁ, ajini maṁ ahāsi me; Ye ca taṁ nupanayhanti, veraṁ tesūpasammati.
+1:4:0	Akkocchi
+1:4:1	maṁ
+1:4:2	avadhi
+1:4:3	maṁ
+1:4:4	ajini
+1:4:5	maṁ
+1:4:6	ahāsi
+1:4:7	me
+1:4:8	Ye
+1:4:9	ca
+1:4:10	taṁ
+1:4:11	nupanayhanti
+1:4:12	veraṁ
+1:4:13	tesūpasammati
+
+## 1:5  Kāḷayakkhinīvatthu Na hi verena verāni, sammantīdha kudācanaṁ; Averena ca sammanti, esa dhammo sanantano.
+1:5:0	Kāḷayakkhinīvatthu
+1:5:1	Na
+1:5:2	hi
+1:5:3	verena
+1:5:4	verāni
+1:5:5	sammantīdha
+1:5:6	kudācanaṁ
+1:5:7	Averena
+1:5:8	ca
+1:5:9	sammanti
+1:5:10	esa
+1:5:11	dhammo
+1:5:12	sanantano
+
+## 1:6  Kosambakavatthu Pare ca na vijānanti, mayamettha yamāmase; Ye ca tattha vijānanti, tato sammanti medhagā.
+1:6:0	Kosambakavatthu
+1:6:1	Pare
+1:6:2	ca
+1:6:3	na
+1:6:4	vijānanti
+1:6:5	mayamettha
+1:6:6	yamāmase
+1:6:7	Ye
+1:6:8	ca
+1:6:9	tattha
+1:6:10	vijānanti
+1:6:11	tato
+1:6:12	sammanti
+1:6:13	medhagā
+
+## 1:7  Mahākāḷattheravatthu Subhānupassiṁ viharantaṁ, indriyesu asaṁvutaṁ; Bhojanamhi cāmattaññuṁ, kusītaṁ hīnavīriyaṁ; Taṁ ve pasahati māro, vāto rukkhaṁva dubbalaṁ.
+1:7:0	Mahākāḷattheravatthu
+1:7:1	Subhānupassiṁ
+1:7:2	viharantaṁ
+1:7:3	indriyesu
+1:7:4	asaṁvutaṁ
+1:7:5	Bhojanamhi
+1:7:6	cāmattaññuṁ
+1:7:7	kusītaṁ
+1:7:8	hīnavīriyaṁ
+1:7:9	Taṁ
+1:7:10	ve
+1:7:11	pasahati
+1:7:12	māro
+1:7:13	vāto
+1:7:14	rukkhaṁva
+1:7:15	dubbalaṁ
+
+## 1:8  Asubhānupassiṁ viharantaṁ, Indriyesu susaṁvutaṁ; Bhojanamhi ca mattaññuṁ, Saddhaṁ āraddhavīriyaṁ; Taṁ ve nappasahati māro, Vāto selaṁva pabbataṁ.
+1:8:0	Asubhānupassiṁ
+1:8:1	viharantaṁ
+1:8:2	Indriyesu
+1:8:3	susaṁvutaṁ
+1:8:4	Bhojanamhi
+1:8:5	ca
+1:8:6	mattaññuṁ
+1:8:7	Saddhaṁ
+1:8:8	āraddhavīriyaṁ
+1:8:9	Taṁ
+1:8:10	ve
+1:8:11	nappasahati
+1:8:12	māro
+1:8:13	Vāto
+1:8:14	selaṁva
+1:8:15	pabbataṁ
+
+## 1:9  Devadattavatthu Anikkasāvo kāsāvaṁ, yo vatthaṁ paridahissati; Apeto damasaccena, na so kāsāvamarahati.
+1:9:0	Devadattavatthu
+1:9:1	Anikkasāvo
+1:9:2	kāsāvaṁ
+1:9:3	yo
+1:9:4	vatthaṁ
+1:9:5	paridahissati
+1:9:6	Apeto
+1:9:7	damasaccena
+1:9:8	na
+1:9:9	so
+1:9:10	kāsāvamarahati
+
+## 1:10  Yo ca vantakasāvassa, sīlesu susamāhito; Upeto damasaccena, sa ve kāsāvamarahati.
+1:10:0	Yo
+1:10:1	ca
+1:10:2	vantakasāvassa
+1:10:3	sīlesu
+1:10:4	susamāhito
+1:10:5	Upeto
+1:10:6	damasaccena
+1:10:7	sa
+1:10:8	ve
+1:10:9	kāsāvamarahati
+
+## 1:11  Sāriputtattheravatthu Asāre sāramatino, sāre cāsāradassino; Te sāraṁ nādhigacchanti, micchāsaṅkappagocarā.
+1:11:0	Sāriputtattheravatthu
+1:11:1	Asāre
+1:11:2	sāramatino
+1:11:3	sāre
+1:11:4	cāsāradassino
+1:11:5	Te
+1:11:6	sāraṁ
+1:11:7	nādhigacchanti
+1:11:8	micchāsaṅkappagocarā
+
+## 1:12  Sārañca sārato ñatvā, asārañca asārato; Te sāraṁ adhigacchanti, sammāsaṅkappagocarā.
+1:12:0	Sārañca
+1:12:1	sārato
+1:12:2	ñatvā
+1:12:3	asārañca
+1:12:4	asārato
+1:12:5	Te
+1:12:6	sāraṁ
+1:12:7	adhigacchanti
+1:12:8	sammāsaṅkappagocarā
+
+## 1:13  Nandattheravatthu Yathā agāraṁ ducchannaṁ, vuṭṭhī samativijjhati; Evaṁ abhāvitaṁ cittaṁ, rāgo samativijjhati.
+1:13:0	Nandattheravatthu
+1:13:1	Yathā
+1:13:2	agāraṁ
+1:13:3	ducchannaṁ
+1:13:4	vuṭṭhī
+1:13:5	samativijjhati
+1:13:6	Evaṁ
+1:13:7	abhāvitaṁ
+1:13:8	cittaṁ
+1:13:9	rāgo
+1:13:10	samativijjhati
+
+## 1:14  Yathā agāraṁ suchannaṁ, vuṭṭhī na samativijjhati; Evaṁ subhāvitaṁ cittaṁ, rāgo na samativijjhati.
+1:14:0	Yathā
+1:14:1	agāraṁ
+1:14:2	suchannaṁ
+1:14:3	vuṭṭhī
+1:14:4	na
+1:14:5	samativijjhati
+1:14:6	Evaṁ
+1:14:7	subhāvitaṁ
+1:14:8	cittaṁ
+1:14:9	rāgo
+1:14:10	na
+1:14:11	samativijjhati
+
+## 1:15  Cundasūkarikavatthu Idha socati pecca socati, Pāpakārī ubhayattha socati; So socati so vihaññati, Disvā kammakiliṭṭhamattano.
+1:15:0	Cundasūkarikavatthu
+1:15:1	Idha
+1:15:2	socati
+1:15:3	pecca
+1:15:4	socati
+1:15:5	Pāpakārī
+1:15:6	ubhayattha
+1:15:7	socati
+1:15:8	So
+1:15:9	socati
+1:15:10	so
+1:15:11	vihaññati
+1:15:12	Disvā
+1:15:13	kammakiliṭṭhamattano
+
+## 1:16  Dhammikaupāsakavatthu Idha modati pecca modati, Katapuñño ubhayattha modati; So modati so pamodati, Disvā kammavisuddhimattano.
+1:16:0	Dhammikaupāsakavatthu
+1:16:1	Idha
+1:16:2	modati
+1:16:3	pecca
+1:16:4	modati
+1:16:5	Katapuñño
+1:16:6	ubhayattha
+1:16:7	modati
+1:16:8	So
+1:16:9	modati
+1:16:10	so
+1:16:11	pamodati
+1:16:12	Disvā
+1:16:13	kammavisuddhimattano
+
+## 1:17  Devadattavatthu Idha tappati pecca tappati, Pāpakārī ubhayattha tappati; “Pāpaṁ me katan”ti tappati, Bhiyyo tappati duggatiṁ gato.
+1:17:0	Devadattavatthu
+1:17:1	Idha
+1:17:2	tappati
+1:17:3	pecca
+1:17:4	tappati
+1:17:5	Pāpakārī
+1:17:6	ubhayattha
+1:17:7	tappati
+1:17:8	Pāpaṁ
+1:17:9	me
+1:17:10	katan”ti
+1:17:11	tappati
+1:17:12	Bhiyyo
+1:17:13	tappati
+1:17:14	duggatiṁ
+1:17:15	gato
+
+## 1:18  Sumanadevīvatthu Idha nandati pecca nandati, Katapuñño ubhayattha nandati; “Puññaṁ me katan”ti nandati, Bhiyyo nandati suggatiṁ gato.
+1:18:0	Sumanadevīvatthu
+1:18:1	Idha
+1:18:2	nandati
+1:18:3	pecca
+1:18:4	nandati
+1:18:5	Katapuñño
+1:18:6	ubhayattha
+1:18:7	nandati
+1:18:8	Puññaṁ
+1:18:9	me
+1:18:10	katan”ti
+1:18:11	nandati
+1:18:12	Bhiyyo
+1:18:13	nandati
+1:18:14	suggatiṁ
+1:18:15	gato
+
+## 1:19  Dvesahāyakabhikkhuvatthu Bahumpi ce saṁhita bhāsamāno, Na takkaro hoti naro pamatto; Gopova gāvo gaṇayaṁ paresaṁ, Na bhāgavā sāmaññassa hoti.
+1:19:0	Dvesahāyakabhikkhuvatthu
+1:19:1	Bahumpi
+1:19:2	ce
+1:19:3	saṁhita
+1:19:4	bhāsamāno
+1:19:5	Na
+1:19:6	takkaro
+1:19:7	hoti
+1:19:8	naro
+1:19:9	pamatto
+1:19:10	Gopova
+1:19:11	gāvo
+1:19:12	gaṇayaṁ
+1:19:13	paresaṁ
+1:19:14	Na
+1:19:15	bhāgavā
+1:19:16	sāmaññassa
+1:19:17	hoti
+
+## 1:20  Appampi ce saṁhita bhāsamāno, Dhammassa hoti anudhammacārī; Rāgañca dosañca pahāya mohaṁ, Sammappajāno suvimuttacitto; Anupādiyāno idha vā huraṁ vā, Sa bhāgavā sāmaññassa hoti. Yamakavaggo paṭhamo.
+1:20:0	Appampi
+1:20:1	ce
+1:20:2	saṁhita
+1:20:3	bhāsamāno
+1:20:4	Dhammassa
+1:20:5	hoti
+1:20:6	anudhammacārī
+1:20:7	Rāgañca
+1:20:8	dosañca
+1:20:9	pahāya
+1:20:10	mohaṁ
+1:20:11	Sammappajāno
+1:20:12	suvimuttacitto
+1:20:13	Anupādiyāno
+1:20:14	idha
+1:20:15	vā
+1:20:16	huraṁ
+1:20:17	vā
+1:20:18	Sa
+1:20:19	bhāgavā
+1:20:20	sāmaññassa
+1:20:21	hoti
+1:20:22	Yamakavaggo
+1:20:23	paṭhamo
+
+## 2:21  Appamādo amatapadaṁ, pamādo maccuno padaṁ; Appamattā na mīyanti, ye pamattā yathā matā.
+2:21:0	Appamādo
+2:21:1	amatapadaṁ
+2:21:2	pamādo
+2:21:3	maccuno
+2:21:4	padaṁ
+2:21:5	Appamattā
+2:21:6	na
+2:21:7	mīyanti
+2:21:8	ye
+2:21:9	pamattā
+2:21:10	yathā
+2:21:11	matā
+
+## 2:22  Evaṁ visesato ñatvā, appamādamhi paṇḍitā; Appamāde pamodanti, ariyānaṁ gocare ratā.
+2:22:0	Evaṁ
+2:22:1	visesato
+2:22:2	ñatvā
+2:22:3	appamādamhi
+2:22:4	paṇḍitā
+2:22:5	Appamāde
+2:22:6	pamodanti
+2:22:7	ariyānaṁ
+2:22:8	gocare
+2:22:9	ratā
+
+## 2:23  Te jhāyino sātatikā, niccaṁ daḷhaparakkamā; Phusanti dhīrā nibbānaṁ, yogakkhemaṁ anuttaraṁ.
+2:23:0	Te
+2:23:1	jhāyino
+2:23:2	sātatikā
+2:23:3	niccaṁ
+2:23:4	daḷhaparakkamā
+2:23:5	Phusanti
+2:23:6	dhīrā
+2:23:7	nibbānaṁ
+2:23:8	yogakkhemaṁ
+2:23:9	anuttaraṁ
+
+## 2:24  Kumbaghosakaseṭṭhivatthu Uṭṭhānavato satīmato, Sucikammassa nisammakārino; Saññatassa dhammajīvino, Appamattassa yasobhivaḍḍhati.
+2:24:0	Kumbaghosakaseṭṭhivatthu
+2:24:1	Uṭṭhānavato
+2:24:2	satīmato
+2:24:3	Sucikammassa
+2:24:4	nisammakārino
+2:24:5	Saññatassa
+2:24:6	dhammajīvino
+2:24:7	Appamattassa
+2:24:8	yasobhivaḍḍhati
+
+## 2:25  Cūḷapanthakavatthu Uṭṭhānenappamādena, saṁyamena damena ca; Dīpaṁ kayirātha medhāvī, yaṁ ogho nābhikīrati.
+2:25:0	Cūḷapanthakavatthu
+2:25:1	Uṭṭhānenappamādena
+2:25:2	saṁyamena
+2:25:3	damena
+2:25:4	ca
+2:25:5	Dīpaṁ
+2:25:6	kayirātha
+2:25:7	medhāvī
+2:25:8	yaṁ
+2:25:9	ogho
+2:25:10	nābhikīrati
+
+## 2:26  Bālanakkhattasaṅghuṭṭhavatthu Pamādamanuyuñjanti, bālā dummedhino janā; Appamādañca medhāvī, dhanaṁ seṭṭhaṁva rakkhati.
+2:26:0	Bālanakkhattasaṅghuṭṭhavatthu
+2:26:1	Pamādamanuyuñjanti
+2:26:2	bālā
+2:26:3	dummedhino
+2:26:4	janā
+2:26:5	Appamādañca
+2:26:6	medhāvī
+2:26:7	dhanaṁ
+2:26:8	seṭṭhaṁva
+2:26:9	rakkhati
+
+## 2:27  Mā pamādamanuyuñjetha, mā kāmaratisanthavaṁ; Appamatto hi jhāyanto, pappoti vipulaṁ sukhaṁ.
+2:27:0	Mā
+2:27:1	pamādamanuyuñjetha
+2:27:2	mā
+2:27:3	kāmaratisanthavaṁ
+2:27:4	Appamatto
+2:27:5	hi
+2:27:6	jhāyanto
+2:27:7	pappoti
+2:27:8	vipulaṁ
+2:27:9	sukhaṁ
+
+## 2:28  Mahākassapattheravatthu Pamādaṁ appamādena, yadā nudati paṇḍito; Paññāpāsādamāruyha, asoko sokiniṁ pajaṁ; Pabbataṭṭhova bhūmaṭṭhe, dhīro bāle avekkhati.
+2:28:0	Mahākassapattheravatthu
+2:28:1	Pamādaṁ
+2:28:2	appamādena
+2:28:3	yadā
+2:28:4	nudati
+2:28:5	paṇḍito
+2:28:6	Paññāpāsādamāruyha
+2:28:7	asoko
+2:28:8	sokiniṁ
+2:28:9	pajaṁ
+2:28:10	Pabbataṭṭhova
+2:28:11	bhūmaṭṭhe
+2:28:12	dhīro
+2:28:13	bāle
+2:28:14	avekkhati
+
+## 2:29  Pamattāpamattadvesahāyakabhikkhuvatthu Appamatto pamattesu, suttesu bahujāgaro; Abalassaṁva sīghasso, hitvā yāti sumedhaso.
+2:29:0	Pamattāpamattadvesahāyakabhikkhuvatthu
+2:29:1	Appamatto
+2:29:2	pamattesu
+2:29:3	suttesu
+2:29:4	bahujāgaro
+2:29:5	Abalassaṁva
+2:29:6	sīghasso
+2:29:7	hitvā
+2:29:8	yāti
+2:29:9	sumedhaso
+
+## 2:30  Maghavatthu Appamādena maghavā, devānaṁ seṭṭhataṁ gato; Appamādaṁ pasaṁsanti, pamādo garahito sadā.
+2:30:0	Maghavatthu
+2:30:1	Appamādena
+2:30:2	maghavā
+2:30:3	devānaṁ
+2:30:4	seṭṭhataṁ
+2:30:5	gato
+2:30:6	Appamādaṁ
+2:30:7	pasaṁsanti
+2:30:8	pamādo
+2:30:9	garahito
+2:30:10	sadā
+
+## 2:31  Aññatarabhikkhuvatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Saṁyojanaṁ aṇuṁ thūlaṁ, ḍahaṁ aggīva gacchati.
+2:31:0	Aññatarabhikkhuvatthu
+2:31:1	Appamādarato
+2:31:2	bhikkhu
+2:31:3	pamāde
+2:31:4	bhayadassi
+2:31:5	vā
+2:31:6	Saṁyojanaṁ
+2:31:7	aṇuṁ
+2:31:8	thūlaṁ
+2:31:9	ḍahaṁ
+2:31:10	aggīva
+2:31:11	gacchati
+
+## 2:32  Nigamavāsitissattheravatthu Appamādarato bhikkhu, pamāde bhayadassi vā; Abhabbo parihānāya, nibbānasseva santike. Appamādavaggo dutiyo.
+2:32:0	Nigamavāsitissattheravatthu
+2:32:1	Appamādarato
+2:32:2	bhikkhu
+2:32:3	pamāde
+2:32:4	bhayadassi
+2:32:5	vā
+2:32:6	Abhabbo
+2:32:7	parihānāya
+2:32:8	nibbānasseva
+2:32:9	santike
+2:32:10	Appamādavaggo
+2:32:11	dutiyo
+
+## 3:33  Phandanaṁ capalaṁ cittaṁ, dūrakkhaṁ dunnivārayaṁ; Ujuṁ karoti medhāvī, usukārova tejanaṁ.
+3:33:0	Phandanaṁ
+3:33:1	capalaṁ
+3:33:2	cittaṁ
+3:33:3	dūrakkhaṁ
+3:33:4	dunnivārayaṁ
+3:33:5	Ujuṁ
+3:33:6	karoti
+3:33:7	medhāvī
+3:33:8	usukārova
+3:33:9	tejanaṁ
+
+## 3:34  Vārijova thale khitto, okamokataubbhato; Pariphandatidaṁ cittaṁ, māradheyyaṁ pahātave.
+3:34:0	Vārijova
+3:34:1	thale
+3:34:2	khitto
+3:34:3	okamokataubbhato
+3:34:4	Pariphandatidaṁ
+3:34:5	cittaṁ
+3:34:6	māradheyyaṁ
+3:34:7	pahātave
+
+## 3:35  Aññatarabhikkhuvatthu Dunniggahassa lahuno, yatthakāmanipātino; Cittassa damatho sādhu, cittaṁ dantaṁ sukhāvahaṁ.
+3:35:0	Aññatarabhikkhuvatthu
+3:35:1	Dunniggahassa
+3:35:2	lahuno
+3:35:3	yatthakāmanipātino
+3:35:4	Cittassa
+3:35:5	damatho
+3:35:6	sādhu
+3:35:7	cittaṁ
+3:35:8	dantaṁ
+3:35:9	sukhāvahaṁ
+
+## 3:36  Aññataraukkaṇṭhitabhikkhuvatthu Sududdasaṁ sunipuṇaṁ, yatthakāmanipātinaṁ; Cittaṁ rakkhetha medhāvī, cittaṁ guttaṁ sukhāvahaṁ.
+3:36:0	Aññataraukkaṇṭhitabhikkhuvatthu
+3:36:1	Sududdasaṁ
+3:36:2	sunipuṇaṁ
+3:36:3	yatthakāmanipātinaṁ
+3:36:4	Cittaṁ
+3:36:5	rakkhetha
+3:36:6	medhāvī
+3:36:7	cittaṁ
+3:36:8	guttaṁ
+3:36:9	sukhāvahaṁ
+
+## 3:37  Saṅgharakkhitabhāgineyyattheravatthu Dūraṅgamaṁ ekacaraṁ, asarīraṁ guhāsayaṁ; Ye cittaṁ saṁyamissanti, mokkhanti mārabandhanā.
+3:37:0	Saṅgharakkhitabhāgineyyattheravatthu
+3:37:1	Dūraṅgamaṁ
+3:37:2	ekacaraṁ
+3:37:3	asarīraṁ
+3:37:4	guhāsayaṁ
+3:37:5	Ye
+3:37:6	cittaṁ
+3:37:7	saṁyamissanti
+3:37:8	mokkhanti
+3:37:9	mārabandhanā
+
+## 3:38  Cittahatthattheravatthu Anavaṭṭhitacittassa, saddhammaṁ avijānato; Pariplavapasādassa, paññā na paripūrati.
+3:38:0	Cittahatthattheravatthu
+3:38:1	Anavaṭṭhitacittassa
+3:38:2	saddhammaṁ
+3:38:3	avijānato
+3:38:4	Pariplavapasādassa
+3:38:5	paññā
+3:38:6	na
+3:38:7	paripūrati
+
+## 3:39  Anavassutacittassa, ananvāhatacetaso; Puññapāpapahīnassa, natthi jāgarato bhayaṁ.
+3:39:0	Anavassutacittassa
+3:39:1	ananvāhatacetaso
+3:39:2	Puññapāpapahīnassa
+3:39:3	natthi
+3:39:4	jāgarato
+3:39:5	bhayaṁ
+
+## 3:40  Pañcasatabhikkhuvatthu Kumbhūpamaṁ kāyamimaṁ viditvā, Nagarūpamaṁ cittamidaṁ ṭhapetvā; Yodhetha māraṁ paññāvudhena, Jitañca rakkhe anivesano siyā.
+3:40:0	Pañcasatabhikkhuvatthu
+3:40:1	Kumbhūpamaṁ
+3:40:2	kāyamimaṁ
+3:40:3	viditvā
+3:40:4	Nagarūpamaṁ
+3:40:5	cittamidaṁ
+3:40:6	ṭhapetvā
+3:40:7	Yodhetha
+3:40:8	māraṁ
+3:40:9	paññāvudhena
+3:40:10	Jitañca
+3:40:11	rakkhe
+3:40:12	anivesano
+3:40:13	siyā
+
+## 3:41  Pūtigattatissattheravatthu Aciraṁ vatayaṁ kāyo, pathaviṁ adhisessati; Chuddho apetaviññāṇo, niratthaṁva kaliṅgaraṁ.
+3:41:0	Pūtigattatissattheravatthu
+3:41:1	Aciraṁ
+3:41:2	vatayaṁ
+3:41:3	kāyo
+3:41:4	pathaviṁ
+3:41:5	adhisessati
+3:41:6	Chuddho
+3:41:7	apetaviññāṇo
+3:41:8	niratthaṁva
+3:41:9	kaliṅgaraṁ
+
+## 3:42  Nandagopālakavatthu Diso disaṁ yaṁ taṁ kayirā, verī vā pana verinaṁ; Micchāpaṇihitaṁ cittaṁ, pāpiyo naṁ tato kare.
+3:42:0	Nandagopālakavatthu
+3:42:1	Diso
+3:42:2	disaṁ
+3:42:3	yaṁ
+3:42:4	taṁ
+3:42:5	kayirā
+3:42:6	verī
+3:42:7	vā
+3:42:8	pana
+3:42:9	verinaṁ
+3:42:10	Micchāpaṇihitaṁ
+3:42:11	cittaṁ
+3:42:12	pāpiyo
+3:42:13	naṁ
+3:42:14	tato
+3:42:15	kare
+
+## 3:43  Soreyyavatthu Na taṁ mātā pitā kayirā, aññe vāpi ca ñātakā; Sammāpaṇihitaṁ cittaṁ, seyyaso naṁ tato kare. Cittavaggo tatiyo.
+3:43:0	Soreyyavatthu
+3:43:1	Na
+3:43:2	taṁ
+3:43:3	mātā
+3:43:4	pitā
+3:43:5	kayirā
+3:43:6	aññe
+3:43:7	vāpi
+3:43:8	ca
+3:43:9	ñātakā
+3:43:10	Sammāpaṇihitaṁ
+3:43:11	cittaṁ
+3:43:12	seyyaso
+3:43:13	naṁ
+3:43:14	tato
+3:43:15	kare
+3:43:16	Cittavaggo
+3:43:17	tatiyo
+
+## 4:44  Ko imaṁ pathaviṁ vicessati, Yamalokañca imaṁ sadevakaṁ; Ko dhammapadaṁ sudesitaṁ, Kusalo pupphamiva pacessati.
+4:44:0	Ko
+4:44:1	imaṁ
+4:44:2	pathaviṁ
+4:44:3	vicessati
+4:44:4	Yamalokañca
+4:44:5	imaṁ
+4:44:6	sadevakaṁ
+4:44:7	Ko
+4:44:8	dhammapadaṁ
+4:44:9	sudesitaṁ
+4:44:10	Kusalo
+4:44:11	pupphamiva
+4:44:12	pacessati
+
+## 4:45  Sekho pathaviṁ vicessati, Yamalokañca imaṁ sadevakaṁ; Sekho dhammapadaṁ sudesitaṁ, Kusalo pupphamiva pacessati.
+4:45:0	Sekho
+4:45:1	pathaviṁ
+4:45:2	vicessati
+4:45:3	Yamalokañca
+4:45:4	imaṁ
+4:45:5	sadevakaṁ
+4:45:6	Sekho
+4:45:7	dhammapadaṁ
+4:45:8	sudesitaṁ
+4:45:9	Kusalo
+4:45:10	pupphamiva
+4:45:11	pacessati
+
+## 4:46  Marīcikammaṭṭhānikabhikkhuvatthu Pheṇūpamaṁ kāyamimaṁ viditvā, Marīcidhammaṁ abhisambudhāno; Chetvāna mārassa papupphakāni, Adassanaṁ maccurājassa gacche.
+4:46:0	Marīcikammaṭṭhānikabhikkhuvatthu
+4:46:1	Pheṇūpamaṁ
+4:46:2	kāyamimaṁ
+4:46:3	viditvā
+4:46:4	Marīcidhammaṁ
+4:46:5	abhisambudhāno
+4:46:6	Chetvāna
+4:46:7	mārassa
+4:46:8	papupphakāni
+4:46:9	Adassanaṁ
+4:46:10	maccurājassa
+4:46:11	gacche
+
+## 4:47  Viṭaṭūbhavatthu Pupphāni heva pacinantaṁ, byāsattamanasaṁ naraṁ; Suttaṁ gāmaṁ mahoghova, maccu ādāya gacchati.
+4:47:0	Viṭaṭūbhavatthu
+4:47:1	Pupphāni
+4:47:2	heva
+4:47:3	pacinantaṁ
+4:47:4	byāsattamanasaṁ
+4:47:5	naraṁ
+4:47:6	Suttaṁ
+4:47:7	gāmaṁ
+4:47:8	mahoghova
+4:47:9	maccu
+4:47:10	ādāya
+4:47:11	gacchati
+
+## 4:48  Patipūjikakumārivatthu Pupphāni heva pacinantaṁ, byāsattamanasaṁ naraṁ; Atittaññeva kāmesu, antako kurute vasaṁ.
+4:48:0	Patipūjikakumārivatthu
+4:48:1	Pupphāni
+4:48:2	heva
+4:48:3	pacinantaṁ
+4:48:4	byāsattamanasaṁ
+4:48:5	naraṁ
+4:48:6	Atittaññeva
+4:48:7	kāmesu
+4:48:8	antako
+4:48:9	kurute
+4:48:10	vasaṁ
+
+## 4:49  Macchariyakosiyaseṭṭhivatthu Yathāpi bhamaro pupphaṁ, vaṇṇagandhamaheṭhayaṁ; Paleti rasamādāya, evaṁ gāme munī care.
+4:49:0	Macchariyakosiyaseṭṭhivatthu
+4:49:1	Yathāpi
+4:49:2	bhamaro
+4:49:3	pupphaṁ
+4:49:4	vaṇṇagandhamaheṭhayaṁ
+4:49:5	Paleti
+4:49:6	rasamādāya
+4:49:7	evaṁ
+4:49:8	gāme
+4:49:9	munī
+4:49:10	care
+
+## 4:50  Pāveyyaājīvakavatthu Na paresaṁ vilomāni, na paresaṁ katākataṁ; Attanova avekkheyya, katāni akatāni ca.
+4:50:0	Pāveyyaājīvakavatthu
+4:50:1	Na
+4:50:2	paresaṁ
+4:50:3	vilomāni
+4:50:4	na
+4:50:5	paresaṁ
+4:50:6	katākataṁ
+4:50:7	Attanova
+4:50:8	avekkheyya
+4:50:9	katāni
+4:50:10	akatāni
+4:50:11	ca
+
+## 4:51  Chattapāṇiupāsakavatthu Yathāpi ruciraṁ pupphaṁ, vaṇṇavantaṁ agandhakaṁ; Evaṁ subhāsitā vācā, aphalā hoti akubbato.
+4:51:0	Chattapāṇiupāsakavatthu
+4:51:1	Yathāpi
+4:51:2	ruciraṁ
+4:51:3	pupphaṁ
+4:51:4	vaṇṇavantaṁ
+4:51:5	agandhakaṁ
+4:51:6	Evaṁ
+4:51:7	subhāsitā
+4:51:8	vācā
+4:51:9	aphalā
+4:51:10	hoti
+4:51:11	akubbato
+
+## 4:52  Yathāpi ruciraṁ pupphaṁ, Vaṇṇavantaṁ sagandhakaṁ; Evaṁ subhāsitā vācā, Saphalā hoti kubbato.
+4:52:0	Yathāpi
+4:52:1	ruciraṁ
+4:52:2	pupphaṁ
+4:52:3	Vaṇṇavantaṁ
+4:52:4	sagandhakaṁ
+4:52:5	Evaṁ
+4:52:6	subhāsitā
+4:52:7	vācā
+4:52:8	Saphalā
+4:52:9	hoti
+4:52:10	kubbato
+
+## 4:53  Visākhāvatthu Yathāpi puppharāsimhā, kayirā mālāguṇe bahū; Evaṁ jātena maccena, kattabbaṁ kusalaṁ bahuṁ.
+4:53:0	Visākhāvatthu
+4:53:1	Yathāpi
+4:53:2	puppharāsimhā
+4:53:3	kayirā
+4:53:4	mālāguṇe
+4:53:5	bahū
+4:53:6	Evaṁ
+4:53:7	jātena
+4:53:8	maccena
+4:53:9	kattabbaṁ
+4:53:10	kusalaṁ
+4:53:11	bahuṁ
+
+## 4:54  Ānandattherapañhavatthu Na pupphagandho paṭivātameti, Na candanaṁ tagaramallikā vā; Satañca gandho paṭivātameti, Sabbā disā sappuriso pavāyati.
+4:54:0	Ānandattherapañhavatthu
+4:54:1	Na
+4:54:2	pupphagandho
+4:54:3	paṭivātameti
+4:54:4	Na
+4:54:5	candanaṁ
+4:54:6	tagaramallikā
+4:54:7	vā
+4:54:8	Satañca
+4:54:9	gandho
+4:54:10	paṭivātameti
+4:54:11	Sabbā
+4:54:12	disā
+4:54:13	sappuriso
+4:54:14	pavāyati
+
+## 4:55  Candanaṁ tagaraṁ vāpi, uppalaṁ atha vassikī; Etesaṁ gandhajātānaṁ, sīlagandho anuttaro.
+4:55:0	Candanaṁ
+4:55:1	tagaraṁ
+4:55:2	vāpi
+4:55:3	uppalaṁ
+4:55:4	atha
+4:55:5	vassikī
+4:55:6	Etesaṁ
+4:55:7	gandhajātānaṁ
+4:55:8	sīlagandho
+4:55:9	anuttaro
+
+## 4:56  Mahākassapattherapiṇḍapātadinnavatthu Appamatto ayaṁ gandho, yāyaṁ tagaracandanī; Yo ca sīlavataṁ gandho, vāti devesu uttamo.
+4:56:0	Mahākassapattherapiṇḍapātadinnavatthu
+4:56:1	Appamatto
+4:56:2	ayaṁ
+4:56:3	gandho
+4:56:4	yāyaṁ
+4:56:5	tagaracandanī
+4:56:6	Yo
+4:56:7	ca
+4:56:8	sīlavataṁ
+4:56:9	gandho
+4:56:10	vāti
+4:56:11	devesu
+4:56:12	uttamo
+
+## 4:57  Godhikattheraparinibbānavatthu Tesaṁ sampannasīlānaṁ, appamādavihārinaṁ; Sammadaññāvimuttānaṁ, māro maggaṁ na vindati.
+4:57:0	Godhikattheraparinibbānavatthu
+4:57:1	Tesaṁ
+4:57:2	sampannasīlānaṁ
+4:57:3	appamādavihārinaṁ
+4:57:4	Sammadaññāvimuttānaṁ
+4:57:5	māro
+4:57:6	maggaṁ
+4:57:7	na
+4:57:8	vindati
+
+## 4:58  Garahadinnavatthu Yathā saṅkāradhānasmiṁ, ujjhitasmiṁ mahāpathe; Padumaṁ tattha jāyetha, sucigandhaṁ manoramaṁ.
+4:58:0	Garahadinnavatthu
+4:58:1	Yathā
+4:58:2	saṅkāradhānasmiṁ
+4:58:3	ujjhitasmiṁ
+4:58:4	mahāpathe
+4:58:5	Padumaṁ
+4:58:6	tattha
+4:58:7	jāyetha
+4:58:8	sucigandhaṁ
+4:58:9	manoramaṁ
+
+## 4:59  Evaṁ saṅkārabhūtesu, andhabhūte puthujjane; Atirocati paññāya, sammāsambuddhasāvako. Pupphavaggo catuttho.
+4:59:0	Evaṁ
+4:59:1	saṅkārabhūtesu
+4:59:2	andhabhūte
+4:59:3	puthujjane
+4:59:4	Atirocati
+4:59:5	paññāya
+4:59:6	sammāsambuddhasāvako
+4:59:7	Pupphavaggo
+4:59:8	catuttho

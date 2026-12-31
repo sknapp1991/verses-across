@@ -1,0 +1,32 @@
+n	id	lemma	result	ped_headword	part_page_leaf	seen	ped_sense	why
+1	VA-PLI1214	brūti	ok	Brūti	V p.118 n539	scan	to say, tell, call; with double acc.	"call" with double acc. fits Dh 222, 385, 386 (tamahaṁ ... brūmi).
+2	VA-PLI1085	sambuddha	ok	Sambuddha	VII p.152 n745	scan	2. one who has thoroughly understood, being enlightened, a Buddha (Dh 181)	PED cites Dh 181 under this sense.
+3	VA-PLI0066	pasahati	ok	Pasahati	IV p.68 n485	scan	to use force, subdue, oppress, overcome (Dh 7, 128)	"overpower" = subdue/overcome; PED cites Dh 7 and 128; Dh 8 the same verb negated.
+4	VA-PLI1686	ghātaka	ok	Ghātaka	III p.87 n286	scan	(adj.-°) murdering, destroying; as noun one who slays	Haṁsa-ghātaka: swan-killer; fits.
+5	VA-PLI1441	mattā	ok	Mattā	VI p.141 n562	scan	measure, quantity; -sukha measured happiness, i.e. small happiness Dh 290	Both parts are PED senses; PED gives "small happiness" for mattāsukha at Dh 290, matching the here meaning.
+6	VA-PLI1321	opunāti	wrong	Opunāti	II p.169 n192	scan	to winnow, sift; fig. lay bare, expose Dh 252	Short meaning is a PED sense, but PED cites Dh 252 under the figurative sense "lay bare, expose", not literal "winnow"; here meaning "winnow" is not the sense PED assigns to this place.
+7	VA-PLI0956	diṭṭha	ok	Diṭṭha¹	III p.155 n356	scan	1. seen	Dh 154 diṭṭhosi "you are seen"; fits.
+8	VA-PLI0345	tatiya	ok	Tatiya	III p.129 n330	scan	Num. ord. the third (Dh 309)	PED cites Dh 309; the vagga colophon "Cittavaggo tatiyo" is "third" too.
+9	VA-PLI1212	bhanta	ok	Bhanta	V p.122 n543	scan	swerving, swaying, staggering, deviating; of an uncontrolled car Dh 222 (=ativegena dhāvanta)	"running wild" matches the uncontrolled-car sense; "swerving" is the PED word; PED cites Dh 222.
+10	VA-PLI1847	nava	ok	Nava¹	III p.184 n385	scan	(num.) number nine	The uddāna counts (vagge nava) are the numeral nine.
+11	VA-PLI0554	nidhi	ok	Nidhi	III p.195 n396	scan	1. receptacle; (hidden) treasure (Dh 76)	PED cites Dh 76.
+12	VA-PLI1442	pariccāga	ok	Pariccāga	IV p.47 n464	scan	1. giving up, abandonment, sacrifice, renunciation	Dh 290 mattāsukha-pariccāga: giving up; fits.
+13	VA-PLI1640	sāratta	ok	Sāratta	VII p.164 n757	scan	impassioned, enamoured, passionately devoted (Dh 345)	PED cites Dh 345; "infatuated, passionate" and here "passionately attached" match.
+14	VA-PLI1182	yojeti	ok	Yojeti	VII p.17 n608	scan	2. to furnish, combine, apply; 4. to engage, incite, urge	Both parts PED senses; Dh 209 not cited, but "(not) engaging/applying oneself in yoga" fits sense 2/4; borderline on "engage in" (PED's 4 is engaging others).
+15	VA-PLI1158	jighacchā	ok	Jighacchā	III p.116 n317	scan	appetite, hunger (Dh 203)	PED cites Dh 203.
+16	VA-PLI0587	ghana	ok	Ghana¹	III p.87 n286	scan	(adj.) solid, compact, dense; eka° one solid mass Dh 81	PED cites Dh 81.
+17	VA-PLI0070	dubbala	ok	Bala¹ (dubbala under it; Du° refers bb-cpds to the simplex)	V p.105 n526	scan	adj. bala strong ... abala weak, dubbala id.	Listed inside Bala¹; "weak" matches; Dh 7 weak tree.
+18	VA-PLI0926	anta	ok	Anta¹	I p.46 n67	scan	1. end, finish; 2. limit, border; -ananta no end, endless	Dh 148 maraṇantaṁ "ends in death"; Dh 179/180 an-anta-gocara "of endless range"; end fits.
+19	VA-PLI0014	anveti	ok	Anveti	I p.50 n71	scan	to follow, approach, go with (Dh 1, 2, 71)	PED cites all three places.
+20	VA-PLI1670	apara	ok	Apara	I p.52 n73	scan	another, additional, following, next, second; aparaṁ further; puna c' aparaṁ	"later, next; other" = following/next, another; "after" (pubbāpara) and "further" (punāpare) are PED uses.
+21	VA-PLI1358	vata#2	ok	Vata²	VI p.55 n646	scan	religious duty, observance, rite, practice; (vatta¹ 2 for vata²: observance, vow)	"vow" given at vatta¹ 2 "(for vata²) observance, vow"; observance at Dh 271, 312; abbata (Dh 264) without vows/observance.
+22	VA-PLI1382	virāga	ok	Virāga	VI p.92 n685	scan	absence of rāga, dispassionateness, absence of desire, fading away (Dh 273)	PED cites Dh 273.
+23	VA-PLI1349	paripakka	ok	Paripakka	IV p.51 n468	scan	1. (quite) ripe, ripened, matured (Dh 260)	PED cites Dh 260.
+24	VA-PLI1770	dhamani	ok	Dhamani	III p.171 n372	scan	a vein; -santhata strewn with veins (Dh 395)	PED cites Dh 395.
+25	VA-PLI0311	pañca	ok	Pañca	IV p.10 n427	scan	number 5; No. 500 pañcasata of Bhikkhus	Pañcasata-bhikkhu = 500 monks; five.
+26	VA-PLI0679	upasanta	ok	Upasanta	I p.148 n171	scan	calmed, composed, tranquil, at peace (Dh 201, 378)	PED cites Dh 201, 378; Dh 96 same sense.
+27	VA-PLI0711	gandhabba	ok	Gandhabba	III p.74 n273	scan	2. a Gandharva or heavenly musician; -mānusā G. & men Dh 420	PED cites Dh 420.
+28	VA-PLI0287	gutta	wrong	Gutta	III p.82 n281	scan	I. pp. guarded, protected (Dh 315, 36); II. as n. agent one who guards or observes, a guardian, Dhammassa gutta Dh 257	At 19:257 PED takes gutta as agent noun "guardian, observer (of the Dhamma)", not "guarded"; here meaning wrong there (Dh 36, 315 fine).
+29	VA-PLI0670	piheti	wrong	Pihayati & Piheti	IV p.84 n501	scan	1. to desire, long for (with acc.); 2. to envy (with gen.) ... Dh 94, 181 (id.), 365	At 7:94 the here meaning is "to long for", but PED cites Dh 94 (gen. tassa) under sense 2 "to envy"; 14:181 matches.
+30	VA-PLI1034	pubbuḷaka	ok	Bubbuḷaka (= bubbuḷa)	V p.113 n534	scan	1. a bubble	No p-spelling headword (Pubb- run on IV p.91 n508 has no such entry); PED has it as Bubbuḷaka with b; sense "bubble" correct.
+#DONE ok=27 wrong=3 not_found=0

@@ -1,0 +1,776 @@
+# Packet 8: chapters 26-26. Each verse, then its words: place<TAB>word.
+
+## 26:383  Chinda sotaṁ parakkamma, kāme panuda brāhmaṇa; Saṅkhārānaṁ khayaṁ ñatvā, akataññūsi brāhmaṇa.
+26:383:0	Chinda
+26:383:1	sotaṁ
+26:383:2	parakkamma
+26:383:3	kāme
+26:383:4	panuda
+26:383:5	brāhmaṇa
+26:383:6	Saṅkhārānaṁ
+26:383:7	khayaṁ
+26:383:8	ñatvā
+26:383:9	akataññūsi
+26:383:10	brāhmaṇa
+
+## 26:384  Sambahulabhikkhuvatthu Yadā dvayesu dhammesu, pāragū hoti brāhmaṇo; Athassa sabbe saṁyogā, atthaṁ gacchanti jānato.
+26:384:0	Sambahulabhikkhuvatthu
+26:384:1	Yadā
+26:384:2	dvayesu
+26:384:3	dhammesu
+26:384:4	pāragū
+26:384:5	hoti
+26:384:6	brāhmaṇo
+26:384:7	Athassa
+26:384:8	sabbe
+26:384:9	saṁyogā
+26:384:10	atthaṁ
+26:384:11	gacchanti
+26:384:12	jānato
+
+## 26:385  Māravatthu Yassa pāraṁ apāraṁ vā, pārāpāraṁ na vijjati; Vītaddaraṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:385:0	Māravatthu
+26:385:1	Yassa
+26:385:2	pāraṁ
+26:385:3	apāraṁ
+26:385:4	vā
+26:385:5	pārāpāraṁ
+26:385:6	na
+26:385:7	vijjati
+26:385:8	Vītaddaraṁ
+26:385:9	visaṁyuttaṁ
+26:385:10	tamahaṁ
+26:385:11	brūmi
+26:385:12	brāhmaṇaṁ
+
+## 26:386  Aññatarabrāhmaṇavatthu Jhāyiṁ virajamāsīnaṁ, katakiccamanāsavaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:386:0	Aññatarabrāhmaṇavatthu
+26:386:1	Jhāyiṁ
+26:386:2	virajamāsīnaṁ
+26:386:3	katakiccamanāsavaṁ
+26:386:4	Uttamatthamanuppattaṁ
+26:386:5	tamahaṁ
+26:386:6	brūmi
+26:386:7	brāhmaṇaṁ
+
+## 26:387  Ānandattheravatthu Divā tapati ādicco, rattimābhāti candimā; Sannaddho khattiyo tapati, jhāyī tapati brāhmaṇo; Atha sabbamahorattiṁ, buddho tapati tejasā.
+26:387:0	Ānandattheravatthu
+26:387:1	Divā
+26:387:2	tapati
+26:387:3	ādicco
+26:387:4	rattimābhāti
+26:387:5	candimā
+26:387:6	Sannaddho
+26:387:7	khattiyo
+26:387:8	tapati
+26:387:9	jhāyī
+26:387:10	tapati
+26:387:11	brāhmaṇo
+26:387:12	Atha
+26:387:13	sabbamahorattiṁ
+26:387:14	buddho
+26:387:15	tapati
+26:387:16	tejasā
+
+## 26:388  Aññatarabrāhmaṇapabbajitavatthu Bāhitapāpoti brāhmaṇo, Samacariyā samaṇoti vuccati; Pabbājayamattano malaṁ, Tasmā “pabbajito”ti vuccati.
+26:388:0	Aññatarabrāhmaṇapabbajitavatthu
+26:388:1	Bāhitapāpoti
+26:388:2	brāhmaṇo
+26:388:3	Samacariyā
+26:388:4	samaṇoti
+26:388:5	vuccati
+26:388:6	Pabbājayamattano
+26:388:7	malaṁ
+26:388:8	Tasmā
+26:388:9	pabbajito”ti
+26:388:10	vuccati
+
+## 26:389  Sāriputtattheravatthu Na brāhmaṇassa pahareyya, nāssa muñcetha brāhmaṇo; Dhī brāhmaṇassa hantāraṁ, tato dhī yassa muñcati.
+26:389:0	Sāriputtattheravatthu
+26:389:1	Na
+26:389:2	brāhmaṇassa
+26:389:3	pahareyya
+26:389:4	nāssa
+26:389:5	muñcetha
+26:389:6	brāhmaṇo
+26:389:7	Dhī
+26:389:8	brāhmaṇassa
+26:389:9	hantāraṁ
+26:389:10	tato
+26:389:11	dhī
+26:389:12	yassa
+26:389:13	muñcati
+
+## 26:390  Na brāhmaṇassetadakiñci seyyo, Yadā nisedho manaso piyehi; Yato yato hiṁsamano nivattati, Tato tato sammatimeva dukkhaṁ.
+26:390:0	Na
+26:390:1	brāhmaṇassetadakiñci
+26:390:2	seyyo
+26:390:3	Yadā
+26:390:4	nisedho
+26:390:5	manaso
+26:390:6	piyehi
+26:390:7	Yato
+26:390:8	yato
+26:390:9	hiṁsamano
+26:390:10	nivattati
+26:390:11	Tato
+26:390:12	tato
+26:390:13	sammatimeva
+26:390:14	dukkhaṁ
+
+## 26:391  Mahāpajāpatigotamīvatthu Yassa kāyena vācāya, manasā natthi dukkaṭaṁ; Saṁvutaṁ tīhi ṭhānehi, tamahaṁ brūmi brāhmaṇaṁ.
+26:391:0	Mahāpajāpatigotamīvatthu
+26:391:1	Yassa
+26:391:2	kāyena
+26:391:3	vācāya
+26:391:4	manasā
+26:391:5	natthi
+26:391:6	dukkaṭaṁ
+26:391:7	Saṁvutaṁ
+26:391:8	tīhi
+26:391:9	ṭhānehi
+26:391:10	tamahaṁ
+26:391:11	brūmi
+26:391:12	brāhmaṇaṁ
+
+## 26:392  Sāriputtattheravatthu Yamhā dhammaṁ vijāneyya, sammāsambuddhadesitaṁ; Sakkaccaṁ taṁ namasseyya, aggihuttaṁva brāhmaṇo.
+26:392:0	Sāriputtattheravatthu
+26:392:1	Yamhā
+26:392:2	dhammaṁ
+26:392:3	vijāneyya
+26:392:4	sammāsambuddhadesitaṁ
+26:392:5	Sakkaccaṁ
+26:392:6	taṁ
+26:392:7	namasseyya
+26:392:8	aggihuttaṁva
+26:392:9	brāhmaṇo
+
+## 26:393  Jaṭilabrāhmaṇavatthu Na jaṭāhi na gottena, na jaccā hoti brāhmaṇo; Yamhi saccañca dhammo ca, so sucī so ca brāhmaṇo.
+26:393:0	Jaṭilabrāhmaṇavatthu
+26:393:1	Na
+26:393:2	jaṭāhi
+26:393:3	na
+26:393:4	gottena
+26:393:5	na
+26:393:6	jaccā
+26:393:7	hoti
+26:393:8	brāhmaṇo
+26:393:9	Yamhi
+26:393:10	saccañca
+26:393:11	dhammo
+26:393:12	ca
+26:393:13	so
+26:393:14	sucī
+26:393:15	so
+26:393:16	ca
+26:393:17	brāhmaṇo
+
+## 26:394  Kuhakabrāhmaṇavatthu Kiṁ te jaṭāhi dummedha, kiṁ te ajinasāṭiyā; Abbhantaraṁ te gahanaṁ, bāhiraṁ parimajjasi.
+26:394:0	Kuhakabrāhmaṇavatthu
+26:394:1	Kiṁ
+26:394:2	te
+26:394:3	jaṭāhi
+26:394:4	dummedha
+26:394:5	kiṁ
+26:394:6	te
+26:394:7	ajinasāṭiyā
+26:394:8	Abbhantaraṁ
+26:394:9	te
+26:394:10	gahanaṁ
+26:394:11	bāhiraṁ
+26:394:12	parimajjasi
+
+## 26:395  Kisāgotamīvatthu Paṁsukūladharaṁ jantuṁ, kisaṁ dhamanisanthataṁ; Ekaṁ vanasmiṁ jhāyantaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:395:0	Kisāgotamīvatthu
+26:395:1	Paṁsukūladharaṁ
+26:395:2	jantuṁ
+26:395:3	kisaṁ
+26:395:4	dhamanisanthataṁ
+26:395:5	Ekaṁ
+26:395:6	vanasmiṁ
+26:395:7	jhāyantaṁ
+26:395:8	tamahaṁ
+26:395:9	brūmi
+26:395:10	brāhmaṇaṁ
+
+## 26:396  Ekabrāhmaṇavatthu Na cāhaṁ brāhmaṇaṁ brūmi, yonijaṁ mattisambhavaṁ; Bhovādi nāma so hoti, sace hoti sakiñcano; Akiñcanaṁ anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:396:0	Ekabrāhmaṇavatthu
+26:396:1	Na
+26:396:2	cāhaṁ
+26:396:3	brāhmaṇaṁ
+26:396:4	brūmi
+26:396:5	yonijaṁ
+26:396:6	mattisambhavaṁ
+26:396:7	Bhovādi
+26:396:8	nāma
+26:396:9	so
+26:396:10	hoti
+26:396:11	sace
+26:396:12	hoti
+26:396:13	sakiñcano
+26:396:14	Akiñcanaṁ
+26:396:15	anādānaṁ
+26:396:16	tamahaṁ
+26:396:17	brūmi
+26:396:18	brāhmaṇaṁ
+
+## 26:397  Uggasenaseṭṭhiputtavatthu Sabbasaṁyojanaṁ chetvā, yo ve na paritassati; Saṅgātigaṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:397:0	Uggasenaseṭṭhiputtavatthu
+26:397:1	Sabbasaṁyojanaṁ
+26:397:2	chetvā
+26:397:3	yo
+26:397:4	ve
+26:397:5	na
+26:397:6	paritassati
+26:397:7	Saṅgātigaṁ
+26:397:8	visaṁyuttaṁ
+26:397:9	tamahaṁ
+26:397:10	brūmi
+26:397:11	brāhmaṇaṁ
+
+## 26:398  Dvebrāhmaṇavatthu Chetvā naddhiṁ varattañca, sandānaṁ sahanukkamaṁ; Ukkhittapalighaṁ buddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:398:0	Dvebrāhmaṇavatthu
+26:398:1	Chetvā
+26:398:2	naddhiṁ
+26:398:3	varattañca
+26:398:4	sandānaṁ
+26:398:5	sahanukkamaṁ
+26:398:6	Ukkhittapalighaṁ
+26:398:7	buddhaṁ
+26:398:8	tamahaṁ
+26:398:9	brūmi
+26:398:10	brāhmaṇaṁ
+
+## 26:399  Akkosakabhāradvājavatthu Akkosaṁ vadhabandhañca, aduṭṭho yo titikkhati; Khantībalaṁ balānīkaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:399:0	Akkosakabhāradvājavatthu
+26:399:1	Akkosaṁ
+26:399:2	vadhabandhañca
+26:399:3	aduṭṭho
+26:399:4	yo
+26:399:5	titikkhati
+26:399:6	Khantībalaṁ
+26:399:7	balānīkaṁ
+26:399:8	tamahaṁ
+26:399:9	brūmi
+26:399:10	brāhmaṇaṁ
+
+## 26:400  Sāriputtattheravatthu Akkodhanaṁ vatavantaṁ, sīlavantaṁ anussadaṁ; Dantaṁ antimasārīraṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:400:0	Sāriputtattheravatthu
+26:400:1	Akkodhanaṁ
+26:400:2	vatavantaṁ
+26:400:3	sīlavantaṁ
+26:400:4	anussadaṁ
+26:400:5	Dantaṁ
+26:400:6	antimasārīraṁ
+26:400:7	tamahaṁ
+26:400:8	brūmi
+26:400:9	brāhmaṇaṁ
+
+## 26:401  Uppalavaṇṇāttherīvatthu Vāri pokkharapatteva, āraggeriva sāsapo; Yo na limpati kāmesu, tamahaṁ brūmi brāhmaṇaṁ.
+26:401:0	Uppalavaṇṇāttherīvatthu
+26:401:1	Vāri
+26:401:2	pokkharapatteva
+26:401:3	āraggeriva
+26:401:4	sāsapo
+26:401:5	Yo
+26:401:6	na
+26:401:7	limpati
+26:401:8	kāmesu
+26:401:9	tamahaṁ
+26:401:10	brūmi
+26:401:11	brāhmaṇaṁ
+
+## 26:402  Aññatarabrāhmaṇavatthu Yo dukkhassa pajānāti, idheva khayamattano; Pannabhāraṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:402:0	Aññatarabrāhmaṇavatthu
+26:402:1	Yo
+26:402:2	dukkhassa
+26:402:3	pajānāti
+26:402:4	idheva
+26:402:5	khayamattano
+26:402:6	Pannabhāraṁ
+26:402:7	visaṁyuttaṁ
+26:402:8	tamahaṁ
+26:402:9	brūmi
+26:402:10	brāhmaṇaṁ
+
+## 26:403  Khemābhikkhunīvatthu Gambhīrapaññaṁ medhāviṁ, maggāmaggassa kovidaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:403:0	Khemābhikkhunīvatthu
+26:403:1	Gambhīrapaññaṁ
+26:403:2	medhāviṁ
+26:403:3	maggāmaggassa
+26:403:4	kovidaṁ
+26:403:5	Uttamatthamanuppattaṁ
+26:403:6	tamahaṁ
+26:403:7	brūmi
+26:403:8	brāhmaṇaṁ
+
+## 26:404  Pabbhāravāsitissattheravatthu Asaṁsaṭṭhaṁ gahaṭṭhehi, anāgārehi cūbhayaṁ; Anokasārimappicchaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:404:0	Pabbhāravāsitissattheravatthu
+26:404:1	Asaṁsaṭṭhaṁ
+26:404:2	gahaṭṭhehi
+26:404:3	anāgārehi
+26:404:4	cūbhayaṁ
+26:404:5	Anokasārimappicchaṁ
+26:404:6	tamahaṁ
+26:404:7	brūmi
+26:404:8	brāhmaṇaṁ
+
+## 26:405  Aññatarabhikkhuvatthu Nidhāya daṇḍaṁ bhūtesu, tasesu thāvaresu ca; Yo na hanti na ghāteti, tamahaṁ brūmi brāhmaṇaṁ.
+26:405:0	Aññatarabhikkhuvatthu
+26:405:1	Nidhāya
+26:405:2	daṇḍaṁ
+26:405:3	bhūtesu
+26:405:4	tasesu
+26:405:5	thāvaresu
+26:405:6	ca
+26:405:7	Yo
+26:405:8	na
+26:405:9	hanti
+26:405:10	na
+26:405:11	ghāteti
+26:405:12	tamahaṁ
+26:405:13	brūmi
+26:405:14	brāhmaṇaṁ
+
+## 26:406  Sāmaṇerānaṁvatthu Aviruddhaṁ viruddhesu, attadaṇḍesu nibbutaṁ; Sādānesu anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:406:0	Sāmaṇerānaṁvatthu
+26:406:1	Aviruddhaṁ
+26:406:2	viruddhesu
+26:406:3	attadaṇḍesu
+26:406:4	nibbutaṁ
+26:406:5	Sādānesu
+26:406:6	anādānaṁ
+26:406:7	tamahaṁ
+26:406:8	brūmi
+26:406:9	brāhmaṇaṁ
+
+## 26:407  Mahāpanthakattheravatthu Yassa rāgo ca doso ca, māno makkho ca pātito; Sāsaporiva āraggā, tamahaṁ brūmi brāhmaṇaṁ.
+26:407:0	Mahāpanthakattheravatthu
+26:407:1	Yassa
+26:407:2	rāgo
+26:407:3	ca
+26:407:4	doso
+26:407:5	ca
+26:407:6	māno
+26:407:7	makkho
+26:407:8	ca
+26:407:9	pātito
+26:407:10	Sāsaporiva
+26:407:11	āraggā
+26:407:12	tamahaṁ
+26:407:13	brūmi
+26:407:14	brāhmaṇaṁ
+
+## 26:408  Pilindavacchattheravatthu Akakkasaṁ viññāpaniṁ, giraṁ saccamudīraye; Yāya nābhisaje kañci, tamahaṁ brūmi brāhmaṇaṁ.
+26:408:0	Pilindavacchattheravatthu
+26:408:1	Akakkasaṁ
+26:408:2	viññāpaniṁ
+26:408:3	giraṁ
+26:408:4	saccamudīraye
+26:408:5	Yāya
+26:408:6	nābhisaje
+26:408:7	kañci
+26:408:8	tamahaṁ
+26:408:9	brūmi
+26:408:10	brāhmaṇaṁ
+
+## 26:409  Aññatarattheravatthu Yodha dīghaṁ va rassaṁ vā, aṇuṁ thūlaṁ subhāsubhaṁ; Loke adinnaṁ nādiyati, tamahaṁ brūmi brāhmaṇaṁ.
+26:409:0	Aññatarattheravatthu
+26:409:1	Yodha
+26:409:2	dīghaṁ
+26:409:3	va
+26:409:4	rassaṁ
+26:409:5	vā
+26:409:6	aṇuṁ
+26:409:7	thūlaṁ
+26:409:8	subhāsubhaṁ
+26:409:9	Loke
+26:409:10	adinnaṁ
+26:409:11	nādiyati
+26:409:12	tamahaṁ
+26:409:13	brūmi
+26:409:14	brāhmaṇaṁ
+
+## 26:410  Sāriputtattheravatthu Āsā yassa na vijjanti, asmiṁ loke paramhi ca; Nirāsāsaṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:410:0	Sāriputtattheravatthu
+26:410:1	Āsā
+26:410:2	yassa
+26:410:3	na
+26:410:4	vijjanti
+26:410:5	asmiṁ
+26:410:6	loke
+26:410:7	paramhi
+26:410:8	ca
+26:410:9	Nirāsāsaṁ
+26:410:10	visaṁyuttaṁ
+26:410:11	tamahaṁ
+26:410:12	brūmi
+26:410:13	brāhmaṇaṁ
+
+## 26:411  Mahāmoggallānattheravatthu Yassālayā na vijjanti, aññāya akathaṅkathī; Amatogadhamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:411:0	Mahāmoggallānattheravatthu
+26:411:1	Yassālayā
+26:411:2	na
+26:411:3	vijjanti
+26:411:4	aññāya
+26:411:5	akathaṅkathī
+26:411:6	Amatogadhamanuppattaṁ
+26:411:7	tamahaṁ
+26:411:8	brūmi
+26:411:9	brāhmaṇaṁ
+
+## 26:412  Revatattheravatthu Yodha puññañca pāpañca, ubho saṅgamupaccagā; Asokaṁ virajaṁ suddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:412:0	Revatattheravatthu
+26:412:1	Yodha
+26:412:2	puññañca
+26:412:3	pāpañca
+26:412:4	ubho
+26:412:5	saṅgamupaccagā
+26:412:6	Asokaṁ
+26:412:7	virajaṁ
+26:412:8	suddhaṁ
+26:412:9	tamahaṁ
+26:412:10	brūmi
+26:412:11	brāhmaṇaṁ
+
+## 26:413  Candābhattheravatthu Candaṁva vimalaṁ suddhaṁ, vippasannamanāvilaṁ; Nandībhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:413:0	Candābhattheravatthu
+26:413:1	Candaṁva
+26:413:2	vimalaṁ
+26:413:3	suddhaṁ
+26:413:4	vippasannamanāvilaṁ
+26:413:5	Nandībhavaparikkhīṇaṁ
+26:413:6	tamahaṁ
+26:413:7	brūmi
+26:413:8	brāhmaṇaṁ
+
+## 26:414  Sīvalittheravatthu Yomaṁ palipathaṁ duggaṁ, saṁsāraṁ mohamaccagā; Tiṇṇo pāraṅgato jhāyī, anejo akathaṅkathī; Anupādāya nibbuto, tamahaṁ brūmi brāhmaṇaṁ.
+26:414:0	Sīvalittheravatthu
+26:414:1	Yomaṁ
+26:414:2	palipathaṁ
+26:414:3	duggaṁ
+26:414:4	saṁsāraṁ
+26:414:5	mohamaccagā
+26:414:6	Tiṇṇo
+26:414:7	pāraṅgato
+26:414:8	jhāyī
+26:414:9	anejo
+26:414:10	akathaṅkathī
+26:414:11	Anupādāya
+26:414:12	nibbuto
+26:414:13	tamahaṁ
+26:414:14	brūmi
+26:414:15	brāhmaṇaṁ
+
+## 26:415  Sundarasamuddattheravatthu Yodha kāme pahantvāna, anāgāro paribbaje; Kāmabhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:415:0	Sundarasamuddattheravatthu
+26:415:1	Yodha
+26:415:2	kāme
+26:415:3	pahantvāna
+26:415:4	anāgāro
+26:415:5	paribbaje
+26:415:6	Kāmabhavaparikkhīṇaṁ
+26:415:7	tamahaṁ
+26:415:8	brūmi
+26:415:9	brāhmaṇaṁ
+
+## 26:416  Jaṭilattheravatthu Yodha taṇhaṁ pahantvāna, anāgāro paribbaje; Taṇhābhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ. anāgāro paribbaje; Taṇhābhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:416:0	Jaṭilattheravatthu
+26:416:1	Yodha
+26:416:2	taṇhaṁ
+26:416:3	pahantvāna
+26:416:4	anāgāro
+26:416:5	paribbaje
+26:416:6	Taṇhābhavaparikkhīṇaṁ
+26:416:7	tamahaṁ
+26:416:8	brūmi
+26:416:9	brāhmaṇaṁ
+26:416:10	anāgāro
+26:416:11	paribbaje
+26:416:12	Taṇhābhavaparikkhīṇaṁ
+26:416:13	tamahaṁ
+26:416:14	brūmi
+26:416:15	brāhmaṇaṁ
+
+## 26:417  Naṭaputtakattheravatthu Hitvā mānusakaṁ yogaṁ, dibbaṁ yogaṁ upaccagā; Sabbayogavisaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:417:0	Naṭaputtakattheravatthu
+26:417:1	Hitvā
+26:417:2	mānusakaṁ
+26:417:3	yogaṁ
+26:417:4	dibbaṁ
+26:417:5	yogaṁ
+26:417:6	upaccagā
+26:417:7	Sabbayogavisaṁyuttaṁ
+26:417:8	tamahaṁ
+26:417:9	brūmi
+26:417:10	brāhmaṇaṁ
+
+## 26:418  Naṭaputtakattheravatthu Hitvā ratiñca aratiñca, sītibhūtaṁ nirūpadhiṁ; Sabbalokābhibhuṁ vīraṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:418:0	Naṭaputtakattheravatthu
+26:418:1	Hitvā
+26:418:2	ratiñca
+26:418:3	aratiñca
+26:418:4	sītibhūtaṁ
+26:418:5	nirūpadhiṁ
+26:418:6	Sabbalokābhibhuṁ
+26:418:7	vīraṁ
+26:418:8	tamahaṁ
+26:418:9	brūmi
+26:418:10	brāhmaṇaṁ
+
+## 26:419  Vaṅgīsattheravatthu Cutiṁ yo vedi sattānaṁ, upapattiñca sabbaso; Asattaṁ sugataṁ buddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:419:0	Vaṅgīsattheravatthu
+26:419:1	Cutiṁ
+26:419:2	yo
+26:419:3	vedi
+26:419:4	sattānaṁ
+26:419:5	upapattiñca
+26:419:6	sabbaso
+26:419:7	Asattaṁ
+26:419:8	sugataṁ
+26:419:9	buddhaṁ
+26:419:10	tamahaṁ
+26:419:11	brūmi
+26:419:12	brāhmaṇaṁ
+
+## 26:420  Yassa gatiṁ na jānanti, devā gandhabbamānusā; Khīṇāsavaṁ arahantaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:420:0	Yassa
+26:420:1	gatiṁ
+26:420:2	na
+26:420:3	jānanti
+26:420:4	devā
+26:420:5	gandhabbamānusā
+26:420:6	Khīṇāsavaṁ
+26:420:7	arahantaṁ
+26:420:8	tamahaṁ
+26:420:9	brūmi
+26:420:10	brāhmaṇaṁ
+
+## 26:421  Dhammadinnāttherīvatthu Yassa pure ca pacchā ca, majjhe ca natthi kiñcanaṁ; Akiñcanaṁ anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:421:0	Dhammadinnāttherīvatthu
+26:421:1	Yassa
+26:421:2	pure
+26:421:3	ca
+26:421:4	pacchā
+26:421:5	ca
+26:421:6	majjhe
+26:421:7	ca
+26:421:8	natthi
+26:421:9	kiñcanaṁ
+26:421:10	Akiñcanaṁ
+26:421:11	anādānaṁ
+26:421:12	tamahaṁ
+26:421:13	brūmi
+26:421:14	brāhmaṇaṁ
+
+## 26:422  Aṅgulimālattheravatthu Usabhaṁ pavaraṁ vīraṁ, mahesiṁ vijitāvinaṁ; Anejaṁ nhātakaṁ buddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:422:0	Aṅgulimālattheravatthu
+26:422:1	Usabhaṁ
+26:422:2	pavaraṁ
+26:422:3	vīraṁ
+26:422:4	mahesiṁ
+26:422:5	vijitāvinaṁ
+26:422:6	Anejaṁ
+26:422:7	nhātakaṁ
+26:422:8	buddhaṁ
+26:422:9	tamahaṁ
+26:422:10	brūmi
+26:422:11	brāhmaṇaṁ
+
+## 26:423  Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+26:423:0	Devahitabrāhmaṇavatthu
+26:423:1	Pubbenivāsaṁ
+26:423:2	yo
+26:423:3	vedi
+26:423:4	saggāpāyañca
+26:423:5	passati
+26:423:6	Atho
+26:423:7	jātikkhayaṁ
+26:423:8	patto
+26:423:9	abhiññāvosito
+26:423:10	muni
+26:423:11	Sabbavositavosānaṁ
+26:423:12	tamahaṁ
+26:423:13	brūmi
+26:423:14	brāhmaṇaṁ
+26:423:15	Brāhmaṇavaggo
+26:423:16	chabbīsatimo
+26:423:17	Ettāvatā
+26:423:18	sabbapaṭhame
+26:423:19	yamakavagge
+26:423:20	cuddasa
+26:423:21	vatthūni
+26:423:22	appamādavagge
+26:423:23	nava
+26:423:24	cittavagge
+26:423:25	nava
+26:423:26	pupphavagge
+26:423:27	dvādasa
+26:423:28	bālavagge
+26:423:29	pannarasa
+26:423:30	paṇḍitavagge
+26:423:31	ekādasa
+26:423:32	arahantavagge
+26:423:33	dasa
+26:423:34	sahassavagge
+26:423:35	cuddasa
+26:423:36	pāpavagge
+26:423:37	dvādasa
+26:423:38	daṇḍavagge
+26:423:39	ekādasa
+26:423:40	jarāvagge
+26:423:41	nava
+26:423:42	attavagge
+26:423:43	dasa
+26:423:44	lokavagge
+26:423:45	ekādasa
+26:423:46	buddhavagge
+26:423:47	nava
+26:423:48	sukhavagge
+26:423:49	aṭṭha
+26:423:50	piyavagge
+26:423:51	nava
+26:423:52	kodhavagge
+26:423:53	aṭṭha
+26:423:54	malavagge
+26:423:55	dvādasa
+26:423:56	dhammaṭṭhavagge
+26:423:57	dasa
+26:423:58	maggavagge
+26:423:59	dvādasa
+26:423:60	pakiṇṇakavagge
+26:423:61	nava
+26:423:62	nirayavagge
+26:423:63	nava
+26:423:64	nāgavagge
+26:423:65	aṭṭha
+26:423:66	taṇhāvagge
+26:423:67	dvādasa
+26:423:68	bhikkhuvagge
+26:423:69	dvādasa
+26:423:70	brāhmaṇavagge
+26:423:71	cattālīsāti
+26:423:72	pañcādhikāni
+26:423:73	tīṇi
+26:423:74	vatthusatāni
+26:423:75	Satevīsacatussatā
+26:423:76	catusaccavibhāvinā
+26:423:77	Satattayañca
+26:423:78	vatthūnaṁ
+26:423:79	pañcādhikaṁ
+26:423:80	samuṭṭhitāti
+26:423:81	Dhammapade
+26:423:82	vaggānamuddānaṁ
+26:423:83	Yamakappamādo
+26:423:84	cittaṁ
+26:423:85	pupphaṁ
+26:423:86	bālena
+26:423:87	paṇḍito
+26:423:88	Arahanto
+26:423:89	sahassañca
+26:423:90	pāpaṁ
+26:423:91	daṇḍena
+26:423:92	te
+26:423:93	dasa
+26:423:94	Jarā
+26:423:95	attā
+26:423:96	ca
+26:423:97	loko
+26:423:98	ca
+26:423:99	buddho
+26:423:100	sukhaṁ
+26:423:101	piyena
+26:423:102	ca
+26:423:103	Kodho
+26:423:104	malañca
+26:423:105	dhammaṭṭho
+26:423:106	maggavaggena
+26:423:107	vīsati
+26:423:108	Pakiṇṇaṁ
+26:423:109	nirayo
+26:423:110	nāgo
+26:423:111	taṇhā
+26:423:112	bhikkhu
+26:423:113	ca
+26:423:114	brāhmaṇo
+26:423:115	Ete
+26:423:116	chabbīsati
+26:423:117	vaggā
+26:423:118	desitādiccabandhunā
+26:423:119	Gāthānamuddānaṁ
+26:423:120	Yamake
+26:423:121	vīsati
+26:423:122	gāthā
+26:423:123	appamādamhi
+26:423:124	dvādasa
+26:423:125	Ekādasa
+26:423:126	cittavagge
+26:423:127	pupphavaggamhi
+26:423:128	soḷasa
+26:423:129	Bāle
+26:423:130	ca
+26:423:131	soḷasa
+26:423:132	gāthā
+26:423:133	paṇḍitamhi
+26:423:134	catuddasa
+26:423:135	Arahante
+26:423:136	dasa
+26:423:137	gāthā
+26:423:138	sahasse
+26:423:139	honti
+26:423:140	soḷasa
+26:423:141	Terasa
+26:423:142	pāpavaggamhi
+26:423:143	daṇḍamhi
+26:423:144	dasa
+26:423:145	satta
+26:423:146	ca
+26:423:147	Ekādasa
+26:423:148	jarā
+26:423:149	vagge
+26:423:150	attavaggamhi
+26:423:151	tā
+26:423:152	dasa
+26:423:153	Dvādasa
+26:423:154	lokavaggamhi
+26:423:155	buddhavaggamhi
+26:423:156	ṭhārasa
+26:423:157	Sukhe
+26:423:158	ca
+26:423:159	piyavagge
+26:423:160	ca
+26:423:161	gāthāyo
+26:423:162	honti
+26:423:163	dvādasa
+26:423:164	Cuddasa
+26:423:165	kodhavaggamhi
+26:423:166	malavaggekavīsati
+26:423:167	Sattarasa
+26:423:168	ca
+26:423:169	dhammaṭṭhe
+26:423:170	maggavagge
+26:423:171	sattarasa
+26:423:172	Pakiṇṇe
+26:423:173	soḷasa
+26:423:174	gāthā
+26:423:175	niraye
+26:423:176	nāge
+26:423:177	ca
+26:423:178	cuddasa
+26:423:179	Chabbīsa
+26:423:180	taṇhāvaggamhi
+26:423:181	tevīsa
+26:423:182	bhikkhuvaggikā
+26:423:183	Ekatālīsagāthāyo
+26:423:184	brāhmaṇe
+26:423:185	vaggamuttame
+26:423:186	Gāthāsatāni
+26:423:187	cattāri
+26:423:188	tevīsa
+26:423:189	ca
+26:423:190	punāpare
+26:423:191	Dhammapade
+26:423:192	nipātamhi
+26:423:193	desitādiccabandhunāti
+26:423:194	Dhammapadapāḷi
+26:423:195	samattā

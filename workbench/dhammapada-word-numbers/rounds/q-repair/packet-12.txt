@@ -1,0 +1,108 @@
+# Review packet 12: entries the first reviewers did not see on a page image. Same format as packets 1-11.
+
+VA-PLI1461	anucara~N	1	attendant, follower	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "follower" at 21:294:9#1=sānucaraṁ
+VA-PLI1643	apekkhā~N	1	longing, attachment	n76 (p.55)
+    here "longing" at 24:345:14#0=apekkhā
+VA-PLI1647	apekkhin~N	2	longing for, attached	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "longing for" at 24:346:10#1=Anapekkhino 24:347:11#1=Anapekkhino
+VA-PLI0081	apeta~N	3	gone away; devoid of	n76 (p.55)
+    here "devoid of" at 1:9:6#0=Apeto 3:41:7#0=apetaviññāṇo 7:95:8#0=apetakaddamo
+VA-PLI0611	appaka~N	2	few, little	n77 (p.56)
+    here "few" at 6:85:1#0=Appakā
+    here "little" at 10:144:19#1=anappakaṁ
+VA-PLI1043	abbha~N	3	cloud	n80 (p.59)
+VA-PLI1765	abbhantara~N	1	inside, within	n80 (p.59)
+    here "inside" at 26:394:8#0=Abbhantaraṁ
+VA-PLI0547	abhijānāti~V	3	to know fully, to understand	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to know fully" at 5:75:7#0=abhiññāya 12:166:6#2=Attadatthamabhiññāya
+    here "to know directly" at 24:353:10#0=abhiññāya
+VA-PLI1841	abhiññā~N	1	direct knowledge	n84 (p.63), n85 (p.64), n144 (p.121)
+VA-PLI0753	abhittharati~V	1	to hasten, to hurry	n85 (p.64)
+    here "to hasten" at 9:116:0#0=Abhittharetha
+VA-PLI0550	abhinandati~V	2	to delight in, to welcome	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to delight in" at 5:75:12#1=nābhinandeyya
+    here "welcome" at 16:219:8#0=abhinandanti
+VA-PLI1575	abhibhavati~V	1	to overcome, master	n88 (p.67)
+    here "overcome" at 23:328:8#0=Abhibhuyya
+VA-PLI1673	abhibhū~N	2	conqueror, overcoming	n88 (p.67), n231 (p.32)
+    here "overcoming" at 24:353:1#1=Sabbābhibhū 26:418:6#2=Sabbalokābhibhuṁ
+VA-PLI1111	abhirata~N	2	delighting in, devoted to	n89 (p.68)
+    here "delighting" at 14:186:0#1=Anabhiratabhikkhuvatthu
+    here "delighting in" at 18:254:7#1=Papañcābhiratā
+VA-PLI0628	abhirati~N	1	delight, delighting in	n89 (p.68)
+    here "delight" at 6:88:0#1=Tatrābhiratimiccheyya
+VA-PLI1537	abhirūhati~V	1	to mount, climb	n89 (p.68)
+    here "mount" at 23:321:4#1=rājābhirūhati
+VA-PLI1596	abhivaṭṭha~N	1	rained upon	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0195	abhivaḍḍhati~V	1	to increase, to grow	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to grow" at 2:24:8#1=yasobhivaḍḍhati
+VA-PLI1810	abhisajati~V	1	to offend, give offence	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to offend" at 26:408:6#1=nābhisaje
+VA-PLI0360	abhisambujjhati~V	1	to understand fully, to awaken	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to understand fully" at 4:46:5#0=abhisambudhāno
+VA-PLI1721	amata~N	2	deathless, the deathless	n94 (p.73), n127 (p.104), n278 (p.79), n363 (p.162)
+    here "deathless" at 25:374:7#0=amataṁ 26:411:6#0=Amatogadhamanuppattaṁ
+VA-PLI0521	aṁsa~N	1	part, share; shoulder	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "part, share" at 5:72:8#1=sukkaṁsaṁ
+VA-PLI1272	ayo~N	2	iron	n96 (p.75)
+VA-PLI0690	arañña~N	4	forest, wilderness	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "forest" at 7:98:4#1=vāraññe 7:99:2#0=araññāni 23:329:14#1=mātaṅgaraññeva 23:330:13#1=mātaṅgaraññeva
+VA-PLI1134	araha~N	1	worthy, deserving	n97 (p.76), n131 (p.108), n132 (p.109)
+    here "worthy of" at 14:195:1#1=Pūjārahe
+VA-PLI0084	arahati~V	3	to be worthy of, to deserve	n97 (p.76)
+    here "to deserve" at 1:9:10#1=kāsāvamarahati 1:10:9#1=kāsāvamarahati
+    here "deserve" at 17:230:4#1=ninditumarahati
+VA-PLI0692	arahant~N	7	perfected one (arahant)	n23 (p.), n27 (p.6), n37 (p.16), n43 (p.22)
+VA-PLI0174	ariya~N	10	noble; noble one	n98 (p.77), n99 (p.78), n132 (p.109)
+    here "noble one" at 2:22:7#0=ariyānaṁ 6:79:6#0=Ariyappavedite 12:164:4#0=ariyānaṁ 15:206:2#1=dassanamariyānaṁ 15:208:6#1=vatavantamariyaṁ 19:270:3#0=ariyo 19:270:10#0=ariyo”ti
+    here "noble" at 14:190:8#0=ariyasaccāni 14:191:5#0=Ariyaṁ 18:236:10#0=ariyabhūmiṁ
+VA-PLI0913	aru~N	1	wound, sore	n99 (p.78)
+    here "wound" at 11:147:4#0=arukāyaṁ
+VA-PLI0880	alaṅkata~N	1	adorned, decorated	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "adorned" at 10:142:1#0=Alaṅkato
+VA-PLI1401	alasa~N	1	lazy, idle	n100 (p.79)
+    here "lazy" at 20:280:11#0=alaso
+VA-PLI0929	alābu~N	1	gourd	n100 (p.79)
+VA-PLI1218	alika~N	2	false, untrue	n133 (p.110), n134 (p.111)
+    here "false" at 17:223:10#1=saccenālikavādinaṁ 19:264:5#0=alikaṁ
+VA-PLI0603	avaca~N	1	low	n102 (p.81)
+VA-PLI0300	avaṭṭhita~N	1	steady, settled	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "steady" at 3:38:1#1=Anavaṭṭhitacittassa
+VA-PLI0764	avamaññati~V	2	to despise, to look down on	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to think lightly of" at 9:121:1#1=Māvamaññetha 9:122:1#1=Māvamaññetha
+VA-PLI0229	avekkhati~V	3	to look at, to consider	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to look at" at 2:28:14#0=avekkhati 4:50:8#0=avekkheyya
+    here "to look upon" at 13:170:9#0=avekkhantaṁ
+VA-PLI0994	asman~N	1	stone, rock	n110 (p.89)
+    here "stone" at 12:161:9#2=Vajiraṁvasmamayaṁ
+VA-PLI0233	assa~N	6	horse	n111 (p.90)
+VA-PLI1538	assatara~N	1	mule	n111 (p.90)
+VA-PLI0484	assu~N	1	tear (crying)	n112 (p.91)
+VA-PLI0741	aha~N	6	day	n37 (p.16), n112 (p.91), n134 (p.111), n140 (p.117)
+VA-PLI1390	kantana~N	1	cutting out, removing	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "removing" at 20:275:10#1=sallakantanaṁ
+VA-PLI0391	gandhaka~N	1	scented	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0902	dasama~N	1	tenth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1006	dukkara~N	1	hard to do	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1508	duggahita~N	1	wrongly grasped	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0103	ducchanna~N	1	badly roofed	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1294	dujjīva~N	1	hard to live; a hard life	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "hard to live" at 18:245:2#0=dujjīvaṁ
+VA-PLI1616	duddiṭṭhi~N	1	wrong view	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0263	dunnivāraya~N	2	hard to restrain	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1470	duppabbajja~N	1	hard to go forth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1645	duppamuñca~N	1	hard to free oneself from	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1511	dupparāmaṭṭha~N	1	wrongly handled	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1507	dubbaca~N	1	difficult to admonish	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0070	dubbala~N	1	weak	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1598	duraccaya~N	1	hard to get beyond	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0661	durannaya~N	2	hard to trace	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1471	durabhirama~N	1	hard to delight in	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1472	durāvāsa~N	1	hard to live in	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0997	dussīlya~N	1	bad conduct, immorality	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "immorality" at 12:162:2#1=accantadussilyaṁ
+VA-PLI0626	dūrama~N	1	hard to delight in	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1243	suve~P	2	tomorrow	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0241	seṭṭhatā~N	1	supremacy, leadership	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "supremacy" at 2:30:4#0=seṭṭhataṁ

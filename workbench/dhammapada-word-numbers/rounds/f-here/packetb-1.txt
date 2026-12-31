@@ -1,0 +1,95 @@
+# Per-place packet: place<TAB>component index<TAB>word<TAB>all its components<TAB>this component<TAB>its short meaning (senses split by "; " or ", ")
+
+## 1:13  Nandattheravatthu Yathā agāraṁ ducchannaṁ, vuṭṭhī samativijjhati; Evaṁ abhāvitaṁ cittaṁ, rāgo samativijjhati.
+1:13:6	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 1:14  Yathā agāraṁ suchannaṁ, vuṭṭhī na samativijjhati; Evaṁ subhāvitaṁ cittaṁ, rāgo na samativijjhati.
+1:14:6	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 2:22  Evaṁ visesato ñatvā, appamādamhi paṇḍitā; Appamāde pamodanti, ariyānaṁ gocare ratā.
+2:22:0	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 4:49  Macchariyakosiyaseṭṭhivatthu Yathāpi bhamaro pupphaṁ, vaṇṇagandhamaheṭhayaṁ; Paleti rasamādāya, evaṁ gāme munī care.
+4:49:7	0	evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 4:51  Chattapāṇiupāsakavatthu Yathāpi ruciraṁ pupphaṁ, vaṇṇavantaṁ agandhakaṁ; Evaṁ subhāsitā vācā, aphalā hoti akubbato.
+4:51:6	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 4:52  Yathāpi ruciraṁ pupphaṁ, Vaṇṇavantaṁ sagandhakaṁ; Evaṁ subhāsitā vācā, Saphalā hoti kubbato.
+4:52:5	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 4:53  Visākhāvatthu Yathāpi puppharāsimhā, kayirā mālāguṇe bahū; Evaṁ jātena maccena, kattabbaṁ kusalaṁ bahuṁ.
+4:53:6	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 4:59  Evaṁ saṅkārabhūtesu, andhabhūte puthujjane; Atirocati paññāya, sammāsambuddhasāvako. Pupphavaggo catuttho.
+4:59:0	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 5:75  Vanavāsitissasāmaṇeravatthu Aññā hi lābhūpanisā, aññā nibbānagāminī; Evametaṁ abhiññāya, bhikkhu buddhassa sāvako; Sakkāraṁ nābhinandeyya, vivekamanubrūhaye. Bālavaggo pañcamo.
+5:75:6	0	Evametaṁ	evaṁ~P|eta~PRON	evaṁ~P	thus, so, in this way
+
+## 6:81  Lakuṇḍakabhaddiyattheravatthu Selo yathā ekaghano, vātena na samīrati; Evaṁ nindāpasaṁsāsu, na samiñjanti paṇḍitā.
+6:81:7	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 6:82  Kāṇamātāvatthu Yathāpi rahado gambhīro, vippasanno anāvilo; Evaṁ dhammāni sutvāna, vippasīdanti paṇḍitā.
+6:82:6	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 10:135  Uposathikaitthīnaṁvatthu Yathā daṇḍena gopālo, gāvo pājeti gocaraṁ; Evaṁ jarā ca maccu ca, āyuṁ pājenti pāṇinaṁ.
+10:135:7	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 10:141  Bahubhaṇḍikabhikkhuvatthu Na naggacariyā na jaṭā na paṅkā, Nānāsakā thaṇḍilasāyikā vā; Rajojallaṁ ukkuṭikappadhānaṁ, Sodhenti maccaṁ avitiṇṇakaṅkhaṁ.
+10:141:7	2	Nānāsakā	na~P|a~P|āsaka~N	āsaka~N	eating, taking food
+
+## 13:170  Pañcasatavipassakabhikkhuvatthu Yathā pubbuḷakaṁ passe, yathā passe marīcikaṁ; Evaṁ lokaṁ avekkhantaṁ, maccurājā na passati.
+13:170:7	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 13:175  Tiṁsabhikkhuvatthu Haṁsādiccapathe yanti, ākāse yanti iddhiyā; Nīyanti dhīrā lokamhā, jetvā māraṁ savāhiniṁ.
+13:175:11	0	savāhiniṁ	sa#2~P|vāhinī~N	sa#2~P	with, having (prefix)
+
+## 18:240  Tissattheravatthu Ayasāva malaṁ samuṭṭhitaṁ, Tatuṭṭhāya tameva khādati; Evaṁ atidhonacārinaṁ, Sāni kammāni nayanti duggatiṁ.
+18:240:7	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 18:242  Aññatarakulaputtavatthu Malitthiyā duccaritaṁ, maccheraṁ dadato malaṁ; Malā ve pāpakā dhammā, asmiṁ loke paramhi ca.
+18:242:3	0	maccheraṁ	macchariya~N	macchariya~N	stinginess, avarice
+
+## 18:248  Evaṁ bho purisa jānāhi, pāpadhammā asaññatā; Mā taṁ lobho adhammo ca, ciraṁ dukkhāya randhayuṁ.
+18:248:0	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 18:251  Pañcaupāsakavatthu Natthi rāgasamo aggi, natthi dosasamo gaho; Natthi mohasamaṁ jālaṁ, natthi taṇhāsamā nadī.
+18:251:6	0	gaho	gaha#2~N	gaha#2~N	seizing, grasping; holder
+
+## 19:264  Hatthakavatthu Na muṇḍakena samaṇo, abbato alikaṁ bhaṇaṁ; Icchālobhasamāpanno, samaṇo kiṁ bhavissati.
+19:264:4	1	abbato	a~P|vata#2~N	vata#2~N	vow, observance
+
+## 19:271  Sambahulasīlādisampannabhikkhuvatthu Na sīlabbatamattena, bāhusaccena vā pana; Atha vā samādhilābhena, vivittasayanena vā.
+19:271:2	1	sīlabbatamattena	sīla~N|vata#2~N|matta~N	vata#2~N	vow, observance
+
+## 21:294  Lakuṇḍakabhaddiyavatthu Mātaraṁ pitaraṁ hantvā, rājāno dve ca khattiye; Raṭṭhaṁ sānucaraṁ hantvā, anīgho yāti brāhmaṇo.
+21:294:9	0	sānucaraṁ	sa#2~P|anucara~N	sa#2~P	with, having (prefix)
+
+## 22:312  Yaṁ kiñci sithilaṁ kammaṁ, saṅkiliṭṭhañca yaṁ vataṁ; Saṅkassaraṁ brahmacariyaṁ, na taṁ hoti mahapphalaṁ.
+22:312:6	0	vataṁ	vata#2~N	vata#2~N	vow, observance
+
+## 22:315  Sambahulabhikkhuvatthu Nagaraṁ yathā paccantaṁ, guttaṁ santarabāhiraṁ; Evaṁ gopetha attānaṁ, khaṇo vo mā upaccagā; Khaṇātītā hi socanti, nirayamhi samappitā.
+22:315:5	0	santarabāhiraṁ	sa#2~P|antara~N|bāhira~N	sa#2~P	with, having (prefix)
+22:315:6	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 23:326  Sānusāmaṇeravatthu Idaṁ pure cittamacāri cārikaṁ, Yenicchakaṁ yatthakāmaṁ yathāsukhaṁ; Tadajjahaṁ niggahessāmi yoniso, Hatthippabhinnaṁ viya aṅkusaggaho.
+23:326:13	1	aṅkusaggaho	aṅkusa~N|gaha#2~N	gaha#2~N	seizing, grasping; holder
+
+## 24:338  Sūkarapotikāvatthu Yathāpi mūle anupaddave daḷhe, Chinnopi rukkho punareva rūhati; Evampi taṇhānusaye anūhate, Nibbattatī dukkhamidaṁ punappunaṁ.
+24:338:9	0	Evampi	evaṁ~P|api~P	evaṁ~P	thus, so, in this way
+
+## 25:377  Pañcasatabhikkhuvatthu Vassikā viya pupphāni, maddavāni pamuñcati; Evaṁ rāgañca dosañca, vippamuñcetha bhikkhavo.
+25:377:6	0	Evaṁ	evaṁ~P	evaṁ~P	thus, so, in this way
+
+## 26:389  Sāriputtattheravatthu Na brāhmaṇassa pahareyya, nāssa muñcetha brāhmaṇo; Dhī brāhmaṇassa hantāraṁ, tato dhī yassa muñcati.
+26:389:12	1	yassa	ya~PRON|ima~PRON	ima~PRON	this
+
+## 26:396  Ekabrāhmaṇavatthu Na cāhaṁ brāhmaṇaṁ brūmi, yonijaṁ mattisambhavaṁ; Bhovādi nāma so hoti, sace hoti sakiñcano; Akiñcanaṁ anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:396:13	0	sakiñcano	sa#2~P|kiñcana~N	sa#2~P	with, having (prefix)
+
+## 26:406  Sāmaṇerānaṁvatthu Aviruddhaṁ viruddhesu, attadaṇḍesu nibbutaṁ; Sādānesu anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:406:5	0	Sādānesu	sa#2~P|ādāna~N	sa#2~P	with, having (prefix)
+
+## 26:423  Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+26:423:75	0	Satevīsacatussatā	sa#2~P|tevīsati~N|catu~N|sata~N	sa#2~P	with, having (prefix)

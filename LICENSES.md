@@ -979,6 +979,14 @@ More versions of works already here; all public domain. Test: `scripts/test-orig
 - **Sujato** – "Sayings of the Dhamma", translated by Bhikkhu Sujato; **Pāli** – Mahāsaṅgīti edition.
   Both from SuttaCentral's bilara-data, dedicated to the public domain (CC0):
   https://github.com/suttacentral/bilara-data (`scripts/import-dhammapada.ts`).
+  **Word numbers for the Pali (beta, all 26 vaggas; added Dec 31 2026):** `data/strongs/pli/dhp.json`,
+  `dhp.here.json` and `data/lexicon/pali-va.json`. Lemmas, meanings, per-place meanings and VA-PLI ids written by AI
+  (Claude) for Verses Across, site only, not yet offered for reuse; they point at the Pali words and never change them.
+  Checked by AI against the page images of the Pali Text Society's *Pali-English Dictionary* (1921-25, archive.org
+  `palitextsocietys00pali`, public domain in the US; in the UK and other life+70 countries it may stay protected until
+  about 2029; read only: no definition copied; the short meanings follow its senses). No Digital Pāḷi Dictionary data used (CC BY-NC-SA; the card only
+  links to it). Sujato's English was not used to make them (his licence record asks that it not be used for AI work).
+  Record: `workbench/dhammapada-word-numbers/`.
 
 ## Pali Canon / Tipiṭaka (Buddhism, added Nov 2026)
 

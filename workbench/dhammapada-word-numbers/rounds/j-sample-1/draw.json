@@ -1,0 +1,308 @@
+{
+ "seed": "dhammapada-pli-ped-places-2026-12-31",
+ "drawnAt": "2026-12-31T16:35:01.235Z",
+ "items": [
+  {
+   "n": 1,
+   "at": "4:57:4",
+   "word": "Sammadaññāvimuttānaṁ",
+   "k": 0,
+   "lemma": "sammā",
+   "pos": "P",
+   "meaning": "rightly"
+  },
+  {
+   "n": 2,
+   "at": "15:207:10",
+   "word": "ca",
+   "k": 0,
+   "lemma": "ca",
+   "pos": "P",
+   "meaning": "and"
+  },
+  {
+   "n": 3,
+   "at": "21:297:1",
+   "word": "pabujjhanti",
+   "k": 0,
+   "lemma": "pabujjhati",
+   "pos": "V",
+   "meaning": "to wake up"
+  },
+  {
+   "n": 4,
+   "at": "4:52:0",
+   "word": "Yathāpi",
+   "k": 1,
+   "lemma": "api",
+   "pos": "P",
+   "meaning": "even"
+  },
+  {
+   "n": 5,
+   "at": "11:148:1",
+   "word": "Parijiṇṇamidaṁ",
+   "k": 1,
+   "lemma": "ima",
+   "pos": "PRON",
+   "meaning": "this"
+  },
+  {
+   "n": 6,
+   "at": "4:53:3",
+   "word": "kayirā",
+   "k": 0,
+   "lemma": "karoti",
+   "pos": "V",
+   "meaning": "to make"
+  },
+  {
+   "n": 7,
+   "at": "3:43:9",
+   "word": "ñātakā",
+   "k": 0,
+   "lemma": "ñātaka",
+   "pos": "N",
+   "meaning": "relative"
+  },
+  {
+   "n": 8,
+   "at": "26:423:164",
+   "word": "Cuddasa",
+   "k": 0,
+   "lemma": "cuddasa",
+   "pos": "N",
+   "meaning": "fourteen"
+  },
+  {
+   "n": 9,
+   "at": "1:1:11",
+   "word": "Tato",
+   "k": 0,
+   "lemma": "tato",
+   "pos": "P",
+   "meaning": "from that"
+  },
+  {
+   "n": 10,
+   "at": "19:269:2",
+   "word": "sa",
+   "k": 0,
+   "lemma": "ta",
+   "pos": "PRON",
+   "meaning": "he"
+  },
+  {
+   "n": 11,
+   "at": "4:45:7",
+   "word": "dhammapadaṁ",
+   "k": 0,
+   "lemma": "dhammapada",
+   "pos": "N",
+   "meaning": "verse of Dhamma"
+  },
+  {
+   "n": 12,
+   "at": "10:144:5",
+   "word": "saṁvegino",
+   "k": 0,
+   "lemma": "saṁvegin",
+   "pos": "N",
+   "meaning": "stirred by urgency"
+  },
+  {
+   "n": 13,
+   "at": "24:351:7",
+   "word": "antimoyaṁ",
+   "k": 1,
+   "lemma": "ima",
+   "pos": "PRON",
+   "meaning": "this"
+  },
+  {
+   "n": 14,
+   "at": "6:82:1",
+   "word": "Yathāpi",
+   "k": 1,
+   "lemma": "api",
+   "pos": "P",
+   "meaning": "even"
+  },
+  {
+   "n": 15,
+   "at": "19:272:4",
+   "word": "vissāsamāpādi",
+   "k": 0,
+   "lemma": "vissāsa",
+   "pos": "N",
+   "meaning": "confidence"
+  },
+  {
+   "n": 16,
+   "at": "1:1:13",
+   "word": "dukkhamanveti",
+   "k": 0,
+   "lemma": "dukkha",
+   "pos": "N",
+   "meaning": "suffering"
+  },
+  {
+   "n": 17,
+   "at": "14:193:13",
+   "word": "sukhamedhati",
+   "k": 0,
+   "lemma": "sukha",
+   "pos": "N",
+   "meaning": "happily"
+  },
+  {
+   "n": 18,
+   "at": "22:319:7",
+   "word": "gacchanti",
+   "k": 0,
+   "lemma": "gacchati",
+   "pos": "V",
+   "meaning": "to go"
+  },
+  {
+   "n": 19,
+   "at": "23:331:1",
+   "word": "Atthamhi",
+   "k": 0,
+   "lemma": "attha",
+   "pos": "N",
+   "meaning": "need"
+  },
+  {
+   "n": 20,
+   "at": "10:144:8",
+   "word": "sīlena",
+   "k": 0,
+   "lemma": "sīla",
+   "pos": "N",
+   "meaning": "ethical conduct"
+  },
+  {
+   "n": 21,
+   "at": "1:15:11",
+   "word": "vihaññati",
+   "k": 0,
+   "lemma": "vihaññati",
+   "pos": "V",
+   "meaning": "to be troubled"
+  },
+  {
+   "n": 22,
+   "at": "26:420:0",
+   "word": "Yassa",
+   "k": 0,
+   "lemma": "ya",
+   "pos": "PRON",
+   "meaning": "whose"
+  },
+  {
+   "n": 23,
+   "at": "26:423:174",
+   "word": "gāthā",
+   "k": 0,
+   "lemma": "gāthā",
+   "pos": "N",
+   "meaning": "verse"
+  },
+  {
+   "n": 24,
+   "at": "26:423:160",
+   "word": "ca",
+   "k": 0,
+   "lemma": "ca",
+   "pos": "P",
+   "meaning": "and"
+  },
+  {
+   "n": 25,
+   "at": "6:87:4",
+   "word": "Sukkaṁ",
+   "k": 0,
+   "lemma": "sukka",
+   "pos": "N",
+   "meaning": "bright, white"
+  },
+  {
+   "n": 26,
+   "at": "1:18:15",
+   "word": "gato",
+   "k": 0,
+   "lemma": "gata",
+   "pos": "N",
+   "meaning": "gone to"
+  },
+  {
+   "n": 27,
+   "at": "26:400:3",
+   "word": "sīlavantaṁ",
+   "k": 0,
+   "lemma": "sīlavant",
+   "pos": "N",
+   "meaning": "virtuous"
+  },
+  {
+   "n": 28,
+   "at": "16:219:6",
+   "word": "suhajjā",
+   "k": 0,
+   "lemma": "suhajja",
+   "pos": "N",
+   "meaning": "friend"
+  },
+  {
+   "n": 29,
+   "at": "25:365:4",
+   "word": "pihayaṁ",
+   "k": 0,
+   "lemma": "piheti",
+   "pos": "V",
+   "meaning": "to envy"
+  },
+  {
+   "n": 30,
+   "at": "26:397:0",
+   "word": "Uggasenaseṭṭhiputtavatthu",
+   "k": 2,
+   "lemma": "putta",
+   "pos": "N",
+   "meaning": "son"
+  }
+ ],
+ "setAside": [
+  {
+   "at": "16:211:9",
+   "k": 0,
+   "lemma": "na",
+   "pos": "P"
+  },
+  {
+   "at": "26:421:2",
+   "k": 0,
+   "lemma": "pure",
+   "pos": "P"
+  },
+  {
+   "at": "6:81:5",
+   "k": 0,
+   "lemma": "na",
+   "pos": "P"
+  },
+  {
+   "at": "7:96:9",
+   "k": 0,
+   "lemma": "ca",
+   "pos": "P"
+  },
+  {
+   "at": "6:85:4",
+   "k": 0,
+   "lemma": "ya",
+   "pos": "PRON"
+  }
+ ]
+}

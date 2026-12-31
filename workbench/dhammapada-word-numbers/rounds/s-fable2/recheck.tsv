@@ -1,0 +1,56 @@
+n	verdict	right_value	seen	why
+s1	yes		PED A p.24 leaf n45 seen	Attha2 'setting of the sun, as disappearance'; atthangacchati 'to disappear' cites Dh 226, 384; 293 is the same phrase atthaṁ gacchanti
+s2	yes		PED A p.24 leaf n45 seen	Attha2 'setting of the sun, as disappearance'; atthangacchati 'to disappear' cites Dh 226, 384; 293 is the same phrase atthaṁ gacchanti
+s3	yes		PED A p.24 leaf n45 seen	Attha2 'setting of the sun, as disappearance'; atthangacchati 'to disappear' cites Dh 226, 384; 293 is the same phrase atthaṁ gacchanti
+s4	yes		PED A p.24 leaf n45 seen	Attha2 senses 'disappearance, going out of existence' are on the page
+s5	yes		PED A p.22 leaf n43 seen	Atta1 (pp. of ādadāti) 'Atta-daṇḍa, he who has taken a stick in hand ... Dh 406'; attan -daṇḍa says 'see atta1'. #2 here is our disambiguator from attan (same lemmaKey); the PED headword is Atta1
+s6	yes		PED A p.22 leaf n43 seen	Atta1 'that which has been taken up, assumed'
+s7	yes		PED K p.25-26 leaves n224-n225 seen	Meanings 2 'to act, perform, make, do'
+s8	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s9	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s10	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'make'; kayirātha cited Dh 25 in forms
+s11	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction
+s12	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s13	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction
+s14	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s15	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction
+s16	yes		PED K p.25-26 leaves n224-n225 seen	vasaṁ k° (PED 'vase k° to bring into one's power'); 'to make' (sense 2) fits
+s17	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done (a + kubbato)
+s18	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s19	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'make' garlands
+s20	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction
+s21	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s22	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s23	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s24	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction (jitaṁ apajitaṁ)
+s25	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s26	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s27	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s28	yes		PED K p.25-26 leaves n224-n225 seen	periphrastic use with a noun is on the page; sense 2 'make'
+s29	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s30	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s31	yes		PED K p.25-26 leaves n224-n225 seen	periphrastic use with a noun; sense 2 'make'
+s32	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done (a + kubbato)
+s33	yes		PED K p.25-26 leaves n224-n225 seen	sense 8 'to use as (with two acc.)' fits attānaṁ upamaṁ katvā; note: the page cites only J I.113, II.24 under 8, NOT Dh 129, so the adjustment note's citation claim is wrong; value still right
+s34	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done; karan Dh 136 cited in forms
+s35	fix	to build	PED K p.25-26 leaves n224-n225 seen	kāhasi Dh 154 is in the forms; the sense used (a house) is PED 1 'to build, erect', which the row itself cites; use that sense
+s36	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction
+s37	fix	to place	PED K p.25-26 leaves n224-n225 seen	PED cites Dh 162 itself under sense 10 'to place ... (with acc. of the person) Dh 162'; strict: the here meaning should be that sense, not 'to make'
+s38	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction
+s39	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s40	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction
+s41	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'make'; karohi in forms
+s42	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'make'
+s43	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'make' an end
+s44	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s45	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s46	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done; karomi Dh 306 cited in forms
+s47	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s48	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s49	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s50	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'to act, perform, ... do'; deed/action done
+s51	yes		PED K p.25-26 leaves n224-n225 seen	'make X Y' (two acc.): PED 7 turn into / 2 make; 'to make' is a PED sense and the plain English of the construction
+s52	yes		PED K p.25-26 leaves n224-n225 seen	compound with adv. in -ī ('uttāni° to make clear'): 'to make'
+s53	yes		PED K p.25-26 leaves n224-n225 seen	sense 2 'make' an end
+s54	yes		PED A p.23 leaf n44 seen	Attha1 1 'interest, advantage, gain'; 'uttam° the highest gain, the very best thing Dh 386'
+#DONE yes=52 fix=2 no=0

@@ -1,0 +1,151 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file	q_recheck	applied_value
+r8.5	retag		matin~N	1:11:2#1	matin~N	mati~N	Mati p.141 n562	PED has no -matin; lists mati	retag-8.tsv	yes	mati~N
+g11.136	gloss	VA-PLI1004	hita~N		beneficial, good; welfare	beneficial	Hita p.190 n783 (useful, beneficial Dh 163)	PED cites Dh 163 under the adj.	review-11.tsv	yes	beneficial
+g11.60	gloss	VA-PLI0190	suci~N		pure, clean	pure	Suci p.176 n769 (pure, clean, white; -kamma Dh 24)	synonym cut	review-11.tsv	yes	pure
+g9.155	gloss	VA-PLI0064	vīriya~N		energy, effort	energy	Viriya p.93 n686	synonym cut	review-9.tsv	yes	energy
+g6.127	gloss	VA-PLI1030	pamajjati~V		to be heedless, careless	to be careless	Pamajjati¹ 2. p.38 n455	PED 2 cites Dh 168, 172, 259 "to be careless, slothful, negligent"; "heedless" not PED wording	review-6.tsv	yes	to be careless
+g6.135	gloss	VA-PLI0467	payirupāsati~V		to attend on, to wait on	to attend on	Payirupāsati 1. p.40 n457	one sense; Dh 64, 65	review-6.tsv	yes	to attend on
+g5.34	gloss	VA-PLI1704	dāyaka~N		giver, donor	donor	Dāyaka p.154 n355	synonym cut	review-5.tsv	yes	donor
+h11.12	here		sukha~N	23:331:10#0	happy	pleasant	Sukha p.175 n768 (agreeable, pleasant Dh 118, 194, 331)	PED cites this verse under pleasant	here-fixes-11.tsv	yes	pleasant
+g2.49	gloss	VA-PLI0869	āsaka~N		eating, taking food	having food	Āsaka p.114 n137	PED "having food"; an° fasting (Dh 141); "eating, taking food" not PED wording	review-2.tsv	yes	having food
+h9.4	here		rasa~N	24:354:4#1	taste, flavour	taste	Rasa1 p.24 n615	one sense	here-fixes-9.tsv	yes	taste
+g6.47	gloss	VA-PLI1520	pakata~N		overcome by; done, made	made	Pakata¹ p.1 n418	one place (Issāpakata°); PED "done, made"; "overcome by" not PED	review-6.tsv	yes	made
+g11.143	gloss	VA-PLI1293	hirīmant~N		conscientious, having shame	modest	Hirimant p.191 n784 (bashful, modest, shy)	PED sense	review-11.tsv	yes	modest
+g2.61	gloss	VA-PLI0614	itara~N		other, the rest	other	Itara p.119 n142	one sense: "the rest" not PED wording	review-2.tsv	yes	other
+g7.92	gloss	VA-PLI0569	purisa~N		man, person	man	Purisa 1 p.92 n509	PED cites Dh 78, 117, 152, 193, 248 under man; one sense	review-7.tsv	yes	man
+g2.112	gloss	VA-PLI0864	upapajjati~V		to be reborn, to arise	to be reborn	Upapajjati p.144-145 n167-168	one sense: PED cites Dh 126, 140, 307 under "be reborn in"	review-2.tsv	yes	to be reborn
+g3.52	gloss	VA-PLI0332	kaliṅgara~N		log, piece of wood	log	Kaliṅgara p.27 n226 (Dh 41)	one PED sense	review-3.tsv	yes	log
+g3.136	gloss	VA-PLI0243	garahita~N		blamed, despised	blameworthy	Garahati pp. garahita p.75 n274 (Dh 30)	PED cites Dh 30 "blameworthy"	review-3.tsv	yes	blameworthy
+g2.117	gloss	VA-PLI1100	upavāda~N		blame, fault-finding	blaming	Upavāda p.147 n170	one sense: PED "blaming" (an° Dh 185)	review-2.tsv	yes	blaming
+g8.37	gloss	VA-PLI0863	bheda~N		breaking, break-up; division	breaking	Bheda 1 p.133 n554 (bhedā Dh 140; saṅgha° disunion)	one PED sense	review-8.tsv	yes	breaking
+g3.105	gloss	VA-PLI1305	khaṇati~V		to dig, dig up	to dig up	Khaṇati p.59-60 n258-259 (Dh 247, 337)	one PED sense	review-3.tsv	yes	to dig up
+g6.76	gloss	VA-PLI0977	paṭijaggati~V		to watch over, to tend	to watch over	Paṭijaggati p.17 n434	one sense; Dh 157	review-6.tsv	yes	to watch over
+g10.54	gloss	VA-PLI0774	sattha~N		caravan; company	caravan	Sattha³ p.133 n726 (Dh 123)	one sense; "company" cut	review-10.tsv	yes	caravan
+g8.126	gloss	VA-PLI0718	yajati~V		to sacrifice, to offer	to sacrifice	Yajati p.4 n595 (yajetha Dh 106, 108)	synonym cut	review-8.tsv	yes	to sacrifice
+g7.91	gloss	VA-PLI0972	purāṇa~N		old, former	ancient	Purāṇa 1 p.91 n508	PED cites Dh 156 under sense 1 (ancient, past); one sense	review-7.tsv	yes	ancient
+g3.38	gloss	VA-PLI1714	kandati~V		to cry, wail	to cry	Kandati p.14 n213 (Dh 371)	synonym cut	review-3.tsv	yes	to cry
+g10.93	gloss	VA-PLI0884	samaṇa~N		ascetic, recluse	recluse	Samaṇa p.141 n734 (Dh 184, 265)	one sense; "ascetic" not PED wording	review-10.tsv	yes	recluse
+g9.146	gloss	VA-PLI1364	vissa~N		foul-smelling; all	all	Vissa1 p.100 n693 (Dh 266)	one sense used	review-9.tsv	yes	all
+g7.10	gloss	VA-PLI1002	parisakkana~N		attempt, effort	attempt	not a headword: Parisakkati p.59 n476	PED lacks parisakkana (has only the verb parisakkati "to endeavour, try"); kept as PED incomplete; one sense	review-7.tsv	yes	attempt
+g5.118	gloss	VA-PLI1176	dhorayha~N		bearing the burden; enduring	carrying a yoke	Dhorayha p.179 n380	one sense, PED wording (Dh 208)	review-5.tsv	yes	carrying a yoke
+g12.12	gloss	VA-PLI1575	abhibhavati~V		to overcome, master	to overcome	Abhibhavati p.67 n88	one sense; ger. abhibhuyya Dh 328 cited	review-12.tsv	yes	to overcome
+g5.7	gloss	VA-PLI1801	thāvara~N		firm, stationary	immovable	Thāvara¹ p.143 n344	one sense; PED "standing still, immovable"	review-5.tsv	yes	immovable
+g6.43	gloss	VA-PLI0581	nettika~N		irrigator, one who leads water	one who makes conduits	Nettika 2. p.213 n414	PED 2 cites Dh 80, 145 "one who makes conduits for watering"; "irrigator" not PED wording	review-6.tsv	yes	one who makes conduits
+g3.50	gloss	VA-PLI0505	kalā~N		part, fraction	fraction	Kalā p.26 n225 (Dh 70)	synonym cut	review-3.tsv	yes	fraction
+g2.53	gloss	VA-PLI0685	āsā~N		hope, longing, desire	longing	Āsā p.115 n138	one sense: synonym cut	review-2.tsv	yes	longing
+h4.12	here		carati~V	23:326:3#1	go about	to go about	Carati 1,2 p.93 n292	sense 1 (move about, wander)	here-fixes-4.tsv	yes	to go about
+g11.5	gloss	VA-PLI0712	saha~P		with, together with	together with	Saha¹ p.159 n752 (in conjunction with, together; -anukkama Dh 398)	one sense	review-11.tsv	yes	together with
+r8.4	retag		bhūri~N	20:282:16#0	bhūri~N	bhūrī~N	Bhūrī p.132 n553 (Dh 282)	PED headword for this sense	retag-8.tsv	yes	bhūrī~N
+g9.108	gloss	VA-PLI0316	vindati~V		to know; to find, to obtain	to know; to find	Vindati A (vedi Dh 419, 423) and B p.83 n674	kept: two senses used	review-9.tsv	yes	to know; to find
+g9.89	gloss	VA-PLI0254	vāsin~N		dwelling, living (in)	dwelling in	Vāsin2 p.69 n660	synonym cut	review-9.tsv	yes	dwelling in
+g2.40	gloss	VA-PLI1118	ārāma~N		park, garden	park; pleasure	Ārāma 1, 2 p.108 n131	two PED senses both used (park Dh 188; dhammārāma "pleasure, delight" Dh 364); "garden" synonym cut	review-2.tsv	yes	park; pleasure
+g7.133	gloss	VA-PLI0203	bāla~N		fool; foolish	foolish	Bāla¹ 1 p.108 n529	one PED sense (ignorant, foolish; Dh 28, 60, 63 etc.); "fool" is the same sense	review-7.tsv	yes	foolish
+h3.1	here		eta~PRON	10:134:6#0	this (you)	this	Etad p.161 n184	Esa nom. sg. "this"; "(you)" is not a sense	here-fixes-3.tsv	yes	this
+g3.29	gloss	VA-PLI0622	kaṇha~N		dark, black	dark	Kaṇha p.8 n207 (Dh 87)	synonym cut	review-3.tsv	yes	dark
+h3.9	here		kāma~N	16:215:7#0	sensual desire	sensual pleasure	Kāma 1 p.31-33 n230-232 (Dh 215)	PED cites Dh 215 under sense 1	here-fixes-3.tsv	yes	sensual pleasure
+g10.120	gloss	VA-PLI1315	samūhata~N		uprooted, removed	removed	Samūhata p.148 n741 (Dh 250)	PED: taken out, removed; "uprooted" not PED wording	review-10.tsv	yes	removed
+g3.153	gloss	VA-PLI0533	gihin~N		householder, lay person	householder	Gihin p.81 n280 (Dh 74)	synonym cut	review-3.tsv	yes	householder
+g2.80	gloss	VA-PLI1422	ucchindati~V		to cut off, destroy	to destroy	Ucchindati p.128 n151	one sense (Dh 285)	review-2.tsv	yes	to destroy
+g9.137	gloss	VA-PLI0962	visaṅkhāra~N		the unconditioned	divestment	Visankhāra p.97 n690 (Dh 154)	PED sense	review-9.tsv	yes	divestment
+g12.22	gloss	VA-PLI0521	aṁsa~N		part, share; shoulder	part	Aŋsa¹ p.1 n22	Dh 72 uses sense (b) "a part"; shoulder not used	review-12.tsv	yes	part
+r9.1	retag		vacati~V	10:133:1#1	vacati~V	vatti~V	*Vacati see vatti p.50 n641; Vatti p.52 n643	PED lists no vacati; avoca under vatti	retag-9.tsv	yes	vatti~V
+g6.28	gloss	VA-PLI0891	niviṭṭha~N		touched; settled, fixed	touched	Kasā -niviṭṭha p.29 n228; Niviṭṭha p.208 n409	only place Dh 144 kasāniviṭṭha, PED "touched by the whip" Dh 144; "settled, fixed" not used here	review-6.tsv	yes	touched
+h5.31	here		dhamma~N	20:279:2#0	things, phenomena	phenomenon	Dhamma p.171 n372	one part	here-fixes-5.tsv	yes	phenomenon
+g12.16	gloss	VA-PLI1537	abhirūhati~V		to mount, climb	to mount	Abhirūhati p.68 n89	one sense; Dh 321 cited	review-12.tsv	yes	to mount
+g2.44	gloss	VA-PLI1399	ālasiya~N		idleness, sloth	sloth	Ālasya (ālasiya) p.110 n133	one sense: synonym cut	review-2.tsv	yes	sloth
+g7.22	gloss	VA-PLI1412	pavaḍḍhati~V		to grow, increase	to grow	Pavaḍḍhati p.65 n482	one sense (Dh 282, 335, 349 cited), cut synonym	review-7.tsv	yes	to grow
+r6.3	retag		nhātaka~N	26:422:7#0	nhātaka~N	nahātaka~N	Nahātaka p.184 n385	PED headword is nahātaka (cites Dh 422); nhātaka not listed	retag-6.tsv	yes	nahātaka~N
+g8.146	gloss	VA-PLI1180	yoga~N		effort, practice; bond	concentration; bond	Yoga 3, 5 p.16 n607 (Dh 209, 282 under 5; Dh 417 under 2, 3)	PED senses at the cited verses	review-8.tsv	yes	concentration; bond
+g7.97	gloss	VA-PLI1477	pūjita~N		honoured, revered	honoured	Pūjita p.93 n510	one sense, cut synonym	review-7.tsv	yes	honoured
+g10.100	gloss	VA-PLI1185	samāgacchati~V		to meet, to come together	to meet	Samāgacchati p.143 n736 (Dh 210)	synonym list cut to the one PED sense this text uses	review-10.tsv	yes	to meet
+g7.8	gloss	VA-PLI0630	pariyodapeti~V		to cleanse, to purify	to cleanse	Pariyodapeti p.57 n474	one sense, cut synonym	review-7.tsv	yes	to cleanse
+h5.38	here		dhamma~N	6:87:2#0	nature, quality	quality	Dhamma p.171 n372	one part	here-fixes-5.tsv	yes	quality
+g6.129	gloss	VA-PLI0168	pamāda~N		heedlessness, carelessness	carelessness	Pamāda p.38-39 n455	PED "carelessness, negligence"; "heedlessness" not PED wording	review-6.tsv	yes	carelessness
+r7.3	retag		byanti~P	24:350:10#0	byanti~P	vyanta~N	Vyanta p.111 n704; Byanti° p.115 n536	PED: byanti° see vyanti°, compound form of vyanta (nt. end)	retag-7.tsv	yes	vyanta~N
+g6.34	gloss	VA-PLI0665	nissita~N		dependent on, attached to	attached to	Nissita p.211 n412	one PED list; Dh 339 rāga° cited	review-6.tsv	yes	attached to
+g11.63	gloss	VA-PLI1285	sujīva~N		easy to live; an easy life	easy to live	Su-² p.173 n766 (-jīva easy to live Dh 244)	one sense	review-11.tsv	yes	easy to live
+h8.10	here		bhūta~N	10:142:10#0	being	beings	Bhūta meanings 1 p.131 n552	PED sense wording	here-fixes-8.tsv	yes	beings
+g3.129	gloss	VA-PLI0645	gantha~N		tie, bond, knot	bond	Gantha 1 p.73 n272 (Dh 211)	PED "a bond, fetter"	review-3.tsv	yes	bond
+h4.22	here		jāyati~V	16:215:5#0	is born	to arise	Jāyati p.116 n317 (Dh 212, 282)	sorrow/fear/wisdom arises, not birth; same use as Dh 212-214	here-fixes-4.tsv	yes	to arise
+g6.103	gloss	VA-PLI0007	paduṭṭha~N		corrupted, spoiled; malicious	corrupt	Paduṭṭha p.32 n449	one PED list (made bad, spoilt, corrupt; appaduṭṭha not corrupt); Dh 1	review-6.tsv	yes	corrupt
+g10.117	gloss	VA-PLI1123	samuppāda~N		arising, origination	origin	Samuppāda p.147 n740	PED: origin, arising; one sense	review-10.tsv	yes	origin
+g12.19	gloss	VA-PLI1810	abhisajati~V		to offend, give offence	to curse	Abhisajjati p.70 n91	PED spells abhisajjati, cites Dh 408 (abhisaje Pot.): joined (joins-12); senses "to be angry, to curse"; "offend" not PED	review-12.tsv	yes	to curse
+g11.29	gloss	VA-PLI1799	sārin~N		going, moving	wandering	Sārin p.165 n758 (anokasārin wandering homeless Dh 404)	PED sense at Dh 404	review-11.tsv	yes	wandering
+h7.14	here		piya~N	6:77:11#1	dear	pleasant	Piya¹ 2 p.82 n499	PED cites Dh 77 and 211 under sense 2 (pleasant)	here-fixes-7.tsv	yes	pleasant
+h4.26	here		jāyati~V	20:283:6#0	is born	to arise	Jāyati p.116 n317 (Dh 212, 282)	sorrow/fear/wisdom arises, not birth; same use as Dh 212-214	here-fixes-4.tsv	yes	to arise
+g4.65	gloss	VA-PLI0682	cheda~N		cutting, breaking	cutting	Cheda p.109 n310	one sense, cut synonym	review-4.tsv	yes	cutting
+g3.8	gloss	VA-PLI0833	ereti~V		to move, to stir	to move	Ereti p.162 n185	synonym cut	review-3.tsv	yes	to move
+g11.80	gloss	VA-PLI0675	subbata~N		devout, of good conduct	devout	Su-² p.174 n767 (-bbata virtuous, devout Dh 95)	one sense	review-11.tsv	yes	devout
+g7.28	gloss	VA-PLI1164	paviveka~N		seclusion, solitude	seclusion	Paviveka p.67 n484	one sense (Dh 205), cut synonym	review-7.tsv	yes	seclusion
+g10.106	gloss	VA-PLI1473	samāna~N		equal, same	equal	Samāna p.144 n737 (-saṁvāsa Dh 302)	synonym list cut to the one PED sense this text uses	review-10.tsv	yes	equal
+g7.142	gloss	VA-PLI1597	bīraṇa~N		bīraṇa grass	fragrant grass	Bīraṇa p.111 n532	PED: a fragrant grass	review-7.tsv	yes	fragrant grass
+g7.81	gloss	VA-PLI0442	puthujjana~N		ordinary person, worldling	worldling	Puthujjana p.88 n505	one sense (Dh 59, 272), cut synonym	review-7.tsv	yes	worldling
+g11.58	gloss	VA-PLI0139	suggati~N		happy destination, good state	happy fate	Sugati p.175 n768 (happiness, bliss, a happy fate; suggati (in verses) Dh 18)	one sense	review-11.tsv	yes	happy fate
+g2.101	gloss	VA-PLI1454	unnaḷa~N		arrogant, conceited	arrogant	Unnaḷa p.138 n161	one sense: synonym cut (Dh 292)	review-2.tsv	yes	arrogant
+g9.151	gloss	VA-PLI0819	vihiṁsati~V		to hurt, to harm	to hurt	Vihiṁsati p.101 n694	synonym cut	review-9.tsv	yes	to hurt
+g9.153	gloss	VA-PLI0696	vīta~N		free from, without	free from	Vīta1 p.102 n695	synonym cut	review-9.tsv	yes	free from
+g7.98	gloss	VA-PLI0720	pūjeti~V		to honour, to revere	to honour	Pūjeti p.93 n510	one sense (Dh 106, 195), cut synonym	review-7.tsv	yes	to honour
+h11.7	here		sukha~N	14:194:3#0	happy	pleasant	Sukha p.175 n768 (agreeable, pleasant Dh 118, 194, 331)	PED cites this verse under pleasant	here-fixes-11.tsv	yes	pleasant
+h5.25	here		dhammapada~N	26:423:191#0	Dhammapada	Dhammapada (book)	Dhamma -pada p.174 n375	match new gloss	here-fixes-5.tsv	yes	Dhammapada (book)
+g5.139	gloss	VA-PLI1708	nāvā~N		boat, ship	boat	Nāvā p.186 n387	synonym cut	review-5.tsv	yes	boat
+g8.58	gloss	VA-PLI0421	matta~N		measure, amount; mere, only	measure; mere	Matta¹ p.141 n562	synonyms cut	review-8.tsv	yes	measure; mere
+g7.47	gloss	VA-PLI0839	pājeti~V		to drive, to herd	to drive	Pājeti p.72 n489	one sense (Dh 135), "herd" not PED	review-7.tsv	yes	to drive
+g10.136	gloss	VA-PLI1687	saṁyata~N		restrained, controlled	restrained	Saṁyata (& saññata) p.114 n707	synonym list cut to the one PED sense this text uses	review-10.tsv	yes	restrained
+g7.111	gloss	VA-PLI0710	posa~N		man, person	man	Posa¹ p.98 n515	PED: = purisa, man (Dh 104, 125); cut "person"	review-7.tsv	yes	man
+h4.38	here		ṭhāna~N	17:224:10#0	reason	ground	Ṭhāna II 2(c) p.123 n324 (Dh 224 "on these 3 grounds")	PED wording at Dh 224	here-fixes-4.tsv	yes	ground
+g7.155	gloss	VA-PLI1147	bhakkha~N		feeding on, food	feeding on	Bhakkha 1 p.119 n540	one sense, "food" is sense 2 and not used	review-7.tsv	yes	feeding on
+g9.24	gloss	VA-PLI0921	roga~N		illness, disease	illness	Roga p.34 n625	synonym cut	review-9.tsv	yes	illness
+g5.41	gloss	VA-PLI0858	dāruṇa~N		harsh, terrible	severe	Dāruṇa p.155 n356	one sense; "terrible" not PED wording (Dh 139 cited)	review-5.tsv	yes	severe
+g11.122	gloss	VA-PLI1621	somanassa~N		joy, happiness	joy	Somanassa p.185 n778 (mental ease, happiness, joy Dh 341)	synonym cut	review-11.tsv	yes	joy
+h6.7	here		pada~N	18:255:1#0	track	path	Pada 3. (Dh 254) p.31 n448	same phrase as Dh 254 (ākāse padaṁ natthi), cited under 3	here-fixes-6.tsv	yes	path
+g7.87	gloss	VA-PLI0002	pubbaṅgama~N		going before, preceding; leading	directed by	Pubba² -(ṅ)gama 2 p.90 n507	PED cites Dh 2 under "controlled or directed by"; both places the same phrase; one sense	review-7.tsv	yes	directed by
+g7.143	gloss	VA-PLI0843	bujjhati~V		to understand, to realise	to understand	Bujjhati p.111 n532	one sense (Dh 136, 286), cut synonym	review-7.tsv	yes	to understand
+g2.127	gloss	VA-PLI0125	upāsaka~N		lay follower	lay devotee	Upāsaka p.150 n173	PED "lay devotee"	review-2.tsv	yes	lay devotee
+g10.123	gloss	VA-PLI0427	sampanna~N		endowed with, accomplished	endowed with	Sampanna 2 p.150 n743 (Dh 57, 144)	PED cites Dh 57 and 144 under 2; "accomplished" cut	review-10.tsv	yes	endowed with
+g11.95	gloss	VA-PLI0088	susamāhita~N		well composed, well concentrated	steadfast	Su-² p.174 n767 (-samāhita well grounded, steadfast Dh 10)	PED sense at Dh 10	review-11.tsv	yes	steadfast
+g8.18	gloss	VA-PLI0812	bhāyati~V		to fear, to be afraid	to fear	Bhāyati p.126 n547 (bhāyanti Dh 129)	synonym cut	review-8.tsv	yes	to fear
+g4.117	gloss	VA-PLI0011	tato~P		from that; then; therefore	from that; further	Tato 1, 3 p.129 n330 (Dh 42 under 3)	"then" folded into sense 3; here meanings per PED	review-4.tsv	yes	from that; further
+g2.34	gloss	VA-PLI1110	āyoga~N		devotion, application	devotion	Āyoga 4 p.107 n130	one sense (PED cites Dh 185 under 4)	review-2.tsv	yes	devotion
+h4.14	here		carati~V	23:328:11#0	walk	to go about	Carati 1,2 p.93 n292	sense 1 (move about, wander)	here-fixes-4.tsv	yes	to go about
+h2.4	here		idha~P	1:17:1#0	here, in this world	in this world	Idha p.121 n144	one PED sense; PED cites Dh 5, 15 under "in this world" (16-18, 20 the same use)	here-fixes-2.tsv	yes	in this world
+g6.132	gloss	VA-PLI0129	pamodati~V		to rejoice greatly	to rejoice	Pamodati p.40 n457	PED "to rejoice" Dh 16, 22; "greatly" not PED	review-6.tsv	yes	to rejoice
+g7.31	gloss	VA-PLI0576	pavedita~N		taught, made known	made known	Pavedita p.67 n484	one sense (Dh 79, 281), cut synonym	review-7.tsv	yes	made known
+h7.11	here		pāpa~N	19:265:8#0	evil deeds	wrongdoing	Pāpa 3 p.75 n492	nt. pl. sense 3 (Dh 119, 265 pl. cited); kept wording	here-fixes-7.tsv	yes	wrongdoing
+g10.134	gloss	VA-PLI0099	sammā~P		rightly, properly, right	rightly	Sammā² p.154 n747 (Dh 89, 373)	synonym list cut to the one PED sense this text uses	review-10.tsv	yes	rightly
+g5.157	gloss	VA-PLI0554	nidhi~N		treasure, hidden store	treasure	Nidhi p.195 n396	one sense (Dh 76 cited)	review-5.tsv	yes	treasure
+g3.154	gloss	VA-PLI0400	guṇa~N		string; quality, virtue	strand; cluster	Guṇa¹ 2 strand; Guṇa² mālāguṇa (Dh 53) p.81 n280	"string" and "quality" not used as given; Dh 53 cited under Guṇa²	review-3.tsv	yes	strand; cluster
+g12.5	gloss	VA-PLI0611	appaka~N		few, little	few; little	Appaka p.56 n77	synonyms joined by ", ": PED "little, small; pl. few" Dh 85 (few), anappaka Dh 144 (little); both used, kept as two senses	review-12.tsv	yes	few; little
+g8.137	gloss	VA-PLI1545	yāna~N		vehicle, carriage	vehicle	Yāna 2 p.11 n602 (Dh 323)	synonym cut	review-8.tsv	yes	vehicle
+g11.56	gloss	VA-PLI1427	sugata~N		Sugata, well-gone (the Buddha)	the Buddha; faring well	Sugata p.175 n768 (faring well, happy; freq. ep. of the Buddha)	two PED senses; here meanings reworded	review-11.tsv	yes	the Buddha; faring well
+g7.149	gloss	VA-PLI0882	brahmacārin~N		living the holy life; celibate	leading a holy life	Brahma -cārin p.116 n537	PED: leading a holy or pure life, chaste (Dh 142); one sense	review-7.tsv	yes	leading a holy life
+g6.29	gloss	VA-PLI0322	nivesana~N		settling, attachment; dwelling	attachment	Nivesana 2. p.209 n410	one place, Dh 40 cited under 2 (diṭṭhi°) "attachment"	review-6.tsv	yes	attachment
+g11.53	gloss	VA-PLI0022	sukha~N		happiness, ease; happy	happiness; happy	Sukha p.175 n768 (pleasant Dh 118, 194, 331; nt. happiness, ease Dh 2)	kept; here meanings at cited verses fixed	review-11.tsv	yes	happiness; happy
+g10.102	gloss	VA-PLI1173	samāgama~N		meeting, coming together	meeting	Samāgama p.143 n736	synonym list cut to the one PED sense this text uses	review-10.tsv	yes	meeting
+g3.95	gloss	VA-PLI0062	kusīta~N		lazy, idle	indolent	Kusīta p.52 n251 (Dh 7, 112, 280)	PED "indolent"	review-3.tsv	yes	indolent
+g3.103	gloss	VA-PLI1281	kosajja~N		laziness, idleness	idleness	Kosajja p.58 n257 (Dh 241)	PED "idleness"	review-3.tsv	yes	idleness
+g8.67	gloss	VA-PLI1615	manāpa~N		pleasing, agreeable	pleasing	Manāpa p.143 n564 (Dh 339)	synonym cut	review-8.tsv	yes	pleasing
+g11.19	gloss	VA-PLI1587	sāmaññatā~N		reverence for ascetics	recluseship	Sāmaññatā² p.163 n756 (= sāmañña² Dh 332)	PED gives = sāmañña² (Samaṇaship) for Dh 332	review-11.tsv	yes	recluseship
+h4.7	here		carati~V	17:231:10#0	practise	to live	Carati 1,2 p.93 n292	sense 2 (behave, live): leading a life / living the Dhamma	here-fixes-4.tsv	yes	to live
+g5.52	gloss	VA-PLI0199	dīpa~N		island; lamp	island	Dīpa² p.158-159 n359-360	"lamp" is Dīpa¹, not used: all 3 places island	review-5.tsv	yes	island
+h4.39	here		tato~P	3:42:14#0	than that	further	Tato 3 p.129 n330 (Dh 42)	PED cites Dh 42 under 3 "thereupon, further"	here-fixes-4.tsv	yes	further
+g5.68	gloss	VA-PLI0276	dunniggaha~N		hard to hold back	hard to control	Niggaha (dun°) p.190 n391	PED wording (Dh 35 cited)	review-5.tsv	yes	hard to control
+g2.133	gloss	VA-PLI1211	uppatita~N		arisen, risen up	arisen	Uppatita p.152 n175	one sense (Dh 222)	review-2.tsv	yes	arisen
+g11.30	gloss	VA-PLI1671	sārīra~N		bodily; one bearing a body	body	Sarīra p.157 n750 (1. body; antimasarīra Dh 400); Antima p.48 n69 (-sarīra Dh 352, 400)	PED spells sarīra: join; one sense	review-11.tsv	yes	body
+g10.79	gloss	VA-PLI1747	sannaddha~N		armed, armoured	armed	Sannaddha 3 p.137 n730 (Dh 387)	synonym list cut to the one PED sense this text uses	review-10.tsv	yes	armed
+g4.151	gloss	VA-PLI0615	tīra~N		shore, bank	shore	Tīra p.138 n339 (Dh 85)	one sense, cut synonym	review-4.tsv	yes	shore
+g11.17	gloss	VA-PLI1129	sāmaggī~N		concord, unity	concord	Sāmaggī p.163 n756 (unanimity, concord)	"unity" cut	review-11.tsv	yes	concord
+g4.32	gloss	VA-PLI0384	carati~V		to walk, to go about; to live	to go about; to live	Carati 1,2 p.93 n292	synonym "to walk" cut; here meanings aligned to the two senses	review-4.tsv	yes	to go about; to live
+h6.15	here		para~N	26:410:7#0	next	beyond	Para (a) (asmiṁ loke paramhi ca, Sn 634) p.41 n458	"next" not PED; phrase cited under (a)	here-fixes-6.tsv	yes	beyond
+g4.90	gloss	VA-PLI0321	jita~N		conquered, won	conquered; victory	Jita p.117 n318 (Dh 40, 104, 105, 179)	PED: conquered; (nt.) victory	review-4.tsv	yes	conquered; victory
+g10.124	gloss	VA-PLI1264	sampayāta~N		set out, gone forth	gone forth	Sampayāta p.150 n743 (Dh 237)	PED: gone forth, proceeded; one sense	review-10.tsv	yes	gone forth
+g5.83	gloss	VA-PLI0784	dussati~V		to offend, to wrong; to be hostile	to do wrong	Dussati p.162-163 n363-364	one sense; both places (Dh 125,137 cited)	review-5.tsv	yes	to do wrong
+g10.154	gloss	VA-PLI1482	sara~N		arrow; lake; sound	arrow	Sara¹ 2 p.156 n749 (Dh 304)	only arrow is used; "lake" (Sara³) and "sound" (Sara⁵) are other headwords	review-10.tsv	yes	arrow
+g6.134	gloss	VA-PLI1768	paṁsukūla~N		rag-robe	rags from a dust heap	Paṁsu -kūla p.1 n418	PED -kūla "rags from a dust heap" Dh 395; "rag-robe" not PED wording	review-6.tsv	yes	rags from a dust heap
+g5.91	gloss	VA-PLI0760	devadhītā~N		goddess, daughter of the gods	female deva	Deva -dhītā p.165 n366	one sense; PED wording	review-5.tsv	yes	female deva
+g10.130	gloss	VA-PLI0991	sambhava~N		origin, source	origin	Sambhava 1 p.153 n746 (Dh 161)	synonym list cut to the one PED sense this text uses	review-10.tsv	yes	origin
+g3.26	gloss	VA-PLI0481	kaṭuka~N		bitter, sharp	bitter	Kaṭuka p.5 n204 (Dh 66, 324)	PED: bitter or pungent of taste, -pphala Dh 66, -pabhedana Dh 324; one sense	review-3.tsv	yes	bitter
+g10.32	gloss	VA-PLI1170	saṅgata~N		associated, together	association	Saṅgata p.125 n718 (nt. saṅgataṁ association Dh 207)	PED cites Dh 207 under association; "associated, together" replaced	review-10.tsv	yes	association
+g8.142	gloss	VA-PLI1602	yāvant~N		as many as, as much as	as many as	Yāvant 1 p.13 n604 (Dh 337)	one sense	review-8.tsv	yes	as many as
+g8.13	gloss	VA-PLI0729	bhāga~N		part, share, portion	part	Bhāga 1 p.124 n545	synonym cut	review-8.tsv	yes	part
+g4.8	gloss	VA-PLI1525	gopeti~V		to guard, protect	to guard	Gopeti p.85 n284	one sense, cut synonym	review-4.tsv	yes	to guard
+g6.80	gloss	VA-PLI1387	paṭipanna~N		practising, entered on (the path)	entering on	Paṭipanna p.18 n435	one sense; Dh 275 (maggaṁ)	review-6.tsv	yes	entering on

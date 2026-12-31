@@ -1,0 +1,72 @@
+# Round s packet. Each line: place#k word | lemma~pos | short meaning now | here meaning now | verse
+
+## A. attha places Fable flagged (here 'disappearance' is not a sense of attha 'welfare...'; a second headword?)
+17:226:6#0 atthaṁ | attha~N | welfare; need; meaning; case | disappearance | Puṇṇadāsīvatthu Sadā jāgaramānānaṁ, ahorattānusikkhinaṁ; Nibbānaṁ adhimuttānaṁ, atthaṁ gacchanti āsavā.
+21:293:13#0 atthaṁ | attha~N | welfare; need; meaning; case | disappearance | Yesañca susamāraddhā, niccaṁ kāyagatā sati; Akiccaṁ te na sevanti, kicce sātaccakārino; Satānaṁ sampajānānaṁ, atthaṁ gacchanti āsavā.
+26:384:10#0 atthaṁ | attha~N | welfare; need; meaning; case | disappearance | Sambahulabhikkhuvatthu Yadā dvayesu dhammesu, pāragū hoti brāhmaṇo; Athassa sabbe saṁyogā, atthaṁ gacchanti jānato.
+
+## B. attadaṇḍa: 'taken up' is not a sense of attan 'self'
+26:406:3#0 attadaṇḍesu | attan~N | self, oneself | taken up | Sāmaṇerānaṁvatthu Aviruddhaṁ viruddhesu, attadaṇḍesu nibbutaṁ; Sādānesu anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+
+## C. karoti, 46 places (short meaning 'to do', no here meaning shown)
+1:1:9#0 karoti | karoti~V | to do | (no here meaning) | Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce paduṭṭhena, bhāsati vā karoti vā; Tato naṁ dukkhamanveti, cakkaṁva vahato padaṁ.
+1:2:10#0 karoti | karoti~V | to do | (no here meaning) | Maṭṭhakuṇḍalīvatthu Manopubbaṅgamā dhammā, manoseṭṭhā manomayā; Manasā ce pasannena, bhāsati vā karoti vā; Tato naṁ sukhamanveti, chāyāva anapāyinī.
+2:25:6#0 kayirātha | karoti~V | to do | (no here meaning) | Cūḷapanthakavatthu Uṭṭhānenappamādena, saṁyamena damena ca; Dīpaṁ kayirātha medhāvī, yaṁ ogho nābhikīrati.
+3:33:6#0 karoti | karoti~V | to do | (no here meaning) | Phandanaṁ capalaṁ cittaṁ, dūrakkhaṁ dunnivārayaṁ; Ujuṁ karoti medhāvī, usukārova tejanaṁ.
+3:42:5#0 kayirā | karoti~V | to do | (no here meaning) | Nandagopālakavatthu Diso disaṁ yaṁ taṁ kayirā, verī vā pana verinaṁ; Micchāpaṇihitaṁ cittaṁ, pāpiyo naṁ tato kare.
+3:42:15#0 kare | karoti~V | to do | (no here meaning) | Nandagopālakavatthu Diso disaṁ yaṁ taṁ kayirā, verī vā pana verinaṁ; Micchāpaṇihitaṁ cittaṁ, pāpiyo naṁ tato kare.
+3:43:5#0 kayirā | karoti~V | to do | (no here meaning) | Soreyyavatthu Na taṁ mātā pitā kayirā, aññe vāpi ca ñātakā; Sammāpaṇihitaṁ cittaṁ, seyyaso naṁ tato kare. Cittavaggo tatiyo.
+3:43:15#0 kare | karoti~V | to do | (no here meaning) | Soreyyavatthu Na taṁ mātā pitā kayirā, aññe vāpi ca ñātakā; Sammāpaṇihitaṁ cittaṁ, seyyaso naṁ tato kare. Cittavaggo tatiyo.
+4:48:9#0 kurute | karoti~V | to do | (no here meaning) | Patipūjikakumārivatthu Pupphāni heva pacinantaṁ, byāsattamanasaṁ naraṁ; Atittaññeva kāmesu, antako kurute vasaṁ.
+4:51:11#1 akubbato | karoti~V | to do | (no here meaning) | Chattapāṇiupāsakavatthu Yathāpi ruciraṁ pupphaṁ, vaṇṇavantaṁ agandhakaṁ; Evaṁ subhāsitā vācā, aphalā hoti akubbato.
+4:52:10#0 kubbato | karoti~V | to do | (no here meaning) | Yathāpi ruciraṁ pupphaṁ, Vaṇṇavantaṁ sagandhakaṁ; Evaṁ subhāsitā vācā, Saphalā hoti kubbato.
+4:53:3#0 kayirā | karoti~V | to do | (no here meaning) | Visākhāvatthu Yathāpi puppharāsimhā, kayirā mālāguṇe bahū; Evaṁ jātena maccena, kattabbaṁ kusalaṁ bahuṁ.
+5:61:7#0 kayirā | karoti~V | to do | (no here meaning) | Mahākassapasaddhivihārikavatthu Carañce nādhigaccheyya, Seyyaṁ sadisamattano; Ekacariyaṁ daḷhaṁ kayirā, Natthi bāle sahāyatā.
+5:66:6#0 Karontā | karoti~V | to do | (no here meaning) | Suppabuddhakuṭṭhivatthu Caranti bālā dummedhā, amitteneva attanā; Karontā pāpakaṁ kammaṁ, yaṁ hoti kaṭukapphalaṁ.
+5:67:7#0 katvā | karoti~V | to do | (no here meaning) | Kassakavatthu Na taṁ kammaṁ kataṁ sādhu, yaṁ katvā anutappati; Yassa assumukho rodaṁ, vipākaṁ paṭisevati.
+5:68:6#0 katvā | karoti~V | to do | (no here meaning) | Sumanamālākāravatthu Tañca kammaṁ kataṁ sādhu, yaṁ katvā nānutappati; Yassa patīto sumano, vipākaṁ paṭisevati.
+8:105:10#0 kayirā | karoti~V | to do | (no here meaning) | Neva devo na gandhabbo, na māro saha brahmunā; Jitaṁ apajitaṁ kayirā, tathārūpassa jantuno.
+9:116:6#0 karoto | karoti~V | to do | (no here meaning) | Abhittharetha kalyāṇe, pāpā cittaṁ nivāraye; Dandhañhi karoto puññaṁ, pāpasmiṁ ramatī mano.
+9:117:3#0 kayirā | karoti~V | to do | (no here meaning) | Seyyasakattheravatthu Pāpañce puriso kayirā, Na naṁ kayirā punappunaṁ; Na tamhi chandaṁ kayirātha, Dukkho pāpassa uccayo.
+9:117:6#0 kayirā | karoti~V | to do | (no here meaning) | Seyyasakattheravatthu Pāpañce puriso kayirā, Na naṁ kayirā punappunaṁ; Na tamhi chandaṁ kayirātha, Dukkho pāpassa uccayo.
+9:117:11#0 kayirātha | karoti~V | to do | (no here meaning) | Seyyasakattheravatthu Pāpañce puriso kayirā, Na naṁ kayirā punappunaṁ; Na tamhi chandaṁ kayirātha, Dukkho pāpassa uccayo.
+9:118:3#0 kayirā | karoti~V | to do | (no here meaning) | Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+9:118:4#0 kayirā | karoti~V | to do | (no here meaning) | Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+9:118:9#0 kayirātha | karoti~V | to do | (no here meaning) | Lājadevadhītāvatthu Puññañce puriso kayirā, kayirā naṁ punappunaṁ; Tamhi chandaṁ kayirātha, sukho puññassa uccayo.
+9:124:12#1 akubbato | karoti~V | to do | (no here meaning) | Kukkuṭamittanesādavatthu Pāṇimhi ce vaṇo nāssa, hareyya pāṇinā visaṁ; Nābbaṇaṁ visamanveti, natthi pāpaṁ akubbato.
+10:129:8#0 katvā | karoti~V | to do | (no here meaning) | Sabbe tasanti daṇḍassa, sabbe bhāyanti maccuno; Attānaṁ upamaṁ katvā, na haneyya na ghātaye.
+10:136:4#0 karaṁ | karoti~V | to do | (no here meaning) | Ajagarapetavatthu Atha pāpāni kammāni, karaṁ bālo na bujjhati; Sehi kammehi dummedho, aggidaḍḍhova tappati.
+11:154:5#0 kāhasi | karoti~V | to do | (no here meaning) | Gahakāraka diṭṭhosi, puna gehaṁ na kāhasi; Sabbā te phāsukā bhaggā, gahakūṭaṁ visaṅkhataṁ; Visaṅkhāragataṁ cittaṁ, taṇhānaṁ khayamajjhagā.
+12:159:3#0 kayirā | karoti~V | to do | (no here meaning) | Padhānikatissattheravatthu Attānañce tathā kayirā, yathāññamanusāsati; Sudanto vata dametha, attā hi kira duddamo.
+12:162:5#0 Karoti | karoti~V | to do | (no here meaning) | Devadattavatthu Yassa accantadussilyaṁ, māluvā sālamivotthataṁ; Karoti so tathattānaṁ, yathā naṁ icchatī diso.
+16:211:3#0 kayirātha | karoti~V | to do | (no here meaning) | Tasmā piyaṁ na kayirātha, piyāpāyo hi pāpako; Ganthā tesaṁ na vijjanti, yesaṁ natthi piyāppiyaṁ.
+16:217:6#0 kubbānaṁ | karoti~V | to do | (no here meaning) | Pañcasatadārakavatthu Sīladassanasampannaṁ, dhammaṭṭhaṁ saccavedinaṁ; Attano kamma kubbānaṁ, taṁ jano kurute piyaṁ.
+16:217:9#0 kurute | karoti~V | to do | (no here meaning) | Pañcasatadārakavatthu Sīladassanasampannaṁ, dhammaṭṭhaṁ saccavedinaṁ; Attano kamma kubbānaṁ, taṁ jano kurute piyaṁ.
+18:236:1#0 karohi | karoti~V | to do | (no here meaning) | So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Dibbaṁ ariyabhūmiṁ upehisi.
+18:238:1#0 karohi | karoti~V | to do | (no here meaning) | So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Na punaṁ jātijaraṁ upehisi.
+20:275:4#0 karissatha | karoti~V | to do | (no here meaning) | Etañhi tumhe paṭipannā, dukkhassantaṁ karissatha; Akkhāto vo mayā maggo, aññāya sallakantanaṁ.
+20:281:7#0 kayirā | karoti~V | to do | (no here meaning) | Sūkarapetavatthu Vācānurakkhī manasā susaṁvuto, Kāyena ca nākusalaṁ kayirā; Ete tayo kammapathe visodhaye, Ārādhaye maggamisippaveditaṁ.
+22:306:5#0 katvā | karoti~V | to do | (no here meaning) | Abhūtavādī nirayaṁ upeti, Yo vāpi katvā na karomi cāha; Ubhopi te pecca samā bhavanti, Nihīnakammā manujā parattha.
+22:306:7#0 karomi | karoti~V | to do | (no here meaning) | Abhūtavādī nirayaṁ upeti, Yo vāpi katvā na karomi cāha; Ubhopi te pecca samā bhavanti, Nihīnakammā manujā parattha.
+22:313:0#0 Kayirā | karoti~V | to do | (no here meaning) | Kayirā ce kayirāthenaṁ, daḷhamenaṁ parakkame; Sithilo hi paribbājo, bhiyyo ākirate rajaṁ.
+22:313:2#0 kayirāthenaṁ | karoti~V | to do | (no here meaning) | Kayirā ce kayirāthenaṁ, daḷhamenaṁ parakkame; Sithilo hi paribbājo, bhiyyo ākirate rajaṁ.
+22:314:11#0 katvā | karoti~V | to do | (no here meaning) | Issāpakataitthivatthu Akataṁ dukkaṭaṁ seyyo, pacchā tappati dukkaṭaṁ; Katañca sukataṁ seyyo, yaṁ katvā nānutappati.
+23:330:11#0 kayirā | karoti~V | to do | (no here meaning) | Ekassa caritaṁ seyyo, Natthi bāle sahāyatā; Eko care na ca pāpāni kayirā, Appossukko mātaṅgaraññeva nāgo.
+24:349:11#0 karoti | karoti~V | to do | (no here meaning) | Cūḷadhanuggahapaṇḍitavatthu Vitakkamathitassa jantuno, Tibbarāgassa subhānupassino; Bhiyyo taṇhā pavaḍḍhati, Esa kho daḷhaṁ karoti bandhanaṁ.
+24:350:11#0 kāhiti | karoti~V | to do | (no here meaning) | Vitakkūpasame ca yo rato, Asubhaṁ bhāvayate sadā sato; Esa kho byanti kāhiti, Esa checchati mārabandhanaṁ.
+25:376:11#0 karissati | karoti~V | to do | (no here meaning) | Mitte bhajassu kalyāṇe, suddhājīve atandite; Paṭisanthāravutyassa, ācārakusalo siyā; Tato pāmojjabahulo, dukkhassantaṁ karissati.
+
+## D. optional: only if the PED clearly supports a better reading
+26:386:4#1 Uttamatthamanuppattaṁ | attha~N | welfare; need; meaning; case | welfare | Aññatarabrāhmaṇavatthu Jhāyiṁ virajamāsīnaṁ, katakiccamanāsavaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+9:119:3#0 bhadraṁ | bhadra~N | good; good deed; hail to thee | good | Anāthapiṇḍikaseṭṭhivatthu Pāpopi passati bhadraṁ, Yāva pāpaṁ na paccati; Yadā ca paccati pāpaṁ, Atha pāpo pāpāni passati.
+9:120:0#0 Bhadropi | bhadra~N | good; good deed; hail to thee | good | Bhadropi passati pāpaṁ, Yāva bhadraṁ na paccati; Yadā ca paccati bhadraṁ, Atha bhadro bhadrāni passati.
+9:120:4#0 bhadraṁ | bhadra~N | good; good deed; hail to thee | good deed | Bhadropi passati pāpaṁ, Yāva bhadraṁ na paccati; Yadā ca paccati bhadraṁ, Atha bhadro bhadrāni passati.
+9:120:10#0 bhadraṁ | bhadra~N | good; good deed; hail to thee | good deed | Bhadropi passati pāpaṁ, Yāva bhadraṁ na paccati; Yadā ca paccati bhadraṁ, Atha bhadro bhadrāni passati.
+9:120:12#0 bhadro | bhadra~N | good; good deed; hail to thee | good | Bhadropi passati pāpaṁ, Yāva bhadraṁ na paccati; Yadā ca paccati bhadraṁ, Atha bhadro bhadrāni passati.
+9:120:13#0 bhadrāni | bhadra~N | good; good deed; hail to thee | good deed | Bhadropi passati pāpaṁ, Yāva bhadraṁ na paccati; Yadā ca paccati bhadraṁ, Atha bhadro bhadrāni passati.
+10:143:10#0 bhadro | bhadra~N | good; good deed; hail to thee | good | Pilotikatissattheravatthu Hirīnisedho puriso, koci lokasmi vijjati; Yo niddaṁ apabodheti, asso bhadro kasāmiva.
+10:144:2#0 bhadro | bhadra~N | good; good deed; hail to thee | good | Asso yathā bhadro kasāniviṭṭho, Ātāpino saṁvegino bhavātha; Saddhāya sīlena ca vīriyena ca, Samādhinā dhammavinicchayena ca; Sampannavijjācaraṇā patissatā, Jahissatha dukkhamidaṁ anappakaṁ.
+18:241:2#0 mantā | manta~N | the Scriptures; wisdom | the Scriptures | Lāḷudāyīvatthu Asajjhāyamalā mantā, anuṭṭhānamalā gharā; Malaṁ vaṇṇassa kosajjaṁ, pamādo rakkhato malaṁ.
+24:337:3#0 bhaddaṁ | bhadra~N | good; good deed; hail to thee | hail to thee | Taṁ vo vadāmi bhaddaṁ vo, yāvantettha samāgatā; Taṇhāya mūlaṁ khaṇatha, usīratthova bīraṇaṁ; Mā vo naḷaṁva sotova, māro bhañji punappunaṁ.
+25:363:4#0 mantabhāṇī | manta~N | the Scriptures; wisdom | wisdom | Kokālikavatthu Yo mukhasaṁyato bhikkhu, mantabhāṇī anuddhato; Atthaṁ dhammañca dīpeti, madhuraṁ tassa bhāsitaṁ.
+25:380:16#0 bhadraṁva | bhadra~N | good; good deed; hail to thee | good | Attā hi attano nātho, ko hi nātho paro siyā; Attā hi attano gati, tasmā saṁyamamattānaṁ; Assaṁ bhadraṁva vāṇijo.

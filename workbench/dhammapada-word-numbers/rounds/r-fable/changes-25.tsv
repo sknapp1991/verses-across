@@ -1,0 +1,19 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file
+h25.1	here		subha~N	1:7:1#0	the attractive	beautiful	n771	PED Subha adj. shining, bright, beautiful; -saññā perception of what is pleasant or beautiful; subhānupassin = seeing as beautiful (short sense 1)	here-fixes-25.tsv
+h25.2	here		subha~N	1:8:0#1	the attractive	beautiful	n771	PED Subha: asubha anything repulsive; here its opposite, the beautiful (short sense 1)	here-fixes-25.tsv
+h25.3	here		sukha~N	14:193:13#0	happily	happiness	n768 (s. edhati to thrive, Dh 193)	PED acc. sukhaṁ comfortably, in happiness; s. edhati Dh 193; short sense 1	here-fixes-25.tsv
+h25.4	here		rasa~N	15:205:1#1	taste	flavour	n615 (Rasa 5 metaphorically flavour, relish: paviveka°, dhamma-pīti° Sn 257 = this verse)	PED Rasa 5 flavour, also metaphorically, citing Sn 257 paviveka° (same verse); short sense 1	here-fixes-25.tsv
+h25.5	here		rasa~N	15:205:3#0	taste	flavour	n615 (Rasa 5, Sn 257 = this verse)	PED Rasa 5 flavour, metaphorical (rasaṁ upasamassa, same verse as Sn 257); short sense 1	here-fixes-25.tsv
+h25.6	here		rasa~N	15:205:9#2	taste	flavour	n615 (Rasa 5 dhamma-pīti° Sn 257 = this verse)	PED Rasa 5 flavour, metaphorically, citing dhamma-pīti° Sn 257 (same verse); short sense 1	here-fixes-25.tsv
+h25.7	here		sukha~N	15:206:5#0	happy	pleasant	n768	PED Sukha adj. agreeable, pleasant; cp. -saṁvāsa pleasant to associate with Dh 207; short sense 2	here-fixes-25.tsv
+h25.8	here		sukha~N	23:332:0#0	happy	pleasant	n768 (adj. pleasant Dh 331)	PED Sukha adj. agreeable, pleasant (Dh 331, the verse before); predicate adj.; short sense 2	here-fixes-25.tsv
+h25.9	here		sukha~N	23:332:5#0	happy	pleasant	n768 (adj. pleasant Dh 331)	PED Sukha adj. agreeable, pleasant; predicate adj.; short sense 2	here-fixes-25.tsv
+h25.10	here		sukha~N	23:332:6#0	happy	pleasant	n768 (adj. pleasant Dh 331)	PED Sukha adj. agreeable, pleasant; predicate adj.; short sense 2	here-fixes-25.tsv
+h25.11	here		sukha~N	23:332:11#0	happy	pleasant	n768 (adj. pleasant Dh 331)	PED Sukha adj. agreeable, pleasant; predicate adj.; short sense 2	here-fixes-25.tsv
+h25.12	here		sukha~N	23:333:0#0	happy	pleasant	n768	PED Sukha adj. agreeable, pleasant; predicate of sīlaṁ; short sense 2	here-fixes-25.tsv
+h25.13	here		sukha~N	23:333:4#0	happy	pleasant	n768	PED Sukha adj. agreeable, pleasant; predicate of saddhā; short sense 2	here-fixes-25.tsv
+h25.14	here		sukha~N	23:333:7#0	happy	pleasant	n768	PED Sukha adj. agreeable, pleasant; predicate of paṭilābho; short sense 2	here-fixes-25.tsv
+h25.15	here		sukha~N	23:333:12#0	happy	pleasant	n768	PED Sukha adj. agreeable, pleasant; predicate of akaraṇaṁ; short sense 2	here-fixes-25.tsv
+h25.16	here		rasa~N	24:354:4#1	taste	flavour	n615	PED Rasa 5 flavour (sabba-rasa: every flavour, opposed to dhamma-rasa, metaphorical flavour); short sense 1	here-fixes-25.tsv
+h25.17	here		sukha~N	25:368:10#0	happy	pleasant	n768	PED Sukha adj. agreeable, pleasant, blest, qualifying padaṁ; short sense 2	here-fixes-25.tsv
+h25.18	here		sukha~N	25:381:9#0	happy	pleasant	n768	PED Sukha adj. agreeable, pleasant, blest, qualifying padaṁ; short sense 2	here-fixes-25.tsv

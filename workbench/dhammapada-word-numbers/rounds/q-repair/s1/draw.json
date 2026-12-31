@@ -1,0 +1,337 @@
+{
+ "seed": "dhammapada-pli-repair-places-2026-12-31",
+ "drawnAt": "2026-12-31T18:23:46.835Z",
+ "excludedPlaces": 35,
+ "excludedLemmas": [
+  "sammā",
+  "ca",
+  "pabujjhati|V",
+  "api",
+  "ima",
+  "karoti|V",
+  "ñātaka",
+  "cuddasa",
+  "tato",
+  "ta",
+  "dhammapada",
+  "saṁvegī",
+  "vissāsa",
+  "dukkha",
+  "sukha",
+  "gacchati|V",
+  "attha",
+  "sīla",
+  "vihaññati|V",
+  "ya",
+  "gāthā",
+  "sukka",
+  "gata",
+  "sīlavant",
+  "suhajja",
+  "piheti|V",
+  "putta",
+  "brūti|V",
+  "sambuddha",
+  "pasahati|V",
+  "ghātaka",
+  "mattā",
+  "opunāti|V",
+  "diṭṭha",
+  "tatiya",
+  "bhanta",
+  "nava",
+  "nidhi",
+  "pariccāga",
+  "sāratta",
+  "yojeti|V",
+  "jighacchā",
+  "ghana",
+  "dubbala",
+  "anta",
+  "anveti|V",
+  "apara",
+  "vata#2",
+  "virāga",
+  "paripakka",
+  "dhamani",
+  "pañca",
+  "upasanta",
+  "gandhabba",
+  "gutta",
+  "pubbuḷaka"
+ ],
+ "poolSize": 4819,
+ "items": [
+  {
+   "n": 1,
+   "at": "23:329:14",
+   "word": "mātaṅgaraññeva",
+   "k": 0,
+   "lemma": "mātaṅga",
+   "pos": "N",
+   "meaning": "elephant"
+  },
+  {
+   "n": 2,
+   "at": "4:53:4",
+   "word": "mālāguṇe",
+   "k": 0,
+   "lemma": "mālā",
+   "pos": "N",
+   "meaning": "garland"
+  },
+  {
+   "n": 3,
+   "at": "22:319:3",
+   "word": "avajjañca",
+   "k": 1,
+   "lemma": "vajja",
+   "pos": "N",
+   "meaning": "fault"
+  },
+  {
+   "n": 4,
+   "at": "6:86:4",
+   "word": "dhamme",
+   "k": 0,
+   "lemma": "dhamma",
+   "pos": "N",
+   "meaning": "the Dhamma (teaching)"
+  },
+  {
+   "n": 5,
+   "at": "21:303:3",
+   "word": "sampanno",
+   "k": 0,
+   "lemma": "sampanna",
+   "pos": "N",
+   "meaning": "endowed with"
+  },
+  {
+   "n": 6,
+   "at": "9:123:0",
+   "word": "Mahādhanavāṇijavatthu",
+   "k": 1,
+   "lemma": "vāṇija",
+   "pos": "N",
+   "meaning": "merchant"
+  },
+  {
+   "n": 7,
+   "at": "15:198:3",
+   "word": "āturesu",
+   "k": 0,
+   "lemma": "ātura",
+   "pos": "N",
+   "meaning": "sick"
+  },
+  {
+   "n": 8,
+   "at": "23:320:5",
+   "word": "saraṁ",
+   "k": 0,
+   "lemma": "sara",
+   "pos": "N",
+   "meaning": "arrow"
+  },
+  {
+   "n": 9,
+   "at": "5:67:5",
+   "word": "sādhu",
+   "k": 0,
+   "lemma": "sādhu",
+   "pos": "N",
+   "meaning": "well"
+  },
+  {
+   "n": 10,
+   "at": "19:259:1",
+   "word": "Na",
+   "k": 0,
+   "lemma": "na",
+   "pos": "P",
+   "meaning": "not"
+  },
+  {
+   "n": 11,
+   "at": "6:81:4",
+   "word": "vātena",
+   "k": 0,
+   "lemma": "vāta",
+   "pos": "N",
+   "meaning": "wind"
+  },
+  {
+   "n": 12,
+   "at": "26:387:9",
+   "word": "jhāyī",
+   "k": 0,
+   "lemma": "jhāyin",
+   "pos": "N",
+   "meaning": "meditating"
+  },
+  {
+   "n": 13,
+   "at": "13:175:0",
+   "word": "Tiṁsabhikkhuvatthu",
+   "k": 1,
+   "lemma": "bhikkhu",
+   "pos": "N",
+   "meaning": "monk (bhikkhu)"
+  },
+  {
+   "n": 14,
+   "at": "17:229:0",
+   "word": "Yañce",
+   "k": 1,
+   "lemma": "ce",
+   "pos": "P",
+   "meaning": "if"
+  },
+  {
+   "n": 15,
+   "at": "13:168:1",
+   "word": "Uttiṭṭhe",
+   "k": 0,
+   "lemma": "uṭṭhahati",
+   "pos": "V",
+   "meaning": "to rise up"
+  },
+  {
+   "n": 16,
+   "at": "9:121:9",
+   "word": "Bālo",
+   "k": 0,
+   "lemma": "bāla",
+   "pos": "N",
+   "meaning": "foolish"
+  },
+  {
+   "n": 17,
+   "at": "26:409:11",
+   "word": "nādiyati",
+   "k": 1,
+   "lemma": "ādiyati",
+   "pos": "V",
+   "meaning": "to take"
+  },
+  {
+   "n": 18,
+   "at": "8:107:4",
+   "word": "vassasataṁ",
+   "k": 1,
+   "lemma": "sata",
+   "pos": "N",
+   "meaning": "hundred"
+  },
+  {
+   "n": 19,
+   "at": "26:395:8",
+   "word": "tamahaṁ",
+   "k": 1,
+   "lemma": "ahaṁ",
+   "pos": "PRON",
+   "meaning": "I"
+  },
+  {
+   "n": 20,
+   "at": "23:325:4",
+   "word": "mahagghaso",
+   "k": 1,
+   "lemma": "ghasa",
+   "pos": "N",
+   "meaning": "eating"
+  },
+  {
+   "n": 21,
+   "at": "25:375:0",
+   "word": "Tatrāyamādi",
+   "k": 0,
+   "lemma": "tatra",
+   "pos": "P",
+   "meaning": "there"
+  },
+  {
+   "n": 22,
+   "at": "18:249:13",
+   "word": "Na",
+   "k": 0,
+   "lemma": "na",
+   "pos": "P",
+   "meaning": "not"
+  },
+  {
+   "n": 23,
+   "at": "18:251:8",
+   "word": "mohasamaṁ",
+   "k": 0,
+   "lemma": "moha",
+   "pos": "N",
+   "meaning": "delusion"
+  },
+  {
+   "n": 24,
+   "at": "7:94:1",
+   "word": "Yassindriyāni",
+   "k": 1,
+   "lemma": "indriya",
+   "pos": "N",
+   "meaning": "sense faculty"
+  },
+  {
+   "n": 25,
+   "at": "8:102:9",
+   "word": "seyyo",
+   "k": 0,
+   "lemma": "seyya",
+   "pos": "N",
+   "meaning": "better"
+  },
+  {
+   "n": 26,
+   "at": "18:249:1",
+   "word": "Dadāti",
+   "k": 0,
+   "lemma": "dadāti",
+   "pos": "V",
+   "meaning": "to give"
+  },
+  {
+   "n": 27,
+   "at": "22:307:8",
+   "word": "nirayaṁ",
+   "k": 0,
+   "lemma": "niraya",
+   "pos": "N",
+   "meaning": "hell"
+  },
+  {
+   "n": 28,
+   "at": "9:127:10",
+   "word": "vijjatī",
+   "k": 0,
+   "lemma": "vijjati",
+   "pos": "V",
+   "meaning": "to be found"
+  },
+  {
+   "n": 29,
+   "at": "9:127:0",
+   "word": "Tayojanavatthu",
+   "k": 0,
+   "lemma": "ti",
+   "pos": "N",
+   "meaning": "three"
+  },
+  {
+   "n": 30,
+   "at": "16:211:1",
+   "word": "piyaṁ",
+   "k": 0,
+   "lemma": "piya",
+   "pos": "N",
+   "meaning": "pleasant"
+  }
+ ],
+ "setAside": []
+}

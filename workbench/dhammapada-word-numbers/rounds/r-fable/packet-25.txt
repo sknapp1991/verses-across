@@ -1,0 +1,25 @@
+# Round r: here meanings that are not one of their lemma's short-meaning senses (after the strict re-check changed some short meanings). place#k word | lemma~pos | short meaning | here now | verse
+
+1:7:1#0 Subhānupassiṁ | subha~N | beautiful; pleasant | the attractive | Mahākāḷattheravatthu Subhānupassiṁ viharantaṁ, indriyesu asaṁvutaṁ; Bhojanamhi cāmattaññuṁ, kusītaṁ hīnavīriyaṁ; Taṁ ve pasahati māro, vāto rukkhaṁva dubbalaṁ.
+1:8:0#1 Asubhānupassiṁ | subha~N | beautiful; pleasant | the attractive | Asubhānupassiṁ viharantaṁ, Indriyesu susaṁvutaṁ; Bhojanamhi ca mattaññuṁ, Saddhaṁ āraddhavīriyaṁ; Taṁ ve nappasahati māro, Vāto selaṁva pabbataṁ.
+13:168:7#0 sukhaṁ | sukha~N | happiness; pleasant | ease | Suddhodanavatthu Uttiṭṭhe nappamajjeyya, dhammaṁ sucaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+13:169:8#0 sukhaṁ | sukha~N | happiness; pleasant | ease | Dhammaṁ care sucaritaṁ, na naṁ duccaritaṁ care; Dhammacārī sukhaṁ seti, asmiṁ loke paramhi ca.
+14:193:13#0 sukhamedhati | sukha~N | happiness; pleasant | happily | Ānandattherapañhavatthu Dullabho purisājañño, na so sabbattha jāyati; Yattha so jāyati dhīro, taṁ kulaṁ sukhamedhati.
+15:201:8#0 sukhaṁ | sukha~N | happiness; pleasant | ease | Kosalaraññoparājayavatthu Jayaṁ veraṁ pasavati, dukkhaṁ seti parājito; Upasanto sukhaṁ seti, hitvā jayaparājayaṁ.
+15:205:1#1 Pavivekarasaṁ | rasa~N | flavour; juice | taste | Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+15:205:3#0 rasaṁ | rasa~N | flavour; juice | taste | Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+15:205:9#2 dhammapītirasaṁ | rasa~N | flavour; juice | taste | Tissattheravatthu Pavivekarasaṁ pitvā, rasaṁ upasamassa ca; Niddaro hoti nippāpo, dhammapītirasaṁ pivaṁ.
+15:206:5#0 sukho | sukha~N | happiness; pleasant | happy | Sakkavatthu Sāhu dassanamariyānaṁ, sannivāso sadā sukho; Adassanena bālānaṁ, niccameva sukhī siyā.
+23:326:7#1 yathāsukhaṁ | sukha~N | happiness; pleasant | liking | Sānusāmaṇeravatthu Idaṁ pure cittamacāri cārikaṁ, Yenicchakaṁ yatthakāmaṁ yathāsukhaṁ; Tadajjahaṁ niggahessāmi yoniso, Hatthippabhinnaṁ viya aṅkusaggaho.
+23:332:0#0 Sukhā | sukha~N | happiness; pleasant | happy | Sukhā matteyyatā loke, atho petteyyatā sukhā; Sukhā sāmaññatā loke, atho brahmaññatā sukhā.
+23:332:5#0 sukhā | sukha~N | happiness; pleasant | happy | Sukhā matteyyatā loke, atho petteyyatā sukhā; Sukhā sāmaññatā loke, atho brahmaññatā sukhā.
+23:332:6#0 Sukhā | sukha~N | happiness; pleasant | happy | Sukhā matteyyatā loke, atho petteyyatā sukhā; Sukhā sāmaññatā loke, atho brahmaññatā sukhā.
+23:332:11#0 sukhā | sukha~N | happiness; pleasant | happy | Sukhā matteyyatā loke, atho petteyyatā sukhā; Sukhā sāmaññatā loke, atho brahmaññatā sukhā.
+23:333:0#0 Sukhaṁ | sukha~N | happiness; pleasant | happy | Sukhaṁ yāva jarā sīlaṁ, sukhā saddhā patiṭṭhitā; Sukho paññāya paṭilābho, pāpānaṁ akaraṇaṁ sukhaṁ. Nāgavaggo tevīsatimo.
+23:333:4#0 sukhā | sukha~N | happiness; pleasant | happy | Sukhaṁ yāva jarā sīlaṁ, sukhā saddhā patiṭṭhitā; Sukho paññāya paṭilābho, pāpānaṁ akaraṇaṁ sukhaṁ. Nāgavaggo tevīsatimo.
+23:333:7#0 Sukho | sukha~N | happiness; pleasant | happy | Sukhaṁ yāva jarā sīlaṁ, sukhā saddhā patiṭṭhitā; Sukho paññāya paṭilābho, pāpānaṁ akaraṇaṁ sukhaṁ. Nāgavaggo tevīsatimo.
+23:333:12#0 sukhaṁ | sukha~N | happiness; pleasant | happy | Sukhaṁ yāva jarā sīlaṁ, sukhā saddhā patiṭṭhitā; Sukho paññāya paṭilābho, pāpānaṁ akaraṇaṁ sukhaṁ. Nāgavaggo tevīsatimo.
+24:354:4#1 Sabbarasaṁ | rasa~N | flavour; juice | taste | Sakkapañhavatthu Sabbadānaṁ dhammadānaṁ jināti, Sabbarasaṁ dhammaraso jināti; Sabbaratiṁ dhammarati jināti, Taṇhakkhayo sabbadukkhaṁ jināti.
+25:368:10#0 sukhaṁ | sukha~N | happiness; pleasant | happy | Sambahulabhikkhuvatthu Mettāvihārī yo bhikkhu, pasanno buddhasāsane; Adhigacche padaṁ santaṁ, saṅkhārūpasamaṁ sukhaṁ.
+25:379:8#0 sukhaṁ | sukha~N | happiness; pleasant | happily | Naṅgalakulattheravatthu Attanā codayattānaṁ, paṭimaṁsetha attanā; So attagutto satimā, sukhaṁ bhikkhu vihāhisi.
+25:381:9#0 sukhaṁ | sukha~N | happiness; pleasant | happy | Vakkalittheravatthu Pāmojjabahulo bhikkhu, pasanno buddhasāsane; Adhigacche padaṁ santaṁ, saṅkhārūpasamaṁ sukhaṁ.

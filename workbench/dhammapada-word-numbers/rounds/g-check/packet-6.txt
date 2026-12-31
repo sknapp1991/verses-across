@@ -1,0 +1,887 @@
+# Check packet 6: chapters 20-23. Each verse, then each word: place<TAB>word<TAB>components (lemma ~ pos ~ meaning shown here), split by " | "
+
+## 20:273  Maggānaṭṭhaṅgiko seṭṭho, saccānaṁ caturo padā; Virāgo seṭṭho dhammānaṁ, dvipadānañca cakkhumā.
+20:273:0	Maggānaṭṭhaṅgiko	magga ~ N ~ path | aṭṭhaṅgika ~ N ~ eightfold
+20:273:1	seṭṭho	seṭṭha ~ N ~ best
+20:273:2	saccānaṁ	sacca ~ N ~ truth
+20:273:3	caturo	catu ~ N ~ four
+20:273:4	padā	pada ~ N ~ word
+20:273:5	Virāgo	virāga ~ N ~ dispassion
+20:273:6	seṭṭho	seṭṭha ~ N ~ best
+20:273:7	dhammānaṁ	dhamma ~ N ~ phenomenon
+20:273:8	dvipadānañca	dvipada ~ N ~ two-footed (beings) | ca ~ P ~ and
+20:273:9	cakkhumā	cakkhumant ~ N ~ seeing one
+
+## 20:274  Eseva maggo natthañño, Dassanassa visuddhiyā; Etañhi tumhe paṭipajjatha, Mārassetaṁ pamohanaṁ.
+20:274:0	Eseva	eta ~ PRON ~ this | eva ~ P ~ only
+20:274:1	maggo	magga ~ N ~ path
+20:274:2	natthañño	na ~ P ~ not | atthi ~ V ~ is | añña ~ N ~ another
+20:274:3	Dassanassa	dassana ~ N ~ seeing
+20:274:4	visuddhiyā	visuddhi ~ N ~ purification
+20:274:5	Etañhi	eta ~ PRON ~ this | hi ~ P ~ indeed
+20:274:6	tumhe	tvaṁ ~ PRON ~ you
+20:274:7	paṭipajjatha	paṭipajjati ~ V ~ follow
+20:274:8	Mārassetaṁ	Māra ~ NAME ~ Māra (the tempter) | eta ~ PRON ~ this
+20:274:9	pamohanaṁ	pamohana ~ N ~ delusion
+
+## 20:275  Etañhi tumhe paṭipannā, dukkhassantaṁ karissatha; Akkhāto vo mayā maggo, aññāya sallakantanaṁ.
+20:275:0	Etañhi	eta ~ PRON ~ this | hi ~ P ~ indeed
+20:275:1	tumhe	tvaṁ ~ PRON ~ you
+20:275:2	paṭipannā	paṭipanna ~ N ~ entered on (the path)
+20:275:3	dukkhassantaṁ	dukkha ~ N ~ suffering | anta ~ N ~ end
+20:275:4	karissatha	karoti ~ V ~ make
+20:275:5	Akkhāto	akkhāta ~ N ~ taught
+20:275:6	vo	tvaṁ ~ PRON ~ to you
+20:275:7	mayā	ahaṁ ~ PRON ~ by me
+20:275:8	maggo	magga ~ N ~ path
+20:275:9	aññāya	ājānāti ~ V ~ understand
+20:275:10	sallakantanaṁ	salla ~ N ~ dart | kantana ~ N ~ removing
+
+## 20:276  Tumhehi kiccamātappaṁ, akkhātāro tathāgatā; Paṭipannā pamokkhanti, jhāyino mārabandhanā.
+20:276:0	Tumhehi	tvaṁ ~ PRON ~ by you
+20:276:1	kiccamātappaṁ	kicca ~ N ~ task | ātappa ~ N ~ ardour
+20:276:2	akkhātāro	akkhātar ~ N ~ teacher
+20:276:3	tathāgatā	paṭipanna ~ N ~ entered on (the path)
+20:276:4	Paṭipannā	paṭipanna ~ N ~ entered on (the path)
+20:276:5	pamokkhanti	pamuccati ~ V ~ be released
+20:276:6	jhāyino	jhāyin ~ N ~ meditator
+20:276:7	mārabandhanā	Māra ~ NAME ~ Māra (the tempter) | bandhana ~ N ~ bond
+
+## 20:277  Aniccalakkhaṇavatthu “Sabbe saṅkhārā aniccā”ti, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.
+20:277:0	Aniccalakkhaṇavatthu	a ~ P ~ not | nicca ~ N ~ permanent | lakkhaṇa ~ N ~ characteristic | vatthu ~ N ~ story
+20:277:1	Sabbe	sabba ~ N ~ all
+20:277:2	saṅkhārā	saṅkhāra ~ N ~ conditioned thing
+20:277:3	aniccā”ti	a ~ P ~ not | nicca ~ N ~ permanent | iti ~ P ~ thus (quotation mark)
+20:277:4	yadā	yadā ~ P ~ when
+20:277:5	paññāya	paññā ~ N ~ wisdom
+20:277:6	passati	passati ~ V ~ to see
+20:277:7	Atha	atha ~ P ~ then
+20:277:8	nibbindati	nibbindati ~ V ~ turn away
+20:277:9	dukkhe	dukkha ~ N ~ suffering
+20:277:10	esa	eta ~ PRON ~ this
+20:277:11	maggo	magga ~ N ~ path
+20:277:12	visuddhiyā	visuddhi ~ N ~ purification
+
+## 20:278  Dukkhalakkhaṇavatthu “Sabbe saṅkhārā dukkhā”ti, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.
+20:278:0	Dukkhalakkhaṇavatthu	dukkha ~ N ~ suffering | lakkhaṇa ~ N ~ characteristic | vatthu ~ N ~ story
+20:278:1	Sabbe	sabba ~ N ~ all
+20:278:2	saṅkhārā	saṅkhāra ~ N ~ conditioned thing
+20:278:3	dukkhā”ti	dukkha ~ N ~ suffering | iti ~ P ~ thus (quotation mark)
+20:278:4	yadā	yadā ~ P ~ when
+20:278:5	paññāya	paññā ~ N ~ wisdom
+20:278:6	passati	passati ~ V ~ to see
+20:278:7	Atha	atha ~ P ~ then
+20:278:8	nibbindati	nibbindati ~ V ~ turn away
+20:278:9	dukkhe	dukkha ~ N ~ suffering
+20:278:10	esa	eta ~ PRON ~ this
+20:278:11	maggo	magga ~ N ~ path
+20:278:12	visuddhiyā	visuddhi ~ N ~ purification
+
+## 20:279  Anattalakkhaṇavatthu “Sabbe dhammā anattā”ti, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.
+20:279:0	Anattalakkhaṇavatthu	a ~ P ~ not | attan ~ N ~ self | lakkhaṇa ~ N ~ characteristic | vatthu ~ N ~ story
+20:279:1	Sabbe	sabba ~ N ~ all
+20:279:2	dhammā	dhamma ~ N ~ things, phenomena
+20:279:3	anattā”ti	a ~ P ~ not | attan ~ N ~ self | iti ~ P ~ thus (quotation mark)
+20:279:4	yadā	yadā ~ P ~ when
+20:279:5	paññāya	paññā ~ N ~ wisdom
+20:279:6	passati	passati ~ V ~ to see
+20:279:7	Atha	atha ~ P ~ then
+20:279:8	nibbindati	nibbindati ~ V ~ turn away
+20:279:9	dukkhe	dukkha ~ N ~ suffering
+20:279:10	esa	eta ~ PRON ~ this
+20:279:11	maggo	magga ~ N ~ path
+20:279:12	visuddhiyā	visuddhi ~ N ~ purification
+
+## 20:280  Padhānakammikatissattheravatthu Uṭṭhānakālamhi anuṭṭhahāno, Yuvā balī ālasiyaṁ upeto; Saṁsannasaṅkappamano kusīto, Paññāya maggaṁ alaso na vindati.
+20:280:0	Padhānakammikatissattheravatthu	padhāna ~ N ~ striving | kammika ~ N ~ devoted to | Tissa ~ NAME ~ Tissa (name of several monks) | thera ~ N ~ senior monk | vatthu ~ N ~ story
+20:280:1	Uṭṭhānakālamhi	uṭṭhāna ~ N ~ effort | kāla ~ N ~ time
+20:280:2	anuṭṭhahāno	a ~ P ~ not | uṭṭhahati ~ V ~ exert oneself
+20:280:3	Yuvā	yuvan ~ N ~ young
+20:280:4	balī	balin ~ N ~ strong
+20:280:5	ālasiyaṁ	ālasiya ~ N ~ sloth
+20:280:6	upeto	saṁsanna ~ N ~ sunk | saṅkappa ~ N ~ thought | mano ~ N ~ mind
+20:280:7	Saṁsannasaṅkappamano	upeta ~ N ~ possessed of
+20:280:8	kusīto	kusīta ~ N ~ lazy
+20:280:9	Paññāya	paññā ~ N ~ wisdom
+20:280:10	maggaṁ	magga ~ N ~ path
+20:280:11	alaso	alasa ~ N ~ lazy
+20:280:12	na	na ~ P ~ not
+20:280:13	vindati	vindati ~ V ~ find
+
+## 20:281  Sūkarapetavatthu Vācānurakkhī manasā susaṁvuto, Kāyena ca nākusalaṁ kayirā; Ete tayo kammapathe visodhaye, Ārādhaye maggamisippaveditaṁ.
+20:281:0	Sūkarapetavatthu	sūkara ~ N ~ pig | peta ~ N ~ ghost | vatthu ~ N ~ story
+20:281:1	Vācānurakkhī	vācā ~ N ~ speech | anurakkhin ~ N ~ guarding
+20:281:2	manasā	mano ~ N ~ mind
+20:281:3	susaṁvuto	susaṁvuta ~ N ~ well restrained
+20:281:4	Kāyena	kāya ~ N ~ body
+20:281:5	ca	ca ~ P ~ and
+20:281:6	nākusalaṁ	na ~ P ~ not | a ~ P ~ not | kusala ~ N ~ wholesome
+20:281:7	kayirā	karoti ~ V ~ do
+20:281:8	Ete	eta ~ PRON ~ these
+20:281:9	tayo	ti ~ N ~ three
+20:281:10	kammapathe	kamma ~ N ~ action | patha ~ N ~ path
+20:281:11	visodhaye	visodheti ~ V ~ purify
+20:281:12	Ārādhaye	ārādheti ~ V ~ attain
+20:281:13	maggamisippaveditaṁ	magga ~ N ~ path | isi ~ N ~ sage | pavedita ~ N ~ made known
+
+## 20:282  Poṭṭhilattheravatthu Yogā ve jāyatī bhūri, ayogā bhūrisaṅkhayo; Etaṁ dvedhāpathaṁ ñatvā, bhavāya vibhavāya ca; Tathāttānaṁ niveseyya, yathā bhūri pavaḍḍhati.
+20:282:0	Poṭṭhilattheravatthu	Poṭṭhila ~ NAME ~ Poṭṭhila (a learned monk) | thera ~ N ~ senior monk | vatthu ~ N ~ story
+20:282:1	Yogā	yoga ~ N ~ practice
+20:282:2	ve	ve ~ P ~ indeed
+20:282:3	jāyatī	jāyati ~ V ~ is born
+20:282:4	bhūri	bhūri ~ N ~ wisdom
+20:282:5	ayogā	a ~ P ~ not | yoga ~ N ~ practice
+20:282:6	bhūrisaṅkhayo	bhūri ~ N ~ wisdom | saṅkhaya ~ N ~ loss
+20:282:7	Etaṁ	eta ~ PRON ~ this
+20:282:8	dvedhāpathaṁ	dvedhā ~ P ~ twofold | patha ~ N ~ path
+20:282:9	ñatvā	jānāti ~ V ~ to know
+20:282:10	bhavāya	bhava ~ N ~ growth
+20:282:11	vibhavāya	vibhava ~ N ~ decline
+20:282:12	ca	ca ~ P ~ and
+20:282:13	Tathāttānaṁ	tathā ~ P ~ so | attan ~ N ~ oneself
+20:282:14	niveseyya	niveseti ~ V ~ settle
+20:282:15	yathā	yathā ~ P ~ as
+20:282:16	bhūri	bhūri ~ N ~ wisdom
+20:282:17	pavaḍḍhati	pavaḍḍhati ~ V ~ grow
+
+## 20:283  Pañcamahallakabhikkhuvatthu Vanaṁ chindatha mā rukkhaṁ, vanato jāyate bhayaṁ; Chetvā vanañca vanathañca, nibbanā hotha bhikkhavo.
+20:283:0	Pañcamahallakabhikkhuvatthu	pañca ~ N ~ five | mahallaka ~ N ~ old | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+20:283:1	Vanaṁ	vana ~ N ~ forest
+20:283:2	chindatha	chindati ~ V ~ to cut
+20:283:3	mā	mā ~ P ~ do not
+20:283:4	rukkhaṁ	rukkha ~ N ~ tree
+20:283:5	vanato	vana ~ N ~ forest
+20:283:6	jāyate	jāyati ~ V ~ is born
+20:283:7	bhayaṁ	bhaya ~ N ~ fear
+20:283:8	Chetvā	chindati ~ V ~ to cut
+20:283:9	vanañca	vana ~ N ~ forest | ca ~ P ~ and
+20:283:10	vanathañca	vanatha ~ N ~ undergrowth | ca ~ P ~ and
+20:283:11	nibbanā	nibbana ~ N ~ free from the forest (of desire)
+20:283:12	hotha	hoti ~ V ~ be
+20:283:13	bhikkhavo	bhikkhu ~ N ~ monk (bhikkhu)
+
+## 20:284  Yāva hi vanatho na chijjati, Aṇumattopi narassa nārisu; Paṭibaddhamanova tāva so, Vaccho khīrapakova mātari.
+20:284:0	Yāva	yāva ~ P ~ as long as
+20:284:1	hi	hi ~ P ~ indeed
+20:284:2	vanatho	vanatha ~ N ~ desire
+20:284:3	na	na ~ P ~ not
+20:284:4	chijjati	chijjati ~ V ~ to be cut
+20:284:5	Aṇumattopi	aṇu ~ N ~ small | matta ~ N ~ measure | api ~ P ~ even
+20:284:6	narassa	nara ~ N ~ man
+20:284:7	nārisu	nārī ~ N ~ woman
+20:284:8	Paṭibaddhamanova	paṭibaddha ~ N ~ bound | mano ~ N ~ mind | eva ~ P ~ just
+20:284:9	tāva	tāva ~ P ~ so long
+20:284:10	so	ta ~ PRON ~ he
+20:284:11	Vaccho	vaccha ~ N ~ calf
+20:284:12	khīrapakova	khīrapaka ~ N ~ suckling | iva ~ P ~ like
+20:284:13	mātari	mātar ~ N ~ mother
+
+## 20:285  Suvaṇṇakārattheravatthu Ucchinda sinehamattano, Kumudaṁ sāradikaṁva pāṇinā; Santimaggameva brūhaya, Nibbānaṁ sugatena desitaṁ.
+20:285:0	Suvaṇṇakārattheravatthu	suvaṇṇakāra ~ N ~ goldsmith | thera ~ N ~ senior monk | vatthu ~ N ~ story
+20:285:1	Ucchinda	ucchindati ~ V ~ cut off
+20:285:2	sinehamattano	sineha ~ N ~ affection | attan ~ N ~ oneself
+20:285:3	Kumudaṁ	kumuda ~ N ~ white water lily
+20:285:4	sāradikaṁva	sāradika ~ N ~ autumnal | iva ~ P ~ like
+20:285:5	pāṇinā	pāṇi ~ N ~ hand
+20:285:6	Santimaggameva	santi ~ N ~ peace | magga ~ N ~ path | eva ~ P ~ only
+20:285:7	brūhaya	brūheti ~ V ~ cultivate
+20:285:8	Nibbānaṁ	nibbāna ~ N ~ nibbana
+20:285:9	sugatena	sugata ~ N ~ Sugata (the Buddha)
+20:285:10	desitaṁ	desita ~ N ~ taught
+
+## 20:286  Mahādhanavāṇijavatthu Idha vassaṁ vasissāmi, idha hemantagimhisu; Iti bālo vicinteti, antarāyaṁ na bujjhati.
+20:286:0	Mahādhanavāṇijavatthu	Mahādhana ~ NAME ~ Mahādhana (a merchant) | vāṇija ~ N ~ merchant | vatthu ~ N ~ story
+20:286:1	Idha	idha ~ P ~ here
+20:286:2	vassaṁ	vassa ~ N ~ rainy season
+20:286:3	vasissāmi	vasati ~ V ~ live
+20:286:4	idha	idha ~ P ~ here
+20:286:5	hemantagimhisu	hemanta ~ N ~ winter | gimha ~ N ~ summer
+20:286:6	Iti	iti ~ P ~ thus (quotation mark)
+20:286:7	bālo	bāla ~ N ~ fool
+20:286:8	vicinteti	vicinteti ~ V ~ think
+20:286:9	antarāyaṁ	antarāya ~ N ~ danger
+20:286:10	na	na ~ P ~ not
+20:286:11	bujjhati	bujjhati ~ V ~ realise
+
+## 20:287  Kisāgotamīvatthu Taṁ puttapasusammattaṁ, byāsattamanasaṁ naraṁ; Suttaṁ gāmaṁ mahoghova, maccu ādāya gacchati.
+20:287:0	Kisāgotamīvatthu	Kisāgotamī ~ NAME ~ Kisāgotamī (a nun) | vatthu ~ N ~ story
+20:287:1	Taṁ	ta ~ PRON ~ that
+20:287:2	puttapasusammattaṁ	putta ~ N ~ son | pasu ~ N ~ cattle | sammatta ~ N ~ infatuated
+20:287:3	byāsattamanasaṁ	byāsatta ~ N ~ attached | mano ~ N ~ mind
+20:287:4	naraṁ	nara ~ N ~ man
+20:287:5	Suttaṁ	sutta ~ N ~ sleeping
+20:287:6	gāmaṁ	gāma ~ N ~ village
+20:287:7	mahoghova	mahant ~ N ~ great | ogha ~ N ~ flood | iva ~ P ~ like
+20:287:8	maccu	maccu ~ N ~ death
+20:287:9	ādāya	ādiyati ~ V ~ take
+20:287:10	gacchati	gacchati ~ V ~ to go
+
+## 20:288  Paṭācārāvatthu Na santi puttā tāṇāya, na pitā nāpi bandhavā; Antakenādhipannassa, natthi ñātīsu tāṇatā.
+20:288:0	Paṭācārāvatthu	Paṭācārā ~ NAME ~ Paṭācārā (a nun) | vatthu ~ N ~ story
+20:288:1	Na	na ~ P ~ not
+20:288:2	santi	atthi ~ V ~ are
+20:288:3	puttā	putta ~ N ~ son
+20:288:4	tāṇāya	tāṇa ~ N ~ protection
+20:288:5	na	na ~ P ~ not
+20:288:6	pitā	pitar ~ N ~ father
+20:288:7	nāpi	na ~ P ~ not | api ~ P ~ even
+20:288:8	bandhavā	bandhava ~ N ~ kinsman
+20:288:9	Antakenādhipannassa	antaka ~ N ~ death | adhipanna ~ N ~ seized
+20:288:10	natthi	na ~ P ~ not | atthi ~ V ~ is
+20:288:11	ñātīsu	ñāti ~ N ~ relative
+20:288:12	tāṇatā	tāṇatā ~ N ~ protection
+
+## 20:289  Etamatthavasaṁ ñatvā, paṇḍito sīlasaṁvuto; Nibbānagamanaṁ maggaṁ, khippameva visodhaye. Maggavaggo vīsatimo.
+20:289:0	Etamatthavasaṁ	eta ~ PRON ~ this | attha ~ N ~ meaning | vasa ~ N ~ power
+20:289:1	ñatvā	jānāti ~ V ~ to know
+20:289:2	paṇḍito	paṇḍita ~ N ~ wise person
+20:289:3	sīlasaṁvuto	sīla ~ N ~ ethical conduct | saṁvuta ~ N ~ restrained
+20:289:4	Nibbānagamanaṁ	nibbāna ~ N ~ nibbana | gamana ~ N ~ going
+20:289:5	maggaṁ	magga ~ N ~ path
+20:289:6	khippameva	khippa ~ N ~ quickly | eva ~ P ~ just
+20:289:7	visodhaye	visodheti ~ V ~ purify
+20:289:8	Maggavaggo	magga ~ N ~ path | vagga ~ N ~ chapter
+20:289:9	vīsatimo	vīsatima ~ N ~ twentieth
+
+## 21:290  Mattāsukhapariccāgā, passe ce vipulaṁ sukhaṁ; Caje mattāsukhaṁ dhīro, sampassaṁ vipulaṁ sukhaṁ.
+21:290:0	Mattāsukhapariccāgā	mattā ~ N ~ small amount | sukha ~ N ~ happiness | pariccāga ~ N ~ giving up
+21:290:1	passe	passati ~ V ~ to see
+21:290:2	ce	ce ~ P ~ if
+21:290:3	vipulaṁ	vipula ~ N ~ great
+21:290:4	sukhaṁ	sukha ~ N ~ happiness
+21:290:5	Caje	cajati ~ V ~ give up
+21:290:6	mattāsukhaṁ	mattā ~ N ~ small amount | sukha ~ N ~ happiness
+21:290:7	dhīro	dhīra ~ N ~ wise
+21:290:8	sampassaṁ	sampassati ~ V ~ see
+21:290:9	vipulaṁ	vipula ~ N ~ great
+21:290:10	sukhaṁ	sukha ~ N ~ happiness
+
+## 21:291  Kukkuṭaṇḍakhādikāvatthu Paradukkhūpadhānena, attano sukhamicchati; Verasaṁsaggasaṁsaṭṭho, verā so na parimuccati.
+21:291:0	Kukkuṭaṇḍakhādikāvatthu	kukkuṭa ~ N ~ hen | aṇḍa ~ N ~ egg | khādaka ~ N ~ eater | vatthu ~ N ~ story
+21:291:1	Paradukkhūpadhānena	para ~ N ~ others | dukkha ~ N ~ suffering | upadhāna ~ N ~ causing
+21:291:2	attano	attan ~ N ~ oneself
+21:291:3	sukhamicchati	sukha ~ N ~ happiness | icchati ~ V ~ wish
+21:291:4	Verasaṁsaggasaṁsaṭṭho	vera ~ N ~ enmity | saṁsagga ~ N ~ contact | saṁsaṭṭha ~ N ~ entangled
+21:291:5	verā	vera ~ N ~ enmity
+21:291:6	so	ta ~ PRON ~ he
+21:291:7	na	na ~ P ~ not
+21:291:8	parimuccati	parimuccati ~ V ~ to be freed
+
+## 21:292  Bhaddiyānaṁbhikkhūnaṁvatthu Yañhi kiccaṁ apaviddhaṁ, akiccaṁ pana karīyati; Unnaḷānaṁ pamattānaṁ, tesaṁ vaḍḍhanti āsavā.
+21:292:0	Bhaddiyānaṁbhikkhūnaṁvatthu	Bhaddiya ~ NAME ~ Bhaddiya (a town) | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+21:292:1	Yañhi	ya ~ PRON ~ what | hi ~ P ~ indeed
+21:292:2	kiccaṁ	kicca ~ N ~ duty
+21:292:3	apaviddhaṁ	apaviddha ~ N ~ neglected
+21:292:4	akiccaṁ	a ~ P ~ not | kicca ~ N ~ duty
+21:292:5	pana	pana ~ P ~ but
+21:292:6	karīyati	karīyati ~ V ~ to be done
+21:292:7	Unnaḷānaṁ	unnaḷa ~ N ~ arrogant
+21:292:8	pamattānaṁ	pamatta ~ N ~ heedless
+21:292:9	tesaṁ	ta ~ PRON ~ their
+21:292:10	vaḍḍhanti	vaḍḍhati ~ V ~ grow
+21:292:11	āsavā	āsava ~ N ~ taint
+
+## 21:293  Yesañca susamāraddhā, niccaṁ kāyagatā sati; Akiccaṁ te na sevanti, kicce sātaccakārino; Satānaṁ sampajānānaṁ, atthaṁ gacchanti āsavā.
+21:293:0	Yesañca	ya ~ PRON ~ whose | ca ~ P ~ and
+21:293:1	susamāraddhā	susamāraddha ~ N ~ well established
+21:293:2	niccaṁ	nicca ~ N ~ always
+21:293:3	kāyagatā	kāya ~ N ~ body | gata ~ N ~ gone to
+21:293:4	sati	sati ~ N ~ mindfulness
+21:293:5	Akiccaṁ	a ~ P ~ not | kicca ~ N ~ duty
+21:293:6	te	ta ~ PRON ~ they
+21:293:7	na	na ~ P ~ not
+21:293:8	sevanti	sevati ~ V ~ practise
+21:293:9	kicce	kicca ~ N ~ duty
+21:293:10	sātaccakārino	sātacca ~ N ~ persistence | kārin ~ N ~ doer
+21:293:11	Satānaṁ	sata ~ N ~ hundred
+21:293:12	sampajānānaṁ	sampajāna ~ N ~ clearly knowing
+21:293:13	atthaṁ	attha ~ N ~ disappearance
+21:293:14	gacchanti	gacchati ~ V ~ to go
+21:293:15	āsavā	āsava ~ N ~ taint
+
+## 21:294  Lakuṇḍakabhaddiyavatthu Mātaraṁ pitaraṁ hantvā, rājāno dve ca khattiye; Raṭṭhaṁ sānucaraṁ hantvā, anīgho yāti brāhmaṇo.
+21:294:0	Lakuṇḍakabhaddiyavatthu	Lakuṇḍakabhaddiya ~ NAME ~ Lakuṇḍaka Bhaddiya (a monk) | vatthu ~ N ~ story
+21:294:1	Mātaraṁ	mātar ~ N ~ mother
+21:294:2	pitaraṁ	pitar ~ N ~ father
+21:294:3	hantvā	hanati ~ V ~ kill
+21:294:4	rājāno	rājan ~ N ~ king
+21:294:5	dve	dvi ~ N ~ two
+21:294:6	ca	ca ~ P ~ and
+21:294:7	khattiye	khattiya ~ N ~ khattiya
+21:294:8	Raṭṭhaṁ	raṭṭha ~ N ~ kingdom
+21:294:9	sānucaraṁ	sa ~ N ~ own | anucara ~ N ~ follower
+21:294:10	hantvā	hanati ~ V ~ kill
+21:294:11	anīgho	a ~ P ~ not | nīgha ~ N ~ trouble
+21:294:12	yāti	yāti ~ V ~ to go
+21:294:13	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+
+## 21:295  Mātaraṁ pitaraṁ hantvā, rājāno dve ca sotthiye; Veyagghapañcamaṁ hantvā, anīgho yāti brāhmaṇo.
+21:295:0	Mātaraṁ	mātar ~ N ~ mother
+21:295:1	pitaraṁ	pitar ~ N ~ father
+21:295:2	hantvā	hanati ~ V ~ kill
+21:295:3	rājāno	rājan ~ N ~ king
+21:295:4	dve	dvi ~ N ~ two
+21:295:5	ca	ca ~ P ~ and
+21:295:6	sotthiye	sotthiya ~ N ~ learned brahmin
+21:295:7	Veyagghapañcamaṁ	veyyaggha ~ N ~ of a tiger | pañcama ~ N ~ fifth
+21:295:8	hantvā	hanati ~ V ~ kill
+21:295:9	anīgho	a ~ P ~ not | nīgha ~ N ~ trouble
+21:295:10	yāti	yāti ~ V ~ to go
+21:295:11	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+
+## 21:296  Dārusākaṭikaputtavatthu Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ buddhagatā sati.
+21:296:0	Dārusākaṭikaputtavatthu	dāru ~ N ~ wood | sākaṭika ~ N ~ carter | putta ~ N ~ son | vatthu ~ N ~ story
+21:296:1	Suppabuddhaṁ	suppabuddha ~ N ~ well awakened
+21:296:2	pabujjhanti	pabujjhati ~ V ~ to wake up
+21:296:3	sadā	sadā ~ P ~ always
+21:296:4	gotamasāvakā	Gotama ~ NAME ~ Gotama (the Buddha's clan name) | sāvaka ~ N ~ disciple
+21:296:5	Yesaṁ	ya ~ PRON ~ whose
+21:296:6	divā	divā ~ P ~ by day
+21:296:7	ca	ca ~ P ~ and
+21:296:8	ratto	ratti ~ N ~ night
+21:296:9	ca	ca ~ P ~ and
+21:296:10	niccaṁ	nicca ~ N ~ always
+21:296:11	buddhagatā	buddha ~ N ~ Buddha | gata ~ N ~ gone to
+21:296:12	sati	sati ~ N ~ mindfulness
+
+## 21:297  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ dhammagatā sati.
+21:297:0	Suppabuddhaṁ	suppabuddha ~ N ~ well awakened
+21:297:1	pabujjhanti	pabujjhati ~ V ~ to wake up
+21:297:2	sadā	sadā ~ P ~ always
+21:297:3	gotamasāvakā	Gotama ~ NAME ~ Gotama (the Buddha's clan name) | sāvaka ~ N ~ disciple
+21:297:4	Yesaṁ	ya ~ PRON ~ whose
+21:297:5	divā	divā ~ P ~ by day
+21:297:6	ca	ca ~ P ~ and
+21:297:7	ratto	ratti ~ N ~ night
+21:297:8	ca	ca ~ P ~ and
+21:297:9	niccaṁ	nicca ~ N ~ always
+21:297:10	dhammagatā	dhamma ~ N ~ the Dhamma (teaching) | gata ~ N ~ gone to
+21:297:11	sati	sati ~ N ~ mindfulness
+
+## 21:298  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ saṅghagatā sati.
+21:298:0	Suppabuddhaṁ	suppabuddha ~ N ~ well awakened
+21:298:1	pabujjhanti	pabujjhati ~ V ~ to wake up
+21:298:2	sadā	sadā ~ P ~ always
+21:298:3	gotamasāvakā	Gotama ~ NAME ~ Gotama (the Buddha's clan name) | sāvaka ~ N ~ disciple
+21:298:4	Yesaṁ	ya ~ PRON ~ whose
+21:298:5	divā	divā ~ P ~ by day
+21:298:6	ca	ca ~ P ~ and
+21:298:7	ratto	ratti ~ N ~ night
+21:298:8	ca	ca ~ P ~ and
+21:298:9	niccaṁ	nicca ~ N ~ always
+21:298:10	saṅghagatā	saṅgha ~ N ~ Sangha | gata ~ N ~ gone to
+21:298:11	sati	sati ~ N ~ mindfulness
+
+## 21:299  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ kāyagatā sati.
+21:299:0	Suppabuddhaṁ	suppabuddha ~ N ~ well awakened
+21:299:1	pabujjhanti	pabujjhati ~ V ~ to wake up
+21:299:2	sadā	sadā ~ P ~ always
+21:299:3	gotamasāvakā	Gotama ~ NAME ~ Gotama (the Buddha's clan name) | sāvaka ~ N ~ disciple
+21:299:4	Yesaṁ	ya ~ PRON ~ whose
+21:299:5	divā	divā ~ P ~ by day
+21:299:6	ca	ca ~ P ~ and
+21:299:7	ratto	ratti ~ N ~ night
+21:299:8	ca	ca ~ P ~ and
+21:299:9	niccaṁ	nicca ~ N ~ always
+21:299:10	kāyagatā	kāya ~ N ~ body | gata ~ N ~ gone to
+21:299:11	sati	sati ~ N ~ mindfulness
+
+## 21:300  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, ahiṁsāya rato mano.
+21:300:0	Suppabuddhaṁ	suppabuddha ~ N ~ well awakened
+21:300:1	pabujjhanti	pabujjhati ~ V ~ to wake up
+21:300:2	sadā	sadā ~ P ~ always
+21:300:3	gotamasāvakā	Gotama ~ NAME ~ Gotama (the Buddha's clan name) | sāvaka ~ N ~ disciple
+21:300:4	Yesaṁ	ya ~ PRON ~ whose
+21:300:5	divā	divā ~ P ~ by day
+21:300:6	ca	ca ~ P ~ and
+21:300:7	ratto	ratti ~ N ~ night
+21:300:8	ca	ca ~ P ~ and
+21:300:9	ahiṁsāya	a ~ P ~ not | hiṁsā ~ N ~ harm
+21:300:10	rato	rata ~ N ~ delighting in
+21:300:11	mano	mano ~ N ~ mind
+
+## 21:301  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, bhāvanāya rato mano.
+21:301:0	Suppabuddhaṁ	suppabuddha ~ N ~ well awakened
+21:301:1	pabujjhanti	pabujjhati ~ V ~ to wake up
+21:301:2	sadā	sadā ~ P ~ always
+21:301:3	gotamasāvakā	Gotama ~ NAME ~ Gotama (the Buddha's clan name) | sāvaka ~ N ~ disciple
+21:301:4	Yesaṁ	ya ~ PRON ~ whose
+21:301:5	divā	divā ~ P ~ by day
+21:301:6	ca	ca ~ P ~ and
+21:301:7	ratto	ratti ~ N ~ night
+21:301:8	ca	ca ~ P ~ and
+21:301:9	bhāvanāya	bhāvanā ~ N ~ development
+21:301:10	rato	rata ~ N ~ delighting in
+21:301:11	mano	mano ~ N ~ mind
+
+## 21:302  Vajjiputtakabhikkhuvatthu Duppabbajjaṁ durabhiramaṁ, Durāvāsā gharā dukhā; Dukkhosamānasaṁvāso, Dukkhānupatitaddhagū; Tasmā na caddhagū siyā, Na ca dukkhānupatito siyā.
+21:302:0	Vajjiputtakabhikkhuvatthu	Vajjiputtaka ~ NAME ~ Vajjiputtaka (a monk of the Vajjis) | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+21:302:1	Duppabbajjaṁ	duppabbajja ~ N ~ hard to go forth
+21:302:2	durabhiramaṁ	durabhirama ~ N ~ hard to delight in
+21:302:3	Durāvāsā	durāvāsa ~ N ~ hard to live in
+21:302:4	gharā	ghara ~ N ~ house
+21:302:5	dukhā	dukkha ~ N ~ suffering
+21:302:6	Dukkhosamānasaṁvāso	dukkha ~ N ~ suffering | a ~ P ~ not | samāna ~ N ~ equal | saṁvāsa ~ N ~ living together
+21:302:7	Dukkhānupatitaddhagū	dukkha ~ N ~ suffering | anupatita ~ N ~ afflicted
+21:302:8	Tasmā	tasmā ~ P ~ therefore
+21:302:9	na	na ~ P ~ not
+21:302:10	caddhagū	ca ~ P ~ and | addhagū ~ N ~ traveller (on the long road)
+21:302:11	siyā	atthi ~ V ~ be
+21:302:12	Na	na ~ P ~ not
+21:302:13	ca	ca ~ P ~ and
+21:302:14	dukkhānupatito	dukkha ~ N ~ suffering | anupatita ~ N ~ afflicted
+21:302:15	siyā	atthi ~ V ~ be
+
+## 21:303  Cittagahapativatthu Saddho sīlena sampanno, yasobhogasamappito; Yaṁ yaṁ padesaṁ bhajati, tattha tattheva pūjito.
+21:303:0	Cittagahapativatthu	Citta ~ NAME ~ Citta (a householder) | gahapati ~ N ~ householder | vatthu ~ N ~ story
+21:303:1	Saddho	saddha ~ N ~ faithful
+21:303:2	sīlena	sīla ~ N ~ ethical conduct
+21:303:3	sampanno	sampanna ~ N ~ accomplished
+21:303:4	yasobhogasamappito	yaso ~ N ~ fame | bhoga ~ N ~ wealth | samappita ~ N ~ possessed of
+21:303:5	Yaṁ	ya ~ PRON ~ whatever
+21:303:6	yaṁ	ya ~ PRON ~ whatever
+21:303:7	padesaṁ	padesa ~ N ~ region
+21:303:8	bhajati	bhajati ~ V ~ resort to
+21:303:9	tattha	tattha ~ P ~ there
+21:303:10	tattheva	tattha ~ P ~ there | eva ~ P ~ just
+21:303:11	pūjito	pūjita ~ N ~ honoured
+
+## 21:304  Cūḷasubhaddāvatthu Dūre santo pakāsenti, himavantova pabbato; Asantettha na dissanti, rattiṁ khittā yathā sarā.
+21:304:0	Cūḷasubhaddāvatthu	Cūḷasubhaddā ~ NAME ~ Cūḷasubhaddā (Anāthapiṇḍika's daughter) | vatthu ~ N ~ story
+21:304:1	Dūre	dūra ~ N ~ far
+21:304:2	santo	sant ~ N ~ good
+21:304:3	pakāsenti	pakāseti ~ V ~ shine
+21:304:4	himavantova	himavant ~ N ~ Himalaya | iva ~ P ~ like
+21:304:5	pabbato	pabbata ~ N ~ mountain
+21:304:6	Asantettha	a ~ P ~ not | sant ~ N ~ good | ettha ~ P ~ here
+21:304:7	na	na ~ P ~ not
+21:304:8	dissanti	dissati ~ V ~ be seen
+21:304:9	rattiṁ	ratti ~ N ~ night
+21:304:10	khittā	khitta ~ N ~ thrown
+21:304:11	yathā	yathā ~ P ~ as
+21:304:12	sarā	sara ~ N ~ arrow
+
+## 21:305  Ekavihārittheravatthu Ekāsanaṁ ekaseyyaṁ, eko caramatandito; Eko damayamattānaṁ, vanante ramito siyā. Pakiṇṇakavaggo ekavīsatimo.
+21:305:0	Ekavihārittheravatthu	Ekavihārin ~ NAME ~ Ekavihārin (a monk who lived alone) | thera ~ N ~ senior monk | vatthu ~ N ~ story
+21:305:1	Ekāsanaṁ	eka ~ N ~ alone | āsana ~ N ~ seat
+21:305:2	ekaseyyaṁ	eka ~ N ~ alone | seyyā ~ N ~ lying down
+21:305:3	eko	eka ~ N ~ alone
+21:305:4	caramatandito	carati ~ V ~ live | a ~ P ~ not | tandita ~ N ~ weary
+21:305:5	Eko	eka ~ N ~ alone
+21:305:6	damayamattānaṁ	dameti ~ V ~ tame | attan ~ N ~ oneself
+21:305:7	vanante	vana ~ N ~ forest | anta ~ N ~ edge
+21:305:8	ramito	ramita ~ N ~ delighted
+21:305:9	siyā	atthi ~ V ~ be
+21:305:10	Pakiṇṇakavaggo	pakiṇṇaka ~ N ~ miscellaneous | vagga ~ N ~ chapter
+21:305:11	ekavīsatimo	ekavīsatima ~ N ~ twenty-first
+
+## 22:306  Abhūtavādī nirayaṁ upeti, Yo vāpi katvā na karomi cāha; Ubhopi te pecca samā bhavanti, Nihīnakammā manujā parattha.
+22:306:0	Abhūtavādī	a ~ P ~ not | bhūta ~ N ~ true, real | vādin ~ N ~ speaker
+22:306:1	nirayaṁ	niraya ~ N ~ hell
+22:306:2	upeti	upeti ~ V ~ come to
+22:306:3	Yo	ya ~ PRON ~ who
+22:306:4	vāpi	vā ~ P ~ or | api ~ P ~ also
+22:306:5	katvā	karoti ~ V ~ do
+22:306:6	na	na ~ P ~ not
+22:306:7	karomi	karoti ~ V ~ do
+22:306:8	cāha	ca ~ P ~ and | āha ~ V ~ to say
+22:306:9	Ubhopi	ubha ~ N ~ both | api ~ P ~ also
+22:306:10	te	ta ~ PRON ~ they
+22:306:11	pecca	pecca ~ P ~ after death
+22:306:12	samā	sama ~ N ~ equal
+22:306:13	bhavanti	bhavati ~ V ~ become
+22:306:14	Nihīnakammā	nihīna ~ N ~ low | kamma ~ N ~ deed
+22:306:15	manujā	manuja ~ N ~ human being
+22:306:16	parattha	parattha ~ P ~ in the next world
+
+## 22:307  Duccaritaphalapīḷitavatthu Kāsāvakaṇṭhā bahavo, pāpadhammā asaññatā; Pāpā pāpehi kammehi, nirayaṁ te upapajjare.
+22:307:0	Duccaritaphalapīḷitavatthu	duccarita ~ N ~ misconduct | phala ~ N ~ result | pīḷita ~ N ~ oppressed | vatthu ~ N ~ story
+22:307:1	Kāsāvakaṇṭhā	kāsāva ~ N ~ ochre robe | kaṇṭha ~ N ~ neck
+22:307:2	bahavo	bahu ~ N ~ many
+22:307:3	pāpadhammā	pāpa ~ N ~ evil | dhamma ~ N ~ nature, quality
+22:307:4	asaññatā	a ~ P ~ not | saññata ~ N ~ restrained
+22:307:5	Pāpā	pāpa ~ N ~ evil
+22:307:6	pāpehi	pāpa ~ N ~ evil
+22:307:7	kammehi	kamma ~ N ~ deed
+22:307:8	nirayaṁ	niraya ~ N ~ hell
+22:307:9	te	ta ~ PRON ~ they
+22:307:10	upapajjare	upapajjati ~ V ~ be reborn
+
+## 22:308  Vaggumudātīriyabhikkhuvatthu Seyyo ayoguḷo bhutto, tatto aggisikhūpamo; Yañce bhuñjeyya dussīlo, raṭṭhapiṇḍamasaññato.
+22:308:0	Vaggumudātīriyabhikkhuvatthu	Vaggumudā ~ NAME ~ Vaggumudā (a river) | tīriya ~ N ~ living on the bank (of) | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+22:308:1	Seyyo	seyya ~ N ~ better
+22:308:2	ayoguḷo	ayo ~ N ~ iron | guḷa ~ N ~ ball
+22:308:3	bhutto	bhutta ~ N ~ eaten
+22:308:4	tatto	tatta ~ N ~ heated
+22:308:5	aggisikhūpamo	aggi ~ N ~ fire | sikhā ~ N ~ flame | upama ~ N ~ like
+22:308:6	Yañce	ya ~ PRON ~ than that | ce ~ P ~ if
+22:308:7	bhuñjeyya	bhuñjati ~ V ~ to eat
+22:308:8	dussīlo	dussīla ~ N ~ immoral
+22:308:9	raṭṭhapiṇḍamasaññato	raṭṭha ~ N ~ country | piṇḍa ~ N ~ almsfood | a ~ P ~ not | saññata ~ N ~ restrained
+
+## 22:309  Khemakaseṭṭhiputtavatthu Cattāri ṭhānāni naro pamatto, Āpajjati paradārūpasevī; Apuññalābhaṁ na nikāmaseyyaṁ, Nindaṁ tatīyaṁ nirayaṁ catutthaṁ.
+22:309:0	Khemakaseṭṭhiputtavatthu	Khemaka ~ NAME ~ Khemaka (a merchant's son) | seṭṭhi ~ N ~ rich merchant | putta ~ N ~ son | vatthu ~ N ~ story
+22:309:1	Cattāri	catu ~ N ~ four
+22:309:2	ṭhānāni	ṭhāna ~ N ~ state
+22:309:3	naro	nara ~ N ~ man
+22:309:4	pamatto	pamatta ~ N ~ heedless
+22:309:5	Āpajjati	āpajjati ~ V ~ incur
+22:309:6	paradārūpasevī	para ~ N ~ another | dāra ~ N ~ wife | upasevin ~ N ~ consorting with
+22:309:7	Apuññalābhaṁ	a ~ P ~ not | puñña ~ N ~ merit | lābha ~ N ~ gain
+22:309:8	na	na ~ P ~ not
+22:309:9	nikāmaseyyaṁ	nikāma ~ N ~ as one wishes | seyyā ~ N ~ lying down
+22:309:10	Nindaṁ	nindā ~ N ~ blame
+22:309:11	tatīyaṁ	tatiya ~ N ~ third
+22:309:12	nirayaṁ	niraya ~ N ~ hell
+22:309:13	catutthaṁ	catuttha ~ N ~ fourth
+
+## 22:310  Apuññalābho ca gatī ca pāpikā, Bhītassa bhītāya ratī ca thokikā; Rājā ca daṇḍaṁ garukaṁ paṇeti, Tasmā naro paradāraṁ na seve.
+22:310:0	Apuññalābho	a ~ P ~ not | puñña ~ N ~ merit | lābha ~ N ~ gain
+22:310:1	ca	ca ~ P ~ and
+22:310:2	gatī	gati ~ N ~ rebirth state
+22:310:3	ca	ca ~ P ~ and
+22:310:4	pāpikā	pāpaka ~ N ~ evil
+22:310:5	Bhītassa	bhīta ~ N ~ frightened
+22:310:6	bhītāya	bhīta ~ N ~ frightened
+22:310:7	ratī	rati ~ N ~ delight
+22:310:8	ca	ca ~ P ~ and
+22:310:9	thokikā	thokika ~ N ~ brief
+22:310:10	Rājā	rājan ~ N ~ king
+22:310:11	ca	ca ~ P ~ and
+22:310:12	daṇḍaṁ	daṇḍa ~ N ~ punishment
+22:310:13	garukaṁ	garuka ~ N ~ heavy
+22:310:14	paṇeti	paṇeti ~ V ~ impose
+22:310:15	Tasmā	tasmā ~ P ~ therefore
+22:310:16	naro	nara ~ N ~ man
+22:310:17	paradāraṁ	para ~ N ~ another | dāra ~ N ~ wife
+22:310:18	na	na ~ P ~ not
+22:310:19	seve	sevati ~ V ~ associate with
+
+## 22:311  Dubbacabhikkhuvatthu Kuso yathā duggahito, hatthamevānukantati; Sāmaññaṁ dupparāmaṭṭhaṁ, nirayāyupakaḍḍhati.
+22:311:0	Dubbacabhikkhuvatthu	dubbaca ~ N ~ difficult to admonish | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+22:311:1	Kuso	kusa ~ N ~ kusa grass
+22:311:2	yathā	yathā ~ P ~ just as
+22:311:3	duggahito	duggahita ~ N ~ wrongly grasped
+22:311:4	hatthamevānukantati	hattha ~ N ~ hand | eva ~ P ~ just | anukantati ~ V ~ to cut
+22:311:5	Sāmaññaṁ	sāmañña ~ N ~ monastic life
+22:311:6	dupparāmaṭṭhaṁ	dupparāmaṭṭha ~ N ~ wrongly handled
+22:311:7	nirayāyupakaḍḍhati	niraya ~ N ~ hell | upakaḍḍhati ~ V ~ to drag down
+
+## 22:312  Yaṁ kiñci sithilaṁ kammaṁ, saṅkiliṭṭhañca yaṁ vataṁ; Saṅkassaraṁ brahmacariyaṁ, na taṁ hoti mahapphalaṁ.
+22:312:0	Yaṁ	ya ~ PRON ~ whatever
+22:312:1	kiñci	ka ~ PRON ~ what | ci ~ P ~ any (indefinite)
+22:312:2	sithilaṁ	sithila ~ N ~ lax
+22:312:3	kammaṁ	kamma ~ N ~ deed
+22:312:4	saṅkiliṭṭhañca	saṅkiliṭṭha ~ N ~ defiled | ca ~ P ~ and
+22:312:5	yaṁ	ya ~ PRON ~ whatever
+22:312:6	vataṁ	vata ~ P ~ vow, observance
+22:312:7	Saṅkassaraṁ	saṅkassara ~ N ~ doubtful
+22:312:8	brahmacariyaṁ	brahmacariya ~ N ~ holy life
+22:312:9	na	na ~ P ~ not
+22:312:10	taṁ	ta ~ PRON ~ that
+22:312:11	hoti	hoti ~ V ~ is
+22:312:12	mahapphalaṁ	mahant ~ N ~ great | phala ~ N ~ fruit
+
+## 22:313  Kayirā ce kayirāthenaṁ, daḷhamenaṁ parakkame; Sithilo hi paribbājo, bhiyyo ākirate rajaṁ.
+22:313:0	Kayirā	karoti ~ V ~ do
+22:313:1	ce	ce ~ P ~ if
+22:313:2	kayirāthenaṁ	karoti ~ V ~ do | ta ~ PRON ~ it
+22:313:3	daḷhamenaṁ	daḷha ~ N ~ firm | ta ~ PRON ~ it
+22:313:4	parakkame	parakkamati ~ V ~ strive
+22:313:5	Sithilo	sithila ~ N ~ lax
+22:313:6	hi	hi ~ P ~ for
+22:313:7	paribbājo	paribbāja ~ N ~ wandering ascetic life
+22:313:8	bhiyyo	bhiyyo ~ P ~ more
+22:313:9	ākirate	ākirati ~ V ~ scatter
+22:313:10	rajaṁ	raja ~ N ~ dust
+
+## 22:314  Issāpakataitthivatthu Akataṁ dukkaṭaṁ seyyo, pacchā tappati dukkaṭaṁ; Katañca sukataṁ seyyo, yaṁ katvā nānutappati.
+22:314:0	Issāpakataitthivatthu	issā ~ N ~ envy | pakata ~ N ~ overcome by | itthī ~ N ~ woman | vatthu ~ N ~ story
+22:314:1	Akataṁ	a ~ P ~ not | kata ~ N ~ done
+22:314:2	dukkaṭaṁ	dukkaṭa ~ N ~ misdeed
+22:314:3	seyyo	seyya ~ N ~ better
+22:314:4	pacchā	pacchā ~ P ~ later
+22:314:5	tappati	tappati ~ V ~ torment
+22:314:6	dukkaṭaṁ	dukkaṭa ~ N ~ misdeed
+22:314:7	Katañca	kata ~ N ~ done | ca ~ P ~ and
+22:314:8	sukataṁ	sukata ~ N ~ good deed
+22:314:9	seyyo	seyya ~ N ~ better
+22:314:10	yaṁ	ya ~ PRON ~ which
+22:314:11	katvā	karoti ~ V ~ do
+22:314:12	nānutappati	na ~ P ~ not | anutappati ~ V ~ regret
+
+## 22:315  Sambahulabhikkhuvatthu Nagaraṁ yathā paccantaṁ, guttaṁ santarabāhiraṁ; Evaṁ gopetha attānaṁ, khaṇo vo mā upaccagā; Khaṇātītā hi socanti, nirayamhi samappitā.
+22:315:0	Sambahulabhikkhuvatthu	sambahula ~ N ~ many | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+22:315:1	Nagaraṁ	nagara ~ N ~ city
+22:315:2	yathā	yathā ~ P ~ just as
+22:315:3	paccantaṁ	paccanta ~ N ~ frontier
+22:315:4	guttaṁ	gutta ~ N ~ guarded
+22:315:5	santarabāhiraṁ	sa ~ N ~ own | antara ~ N ~ inside | bāhira ~ N ~ outside
+22:315:6	Evaṁ	eva ~ P ~ thus
+22:315:7	gopetha	gopeti ~ V ~ guard
+22:315:8	attānaṁ	attan ~ N ~ oneself
+22:315:9	khaṇo	khaṇa ~ N ~ moment
+22:315:10	vo	tvaṁ ~ PRON ~ you
+22:315:11	mā	mā ~ P ~ do not
+22:315:12	upaccagā	upātigacchati ~ V ~ pass by
+22:315:13	Khaṇātītā	khaṇa ~ N ~ moment | atīta ~ N ~ gone past
+22:315:14	hi	hi ~ P ~ for
+22:315:15	socanti	socati ~ V ~ grieve
+22:315:16	nirayamhi	niraya ~ N ~ hell
+22:315:17	samappitā	samappita ~ N ~ consigned
+
+## 22:316  Nigaṇṭhavatthu Alajjitāye lajjanti, lajjitāye na lajjare; Micchādiṭṭhisamādānā, sattā gacchanti duggatiṁ.
+22:316:0	Nigaṇṭhavatthu	nigaṇṭha ~ N ~ Jain ascetic (nigaṇṭha) | vatthu ~ N ~ story
+22:316:1	Alajjitāye	a ~ P ~ not | lajjita ~ N ~ ashamed
+22:316:2	lajjanti	lajjati ~ V ~ to be ashamed
+22:316:3	lajjitāye	lajjita ~ N ~ ashamed
+22:316:4	na	na ~ P ~ not
+22:316:5	lajjare	lajjati ~ V ~ to be ashamed
+22:316:6	Micchādiṭṭhisamādānā	micchā ~ P ~ wrong | diṭṭhi ~ N ~ view | samādāna ~ N ~ taking up
+22:316:7	sattā	satta ~ N ~ living being
+22:316:8	gacchanti	gacchati ~ V ~ to go
+22:316:9	duggatiṁ	duggati ~ N ~ woeful state
+
+## 22:317  Abhaye bhayadassino, bhaye cābhayadassino; Micchādiṭṭhisamādānā, sattā gacchanti duggatiṁ.
+22:317:0	Abhaye	a ~ P ~ not | bhaya ~ N ~ danger
+22:317:1	bhayadassino	bhaya ~ N ~ danger | dassin ~ N ~ one who sees
+22:317:2	bhaye	bhaya ~ N ~ danger
+22:317:3	cābhayadassino	ca ~ P ~ and | a ~ P ~ not | bhaya ~ N ~ danger | dassin ~ N ~ one who sees
+22:317:4	Micchādiṭṭhisamādānā	micchā ~ P ~ wrong | diṭṭhi ~ N ~ view | samādāna ~ N ~ taking up
+22:317:5	sattā	satta ~ N ~ living being
+22:317:6	gacchanti	gacchati ~ V ~ to go
+22:317:7	duggatiṁ	duggati ~ N ~ woeful state
+
+## 22:318  Titthiyasāvakavatthu Avajje vajjamatino, vajje cāvajjadassino; Micchādiṭṭhisamādānā, sattā gacchanti duggatiṁ.
+22:318:0	Titthiyasāvakavatthu	vajja ~ N ~ fault | sāvaka ~ N ~ disciple | vatthu ~ N ~ story
+22:318:1	Avajje	a ~ P ~ not | vajja ~ N ~ fault
+22:318:2	vajjamatino	vajja ~ N ~ fault | matin ~ N ~ imagining (as)
+22:318:3	vajje	vajja ~ N ~ fault
+22:318:4	cāvajjadassino	ca ~ P ~ and | a ~ P ~ not | vajja ~ N ~ fault | dassin ~ N ~ one who sees
+22:318:5	Micchādiṭṭhisamādānā	micchā ~ P ~ wrong | diṭṭhi ~ N ~ view | samādāna ~ N ~ taking up
+22:318:6	sattā	satta ~ N ~ living being
+22:318:7	gacchanti	gacchati ~ V ~ to go
+22:318:8	duggatiṁ	duggati ~ N ~ woeful state
+
+## 22:319  Vajjañca vajjato ñatvā, avajjañca avajjato; Sammādiṭṭhisamādānā, sattā gacchanti suggatiṁ. Nirayavaggo dvāvīsatimo.
+22:319:0	Vajjañca	vajja ~ N ~ fault | ca ~ P ~ and
+22:319:1	vajjato	vajja ~ N ~ fault
+22:319:2	ñatvā	jānāti ~ V ~ to know
+22:319:3	avajjañca	a ~ P ~ not | vajja ~ N ~ fault | ca ~ P ~ and
+22:319:4	avajjato	a ~ P ~ not | vajja ~ N ~ fault
+22:319:5	Sammādiṭṭhisamādānā	sammā ~ P ~ right | diṭṭhi ~ N ~ view | samādāna ~ N ~ taking up
+22:319:6	sattā	satta ~ N ~ living being
+22:319:7	gacchanti	gacchati ~ V ~ to go
+22:319:8	suggatiṁ	suggati ~ N ~ good state
+22:319:9	Nirayavaggo	niraya ~ N ~ hell | vagga ~ N ~ chapter
+22:319:10	dvāvīsatimo	dvāvīsatima ~ N ~ twenty-second
+
+## 23:320  Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano.
+23:320:0	Ahaṁ	ahaṁ ~ PRON ~ I
+23:320:1	nāgova	nāga ~ N ~ elephant | iva ~ P ~ like
+23:320:2	saṅgāme	saṅgāma ~ N ~ battle
+23:320:3	cāpato	cāpa ~ N ~ bow
+23:320:4	patitaṁ	patita ~ N ~ fallen
+23:320:5	saraṁ	sara ~ N ~ arrow
+23:320:6	Ativākyaṁ	ativākya ~ N ~ abuse
+23:320:7	titikkhissaṁ	titikkhati ~ V ~ endure
+23:320:8	dussīlo	dussīla ~ N ~ immoral
+23:320:9	hi	hi ~ P ~ for
+23:320:10	bahujjano	bahu ~ N ~ many | jana ~ N ~ people
+
+## 23:321  Dantaṁ nayanti samitiṁ, dantaṁ rājābhirūhati; Danto seṭṭho manussesu, yotivākyaṁ titikkhati.
+23:321:0	Dantaṁ	danta ~ N ~ tamed
+23:321:1	nayanti	nayati ~ V ~ lead
+23:321:2	samitiṁ	samiti ~ N ~ assembly
+23:321:3	dantaṁ	danta ~ N ~ tamed
+23:321:4	rājābhirūhati	rājan ~ N ~ king | abhirūhati ~ V ~ mount
+23:321:5	Danto	danta ~ N ~ tamed
+23:321:6	seṭṭho	seṭṭha ~ N ~ best
+23:321:7	manussesu	manussa ~ N ~ human being
+23:321:8	yotivākyaṁ	ya ~ PRON ~ who | ativākya ~ N ~ abuse
+23:321:9	titikkhati	titikkhati ~ V ~ endure
+
+## 23:322  Varamassatarā dantā, ājānīyā ca sindhavā; Kuñjarā ca mahānāgā, attadanto tato varaṁ.
+23:322:0	Varamassatarā	vara ~ N ~ excellent | assatara ~ N ~ mule
+23:322:1	dantā	danta ~ N ~ tamed
+23:322:2	ājānīyā	ājānīya ~ N ~ thoroughbred
+23:322:3	ca	ca ~ P ~ and
+23:322:4	sindhavā	sindhava ~ N ~ Sindh horse
+23:322:5	Kuñjarā	kuñjara ~ N ~ elephant
+23:322:6	ca	ca ~ P ~ and
+23:322:7	mahānāgā	mahant ~ N ~ great | nāga ~ N ~ elephant
+23:322:8	attadanto	attan ~ N ~ oneself | danta ~ N ~ tamed
+23:322:9	tato	tato ~ P ~ than that
+23:322:10	varaṁ	vara ~ N ~ better
+
+## 23:323  Hatthācariyapubbakabhikkhuvatthu Na hi etehi yānehi, gaccheyya agataṁ disaṁ; Yathāttanā sudantena, danto dantena gacchati.
+23:323:0	Hatthācariyapubbakabhikkhuvatthu	hatthin ~ N ~ elephant | ācariya ~ N ~ trainer | pubbaka ~ N ~ former | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+23:323:1	Na	na ~ P ~ not
+23:323:2	hi	hi ~ P ~ indeed
+23:323:3	etehi	eta ~ PRON ~ by these
+23:323:4	yānehi	yāna ~ N ~ vehicle
+23:323:5	gaccheyya	gacchati ~ V ~ to go
+23:323:6	agataṁ	a ~ P ~ not | gata ~ N ~ gone to
+23:323:7	disaṁ	disā ~ N ~ direction
+23:323:8	Yathāttanā	yathā ~ P ~ as | attan ~ N ~ oneself
+23:323:9	sudantena	sudanta ~ N ~ well tamed
+23:323:10	danto	danta ~ N ~ tamed
+23:323:11	dantena	danta ~ N ~ tamed
+23:323:12	gacchati	gacchati ~ V ~ to go
+
+## 23:324  Parijiṇṇabrāhmaṇaputtavatthu Dhanapālo nāma kuñjaro, Kaṭukabhedano dunnivārayo; Baddho kabaḷaṁ na bhuñjati, Sumarati nāgavanassa kuñjaro.
+23:324:0	Parijiṇṇabrāhmaṇaputtavatthu	parijiṇṇa ~ N ~ worn out | brāhmaṇa ~ N ~ brahmin | putta ~ N ~ son | vatthu ~ N ~ story
+23:324:1	Dhanapālo	Dhanapāla ~ NAME ~ Dhanapāla (an elephant)
+23:324:2	nāma	nāma ~ N ~ by name
+23:324:3	kuñjaro	kuñjara ~ N ~ elephant
+23:324:4	Kaṭukabhedano	kaṭuka ~ N ~ sharp | bhedana ~ N ~ breaking
+23:324:5	dunnivārayo	dunnivāraya ~ N ~ hard to restrain
+23:324:6	Baddho	baddha ~ N ~ bound
+23:324:7	kabaḷaṁ	kabaḷa ~ N ~ mouthful
+23:324:8	na	na ~ P ~ not
+23:324:9	bhuñjati	bhuñjati ~ V ~ to eat
+23:324:10	Sumarati	sumarati ~ V ~ to remember
+23:324:11	nāgavanassa	nāga ~ N ~ elephant | vana ~ N ~ forest
+23:324:12	kuñjaro	kuñjara ~ N ~ elephant
+
+## 23:325  Pasenadikosalavatthu Middhī yadā hoti mahagghaso ca, Niddāyitā samparivattasāyī; Mahāvarāhova nivāpapuṭṭho, Punappunaṁ gabbhamupeti mando.
+23:325:0	Pasenadikosalavatthu	Pasenadi ~ NAME ~ Pasenadi (king of Kosala) | Kosala ~ NAME ~ Kosala (a kingdom) | vatthu ~ N ~ story
+23:325:1	Middhī	middhin ~ N ~ torpid
+23:325:2	yadā	yadā ~ P ~ when
+23:325:3	hoti	hoti ~ V ~ is
+23:325:4	mahagghaso	mahant ~ N ~ great | ghasa ~ N ~ eater
+23:325:5	ca	ca ~ P ~ and
+23:325:6	Niddāyitā	niddāyitar ~ N ~ sleeper
+23:325:7	samparivattasāyī	samparivatta ~ N ~ rolling about | sāyin ~ N ~ lying
+23:325:8	Mahāvarāhova	mahant ~ N ~ great | varāha ~ N ~ boar | iva ~ P ~ like
+23:325:9	nivāpapuṭṭho	nivāpa ~ N ~ fodder | puṭṭha ~ N ~ fed
+23:325:10	Punappunaṁ	puna ~ P ~ again | puna ~ P ~ again
+23:325:11	gabbhamupeti	gabbha ~ N ~ womb | upeti ~ V ~ come to
+23:325:12	mando	manda ~ N ~ dull
+
+## 23:326  Sānusāmaṇeravatthu Idaṁ pure cittamacāri cārikaṁ, Yenicchakaṁ yatthakāmaṁ yathāsukhaṁ; Tadajjahaṁ niggahessāmi yoniso, Hatthippabhinnaṁ viya aṅkusaggaho.
+23:326:0	Sānusāmaṇeravatthu	Sānu ~ NAME ~ Sānu (a novice) | sāmaṇera ~ N ~ novice | vatthu ~ N ~ story
+23:326:1	Idaṁ	ima ~ PRON ~ this
+23:326:2	pure	pure ~ P ~ formerly
+23:326:3	cittamacāri	citta ~ N ~ mind | carati ~ V ~ go about
+23:326:4	cārikaṁ	cārikā ~ N ~ wandering
+23:326:5	Yenicchakaṁ	ya ~ PRON ~ by which (way) | icchaka ~ N ~ as one likes
+23:326:6	yatthakāmaṁ	yattha ~ P ~ where | kāma ~ N ~ desire
+23:326:7	yathāsukhaṁ	yathā ~ P ~ as | sukha ~ N ~ ease
+23:326:8	Tadajjahaṁ	ta ~ PRON ~ it | ajja ~ P ~ today | ahaṁ ~ PRON ~ I
+23:326:9	niggahessāmi	niggaṇhāti ~ V ~ restrain
+23:326:10	yoniso	yoniso ~ P ~ wisely
+23:326:11	Hatthippabhinnaṁ	hatthin ~ N ~ elephant | pabhinna ~ N ~ in rut (of an elephant)
+23:326:12	viya	iva ~ P ~ like
+23:326:13	aṅkusaggaho	aṅkusa ~ N ~ goad
+
+## 23:327  Pāveyyakahatthivatthu Appamādaratā hotha, sacittamanurakkhatha; Duggā uddharathattānaṁ, paṅke sannova kuñjaro.
+23:327:0	Pāveyyakahatthivatthu	Pāveyyaka ~ NAME ~ of Pāvā (the thirty monks) | hatthin ~ N ~ elephant | vatthu ~ N ~ story
+23:327:1	Appamādaratā	a ~ P ~ not | pamāda ~ N ~ heedlessness | rata ~ N ~ delighting in
+23:327:2	hotha	hoti ~ V ~ be
+23:327:3	sacittamanurakkhatha	sa ~ N ~ own | citta ~ N ~ mind | anurakkhati ~ V ~ guard
+23:327:4	Duggā	dugga ~ N ~ rough place
+23:327:5	uddharathattānaṁ	uddharati ~ V ~ pull out | attan ~ N ~ yourselves
+23:327:6	paṅke	paṅka ~ N ~ mud
+23:327:7	sannova	sanna ~ N ~ sunk | iva ~ P ~ like
+23:327:8	kuñjaro	kuñjara ~ N ~ elephant
+
+## 23:328  Sambahulabhikkhuvatthu Sace labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Abhibhuyya sabbāni parissayāni, Careyya tenattamano satīmā.
+23:328:0	Sambahulabhikkhuvatthu	sambahula ~ N ~ many | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+23:328:1	Sace	sace ~ P ~ if
+23:328:2	labhetha	labhati ~ V ~ get
+23:328:3	nipakaṁ	nipaka ~ N ~ prudent
+23:328:4	sahāyaṁ	sahāya ~ N ~ companion
+23:328:5	Saddhiṁ	saddhiṁ ~ P ~ together with
+23:328:6	caraṁ	carati ~ V ~ walk
+23:328:7	sādhuvihāridhīraṁ	sādhu ~ N ~ good | vihārin ~ N ~ living | dhīra ~ N ~ steadfast
+23:328:8	Abhibhuyya	abhibhavati ~ V ~ overcome
+23:328:9	sabbāni	sabba ~ N ~ all
+23:328:10	parissayāni	parissaya ~ N ~ danger
+23:328:11	Careyya	carati ~ V ~ walk
+23:328:12	tenattamano	ta ~ PRON ~ with him | attamana ~ N ~ pleased
+23:328:13	satīmā	satimant ~ N ~ mindful
+
+## 23:329  No ce labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Rājāva raṭṭhaṁ vijitaṁ pahāya, Eko care mātaṅgaraññeva nāgo.
+23:329:0	No	no ~ P ~ not
+23:329:1	ce	ce ~ P ~ if
+23:329:2	labhetha	labhati ~ V ~ to get
+23:329:3	nipakaṁ	nipaka ~ N ~ prudent
+23:329:4	sahāyaṁ	sahāya ~ N ~ companion
+23:329:5	Saddhiṁ	saddhiṁ ~ P ~ together with
+23:329:6	caraṁ	carati ~ V ~ to live
+23:329:7	sādhuvihāridhīraṁ	sādhu ~ N ~ good | vihārin ~ N ~ living | dhīra ~ N ~ steadfast
+23:329:8	Rājāva	rājan ~ N ~ king | iva ~ P ~ like
+23:329:9	raṭṭhaṁ	raṭṭha ~ N ~ kingdom
+23:329:10	vijitaṁ	vijita ~ N ~ conquered
+23:329:11	pahāya	pajahati ~ V ~ to give up
+23:329:12	Eko	eka ~ N ~ alone
+23:329:13	care	carati ~ V ~ to go about
+23:329:14	mātaṅgaraññeva	mātaṅga ~ N ~ elephant | arañña ~ N ~ forest | iva ~ P ~ like
+23:329:15	nāgo	nāga ~ N ~ elephant
+
+## 23:330  Ekassa caritaṁ seyyo, Natthi bāle sahāyatā; Eko care na ca pāpāni kayirā, Appossukko mātaṅgaraññeva nāgo.
+23:330:0	Ekassa	eka ~ N ~ alone
+23:330:1	caritaṁ	carita ~ N ~ conduct
+23:330:2	seyyo	seyya ~ N ~ better
+23:330:3	Natthi	na ~ P ~ not | atthi ~ V ~ to be
+23:330:4	bāle	bāla ~ N ~ fool
+23:330:5	sahāyatā	sahāyatā ~ N ~ companionship
+23:330:6	Eko	eka ~ N ~ alone
+23:330:7	care	carati ~ V ~ to go about
+23:330:8	na	na ~ P ~ not
+23:330:9	ca	ca ~ P ~ and
+23:330:10	pāpāni	pāpa ~ N ~ evil deed
+23:330:11	kayirā	karoti ~ V ~ to do
+23:330:12	Appossukko	appa ~ N ~ little | ussukka ~ N ~ concern
+23:330:13	mātaṅgaraññeva	mātaṅga ~ N ~ elephant | arañña ~ N ~ forest | iva ~ P ~ like
+23:330:14	nāgo	nāga ~ N ~ elephant
+
+## 23:331  Māravatthu Atthamhi jātamhi sukhā sahāyā, Tuṭṭhī sukhā yā itarītarena; Puññaṁ sukhaṁ jīvitasaṅkhayamhi, Sabbassa dukkhassa sukhaṁ pahānaṁ.
+23:331:0	Māravatthu	Māra ~ NAME ~ Māra (the tempter) | vatthu ~ N ~ story
+23:331:1	Atthamhi	attha ~ N ~ need
+23:331:2	jātamhi	jāta ~ N ~ born
+23:331:3	sukhā	sukha ~ N ~ happy
+23:331:4	sahāyā	sahāya ~ N ~ companion
+23:331:5	Tuṭṭhī	tuṭṭhi ~ N ~ contentment
+23:331:6	sukhā	sukha ~ N ~ happy
+23:331:7	yā	ya ~ PRON ~ which
+23:331:8	itarītarena	itarītara ~ N ~ whatever
+23:331:9	Puññaṁ	puñña ~ N ~ merit
+23:331:10	sukhaṁ	sukha ~ N ~ happy
+23:331:11	jīvitasaṅkhayamhi	jīvita ~ N ~ life | saṅkhaya ~ N ~ end
+23:331:12	Sabbassa	sabba ~ N ~ all
+23:331:13	dukkhassa	dukkha ~ N ~ suffering
+23:331:14	sukhaṁ	sukha ~ N ~ happy
+23:331:15	pahānaṁ	pahāna ~ N ~ abandoning
+
+## 23:332  Sukhā matteyyatā loke, atho petteyyatā sukhā; Sukhā sāmaññatā loke, atho brahmaññatā sukhā.
+23:332:0	Sukhā	sukha ~ N ~ happy
+23:332:1	matteyyatā	matteyyatā ~ N ~ reverence for one's mother
+23:332:2	loke	loka ~ N ~ world
+23:332:3	atho	atho ~ P ~ and also
+23:332:4	petteyyatā	petteyyatā ~ N ~ reverence for one's father
+23:332:5	sukhā	sukha ~ N ~ happy
+23:332:6	Sukhā	sukha ~ N ~ happy
+23:332:7	sāmaññatā	sāmaññatā ~ N ~ reverence for ascetics
+23:332:8	loke	loka ~ N ~ world
+23:332:9	atho	atho ~ P ~ and also
+23:332:10	brahmaññatā	brahmaññatā ~ N ~ reverence for brahmins
+23:332:11	sukhā	sukha ~ N ~ happy
+
+## 23:333  Sukhaṁ yāva jarā sīlaṁ, sukhā saddhā patiṭṭhitā; Sukho paññāya paṭilābho, pāpānaṁ akaraṇaṁ sukhaṁ. Nāgavaggo tevīsatimo.
+23:333:0	Sukhaṁ	sukha ~ N ~ happy
+23:333:1	yāva	yāva ~ P ~ until
+23:333:2	jarā	jarā ~ N ~ old age
+23:333:3	sīlaṁ	sīla ~ N ~ ethical conduct
+23:333:4	sukhā	sukha ~ N ~ happy
+23:333:5	saddhā	saddhā ~ N ~ faith
+23:333:6	patiṭṭhitā	patiṭṭhita ~ N ~ established
+23:333:7	Sukho	sukha ~ N ~ happy
+23:333:8	paññāya	paññā ~ N ~ wisdom
+23:333:9	paṭilābho	paṭilābha ~ N ~ gaining
+23:333:10	pāpānaṁ	pāpa ~ N ~ evil deed
+23:333:11	akaraṇaṁ	a ~ P ~ not | karaṇa ~ N ~ doing
+23:333:12	sukhaṁ	sukha ~ N ~ happy
+23:333:13	Nāgavaggo	nāga ~ N ~ elephant | vagga ~ N ~ chapter
+23:333:14	tevīsatimo	tevīsatima ~ N ~ twenty-third

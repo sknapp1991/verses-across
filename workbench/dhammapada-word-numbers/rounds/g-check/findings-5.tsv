@@ -1,0 +1,9 @@
+at	problem	suggestion
+17:229:1	lemma: viññū is a long-ū stem; FORMAT keeps ū-stems as such (dictionary headword viññū, not viññu)	viññū~N
+18:235:6	meaning of mukha: in uyyogamukhe it is the threshold/entrance of departure, not a literal mouth (unsure, sense pick)	entrance, threshold
+18:240:7	lemma: Evaṁ "thus" is the indeclinable evaṁ, a different word from eva "only, just"; tagging it eva merges two words under one id	evaṁ~P
+18:248:0	lemma: Evaṁ "thus" is evaṁ, not eva "only, just"	evaṁ~P
+18:251:6	meaning wrong: gaha in dosasamo gaho is "grip, seizer (as a demon or crocodile seizes)", not "house" (gaha/gaha house is a different sense; hatred is compared to a seizer)	seizer, grip
+19:264:4	pos: vata "vow, observance" is a noun (N), not a particle	a~P|vata~N
+19:266:9	meaning unsure: vissa in vissaṁ dhammaṁ is read by the commentary as "foul, smelling of raw flesh" (vissagandha), not "all" (Skt viśva); unsure, report for a ruling	foul, evil-smelling
+19:271:2	pos: vata "vow, observance" is a noun (N), not a particle	sīla~N|vata~N|matta~N

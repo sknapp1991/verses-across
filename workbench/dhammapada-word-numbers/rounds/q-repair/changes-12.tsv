@@ -1,0 +1,47 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file
+g12.1	gloss	VA-PLI1461	anucara~N		attendant, follower	follower	Sānucara (sa³ + anucara) p.163 n756; Anucarati p.35 n56	no Anucara headword; listed inside Sānucara "together with followers" Dh 294; one sense	review-12.tsv
+g12.2	gloss	VA-PLI1643	apekkhā~N		longing, attachment	longing	Apekkhā p.55 n76	one sense: "desire, longing for", Dh 345 cited	review-12.tsv
+g12.3	gloss	VA-PLI1647	apekkhin~N		longing for, attached	looking for	Apekkhin p.55 n76	PED: considering, regarding, expecting, looking for; usually neg. an°, Dh 346 cited; "longing for, attached" not PED senses	review-12.tsv
+g12.4	gloss	VA-PLI0081	apeta~N		gone away; devoid of	without	Apeta p.55 n76	all 3 places in sense 2 (freed of, deprived of; usually °— "without, -less": Dh 9, 41, 95 cited); "gone away" not used	review-12.tsv
+g12.5	gloss	VA-PLI0611	appaka~N		few, little	few; little	Appaka p.56 n77	synonyms joined by ", ": PED "little, small; pl. few" Dh 85 (few), anappaka Dh 144 (little); both used, kept as two senses	review-12.tsv
+g12.7	gloss	VA-PLI1765	abbhantara~N		inside, within	interior	Abbhantara p.59 n80	PED nt. "the inner part, interior" Dh 394; one sense	review-12.tsv
+g12.8	gloss	VA-PLI0547	abhijānāti~V		to know fully, to understand	to know fully	Abhijānāti p.63 n84	one sense; abhiññāya Dh 166, 353 cited	review-12.tsv
+g12.9	gloss	VA-PLI1841	abhiññā~N		direct knowledge	special knowledge	Abhijānāti p.63 n84; Abhiññā¹ p.64 n85	PED reads abhiññā in abhiññā-vosita Dh 423 as the short gerund under Abhijānāti: place retagged (retag-12); gloss to PED wording if entry survives	review-12.tsv
+g12.10	gloss	VA-PLI0753	abhittharati~V		to hasten, to hurry	to make haste	Abhittharati p.64 n85	PED "to make haste Dh 116"; one sense	review-12.tsv
+g12.11	gloss	VA-PLI0550	abhinandati~V		to delight in, to welcome	to rejoice at	Abhinandati p.65 n86	PED: to rejoice at, find pleasure in, approve of; Dh 75, 219 cited in one sense; "welcome" is under abhivadati, not here	review-12.tsv
+g12.12	gloss	VA-PLI1575	abhibhavati~V		to overcome, master	to overcome	Abhibhavati p.67 n88	one sense; ger. abhibhuyya Dh 328 cited	review-12.tsv
+g12.13	gloss	VA-PLI1673	abhibhū~N		conqueror, overcoming	overcoming	Abhibhū p.67 n88	one sense (overcoming, conquering ... a Lord or Master of (-°)); both places -°	review-12.tsv
+g12.14	gloss	VA-PLI1111	abhirata~N		delighting in, devoted to	finding delight in	Abhirata p.68 n89	PED: fond of, indulging in, finding delight in; one sense	review-12.tsv
+g12.15	gloss	VA-PLI0628	abhirati~N		delight, delighting in	delight	Abhirati p.68 n89	PED "delight or pleasure in" Dh 88; one sense	review-12.tsv
+g12.16	gloss	VA-PLI1537	abhirūhati~V		to mount, climb	to mount	Abhirūhati p.68 n89	one sense; Dh 321 cited	review-12.tsv
+g12.18	gloss	VA-PLI0195	abhivaḍḍhati~V		to increase, to grow	to increase	Abhivaḍḍhati p.69 n90	sense 1 "to increase (intrs.)" Dh 24 cited	review-12.tsv
+g12.19	gloss	VA-PLI1810	abhisajati~V		to offend, give offence	to curse	Abhisajjati p.70 n91	PED spells abhisajjati, cites Dh 408 (abhisaje Pot.): joined (joins-12); senses "to be angry, to curse"; "offend" not PED	review-12.tsv
+g12.20	gloss	VA-PLI0360	abhisambujjhati~V		to understand fully, to awaken	to become wide-awake	Abhisambujjhati p.71 n92	PED: to become wide-awake, to awake to the highest knowledge; ppr. med. °sambudhāna listed; one sense	review-12.tsv
+g12.21	gloss	VA-PLI1721	amata~N		deathless, the deathless	the deathless	Amata¹ p.73 n94	one sense; Dh 114, 374, 411 (°ogadha) cited for the deathless state	review-12.tsv
+g12.22	gloss	VA-PLI0521	aṁsa~N		part, share; shoulder	part	Aŋsa¹ p.1 n22	Dh 72 uses sense (b) "a part"; shoulder not used	review-12.tsv
+g12.24	gloss	VA-PLI0690	arañña~N		forest, wilderness	forest	Arañña p.76 n97	one sense	review-12.tsv
+g12.25	gloss	VA-PLI1134	araha~N		worthy, deserving	worthy	Araha p.76 n97	synonyms cut; Dh 195 cited	review-12.tsv
+g12.26	gloss	VA-PLI0084	arahati~V		to be worthy of, to deserve	to deserve	Arahati p.76 n97	one sense; Dh 9, 10, 230 cited	review-12.tsv
+g12.29	gloss	VA-PLI0913	aru~N		wound, sore	sore	Aru p.78 n99	synonyms cut; °kāya "heap of sores" Dh 147	review-12.tsv
+g12.30	gloss	VA-PLI0880	alaṅkata~N		adorned, decorated	adorned	Alaṅkata p.79 n100	Dh 142 cited "adorned"	review-12.tsv
+g12.31	gloss	VA-PLI1401	alasa~N		lazy, idle	lazy	Alasa p.79 n100	synonyms cut; Dh 280	review-12.tsv
+g12.33	gloss	VA-PLI1218	alika~N		false, untrue	false; a lie	Alika p.79 n100	PED adj. "false" (alikavādin Dh 223) and nt. "a lie" Dh 264: two senses used; see here-fixes-12	review-12.tsv
+g12.35	gloss	VA-PLI0300	avaṭṭhita~N		steady, settled	settled	Avaṭṭhita p.82 n103	synonyms cut; neg. Dh 38	review-12.tsv
+g12.36	gloss	VA-PLI0764	avamaññati~V		to despise, to look down on	to disregard	Avamaññati p.83 n104	PED: to slight, to disregard, despise; Dh 121-122 "do not disregard (evil)"; "look down on" not PED	review-12.tsv
+g12.37	gloss	VA-PLI0229	avekkhati~V		to look at, to consider	to look at	Avekkhati p.85 n106	one sense; Dh 28, 50 cited	review-12.tsv
+g12.38	gloss	VA-PLI0994	asman~N		stone, rock	stone	Asman p.89 n110	synonyms cut	review-12.tsv
+g12.43	gloss	VA-PLI1390	kantana~N		cutting out, removing	removal	Salla -santhana p.158 n751; Kantati² p.14 n213	PED lacks kantana (no Kantana between Kantati² and Kantāra); it reads Dh 275 as salla-santhana "removal of the sting": kept, one sense	review-12.tsv
+g12.48	gloss	VA-PLI0103	ducchanna~N		badly roofed	badly thatched	Du¹ 2 p.159 n360; Channa¹ 2 p.108 n309	not in the du° list; PED refers du° cpds to the simplex: Channa¹ 2. "thatched (of a hut)"; kept, wording to PED	review-12.tsv
+g12.49	gloss	VA-PLI1294	dujjīva~N		hard to live; a hard life	hard to live	Du¹ 2 p.159 n360 (du°: jīvita); Jīva¹ p.117 n318	PED du° list has jīvita, not jīva; kept; one sense (the here meaning)	review-12.tsv
+g12.51	gloss	VA-PLI0263	dunnivāraya~N		hard to restrain	hard to check	Nivāraya p.208 n409	PED: Nivāraya "in dun° hard to check or keep back"; wording to PED	review-12.tsv
+g12.54	gloss	VA-PLI1511	dupparāmaṭṭha~N		wrongly handled	wrongly grasped	Parāmaṭṭha p.43 n460	PED: "dup° wrongly grasped, misused"; one sense	review-12.tsv
+g12.61	gloss	VA-PLI0997	dussīlya~N		bad conduct, immorality	bad behaviour	Sīliya p.172 n765	PED: Sīliya "conduct, behaviour; said of bad behaviour ... emphasized as dussīlya"; synonyms cut	review-12.tsv
+g12.62	gloss	VA-PLI0626	dūrama~N		hard to delight in	absence of enjoyment	Rama p.24 n614	PED: Rama only in cpd dū° "difficult to enjoy"; "as nt. absence of enjoyment Dh 87": the sense cited for this verse	review-12.tsv
+g12.64	gloss	VA-PLI0241	seṭṭhatā~N		supremacy, leadership	supremacy	not in PED: Seṭṭha p.181 n774 (no seṭṭhatā)	PED lacks seṭṭhatā (abstr. of seṭṭha "best"); kept; synonyms cut	review-12.tsv
+h12.1	here		ariya~N	19:270:3#0	noble one	noble	Ariya p.77 n98	PED cites Dh 270 under the adjective	here-fixes-12.tsv
+h12.2	here		ariya~N	19:270:10#0	noble one	noble	Ariya p.77 n98	PED cites Dh 270 under the adjective	here-fixes-12.tsv
+h12.3	here		alika~N	19:264:5#0	false	a lie	Alika p.79 n100	PED cites Dh 264 under nt. "a lie" (alikaṁ bhaṇaṁ)	here-fixes-12.tsv
+r12.1	retag		abhiññā~N	26:423:9#0	abhiññā~N	abhijānāti~V	Abhijānāti p.63 n84	PED lists abhiññā-vosita Dh 423 under Abhijānāti: abhiññā the short gerund (like ādā for ādāya)	retag-12.tsv
+r12.2	retag		gandhaka~N	4:51:5#1	gandhaka~N	gandha~N	Gandha p.73 n272; Agaru p.3 n24; Gandhika p.74 n273	PED lists no gandhaka or agandhaka; -ka on gandha	retag-12.tsv
+j12.1	join		abhivaṭṭha~N		abhivaṭṭha~N	abhivaṭṭa~N	Abhivaṭṭa p.69 n90	PED headword spelling; it cites Dh 335 there	joins-12.tsv
+j12.2	join		abhisajati~V		abhisajati~V	abhisajjati~V	Abhisajjati p.70 n91	PED headword spelling; it cites Dh 408 (abhisaje) there	joins-12.tsv

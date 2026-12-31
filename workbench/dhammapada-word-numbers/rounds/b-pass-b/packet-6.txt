@@ -1,0 +1,887 @@
+# Packet 6: chapters 20-23. Each verse, then its words: place<TAB>word.
+
+## 20:273  Maggānaṭṭhaṅgiko seṭṭho, saccānaṁ caturo padā; Virāgo seṭṭho dhammānaṁ, dvipadānañca cakkhumā.
+20:273:0	Maggānaṭṭhaṅgiko
+20:273:1	seṭṭho
+20:273:2	saccānaṁ
+20:273:3	caturo
+20:273:4	padā
+20:273:5	Virāgo
+20:273:6	seṭṭho
+20:273:7	dhammānaṁ
+20:273:8	dvipadānañca
+20:273:9	cakkhumā
+
+## 20:274  Eseva maggo natthañño, Dassanassa visuddhiyā; Etañhi tumhe paṭipajjatha, Mārassetaṁ pamohanaṁ.
+20:274:0	Eseva
+20:274:1	maggo
+20:274:2	natthañño
+20:274:3	Dassanassa
+20:274:4	visuddhiyā
+20:274:5	Etañhi
+20:274:6	tumhe
+20:274:7	paṭipajjatha
+20:274:8	Mārassetaṁ
+20:274:9	pamohanaṁ
+
+## 20:275  Etañhi tumhe paṭipannā, dukkhassantaṁ karissatha; Akkhāto vo mayā maggo, aññāya sallakantanaṁ.
+20:275:0	Etañhi
+20:275:1	tumhe
+20:275:2	paṭipannā
+20:275:3	dukkhassantaṁ
+20:275:4	karissatha
+20:275:5	Akkhāto
+20:275:6	vo
+20:275:7	mayā
+20:275:8	maggo
+20:275:9	aññāya
+20:275:10	sallakantanaṁ
+
+## 20:276  Tumhehi kiccamātappaṁ, akkhātāro tathāgatā; Paṭipannā pamokkhanti, jhāyino mārabandhanā.
+20:276:0	Tumhehi
+20:276:1	kiccamātappaṁ
+20:276:2	akkhātāro
+20:276:3	tathāgatā
+20:276:4	Paṭipannā
+20:276:5	pamokkhanti
+20:276:6	jhāyino
+20:276:7	mārabandhanā
+
+## 20:277  Aniccalakkhaṇavatthu “Sabbe saṅkhārā aniccā”ti, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.
+20:277:0	Aniccalakkhaṇavatthu
+20:277:1	Sabbe
+20:277:2	saṅkhārā
+20:277:3	aniccā”ti
+20:277:4	yadā
+20:277:5	paññāya
+20:277:6	passati
+20:277:7	Atha
+20:277:8	nibbindati
+20:277:9	dukkhe
+20:277:10	esa
+20:277:11	maggo
+20:277:12	visuddhiyā
+
+## 20:278  Dukkhalakkhaṇavatthu “Sabbe saṅkhārā dukkhā”ti, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.
+20:278:0	Dukkhalakkhaṇavatthu
+20:278:1	Sabbe
+20:278:2	saṅkhārā
+20:278:3	dukkhā”ti
+20:278:4	yadā
+20:278:5	paññāya
+20:278:6	passati
+20:278:7	Atha
+20:278:8	nibbindati
+20:278:9	dukkhe
+20:278:10	esa
+20:278:11	maggo
+20:278:12	visuddhiyā
+
+## 20:279  Anattalakkhaṇavatthu “Sabbe dhammā anattā”ti, yadā paññāya passati; Atha nibbindati dukkhe, esa maggo visuddhiyā.
+20:279:0	Anattalakkhaṇavatthu
+20:279:1	Sabbe
+20:279:2	dhammā
+20:279:3	anattā”ti
+20:279:4	yadā
+20:279:5	paññāya
+20:279:6	passati
+20:279:7	Atha
+20:279:8	nibbindati
+20:279:9	dukkhe
+20:279:10	esa
+20:279:11	maggo
+20:279:12	visuddhiyā
+
+## 20:280  Padhānakammikatissattheravatthu Uṭṭhānakālamhi anuṭṭhahāno, Yuvā balī ālasiyaṁ upeto; Saṁsannasaṅkappamano kusīto, Paññāya maggaṁ alaso na vindati.
+20:280:0	Padhānakammikatissattheravatthu
+20:280:1	Uṭṭhānakālamhi
+20:280:2	anuṭṭhahāno
+20:280:3	Yuvā
+20:280:4	balī
+20:280:5	ālasiyaṁ
+20:280:6	upeto
+20:280:7	Saṁsannasaṅkappamano
+20:280:8	kusīto
+20:280:9	Paññāya
+20:280:10	maggaṁ
+20:280:11	alaso
+20:280:12	na
+20:280:13	vindati
+
+## 20:281  Sūkarapetavatthu Vācānurakkhī manasā susaṁvuto, Kāyena ca nākusalaṁ kayirā; Ete tayo kammapathe visodhaye, Ārādhaye maggamisippaveditaṁ.
+20:281:0	Sūkarapetavatthu
+20:281:1	Vācānurakkhī
+20:281:2	manasā
+20:281:3	susaṁvuto
+20:281:4	Kāyena
+20:281:5	ca
+20:281:6	nākusalaṁ
+20:281:7	kayirā
+20:281:8	Ete
+20:281:9	tayo
+20:281:10	kammapathe
+20:281:11	visodhaye
+20:281:12	Ārādhaye
+20:281:13	maggamisippaveditaṁ
+
+## 20:282  Poṭṭhilattheravatthu Yogā ve jāyatī bhūri, ayogā bhūrisaṅkhayo; Etaṁ dvedhāpathaṁ ñatvā, bhavāya vibhavāya ca; Tathāttānaṁ niveseyya, yathā bhūri pavaḍḍhati.
+20:282:0	Poṭṭhilattheravatthu
+20:282:1	Yogā
+20:282:2	ve
+20:282:3	jāyatī
+20:282:4	bhūri
+20:282:5	ayogā
+20:282:6	bhūrisaṅkhayo
+20:282:7	Etaṁ
+20:282:8	dvedhāpathaṁ
+20:282:9	ñatvā
+20:282:10	bhavāya
+20:282:11	vibhavāya
+20:282:12	ca
+20:282:13	Tathāttānaṁ
+20:282:14	niveseyya
+20:282:15	yathā
+20:282:16	bhūri
+20:282:17	pavaḍḍhati
+
+## 20:283  Pañcamahallakabhikkhuvatthu Vanaṁ chindatha mā rukkhaṁ, vanato jāyate bhayaṁ; Chetvā vanañca vanathañca, nibbanā hotha bhikkhavo.
+20:283:0	Pañcamahallakabhikkhuvatthu
+20:283:1	Vanaṁ
+20:283:2	chindatha
+20:283:3	mā
+20:283:4	rukkhaṁ
+20:283:5	vanato
+20:283:6	jāyate
+20:283:7	bhayaṁ
+20:283:8	Chetvā
+20:283:9	vanañca
+20:283:10	vanathañca
+20:283:11	nibbanā
+20:283:12	hotha
+20:283:13	bhikkhavo
+
+## 20:284  Yāva hi vanatho na chijjati, Aṇumattopi narassa nārisu; Paṭibaddhamanova tāva so, Vaccho khīrapakova mātari.
+20:284:0	Yāva
+20:284:1	hi
+20:284:2	vanatho
+20:284:3	na
+20:284:4	chijjati
+20:284:5	Aṇumattopi
+20:284:6	narassa
+20:284:7	nārisu
+20:284:8	Paṭibaddhamanova
+20:284:9	tāva
+20:284:10	so
+20:284:11	Vaccho
+20:284:12	khīrapakova
+20:284:13	mātari
+
+## 20:285  Suvaṇṇakārattheravatthu Ucchinda sinehamattano, Kumudaṁ sāradikaṁva pāṇinā; Santimaggameva brūhaya, Nibbānaṁ sugatena desitaṁ.
+20:285:0	Suvaṇṇakārattheravatthu
+20:285:1	Ucchinda
+20:285:2	sinehamattano
+20:285:3	Kumudaṁ
+20:285:4	sāradikaṁva
+20:285:5	pāṇinā
+20:285:6	Santimaggameva
+20:285:7	brūhaya
+20:285:8	Nibbānaṁ
+20:285:9	sugatena
+20:285:10	desitaṁ
+
+## 20:286  Mahādhanavāṇijavatthu Idha vassaṁ vasissāmi, idha hemantagimhisu; Iti bālo vicinteti, antarāyaṁ na bujjhati.
+20:286:0	Mahādhanavāṇijavatthu
+20:286:1	Idha
+20:286:2	vassaṁ
+20:286:3	vasissāmi
+20:286:4	idha
+20:286:5	hemantagimhisu
+20:286:6	Iti
+20:286:7	bālo
+20:286:8	vicinteti
+20:286:9	antarāyaṁ
+20:286:10	na
+20:286:11	bujjhati
+
+## 20:287  Kisāgotamīvatthu Taṁ puttapasusammattaṁ, byāsattamanasaṁ naraṁ; Suttaṁ gāmaṁ mahoghova, maccu ādāya gacchati.
+20:287:0	Kisāgotamīvatthu
+20:287:1	Taṁ
+20:287:2	puttapasusammattaṁ
+20:287:3	byāsattamanasaṁ
+20:287:4	naraṁ
+20:287:5	Suttaṁ
+20:287:6	gāmaṁ
+20:287:7	mahoghova
+20:287:8	maccu
+20:287:9	ādāya
+20:287:10	gacchati
+
+## 20:288  Paṭācārāvatthu Na santi puttā tāṇāya, na pitā nāpi bandhavā; Antakenādhipannassa, natthi ñātīsu tāṇatā.
+20:288:0	Paṭācārāvatthu
+20:288:1	Na
+20:288:2	santi
+20:288:3	puttā
+20:288:4	tāṇāya
+20:288:5	na
+20:288:6	pitā
+20:288:7	nāpi
+20:288:8	bandhavā
+20:288:9	Antakenādhipannassa
+20:288:10	natthi
+20:288:11	ñātīsu
+20:288:12	tāṇatā
+
+## 20:289  Etamatthavasaṁ ñatvā, paṇḍito sīlasaṁvuto; Nibbānagamanaṁ maggaṁ, khippameva visodhaye. Maggavaggo vīsatimo.
+20:289:0	Etamatthavasaṁ
+20:289:1	ñatvā
+20:289:2	paṇḍito
+20:289:3	sīlasaṁvuto
+20:289:4	Nibbānagamanaṁ
+20:289:5	maggaṁ
+20:289:6	khippameva
+20:289:7	visodhaye
+20:289:8	Maggavaggo
+20:289:9	vīsatimo
+
+## 21:290  Mattāsukhapariccāgā, passe ce vipulaṁ sukhaṁ; Caje mattāsukhaṁ dhīro, sampassaṁ vipulaṁ sukhaṁ.
+21:290:0	Mattāsukhapariccāgā
+21:290:1	passe
+21:290:2	ce
+21:290:3	vipulaṁ
+21:290:4	sukhaṁ
+21:290:5	Caje
+21:290:6	mattāsukhaṁ
+21:290:7	dhīro
+21:290:8	sampassaṁ
+21:290:9	vipulaṁ
+21:290:10	sukhaṁ
+
+## 21:291  Kukkuṭaṇḍakhādikāvatthu Paradukkhūpadhānena, attano sukhamicchati; Verasaṁsaggasaṁsaṭṭho, verā so na parimuccati.
+21:291:0	Kukkuṭaṇḍakhādikāvatthu
+21:291:1	Paradukkhūpadhānena
+21:291:2	attano
+21:291:3	sukhamicchati
+21:291:4	Verasaṁsaggasaṁsaṭṭho
+21:291:5	verā
+21:291:6	so
+21:291:7	na
+21:291:8	parimuccati
+
+## 21:292  Bhaddiyānaṁbhikkhūnaṁvatthu Yañhi kiccaṁ apaviddhaṁ, akiccaṁ pana karīyati; Unnaḷānaṁ pamattānaṁ, tesaṁ vaḍḍhanti āsavā.
+21:292:0	Bhaddiyānaṁbhikkhūnaṁvatthu
+21:292:1	Yañhi
+21:292:2	kiccaṁ
+21:292:3	apaviddhaṁ
+21:292:4	akiccaṁ
+21:292:5	pana
+21:292:6	karīyati
+21:292:7	Unnaḷānaṁ
+21:292:8	pamattānaṁ
+21:292:9	tesaṁ
+21:292:10	vaḍḍhanti
+21:292:11	āsavā
+
+## 21:293  Yesañca susamāraddhā, niccaṁ kāyagatā sati; Akiccaṁ te na sevanti, kicce sātaccakārino; Satānaṁ sampajānānaṁ, atthaṁ gacchanti āsavā.
+21:293:0	Yesañca
+21:293:1	susamāraddhā
+21:293:2	niccaṁ
+21:293:3	kāyagatā
+21:293:4	sati
+21:293:5	Akiccaṁ
+21:293:6	te
+21:293:7	na
+21:293:8	sevanti
+21:293:9	kicce
+21:293:10	sātaccakārino
+21:293:11	Satānaṁ
+21:293:12	sampajānānaṁ
+21:293:13	atthaṁ
+21:293:14	gacchanti
+21:293:15	āsavā
+
+## 21:294  Lakuṇḍakabhaddiyavatthu Mātaraṁ pitaraṁ hantvā, rājāno dve ca khattiye; Raṭṭhaṁ sānucaraṁ hantvā, anīgho yāti brāhmaṇo.
+21:294:0	Lakuṇḍakabhaddiyavatthu
+21:294:1	Mātaraṁ
+21:294:2	pitaraṁ
+21:294:3	hantvā
+21:294:4	rājāno
+21:294:5	dve
+21:294:6	ca
+21:294:7	khattiye
+21:294:8	Raṭṭhaṁ
+21:294:9	sānucaraṁ
+21:294:10	hantvā
+21:294:11	anīgho
+21:294:12	yāti
+21:294:13	brāhmaṇo
+
+## 21:295  Mātaraṁ pitaraṁ hantvā, rājāno dve ca sotthiye; Veyagghapañcamaṁ hantvā, anīgho yāti brāhmaṇo.
+21:295:0	Mātaraṁ
+21:295:1	pitaraṁ
+21:295:2	hantvā
+21:295:3	rājāno
+21:295:4	dve
+21:295:5	ca
+21:295:6	sotthiye
+21:295:7	Veyagghapañcamaṁ
+21:295:8	hantvā
+21:295:9	anīgho
+21:295:10	yāti
+21:295:11	brāhmaṇo
+
+## 21:296  Dārusākaṭikaputtavatthu Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ buddhagatā sati.
+21:296:0	Dārusākaṭikaputtavatthu
+21:296:1	Suppabuddhaṁ
+21:296:2	pabujjhanti
+21:296:3	sadā
+21:296:4	gotamasāvakā
+21:296:5	Yesaṁ
+21:296:6	divā
+21:296:7	ca
+21:296:8	ratto
+21:296:9	ca
+21:296:10	niccaṁ
+21:296:11	buddhagatā
+21:296:12	sati
+
+## 21:297  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ dhammagatā sati.
+21:297:0	Suppabuddhaṁ
+21:297:1	pabujjhanti
+21:297:2	sadā
+21:297:3	gotamasāvakā
+21:297:4	Yesaṁ
+21:297:5	divā
+21:297:6	ca
+21:297:7	ratto
+21:297:8	ca
+21:297:9	niccaṁ
+21:297:10	dhammagatā
+21:297:11	sati
+
+## 21:298  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ saṅghagatā sati.
+21:298:0	Suppabuddhaṁ
+21:298:1	pabujjhanti
+21:298:2	sadā
+21:298:3	gotamasāvakā
+21:298:4	Yesaṁ
+21:298:5	divā
+21:298:6	ca
+21:298:7	ratto
+21:298:8	ca
+21:298:9	niccaṁ
+21:298:10	saṅghagatā
+21:298:11	sati
+
+## 21:299  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, niccaṁ kāyagatā sati.
+21:299:0	Suppabuddhaṁ
+21:299:1	pabujjhanti
+21:299:2	sadā
+21:299:3	gotamasāvakā
+21:299:4	Yesaṁ
+21:299:5	divā
+21:299:6	ca
+21:299:7	ratto
+21:299:8	ca
+21:299:9	niccaṁ
+21:299:10	kāyagatā
+21:299:11	sati
+
+## 21:300  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, ahiṁsāya rato mano.
+21:300:0	Suppabuddhaṁ
+21:300:1	pabujjhanti
+21:300:2	sadā
+21:300:3	gotamasāvakā
+21:300:4	Yesaṁ
+21:300:5	divā
+21:300:6	ca
+21:300:7	ratto
+21:300:8	ca
+21:300:9	ahiṁsāya
+21:300:10	rato
+21:300:11	mano
+
+## 21:301  Suppabuddhaṁ pabujjhanti, sadā gotamasāvakā; Yesaṁ divā ca ratto ca, bhāvanāya rato mano.
+21:301:0	Suppabuddhaṁ
+21:301:1	pabujjhanti
+21:301:2	sadā
+21:301:3	gotamasāvakā
+21:301:4	Yesaṁ
+21:301:5	divā
+21:301:6	ca
+21:301:7	ratto
+21:301:8	ca
+21:301:9	bhāvanāya
+21:301:10	rato
+21:301:11	mano
+
+## 21:302  Vajjiputtakabhikkhuvatthu Duppabbajjaṁ durabhiramaṁ, Durāvāsā gharā dukhā; Dukkhosamānasaṁvāso, Dukkhānupatitaddhagū; Tasmā na caddhagū siyā, Na ca dukkhānupatito siyā.
+21:302:0	Vajjiputtakabhikkhuvatthu
+21:302:1	Duppabbajjaṁ
+21:302:2	durabhiramaṁ
+21:302:3	Durāvāsā
+21:302:4	gharā
+21:302:5	dukhā
+21:302:6	Dukkhosamānasaṁvāso
+21:302:7	Dukkhānupatitaddhagū
+21:302:8	Tasmā
+21:302:9	na
+21:302:10	caddhagū
+21:302:11	siyā
+21:302:12	Na
+21:302:13	ca
+21:302:14	dukkhānupatito
+21:302:15	siyā
+
+## 21:303  Cittagahapativatthu Saddho sīlena sampanno, yasobhogasamappito; Yaṁ yaṁ padesaṁ bhajati, tattha tattheva pūjito.
+21:303:0	Cittagahapativatthu
+21:303:1	Saddho
+21:303:2	sīlena
+21:303:3	sampanno
+21:303:4	yasobhogasamappito
+21:303:5	Yaṁ
+21:303:6	yaṁ
+21:303:7	padesaṁ
+21:303:8	bhajati
+21:303:9	tattha
+21:303:10	tattheva
+21:303:11	pūjito
+
+## 21:304  Cūḷasubhaddāvatthu Dūre santo pakāsenti, himavantova pabbato; Asantettha na dissanti, rattiṁ khittā yathā sarā.
+21:304:0	Cūḷasubhaddāvatthu
+21:304:1	Dūre
+21:304:2	santo
+21:304:3	pakāsenti
+21:304:4	himavantova
+21:304:5	pabbato
+21:304:6	Asantettha
+21:304:7	na
+21:304:8	dissanti
+21:304:9	rattiṁ
+21:304:10	khittā
+21:304:11	yathā
+21:304:12	sarā
+
+## 21:305  Ekavihārittheravatthu Ekāsanaṁ ekaseyyaṁ, eko caramatandito; Eko damayamattānaṁ, vanante ramito siyā. Pakiṇṇakavaggo ekavīsatimo.
+21:305:0	Ekavihārittheravatthu
+21:305:1	Ekāsanaṁ
+21:305:2	ekaseyyaṁ
+21:305:3	eko
+21:305:4	caramatandito
+21:305:5	Eko
+21:305:6	damayamattānaṁ
+21:305:7	vanante
+21:305:8	ramito
+21:305:9	siyā
+21:305:10	Pakiṇṇakavaggo
+21:305:11	ekavīsatimo
+
+## 22:306  Abhūtavādī nirayaṁ upeti, Yo vāpi katvā na karomi cāha; Ubhopi te pecca samā bhavanti, Nihīnakammā manujā parattha.
+22:306:0	Abhūtavādī
+22:306:1	nirayaṁ
+22:306:2	upeti
+22:306:3	Yo
+22:306:4	vāpi
+22:306:5	katvā
+22:306:6	na
+22:306:7	karomi
+22:306:8	cāha
+22:306:9	Ubhopi
+22:306:10	te
+22:306:11	pecca
+22:306:12	samā
+22:306:13	bhavanti
+22:306:14	Nihīnakammā
+22:306:15	manujā
+22:306:16	parattha
+
+## 22:307  Duccaritaphalapīḷitavatthu Kāsāvakaṇṭhā bahavo, pāpadhammā asaññatā; Pāpā pāpehi kammehi, nirayaṁ te upapajjare.
+22:307:0	Duccaritaphalapīḷitavatthu
+22:307:1	Kāsāvakaṇṭhā
+22:307:2	bahavo
+22:307:3	pāpadhammā
+22:307:4	asaññatā
+22:307:5	Pāpā
+22:307:6	pāpehi
+22:307:7	kammehi
+22:307:8	nirayaṁ
+22:307:9	te
+22:307:10	upapajjare
+
+## 22:308  Vaggumudātīriyabhikkhuvatthu Seyyo ayoguḷo bhutto, tatto aggisikhūpamo; Yañce bhuñjeyya dussīlo, raṭṭhapiṇḍamasaññato.
+22:308:0	Vaggumudātīriyabhikkhuvatthu
+22:308:1	Seyyo
+22:308:2	ayoguḷo
+22:308:3	bhutto
+22:308:4	tatto
+22:308:5	aggisikhūpamo
+22:308:6	Yañce
+22:308:7	bhuñjeyya
+22:308:8	dussīlo
+22:308:9	raṭṭhapiṇḍamasaññato
+
+## 22:309  Khemakaseṭṭhiputtavatthu Cattāri ṭhānāni naro pamatto, Āpajjati paradārūpasevī; Apuññalābhaṁ na nikāmaseyyaṁ, Nindaṁ tatīyaṁ nirayaṁ catutthaṁ.
+22:309:0	Khemakaseṭṭhiputtavatthu
+22:309:1	Cattāri
+22:309:2	ṭhānāni
+22:309:3	naro
+22:309:4	pamatto
+22:309:5	Āpajjati
+22:309:6	paradārūpasevī
+22:309:7	Apuññalābhaṁ
+22:309:8	na
+22:309:9	nikāmaseyyaṁ
+22:309:10	Nindaṁ
+22:309:11	tatīyaṁ
+22:309:12	nirayaṁ
+22:309:13	catutthaṁ
+
+## 22:310  Apuññalābho ca gatī ca pāpikā, Bhītassa bhītāya ratī ca thokikā; Rājā ca daṇḍaṁ garukaṁ paṇeti, Tasmā naro paradāraṁ na seve.
+22:310:0	Apuññalābho
+22:310:1	ca
+22:310:2	gatī
+22:310:3	ca
+22:310:4	pāpikā
+22:310:5	Bhītassa
+22:310:6	bhītāya
+22:310:7	ratī
+22:310:8	ca
+22:310:9	thokikā
+22:310:10	Rājā
+22:310:11	ca
+22:310:12	daṇḍaṁ
+22:310:13	garukaṁ
+22:310:14	paṇeti
+22:310:15	Tasmā
+22:310:16	naro
+22:310:17	paradāraṁ
+22:310:18	na
+22:310:19	seve
+
+## 22:311  Dubbacabhikkhuvatthu Kuso yathā duggahito, hatthamevānukantati; Sāmaññaṁ dupparāmaṭṭhaṁ, nirayāyupakaḍḍhati.
+22:311:0	Dubbacabhikkhuvatthu
+22:311:1	Kuso
+22:311:2	yathā
+22:311:3	duggahito
+22:311:4	hatthamevānukantati
+22:311:5	Sāmaññaṁ
+22:311:6	dupparāmaṭṭhaṁ
+22:311:7	nirayāyupakaḍḍhati
+
+## 22:312  Yaṁ kiñci sithilaṁ kammaṁ, saṅkiliṭṭhañca yaṁ vataṁ; Saṅkassaraṁ brahmacariyaṁ, na taṁ hoti mahapphalaṁ.
+22:312:0	Yaṁ
+22:312:1	kiñci
+22:312:2	sithilaṁ
+22:312:3	kammaṁ
+22:312:4	saṅkiliṭṭhañca
+22:312:5	yaṁ
+22:312:6	vataṁ
+22:312:7	Saṅkassaraṁ
+22:312:8	brahmacariyaṁ
+22:312:9	na
+22:312:10	taṁ
+22:312:11	hoti
+22:312:12	mahapphalaṁ
+
+## 22:313  Kayirā ce kayirāthenaṁ, daḷhamenaṁ parakkame; Sithilo hi paribbājo, bhiyyo ākirate rajaṁ.
+22:313:0	Kayirā
+22:313:1	ce
+22:313:2	kayirāthenaṁ
+22:313:3	daḷhamenaṁ
+22:313:4	parakkame
+22:313:5	Sithilo
+22:313:6	hi
+22:313:7	paribbājo
+22:313:8	bhiyyo
+22:313:9	ākirate
+22:313:10	rajaṁ
+
+## 22:314  Issāpakataitthivatthu Akataṁ dukkaṭaṁ seyyo, pacchā tappati dukkaṭaṁ; Katañca sukataṁ seyyo, yaṁ katvā nānutappati.
+22:314:0	Issāpakataitthivatthu
+22:314:1	Akataṁ
+22:314:2	dukkaṭaṁ
+22:314:3	seyyo
+22:314:4	pacchā
+22:314:5	tappati
+22:314:6	dukkaṭaṁ
+22:314:7	Katañca
+22:314:8	sukataṁ
+22:314:9	seyyo
+22:314:10	yaṁ
+22:314:11	katvā
+22:314:12	nānutappati
+
+## 22:315  Sambahulabhikkhuvatthu Nagaraṁ yathā paccantaṁ, guttaṁ santarabāhiraṁ; Evaṁ gopetha attānaṁ, khaṇo vo mā upaccagā; Khaṇātītā hi socanti, nirayamhi samappitā.
+22:315:0	Sambahulabhikkhuvatthu
+22:315:1	Nagaraṁ
+22:315:2	yathā
+22:315:3	paccantaṁ
+22:315:4	guttaṁ
+22:315:5	santarabāhiraṁ
+22:315:6	Evaṁ
+22:315:7	gopetha
+22:315:8	attānaṁ
+22:315:9	khaṇo
+22:315:10	vo
+22:315:11	mā
+22:315:12	upaccagā
+22:315:13	Khaṇātītā
+22:315:14	hi
+22:315:15	socanti
+22:315:16	nirayamhi
+22:315:17	samappitā
+
+## 22:316  Nigaṇṭhavatthu Alajjitāye lajjanti, lajjitāye na lajjare; Micchādiṭṭhisamādānā, sattā gacchanti duggatiṁ.
+22:316:0	Nigaṇṭhavatthu
+22:316:1	Alajjitāye
+22:316:2	lajjanti
+22:316:3	lajjitāye
+22:316:4	na
+22:316:5	lajjare
+22:316:6	Micchādiṭṭhisamādānā
+22:316:7	sattā
+22:316:8	gacchanti
+22:316:9	duggatiṁ
+
+## 22:317  Abhaye bhayadassino, bhaye cābhayadassino; Micchādiṭṭhisamādānā, sattā gacchanti duggatiṁ.
+22:317:0	Abhaye
+22:317:1	bhayadassino
+22:317:2	bhaye
+22:317:3	cābhayadassino
+22:317:4	Micchādiṭṭhisamādānā
+22:317:5	sattā
+22:317:6	gacchanti
+22:317:7	duggatiṁ
+
+## 22:318  Titthiyasāvakavatthu Avajje vajjamatino, vajje cāvajjadassino; Micchādiṭṭhisamādānā, sattā gacchanti duggatiṁ.
+22:318:0	Titthiyasāvakavatthu
+22:318:1	Avajje
+22:318:2	vajjamatino
+22:318:3	vajje
+22:318:4	cāvajjadassino
+22:318:5	Micchādiṭṭhisamādānā
+22:318:6	sattā
+22:318:7	gacchanti
+22:318:8	duggatiṁ
+
+## 22:319  Vajjañca vajjato ñatvā, avajjañca avajjato; Sammādiṭṭhisamādānā, sattā gacchanti suggatiṁ. Nirayavaggo dvāvīsatimo.
+22:319:0	Vajjañca
+22:319:1	vajjato
+22:319:2	ñatvā
+22:319:3	avajjañca
+22:319:4	avajjato
+22:319:5	Sammādiṭṭhisamādānā
+22:319:6	sattā
+22:319:7	gacchanti
+22:319:8	suggatiṁ
+22:319:9	Nirayavaggo
+22:319:10	dvāvīsatimo
+
+## 23:320  Ahaṁ nāgova saṅgāme, cāpato patitaṁ saraṁ; Ativākyaṁ titikkhissaṁ, dussīlo hi bahujjano.
+23:320:0	Ahaṁ
+23:320:1	nāgova
+23:320:2	saṅgāme
+23:320:3	cāpato
+23:320:4	patitaṁ
+23:320:5	saraṁ
+23:320:6	Ativākyaṁ
+23:320:7	titikkhissaṁ
+23:320:8	dussīlo
+23:320:9	hi
+23:320:10	bahujjano
+
+## 23:321  Dantaṁ nayanti samitiṁ, dantaṁ rājābhirūhati; Danto seṭṭho manussesu, yotivākyaṁ titikkhati.
+23:321:0	Dantaṁ
+23:321:1	nayanti
+23:321:2	samitiṁ
+23:321:3	dantaṁ
+23:321:4	rājābhirūhati
+23:321:5	Danto
+23:321:6	seṭṭho
+23:321:7	manussesu
+23:321:8	yotivākyaṁ
+23:321:9	titikkhati
+
+## 23:322  Varamassatarā dantā, ājānīyā ca sindhavā; Kuñjarā ca mahānāgā, attadanto tato varaṁ.
+23:322:0	Varamassatarā
+23:322:1	dantā
+23:322:2	ājānīyā
+23:322:3	ca
+23:322:4	sindhavā
+23:322:5	Kuñjarā
+23:322:6	ca
+23:322:7	mahānāgā
+23:322:8	attadanto
+23:322:9	tato
+23:322:10	varaṁ
+
+## 23:323  Hatthācariyapubbakabhikkhuvatthu Na hi etehi yānehi, gaccheyya agataṁ disaṁ; Yathāttanā sudantena, danto dantena gacchati.
+23:323:0	Hatthācariyapubbakabhikkhuvatthu
+23:323:1	Na
+23:323:2	hi
+23:323:3	etehi
+23:323:4	yānehi
+23:323:5	gaccheyya
+23:323:6	agataṁ
+23:323:7	disaṁ
+23:323:8	Yathāttanā
+23:323:9	sudantena
+23:323:10	danto
+23:323:11	dantena
+23:323:12	gacchati
+
+## 23:324  Parijiṇṇabrāhmaṇaputtavatthu Dhanapālo nāma kuñjaro, Kaṭukabhedano dunnivārayo; Baddho kabaḷaṁ na bhuñjati, Sumarati nāgavanassa kuñjaro.
+23:324:0	Parijiṇṇabrāhmaṇaputtavatthu
+23:324:1	Dhanapālo
+23:324:2	nāma
+23:324:3	kuñjaro
+23:324:4	Kaṭukabhedano
+23:324:5	dunnivārayo
+23:324:6	Baddho
+23:324:7	kabaḷaṁ
+23:324:8	na
+23:324:9	bhuñjati
+23:324:10	Sumarati
+23:324:11	nāgavanassa
+23:324:12	kuñjaro
+
+## 23:325  Pasenadikosalavatthu Middhī yadā hoti mahagghaso ca, Niddāyitā samparivattasāyī; Mahāvarāhova nivāpapuṭṭho, Punappunaṁ gabbhamupeti mando.
+23:325:0	Pasenadikosalavatthu
+23:325:1	Middhī
+23:325:2	yadā
+23:325:3	hoti
+23:325:4	mahagghaso
+23:325:5	ca
+23:325:6	Niddāyitā
+23:325:7	samparivattasāyī
+23:325:8	Mahāvarāhova
+23:325:9	nivāpapuṭṭho
+23:325:10	Punappunaṁ
+23:325:11	gabbhamupeti
+23:325:12	mando
+
+## 23:326  Sānusāmaṇeravatthu Idaṁ pure cittamacāri cārikaṁ, Yenicchakaṁ yatthakāmaṁ yathāsukhaṁ; Tadajjahaṁ niggahessāmi yoniso, Hatthippabhinnaṁ viya aṅkusaggaho.
+23:326:0	Sānusāmaṇeravatthu
+23:326:1	Idaṁ
+23:326:2	pure
+23:326:3	cittamacāri
+23:326:4	cārikaṁ
+23:326:5	Yenicchakaṁ
+23:326:6	yatthakāmaṁ
+23:326:7	yathāsukhaṁ
+23:326:8	Tadajjahaṁ
+23:326:9	niggahessāmi
+23:326:10	yoniso
+23:326:11	Hatthippabhinnaṁ
+23:326:12	viya
+23:326:13	aṅkusaggaho
+
+## 23:327  Pāveyyakahatthivatthu Appamādaratā hotha, sacittamanurakkhatha; Duggā uddharathattānaṁ, paṅke sannova kuñjaro.
+23:327:0	Pāveyyakahatthivatthu
+23:327:1	Appamādaratā
+23:327:2	hotha
+23:327:3	sacittamanurakkhatha
+23:327:4	Duggā
+23:327:5	uddharathattānaṁ
+23:327:6	paṅke
+23:327:7	sannova
+23:327:8	kuñjaro
+
+## 23:328  Sambahulabhikkhuvatthu Sace labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Abhibhuyya sabbāni parissayāni, Careyya tenattamano satīmā.
+23:328:0	Sambahulabhikkhuvatthu
+23:328:1	Sace
+23:328:2	labhetha
+23:328:3	nipakaṁ
+23:328:4	sahāyaṁ
+23:328:5	Saddhiṁ
+23:328:6	caraṁ
+23:328:7	sādhuvihāridhīraṁ
+23:328:8	Abhibhuyya
+23:328:9	sabbāni
+23:328:10	parissayāni
+23:328:11	Careyya
+23:328:12	tenattamano
+23:328:13	satīmā
+
+## 23:329  No ce labhetha nipakaṁ sahāyaṁ, Saddhiṁ caraṁ sādhuvihāridhīraṁ; Rājāva raṭṭhaṁ vijitaṁ pahāya, Eko care mātaṅgaraññeva nāgo.
+23:329:0	No
+23:329:1	ce
+23:329:2	labhetha
+23:329:3	nipakaṁ
+23:329:4	sahāyaṁ
+23:329:5	Saddhiṁ
+23:329:6	caraṁ
+23:329:7	sādhuvihāridhīraṁ
+23:329:8	Rājāva
+23:329:9	raṭṭhaṁ
+23:329:10	vijitaṁ
+23:329:11	pahāya
+23:329:12	Eko
+23:329:13	care
+23:329:14	mātaṅgaraññeva
+23:329:15	nāgo
+
+## 23:330  Ekassa caritaṁ seyyo, Natthi bāle sahāyatā; Eko care na ca pāpāni kayirā, Appossukko mātaṅgaraññeva nāgo.
+23:330:0	Ekassa
+23:330:1	caritaṁ
+23:330:2	seyyo
+23:330:3	Natthi
+23:330:4	bāle
+23:330:5	sahāyatā
+23:330:6	Eko
+23:330:7	care
+23:330:8	na
+23:330:9	ca
+23:330:10	pāpāni
+23:330:11	kayirā
+23:330:12	Appossukko
+23:330:13	mātaṅgaraññeva
+23:330:14	nāgo
+
+## 23:331  Māravatthu Atthamhi jātamhi sukhā sahāyā, Tuṭṭhī sukhā yā itarītarena; Puññaṁ sukhaṁ jīvitasaṅkhayamhi, Sabbassa dukkhassa sukhaṁ pahānaṁ.
+23:331:0	Māravatthu
+23:331:1	Atthamhi
+23:331:2	jātamhi
+23:331:3	sukhā
+23:331:4	sahāyā
+23:331:5	Tuṭṭhī
+23:331:6	sukhā
+23:331:7	yā
+23:331:8	itarītarena
+23:331:9	Puññaṁ
+23:331:10	sukhaṁ
+23:331:11	jīvitasaṅkhayamhi
+23:331:12	Sabbassa
+23:331:13	dukkhassa
+23:331:14	sukhaṁ
+23:331:15	pahānaṁ
+
+## 23:332  Sukhā matteyyatā loke, atho petteyyatā sukhā; Sukhā sāmaññatā loke, atho brahmaññatā sukhā.
+23:332:0	Sukhā
+23:332:1	matteyyatā
+23:332:2	loke
+23:332:3	atho
+23:332:4	petteyyatā
+23:332:5	sukhā
+23:332:6	Sukhā
+23:332:7	sāmaññatā
+23:332:8	loke
+23:332:9	atho
+23:332:10	brahmaññatā
+23:332:11	sukhā
+
+## 23:333  Sukhaṁ yāva jarā sīlaṁ, sukhā saddhā patiṭṭhitā; Sukho paññāya paṭilābho, pāpānaṁ akaraṇaṁ sukhaṁ. Nāgavaggo tevīsatimo.
+23:333:0	Sukhaṁ
+23:333:1	yāva
+23:333:2	jarā
+23:333:3	sīlaṁ
+23:333:4	sukhā
+23:333:5	saddhā
+23:333:6	patiṭṭhitā
+23:333:7	Sukho
+23:333:8	paññāya
+23:333:9	paṭilābho
+23:333:10	pāpānaṁ
+23:333:11	akaraṇaṁ
+23:333:12	sukhaṁ
+23:333:13	Nāgavaggo
+23:333:14	tevīsatimo

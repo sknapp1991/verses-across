@@ -1,0 +1,330 @@
+# Review packet 3: entries in Pali alphabetical order. Each: id<TAB>lemma~pos<TAB>count<TAB>short meaning<TAB>PED leaves where the OCR has it capitalised
+#   then each here meaning shown at its places: chapter:verse:word#component=printed word (the verse number is the Dh number the PED cites)
+
+VA-PLI0045	eta~PRON	41	this, that	n185 (p.162)
+    here "this" at 1:5:10#0=esa 5:75:6#1=Evametaṁ 14:183:6#0=etaṁ 14:185:13#0=Etaṁ 14:189:0#1=Netaṁ 14:189:4#1=netaṁ 14:189:6#1=Netaṁ 14:192:0#0=Etaṁ 14:192:4#0=etaṁ 14:192:6#0=Etaṁ 15:203:5#0=Etaṁ 17:227:1#1=Porāṇametaṁ 17:227:3#1=netaṁ 18:243:6#0=Etaṁ 18:247:5#0=meso 18:250:1#1=cetaṁ 19:263:1#1=cetaṁ 20:274:0#0=Eseva 20:274:5#0=Etañhi 20:274:8#1=Mārassetaṁ 20:275:0#0=Etañhi 20:277:10#0=esa 20:278:10#0=esa 20:279:10#0=esa 20:282:7#0=Etaṁ 20:289:0#0=Etamatthavasaṁ 24:335:1#0=esā 24:336:1#1=cetaṁ 24:346:0#0=Etaṁ 24:346:7#0=Etampi 24:347:7#0=Etampi 26:390:1#1=brāhmaṇassetadakiñci
+    here "of these" at 4:55:6#0=Etesaṁ
+    here "this (you)" at 10:134:6#0=Esa
+    here "by these" at 17:224:8#0=Etehi 23:323:3#0=etehi
+    here "these" at 20:281:8#0=Ete 26:423:115#0=Ete
+    here "this one" at 24:349:8#0=Esa 24:350:8#0=Esa 24:350:12#0=Esa
+VA-PLI1239	etarahi~P	1	now, at present	n184 (p.161)
+    here "now" at 17:228:6#1=cetarahi
+VA-PLI0407	eti~V	8	to go, to come	n184 (p.161)
+    here "to go" at 4:54:3#1=paṭivātameti 4:54:10#1=paṭivātameti 6:86:8#1=pāramessanti 25:369:6#1=lahumessati 25:369:11#1=nibbānamehisi
+    here "to come (to)" at 8:108:15#2=catubhāgameti
+    here "to come" at 13:171:1#0=Etha 24:344:8#1=puggalametha
+VA-PLI1142	ettaka~N	1	so much, this much	n184 (p.161)
+    here "this much" at 14:196:9#1=imettamapi
+VA-PLI1845	ettāvatā~P	1	so far, thus far	n184 (p.161)
+    here "so far, up to here" at 26:423:17#0=Ettāvatā
+VA-PLI0050	ettha~P	4	here, in this	n184 (p.161), n185 (p.162)
+    here "here" at 1:6:5#1=mayamettha 13:174:4#1=tanukettha 21:304:6#2=Asantettha 24:337:5#1=yāvantettha
+VA-PLI1127	edhati~V	1	to prosper, to grow	n185 (p.162)
+    here "to prosper" at 14:193:13#1=sukhamedhati
+VA-PLI0833	ereti~V	1	to move, to stir	n185 (p.162)
+    here "to stir" at 10:134:1#1=neresi
+VA-PLI0257	eva~P	34	only, just; indeed	n185 (p.162), n244 (p.45)
+    here "indeed" at 2:32:8#1=nibbānasseva 4:48:6#2=Atittaññeva 8:105:0#1=Neva 9:125:8#1=Tameva 10:137:8#1=khippameva 13:177:14#1=Teneva 15:206:8#1=niccameva 18:254:1#1=Ākāseva 18:255:0#1=Ākāseva 24:338:7#1=punareva 26:390:13#1=sammatimeva 26:402:4#1=idheva
+    here "only" at 4:47:2#1=heva 4:48:2#1=heva 4:50:7#1=Attanova 5:72:1#1=Yāvadeva 5:74:0#1=Mameva 5:74:6#1=Mamevātivasā 6:85:10#1=tīramevānudhāvati 8:106:13#1=Sāyeva 8:107:13#1=Sāyeva 12:165:10#1=attanāva 20:274:0#1=Eseva 20:285:6#2=Santimaggameva 24:344:5#1=vanameva 24:344:11#1=bandhanameva
+    here "just" at 12:158:1#1=Attānameva 16:220:0#1=Tatheva 18:240:5#1=tameva 18:247:4#1=Idheva 20:284:8#2=Paṭibaddhamanova 20:289:6#1=khippameva 21:303:10#1=tattheva 22:311:4#1=hatthamevānukantati
+VA-PLI0106	evaṁ~P	18	thus, so, in this way	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "so" at 1:13:6#0=Evaṁ 1:14:6#0=Evaṁ 4:49:7#0=evaṁ 4:51:6#0=Evaṁ 4:52:5#0=Evaṁ 4:53:6#0=Evaṁ 4:59:0#0=Evaṁ 6:81:7#0=Evaṁ 6:82:6#0=Evaṁ 10:135:7#0=Evaṁ 13:170:7#0=Evaṁ 18:240:7#0=Evaṁ 22:315:6#0=Evaṁ 24:338:9#0=Evampi 25:377:6#0=Evaṁ
+    here "thus" at 2:22:0#0=Evaṁ 5:75:6#0=Evametaṁ 18:248:0#0=Evaṁ
+VA-PLI0820	esati~V	2	to seek	n185 (p.162)
+VA-PLI1624	esin~N	1	seeking	n185 (p.162)
+VA-PLI0271	oka~N	7	water; home, abode	n186 (p.163)
+    here "water" at 3:34:3#0=okamokataubbhato
+    here "home" at 3:34:3#1=okamokataubbhato 6:87:7#0=Okā 6:87:8#1=anokamāgamma 7:91:10#0=okamokaṁ 7:91:10#1=okamokaṁ
+    here "house, home" at 26:404:5#1=Anokasārimappicchaṁ
+VA-PLI1815	ogadha~N	1	plunged into, merged in	n187 (p.164)
+    here "plunging into" at 26:411:6#1=Amatogadhamanuppattaṁ
+VA-PLI0201	ogha~N	4	flood	n188 (p.165), n337 (p.136)
+VA-PLI1000	otthata~N	1	overspread, smothered	n190 (p.167)
+    here "covered over" at 12:162:4#2=sālamivotthataṁ
+VA-PLI0908	onaddha~N	1	covered, enveloped	n191 (p.168)
+    here "covered" at 11:146:8#0=onaddhā
+VA-PLI1321	opunāti~V	1	to winnow, sift out	n192 (p.169)
+    here "winnow" at 18:252:10#0=opunāti
+VA-PLI1081	orohaṇa~N	1	descent	n193 (p.170)
+VA-PLI0563	ovadati~V	1	to advise, to admonish	n194 (p.171)
+    here "to advise" at 6:77:1#0=Ovadeyyānusāseyya
+VA-PLI1644	ohārin~N	1	dragging down	n196 (p.173)
+VA-PLI0939	ohita~N	1	deposited, laid down	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "stored" at 11:150:13#0=ohito
+VA-PLI0346	ka~PRON	23	who, what	n200 (p.), n229 (p.30), n237 (p.38), n246 (p.47)
+    here "who" at 4:44:0#0=Ko 4:44:7#0=Ko 12:160:5#0=ko 17:230:2#0=ko 25:380:4#0=ko
+    here "anything" at 5:74:9#0=kismici
+    here "whatever" at 8:108:3#0=kiñci
+    here "anyone" at 10:133:3#0=kañci 10:143:3#0=koci 14:179:6#0=koci 26:408:7#0=kañci
+    here "what" at 11:146:0#0=Ko 11:146:3#0=kimānando 11:149:9#0=kā 19:264:9#0=kiṁ 22:312:1#0=kiñci 26:394:1#0=Kiṁ 26:394:5#0=kiṁ
+    here "by what" at 14:179:11#0=kena 14:180:10#0=kena
+    here "by anyone" at 14:196:10#0=kenaci
+    here "whom" at 24:353:11#0=kamuddiseyyaṁ
+    here "any" at 26:390:1#3=brāhmaṇassetadakiñci
+VA-PLI1806	kakkasa~N	1	harsh, rough	n201 (p.)
+    here "harsh" at 26:408:1#1=Akakkasaṁ
+VA-PLI0877	kaṅkhā~N	1	doubt	n202 (p.)
+VA-PLI0481	kaṭuka~N	2	bitter, sharp	n204 (p.)
+    here "bitter" at 5:66:11#0=kaṭukapphalaṁ
+    here "sharp" at 23:324:4#0=Kaṭukabhedano
+VA-PLI1012	kaṭṭhaka~N	1	kaṭṭhaka reed	n204 (p.)
+VA-PLI1493	kaṇṭha~N	1	neck, throat	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "neck" at 22:307:1#1=Kāsāvakaṇṭhā
+VA-PLI0622	kaṇha~N	1	dark, black	n207 (p.), n527 (p.106), n575 (p.154), n771 (p.178)
+    here "dark" at 6:87:1#0=Kaṇhaṁ
+VA-PLI0127	kata~N	24	done, made	n203 (p.), n208 (p.), n252 (p.53)
+    here "done" at 1:16:5#0=Katapuñño 1:17:10#0=katan”ti 1:18:5#0=Katapuñño 1:18:10#0=katan”ti 4:50:6#0=katākataṁ 4:50:6#2=katākataṁ 4:50:9#0=katāni 4:50:10#1=akatāni 5:67:4#0=kataṁ 5:68:3#0=kataṁ 5:71:4#0=kataṁ 5:74:1#0=kata 12:161:3#0=kataṁ 12:165:3#0=kataṁ 12:165:8#1=akataṁ 13:173:3#0=kataṁ 16:220:1#0=katapuññampi 22:314:1#1=Akataṁ 22:314:7#0=Katañca 26:386:3#0=katakiccamanāsavaṁ
+    here "made" at 11:147:2#1=cittakataṁ 11:150:3#0=kataṁ 24:347:4#1=Sayaṅkataṁ 26:383:9#1=akataññūsi
+VA-PLI0680	kataññu~N	1	grateful	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0403	kattabba~N	1	to be done	n210 (p.)
+VA-PLI1814	kathaṅkathin~N	2	doubting, a doubter	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "doubter" at 26:411:5#1=akathaṅkathī 26:414:10#1=akathaṅkathī
+VA-PLI0830	kathā~N	1	talk, speech	n211 (p.12)
+    here "talk" at 10:133:9#1=sārambhakathā
+VA-PLI1065	kadariya~N	2	stingy, miserly	n212 (p.13)
+    here "miser" at 13:177:3#0=kadariyā
+    here "stingy" at 17:223:8#0=kadariyaṁ
+VA-PLI0676	kaddama~N	1	mud, mire	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "mud" at 7:95:8#1=apetakaddamo
+VA-PLI1390	kantana~N	1	cutting out, removing	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "removing" at 20:275:10#1=sallakantanaṁ
+VA-PLI1714	kandati~V	1	to cry, wail	n213 (p.14)
+    here "to cry out" at 25:371:14#0=kandi
+VA-PLI1549	kabaḷa~N	1	mouthful	n215 (p.16)
+VA-PLI0121	kamma~N	18	action, deed (kamma)	n217 (p.18), n218 (p.19), n219 (p.20), n220 (p.21)
+    here "deed (kamma)" at 1:15:13#0=kammakiliṭṭhamattano 1:16:13#0=kammavisuddhimattano 5:66:8#0=kammaṁ 5:67:3#0=kammaṁ 5:68:2#0=kammaṁ 5:71:5#0=kammaṁ 7:96:8#0=kamma
+    here "deed" at 2:24:3#1=Sucikammassa 9:127:15#1=pāpakammā 10:136:3#0=kammāni 10:136:9#0=kammehi 13:173:4#0=kammaṁ 18:240:10#0=kammāni 22:306:14#1=Nihīnakammā 22:307:7#0=kammehi 22:312:3#0=kammaṁ
+    here "action" at 16:217:5#0=kamma 20:281:10#0=kammapathe
+VA-PLI0358	kammaṭṭhānika~N	1	meditator (with a meditation subject)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1269	kammāra~N	1	smith, metalworker	n222 (p.23)
+    here "smith" at 18:239:7#0=Kammāro
+VA-PLI1395	kammika~N	1	worker; devoted to (a task)	n222 (p.23)
+    here "devoted to" at 20:280:0#1=Padhānakammikatissattheravatthu
+VA-PLI0795	kammin~N	1	doer (of deeds)	n222 (p.23)
+VA-PLI0834	kaṁsa~N	1	gong, bronze vessel	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "bronze gong" at 10:134:3#0=kaṁso
+VA-PLI0146	kara~N	1	doer, doing	n222 (p.23), n223 (p.24), n225 (p.26), n236 (p.37)
+    here "doer" at 1:19:6#1=takkaro
+VA-PLI1091	karaṇa~N	2	doing, making	n298 (p.99), n788 (p.195)
+    here "doing" at 14:183:2#1=akaraṇaṁ 23:333:11#1=akaraṇaṁ
+VA-PLI1453	karīyati~V	1	to be done	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0010	karoti~V	47	to do; to make	n224 (p.25)
+    here "to do" at 1:1:9#0=karoti 1:2:10#0=karoti 3:42:5#0=kayirā 3:43:5#0=kayirā 4:51:11#1=akubbato 4:52:10#0=kubbato 5:66:6#0=Karontā 5:67:7#0=katvā 5:68:6#0=katvā 9:116:6#0=karoto 9:117:3#0=kayirā 9:117:6#0=kayirā 9:118:3#0=kayirā 9:118:4#0=kayirā 9:124:12#1=akubbato 10:136:4#0=karaṁ 23:330:11#0=kayirā
+    here "to make" at 2:25:6#0=kayirātha 3:33:6#0=karoti 3:42:15#0=kare 3:43:15#0=kare 4:48:9#0=kurute 4:53:3#0=kayirā 5:61:7#0=kayirā 8:105:10#0=kayirā 9:117:11#0=kayirātha 9:118:9#0=kayirātha 10:129:8#0=katvā 10:130:9#0=katvā 11:154:5#0=kāhasi 12:159:3#0=kayirā 12:162:5#0=Karoti 16:211:3#0=kayirātha 24:349:11#0=karoti 24:350:11#0=kāhiti 25:376:11#0=karissati
+    here "doing" at 16:217:6#0=kubbānaṁ
+    here "make" at 16:217:9#0=kurute 18:236:1#0=karohi 18:238:1#0=karohi 20:275:4#0=karissatha
+    here "do" at 20:281:7#0=kayirā 22:306:5#0=katvā 22:306:7#0=karomi 22:313:0#0=Kayirā 22:313:2#0=kayirāthenaṁ 22:314:11#0=katvā
+VA-PLI0505	kalā~N	1	part, fraction	n225 (p.26), n237 (p.38), n238 (p.39), n407 (p.206)
+    here "fraction" at 5:70:10#0=kalaṁ
+VA-PLI1155	kali~N	2	losing throw (at dice); misfortune	n226 (p.27)
+    here "losing throw" at 15:202:6#0=kali 18:252:16#0=kaliṁva
+VA-PLI0332	kaliṅgara~N	1	log, piece of wood	n227 (p.28)
+    here "log" at 3:41:9#0=kaliṅgaraṁ
+VA-PLI0571	kalyāṇa~N	3	good, lovely	n226 (p.27), n298 (p.99), n788 (p.195)
+    here "good" at 6:78:10#0=kalyāṇe 9:116:1#0=kalyāṇe 25:376:2#0=kalyāṇe
+VA-PLI0890	kasā~N	2	whip	n239 (p.40)
+VA-PLI0086	kasāva~N	1	impurity, stain	n239 (p.40)
+    here "impurity" at 1:10:2#1=vantakasāvassa
+VA-PLI0482	kassaka~N	1	farmer	n229 (p.30)
+VA-PLI1112	kahāpaṇa~N	1	coin (kahāpaṇa)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1287	kāka~N	1	crow	n200 (p.), n229 (p.30)
+VA-PLI0931	kāpotaka~N	1	dove-coloured, grey	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "dove-coloured" at 11:149:5#0=Kāpotakāni
+VA-PLI0212	kāma~N	25	sensual pleasure, desire	n215 (p.16), n230 (p.31), n231 (p.32), n232 (p.33)
+    here "sensual pleasure" at 2:27:3#0=kāmaratisanthavaṁ 4:48:7#0=kāmesu 6:83:6#0=kāmakāmā 6:88:2#0=kāme 7:99:11#0=kāmagavesino 16:218:7#0=Kāmesu 25:371:6#0=kāmaguṇe 26:383:3#0=kāme 26:401:8#0=kāmesu 26:415:2#0=kāme
+    here "desire" at 3:35:3#1=yatthakāmanipātino 3:36:3#1=yatthakāmanipātinaṁ 6:83:6#1=kāmakāmā 23:326:6#1=yatthakāmaṁ
+    here "desiring" at 9:123:7#1=jīvitukāmova 10:131:1#1=Sukhakāmāni 10:132:0#1=Sukhakāmāni
+    here "sensual pleasures" at 14:186:4#0=kāmesu 14:186:8#0=kāmā 14:187:2#0=kāmesu 16:215:1#0=Kāmato
+    here "sensual desire" at 16:215:4#0=kāmato 16:215:7#0=Kāmato 24:346:11#0=kāmasukhaṁ 26:415:6#0=Kāmabhavaparikkhīṇaṁ
+VA-PLI0315	kāya~N	18	body	n222 (p.23), n234 (p.35), n235 (p.36), n236 (p.37)
+VA-PLI0266	kāra~N	3	maker, doer	n222 (p.23), n223 (p.24), n225 (p.26), n236 (p.37)
+    here "maker" at 3:33:8#1=usukārova 6:80:4#1=Usukārā 11:153:4#1=Gahakāraṁ
+VA-PLI0955	kāraka~N	1	maker, doer	n222 (p.23)
+    here "maker" at 11:154:0#1=Gahakāraka
+VA-PLI0117	kārin~N	4	doer, doing	n223 (p.24)
+    here "doer" at 1:15:5#1=Pāpakārī 1:17:5#1=Pāpakārī 2:24:4#1=nisammakārino 21:293:10#1=sātaccakārino
+VA-PLI1063	kāriya~N	1	to be done	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1396	kāla~N	1	time	n225 (p.26), n237 (p.38), n238 (p.39), n407 (p.206)
+VA-PLI0078	kāsāva~N	4	saffron robe, ochre robe	n239 (p.40)
+    here "saffron robe" at 1:9:2#0=kāsāvaṁ 1:9:10#0=kāsāvamarahati 1:10:9#0=kāsāvamarahati
+    here "ochre robe" at 22:307:1#0=Kāsāvakaṇṭhā
+VA-PLI0537	kicca~N	8	duty, task, what is to be done	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "what is to be done" at 5:74:8#0=kiccākiccesu 5:74:8#2=kiccākiccesu
+    here "task" at 20:276:1#0=kiccamātappaṁ
+    here "duty" at 21:292:2#0=kiccaṁ 21:292:4#1=akiccaṁ 21:293:5#1=Akiccaṁ 21:293:9#0=kicce 26:386:3#1=katakiccamanāsavaṁ
+VA-PLI1088	kiccha~N	4	difficult, hard	n240 (p.41)
+    here "difficult" at 14:182:1#0=Kiccho 14:182:3#0=kicchaṁ 14:182:6#0=Kicchaṁ 14:182:8#0=kiccho
+VA-PLI0629	kiñcana~N	7	something; attachment, possession	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "possession" at 6:88:3#1=akiñcano 15:200:7#0=kiñcanaṁ 17:221:8#1=Akiñcanaṁ
+    here "attachment, possession" at 26:396:13#1=sakiñcano 26:396:14#1=Akiñcanaṁ 26:421:10#1=Akiñcanaṁ
+    here "something" at 26:421:9#0=kiñcanaṁ
+VA-PLI1324	kitava~N	1	gambler, cheat	n241 (p.42)
+    here "cheat" at 18:252:17#0=kitavā
+VA-PLI0984	kira~P	1	indeed, truly (reportedly)	n234 (p.35), n242 (p.43), n244 (p.45)
+    here "truly (reportedly)" at 12:159:10#0=kira
+VA-PLI0122	kiliṭṭha~N	1	defiled, impure	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "defiled" at 1:15:13#1=kammakiliṭṭhamattano
+VA-PLI0981	kilissati~V	1	to be defiled, to be blamed	n243 (p.44)
+    here "to be blamed" at 12:158:7#0=kilisseyya
+VA-PLI0631	kilesa~N	1	defilement, impurity	n243 (p.44), n244 (p.45)
+    here "defilement" at 6:88:6#1=cittaklesehi
+VA-PLI1769	kisa~N	1	lean, thin	n761 (p.168)
+    here "lean" at 26:395:3#0=kisaṁ
+VA-PLI1444	kukkuṭa~N	1	hen, chicken	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "hen" at 21:291:0#0=Kukkuṭaṇḍakhādikāvatthu
+VA-PLI1220	kujjhati~V	1	to be angry	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1541	kuñjara~N	4	elephant	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1187	kuṭumbika~N	1	householder, landowner	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "householder" at 16:212:0#1=Aññatarakuṭumbikavatthu
+VA-PLI0477	kuṭṭhin~N	1	leper	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1642	kuṇḍala~N	1	earring	n534 (p.113)
+VA-PLI0457	kuto~P	8	from where; how	n245 (p.46)
+    here "from where" at 5:62:12#0=kuto 5:62:14#0=kuto 14:196:4#1=akutobhaye 16:212:11#0=kuto 16:213:11#0=kuto 16:214:11#0=kuto 16:215:11#0=kuto 16:216:11#0=kuto
+VA-PLI0044	kudācanaṁ~P	2	ever, at any time	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "ever" at 1:5:6#0=kudācanaṁ 16:210:4#0=kudācanaṁ
+VA-PLI0732	kumāra~N	3	boy, youth; prince	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "boy" at 8:109:0#1=Āyuvaḍḍhanakumāravatthu
+    here "prince" at 13:171:0#2=Abhayarājakumāravatthu
+    here "youth" at 16:215:0#1=Anitthigandhakumāravatthu
+VA-PLI0818	kumāraka~N	1	boy, little boy	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "boy" at 10:131:0#1=Sambahulakumārakavatthu
+VA-PLI0371	kumārī~N	1	girl, maiden	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "maiden" at 4:48:0#1=Patipūjikakumārivatthu
+VA-PLI1424	kumuda~N	1	white water lily	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0313	kumbha~N	3	pot, jar	n248 (p.49)
+    here "pot" at 3:40:1#0=Kumbhūpamaṁ 9:121:7#1=udakumbhopi 9:122:7#1=udakumbhopi
+VA-PLI0532	kula~N	3	family, household	n249 (p.50)
+    here "family" at 5:73:9#1=parakulesu 14:193:12#0=kulaṁ 15:202:0#1=Aññatarakuladārikāvatthu
+VA-PLI1282	kulaputta~N	1	son of a good family	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0791	kulūpaka~N	1	family's visiting monk	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0501	kusa~N	2	kusa grass	n523 (p.102)
+VA-PLI0353	kusala~N	7	skilful, good; wholesome	n250 (p.51)
+    here "skilful" at 4:44:10#0=Kusalo 4:45:9#0=Kusalo
+    here "wholesome" at 4:53:10#0=kusalaṁ 20:281:6#2=nākusalaṁ
+    here "good" at 13:173:5#0=kusalena 14:183:3#0=kusalassa
+    here "skilled" at 25:376:6#1=ācārakusalo
+VA-PLI0062	kusīta~N	3	lazy, idle	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "lazy" at 1:7:7#0=kusītaṁ 8:112:5#0=kusīto 20:280:8#0=kusīto
+VA-PLI1762	kuhaka~N	1	deceiver, hypocrite	n251 (p.52)
+    here "deceitful" at 26:394:0#0=Kuhakabrāhmaṇavatthu
+VA-PLI1080	kuhiṁ~P	1	where; anywhere	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "anywhere" at 14:180:5#0=kuhiñci
+VA-PLI0516	kūṭa~N	2	hammer; peak	n246 (p.47), n252 (p.53)
+    here "hammer" at 5:72:0#1=Saṭṭhikūṭapetavatthu
+    here "ridgepole" at 11:154:10#1=gahakūṭaṁ
+VA-PLI0968	koñca~N	1	heron, crane	n254 (p.55)
+    here "heron" at 11:155:6#1=Jiṇṇakoñcāva
+VA-PLI1206	kodha~N	8	anger	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1787	kodhana~N	1	angry, irritable	n256 (p.57)
+    here "angry" at 26:400:1#1=Akkodhanaṁ
+VA-PLI1666	kovida~N	2	skilled, expert	n257 (p.58)
+    here "skilled" at 24:352:2#2=Niruttipadakovido 26:403:4#0=kovidaṁ
+VA-PLI1281	kosajja~N	1	laziness, idleness	n257 (p.58)
+    here "laziness" at 18:241:7#0=kosajjaṁ
+VA-PLI1268	khaṇa~N	4	moment, instant	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "moment" at 18:239:5#0=khaṇe 18:239:6#0=khaṇe 22:315:9#0=khaṇo 22:315:13#0=Khaṇātītā
+VA-PLI1305	khaṇati~V	2	to dig, dig up	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "dig up" at 18:247:8#0=khaṇati
+    here "to dig up" at 24:337:9#0=khaṇatha
+VA-PLI1460	khattiya~N	2	warrior noble, khattiya	n259 (p.60)
+    here "khattiya" at 21:294:7#0=khattiye
+    here "warrior noble" at 26:387:7#0=khattiyo
+VA-PLI0687	khadiravaniya~N	1	of the acacia forest	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1094	khanti~N	2	patience, forbearance	n260 (p.61)
+    here "patience" at 14:184:0#0=Khantī 26:399:6#0=Khantībalaṁ
+VA-PLI1156	khandha~N	2	aggregate; mass, heap	n260 (p.61), n261 (p.62), n373 (p.172)
+    here "aggregate" at 15:202:8#0=khandhasamā 25:374:3#0=khandhānaṁ
+VA-PLI0964	khaya~N	9	destruction, ending	n262 (p.63)
+    here "ending" at 11:154:15#0=khayamajjhagā 14:187:6#1=Taṇhakkhayarato
+    here "destruction" at 18:253:9#1=āsavakkhayā 19:272:6#1=āsavakkhayaṁ 24:353:7#1=taṇhakkhaye 24:354:10#1=Taṇhakkhayo 26:383:7#0=khayaṁ 26:402:5#0=khayamattano 26:423:7#1=jātikkhayaṁ
+VA-PLI1446	khādaka~N	1	eater, eating	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "eater" at 21:291:0#2=Kukkuṭaṇḍakhādikāvatthu
+VA-PLI1275	khādati~V	1	to eat, devour	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "eat" at 18:240:6#0=khādati
+VA-PLI0270	khitta~N	3	thrown, cast	n264 (p.65)
+    here "thrown" at 3:34:2#0=khitto 9:125:15#0=khitto 21:304:10#0=khittā
+VA-PLI0474	khippa~N	5	quick; quickly	n264 (p.65)
+    here "quickly" at 5:65:6#0=Khippaṁ 10:137:8#0=khippameva 18:236:3#0=Khippaṁ 18:238:3#0=Khippaṁ 20:289:6#0=khippameva
+VA-PLI0636	khīṇa~N	4	exhausted, destroyed, wasted	n264 (p.65)
+    here "destroyed" at 6:89:9#0=Khīṇāsavā 19:259:0#1=Ekudānakhīṇāsavavatthu 26:420:6#0=Khīṇāsavaṁ
+    here "depleted" at 11:155:8#0=khīṇamaccheva
+VA-PLI0511	khīra~N	1	milk	n265 (p.66)
+VA-PLI1420	khīrapaka~N	1	suckling, milk-drinking	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "suckling" at 20:284:12#0=khīrapakova
+VA-PLI1681	khetta~N	4	field	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0854	khepa~N	1	throwing; disturbance	n266 (p.67)
+    here "disturbance" at 10:138:9#1=cittakkhepaṁ
+VA-PLI1121	khema~N	2	safe, secure; safety	n266 (p.67)
+    here "secure" at 14:189:3#0=khemaṁ 14:192:3#0=khemaṁ
+VA-PLI1343	khemin~N	1	secure, at peace	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "secure" at 19:258:8#0=Khemī
+VA-PLI0617	kho~P	5	indeed (emphasis)	n267 (p.68)
+VA-PLI0252	gacchati~V	17	to go	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0152	gaṇeti~V	1	to count	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0458	gaṇṭhi~N	1	knot; purse	n269 (p.70)
+    here "purse" at 5:63:0#0=Gaṇṭhibhedakacoravatthu
+VA-PLI0135	gata~N	17	gone; gone to, being in	n270 (p.71)
+    here "gone to" at 1:17:15#0=gato 1:18:15#0=gato 2:30:5#0=gato 7:94:2#1=samathaṅgatāni 14:190:6#0=gato 16:220:5#0=gataṁ 21:293:3#1=kāyagatā 21:296:11#1=buddhagatā 21:297:10#1=dhammagatā 21:298:10#1=saṅghagatā 21:299:10#1=kāyagatā 23:323:6#1=agataṁ 24:351:1#1=Niṭṭhaṅgato
+    here "gone" at 7:90:0#0=Gataddhino 8:108:17#1=ujjugatesu 11:154:12#1=Visaṅkhāragataṁ 26:414:7#1=pāraṅgato
+VA-PLI0660	gati~N	4	going, course; destination; rebirth state	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "course" at 7:92:14#0=gati
+    here "rebirth state" at 22:310:2#0=gatī
+    here "refuge" at 25:380:12#0=gati
+    here "destination" at 26:420:1#0=gatiṁ
+VA-PLI0324	gatta~N	1	body, limb	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "body" at 3:41:0#1=Pūtigattatissattheravatthu
+VA-PLI0645	gantha~N	2	tie, bond, knot	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "tie, bond" at 7:90:4#1=Sabbaganthappahīnassa
+    here "tie" at 16:211:7#0=Ganthā
+VA-PLI0379	gandha~N	8	smell, scent	n272 (p.73), n551 (p.130)
+    here "scent" at 4:49:4#1=vaṇṇagandhamaheṭhayaṁ 4:54:2#1=pupphagandho 4:54:9#0=gandho 4:55:7#0=gandhajātānaṁ 4:55:8#1=sīlagandho 4:56:3#0=gandho 4:56:9#0=gandho
+    here "smell" at 4:58:8#1=sucigandhaṁ
+VA-PLI0391	gandhaka~N	1	scented	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0711	gandhabba~N	2	gandhabba (heavenly musician)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0792	gabbha~N	2	womb	n273 (p.74)
+VA-PLI1071	gamana~N	2	going	n273 (p.74)
+VA-PLI0594	gambhīra~N	2	deep	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0243	garahita~N	1	blamed, despised	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "blamed" at 2:30:9#0=garahito
+VA-PLI0852	garuka~N	2	heavy, serious	n274 (p.75)
+    here "serious" at 10:138:6#0=Garukaṁ
+    here "heavy" at 22:310:13#0=garukaṁ
+VA-PLI0910	gavesati~V	2	to seek, to search for	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to seek" at 11:146:11#0=gavesatha 11:153:5#0=gavesanto
+VA-PLI0697	gavesin~N	3	seeking, seeker	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "seeking" at 7:99:11#1=kāmagavesino 18:245:4#1=sucigavesinā 24:355:6#1=pāragavesino
+VA-PLI0954	gaha~N	3	house	n278 (p.79)
+VA-PLI1316	gaha#2~N	2	seizing, grasping; holder	n278 (p.79)
+    here "grasping" at 18:251:6#0=gaho
+    here "holder" at 23:326:13#1=aṅkusaggaho
+VA-PLI1797	gahaṭṭha~N	1	householder	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1766	gahana~N	1	thicket, jungle	n276 (p.77)
+    here "thicket, tangle" at 26:394:10#0=gahanaṁ
+VA-PLI0525	gahapati~N	2	householder	n276 (p.77)
+VA-PLI0702	gāthā~N	11	verse, stanza	n265 (p.66), n499 (p.82), n544 (p.123), n630 (p.39)
+    here "verse" at 8:101:3#0=gāthā 8:101:6#0=gāthāpadaṁ 8:102:3#0=gāthā 26:423:119#0=Gāthānamuddānaṁ 26:423:122#0=gāthā 26:423:132#0=gāthā 26:423:137#0=gāthā 26:423:161#0=gāthāyo 26:423:174#0=gāthā 26:423:183#1=Ekatālīsagāthāyo 26:423:186#0=Gāthāsatāni
+VA-PLI0367	gāma~N	4	village	n277 (p.78)
+VA-PLI0546	gāmin~N	3	going, leading to	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "leading to" at 5:75:5#1=nibbānagāminī 14:191:8#2=dukkhūpasamagāminaṁ
+    here "going" at 6:85:6#1=pāragāmino
+VA-PLI1216	gāha~N	1	holding, grasping	n278 (p.79)
+    here "holding" at 17:222:11#1=rasmiggāho
+VA-PLI1183	gāhin~N	1	grasping, taking	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "grasping at" at 16:209:6#1=piyaggāhī
+VA-PLI1431	gimha~N	1	summer, hot season	n279 (p.80)
+    here "summer" at 20:286:5#1=hemantagimhisu
+VA-PLI1808	girā~N	1	speech, word	n279 (p.80)
+    here "speech" at 26:408:3#0=giraṁ
+VA-PLI1713	gilati~V	1	to swallow	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0533	gihin~N	1	householder, lay person	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "householder" at 5:74:3#0=gihī
+VA-PLI0400	guṇa~N	2	string; quality, virtue	n280 (p.81)
+    here "string" at 4:53:4#1=mālāguṇe
+    here "strand" at 25:371:6#1=kāmaguṇe
+VA-PLI0287	gutta~N	4	guarded, protected	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "guarded" at 3:36:8#0=guttaṁ 19:257:6#0=gutto 22:315:4#0=guttaṁ 25:379:6#1=attagutto
+VA-PLI1722	gutti~N	1	guarding, protection	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "guarding" at 25:375:5#1=Indriyagutti
+VA-PLI0294	guhā~N	1	cave	n282 (p.83)
+VA-PLI1496	guḷa~N	2	ball	n281 (p.82)

@@ -1,0 +1,11 @@
+at	problem	suggestion
+1:13:6	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+1:14:6	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+2:22:0	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:49:7	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:51:6	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:52:5	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:53:6	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:59:0	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+2:32:2	surface word bhikkhu tagged as pamāda "heedlessness"; it is bhikkhu "monk"	bhikkhu~N (monk (bhikkhu))
+3:37:4	guhāsayaṁ = guhā + āsaya "abode, lying (in)"; second member is not the particle sayaṁ ("oneself")	guhā~N|āsaya~N (abode, resting place)

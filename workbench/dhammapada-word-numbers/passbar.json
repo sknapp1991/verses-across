@@ -1,0 +1,56 @@
+{
+  "about": "The pass bar for word numbers on the Dhammapada's Pali (Mahāsaṅgīti text, catalog version pli). Frozen 2026-12-31 (UTC) before any tagging, meaning or check ran. Never moved after results are seen. If any line fails, the data is not wired into the site and the failure is reported as it is.",
+  "frozen": "2026-12-31",
+  "scope": "All 26 chapters (vaggas), verses 1-423, of data/texts/dhammapada/pli/dhp/<ch>.json: every surface word (FORMAT.md), story titles included.",
+  "coverage": {
+    "rule": "Every surface word carries at least one VA-PLI id, or an explicit skip reason from the allowed list.",
+    "allowedSkips": [],
+    "maxSkippedShare": 0
+  },
+  "agreement": {
+    "what": "Pass A (Claude Opus) against pass B (Claude Sonnet), two helpers that never see each other's work, from the Pali only: for each pass-A component, does pass B give the same lemma (lemmaKey, FORMAT.md) somewhere in the same surface word?",
+    "min": 0.85,
+    "alsoReported": "whole-word agreement (same lemma keys in the same order); per-chapter agreement; no bar on them"
+  },
+  "plants": {
+    "seed": "dhammapada-pli-plants-2026-12-31",
+    "kinds": { "lemma": 6, "meaning": 5, "drop": 5, "swap": 4 },
+    "rules": {
+      "lemma": "the word's first content component (pos N or V, else its first component) gets the lemma and meaning of the first content component of the next surface word in the verse with a different lemma (else the previous word, else the next verse)",
+      "meaning": "the word's first content component (else its first component) keeps its lemma but shows the meaning of the first lemma 7 or more words later in the book order (wrapping) whose meaning differs",
+      "drop": "a REAL drop: the keyed place, or if it has one component, the nearest following word (book order, wrapping) with two or more components that is not another plant's place, loses its last component",
+      "swap": "the word's whole component list is swapped with the next word's in the verse (else the previous word's) whose list differs; caught if either word is flagged"
+    },
+    "where": "in the copy the full checkers read; they are not told that there are plants, how many, or what kinds",
+    "minCaught": 18,
+    "of": 20,
+    "reportDrops": "the result reports drop plants in the key, drop plants realised as drops, and drop plants caught",
+    "keyOutsideRepo": "~/.pali-word-plants/dhammapada/key.json until scoring; its SHA-256 is in plants/key.sha256; published as plants/key.json after scoring"
+  },
+  "fullCheck": "Every surface word is read by a checker that tagged none of it (fresh Claude helpers, one packet each), from the Pali, with each component's lemma, part of speech and the meaning shown at that place. Every finding that is not a plant is ruled yes or no by a fresh Claude helper with a reason; yes rulings are applied before the homograph round and the samples.",
+  "hereMeanings": "Every place of a lemma whose short meaning has several senses ('; ' or ', ') and every pronoun place carries a ruled here meaning before the samples are drawn; a script check fails if any such place has none.",
+  "homographs": "Round i, after every fix and before either sample is drawn: every group of entries whose loose key (lemma without diacritics or doubled letters) is the same, and every group of entries with the same short meaning, is listed and ruled by a fresh helper: one word, one id (join) or two real words (keep, with a reason). Compared by lemma, not only by identical wording.",
+  "sample1": {
+    "seed": "dhammapada-pli-ped-places-2026-12-31",
+    "size": 30,
+    "minContent": 20,
+    "draw": "after every round (h, i) has been applied: distinct surface words drawn with the seed from the final tags, names left out (the PED does not list names); in a word with several components, the component is drawn with the same seed stream among its non-name components; at most size - minContent (10) items may be a component with pos P or PRON: a further such draw is set aside (recorded) and the stream draws again; seed, draw and set-aside words written to rounds/j-sample-1/draw.json before any item is judged",
+    "dictionary": "The Pali Text Society's Pali-English Dictionary (Rhys Davids and Stede, 1921-1925), the archive.org page images of item palitextsocietys00pali, read only",
+    "eachItem": "STRICT, per place: the lemma is a PED headword (or the PED lists it under one) AND the meaning the card shows at this place (the here meaning when there is one, else the short meaning; every part) is a sense the PED gives AND the sense used at this place; a pronoun's here meaning must match its case and number at this place (a mismatch is wrong); where a here meaning is shown, the general short meaning must also be a PED sense; cite printed page (and part) and leaf; judged on the page image only (not seen on the image = not found = wrong)",
+    "maxWrong": 2,
+    "notFoundCountsAsWrong": true
+  },
+  "sample2": {
+    "seed": "dhammapada-pli-ped-meanings-2026-12-31",
+    "size": 30,
+    "pool": "entries (ids) with pos N or V (names left out) whose short meaning was written by AI (all of them are); a plain seeded draw",
+    "draw": "after every round has been applied; seed and drawn ids written to rounds/k-sample-2/draw.json before any item is judged",
+    "eachItem": "the short meaning (every part) is a sense the PED gives for the headword AND is the sense used at each of the item's places where the card shows it without a here meaning (up to 3 places listed); where a place has a here meaning, that here meaning must be a PED sense used at that place; judged on the page image only",
+    "maxWrong": 2,
+    "notFoundCountsAsWrong": true
+  },
+  "afterTheResults": "No edit after either sample is judged, except one disclosed in METHOD-CHANGES.md (review round) and only on items no sample drew.",
+  "afterAFail": "A failed line is reported as it is and the data is not wired. A repair round may follow only with a NEW sample, a new seed recorded in METHOD-CHANGES.md and its draw.json before judging, of items not drawn before; the failed result stays in RESULTS.",
+  "seedsRule": "Each sample's draw is written to its round folder (draw.json) before its reader starts.",
+  "label": "Wherever shown: 'AI-built, beta: not checked by a fluent reader'. Never on by default: only behind the existing original-word numbers switch. The meanings are labelled as written by AI."
+}

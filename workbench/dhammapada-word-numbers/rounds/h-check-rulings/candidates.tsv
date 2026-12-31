@@ -1,0 +1,54 @@
+at	word	shown	problem	suggestion
+1:13:6	Evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+1:14:6	Evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+2:22:0	Evaṁ	eva ~ P ~ thus	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:49:7	evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:51:6	Evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:52:5	Evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:53:6	Evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+4:59:0	Evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+3:37:4	guhāsayaṁ	guhā ~ N ~ cave | sayaṁ ~ P ~ lying, dwelling	guhāsayaṁ = guhā + āsaya "abode, lying (in)"; second member is not the particle sayaṁ ("oneself")	guhā~N|āsaya~N (abode, resting place)
+5:75:6	Evametaṁ	eva ~ P ~ thus | eta ~ PRON ~ this	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P|eta~PRON
+6:81:7	Evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+6:82:6	Evaṁ	eva ~ P ~ so	lemma "eva" (only, just) is wrong for evaṁ "thus, so": evaṁ is its own indeclinable; tagging it eva merges it with eva "only"	evaṁ~P (thus, so)
+8:110:7	Ekāhaṁ	eka ~ N ~ one | ahaṁ ~ PRON ~ day	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:111:7	Ekāhaṁ	eka ~ N ~ one | ahaṁ ~ PRON ~ day	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:112:7	Ekāhaṁ	eka ~ N ~ one | ahaṁ ~ PRON ~ day	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:113:7	Ekāhaṁ	eka ~ N ~ one | ahaṁ ~ PRON ~ day	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:114:8	Ekāhaṁ	eka ~ N ~ one | ahaṁ ~ PRON ~ day	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+8:115:7	Ekāhaṁ	eka ~ N ~ one | ahaṁ ~ PRON ~ day	ekāhaṁ = eka + aha "day" (noun), not the pronoun ahaṁ "I"	eka~N|aha~N (day)
+9:128:0	Suppabuddhasakyavatthu	Suppabuddha ~ NAME ~ Suppabuddha (a leper) | Sakya ~ NAME ~ Sakya (the Buddha's clan) | vatthu ~ N ~ story	Meaning of Suppabuddha is wrong: the Suppabuddha of this story (Dhp 128) is the Sakyan, the Buddha's father-in-law (Devadatta's father), swallowed by the earth; the leper Suppabuddha is a different man.	Suppabuddha (a Sakyan, the Buddha's father-in-law)
+10:135:7	Evaṁ	eva ~ P ~ thus	Lemma wrong: Evaṁ 'thus' is the indeclinable evaṁ, not eva ('just, only').	evaṁ~P
+10:141:7	Nānāsakā	na ~ P ~ not | a ~ P ~ not | āsaka ~ N ~ fasting	Meaning of āsaka wrong: Nānāsakā = na + an-āsaka; āsaka is 'eating, taking food' (an-āsaka = fasting), so 'fasting' on āsaka doubles the negative.	eating, food
+12:164:5	dhammajīvinaṁ	dhamma ~ N ~ duty, right conduct | jīvin ~ N ~ living	Unsure: here meaning of dhamma 'duty, right conduct' is outside FORMAT's key-term wording for dhamma; dhammajīvin = living by the Dhamma.	the Dhamma (teaching)
+13:170:7	Evaṁ	eva ~ P ~ thus	Lemma wrong: Evaṁ 'thus' is the indeclinable evaṁ, not eva ('just, only').	evaṁ~P
+13:175:11	savāhiniṁ	sa ~ N ~ own | vāhinī ~ N ~ army	Meaning/sense of sa wrong: in savāhiniṁ, sa- is the prefix 'with, together with' (Māra with his army), not sa 'own'; it is a prefix (P), not the adjective.	sa~P (with)|vāhinī~N
+13:176:2	dhammaṁ	dhamma ~ N ~ duty	Unsure: here meaning 'duty' for dhamma is outside FORMAT's key-term senses; ekaṁ dhammaṁ = one principle/thing (the commentary: truthfulness).	thing, principle
+14:196:9	imettamapi	ima ~ PRON ~ this | matta ~ N ~ measure | api ~ P ~ even	Unsure: imettamapi is usually read as imaṁ + ettaṁ (ettaka 'so much') + api, 'even this much'; matta 'measure' may not be the right lemma.	ima~PRON|ettaka~N|api~P
+17:229:1	viññū	viññu ~ N ~ wise	lemma: viññū is a long-ū stem; FORMAT keeps ū-stems as such (dictionary headword viññū, not viññu)	viññū~N
+18:235:6	Uyyogamukhe	uyyoga ~ N ~ departure | mukha ~ N ~ mouth	meaning of mukha: in uyyogamukhe it is the threshold/entrance of departure, not a literal mouth (unsure, sense pick)	entrance, threshold
+18:240:7	Evaṁ	eva ~ P ~ thus	lemma: Evaṁ "thus" is the indeclinable evaṁ, a different word from eva "only, just"; tagging it eva merges two words under one id	evaṁ~P
+18:248:0	Evaṁ	eva ~ P ~ thus	lemma: Evaṁ "thus" is evaṁ, not eva "only, just"	evaṁ~P
+18:251:6	gaho	gaha ~ N ~ house	meaning wrong: gaha in dosasamo gaho is "grip, seizer (as a demon or crocodile seizes)", not "house" (gaha/gaha house is a different sense; hatred is compared to a seizer)	seizer, grip
+19:264:4	abbato	a ~ P ~ not | vata ~ P ~ vow, observance	pos: vata "vow, observance" is a noun (N), not a particle	a~P|vata~N
+19:266:9	Vissaṁ	vissa ~ N ~ all	meaning unsure: vissa in vissaṁ dhammaṁ is read by the commentary as "foul, smelling of raw flesh" (vissagandha), not "all" (Skt viśva); unsure, report for a ruling	foul, evil-smelling
+19:271:2	sīlabbatamattena	sīla ~ N ~ ethical conduct | vata ~ P ~ vow, observance | matta ~ N ~ mere	pos: vata "vow, observance" is a noun (N), not a particle	sīla~N|vata~N|matta~N
+21:293:11	Satānaṁ	sata ~ N ~ hundred	wrong lemma/meaning: Satānaṁ here is sata "mindful" (past participle of sarati), beside sampajānānaṁ, not sata "hundred"	sata~N (mindful)
+21:294:9	sānucaraṁ	sa ~ N ~ own | anucara ~ N ~ follower	sa- in sānucaraṁ is the prefix "with" (saha), not sa "own"; "together with its followers"	sa~P (with)|anucara~N
+22:312:6	vataṁ	vata ~ P ~ vow, observance	pos: vata "vow, observance" is a noun (N), not a particle	vata~N
+22:315:5	santarabāhiraṁ	sa ~ N ~ own | antara ~ N ~ inside | bāhira ~ N ~ outside	sa- in santarabāhiraṁ is the prefix "with" (inside and outside alike), not sa "own"	sa~P (with)|antara~N|bāhira~N
+22:315:6	Evaṁ	eva ~ P ~ thus	lemma: Evaṁ "thus" is evaṁ, not eva "only, just"	evaṁ~P
+23:324:2	nāma	nāma ~ N ~ by name	pos unsure: nāma meaning "by name" is the indeclinable use (P); as N it would mean "name"	nāma~P
+23:327:0	Pāveyyakahatthivatthu	Pāveyyaka ~ NAME ~ of Pāvā (the thirty monks) | hatthin ~ N ~ elephant | vatthu ~ N ~ story	name meaning wrong: Pāveyyaka here is King Pasenadi's elephant stuck in the mud (the verse's own story), not the thirty monks of Pāvā (that is the story of verse 65)	Pāveyyaka (an elephant)
+24:338:9	Evampi	eva ~ P ~ thus | api ~ P ~ also	Unsure: lemma written "eva" for evaṁ "thus"; the dictionary headword is evaṁ, a different word from eva "only, just" (the final ṁ is dropped by lemmaKey, so the two are merged under one id)	evaṁ~P|api~P
+24:339:3	manāpasavanā	manāpa ~ N ~ pleasing | savana ~ N ~ hearing	Wrong meaning: savana here is "flowing" (from savati, cf. sotā / savanti in the next verse: streams flowing toward the pleasing), not "hearing"	flowing
+24:350:7	sato	sata ~ N ~ hundred	Wrong meaning: sato here is sata "mindful" (past participle of sarati), not the numeral "hundred"	mindful
+25:369:5	te	tvaṁ ~ PRON ~ for you	Unsure: te with the participle sittā is the agent, "by you", rather than "for you"	by you
+25:377:6	Evaṁ	eva ~ P ~ thus	Unsure: lemma written "eva" for evaṁ "thus"; dictionary headword is evaṁ, distinct from eva "only"	evaṁ~P
+25:382:0	Sumanasāmaṇeravatthu	Sumana ~ NAME ~ Sumana (a garland maker) | sāmaṇera ~ N ~ novice | vatthu ~ N ~ story	Wrong meaning for the name: the novice Sumana (Sumanasāmaṇera, pupil of Anuruddha) is not Sumana the garland maker (that is the story of verse 68); fairly sure	Sumana (a novice)
+26:389:12	yassa	ya ~ PRON ~ who	Unsure: yassa here may be the sandhi yo + assa ("who [lets loose] at him"), not the single genitive of ya	ya~PRON|ima~PRON
+26:396:13	sakiñcano	sa ~ N ~ own | kiñcana ~ N ~ attachment, possession	Wrong meaning: sa- in sakiñcana is "with, having" (= saha), not "own"	with, having
+26:406:5	Sādānesu	sa ~ N ~ own | ādāna ~ N ~ grasping	Wrong meaning: sa- in sādāna is "with, having" (those who grasp), not "own"	with, having
+26:421:9	kiñcanaṁ	kiñcana ~ N ~ something	Unsure: kiñcana here is the same sense as in Akiñcanaṁ just after it (attachment, possession; nothing to cling to), not merely "something"	attachment, possession
+26:423:75	Satevīsacatussatā	sa ~ N ~ own | tevīsati ~ N ~ twenty-three | catu ~ N ~ four | sata ~ N ~ hundred	Wrong meaning: sa- in Satevīsa- is "with, plus" (four hundred with twenty-three), not "own"	with, plus
+26:423:192	nipātamhi	nipāta ~ N ~ falling	Wrong meaning: nipāta here is a section/collection of the canon (the Dhammapada collection), not "falling"	section, collection (of texts)

@@ -1,0 +1,750 @@
+# Check packet 5: chapters 17-19. Each verse, then each word: place<TAB>word<TAB>components (lemma ~ pos ~ meaning shown here), split by " | "
+
+## 17:221  Kodhaṁ jahe vippajaheyya mānaṁ, Saṁyojanaṁ sabbamatikkameyya; Taṁ nāmarūpasmimasajjamānaṁ, Akiñcanaṁ nānupatanti dukkhā.
+17:221:0	Kodhaṁ	kodha ~ N ~ anger
+17:221:1	jahe	jahati ~ V ~ abandon
+17:221:2	vippajaheyya	vippajahati ~ V ~ give up
+17:221:3	mānaṁ	māna ~ N ~ conceit
+17:221:4	Saṁyojanaṁ	saṁyojana ~ N ~ fetter
+17:221:5	sabbamatikkameyya	sabba ~ N ~ all | atikkamati ~ V ~ pass beyond
+17:221:6	Taṁ	ta ~ PRON ~ him
+17:221:7	nāmarūpasmimasajjamānaṁ	nāmarūpa ~ N ~ name-and-form | a ~ P ~ not | sajjati ~ V ~ cling
+17:221:8	Akiñcanaṁ	a ~ P ~ not | kiñcana ~ N ~ possession
+17:221:9	nānupatanti	na ~ P ~ not | anupatati ~ V ~ befall
+17:221:10	dukkhā	dukkha ~ N ~ suffering
+
+## 17:222  Aññatarabhikkhuvatthu Yo ve uppatitaṁ kodhaṁ, rathaṁ bhantaṁva vāraye; Tamahaṁ sārathiṁ brūmi, rasmiggāho itaro jano.
+17:222:0	Aññatarabhikkhuvatthu	aññatara ~ N ~ a certain | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+17:222:1	Yo	ya ~ PRON ~ who
+17:222:2	ve	ve ~ P ~ indeed
+17:222:3	uppatitaṁ	uppatita ~ N ~ arisen
+17:222:4	kodhaṁ	kodha ~ N ~ anger
+17:222:5	rathaṁ	ratha ~ N ~ chariot
+17:222:6	bhantaṁva	bhanta ~ N ~ swerving | iva ~ P ~ like
+17:222:7	vāraye	vāreti ~ V ~ hold back
+17:222:8	Tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+17:222:9	sārathiṁ	sārathi ~ N ~ charioteer
+17:222:10	brūmi	brūti ~ V ~ call
+17:222:11	rasmiggāho	rasmi ~ N ~ rein | gāha ~ N ~ holding
+17:222:12	itaro	itara ~ N ~ other
+17:222:13	jano	jana ~ N ~ people
+
+## 17:223  Uttarāupāsikavatthu Akkodhena jine kodhaṁ, asādhuṁ sādhunā jine; Jine kadariyaṁ dānena, saccenālikavādinaṁ.
+17:223:0	Uttarāupāsikavatthu	Uttarā ~ NAME ~ Uttarā (a laywoman) | upāsikā ~ N ~ laywoman | vatthu ~ N ~ story
+17:223:1	Akkodhena	a ~ P ~ not | kodha ~ N ~ anger
+17:223:2	jine	jināti ~ V ~ conquer
+17:223:3	kodhaṁ	kodha ~ N ~ anger
+17:223:4	asādhuṁ	a ~ P ~ not | sādhu ~ N ~ good
+17:223:5	sādhunā	sādhu ~ N ~ good
+17:223:6	jine	jināti ~ V ~ conquer
+17:223:7	Jine	jināti ~ V ~ conquer
+17:223:8	kadariyaṁ	kadariya ~ N ~ stingy
+17:223:9	dānena	dāna ~ N ~ giving
+17:223:10	saccenālikavādinaṁ	sacca ~ N ~ truth | alika ~ N ~ false | vādin ~ N ~ speaker
+
+## 17:224  Mahāmoggallānapañhavatthu Saccaṁ bhaṇe na kujjheyya, dajjā appampi yācito; Etehi tīhi ṭhānehi, gacche devāna santike.
+17:224:0	Mahāmoggallānapañhavatthu	Mahāmoggallāna ~ NAME ~ Mahāmoggallāna (a chief disciple) | pañha ~ N ~ question | vatthu ~ N ~ story
+17:224:1	Saccaṁ	sacca ~ N ~ truth
+17:224:2	bhaṇe	bhaṇati ~ V ~ speak
+17:224:3	na	na ~ P ~ not
+17:224:4	kujjheyya	kujjhati ~ V ~ to be angry
+17:224:5	dajjā	dadāti ~ V ~ to give
+17:224:6	appampi	appa ~ N ~ little | api ~ P ~ even
+17:224:7	yācito	yācita ~ N ~ asked
+17:224:8	Etehi	eta ~ PRON ~ by these
+17:224:9	tīhi	ti ~ N ~ three
+17:224:10	ṭhānehi	ṭhāna ~ N ~ reason
+17:224:11	gacche	gacchati ~ V ~ to go
+17:224:12	devāna	deva ~ N ~ god
+17:224:13	santike	santika ~ N ~ presence
+
+## 17:225  Buddhapitubrāhmaṇavatthu Ahiṁsakā ye munayo, niccaṁ kāyena saṁvutā; Te yanti accutaṁ ṭhānaṁ, yattha gantvā na socare.
+17:225:0	Buddhapitubrāhmaṇavatthu	buddha ~ N ~ Buddha | pitar ~ N ~ father | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+17:225:1	Ahiṁsakā	a ~ P ~ not | hiṁsaka ~ N ~ harming
+17:225:2	ye	ya ~ PRON ~ those who
+17:225:3	munayo	muni ~ N ~ sage
+17:225:4	niccaṁ	nicca ~ N ~ always
+17:225:5	kāyena	kāya ~ N ~ body
+17:225:6	saṁvutā	saṁvuta ~ N ~ restrained
+17:225:7	Te	ta ~ PRON ~ they
+17:225:8	yanti	yāti ~ V ~ to go
+17:225:9	accutaṁ	a ~ P ~ not | cuta ~ N ~ passed away
+17:225:10	ṭhānaṁ	ṭhāna ~ N ~ state
+17:225:11	yattha	yattha ~ P ~ where
+17:225:12	gantvā	gacchati ~ V ~ to go
+17:225:13	na	na ~ P ~ not
+17:225:14	socare	socati ~ V ~ grieve
+
+## 17:226  Puṇṇadāsīvatthu Sadā jāgaramānānaṁ, ahorattānusikkhinaṁ; Nibbānaṁ adhimuttānaṁ, atthaṁ gacchanti āsavā.
+17:226:0	Puṇṇadāsīvatthu	Puṇṇā ~ NAME ~ Puṇṇā (a slave woman) | dāsī ~ N ~ female servant | vatthu ~ N ~ story
+17:226:1	Sadā	sadā ~ P ~ always
+17:226:2	jāgaramānānaṁ	jāgarati ~ V ~ be awake
+17:226:3	ahorattānusikkhinaṁ	ahoratta ~ N ~ day and night | anusikkhin ~ N ~ training
+17:226:4	Nibbānaṁ	nibbāna ~ N ~ nibbana
+17:226:5	adhimuttānaṁ	adhimutta ~ N ~ intent on
+17:226:6	atthaṁ	attha ~ N ~ disappearance
+17:226:7	gacchanti	gacchati ~ V ~ to go
+17:226:8	āsavā	āsava ~ N ~ taint
+
+## 17:227  Atulaupāsakavatthu Porāṇametaṁ atula, netaṁ ajjatanāmiva; Nindanti tuṇhimāsīnaṁ, nindanti bahubhāṇinaṁ; Mitabhāṇimpi nindanti, natthi loke anindito.
+17:227:0	Atulaupāsakavatthu	Atula ~ NAME ~ Atula (a lay follower) | upāsaka ~ N ~ lay follower | vatthu ~ N ~ story
+17:227:1	Porāṇametaṁ	porāṇa ~ N ~ ancient | eta ~ PRON ~ this
+17:227:2	atula	Atula ~ NAME ~ Atula (a lay follower)
+17:227:3	netaṁ	na ~ P ~ not | eta ~ PRON ~ this
+17:227:4	ajjatanāmiva	ajjatana ~ N ~ of today | iva ~ P ~ like
+17:227:5	Nindanti	nindati ~ V ~ blame
+17:227:6	tuṇhimāsīnaṁ	tuṇhī ~ P ~ silently | āsīna ~ N ~ sitting
+17:227:7	nindanti	nindati ~ V ~ blame
+17:227:8	bahubhāṇinaṁ	bahu ~ N ~ much | bhāṇin ~ N ~ speaker
+17:227:9	Mitabhāṇimpi	mita ~ N ~ measured | bhāṇin ~ N ~ speaker | api ~ P ~ even
+17:227:10	nindanti	nindati ~ V ~ blame
+17:227:11	natthi	na ~ P ~ not | atthi ~ V ~ is
+17:227:12	loke	loka ~ N ~ world
+17:227:13	anindito	a ~ P ~ not | nindita ~ N ~ blamed
+
+## 17:228  Na cāhu na ca bhavissati, na cetarahi vijjati; Ekantaṁ nindito poso, ekantaṁ vā pasaṁsito.
+17:228:0	Na	na ~ P ~ not
+17:228:1	cāhu	ca ~ P ~ and | hoti ~ V ~ was
+17:228:2	na	na ~ P ~ not
+17:228:3	ca	ca ~ P ~ and
+17:228:4	bhavissati	bhavati ~ V ~ will be
+17:228:5	na	na ~ P ~ not
+17:228:6	cetarahi	ca ~ P ~ and | etarahi ~ P ~ now
+17:228:7	vijjati	vijjati ~ V ~ is found
+17:228:8	Ekantaṁ	ekanta ~ N ~ wholly
+17:228:9	nindito	nindita ~ N ~ blamed
+17:228:10	poso	posa ~ N ~ person
+17:228:11	ekantaṁ	ekanta ~ N ~ wholly
+17:228:12	vā	vā ~ P ~ or
+17:228:13	pasaṁsito	pasaṁsita ~ N ~ praised
+
+## 17:229  Yañce viññū pasaṁsanti, anuvicca suve suve; Acchiddavuttiṁ medhāviṁ, paññāsīlasamāhitaṁ.
+17:229:0	Yañce	ya ~ PRON ~ whom | ce ~ P ~ if
+17:229:1	viññū	viññu ~ N ~ wise
+17:229:2	pasaṁsanti	pasaṁsati ~ V ~ to praise
+17:229:3	anuvicca	anuvijjati ~ V ~ examine
+17:229:4	suve	suve ~ P ~ tomorrow
+17:229:5	suve	suve ~ P ~ tomorrow
+17:229:6	Acchiddavuttiṁ	a ~ P ~ not | chidda ~ N ~ flaw | vutti ~ N ~ conduct
+17:229:7	medhāviṁ	medhāvin ~ N ~ wise
+17:229:8	paññāsīlasamāhitaṁ	paññā ~ N ~ wisdom | sīla ~ N ~ ethical conduct | samāhita ~ N ~ composed
+
+## 17:230  Nikkhaṁ jambonadasseva, ko taṁ ninditumarahati; Devāpi naṁ pasaṁsanti, brahmunāpi pasaṁsito.
+17:230:0	Nikkhaṁ	nikkha ~ N ~ ornament of gold
+17:230:1	jambonadasseva	jambonada ~ N ~ finest gold | iva ~ P ~ like
+17:230:2	ko	ka ~ PRON ~ who
+17:230:3	taṁ	ta ~ PRON ~ him
+17:230:4	ninditumarahati	nindati ~ V ~ blame | arahati ~ V ~ deserve
+17:230:5	Devāpi	deva ~ N ~ god | api ~ P ~ even
+17:230:6	naṁ	ta ~ PRON ~ him
+17:230:7	pasaṁsanti	pasaṁsati ~ V ~ to praise
+17:230:8	brahmunāpi	brahman ~ N ~ Brahmā (a high deity) | api ~ P ~ even
+17:230:9	pasaṁsito	pasaṁsita ~ N ~ praised
+
+## 17:231  Chabbaggiyavatthu Kāyappakopaṁ rakkheyya, kāyena saṁvuto siyā; Kāyaduccaritaṁ hitvā, kāyena sucaritaṁ care.
+17:231:0	Chabbaggiyavatthu	chabbaggiya ~ N ~ of the group of six (monks) | vatthu ~ N ~ story
+17:231:1	Kāyappakopaṁ	kāya ~ N ~ body | pakopa ~ N ~ agitation
+17:231:2	rakkheyya	rakkhati ~ V ~ guard
+17:231:3	kāyena	kāya ~ N ~ body
+17:231:4	saṁvuto	saṁvuta ~ N ~ restrained
+17:231:5	siyā	atthi ~ V ~ be
+17:231:6	Kāyaduccaritaṁ	kāya ~ N ~ body | duccarita ~ N ~ misconduct
+17:231:7	hitvā	jahati ~ V ~ abandon
+17:231:8	kāyena	kāya ~ N ~ body
+17:231:9	sucaritaṁ	sucarita ~ N ~ good conduct
+17:231:10	care	carati ~ V ~ practise
+
+## 17:232  Vacīpakopaṁ rakkheyya, vācāya saṁvuto siyā; Vacīduccaritaṁ hitvā, vācāya sucaritaṁ care.
+17:232:0	Vacīpakopaṁ	vacī ~ N ~ speech | pakopa ~ N ~ agitation
+17:232:1	rakkheyya	rakkhati ~ V ~ guard
+17:232:2	vācāya	vācā ~ N ~ speech
+17:232:3	saṁvuto	saṁvuta ~ N ~ restrained
+17:232:4	siyā	atthi ~ V ~ be
+17:232:5	Vacīduccaritaṁ	vacī ~ N ~ speech | duccarita ~ N ~ misconduct
+17:232:6	hitvā	jahati ~ V ~ abandon
+17:232:7	vācāya	vācā ~ N ~ speech
+17:232:8	sucaritaṁ	sucarita ~ N ~ good conduct
+17:232:9	care	carati ~ V ~ practise
+
+## 17:233  Manopakopaṁ rakkheyya, manasā saṁvuto siyā; Manoduccaritaṁ hitvā, manasā sucaritaṁ care.
+17:233:0	Manopakopaṁ	mano ~ N ~ mind | pakopa ~ N ~ agitation
+17:233:1	rakkheyya	rakkhati ~ V ~ guard
+17:233:2	manasā	mano ~ N ~ mind
+17:233:3	saṁvuto	saṁvuta ~ N ~ restrained
+17:233:4	siyā	atthi ~ V ~ be
+17:233:5	Manoduccaritaṁ	mano ~ N ~ mind | duccarita ~ N ~ misconduct
+17:233:6	hitvā	jahati ~ V ~ abandon
+17:233:7	manasā	mano ~ N ~ mind
+17:233:8	sucaritaṁ	sucarita ~ N ~ good conduct
+17:233:9	care	carati ~ V ~ practise
+
+## 17:234  Kāyena saṁvutā dhīrā, atho vācāya saṁvutā; Manasā saṁvutā dhīrā, te ve suparisaṁvutā. Kodhavaggo sattarasamo.
+17:234:0	Kāyena	kāya ~ N ~ body
+17:234:1	saṁvutā	saṁvuta ~ N ~ restrained
+17:234:2	dhīrā	dhīra ~ N ~ wise
+17:234:3	atho	atho ~ P ~ and also
+17:234:4	vācāya	vācā ~ N ~ speech
+17:234:5	saṁvutā	saṁvuta ~ N ~ restrained
+17:234:6	Manasā	mano ~ N ~ mind
+17:234:7	saṁvutā	saṁvuta ~ N ~ restrained
+17:234:8	dhīrā	dhīra ~ N ~ wise
+17:234:9	te	ta ~ PRON ~ they
+17:234:10	ve	ve ~ P ~ indeed
+17:234:11	suparisaṁvutā	suparisaṁvuta ~ N ~ well restrained
+17:234:12	Kodhavaggo	kodha ~ N ~ anger | vagga ~ N ~ chapter
+17:234:13	sattarasamo	sattarasama ~ N ~ seventeenth
+
+## 18:235  Paṇḍupalāsova dānisi, Yamapurisāpi ca te upaṭṭhitā; Uyyogamukhe ca tiṭṭhasi, Pātheyyampi ca te na vijjati.
+18:235:0	Paṇḍupalāsova	paṇḍu ~ N ~ yellowish | palāsa ~ N ~ leaf | iva ~ P ~ like
+18:235:1	dānisi	dāni ~ P ~ now | atthi ~ V ~ are
+18:235:2	Yamapurisāpi	Yama ~ NAME ~ Yama (lord of the dead) | purisa ~ N ~ man | api ~ P ~ also
+18:235:3	ca	ca ~ P ~ and
+18:235:4	te	tvaṁ ~ PRON ~ to you
+18:235:5	upaṭṭhitā	upaṭṭhita ~ N ~ standing near
+18:235:6	Uyyogamukhe	uyyoga ~ N ~ departure | mukha ~ N ~ mouth
+18:235:7	ca	ca ~ P ~ and
+18:235:8	tiṭṭhasi	tiṭṭhati ~ V ~ stand
+18:235:9	Pātheyyampi	pātheyya ~ N ~ provisions for a journey | api ~ P ~ even
+18:235:10	ca	ca ~ P ~ and
+18:235:11	te	tvaṁ ~ PRON ~ for you
+18:235:12	na	na ~ P ~ not
+18:235:13	vijjati	vijjati ~ V ~ is found
+
+## 18:236  So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Dibbaṁ ariyabhūmiṁ upehisi.
+18:236:0	So	ta ~ PRON ~ you
+18:236:1	karohi	karoti ~ V ~ make
+18:236:2	dīpamattano	dīpa ~ N ~ island | attan ~ N ~ yourself
+18:236:3	Khippaṁ	khippa ~ N ~ quickly
+18:236:4	vāyama	vāyamati ~ V ~ strive
+18:236:5	paṇḍito	paṇḍita ~ N ~ wise
+18:236:6	bhava	bhavati ~ V ~ be
+18:236:7	Niddhantamalo	niddhanta ~ N ~ removed | mala ~ N ~ stain
+18:236:8	anaṅgaṇo	a ~ P ~ not | aṅgaṇa ~ N ~ blemish
+18:236:9	Dibbaṁ	dibba ~ N ~ heavenly
+18:236:10	ariyabhūmiṁ	ariya ~ N ~ noble | bhūmi ~ N ~ level
+18:236:11	upehisi	upeti ~ V ~ come to
+
+## 18:237  Upanītavayo ca dānisi, Sampayātosi yamassa santikaṁ; Vāso te natthi antarā, Pātheyyampi ca te na vijjati.
+18:237:0	Upanītavayo	upanīta ~ N ~ brought near | vaya ~ N ~ age
+18:237:1	ca	ca ~ P ~ and
+18:237:2	dānisi	dāni ~ P ~ now | atthi ~ V ~ are
+18:237:3	Sampayātosi	sampayāta ~ N ~ set out | atthi ~ V ~ are
+18:237:4	yamassa	Yama ~ NAME ~ Yama (lord of the dead)
+18:237:5	santikaṁ	santika ~ N ~ presence
+18:237:6	Vāso	vāsa ~ N ~ resting place
+18:237:7	te	tvaṁ ~ PRON ~ for you
+18:237:8	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:237:9	antarā	antarā ~ P ~ on the way
+18:237:10	Pātheyyampi	pātheyya ~ N ~ provisions for a journey | api ~ P ~ even
+18:237:11	ca	ca ~ P ~ and
+18:237:12	te	tvaṁ ~ PRON ~ for you
+18:237:13	na	na ~ P ~ not
+18:237:14	vijjati	vijjati ~ V ~ is found
+
+## 18:238  So karohi dīpamattano, Khippaṁ vāyama paṇḍito bhava; Niddhantamalo anaṅgaṇo, Na punaṁ jātijaraṁ upehisi.
+18:238:0	So	ta ~ PRON ~ you
+18:238:1	karohi	karoti ~ V ~ make
+18:238:2	dīpamattano	dīpa ~ N ~ island | attan ~ N ~ yourself
+18:238:3	Khippaṁ	khippa ~ N ~ quickly
+18:238:4	vāyama	vāyamati ~ V ~ strive
+18:238:5	paṇḍito	paṇḍita ~ N ~ wise
+18:238:6	bhava	bhavati ~ V ~ be
+18:238:7	Niddhantamalo	niddhanta ~ N ~ removed | mala ~ N ~ stain
+18:238:8	anaṅgaṇo	a ~ P ~ not | aṅgaṇa ~ N ~ blemish
+18:238:9	Na	na ~ P ~ not
+18:238:10	punaṁ	puna ~ P ~ again
+18:238:11	jātijaraṁ	jāti ~ N ~ birth | jarā ~ N ~ old age
+18:238:12	upehisi	upeti ~ V ~ come to
+
+## 18:239  Aññatarabrāhmaṇavatthu Anupubbena medhāvī, thokaṁ thokaṁ khaṇe khaṇe; Kammāro rajatasseva, niddhame malamattano.
+18:239:0	Aññatarabrāhmaṇavatthu	aññatara ~ N ~ a certain | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+18:239:1	Anupubbena	anupubba ~ N ~ gradual
+18:239:2	medhāvī	medhāvin ~ N ~ wise
+18:239:3	thokaṁ	thoka ~ N ~ little
+18:239:4	thokaṁ	thoka ~ N ~ little
+18:239:5	khaṇe	khaṇa ~ N ~ moment
+18:239:6	khaṇe	khaṇa ~ N ~ moment
+18:239:7	Kammāro	kammāra ~ N ~ smith
+18:239:8	rajatasseva	rajata ~ N ~ silver | iva ~ P ~ like
+18:239:9	niddhame	niddhamati ~ V ~ blow away
+18:239:10	malamattano	mala ~ N ~ stain | attan ~ N ~ oneself
+
+## 18:240  Tissattheravatthu Ayasāva malaṁ samuṭṭhitaṁ, Tatuṭṭhāya tameva khādati; Evaṁ atidhonacārinaṁ, Sāni kammāni nayanti duggatiṁ.
+18:240:0	Tissattheravatthu	Tissa ~ NAME ~ Tissa (name of several monks) | thera ~ N ~ senior monk | vatthu ~ N ~ story
+18:240:1	Ayasāva	ayo ~ N ~ iron | iva ~ P ~ like
+18:240:2	malaṁ	mala ~ N ~ impurity
+18:240:3	samuṭṭhitaṁ	samuṭṭhita ~ N ~ arisen
+18:240:4	Tatuṭṭhāya	tato ~ P ~ from that | uṭṭhahati ~ V ~ arise
+18:240:5	tameva	ta ~ PRON ~ it | eva ~ P ~ just
+18:240:6	khādati	khādati ~ V ~ eat
+18:240:7	Evaṁ	eva ~ P ~ thus
+18:240:8	atidhonacārinaṁ	atidhona ~ N ~ excessive use (of necessities) | cārin ~ N ~ living
+18:240:9	Sāni	sa ~ N ~ own
+18:240:10	kammāni	kamma ~ N ~ deed
+18:240:11	nayanti	nayati ~ V ~ lead
+18:240:12	duggatiṁ	duggati ~ N ~ woeful state
+
+## 18:241  Lāḷudāyīvatthu Asajjhāyamalā mantā, anuṭṭhānamalā gharā; Malaṁ vaṇṇassa kosajjaṁ, pamādo rakkhato malaṁ.
+18:241:0	Lāḷudāyīvatthu	Lāḷudāyī ~ NAME ~ Lāḷudāyī (a monk) | vatthu ~ N ~ story
+18:241:1	Asajjhāyamalā	a ~ P ~ not | sajjhāya ~ N ~ recitation | mala ~ N ~ stain
+18:241:2	mantā	manta ~ N ~ mantra
+18:241:3	anuṭṭhānamalā	a ~ P ~ not | uṭṭhāna ~ N ~ effort | mala ~ N ~ stain
+18:241:4	gharā	ghara ~ N ~ house
+18:241:5	Malaṁ	mala ~ N ~ stain
+18:241:6	vaṇṇassa	vaṇṇa ~ N ~ beauty
+18:241:7	kosajjaṁ	kosajja ~ N ~ laziness
+18:241:8	pamādo	pamāda ~ N ~ heedlessness
+18:241:9	rakkhato	rakkhati ~ V ~ guard
+18:241:10	malaṁ	mala ~ N ~ stain
+
+## 18:242  Aññatarakulaputtavatthu Malitthiyā duccaritaṁ, maccheraṁ dadato malaṁ; Malā ve pāpakā dhammā, asmiṁ loke paramhi ca.
+18:242:0	Aññatarakulaputtavatthu	aññatara ~ N ~ a certain | kulaputta ~ N ~ son of a good family | vatthu ~ N ~ story
+18:242:1	Malitthiyā	mala ~ N ~ stain | itthī ~ N ~ woman
+18:242:2	duccaritaṁ	duccarita ~ N ~ misconduct
+18:242:3	maccheraṁ	macchera ~ N ~ stinginess
+18:242:4	dadato	dadāti ~ V ~ to give
+18:242:5	malaṁ	mala ~ N ~ stain
+18:242:6	Malā	mala ~ N ~ stain
+18:242:7	ve	ve ~ P ~ indeed
+18:242:8	pāpakā	pāpaka ~ N ~ evil
+18:242:9	dhammā	dhamma ~ N ~ quality
+18:242:10	asmiṁ	ima ~ PRON ~ in this
+18:242:11	loke	loka ~ N ~ world
+18:242:12	paramhi	para ~ N ~ other (world)
+18:242:13	ca	ca ~ P ~ and
+
+## 18:243  Tato malā malataraṁ, avijjā paramaṁ malaṁ; Etaṁ malaṁ pahantvāna, nimmalā hotha bhikkhavo.
+18:243:0	Tato	tato ~ P ~ than that
+18:243:1	malā	mala ~ N ~ stain
+18:243:2	malataraṁ	mala ~ N ~ stain
+18:243:3	avijjā	a ~ P ~ not | vijjā ~ N ~ true knowledge
+18:243:4	paramaṁ	parama ~ N ~ highest
+18:243:5	malaṁ	mala ~ N ~ stain
+18:243:6	Etaṁ	eta ~ PRON ~ this
+18:243:7	malaṁ	mala ~ N ~ stain
+18:243:8	pahantvāna	pajahati ~ V ~ abandon
+18:243:9	nimmalā	nimmala ~ N ~ stainless
+18:243:10	hotha	hoti ~ V ~ be
+18:243:11	bhikkhavo	bhikkhu ~ N ~ monk (bhikkhu)
+
+## 18:244  Cūḷasāribhikkhuvatthu Sujīvaṁ ahirikena, kākasūrena dhaṁsinā; Pakkhandinā pagabbhena, saṅkiliṭṭhena jīvitaṁ.
+18:244:0	Cūḷasāribhikkhuvatthu	Cūḷasāri ~ NAME ~ Cūḷasāri (a monk) | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+18:244:1	Sujīvaṁ	sujīva ~ N ~ easy to live
+18:244:2	ahirikena	a ~ P ~ not | hirika ~ N ~ having shame
+18:244:3	kākasūrena	kāka ~ N ~ crow | sūra ~ N ~ brave
+18:244:4	dhaṁsinā	dhaṁsin ~ N ~ insolent
+18:244:5	Pakkhandinā	pakkhandin ~ N ~ presumptuous
+18:244:6	pagabbhena	pagabbha ~ N ~ impudent
+18:244:7	saṅkiliṭṭhena	saṅkiliṭṭha ~ N ~ defiled
+18:244:8	jīvitaṁ	jīvita ~ N ~ life
+
+## 18:245  Hirīmatā ca dujjīvaṁ, niccaṁ sucigavesinā; Alīnenāppagabbhena, suddhājīvena passatā.
+18:245:0	Hirīmatā	hirīmant ~ N ~ having shame
+18:245:1	ca	ca ~ P ~ and
+18:245:2	dujjīvaṁ	dujjīva ~ N ~ hard to live
+18:245:3	niccaṁ	nicca ~ N ~ always
+18:245:4	sucigavesinā	suci ~ N ~ pure | gavesin ~ N ~ seeking
+18:245:5	Alīnenāppagabbhena	a ~ P ~ not | līna ~ N ~ sluggish | a ~ P ~ not | pagabbha ~ N ~ impudent
+18:245:6	suddhājīvena	suddha ~ N ~ pure | ājīva ~ N ~ livelihood
+18:245:7	passatā	passati ~ V ~ to see
+
+## 18:246  Pañcaupāsakavatthu Yo pāṇamatipāteti, musāvādañca bhāsati; Loke adinnamādiyati, paradārañca gacchati.
+18:246:0	Pañcaupāsakavatthu	pañca ~ N ~ five | upāsaka ~ N ~ lay follower | vatthu ~ N ~ story
+18:246:1	Yo	ya ~ PRON ~ who
+18:246:2	pāṇamatipāteti	pāṇa ~ N ~ living being | atipāteti ~ V ~ kill
+18:246:3	musāvādañca	musāvāda ~ N ~ false speech | ca ~ P ~ and
+18:246:4	bhāsati	bhāsati ~ V ~ speak
+18:246:5	Loke	loka ~ N ~ world
+18:246:6	adinnamādiyati	a ~ P ~ not | dinna ~ N ~ given | ādiyati ~ V ~ take
+18:246:7	paradārañca	para ~ N ~ another | dāra ~ N ~ wife | ca ~ P ~ and
+18:246:8	gacchati	gacchati ~ V ~ to go
+
+## 18:247  Surāmerayapānañca, yo naro anuyuñjati; Idheva meso lokasmiṁ, mūlaṁ khaṇati attano.
+18:247:0	Surāmerayapānañca	surā ~ N ~ liquor | meraya ~ N ~ fermented liquor | pāna ~ N ~ drinking | ca ~ P ~ and
+18:247:1	yo	ya ~ PRON ~ who
+18:247:2	naro	nara ~ N ~ man
+18:247:3	anuyuñjati	anuyuñjati ~ V ~ devote oneself to
+18:247:4	Idheva	idha ~ P ~ here | eva ~ P ~ just
+18:247:5	meso	eta ~ PRON ~ this
+18:247:6	lokasmiṁ	loka ~ N ~ world
+18:247:7	mūlaṁ	mūla ~ N ~ root
+18:247:8	khaṇati	khaṇati ~ V ~ dig up
+18:247:9	attano	attan ~ N ~ oneself
+
+## 18:248  Evaṁ bho purisa jānāhi, pāpadhammā asaññatā; Mā taṁ lobho adhammo ca, ciraṁ dukkhāya randhayuṁ.
+18:248:0	Evaṁ	eva ~ P ~ thus
+18:248:1	bho	bho ~ P ~ sir (form of address)
+18:248:2	purisa	purisa ~ N ~ man
+18:248:3	jānāhi	jānāti ~ V ~ to know
+18:248:4	pāpadhammā	pāpa ~ N ~ evil | dhamma ~ N ~ nature, quality
+18:248:5	asaññatā	a ~ P ~ not | saññata ~ N ~ restrained
+18:248:6	Mā	mā ~ P ~ do not
+18:248:7	taṁ	tvaṁ ~ PRON ~ you
+18:248:8	lobho	lobha ~ N ~ greed
+18:248:9	adhammo	a ~ P ~ not | dhamma ~ N ~ right conduct
+18:248:10	ca	ca ~ P ~ and
+18:248:11	ciraṁ	cira ~ N ~ long (time)
+18:248:12	dukkhāya	dukkha ~ N ~ suffering
+18:248:13	randhayuṁ	randheti ~ V ~ torment
+
+## 18:249  Tissadaharavatthu Dadāti ve yathāsaddhaṁ, yathāpasādanaṁ jano; Tattha yo ca maṅku bhavati, paresaṁ pānabhojane; Na so divā vā rattiṁ vā, samādhimadhigacchati.
+18:249:0	Tissadaharavatthu	Tissa ~ NAME ~ Tissa (name of several monks) | dahara ~ N ~ young | vatthu ~ N ~ story
+18:249:1	Dadāti	dadāti ~ V ~ to give
+18:249:2	ve	ve ~ P ~ indeed
+18:249:3	yathāsaddhaṁ	yathā ~ P ~ as | saddhā ~ N ~ faith
+18:249:4	yathāpasādanaṁ	yathā ~ P ~ as | pasādana ~ N ~ confidence
+18:249:5	jano	jana ~ N ~ people
+18:249:6	Tattha	tattha ~ P ~ in that
+18:249:7	yo	ya ~ PRON ~ who
+18:249:8	ca	ca ~ P ~ and
+18:249:9	maṅku	maṅku ~ N ~ discontented
+18:249:10	bhavati	bhavati ~ V ~ become
+18:249:11	paresaṁ	para ~ N ~ others
+18:249:12	pānabhojane	pāna ~ N ~ drink | bhojana ~ N ~ food
+18:249:13	Na	na ~ P ~ not
+18:249:14	so	ta ~ PRON ~ he
+18:249:15	divā	divā ~ P ~ by day
+18:249:16	vā	vā ~ P ~ or
+18:249:17	rattiṁ	ratti ~ N ~ night
+18:249:18	vā	vā ~ P ~ or
+18:249:19	samādhimadhigacchati	samādhi ~ N ~ concentration | adhigacchati ~ V ~ attain
+
+## 18:250  Yassa cetaṁ samucchinnaṁ, mūlaghaccaṁ samūhataṁ; Sa ve divā vā rattiṁ vā, samādhimadhigacchati.
+18:250:0	Yassa	ya ~ PRON ~ in whom
+18:250:1	cetaṁ	ca ~ P ~ and | eta ~ PRON ~ this
+18:250:2	samucchinnaṁ	samucchinna ~ N ~ cut off
+18:250:3	mūlaghaccaṁ	mūla ~ N ~ root | ghacca ~ N ~ destruction
+18:250:4	samūhataṁ	samūhata ~ N ~ uprooted
+18:250:5	Sa	ta ~ PRON ~ he
+18:250:6	ve	ve ~ P ~ indeed
+18:250:7	divā	divā ~ P ~ by day
+18:250:8	vā	vā ~ P ~ or
+18:250:9	rattiṁ	ratti ~ N ~ night
+18:250:10	vā	vā ~ P ~ or
+18:250:11	samādhimadhigacchati	samādhi ~ N ~ concentration | adhigacchati ~ V ~ attain
+
+## 18:251  Pañcaupāsakavatthu Natthi rāgasamo aggi, natthi dosasamo gaho; Natthi mohasamaṁ jālaṁ, natthi taṇhāsamā nadī.
+18:251:0	Pañcaupāsakavatthu	pañca ~ N ~ five | upāsaka ~ N ~ lay follower | vatthu ~ N ~ story
+18:251:1	Natthi	na ~ P ~ not | atthi ~ V ~ is
+18:251:2	rāgasamo	rāga ~ N ~ passion | sama ~ N ~ equal
+18:251:3	aggi	aggi ~ N ~ fire
+18:251:4	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:251:5	dosasamo	dosa ~ N ~ hatred | sama ~ N ~ equal
+18:251:6	gaho	gaha ~ N ~ house
+18:251:7	Natthi	na ~ P ~ not | atthi ~ V ~ is
+18:251:8	mohasamaṁ	moha ~ N ~ delusion | sama ~ N ~ equal
+18:251:9	jālaṁ	jāla ~ N ~ net
+18:251:10	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:251:11	taṇhāsamā	taṇhā ~ N ~ craving | sama ~ N ~ equal
+18:251:12	nadī	nadī ~ N ~ river
+
+## 18:252  Meṇḍakaseṭṭhivatthu Sudassaṁ vajjamaññesaṁ, attano pana duddasaṁ; Paresaṁ hi so vajjāni, opunāti yathā bhusaṁ; Attano pana chādeti, kaliṁva kitavā saṭho.
+18:252:0	Meṇḍakaseṭṭhivatthu	Meṇḍaka ~ NAME ~ Meṇḍaka (a rich merchant) | seṭṭhi ~ N ~ rich merchant | vatthu ~ N ~ story
+18:252:1	Sudassaṁ	sudassa ~ N ~ easy to see
+18:252:2	vajjamaññesaṁ	vajja ~ N ~ fault | añña ~ N ~ others
+18:252:3	attano	attan ~ N ~ oneself
+18:252:4	pana	pana ~ P ~ but
+18:252:5	duddasaṁ	duddasa ~ N ~ hard to see
+18:252:6	Paresaṁ	para ~ N ~ others
+18:252:7	hi	hi ~ P ~ indeed
+18:252:8	so	ta ~ PRON ~ he
+18:252:9	vajjāni	vajja ~ N ~ fault
+18:252:10	opunāti	opunāti ~ V ~ winnow
+18:252:11	yathā	yathā ~ P ~ like
+18:252:12	bhusaṁ	bhusa ~ N ~ chaff
+18:252:13	Attano	attan ~ N ~ oneself
+18:252:14	pana	pana ~ P ~ but
+18:252:15	chādeti	chādeti ~ V ~ hide
+18:252:16	kaliṁva	kali ~ N ~ losing throw | iva ~ P ~ like
+18:252:17	kitavā	kitava ~ N ~ cheat
+18:252:18	saṭho	saṭha ~ N ~ crafty
+
+## 18:253  Ujjhānasaññittheravatthu Paravajjānupassissa, niccaṁ ujjhānasaññino; Āsavā tassa vaḍḍhanti, ārā so āsavakkhayā.
+18:253:0	Ujjhānasaññittheravatthu	Ujjhānasaññin ~ NAME ~ Ujjhānasaññin (a fault-finding monk) | thera ~ N ~ senior monk | vatthu ~ N ~ story
+18:253:1	Paravajjānupassissa	para ~ N ~ others | vajja ~ N ~ fault | anupassin ~ N ~ seeing
+18:253:2	niccaṁ	nicca ~ N ~ always
+18:253:3	ujjhānasaññino	ujjhāna ~ N ~ fault-finding | saññin ~ N ~ perceiving
+18:253:4	Āsavā	āsava ~ N ~ taint
+18:253:5	tassa	ta ~ PRON ~ his
+18:253:6	vaḍḍhanti	vaḍḍhati ~ V ~ grow
+18:253:7	ārā	ārā ~ P ~ far from
+18:253:8	so	ta ~ PRON ~ he
+18:253:9	āsavakkhayā	āsava ~ N ~ taint | khaya ~ N ~ destruction
+
+## 18:254  Subhaddaparibbājakavatthu Ākāseva padaṁ natthi, samaṇo natthi bāhire; Papañcābhiratā pajā, nippapañcā tathāgatā.
+18:254:0	Subhaddaparibbājakavatthu	Subhadda ~ NAME ~ Subhadda | paribbājaka ~ N ~ wandering ascetic | vatthu ~ N ~ story
+18:254:1	Ākāseva	ākāsa ~ N ~ sky | eva ~ P ~ indeed
+18:254:2	padaṁ	pada ~ N ~ track
+18:254:3	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:254:4	samaṇo	samaṇa ~ N ~ ascetic
+18:254:5	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:254:6	bāhire	bāhira ~ N ~ outside
+18:254:7	Papañcābhiratā	papañca ~ N ~ proliferation | abhirata ~ N ~ delighting in
+18:254:8	pajā	pajā ~ N ~ people
+18:254:9	nippapañcā	nippapañca ~ N ~ free from proliferation
+18:254:10	tathāgatā	tathāgata ~ N ~ Tathagata (the Buddha)
+
+## 18:255  Ākāseva padaṁ natthi, samaṇo natthi bāhire; Saṅkhārā sassatā natthi, natthi buddhānamiñjitaṁ. Malavaggo aṭṭhārasamo.
+18:255:0	Ākāseva	ākāsa ~ N ~ sky | eva ~ P ~ indeed
+18:255:1	padaṁ	pada ~ N ~ track
+18:255:2	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:255:3	samaṇo	samaṇa ~ N ~ ascetic
+18:255:4	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:255:5	bāhire	bāhira ~ N ~ outside
+18:255:6	Saṅkhārā	saṅkhāra ~ N ~ conditioned thing
+18:255:7	sassatā	sassata ~ N ~ eternal
+18:255:8	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:255:9	natthi	na ~ P ~ not | atthi ~ V ~ is
+18:255:10	buddhānamiñjitaṁ	buddha ~ N ~ Buddha | iñjita ~ N ~ agitation
+18:255:11	Malavaggo	mala ~ N ~ stain | vagga ~ N ~ chapter
+18:255:12	aṭṭhārasamo	aṭṭhārasama ~ N ~ eighteenth
+
+## 19:256  Na tena hoti dhammaṭṭho, yenatthaṁ sāhasā naye; Yo ca atthaṁ anatthañca, ubho niccheyya paṇḍito.
+19:256:0	Na	na ~ P ~ not
+19:256:1	tena	ta ~ PRON ~ by that
+19:256:2	hoti	hoti ~ V ~ is
+19:256:3	dhammaṭṭho	dhammaṭṭha ~ N ~ just
+19:256:4	yenatthaṁ	ya ~ PRON ~ by which | attha ~ N ~ matter, case
+19:256:5	sāhasā	sāhasa ~ N ~ rashness
+19:256:6	naye	nayati ~ V ~ judge
+19:256:7	Yo	ya ~ PRON ~ he who
+19:256:8	ca	ca ~ P ~ and
+19:256:9	atthaṁ	attha ~ N ~ benefit
+19:256:10	anatthañca	a ~ P ~ not | attha ~ N ~ benefit | ca ~ P ~ and
+19:256:11	ubho	ubha ~ N ~ both
+19:256:12	niccheyya	nicchināti ~ V ~ decide
+19:256:13	paṇḍito	paṇḍita ~ N ~ wise person
+
+## 19:257  Asāhasena dhammena, samena nayatī pare; Dhammassa gutto medhāvī, “dhammaṭṭho”ti pavuccati.
+19:257:0	Asāhasena	a ~ P ~ not | sāhasa ~ N ~ violence
+19:257:1	dhammena	dhamma ~ N ~ right conduct
+19:257:2	samena	sama ~ N ~ even
+19:257:3	nayatī	nayati ~ V ~ leads
+19:257:4	pare	para ~ N ~ others
+19:257:5	Dhammassa	dhamma ~ N ~ the Dhamma (teaching)
+19:257:6	gutto	gutta ~ N ~ guarded
+19:257:7	medhāvī	medhāvin ~ N ~ wise
+19:257:8	dhammaṭṭho”ti	dhammaṭṭha ~ N ~ just | iti ~ P ~ thus (quotation mark)
+19:257:9	pavuccati	pavuccati ~ V ~ called
+
+## 19:258  Chabbaggiyavatthu Na tena paṇḍito hoti, yāvatā bahu bhāsati; Khemī averī abhayo, “paṇḍito”ti pavuccati.
+19:258:0	Chabbaggiyavatthu	chabbaggiya ~ N ~ of the group of six (monks) | vatthu ~ N ~ story
+19:258:1	Na	na ~ P ~ not
+19:258:2	tena	ta ~ PRON ~ by that
+19:258:3	paṇḍito	paṇḍita ~ N ~ wise person
+19:258:4	hoti	hoti ~ V ~ is
+19:258:5	yāvatā	yāvatā ~ P ~ as much as
+19:258:6	bahu	bahu ~ N ~ much
+19:258:7	bhāsati	bhāsati ~ V ~ speak
+19:258:8	Khemī	khemin ~ N ~ secure
+19:258:9	averī	a ~ P ~ not | verin ~ N ~ enemy
+19:258:10	abhayo	a ~ P ~ not | bhaya ~ N ~ fear
+19:258:11	paṇḍito”ti	paṇḍita ~ N ~ wise person | iti ~ P ~ thus (quotation mark)
+19:258:12	pavuccati	pavuccati ~ V ~ called
+
+## 19:259  Ekudānakhīṇāsavavatthu Na tāvatā dhammadharo, yāvatā bahu bhāsati; Yo ca appampi sutvāna, dhammaṁ kāyena passati; Sa ve dhammadharo hoti, yo dhammaṁ nappamajjati.
+19:259:0	Ekudānakhīṇāsavavatthu	Ekudāna ~ NAME ~ Ekudāna (a monk knowing one verse) | khīṇa ~ N ~ destroyed | āsava ~ N ~ taint | vatthu ~ N ~ story
+19:259:1	Na	na ~ P ~ not
+19:259:2	tāvatā	tāvatā ~ P ~ to that extent
+19:259:3	dhammadharo	dhamma ~ N ~ the Dhamma (teaching) | dhara ~ N ~ one who bears
+19:259:4	yāvatā	yāvatā ~ P ~ as much as
+19:259:5	bahu	bahu ~ N ~ much
+19:259:6	bhāsati	bhāsati ~ V ~ speak
+19:259:7	Yo	ya ~ PRON ~ who
+19:259:8	ca	ca ~ P ~ and
+19:259:9	appampi	appa ~ N ~ little | api ~ P ~ even
+19:259:10	sutvāna	suṇāti ~ V ~ hear
+19:259:11	dhammaṁ	dhamma ~ N ~ the Dhamma (teaching)
+19:259:12	kāyena	kāya ~ N ~ body
+19:259:13	passati	passati ~ V ~ to see
+19:259:14	Sa	ta ~ PRON ~ he
+19:259:15	ve	ve ~ P ~ indeed
+19:259:16	dhammadharo	dhamma ~ N ~ the Dhamma (teaching) | dhara ~ N ~ one who bears
+19:259:17	hoti	hoti ~ V ~ is
+19:259:18	yo	ya ~ PRON ~ who
+19:259:19	dhammaṁ	dhamma ~ N ~ the Dhamma (teaching)
+19:259:20	nappamajjati	na ~ P ~ not | pamajjati ~ V ~ heedless
+
+## 19:260  Lakuṇḍakabhaddiyattheravatthu Na tena thero so hoti, yenassa palitaṁ siro; Paripakko vayo tassa, “moghajiṇṇo”ti vuccati.
+19:260:0	Lakuṇḍakabhaddiyattheravatthu	Lakuṇḍakabhaddiya ~ NAME ~ Lakuṇḍaka Bhaddiya (a monk) | thera ~ N ~ senior monk | vatthu ~ N ~ story
+19:260:1	Na	na ~ P ~ not
+19:260:2	tena	ta ~ PRON ~ by that
+19:260:3	thero	thera ~ N ~ elder
+19:260:4	so	ta ~ PRON ~ he
+19:260:5	hoti	hoti ~ V ~ is
+19:260:6	yenassa	ya ~ PRON ~ by which | ima ~ PRON ~ his
+19:260:7	palitaṁ	palita ~ N ~ grey (of hair)
+19:260:8	siro	siro ~ N ~ head
+19:260:9	Paripakko	paripakka ~ N ~ ripe
+19:260:10	vayo	vaya ~ N ~ age
+19:260:11	tassa	ta ~ PRON ~ his
+19:260:12	moghajiṇṇo”ti	mogha ~ N ~ in vain | jiṇṇa ~ N ~ old | iti ~ P ~ thus (quotation mark)
+19:260:13	vuccati	vuccati ~ V ~ to be called
+
+## 19:261  Yamhi saccañca dhammo ca, ahiṁsā saṁyamo damo; Sa ve vantamalo dhīro, “thero” iti pavuccati.
+19:261:0	Yamhi	ya ~ PRON ~ in whom
+19:261:1	saccañca	sacca ~ N ~ truth | ca ~ P ~ and
+19:261:2	dhammo	dhamma ~ N ~ right conduct
+19:261:3	ca	ca ~ P ~ and
+19:261:4	ahiṁsā	a ~ P ~ not | hiṁsā ~ N ~ harm
+19:261:5	saṁyamo	saṁyama ~ N ~ restraint
+19:261:6	damo	dama ~ N ~ self-control
+19:261:7	Sa	ta ~ PRON ~ he
+19:261:8	ve	ve ~ P ~ indeed
+19:261:9	vantamalo	vanta ~ N ~ thrown off | mala ~ N ~ stain
+19:261:10	dhīro	dhīra ~ N ~ wise
+19:261:11	thero	thera ~ N ~ elder
+19:261:12	iti	iti ~ P ~ thus (quotation mark)
+19:261:13	pavuccati	pavuccati ~ V ~ called
+
+## 19:262  Sambahulabhikkhuvatthu Na vākkaraṇamattena, vaṇṇapokkharatāya vā; Sādhurūpo naro hoti, issukī maccharī saṭho.
+19:262:0	Sambahulabhikkhuvatthu	sambahula ~ N ~ many | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+19:262:1	Na	na ~ P ~ not
+19:262:2	vākkaraṇamattena	vākkaraṇa ~ N ~ eloquence | matta ~ N ~ mere
+19:262:3	vaṇṇapokkharatāya	vaṇṇa ~ N ~ colour | pokkharatā ~ N ~ beauty
+19:262:4	vā	vā ~ P ~ or
+19:262:5	Sādhurūpo	sādhu ~ N ~ good | rūpa ~ N ~ form
+19:262:6	naro	nara ~ N ~ man
+19:262:7	hoti	hoti ~ V ~ is
+19:262:8	issukī	issukin ~ N ~ envious
+19:262:9	maccharī	maccharin ~ N ~ stingy
+19:262:10	saṭho	saṭha ~ N ~ deceitful
+
+## 19:263  Yassa cetaṁ samucchinnaṁ, mūlaghaccaṁ samūhataṁ; Sa vantadoso medhāvī, “sādhurūpo”ti vuccati.
+19:263:0	Yassa	ya ~ PRON ~ in whom
+19:263:1	cetaṁ	ca ~ P ~ and | eta ~ PRON ~ this
+19:263:2	samucchinnaṁ	samucchinna ~ N ~ cut off
+19:263:3	mūlaghaccaṁ	mūla ~ N ~ root | ghacca ~ N ~ destruction
+19:263:4	samūhataṁ	samūhata ~ N ~ uprooted
+19:263:5	Sa	ta ~ PRON ~ he
+19:263:6	vantadoso	vanta ~ N ~ thrown off | dosa ~ N ~ hatred
+19:263:7	medhāvī	medhāvin ~ N ~ wise
+19:263:8	sādhurūpo”ti	sādhu ~ N ~ good | rūpa ~ N ~ form | iti ~ P ~ thus (quotation mark)
+19:263:9	vuccati	vuccati ~ V ~ to be called
+
+## 19:264  Hatthakavatthu Na muṇḍakena samaṇo, abbato alikaṁ bhaṇaṁ; Icchālobhasamāpanno, samaṇo kiṁ bhavissati.
+19:264:0	Hatthakavatthu	Hatthaka ~ NAME ~ Hatthaka (a monk) | vatthu ~ N ~ story
+19:264:1	Na	na ~ P ~ not
+19:264:2	muṇḍakena	muṇḍaka ~ N ~ shaven head
+19:264:3	samaṇo	samaṇa ~ N ~ ascetic
+19:264:4	abbato	a ~ P ~ not | vata ~ P ~ vow, observance
+19:264:5	alikaṁ	alika ~ N ~ false
+19:264:6	bhaṇaṁ	bhaṇati ~ V ~ speak
+19:264:7	Icchālobhasamāpanno	icchā ~ N ~ desire | lobha ~ N ~ greed | samāpanna ~ N ~ overcome by
+19:264:8	samaṇo	samaṇa ~ N ~ ascetic
+19:264:9	kiṁ	ka ~ PRON ~ what
+19:264:10	bhavissati	bhavati ~ V ~ will be
+
+## 19:265  Yo ca sameti pāpāni, aṇuṁthūlāni sabbaso; Samitattā hi pāpānaṁ, “samaṇo”ti pavuccati.
+19:265:0	Yo	ya ~ PRON ~ he who
+19:265:1	ca	ca ~ P ~ and
+19:265:2	sameti	sameti ~ V ~ quiet
+19:265:3	pāpāni	pāpa ~ N ~ evil deeds
+19:265:4	aṇuṁthūlāni	aṇu ~ N ~ small | thūla ~ N ~ coarse
+19:265:5	sabbaso	sabbaso ~ P ~ altogether
+19:265:6	Samitattā	samitatta ~ N ~ having stilled
+19:265:7	hi	hi ~ P ~ for
+19:265:8	pāpānaṁ	pāpa ~ N ~ evil deeds
+19:265:9	samaṇo”ti	samaṇa ~ N ~ ascetic | iti ~ P ~ thus (quotation mark)
+19:265:10	pavuccati	pavuccati ~ V ~ called
+
+## 19:266  Aññatarabrāhmaṇavatthu Na tena bhikkhu so hoti, yāvatā bhikkhate pare; Vissaṁ dhammaṁ samādāya, bhikkhu hoti na tāvatā.
+19:266:0	Aññatarabrāhmaṇavatthu	aññatara ~ N ~ a certain | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+19:266:1	Na	na ~ P ~ not
+19:266:2	tena	ta ~ PRON ~ by that
+19:266:3	bhikkhu	bhikkhu ~ N ~ monk (bhikkhu)
+19:266:4	so	ta ~ PRON ~ he
+19:266:5	hoti	hoti ~ V ~ is
+19:266:6	yāvatā	yāvatā ~ P ~ as much as
+19:266:7	bhikkhate	bhikkhati ~ V ~ to beg
+19:266:8	pare	para ~ N ~ others
+19:266:9	Vissaṁ	vissa ~ N ~ all
+19:266:10	dhammaṁ	dhamma ~ N ~ right conduct
+19:266:11	samādāya	samādiyati ~ V ~ undertake
+19:266:12	bhikkhu	bhikkhu ~ N ~ monk (bhikkhu)
+19:266:13	hoti	hoti ~ V ~ is
+19:266:14	na	na ~ P ~ not
+19:266:15	tāvatā	tāvatā ~ P ~ to that extent
+
+## 19:267  Yodha puññañca pāpañca, bāhetvā brahmacariyavā; Saṅkhāya loke carati, sa ve “bhikkhū”ti vuccati.
+19:267:0	Yodha	ya ~ PRON ~ who | idha ~ P ~ here
+19:267:1	puññañca	puñña ~ N ~ merit | ca ~ P ~ and
+19:267:2	pāpañca	pāpa ~ N ~ evil | ca ~ P ~ and
+19:267:3	bāhetvā	bāheti ~ V ~ put aside
+19:267:4	brahmacariyavā	brahmacariyavant ~ N ~ living the holy life
+19:267:5	Saṅkhāya	saṅkhāti ~ V ~ having considered
+19:267:6	loke	loka ~ N ~ world
+19:267:7	carati	carati ~ V ~ live
+19:267:8	sa	ta ~ PRON ~ he
+19:267:9	ve	ve ~ P ~ indeed
+19:267:10	bhikkhū”ti	bhikkhu ~ N ~ monk (bhikkhu) | iti ~ P ~ thus (quotation mark)
+19:267:11	vuccati	vuccati ~ V ~ to be called
+
+## 19:268  Titthiyavatthu Na monena munī hoti, mūḷharūpo aviddasu; Yo ca tulaṁva paggayha, varamādāya paṇḍito.
+19:268:0	Titthiyavatthu	titthiya ~ N ~ follower of another sect | vatthu ~ N ~ story
+19:268:1	Na	na ~ P ~ not
+19:268:2	monena	mona ~ N ~ silence
+19:268:3	munī	muni ~ N ~ sage
+19:268:4	hoti	hoti ~ V ~ is
+19:268:5	mūḷharūpo	mūḷha ~ N ~ deluded | rūpa ~ N ~ form
+19:268:6	aviddasu	a ~ P ~ not | viddasu ~ N ~ wise
+19:268:7	Yo	ya ~ PRON ~ he who
+19:268:8	ca	ca ~ P ~ and
+19:268:9	tulaṁva	tulā ~ N ~ scales | iva ~ P ~ like
+19:268:10	paggayha	paggaṇhāti ~ V ~ hold up
+19:268:11	varamādāya	vara ~ N ~ best | ādiyati ~ V ~ take
+19:268:12	paṇḍito	paṇḍita ~ N ~ wise person
+
+## 19:269  Pāpāni parivajjeti, sa munī tena so muni; Yo munāti ubho loke, “muni” tena pavuccati.
+19:269:0	Pāpāni	pāpa ~ N ~ evil deeds
+19:269:1	parivajjeti	parivajjeti ~ V ~ shun
+19:269:2	sa	ta ~ PRON ~ he
+19:269:3	munī	muni ~ N ~ sage
+19:269:4	tena	ta ~ PRON ~ by that
+19:269:5	so	ta ~ PRON ~ he
+19:269:6	muni	muni ~ N ~ sage
+19:269:7	Yo	ya ~ PRON ~ he who
+19:269:8	munāti	munāti ~ V ~ know
+19:269:9	ubho	ubha ~ N ~ both
+19:269:10	loke	loka ~ N ~ world
+19:269:11	muni	muni ~ N ~ sage
+19:269:12	tena	ta ~ PRON ~ for that reason
+19:269:13	pavuccati	pavuccati ~ V ~ called
+
+## 19:270  Bālisikavatthu Na tena ariyo hoti, yena pāṇāni hiṁsati; Ahiṁsā sabbapāṇānaṁ, “ariyo”ti pavuccati.
+19:270:0	Bālisikavatthu	bālisika ~ N ~ fisherman | vatthu ~ N ~ story
+19:270:1	Na	na ~ P ~ not
+19:270:2	tena	ta ~ PRON ~ by that
+19:270:3	ariyo	ariya ~ N ~ noble one
+19:270:4	hoti	hoti ~ V ~ is
+19:270:5	yena	ya ~ PRON ~ by which
+19:270:6	pāṇāni	pāṇa ~ N ~ living being
+19:270:7	hiṁsati	hiṁsati ~ V ~ harm
+19:270:8	Ahiṁsā	a ~ P ~ not | hiṁsā ~ N ~ harm
+19:270:9	sabbapāṇānaṁ	sabba ~ N ~ all | pāṇa ~ N ~ living being
+19:270:10	ariyo”ti	ariya ~ N ~ noble one | iti ~ P ~ thus (quotation mark)
+19:270:11	pavuccati	pavuccati ~ V ~ called
+
+## 19:271  Sambahulasīlādisampannabhikkhuvatthu Na sīlabbatamattena, bāhusaccena vā pana; Atha vā samādhilābhena, vivittasayanena vā.
+19:271:0	Sambahulasīlādisampannabhikkhuvatthu	sambahula ~ N ~ many | sīla ~ N ~ ethical conduct | ādi ~ N ~ and so on | sampanna ~ N ~ accomplished | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+19:271:1	Na	na ~ P ~ not
+19:271:2	sīlabbatamattena	sīla ~ N ~ ethical conduct | vata ~ P ~ vow, observance | matta ~ N ~ mere
+19:271:3	bāhusaccena	bāhusacca ~ N ~ great learning
+19:271:4	vā	vā ~ P ~ or
+19:271:5	pana	pana ~ P ~ however
+19:271:6	Atha	atha ~ P ~ also
+19:271:7	vā	vā ~ P ~ or
+19:271:8	samādhilābhena	samādhi ~ N ~ concentration | lābha ~ N ~ gain
+19:271:9	vivittasayanena	vivitta ~ N ~ secluded | sayana ~ N ~ lodging
+19:271:10	vā	vā ~ P ~ or
+
+## 19:272  Phusāmi nekkhammasukhaṁ, aputhujjanasevitaṁ; Bhikkhu vissāsamāpādi, appatto āsavakkhayaṁ. Dhammaṭṭhavaggo ekūnavīsatimo.
+19:272:0	Phusāmi	phusati ~ V ~ reach
+19:272:1	nekkhammasukhaṁ	nekkhamma ~ N ~ renunciation | sukha ~ N ~ happiness
+19:272:2	aputhujjanasevitaṁ	a ~ P ~ not | puthujjana ~ N ~ worldling | sevita ~ N ~ practised
+19:272:3	Bhikkhu	bhikkhu ~ N ~ monk (bhikkhu)
+19:272:4	vissāsamāpādi	vissāsa ~ N ~ confidence | āpajjati ~ V ~ fall into
+19:272:5	appatto	a ~ P ~ not | patta ~ N ~ reached
+19:272:6	āsavakkhayaṁ	āsava ~ N ~ taint | khaya ~ N ~ destruction
+19:272:7	Dhammaṭṭhavaggo	dhammaṭṭha ~ N ~ just | vagga ~ N ~ chapter
+19:272:8	ekūnavīsatimo	ekūnavīsatima ~ N ~ nineteenth

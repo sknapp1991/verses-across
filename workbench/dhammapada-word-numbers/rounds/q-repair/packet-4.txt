@@ -1,0 +1,323 @@
+# Review packet 4: entries in Pali alphabetical order. Each: id<TAB>lemma~pos<TAB>count<TAB>short meaning<TAB>PED leaves where the OCR has it capitalised
+#   then each here meaning shown at its places: chapter:verse:word#component=printed word (the verse number is the Dh number the PED cites)
+
+VA-PLI0958	geha~N	1	house, home	n282 (p.83)
+    here "house" at 11:154:3#0=gehaṁ
+VA-PLI0151	go~N	2	cow, cattle	n282 (p.83), n283 (p.84)
+    here "cow" at 1:19:11#0=gāvo 10:135:4#0=gāvo
+VA-PLI0097	gocara~N	8	pasture, range; sphere	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "range" at 1:11:8#2=micchāsaṅkappagocarā 1:12:8#2=sammāsaṅkappagocarā 7:92:11#0=gocaro 7:93:11#0=gocaro 14:179:9#3=buddhamanantagocaraṁ 14:180:8#3=buddhamanantagocaraṁ
+    here "sphere" at 2:22:8#0=gocare
+    here "pasture" at 10:135:6#0=gocaraṁ
+VA-PLI1761	gotta~N	1	clan, lineage	n283 (p.84)
+    here "clan, lineage" at 26:393:4#0=gottena
+VA-PLI0150	gopa~N	1	cowherd	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0838	gopāla~N	1	cowherd	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0333	gopālaka~N	1	cowherd	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1525	gopeti~V	1	to guard, protect	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "guard" at 22:315:7#0=gopetha
+VA-PLI1314	ghacca~N	2	destruction, killing	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "destruction" at 18:250:3#1=mūlaghaccaṁ 19:263:3#1=mūlaghaccaṁ
+VA-PLI0587	ghana~N	1	solid, dense	n286 (p.87)
+    here "solid" at 6:81:3#1=ekaghano
+VA-PLI1280	ghara~N	2	house, home	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "house" at 18:241:4#0=gharā 21:302:4#0=gharā
+VA-PLI1552	ghasa~N	1	eater, eating	n286 (p.87)
+    here "eater" at 23:325:4#1=mahagghaso
+VA-PLI1013	ghāta~N	1	destruction, killing	n285 (p.86), n286 (p.87)
+    here "destruction" at 12:164:13#1=attaghātāya
+VA-PLI1686	ghātaka~N	1	killer	n285 (p.86), n286 (p.87)
+VA-PLI0814	ghāteti~V	3	to kill; to cause to kill	n285 (p.86), n286 (p.87)
+    here "to cause to kill" at 10:129:12#0=ghātaye 10:130:13#0=ghātaye 26:405:11#0=ghāteti
+VA-PLI1685	ghāna~N	1	nose	n286 (p.87)
+VA-PLI0034	ca~P	205	and	n32 (p.11), n288 (p.89)
+VA-PLI0015	cakka~N	1	wheel	n288 (p.89), n612 (p.21)
+VA-PLI1684	cakkhu~N	1	eye	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1384	cakkhumant~N	1	having eyes, seeing one	n289 (p.90)
+    here "seeing one" at 20:273:9#0=cakkhumā
+VA-PLI0599	cajati~V	2	to give up, to let go	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to let go" at 6:83:4#0=cajanti
+    here "give up" at 21:290:5#0=Caje
+VA-PLI0728	catu~N	8	four	n290 (p.91), n365 (p.164)
+VA-PLI0446	catuttha~N	2	fourth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1683	catuvīsatima~N	1	twenty-fourth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1852	cattālīsa~N	1	forty	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1817	canda~N	1	moon	n242 (p.43), n291 (p.92), n304 (p.103), n366 (p.165)
+VA-PLI0408	candana~N	3	sandalwood	n291 (p.92)
+VA-PLI1045	candimā~N	5	moon	n292 (p.93)
+VA-PLI0261	capala~N	1	fickle, unsteady	n292 (p.93), n305 (p.104)
+    here "fickle" at 3:33:1#0=capalaṁ
+VA-PLI0292	cara~N	1	moving, wandering	n294 (p.95)
+    here "wandering" at 3:37:2#1=ekacaraṁ
+VA-PLI0898	caraṇa~N	1	conduct, practice	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "conduct" at 10:144:15#2=Sampannavijjācaraṇā
+VA-PLI0384	carati~V	21	to walk, to go about; to live	n292 (p.93)
+    here "to go about" at 4:49:10#0=care 5:61:1#0=Carañce 5:66:1#0=Caranti 23:329:13#0=care 23:330:7#0=care
+    here "to live" at 10:142:4#0=careyya 23:329:6#0=caraṁ 25:365:5#0=care
+    here "to practise" at 11:155:1#1=Acaritvā 11:156:0#1=Acaritvā 13:168:5#0=care 13:169:1#0=care 13:169:6#0=care
+    here "practise" at 17:231:10#0=care 17:232:9#0=care 17:233:9#0=care
+    here "live" at 19:267:7#0=carati 21:305:4#0=caramatandito
+    here "go about" at 23:326:3#1=cittamacāri
+    here "walk" at 23:328:6#0=caraṁ 23:328:11#0=Careyya
+VA-PLI1580	carita~N	1	behaviour, conduct	n293 (p.94)
+    here "conduct" at 23:330:1#0=caritaṁ
+VA-PLI0454	cariyā~N	3	conduct, living; going about	n265 (p.66), n293 (p.94)
+    here "going about" at 5:61:5#1=Ekacariyaṁ
+    here "practice" at 10:141:2#1=naggacariyā
+    here "conduct" at 26:388:3#1=Samacariyā
+VA-PLI0970	cāpa~N	2	bow	n294 (p.95)
+VA-PLI1562	cārikā~N	1	wandering, journey	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "wandering" at 23:326:4#0=cārikaṁ
+VA-PLI0157	cārin~N	7	living, practising, going	n294 (p.95)
+    here "practising" at 1:20:6#1=anudhammacārī 13:168:6#1=Dhammacārī 13:169:7#1=Dhammacārī
+    here "living" at 8:104:12#1=saññatacārino 18:240:8#1=atidhonacārinaṁ 24:334:1#1=pamattacārino
+    here "going" at 15:207:0#2=Bālasaṅgatacārī
+VA-PLI0538	ci~P	10	any (indefinite)	n24 (p.), n71 (p.50), n294 (p.95), n295 (p.96)
+VA-PLI0108	citta~N	32	mind, heart	n276 (p.77), n295 (p.96), n296 (p.97), n297 (p.98)
+    here "mind" at 1:13:8#0=cittaṁ 1:14:8#0=cittaṁ 1:20:12#1=suvimuttacitto 3:33:2#0=cittaṁ 3:34:5#0=cittaṁ 3:35:4#0=Cittassa 3:35:7#0=cittaṁ 3:36:4#0=Cittaṁ 3:36:7#0=cittaṁ 3:37:6#0=cittaṁ 3:38:1#2=Anavaṭṭhitacittassa 3:39:0#2=Anavassutacittassa 3:40:5#0=cittamidaṁ 3:42:11#0=cittaṁ 3:43:11#0=cittaṁ 3:43:16#0=Cittavaggo 6:88:6#0=cittaklesehi 6:89:3#0=cittaṁ 9:116:3#0=cittaṁ 10:138:9#0=cittakkhepaṁ 11:154:13#0=cittaṁ 14:183:5#1=Sacittapariyodapanaṁ 16:218:9#2=appaṭibaddhacitto 23:326:3#0=cittamacāri 23:327:3#1=sacittamanurakkhatha 25:371:8#0=cittaṁ 25:373:2#1=santacittassa 26:423:24#0=cittavagge 26:423:84#0=cittaṁ 26:423:126#0=cittavagge
+    here "decorated, painted" at 11:147:2#0=cittakataṁ
+    here "decorated" at 13:171:4#0=cittaṁ
+VA-PLI0325	cira~N	4	long (time)	n303 (p.)
+VA-PLI1224	cuta~N	1	passed away, deceased	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "passed away" at 17:225:9#1=accutaṁ
+VA-PLI1832	cuti~N	1	passing away, death	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "passing away" at 26:419:1#0=Cutiṁ
+VA-PLI1846	cuddasa~N	5	fourteen	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1143	cuddasama~N	1	fourteenth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0006	ce~P	23	if	n304 (p.103)
+VA-PLI1119	cetiya~N	2	shrine, sacred tree	n305 (p.104), n752 (p.159)
+    here "shrine" at 14:188:8#2=Ārāmarukkhacetyāni 14:195:0#3=Kassapadasabalassasuvaṇṇacetiyavatthu
+VA-PLI0307	ceto~N	2	mind, heart	n305 (p.104)
+    here "mind" at 3:39:1#2=ananvāhatacetaso 6:79:5#0=cetasā
+VA-PLI1733	codeti~V	1	to urge, admonish	n306 (p.105)
+    here "to urge" at 25:379:2#0=codayattānaṁ
+VA-PLI0460	cora~N	1	thief	n276 (p.77), n277 (p.78), n306 (p.105), n332 (p.131)
+VA-PLI0815	cha~N	1	six	n307 (p.106)
+VA-PLI0640	chaṭṭha~N	1	sixth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1614	chattiṁsati~N	1	thirty-six	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0757	chanda~N	3	desire, wish, will	n308 (p.107)
+    here "desire" at 9:117:10#0=chandaṁ 9:118:8#0=chandaṁ
+    here "wish" at 16:218:1#0=Chandajāto
+VA-PLI0513	channa~N	1	covered	n309 (p.108)
+VA-PLI1248	chabbaggiya~N	2	of the group of six (monks)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1860	chabbīsati~N	2	twenty-six	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1844	chabbīsatima~N	1	twenty-sixth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1323	chādeti~V	1	to cover, hide	n309 (p.108)
+    here "hide" at 18:252:15#0=chādeti
+VA-PLI0023	chāyā~N	1	shadow, shade	n309 (p.108)
+    here "shadow" at 1:2:15#0=chāyāva
+VA-PLI1416	chijjati~V	1	to be cut	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1244	chidda~N	1	flaw, hole, gap	n310 (p.109)
+    here "flaw" at 17:229:6#1=Acchiddavuttiṁ
+VA-PLI0361	chindati~V	13	to cut	n310 (p.109)
+VA-PLI1609	chinna~N	1	cut, cut off	n310 (p.109)
+    here "cut" at 24:338:5#0=Chinnopi
+VA-PLI0329	chuddha~N	1	cast away, discarded	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "cast away" at 3:41:6#0=Chuddho
+VA-PLI0682	cheda~N	1	cutting, breaking	n310 (p.109)
+    here "breaking" at 7:97:4#1=sandhicchedo
+VA-PLI0990	ja~N	2	born of, arising from	n46 (p.25), n341 (p.140), n794 (p.201)
+    here "born of" at 12:161:5#1=Attajaṁ
+    here "born" at 26:396:5#1=yonijaṁ
+VA-PLI0805	jagatī~N	2	earth, world	n311 (p.110)
+    here "earth" at 9:127:12#0=jagatippadeso 9:128:12#0=jagatippadeso
+VA-PLI0867	jaṭā~N	3	matted hair; tangle	n311 (p.110), n314 (p.113)
+    here "matted hair" at 10:141:4#0=jaṭā 26:393:2#0=jaṭāhi 26:394:3#0=jaṭāhi
+VA-PLI1760	jaṭila~N	1	matted-hair ascetic	n311 (p.110)
+VA-PLI0208	jana~N	9	person, people	n312 (p.111), n316 (p.115), n585 (p.164)
+    here "people" at 2:26:4#0=janā 6:85:5#0=janā 6:86:7#0=janā 7:99:6#0=jano 9:127:0#1=Tayojanavatthu 16:217:8#0=jano 17:222:13#0=jano 18:249:5#0=jano 23:320:10#1=bahujjano
+VA-PLI0716	jantu~N	6	creature, being, person	n312 (p.111)
+    here "person" at 8:105:12#0=jantuno 8:107:5#0=jantu 13:176:5#0=jantuno 24:341:5#0=jantuno 24:349:2#0=jantuno 26:395:2#0=jantuṁ
+VA-PLI1247	jambonada~N	1	river gold, finest gold	n313 (p.112)
+    here "finest gold" at 17:230:1#0=jambonadasseva
+VA-PLI1595	jamma~N	2	vile, wretched	n313 (p.112)
+    here "wretched" at 24:335:3#0=jammī 24:336:3#0=jammiṁ
+VA-PLI1151	jaya~N	2	victory	n313 (p.112)
+VA-PLI0840	jarā~N	12	old age, decay	n313 (p.112), n317 (p.116)
+    here "old age" at 10:135:8#0=jarā 11:150:6#0=jarā 11:151:7#0=jaraṁ 11:151:12#0=jaraṁ 11:156:9#0=Jarāvaggo 18:238:11#1=jātijaraṁ 23:333:2#0=jarā 24:341:11#1=jātijarūpagā 24:348:13#1=jātijaraṁ 26:423:40#0=jarāvagge 26:423:94#0=Jarā 26:423:148#0=jarā
+VA-PLI0872	jalla~N	1	dirt, grime	n314 (p.113)
+    here "dirt" at 10:141:10#1=Rajojallaṁ
+VA-PLI1676	jaha~N	1	abandoning, leaving	n314 (p.113)
+    here "abandoning" at 24:353:6#1=Sabbañjaho
+VA-PLI0235	jahati~V	14	to leave, to abandon	n314 (p.113)
+    here "to leave" at 2:29:7#0=hitvā 6:88:1#0=hitvā 7:91:9#0=hitvā 7:91:11#0=jahanti
+    here "to abandon" at 10:144:17#0=Jahissatha 25:370:3#0=jahe
+    here "to give up" at 15:201:10#0=hitvā 16:209:5#0=hitvā 26:417:1#0=Hitvā 26:418:1#0=Hitvā
+    here "abandon" at 17:221:1#0=jahe 17:231:7#0=hitvā 17:232:6#0=hitvā 17:233:6#0=hitvā
+VA-PLI0231	jāgara~N	1	awake, watchful	n314 (p.113)
+    here "watchful" at 2:29:4#1=bahujāgaro
+VA-PLI0310	jāgarati~V	3	to be awake, to watch	n314 (p.113)
+    here "to be awake" at 3:39:4#0=jāgarato 5:60:1#0=jāgarato
+    here "be awake" at 17:226:2#0=jāgaramānānaṁ
+VA-PLI0401	jāta~N	5	born; become	n311 (p.110), n314 (p.113)
+    here "born" at 4:53:7#0=jātena 23:331:2#0=jātamhi 24:340:9#0=jātaṁ
+    here "kind" at 4:55:7#1=gandhajātānaṁ
+    here "arisen" at 16:218:1#1=Chandajāto
+VA-PLI0951	jāti~N	7	birth	n315 (p.114)
+VA-PLI0098	jānāti~V	12	to know	n312 (p.111)
+VA-PLI0850	jāni~N	1	loss	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0438	jāyati~V	16	to be born, to arise	n313 (p.112)
+    here "to arise" at 4:58:7#0=jāyetha 5:72:5#0=jāyati 16:212:2#0=jāyatī 16:212:5#0=jāyatī 16:213:2#0=jāyatī 16:213:5#0=jāyatī 16:214:2#0=jāyatī 16:214:5#0=jāyatī
+    here "to be born" at 14:193:6#0=jāyati 14:193:9#0=jāyati
+    here "is born" at 16:215:2#0=jāyatī 16:215:5#0=jāyatī 16:216:2#0=jāyatī 16:216:5#0=jāyatī 20:282:3#0=jāyatī 20:283:6#0=jāyate
+VA-PLI1053	jāla~N	3	net	n313 (p.112), n317 (p.116)
+VA-PLI1078	jālin~N	1	ensnaring, net-like	n317 (p.116), n179 (p.156)
+    here "ensnaring" at 14:180:1#0=jālinī
+VA-PLI1158	jighacchā~N	1	hunger	n317 (p.116)
+VA-PLI0967	jiṇṇa~N	2	old, worn out	n317 (p.116)
+    here "old" at 11:155:6#0=Jiṇṇakoñcāva 19:260:12#1=moghajiṇṇo”ti
+VA-PLI0321	jita~N	5	conquered, won	n318 (p.117)
+    here "what is won" at 3:40:10#0=Jitañca 8:105:8#0=Jitaṁ
+    here "conquered" at 8:104:3#0=jitaṁ
+    here "conquest" at 14:179:1#0=jitaṁ 14:179:3#0=Jitaṁ
+VA-PLI0031	jināti~V	12	to conquer, to defeat	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to conquer" at 1:3:5#0=ajini 1:4:4#0=ajini 8:103:5#0=jine 8:103:7#0=jeyyamattānaṁ 13:175:9#0=jetvā 24:354:12#0=jināti
+    here "conquer" at 17:223:2#0=jine 17:223:6#0=jine 17:223:7#0=Jine
+    here "to surpass" at 24:354:3#0=jināti 24:354:6#0=jināti 24:354:9#0=jināti
+VA-PLI0475	jivhā~N	2	tongue	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0941	jīrati~V	2	to grow old, to decay	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to grow old" at 11:151:1#0=Jīranti 11:152:4#0=jīrati
+VA-PLI0738	jīvati~V	11	to live	n319 (p.118)
+VA-PLI0742	jīvita~N	11	life	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0193	jīvin~N	2	living	n319 (p.118)
+VA-PLI0638	jutimant~N	1	radiant, shining	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "radiant" at 6:89:10#0=jutimanto
+VA-PLI1082	jhāna~N	3	meditation, absorption (jhāna)	n321 (p.120), n744 (p.151), n752 (p.159)
+    here "meditation" at 14:181:2#0=jhānapasutā
+    here "meditation (jhana)" at 25:372:1#0=jhānaṁ 25:372:7#0=jhānañca
+VA-PLI0215	jhāyati~V	5	to meditate; to waste away, to pine	n321 (p.120)
+    here "to meditate" at 2:27:6#0=jhāyanto 25:371:0#0=Jhāya 25:372:5#1=ajhāyato 26:395:7#0=jhāyantaṁ
+    here "to pine" at 11:155:7#0=jhāyanti
+VA-PLI0176	jhāyin~N	7	meditating; meditator	n321 (p.120)
+    here "meditating" at 2:23:1#0=jhāyino
+    here "meditator" at 8:110:11#0=jhāyino 8:111:11#0=jhāyino 20:276:6#0=jhāyino 26:386:1#0=Jhāyiṁ 26:387:9#0=jhāyī 26:414:8#0=jhāyī
+VA-PLI0518	ñatta~N	1	knowledge, skill; fame	n383 (p.182)
+    here "knowledge, skill" at 5:72:3#0=ñattaṁ
+VA-PLI0343	ñātaka~N	1	relative, kinsman	n382 (p.181), n386 (p.185)
+    here "relative" at 3:43:9#0=ñātakā
+VA-PLI0860	ñāti~N	6	relative, kin	n323 (p.122), n382 (p.181)
+    here "relative" at 10:139:8#0=ñātīnaṁ 15:204:6#0=ñāti 15:207:12#0=ñātīnaṁva 16:219:5#0=Ñātimittā 16:220:9#0=ñātīva 20:288:11#0=ñātīsu
+VA-PLI1738	ññū~N	1	knowing	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0227	ṭha~N	3	standing, staying (on)	n22 (p.), n23 (p.), n24 (p.), n25 (p.)
+    here "standing (on)" at 2:28:10#1=Pabbataṭṭhova 2:28:11#1=bhūmaṭṭhe
+    here "standing" at 16:217:2#1=dhammaṭṭhaṁ
+VA-PLI0318	ṭhapeti~V	1	to set up, to place	n324 (p.123)
+    here "to set up" at 3:40:6#0=ṭhapetvā
+VA-PLI0848	ṭhāna~N	5	place, state; condition; reason	n343 (p.142)
+    here "state" at 10:137:7#0=ṭhānaṁ 17:225:10#0=ṭhānaṁ 22:309:2#0=ṭhānāni
+    here "reason" at 17:224:10#0=ṭhānehi
+    here "ways" at 26:391:9#0=ṭhānehi
+VA-PLI0807	ṭhita~N	2	standing, staying	n325 (p.124)
+    here "standing" at 9:127:13#1=Yatthaṭṭhito 9:128:13#1=Yatthaṭṭhitaṁ
+VA-PLI0917	ṭhiti~N	1	stability, endurance	n325 (p.124)
+    here "lasting" at 11:147:11#0=ṭhiti
+VA-PLI0250	ḍahati~V	3	to burn	n326 (p.125), n353 (p.152)
+VA-PLI0012	ta~PRON	187	that; he, she, it	n137 (p.114), n326 (p.125), n327 (p.126), n335 (p.134)
+    here "him" at 1:1:12#0=naṁ 1:2:13#0=naṁ 1:7:9#0=Taṁ 1:8:9#0=Taṁ 3:42:13#0=naṁ 3:43:13#0=naṁ 7:94:10#0=tassa 12:162:9#0=naṁ 16:217:7#0=taṁ 17:221:6#0=Taṁ 17:222:8#0=Tamahaṁ 17:230:3#0=taṁ 17:230:6#0=naṁ 25:362:9#0=tamāhu 25:366:5#0=Taṁ 26:385:10#0=tamahaṁ 26:386:5#0=tamahaṁ 26:391:10#0=tamahaṁ 26:392:6#0=taṁ 26:395:8#0=tamahaṁ 26:396:16#0=tamahaṁ 26:397:9#0=tamahaṁ 26:398:8#0=tamahaṁ 26:399:8#0=tamahaṁ 26:400:7#0=tamahaṁ 26:401:9#0=tamahaṁ 26:402:8#0=tamahaṁ 26:403:6#0=tamahaṁ 26:404:6#0=tamahaṁ 26:405:12#0=tamahaṁ 26:406:7#0=tamahaṁ 26:407:12#0=tamahaṁ 26:408:8#0=tamahaṁ 26:409:12#0=tamahaṁ 26:410:11#0=tamahaṁ 26:411:7#0=tamahaṁ 26:412:9#0=tamahaṁ 26:413:6#0=tamahaṁ 26:414:13#0=tamahaṁ 26:415:7#0=tamahaṁ 26:416:7#0=tamahaṁ 26:416:13#0=tamahaṁ 26:417:8#0=tamahaṁ 26:418:8#0=tamahaṁ 26:419:10#0=tamahaṁ 26:420:8#0=tamahaṁ 26:421:12#0=tamahaṁ 26:422:9#0=tamahaṁ 26:423:12#0=tamahaṁ
+    here "it" at 1:3:11#0=taṁ 1:4:10#0=taṁ 8:108:13#0=taṁ 9:117:5#0=naṁ 9:118:5#0=naṁ 9:121:4#1=mantaṁ 9:122:4#1=mandaṁ 12:157:4#0=naṁ 13:169:4#0=naṁ 18:240:5#0=tameva 22:313:2#1=kayirāthenaṁ 22:313:3#1=daḷhamenaṁ 23:326:8#0=Tadajjahaṁ
+    here "their" at 1:3:14#0=tesaṁ 7:92:15#0=tesaṁ 21:292:9#0=tesaṁ
+    here "in them" at 1:4:13#0=tesūpasammati
+    here "he" at 1:9:9#0=so 1:10:7#0=sa 1:15:8#0=So 1:15:10#0=so 1:16:8#0=So 1:16:10#0=so 1:20:18#0=Sa 5:63:8#0=so 5:63:12#0=sa 5:64:7#0=so 5:70:8#0=so 6:77:6#0=so 6:84:16#0=Sa 7:97:10#0=sa 8:103:8#0=sa 10:131:9#0=so 10:132:9#0=so 10:140:10#0=sopapajjati 10:142:13#0=So 10:142:15#0=so 10:142:17#0=sa 12:162:6#0=so 13:172:6#0=so 13:172:8#0=Somaṁ 13:173:7#0=Somaṁ 13:177:15#0=so 14:187:4#0=so 14:193:4#0=so 18:249:14#0=so 18:250:5#0=Sa 18:252:8#0=so 18:253:8#0=so 19:259:14#0=Sa 19:260:4#0=so 19:261:7#0=Sa 19:263:5#0=Sa 19:266:4#0=so 19:267:8#0=sa 19:269:2#0=sa 19:269:5#0=so 20:284:10#0=so 21:291:6#0=so 24:334:6#0=So 24:352:8#0=Sa 25:367:10#0=sa 25:372:10#0=sa 25:379:5#0=So 25:382:7#0=Somaṁ 26:393:13#0=so 26:393:15#0=so 26:396:9#0=so
+    here "they" at 1:11:5#0=Te 1:12:5#0=Te 2:23:0#0=Te 6:89:11#0=te 7:91:6#0=te 7:91:12#0=te 7:99:10#0=te 17:225:7#0=Te 17:234:9#0=te 21:293:6#0=te 22:306:10#0=te 22:307:9#0=te 24:341:6#0=Te 24:341:9#0=Te
+    here "that" at 1:19:6#0=takkaro 3:42:4#0=taṁ 3:43:2#0=taṁ 5:67:2#0=taṁ 5:68:1#0=Tañca 7:98:13#0=Taṁ 8:106:13#0=Sāyeva 8:107:13#0=Sāyeva 9:125:8#0=Tameva 9:127:11#0=so 9:128:11#0=so 12:163:10#0=taṁ 14:179:8#0=Taṁ 14:180:7#0=Taṁ 14:193:8#0=so 14:193:11#0=taṁ 15:208:7#0=Taṁ 20:287:1#0=Taṁ 22:312:10#0=taṁ 24:337:0#0=Taṁ 24:340:6#0=Tañca 24:344:7#0=Taṁ 24:345:2#0=taṁ 25:374:8#0=taṁ
+    here "of those" at 4:57:1#0=Tesaṁ
+    here "by that" at 5:63:7#0=tena 13:177:14#0=Teneva 19:256:1#0=tena 19:258:2#0=tena 19:260:2#0=tena 19:266:2#0=tena 19:269:4#0=tena 19:270:2#0=tena
+    here "those" at 6:85:2#0=te 6:86:6#0=Te 26:423:92#0=te 26:423:151#0=tā
+    here "his" at 7:93:15#0=tassa 7:96:2#0=tassa 11:152:6#0=tassa 11:152:9#0=tassa 18:253:5#0=tassa 19:260:11#0=tassa 24:335:8#0=tassa 25:363:10#0=tassa
+    here "in it" at 9:117:9#0=tamhi 9:118:7#0=Tamhi
+    here "them" at 11:149:7#0=tāni 14:181:7#0=tesaṁ
+    here "those (people)" at 14:196:0#0=Te
+    here "for them" at 16:211:8#0=tesaṁ
+    here "you" at 18:236:0#0=So 18:238:0#0=So
+    here "for that reason" at 19:269:12#0=tena
+    here "with him" at 23:328:12#0=tenattamano
+    here "from him" at 24:336:8#0=tamhā
+VA-PLI0409	tagara~N	3	tagara (a fragrant shrub)	n327 (p.126)
+VA-PLI0584	tacchaka~N	2	carpenter	n328 (p.127)
+VA-PLI1120	tajjita~N	1	threatened, frightened	n328 (p.127)
+    here "frightened" at 14:188:10#1=bhayatajjitā
+VA-PLI0963	taṇhā~N	25	craving	n329 (p.128), n616 (p.25)
+VA-PLI0345	tatiya~N	2	third	n330 (p.129)
+VA-PLI0011	tato~P	13	from that; then; therefore	n330 (p.129)
+    here "from that" at 1:1:11#0=Tato 1:2:12#0=Tato 1:6:11#0=tato 18:240:4#0=Tatuṭṭhāya 26:390:11#0=Tato 26:390:12#0=tato
+    here "than that" at 3:42:14#0=tato 3:43:14#0=tato 18:243:0#0=Tato 23:322:9#0=tato
+    here "then" at 25:369:10#0=tato 25:376:8#0=Tato
+    here "more than that" at 26:389:10#0=tato
+VA-PLI1498	tatta~N	1	heated, hot	n330 (p.129), n606 (p.15)
+    here "heated" at 22:308:4#0=tatto
+VA-PLI0052	tattha~P	5	there, in that	n330 (p.129)
+    here "there" at 1:6:9#0=tattha 4:58:6#0=tattha 21:303:9#0=tattha 21:303:10#0=tattheva
+    here "in that" at 18:249:6#0=Tattha
+VA-PLI0627	tatra~P	2	there; in that	n330 (p.129)
+    here "there" at 6:88:0#0=Tatrābhiratimiccheyya 25:375:0#0=Tatrāyamādi
+VA-PLI0983	tathā~P	4	so, thus, likewise	n137 (p.114), n330 (p.129), n331 (p.130), n535 (p.114)
+    here "so" at 12:159:2#0=tathā 12:162:7#0=tathattānaṁ 20:282:13#0=Tathāttānaṁ
+    here "likewise" at 16:220:0#0=Tatheva
+VA-PLI1334	tathāgata~N	2	Tathagata (the Buddha)	n239 (p.40), n259 (p.60), n289 (p.90), n331 (p.130)
+VA-PLI0715	tathārūpa~N	1	such, of such a kind	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "of such a kind" at 8:105:11#0=tathārūpassa
+VA-PLI1050	tanuka~N	1	few, slight	n331 (p.130)
+    here "few" at 13:174:4#0=tanukettha
+VA-PLI1485	tandita~N	3	weary, lazy	n331 (p.130)
+    here "weary" at 21:305:4#2=caramatandito
+    here "lazy" at 25:366:10#1=atanditaṁ 25:376:4#1=atandite
+VA-PLI1745	tapati~V	4	to shine; to burn	n332 (p.131)
+    here "to shine" at 26:387:2#0=tapati 26:387:8#0=tapati 26:387:10#0=tapati 26:387:15#0=tapati
+VA-PLI1095	tapo~N	2	austerity, ascetic practice	n332 (p.131)
+    here "ascetic practice" at 14:184:2#0=tapo 14:194:9#0=tapo
+VA-PLI0131	tappati~V	7	to be tormented, to burn; to regret	n332 (p.131)
+    here "to be tormented" at 1:17:2#0=tappati 1:17:4#0=tappati 1:17:7#0=tappati 1:17:11#0=tappati 1:17:13#0=tappati 10:136:12#0=tappati
+    here "torment" at 22:314:5#0=tappati
+VA-PLI1856	taya~N	1	triad, three	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "triad" at 26:423:77#1=Satattayañca
+VA-PLI1800	tasa~N	1	moving, trembling (beings)	n333 (p.132), n335 (p.134)
+    here "trembling" at 26:405:4#0=tasesu
+VA-PLI0810	tasati~V	2	to tremble, to fear	n333 (p.132)
+    here "to tremble" at 10:129:1#0=tasanti 10:130:2#0=tasanti
+VA-PLI1626	tasiṇā~N	3	thirst, craving	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "craving" at 24:342:0#0=Tasiṇāya 24:343:0#0=Tasiṇāya 24:343:7#0=tasiṇaṁ
+VA-PLI1174	tasmā~P	11	therefore	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1436	tāṇa~N	1	protection, shelter	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "protection" at 20:288:4#0=tāṇāya
+VA-PLI1439	tāṇatā~N	1	protection, refuge	n334 (p.133)
+    here "protection" at 20:288:12#0=tāṇatā
+VA-PLI0671	tādin~N	4	such a one; steadfast, unshaken	n599 (p.8)
+    here "such a one" at 7:94:12#0=tādino 7:95:5#0=tādi 7:95:12#0=tādino 7:96:12#0=tādino
+VA-PLI0559	tādisa~N	4	such, like that	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "such" at 6:76:7#0=tādisaṁ 6:76:10#0=Tādisaṁ 14:196:1#0=tādise 15:208:8#0=tādisaṁ
+VA-PLI1418	tāva~P	1	so long, so far	n600 (p.9)
+    here "so long" at 20:284:9#0=tāva
+VA-PLI1345	tāvatā~P	2	so far, to that extent	n335 (p.134)
+    here "to that extent" at 19:259:2#0=tāvatā 19:266:15#0=tāvatā
+VA-PLI0799	ti~N	6	three	n81 (p.60), n249 (p.50), n336 (p.135), n382 (p.181)
+VA-PLI1258	tiṭṭhati~V	2	to stand; to stay, remain	n336 (p.135)
+    here "stand" at 18:235:8#0=tiṭṭhasi
+    here "to stay" at 24:340:5#0=tiṭṭhati
+VA-PLI1680	tiṇa~N	4	grass, weed	n333 (p.132)
+    here "grass" at 24:356:1#0=Tiṇadosāni 24:357:0#0=Tiṇadosāni 24:358:0#0=Tiṇadosāni 24:359:0#0=Tiṇadosāni
+VA-PLI1137	tiṇṇa~N	3	crossed over	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1535	titikkhati~V	3	to endure, bear patiently	n337 (p.136)
+    here "endure" at 23:320:7#0=titikkhissaṁ 23:321:9#0=titikkhati
+    here "to endure" at 26:399:5#0=titikkhati
+VA-PLI1096	titikkhā~N	1	endurance, forbearance	n337 (p.136)
+    here "endurance" at 14:184:3#0=titikkhā
+VA-PLI0372	titta~N	1	satisfied	n337 (p.136)
+VA-PLI1113	titti~N	1	satisfaction	n337 (p.136)
+VA-PLI1368	titthiya~N	2	follower of another sect	n337 (p.136)
+VA-PLI1659	tibba~N	1	intense, sharp	n338 (p.137)
+    here "intense" at 24:349:3#0=Tibbarāgassa
+VA-PLI0470	tiṁsa~N	2	thirty	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0615	tīra~N	1	shore, bank	n339 (p.138)
+    here "shore, bank" at 6:85:10#0=tīramevānudhāvati
+VA-PLI1495	tīriya~N	1	living on the bank (of)	n339 (p.138)
+VA-PLI1582	tuṭṭhi~N	1	contentment, joy	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "contentment" at 23:331:5#0=Tuṭṭhī
+VA-PLI1234	tuṇhī~P	1	silently, silent	n339 (p.138)
+    here "silently" at 17:227:6#0=tuṇhimāsīnaṁ
+VA-PLI1372	tulā~N	1	scales, balance	n340 (p.139), n341 (p.140)
+    here "scales" at 19:268:9#0=tulaṁva
+VA-PLI0267	tejana~N	3	arrow, shaft	n341 (p.140)
+    here "arrow" at 3:33:9#0=tejanaṁ 6:80:6#0=tejanaṁ 10:145:6#0=tejanaṁ
+VA-PLI1748	tejo~N	1	radiance, splendour; heat	n341 (p.140)
+    here "radiance" at 26:387:16#0=tejasā
+VA-PLI1862	terasa~N	1	thirteen	n342 (p.141)

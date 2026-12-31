@@ -1,0 +1,6 @@
+{
+ "rawFiles": "data/raw/suttacentral-dhp/root_pli_ms_sutta_kn_dhp_dhp<range>_root-pli-ms.json (26 files, from https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/kn/dhp/)",
+ "rawSha256OfFileHashes": "a62f71ef5bf9104706f8cbabae466f6383262939856e7c0a94c15158d747501c",
+ "versesDifferingFromRawReimport": 0,
+ "note": "each verse of the site text equals the raw segments dhp<v>:<n> joined as scripts/import-dhammapada.ts does"
+}

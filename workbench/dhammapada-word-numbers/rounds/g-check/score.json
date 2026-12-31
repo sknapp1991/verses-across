@@ -1,0 +1,20 @@
+{
+ "plants": 20,
+ "caught": 20,
+ "missed": [],
+ "byKind": {
+  "lemma": "6/6",
+  "meaning": "5/5",
+  "drop": "5/5",
+  "swap": "4/4"
+ },
+ "drops": {
+  "inKey": 5,
+  "realised": 5,
+  "caught": 5,
+  "movedToAMultiComponentWord": 2
+ },
+ "minCaught": 18,
+ "passed": true,
+ "realFindings": 53
+}

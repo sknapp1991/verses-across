@@ -1,0 +1,264 @@
+n	kind	id	lemma	place	old	new	ped	reason	from_file
+h21.1	here		agga~N	25:367:0#1	first portion	best part	n25 Pañcaggadāyaka under 2(b)	PED 2(b) best part: "panca aggāni ... after which the N. Pañcaggadāyaka"; "first portion" is not a sense of the short meaning	here-fixes-21.tsv
+h21.2	here		alika~N	17:223:10#1	false	a lie	n100 Dh 223 (-vādin)	PED cites Dh 223 under -vādin "one who tells a lie"	here-fixes-21.tsv
+h21.3	here		anupatati~V	17:221:9#1	befall	to befall	n58 Dh 221	PED 2 "to befall" cites Dh 221; wording made the short meaning sense exactly	here-fixes-21.tsv
+h21.4	here		api~P	10:138:7#1	even	also	n75	"garukaṁ vāpi ābādhaṁ": or also (a grave illness), the additive use as at 3:43 and 4:55, not "even"	here-fixes-21.tsv
+h21.5	here		atha~P	10:136:1#0	then	but	n46 Dh 136	PED atha 2 "after negative clauses: but" cites Dh 136	here-fixes-21.tsv
+h21.6	here		atha~P	10:140:0#0	then	or	n46 Dh 140 (atha vā)	PED "atha vā or" cites Dh 140; neither short-meaning sense fits, PED sense used	here-fixes-21.tsv
+h21.7	here		attan~N	5:62:8#0	self	oneself	n43	nom. attā: PED Attan 2 "Oneself ... Nom. attā" (cites Dh 166, 380 for this use; same line as Dh 380)	here-fixes-21.tsv
+h21.8	here		attan~N	8:104:9#0	oneself	self	n43 -danta Dh 104	PED cpd -danta "self-restrained ... Dh 104"	here-fixes-21.tsv
+h21.9	here		attan~N	10:129:6#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.10	here		attan~N	10:130:7#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.11	here		attan~N	10:131:6#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.12	here		attan~N	10:132:6#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.13	here		attan~N	10:134:2#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.14	here		attan~N	10:145:10#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.15	here		attan~N	12:157:0#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.16	here		attan~N	12:158:1#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.17	here		attan~N	12:159:1#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.18	here		attan~N	12:159:8#0	self	oneself	n43	nom. attā: PED Attan 2 "Oneself ... Nom. attā" (cites Dh 166, 380 for this use; same line as Dh 380)	here-fixes-21.tsv
+h21.19	here		attan~N	12:160:1#0	self	oneself	n43	nom. attā: PED Attan 2 "Oneself ... Nom. attā" (cites Dh 166, 380 for this use; same line as Dh 380)	here-fixes-21.tsv
+h21.20	here		attan~N	12:160:3#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.21	here		attan~N	12:160:10#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.22	here		attan~N	12:161:1#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.23	here		attan~N	12:161:5#0	self	oneself	n43 -ja Dh 161	PED cpd -ja "proceeding from oneself Dh 161"	here-fixes-21.tsv
+h21.24	here		attan~N	12:161:6#0	self	oneself	n43	attasambhava "arisen from oneself", as -ja in the same line (Dh 161)	here-fixes-21.tsv
+h21.25	here		attan~N	12:162:7#1	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.26	here		attan~N	12:163:3#0	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.27	here		attan~N	12:165:1#0	self	oneself	n43 Dh 165	PED cites this verse under Attan 2 "oneself"	here-fixes-21.tsv
+h21.28	here		attan~N	12:165:5#0	self	oneself	n43 Dh 165	PED cites this verse under Attan 2 "oneself"	here-fixes-21.tsv
+h21.29	here		attan~N	12:165:7#0	self	oneself	n43 Dh 165	PED cites this verse under Attan 2 "oneself"	here-fixes-21.tsv
+h21.30	here		attan~N	12:165:10#0	self	oneself	n43 Dh 165	PED cites this verse under Attan 2 "oneself"	here-fixes-21.tsv
+h21.31	here		attan~N	12:166:1#0	self	oneself	n43 Dh 166	PED cites this verse under Attan 2 "oneself"	here-fixes-21.tsv
+h21.32	here		attan~N	12:166:6#0	self	oneself	n43 Dh 166	PED cites this verse under Attan 2 "oneself"	here-fixes-21.tsv
+h21.33	here		attan~N	16:209:1#1	self	oneself	n43	reflexive use (object/possessor = the subject): PED Attan 2 "oneself, himself, yourself"	here-fixes-21.tsv
+h21.34	here		attan~N	16:209:7#1	self	oneself	n44 -anuyogin Dh 209	PED cpd -anuyogin "one who concentrates his attention on himself Dh 209"	here-fixes-21.tsv
+h21.35	here		attan~N	18:236:2#1	yourself	oneself	n43	"yourself" is not one of the short meaning senses; Attan 2 "oneself"	here-fixes-21.tsv
+h21.36	here		attan~N	18:238:2#1	yourself	oneself	n43	"yourself" is not one of the short meaning senses; Attan 2 "oneself"	here-fixes-21.tsv
+h21.37	here		attan~N	23:322:8#0	oneself	self	n43 -danta Dh 322	PED cpd -danta "self-restrained ... Dh 322"	here-fixes-21.tsv
+h21.38	here		attan~N	23:327:5#1	yourselves	oneself	n43	"yourselves" is not one of the short meaning senses; Attan 2 "oneself"	here-fixes-21.tsv
+h21.39	here		attan~N	25:379:1#0	by oneself	oneself	n43	"by oneself" is not a sense of the short meaning; the sense is "oneself" (Attan 2, instr.)	here-fixes-21.tsv
+h21.40	here		attan~N	25:379:4#0	by oneself	oneself	n43	"by oneself" is not a sense of the short meaning; the sense is "oneself" (Attan 2, instr.)	here-fixes-21.tsv
+h21.41	here		attan~N	25:380:0#0	self	oneself	n43 Dh 380	PED cites Dh 380 under Attan 2 "Oneself" (nom. attā)	here-fixes-21.tsv
+h21.42	here		attan~N	25:380:2#0	of oneself	oneself	n43 Dh 380	"of oneself" is not a sense of the short meaning; the sense is "oneself" (Attan 2)	here-fixes-21.tsv
+h21.43	here		attan~N	25:380:9#0	self	oneself	n43 Dh 380	PED cites Dh 380 under Attan 2 "Oneself" (nom. attā)	here-fixes-21.tsv
+h21.44	here		attan~N	25:380:11#0	of oneself	oneself	n43 Dh 380	"of oneself" is not a sense of the short meaning; the sense is "oneself" (Attan 2)	here-fixes-21.tsv
+h21.45	here		attan~N	26:402:5#1	of oneself	oneself	n43	"of oneself" is not a sense of the short meaning; the sense is "oneself" (Attan 2)	here-fixes-21.tsv
+h21.46	here		attan~N	26:406:3#0	self	taken up	n43 Atta¹ atta-daṇḍa Dh 406	PED lists Dh 406 atta-daṇḍa under Atta¹ ("that which has been taken up": he who has taken a stick in hand), not under Attan; neither "self" nor "oneself" fits: PED sense of Atta¹ given; the place should be retagged to atta¹	here-fixes-21.tsv
+h21.47	here		attha~N	8:100:5#0	meaning	welfare	n45 -pada Dh 100	PED cpd -pada "a profitable saying, a word of good sense ... Dh 100" (profit, sense 1), contrast anattha 2 for anatthapada	here-fixes-21.tsv
+h21.48	here		attha~N	26:384:10#0	end	disappearance	n45 Attha² Dh 384	PED Attha² (setting, disappearance) cites Dh 384 atthaṅgacchati, same as 17:226 and 21:293; "end" is not a short-meaning sense; Attha² is a separate headword (retag worth a look)	here-fixes-21.tsv
+h21.49	here		attha~N	26:386:4#1	goal	welfare	n44 Dh 386	PED Attha¹ 1: "uttam° the highest gain, the very best thing Dh 386"; "goal" is not a short-meaning sense	here-fixes-21.tsv
+h21.50	here		attha~N	26:403:5#1	goal	welfare	n44	same compound as Dh 386, which PED cites under Attha¹ 1 (uttam° the highest gain)	here-fixes-21.tsv
+h21.51	here		bhūta~N	15:203:7#1	become	true	n552	yathābhūtaṁ "as it really is": neither "become" nor "beings" fits; PED Bhūta 3 "true; nt. truth"	here-fixes-21.tsv
+h21.52	here		buddha~N	25:368:5#0	Buddha, awakened one	Buddha	n533	one sense only: Buddha² "a Buddha" (PED cites Dh 387 there); here the Buddha	here-fixes-21.tsv
+h21.53	here		buddha~N	25:381:4#0	Buddha, awakened one	Buddha	n533	one sense only: Buddha² "a Buddha" (PED cites Dh 387 there); here the Buddha	here-fixes-21.tsv
+h21.54	here		buddha~N	25:382:6#0	Buddha, awakened one	Buddha	n533	one sense only: Buddha² "a Buddha" (PED cites Dh 387 there); here the Buddha	here-fixes-21.tsv
+h21.55	here		buddha~N	26:387:14#0	Buddha, awakened one	Buddha	n533 Dh 387	one sense only: Buddha² "a Buddha" (PED cites Dh 387 there); here the Buddha	here-fixes-21.tsv
+h21.56	here		buddha~N	26:423:46#0	Buddha, awakened one	Buddha	n533	one sense only: Buddha² "a Buddha" (PED cites Dh 387 there); here the Buddha	here-fixes-21.tsv
+h21.57	here		buddha~N	26:423:99#0	Buddha, awakened one	Buddha	n533	one sense only: Buddha² "a Buddha" (PED cites Dh 387 there); here the Buddha	here-fixes-21.tsv
+h21.58	here		buddha~N	26:423:155#0	Buddha, awakened one	Buddha	n533	one sense only: Buddha² "a Buddha" (PED cites Dh 387 there); here the Buddha	here-fixes-21.tsv
+h21.59	here		ca~P	1:3:10#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.60	here		ca~P	1:4:9#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.61	here		ca~P	1:5:8#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.62	here		ca~P	1:6:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.63	here		ca~P	1:6:8#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.64	here		ca~P	1:7:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.65	here		ca~P	1:8:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.66	here		ca~P	1:10:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.67	here		ca~P	1:11:4#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.68	here		ca~P	1:12:0#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.69	here		ca~P	1:12:3#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.70	here		ca~P	1:20:7#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.71	here		ca~P	1:20:8#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.72	here		ca~P	2:25:4#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.73	here		ca~P	2:26:5#2	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.74	here		ca~P	3:40:10#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.75	here		ca~P	3:43:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.76	here		ca~P	4:44:4#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.77	here		ca~P	4:45:3#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.78	here		ca~P	4:50:11#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.79	here		ca~P	4:54:8#1	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.80	here		ca~P	4:56:7#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.81	here		ca~P	5:63:10#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.82	here		ca~P	5:68:1#1	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.83	here		ca~P	5:69:9#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.84	here		ca~P	5:73:3#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.85	here		ca~P	5:73:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.86	here		ca~P	5:73:10#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.87	here		ca~P	5:74:15#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.88	here		ca~P	6:77:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.89	here		ca~P	6:86:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.90	here		ca~P	7:92:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.91	here		ca~P	7:93:4#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.92	here		ca~P	7:93:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.93	here		ca~P	7:96:7#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.94	here		ca~P	7:96:9#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.95	here		ca~P	7:97:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.96	here		ca~P	7:97:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.97	here		ca~P	8:102:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.98	here		ca~P	8:103:6#1	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.99	here		ca~P	8:104:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.100	here		ca~P	8:106:9#1	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.101	here		ca~P	8:107:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.102	here		ca~P	8:107:9#1	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.103	here		ca~P	8:110:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.104	here		ca~P	8:111:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.105	here		ca~P	8:112:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.106	here		ca~P	8:113:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.107	here		ca~P	8:114:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.108	here		ca~P	8:115:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.109	here		ca~P	9:119:9#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.110	here		ca~P	9:120:8#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.111	here		ca~P	10:135:9#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.112	here		ca~P	10:135:11#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.113	here		ca~P	10:144:9#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.114	here		ca~P	10:144:11#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.115	here		ca~P	10:144:14#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.116	here		ca~P	11:150:7#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.117	here		ca~P	11:150:9#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.118	here		ca~P	11:150:12#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.119	here		ca~P	11:151:9#1	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.120	here		ca~P	12:163:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.121	here		ca~P	12:163:8#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.122	here		ca~P	12:163:9#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.123	here		ca~P	13:168:12#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.124	here		ca~P	13:169:13#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.125	here		ca~P	13:172:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.126	here		ca~P	13:177:11#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.127	here		ca~P	14:185:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.128	here		ca~P	14:185:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.129	here		ca~P	14:185:8#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.130	here		ca~P	14:185:11#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.131	here		ca~P	14:188:7#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.132	here		ca~P	14:190:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.133	here		ca~P	14:190:2#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.134	here		ca~P	14:190:3#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.135	here		ca~P	14:190:4#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.136	here		ca~P	14:191:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.137	here		ca~P	14:191:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.138	here		ca~P	15:205:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.139	here		ca~P	15:207:10#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.140	here		ca~P	15:208:2#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.141	here		ca~P	15:208:3#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.142	here		ca~P	15:208:4#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.143	here		ca~P	16:209:2#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.144	here		ca~P	16:210:8#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.145	here		ca~P	16:218:4#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.146	here		ca~P	16:218:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.147	here		ca~P	16:219:7#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.148	here		ca~P	17:228:1#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.149	here		ca~P	17:228:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.150	here		ca~P	17:228:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.151	here		ca~P	18:235:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.152	here		ca~P	18:235:7#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.153	here		ca~P	18:235:10#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.154	here		ca~P	18:237:1#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.155	here		ca~P	18:237:11#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.156	here		ca~P	18:242:13#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.157	here		ca~P	18:245:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.158	here		ca~P	18:246:3#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.159	here		ca~P	18:246:7#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.160	here		ca~P	18:247:0#3	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.161	here		ca~P	18:248:10#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.162	here		ca~P	18:249:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.163	here		ca~P	18:250:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.164	here		ca~P	19:256:8#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.165	here		ca~P	19:256:10#2	(none)	and	n288 Dh 256 (2a)	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.166	here		ca~P	19:259:8#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.167	here		ca~P	19:261:1#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.168	here		ca~P	19:261:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.169	here		ca~P	19:263:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.170	here		ca~P	19:265:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.171	here		ca~P	19:267:1#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.172	here		ca~P	19:267:2#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.173	here		ca~P	19:268:8#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.174	here		ca~P	20:273:8#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.175	here		ca~P	20:281:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.176	here		ca~P	20:282:12#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.177	here		ca~P	20:283:9#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.178	here		ca~P	20:283:10#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.179	here		ca~P	21:293:0#1	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.180	here		ca~P	21:294:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.181	here		ca~P	21:295:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.182	here		ca~P	21:296:7#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.183	here		ca~P	21:296:9#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.184	here		ca~P	21:297:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.185	here		ca~P	21:297:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.186	here		ca~P	21:298:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.187	here		ca~P	21:298:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.188	here		ca~P	21:299:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.189	here		ca~P	21:299:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.190	here		ca~P	21:300:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.191	here		ca~P	21:300:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.192	here		ca~P	21:301:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.193	here		ca~P	21:301:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.194	here		ca~P	21:302:10#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.195	here		ca~P	21:302:13#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.196	here		ca~P	22:306:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.197	here		ca~P	22:310:1#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.198	here		ca~P	22:310:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.199	here		ca~P	22:310:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.200	here		ca~P	22:310:11#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.201	here		ca~P	22:312:4#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.202	here		ca~P	22:314:7#1	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.203	here		ca~P	22:317:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.204	here		ca~P	22:318:4#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.205	here		ca~P	22:319:0#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.206	here		ca~P	22:319:3#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.207	here		ca~P	23:322:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.208	here		ca~P	23:322:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.209	here		ca~P	23:325:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.210	here		ca~P	23:330:9#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.211	here		ca~P	24:336:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.212	here		ca~P	24:340:6#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.213	here		ca~P	24:341:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.214	here		ca~P	24:345:7#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.215	here		ca~P	24:345:12#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.216	here		ca~P	24:350:1#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.217	here		ca~P	24:352:7#0	(none)	and	n288 Dh 352 (2a)	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.218	here		ca~P	24:355:5#0	(none)	but	n288	adversative (PED Ca 2(b) "but", esp. after a negation): contrast with what goes before	here-fixes-21.tsv
+h21.219	here		ca~P	25:363:7#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.220	here		ca~P	25:367:7#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.221	here		ca~P	25:369:8#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.222	here		ca~P	25:369:9#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.223	here		ca~P	25:370:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.224	here		ca~P	25:372:7#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.225	here		ca~P	25:372:9#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.226	here		ca~P	25:375:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.227	here		ca~P	25:377:7#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.228	here		ca~P	25:377:8#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.229	here		ca~P	26:393:10#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.230	here		ca~P	26:393:12#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.231	here		ca~P	26:393:16#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.232	here		ca~P	26:396:2#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.233	here		ca~P	26:398:3#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.234	here		ca~P	26:399:2#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.235	here		ca~P	26:404:4#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.236	here		ca~P	26:405:6#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.237	here		ca~P	26:407:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.238	here		ca~P	26:407:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.239	here		ca~P	26:407:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.240	here		ca~P	26:410:8#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.241	here		ca~P	26:412:2#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.242	here		ca~P	26:412:3#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.243	here		ca~P	26:418:2#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.244	here		ca~P	26:418:3#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.245	here		ca~P	26:419:5#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.246	here		ca~P	26:421:3#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.247	here		ca~P	26:421:5#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.248	here		ca~P	26:421:7#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.249	here		ca~P	26:423:4#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.250	here		ca~P	26:423:77#2	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.251	here		ca~P	26:423:89#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.252	here		ca~P	26:423:96#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.253	here		ca~P	26:423:98#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.254	here		ca~P	26:423:102#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.255	here		ca~P	26:423:104#1	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.256	here		ca~P	26:423:113#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.257	here		ca~P	26:423:130#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.258	here		ca~P	26:423:146#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.259	here		ca~P	26:423:158#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.260	here		ca~P	26:423:160#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.261	here		ca~P	26:423:168#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.262	here		ca~P	26:423:177#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv
+h21.263	here		ca~P	26:423:189#0	(none)	and	n288	copulative (PED Ca 2(a) "and"): links words or clauses, no contrast	here-fixes-21.tsv

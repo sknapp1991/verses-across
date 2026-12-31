@@ -1,0 +1,8 @@
+at	problem	suggestion
+13:170:7	Lemma wrong: Evaṁ 'thus' is the indeclinable evaṁ, not eva ('just, only').	evaṁ~P
+13:175:11	Meaning/sense of sa wrong: in savāhiniṁ, sa- is the prefix 'with, together with' (Māra with his army), not sa 'own'; it is a prefix (P), not the adjective.	sa~P (with)|vāhinī~N
+13:176:2	Unsure: here meaning 'duty' for dhamma is outside FORMAT's key-term senses; ekaṁ dhammaṁ = one principle/thing (the commentary: truthfulness).	thing, principle
+14:194:2	Component missing: buddhānamuppādo = buddha + uppāda (as at 14:182:9); only buddha is given.	buddha~N|uppāda~N
+14:196:9	Unsure: imettamapi is usually read as imaṁ + ettaṁ (ettaka 'so much') + api, 'even this much'; matta 'measure' may not be the right lemma.	ima~PRON|ettaka~N|api~P
+15:200:2	Lemma/pos/meaning wrong: vata is the particle 'indeed', not jīvati.	vata~P (indeed)
+15:208:4	Meaning of bahu wrong: bahussuta = bahu 'much' + suta 'learning'; 'to associate with' belongs to bhajati.	much

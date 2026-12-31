@@ -1,0 +1,159 @@
+id	lemma	pos	old_gloss	new_gloss	ped	reason
+VA-PLI0024	a	P	not, un-	not	A- p.1 n22	one sense: "un-" is the same negative sense
+VA-PLI1782	akkosa	N	abuse, insult	abuse	Akkosa p.2 n23	cut synonym list
+VA-PLI1780	akkosaka	N	abuser, reviler	reviler	Akkosaka p.2 n23	cut synonym list
+VA-PLI0028	akkosati	V	to abuse, to revile	to abuse	Akkosati p.2 n23	cut synonym list (Dh 3-4 akkocchi)
+VA-PLI1667	akkhara	N	letter, syllable	syllable	Akkhara p.2 n23	one sense, the one used at Dh 352
+VA-PLI0618	akkhāta	N	declared, taught	declared	Akkhāta p.2 n23	one sense; "taught" not a PED sense
+VA-PLI1392	akkhātar	N	one who points out, teacher	one who shows	Akkhātar p.2 n23	one PED sense; "teacher" not given
+VA-PLI0102	agāra	N	house, home	house	Agāra p.3 n24	cut synonym list
+VA-PLI0502	agga	N	tip, top; foremost	tip; first portion	Agga p.4 n25	two senses used (kusagga/āragga; pañcagga); "top"/"foremost" not used here
+VA-PLI0251	aggi	N	fire	fire	Aggi p.4 n25	
+VA-PLI0506	agghati	V	to be worth	to be worth	Agghati p.5 n26	
+VA-PLI1567	aṅkusa	N	elephant hook, goad	elephant hook	Aṅkusa p.6 n27	one PED sense; "goad" dropped
+VA-PLI0633	aṅga	N	limb; factor, part	constituent part	Aṅga p.6 n27	one place (sambodhiyaṅga): PED constituent part
+VA-PLI0786	aṅgaṇa	N	blemish, stain	blemish	Aṅgaṇa p.6 n27	cut synonym list
+VA-PLI0996	accanta	N	utter, extreme	extreme	Accanta p.7 n28	one sense (accantadussīlya)
+VA-PLI0842	ajagara	N	python	python	Ajagara p.10 n31	
+VA-PLI1763	ajina	N	antelope skin	antelope skin	Ajina p.10 n31	
+VA-PLI1564	ajja	P	today, now	today	Ajja p.10 n31	one sense (Dh 326 cited)
+VA-PLI1232	ajjatana	N	of today, recent	of today	Ajjatana p.10 n31	one sense
+VA-PLI1689	ajjhatta	N	inward, internal	inward	Ajjhatta p.10 n31	cut synonym list
+VA-PLI0342	añña	N	other, another	other	Añña p.14 n35	one sense; "another" is the same
+VA-PLI0245	aññatara	N	a certain, one of	a certain	Aññatara p.14 n35	one sense, the one used most (16 story titles)
+VA-PLI0429	aññā	N	final knowledge	perfect knowledge	Aññā p.14 n35	PED wording; "final knowledge" not given
+VA-PLI1851	aṭṭha	N	eight	eight	Aṭṭha p.15 n36	
+VA-PLI1125	aṭṭhaṅgika	N	eightfold	eightfold	Aṭṭha (-aṅgika cpd) p.15 n36	
+VA-PLI0752	aṭṭhama	N	eighth	eighth	Aṭṭhama p.16 n37	
+VA-PLI1863	aṭṭhārasa	N	eighteen	eighteen	Aṭṭha (aṭṭhārasa) p.15 n36	
+VA-PLI1337	aṭṭhārasama	N	eighteenth	eighteenth	Aṭṭha (aṭṭhārasa) p.15 n36	ordinal of aṭṭhārasa listed under Aṭṭha; kept
+VA-PLI0932	aṭṭhi	N	bone	bone	Aṭṭhi p.16 n37	
+VA-PLI0248	aṇu	N	small, minute	small	Aṇu p.17 n38	cut synonym list (Dh 31 under -thūla)
+VA-PLI1445	aṇḍa	N	egg	egg	Aṇḍa p.17 n38	
+VA-PLI1124	atikkama	N	overcoming, passing beyond	overcoming	Atikkama p.18 n39	cut to one sense
+VA-PLI1207	atikkamati	V	to overcome, to pass beyond	to pass beyond	Ati (atikkamati) p.17 n38	cut to one sense
+VA-PLI0971	atikhīṇa	N	worn out, spent	broken	Atikhīṇa p.18 n39	PED cites Dh 156 cāpātikhīṇa "broken bow"; "worn out, spent" not its sense
+VA-PLI1711	atiga	N	gone beyond, overcome	overcoming	Atiga p.18 n39	PED "going over, overcoming"; one sense
+VA-PLI1822	atigacchati	V	to go beyond, overcome	to overcome	Ati (atigacchati) p.17 n38	cut to one sense
+VA-PLI1276	atidhona	N	excessive use (of necessities)	excessive use of requisites	Atidhonacārin p.19 n40	PED lists it only in the compound atidhonacārin (Dh 240); split kept, gloss to PED wording
+VA-PLI1298	atipāteti	V	to kill, destroy	to kill	Atipāteti p.19 n40	cut to one sense
+VA-PLI1702	atimaññati	V	to look down on, despise	to despise	Atimaññati p.20 n41	cut synonym list
+VA-PLI0443	atirocati	V	to outshine	to surpass in splendour	Ati (atirocati) p.17 n38	PED wording
+VA-PLI0536	ativasa	N	subject to, under the control of	under the control of	Ativasa p.21 n42	one sense
+VA-PLI1534	ativākya	N	abuse, insult	abuse	Ativākya p.21 n42	cut synonym list (Dh 320, 321 cited)
+VA-PLI1061	atīta	N	transgressed; past, gone beyond	past; transgressed	Atīta p.21 n42	two PED senses used (Dh 176 transgressed; Dh 315 past); "gone beyond" cut
+VA-PLI0123	attan	N	self, oneself	self, oneself	Attan p.22 n43	key term wording kept (FORMAT.md)
+VA-PLI1577	attamana	N	pleased, delighted	pleased	Attamana p.23 n44	cut synonym list
+VA-PLI0517	attha	N	welfare, benefit; meaning; goal	welfare; meaning; goal	Attha p.23 n44	
+VA-PLI0309	atthi	V	to be, to exist	to be	Atthi p.25 n46	cut synonym list
+VA-PLI0417	atha	P	then; and, also	then; and	Atha p.25 n46	"and, also" were one sense joined by a comma
+VA-PLI0944	atho	P	and also, and then	and also	Atho p.25 n46	one sense
+VA-PLI1475	addhagū	N	traveller (on the long road)	traveller	Addhagū p.26 n47	PED cites Dh 302; parenthesis cut
+VA-PLI0641	addhan	N	road, journey; length of time	journey; time	Addhan p.26 n47	two senses used (Dh 90, Dh 207); synonyms cut
+VA-PLI0570	adhama	N	lowest, worst	lowest	Adhama p.27 n48	cut synonym list
+VA-PLI1853	adhika	N	more, plus, exceeding	plus	Adhika p.27 n48	with numerals PED "in addition"; one sense
+VA-PLI0094	adhigacchati	V	to reach, to attain	to attain	Adhigacchati p.28 n49	one sense, used most
+VA-PLI1109	adhicitta	N	higher mind	higher thought	Adhicitta p.28 n49	PED wording
+VA-PLI1438	adhipanna	N	overcome, seized	overcome	Adhipanna p.28 n49	one sense
+VA-PLI0927	adhimānika	N	overestimating oneself	conceited	Adhimānika p.29 n50	PED sense
+VA-PLI1229	adhimutta	N	intent on, resolved on	intent on	Adhimutta p.29 n50	cut synonym list
+VA-PLI0328	adhiseti	V	to lie on	to lie on	Adhiseti p.30 n51	
+VA-PLI1193	anāgāmin	N	non-returner	non-returner	Anāgāmin p.31 n52	
+VA-PLI1786	anīka	N	army, troop	army	Anīka p.33 n54	cut synonym list
+VA-PLI1510	anukantati	V	to cut	to cut	Anukantati p.34 n55	
+VA-PLI1777	anukkama	N	succession, order; harness	bridle	Anukkama (2) p.34 n55	one place (Dh 398 sahanukkama): PED sense 2 bridle
+VA-PLI1461	anucara	N	attendant, follower	attendant, follower	not seen	PED has Anucarati p.35 n56 but no anucara headword seen; kept (PED incomplete)
+VA-PLI0483	anutappati	V	to regret, to repent	to regret	Anutappati p.36 n57	cut synonym list (Dh 67, 314 cited)
+VA-PLI0973	anutthunāti	V	to lament, to bemoan	to lament	Anutthunāti p.36 n57	cut synonym list (Dh 156 cited)
+VA-PLI0156	anudhamma	N	in accordance with the Dhamma	in accordance with the Dhamma	Anudhamma (-cārin) p.37 n58	
+VA-PLI0616	anudhāvati	V	to run along, to run after	to run after	Anudhāvati p.37 n58	one PED sense (Dh 85 cited)
+VA-PLI1210	anupatati	V	to fall upon, to befall	to befall; to follow	Anupatati p.37 n58	two PED senses used (Dh 221 befall; Dh 347 follow)
+VA-PLI1474	anupatita	N	fallen upon, afflicted	oppressed by	Anupatita p.37 n58	PED wording; one sense
+VA-PLI0056	anupassin	N	contemplating, seeing	observing	Anupassin p.39 n60	one PED sense (Dh 7, 253 cited)
+VA-PLI1267	anupubba	N	gradual, in order	gradual	Anupubba p.39 n60	one sense (Dh 239 cited)
+VA-PLI1744	anuppatta	N	attained, reached	reached	Anupatta (anuppatta) p.37 n58	one sense (Dh 386, 403 cited)
+VA-PLI0552	anubrūheti	V	to cultivate, to devote oneself to	to foster	Anubrūheti p.40 n61	PED sense; "cultivate" not given
+VA-PLI1067	anumodati	V	to rejoice in, to approve	to rejoice in	Anumodati p.41 n62	one sense
+VA-PLI0206	anuyuñjati	V	to devote oneself to, to pursue	to pursue	Anuyuñjati p.41 n62	one sense (Dh 26, 247 cited)
+VA-PLI1184	anuyogin	N	devoted to, practising	devoted to	Anuyogin p.41 n62	one sense (Dh 209 cited)
+VA-PLI1568	anurakkhati	V	to guard, protect	to guard	Anurakkhati p.41 n62	cut synonym list
+VA-PLI1403	anurakkhin	N	guarding, protecting	guarding	Anurakkhin p.41 n62	cut synonym list
+VA-PLI0619	anuvattin	N	following, conforming to	following	Anuvattin p.42 n63	one sense (Dh 86 cited)
+VA-PLI1697	anuvicinteti	V	to reflect upon	to ponder over	Anuvicinteti p.43 n64	PED wording (Dh 364 cited)
+VA-PLI1242	anuvijjati	V	to find, to examine	to find out	Anuvijjati p.43 n64	one PED sense (anuvicca Dh 229)
+VA-PLI1611	anusaya	N	underlying tendency	tendency	Anusaya p.44 n65	PED wording
+VA-PLI0564	anusāsati	V	to instruct, to teach	to instruct	Anusāsati p.44 n65	one sense (Dh 77, 159 cited)
+VA-PLI1228	anusikkhin	N	training, learning	learning	Anusikkhin p.44 n65	one PED sense (Dh 226 cited)
+VA-PLI1698	anussarati	V	to remember, recollect	to remember	Anussarati p.45 n66	cut synonym list
+VA-PLI0926	anta	N	end, limit	end; edge	Anta¹ p.46 n67	two PED senses used (Dh 275 end; Dh 305 vananta edge)
+VA-PLI0373	antaka	N	ender, death	death	Antaka p.47 n68	one sense (Dh 48, 288 cited: Death)
+VA-PLI1524	antara	N	inside, inner; interval	inside	Antara p.47 n68	one place (santarabāhira); one sense
+VA-PLI1266	antarā	P	in between, on the way	meanwhile	Antarā (2) p.48 n69	PED cites Dh 237 under the adverb "meanwhile"
+VA-PLI1433	antarāya	N	danger, obstacle	danger	Antarāya¹ p.48 n69	one sense (Dh 286 jīvita°)
+VA-PLI0800	antalikkha	N	sky, air	air	Antalikkha p.48 n69	one PED sense (Dh 127 cited)
+VA-PLI1663	antima	N	last, final	last	Antima p.48 n69	cut synonym list (Dh 351, 352, 400 cited)
+VA-PLI0441	andha	N	blind	blind	Andha p.49 n70	
+VA-PLI0907	andhakāra	N	darkness	darkness	Andha (-kāra) p.49 n70	
+VA-PLI0306	anvāhata	N	struck, assailed	struck	Anvāhata p.50 n71	one sense
+VA-PLI0014	anveti	V	to follow	to follow	Anveti p.50 n71	
+VA-PLI0735	apacāyin	N	respectful, honouring	honouring	Apacāyin p.51 n72	one sense (Dh 109 cited)
+VA-PLI0714	apajita	N	defeated; defeat	defeat	Apajita p.51 n72	PED gives only "defeat" (Dh 105)
+VA-PLI0928	apattha	N	thrown away, discarded	thrown away	Apattha¹ p.51 n72	one sense (Dh 149 cited)
+VA-PLI0889	apabodheti	V	to ward off, to avoid	to ward off, to avoid	Pabodhati p.36 (P section) n453	PED has no apabodheti; it reads Dh 143 as appabodhati under Pabodhati with an uncertain sense; our edition prints apabodheti, so lemma and meaning kept
+VA-PLI1670	apara	N	later, next; other	following	Apara p.52 n73	one PED sense
+VA-PLI1452	apaviddha	N	thrown away, neglected	thrown away	Apaviddha p.53 n74	one sense (Dh 292 cited)
+VA-PLI1186	apāya	N	loss; separation; bad rebirth	loss; state of woe	Apāya p.54 n75	two PED senses used (1 Dh 211; 5 state of woe)
+VA-PLI0025	apāyin	N	departing, going away	going away	Apāyin p.54 n75	one sense
+VA-PLI0144	api	P	even, also	even; also	Api p.54 n75	two senses were joined by a comma
+VA-PLI0727	apekkha	N	expecting, looking for	looking for	Apekkha p.55 n76	one PED sense
+VA-PLI1643	apekkhā	N	longing, attachment	longing, attachment	not seen	not viewed on a page image; kept
+VA-PLI1647	apekkhin	N	longing for, attached	longing for, attached	not seen	not viewed on a page image; kept
+VA-PLI0081	apeta	N	gone away; devoid of	gone away; devoid of	not seen	not viewed on a page image; kept
+VA-PLI0155	appa	N	little, few	little	Appa p.55 n76	one sense (Dh 174, 224, 259 cited)
+VA-PLI0611	appaka	N	few, little	few, little	not seen	not viewed on a page image; kept
+VA-PLI1043	abbha	N	cloud	cloud	not seen	not viewed on a page image; kept
+VA-PLI0857	abbhakkhāna	N	false accusation, slander	accusation	Abbhakkhāna p.59 n80	PED wording (Dh 139 cited)
+VA-PLI1765	abbhantara	N	inside, within	inside, within	not seen	not viewed on a page image; kept
+VA-PLI0202	abhikīrati	V	to overwhelm, to sweep over	to overwhelm	Abhikīrati (2) p.62 n83	one sense
+VA-PLI0547	abhijānāti	V	to know fully, to understand	to know fully, to understand	not seen	not viewed on a page image; kept
+VA-PLI1841	abhiññā	N	direct knowledge	direct knowledge	not seen	not viewed on a page image; kept
+VA-PLI0753	abhittharati	V	to hasten, to hurry	to hasten, to hurry	not seen	not viewed on a page image; kept
+VA-PLI0550	abhinandati	V	to delight in, to welcome	to delight in, to welcome	not seen	not viewed on a page image; kept
+VA-PLI1575	abhibhavati	V	to overcome, master	to overcome, master	not seen	not viewed on a page image; kept
+VA-PLI1673	abhibhū	N	conqueror, overcoming	conqueror, overcoming	not seen	not viewed on a page image; kept
+VA-PLI0992	abhimatthati	V	to crush, to grind	to crush	Abhimatthati p.68 n89	one sense (Dh 161 cited)
+VA-PLI1111	abhirata	N	delighting in, devoted to	delighting in, devoted to	not seen	not viewed on a page image; kept
+VA-PLI0628	abhirati	N	delight, delighting in	delight, delighting in	not seen	not viewed on a page image; kept
+VA-PLI1537	abhirūhati	V	to mount, climb	to mount, climb	not seen	not viewed on a page image; kept
+VA-PLI1596	abhivaṭṭha	N	rained upon	rained upon	not seen	not viewed on a page image; kept
+VA-PLI0195	abhivaḍḍhati	V	to increase, to grow	to increase, to grow	not seen	not viewed on a page image; kept
+VA-PLI0730	abhivādana	N	respectful greeting, salutation	respectful greeting	Abhivādana p.69 n90	cut synonym list (Dh 109 cited)
+VA-PLI1810	abhisajati	V	to offend, give offence	to offend, give offence	not seen	not viewed on a page image; kept
+VA-PLI0360	abhisambujjhati	V	to understand fully, to awaken	to understand fully, to awaken	not seen	not viewed on a page image; kept
+VA-PLI1721	amata	N	deathless, the deathless	deathless, the deathless	not seen	not viewed on a page image; kept
+VA-PLI0521	aṁsa	N	part, share; shoulder	part, share; shoulder	not seen	not viewed on a page image; kept
+VA-PLI1272	ayo	N	iron	iron	not seen	not viewed on a page image; kept
+VA-PLI0690	arañña	N	forest, wilderness	forest, wilderness	not seen	not viewed on a page image; kept
+VA-PLI1134	araha	N	worthy, deserving	worthy, deserving	not seen	not viewed on a page image; kept
+VA-PLI0084	arahati	V	to be worthy of, to deserve	to be worthy of, to deserve	not seen	not viewed on a page image; kept
+VA-PLI0692	arahant	N	perfected one (arahant)	perfected one (arahant)	not seen	not viewed on a page image; kept
+VA-PLI0174	ariya	N	noble; noble one	noble; noble one	not seen	not viewed on a page image; kept
+VA-PLI0913	aru	N	wound, sore	wound, sore	not seen	not viewed on a page image; kept
+VA-PLI0880	alaṅkata	N	adorned, decorated	adorned, decorated	not seen	not viewed on a page image; kept
+VA-PLI1401	alasa	N	lazy, idle	lazy, idle	not seen	not viewed on a page image; kept
+VA-PLI0929	alābu	N	gourd	gourd	not seen	not viewed on a page image; kept
+VA-PLI1218	alika	N	false, untrue	false, untrue	not seen	not viewed on a page image; kept
+VA-PLI0684	avakāsa	N	space, room; opportunity	opportunity	Avakāsa (2) p.81 n102	one place (Dh 97 hatāvakāsa)
+VA-PLI0603	avaca	N	low	low	not seen	not viewed on a page image; kept
+VA-PLI1076	avajīyati	V	to be undone, to be lost	to be undone	Avajīyati p.82 n103	one sense (Dh 179 cited)
+VA-PLI0300	avaṭṭhita	N	steady, settled	steady, settled	not seen	not viewed on a page image; kept
+VA-PLI0764	avamaññati	V	to despise, to look down on	to despise, to look down on	not seen	not viewed on a page image; kept
+VA-PLI0305	avassuta	N	soaked (with lust), leaking	lustful	Avassuta (2) p.84 n105	Dh 39 anavassuta cited under the fig. sense
+VA-PLI0229	avekkhati	V	to look at, to consider	to look at, to consider	not seen	not viewed on a page image; kept
+VA-PLI0994	asman	N	stone, rock	stone, rock	not seen	not viewed on a page image; kept
+VA-PLI0233	assa	N	horse	horse	not seen	not viewed on a page image; kept
+VA-PLI1538	assatara	N	mule	mule	not seen	not viewed on a page image; kept
+VA-PLI1114	assāda	N	gratification, sweetness	enjoyment	Assāda p.91 n112	one PED sense (appassāda Dh 186)
+VA-PLI0484	assu	N	tear (crying)	tear (crying)	not seen	not viewed on a page image; kept
+VA-PLI0741	aha	N	day	day	not seen	not viewed on a page image; kept
+VA-PLI0029	ahaṁ	PRON	I, me	I, me	Ahaṁ p.91 n112	

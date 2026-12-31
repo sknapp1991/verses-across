@@ -1,0 +1,14 @@
+at	problem	suggestion
+20:276:3	wrong lemma: tathāgatā is tathāgata, not paṭipanna (copied from the next word)	tathāgata~N
+20:280:6	wrong components: upeto is upeta "possessed of"; the components given belong to the next word	upeta~N
+20:280:7	wrong components: Saṁsannasaṅkappamano is saṁsanna + saṅkappa + mano; the upeta tag belongs to the previous word	saṁsanna~N|saṅkappa~N|mano~N
+21:293:11	wrong lemma/meaning: Satānaṁ here is sata "mindful" (past participle of sarati), beside sampajānānaṁ, not sata "hundred"	sata~N (mindful)
+21:294:9	sa- in sānucaraṁ is the prefix "with" (saha), not sa "own"; "together with its followers"	sa~P (with)|anucara~N
+21:302:7	missing component: Dukkhānupatitaddhagū ends in addhagū "traveller"	dukkha~N|anupatita~N|addhagū~N
+22:312:6	pos: vata "vow, observance" is a noun (N), not a particle	vata~N
+22:315:5	sa- in santarabāhiraṁ is the prefix "with" (inside and outside alike), not sa "own"	sa~P (with)|antara~N|bāhira~N
+22:315:6	lemma: Evaṁ "thus" is evaṁ, not eva "only, just"	evaṁ~P
+22:318:0	wrong first component: Titthiyasāvakavatthu begins with titthiya "follower of another sect", not vajja	titthiya~N|sāvaka~N|vatthu~N
+23:324:2	pos unsure: nāma meaning "by name" is the indeclinable use (P); as N it would mean "name"	nāma~P
+23:326:13	missing component: aṅkusaggaho is aṅkusa + gaha "holder" (the goad-holder, elephant trainer)	aṅkusa~N|gaha~N
+23:327:0	name meaning wrong: Pāveyyaka here is King Pasenadi's elephant stuck in the mud (the verse's own story), not the thirty monks of Pāvā (that is the story of verse 65)	Pāveyyaka (an elephant)

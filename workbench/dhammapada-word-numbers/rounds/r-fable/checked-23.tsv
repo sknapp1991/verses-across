@@ -1,0 +1,340 @@
+at	k	lemma	pos	now	verdict	ped
+7:92:14	0	gati	N	course	keep	n271
+22:310:2	0	gati	N	state	keep	n271
+25:380:12	0	gati	N	destiny	keep	n271
+26:420:1	0	gati	N	destiny	keep	n271
+1:11:8	2	gocara	N	range	keep	n283
+1:12:8	2	gocara	N	range	keep	n283
+2:22:8	0	gocara	N	range	keep	n283
+7:92:11	0	gocara	N	range	keep	n283
+7:93:11	0	gocara	N	range	keep	n283
+10:135:6	0	gocara	N	pasture	keep	n283; Dh 135
+14:179:9	3	gocara	N	range	keep	n283
+14:180:8	3	gocara	N	range	keep	n283
+4:53:4	1	guṇa	N	cluster	keep	n280
+25:371:6	1	guṇa	N	strand	keep	n280
+3:36:8	0	gutta	N	guarded	keep	n281
+19:257:6	0	gutta	N	guardian	keep	n281
+22:315:4	0	gutta	N	guarded	keep	n281
+25:379:6	1	gutta	N	guarded	keep	n281
+5:72:6	0	hanati	V	to destroy	keep	n781
+10:129:10	0	hanati	V	to kill	keep	n781
+10:130:11	0	hanati	V	to kill	keep	n781
+21:294:3	0	hanati	V	kill	change	n781
+21:294:10	0	hanati	V	kill	change	n781
+21:295:2	0	hanati	V	kill	change	n781
+21:295:8	0	hanati	V	kill	change	n781
+24:355:1	0	hanati	V	to destroy	keep	n781
+24:355:9	0	hanati	V	to destroy	keep	n781
+26:405:9	0	hanati	V	to kill	keep	n781
+1:3:7	0	harati	V	to steal	keep	n781
+1:4:6	0	harati	V	to steal	keep	n781
+9:124:5	0	harati	V	to carry	keep	n781
+1:5:2	0	hi	P	for	change	n783; Dh 5 (na hi, Na2)
+2:27:5	0	hi	P	for	keep	n783
+4:47:2	0	hi	P	indeed	keep	n783
+4:48:2	0	hi	P	indeed	keep	n783
+5:62:9	0	hi	P	for	change	n783
+5:71:2	0	hi	P	for	change	n783
+5:75:2	0	hi	P	for	change	n783
+6:77:5	1	hi	P	for	keep	n783
+6:80:1	1	hi	P	indeed	keep	n783
+9:116:5	1	hi	P	for	keep	n783
+10:133:8	0	hi	P	for	keep	n783
+10:145:1	1	hi	P	indeed	keep	n783
+11:148:7	2	hi	P	for	keep	n783
+12:159:9	0	hi	P	for	keep	n783
+12:160:2	0	hi	P	indeed	keep	n783
+12:160:6	0	hi	P	indeed	keep	n783
+12:160:11	0	hi	P	indeed	keep	n783
+12:161:2	0	hi	P	indeed	keep	n783
+12:165:2	0	hi	P	indeed	keep	n783
+14:184:9	0	hi	P	indeed	keep	n783; Dh 184 (na hi, Na2)
+15:207:1	0	hi	P	indeed	keep	n783
+15:208:1	0	hi	P	indeed	keep	n783
+16:211:5	0	hi	P	for	keep	n783
+18:252:7	0	hi	P	indeed	keep	n783
+19:265:7	0	hi	P	for	keep	n783
+20:274:5	1	hi	P	indeed	keep	n783
+20:275:0	1	hi	P	indeed	keep	n783
+20:284:1	0	hi	P	indeed	keep	n783
+21:292:1	1	hi	P	indeed	keep	n783
+22:313:6	0	hi	P	for	keep	n783
+22:315:14	0	hi	P	for	keep	n783
+23:320:9	0	hi	P	for	keep	n783
+23:323:2	0	hi	P	indeed	keep	n783
+24:356:7	0	hi	P	indeed	keep	n783
+24:357:6	0	hi	P	indeed	keep	n783
+24:358:6	0	hi	P	indeed	keep	n783
+24:359:6	0	hi	P	indeed	keep	n783
+25:380:1	0	hi	P	indeed	keep	n783
+25:380:5	0	hi	P	indeed	keep	n783
+25:380:10	0	hi	P	indeed	keep	n783
+10:132:5	0	hiṁsati	V	to hurt	keep	n783
+19:270:7	0	hiṁsati	V	to kill	keep	n783
+1:7:8	0	hīna	N	lacking	keep	n784
+8:112:6	0	hīna	N	lacking	keep	n784
+13:167:0	0	hīna	N	low	keep	n784
+1:5:5	1	idha	P	in this world	keep	n144
+1:15:1	0	idha	P	in this world	keep	n144
+1:16:1	0	idha	P	in this world	keep	n144
+1:17:1	0	idha	P	in this world	keep	n144
+1:18:1	0	idha	P	in this world	keep	n144
+1:20:14	0	idha	P	in this world	keep	n144
+18:247:4	0	idha	P	here	keep	n144
+19:267:0	1	idha	P	in this world	keep	n144
+20:286:1	0	idha	P	here	keep	n144
+20:286:4	0	idha	P	here	keep	n144
+25:375:2	0	idha	P	here	keep	n144
+26:402:4	0	idha	P	here	keep	n144
+26:409:1	1	idha	P	here	keep	n144
+26:412:1	1	idha	P	here	keep	n144
+26:415:1	1	idha	P	here	keep	n144
+26:416:1	1	idha	P	here	keep	n144
+4:53:7	0	jāta	N	born	keep	n314
+4:55:7	1	jāta	N	kind	keep	n314
+16:218:1	1	jāta	N	arisen	keep	n314
+23:331:2	0	jāta	N	arisen	keep	n314
+24:340:9	0	jāta	N	born	keep	n314
+4:58:7	0	jāyati	V	to arise	keep	n316
+5:72:5	0	jāyati	V	to arise	keep	n316
+14:193:6	0	jāyati	V	to be born	keep	n316
+14:193:9	0	jāyati	V	to be born	keep	n316
+16:212:2	0	jāyati	V	to arise	keep	n316
+16:212:5	0	jāyati	V	to arise	keep	n316
+16:213:2	0	jāyati	V	to arise	keep	n316
+16:213:5	0	jāyati	V	to arise	keep	n316
+16:214:2	0	jāyati	V	to arise	keep	n316
+16:214:5	0	jāyati	V	to arise	keep	n316
+16:215:2	0	jāyati	V	to arise	keep	n316
+16:215:5	0	jāyati	V	to arise	keep	n316
+16:216:2	0	jāyati	V	to arise	keep	n316
+16:216:5	0	jāyati	V	to arise	keep	n316
+20:282:3	0	jāyati	V	to arise	keep	n316
+20:283:6	0	jāyati	V	to arise	keep	n316
+2:27:6	0	jhāyati	V	to meditate	keep	n321
+11:155:7	0	jhāyati	V	to waste away	keep	n321
+25:371:0	0	jhāyati	V	to meditate	keep	n321
+25:372:5	1	jhāyati	V	to meditate	keep	n321
+26:395:7	0	jhāyati	V	to meditate	keep	n321
+1:3:5	0	jināti	V	to conquer	keep	n318
+1:4:4	0	jināti	V	to conquer	keep	n318
+8:103:5	0	jināti	V	to conquer	keep	n318
+8:103:7	0	jināti	V	to conquer	keep	n318
+13:175:9	0	jināti	V	to conquer	keep	n318
+17:223:2	0	jināti	V	to conquer	keep	n318
+17:223:6	0	jināti	V	to conquer	keep	n318
+17:223:7	0	jināti	V	to conquer	keep	n318
+24:354:3	0	jināti	V	to surpass	keep	n318
+24:354:6	0	jināti	V	to surpass	keep	n318
+24:354:9	0	jināti	V	to surpass	keep	n318
+24:354:12	0	jināti	V	to conquer	keep	n318
+3:40:10	0	jita	N	victory	keep	n318
+8:104:3	0	jita	N	conquered	keep	n318
+8:105:8	0	jita	N	victory	keep	n318
+14:179:1	0	jita	N	victory	keep	n318
+14:179:3	0	jita	N	victory	keep	n318
+15:202:6	0	kali	N	bad luck	keep	n226
+18:252:16	0	kali	N	unlucky die	keep	n226
+2:27:3	0	kāma	N	sensual pleasure	keep	n230
+3:35:3	1	kāma	N	desire	keep	n230
+3:36:3	1	kāma	N	desire	keep	n230
+4:48:7	0	kāma	N	sensual pleasure	keep	n230
+6:83:6	0	kāma	N	sensual pleasure	keep	n230
+6:83:6	1	kāma	N	desiring	change	n230
+6:88:2	0	kāma	N	sensual pleasure	keep	n230
+7:99:11	0	kāma	N	sensual pleasure	keep	n230
+9:123:7	1	kāma	N	desiring	change	n230
+10:131:1	1	kāma	N	desiring	change	n230
+10:132:0	1	kāma	N	desiring	change	n230
+14:186:4	0	kāma	N	sensual pleasures	change	n230
+14:186:8	0	kāma	N	sensual pleasures	change	n230
+14:187:2	0	kāma	N	sensual pleasures	change	n230; Dh 187
+16:215:1	0	kāma	N	sensual pleasures	change	n230
+16:215:4	0	kāma	N	sensual pleasure	keep	n230
+16:215:7	0	kāma	N	sensual pleasure	keep	n230
+16:218:7	0	kāma	N	sensual pleasure	keep	n230
+23:326:6	1	kāma	N	desire	keep	n230
+24:346:11	0	kāma	N	sensual desire	change	n230
+25:371:6	0	kāma	N	sensual pleasure	keep	n230
+26:383:3	0	kāma	N	sensual pleasure	keep	n230
+26:401:8	0	kāma	N	sensual pleasure	keep	n230
+26:415:2	0	kāma	N	sensual pleasure	keep	n230
+26:415:6	0	kāma	N	sensual desire	change	n230
+1:15:13	0	kamma	N	deed (kamma)	keep	n218
+1:16:13	0	kamma	N	deed (kamma)	keep	n218
+2:24:3	1	kamma	N	deed	change	n218
+5:66:8	0	kamma	N	deed (kamma)	keep	n218
+5:67:3	0	kamma	N	deed (kamma)	keep	n218
+5:68:2	0	kamma	N	deed (kamma)	keep	n218
+5:71:5	0	kamma	N	deed (kamma)	keep	n218; Dh 71
+7:96:8	0	kamma	N	deed (kamma)	keep	n218
+9:127:15	1	kamma	N	deed	change	n218
+10:136:3	0	kamma	N	deed	change	n218
+10:136:9	0	kamma	N	deed	change	n218
+13:173:4	0	kamma	N	deed	change	n218; Dh 173
+16:217:5	0	kamma	N	action	keep	n218
+18:240:10	0	kamma	N	deed	change	n218
+20:281:10	0	kamma	N	action	keep	n218
+22:306:14	1	kamma	N	deed	change	n218
+22:307:7	0	kamma	N	deed	change	n218
+22:312:3	0	kamma	N	deed	change	n218; Dh 312
+5:73:9	1	kula	N	household	keep	n249; Dh 73
+14:193:12	0	kula	N	family	keep	n249; Dh 193
+15:202:0	1	kula	N	family	keep	n249
+8:109:0	1	kumāra	N	boy	keep	n248
+13:171:0	2	kumāra	N	son	keep	n248
+16:215:0	1	kumāra	N	boy	keep	n248
+4:44:10	0	kusala	N	skilful	keep	n250; Dh 44
+4:45:9	0	kusala	N	skilful	keep	n250; Dh 44-45
+4:53:10	0	kusala	N	good	keep	n250
+13:173:5	0	kusala	N	good	keep	n250
+14:183:3	0	kusala	N	good	keep	n250
+20:281:6	2	kusala	N	good	keep	n250
+25:376:6	1	kusala	N	skilful	change	n250; Dh 376
+5:72:0	1	kūṭa	N	hammer	keep	n252
+11:154:10	1	kūṭa	N	ridgepole	change	n252; Dh 154
+3:35:2	0	lahu	N	quick	keep	n631
+25:369:6	0	lahu	N	light	keep	n631
+18:241:2	0	manta	N	sacred text	keep	n567; Dh 241
+25:363:4	0	manta	N	wisdom	keep	n567; Dh 363 (-bhāṇin)
+4:56:1	1	matta	N	measure	keep	n562
+19:262:2	1	matta	N	mere	keep	n562
+19:271:2	2	matta	N	mere	keep	n562
+20:284:5	1	matta	N	measure	keep	n562
+1:1:3	1	maya	N	made of	keep	n568
+1:2:4	1	maya	N	made of	keep	n568
+12:161:9	3	maya	N	made of	keep	n568
+5:67:10	1	mukha	N	face	keep	n579; Dh 67
+18:235:6	1	mukha	N	entrance	keep	n579; sense 3 entrance (n579); kept as a PED sense
+25:363:2	0	mukha	N	mouth	keep	n579; Dh 363 (-saññata)
+18:247:7	0	mūla	N	origin	keep	n584; Dh 247
+18:250:3	0	mūla	N	root	keep	n584; Dh 250 (-ghacca)
+19:263:3	0	mūla	N	root	keep	n584; Dh 263 (-ghacca)
+24:337:8	0	mūla	N	origin	keep	n584; Dh 337
+24:338:2	0	mūla	N	root	keep	n584
+24:340:10	0	mūla	N	root	keep	n584
+24:348:1	0	muñcati	V	to give up	keep	n580; Dh 348
+24:348:3	0	muñcati	V	to give up	keep	n580; Dh 348
+24:348:6	0	muñcati	V	to give up	keep	n580; Dh 348
+26:389:5	0	muñcati	V	to let loose	keep	n580; Dh 389
+26:389:13	0	muñcati	V	to let loose	keep	n580; Dh 389
+14:182:0	1	nāga	N	serpent (nāga)	keep	n386
+23:320:1	0	nāga	N	elephant	keep	n386; Dh 320
+23:322:7	1	nāga	N	elephant	keep	n386
+23:324:11	0	nāga	N	elephant	keep	n386; Dh 324 (-vana)
+23:329:15	0	nāga	N	elephant	keep	n386
+23:330:14	0	nāga	N	elephant	keep	n386
+23:333:13	0	nāga	N	elephant	keep	n386
+26:423:64	0	nāga	N	elephant	keep	n386
+26:423:110	0	nāga	N	elephant	keep	n386
+26:423:176	0	nāga	N	elephant	keep	n386
+2:26:0	1	nakkhatta	N	festival	keep	n381
+15:208:12	0	nakkhatta	N	constellation	keep	n381; Dh 208 (-patha)
+23:324:2	0	nāma	N	by name	keep	n387
+26:396:8	0	nāma	N	by name	keep	n387
+18:240:11	0	nayati	V	lead	change	n414; Dh 240
+19:256:6	0	nayati	V	judge	change	n414; Dh 256
+19:257:3	0	nayati	V	lead	change	n414; Dh 257
+23:321:1	0	nayati	V	lead	change	n414
+2:23:7	0	nibbāna	N	nibbana	keep	n400
+2:32:8	0	nibbāna	N	nibbana	keep	n400
+5:75:5	0	nibbāna	N	nibbana	keep	n400
+10:134:8	0	nibbāna	N	nibbana, extinguishing (of greed, hatred, delusion)	change	n400
+14:184:4	0	nibbāna	N	nibbana	keep	n400
+15:203:8	0	nibbāna	N	nibbana	keep	n400
+15:204:7	0	nibbāna	N	nibbana	keep	n400
+17:226:4	0	nibbāna	N	nibbana	keep	n400
+20:285:8	0	nibbāna	N	nibbana	keep	n400; Dh 285
+20:289:4	0	nibbāna	N	nibbana	keep	n400
+25:369:11	0	nibbāna	N	nibbana	keep	n400
+25:372:12	0	nibbāna	N	nibbana	keep	n400
+2:23:3	0	nicca	N	always	keep	n392
+8:104:11	0	nicca	N	always	keep	n392
+8:109:2	0	nicca	N	always	keep	n392
+11:146:4	0	nicca	N	always	keep	n392
+15:206:8	0	nicca	N	always	keep	n392
+17:225:4	0	nicca	N	always	keep	n392
+18:245:3	0	nicca	N	always	keep	n392
+18:253:2	0	nicca	N	always	keep	n392
+20:277:0	1	nicca	N	permanent	keep	n392
+20:277:3	1	nicca	N	permanent	keep	n392
+21:293:2	0	nicca	N	always	keep	n392
+21:296:10	0	nicca	N	always	keep	n392
+21:297:9	0	nicca	N	always	keep	n392
+21:298:9	0	nicca	N	always	keep	n392
+21:299:9	0	nicca	N	always	keep	n392
+6:76:5	0	niggaṇhāti	V	to rebuke	keep	n391; Dh 76 (niggayha-vādin)
+23:326:9	0	niggaṇhāti	V	to restrain	keep	n391; Dh 326
+4:44:12	0	pacinati	V	to discern	keep	n422; Dh 44
+4:45:11	0	pacinati	V	to discern	keep	n422; Dh 45
+4:47:3	0	pacinati	V	to gather	keep	n422; Dh 47
+4:48:3	0	pacinati	V	to gather	keep	n422; Dh 48
+1:1:16	0	pada	N	foot	keep	n447
+2:21:1	2	pada	N	path	keep	n448; Dh 21
+2:21:4	0	pada	N	path	keep	n448
+7:93:14	0	pada	N	path	keep	n448; Dh 93
+8:100:3	2	pada	N	word	keep	n447
+8:100:5	1	pada	N	word	keep	n447
+8:101:4	2	pada	N	word	keep	n447
+8:101:6	1	pada	N	line (of verse)	keep	n448; sense 4 "word, verse, stanza, line" (n448); kept as a PED sense
+8:102:6	2	pada	N	word	keep	n447
+8:114:7	0	pada	N	path	keep	n448; Dh 114
+8:114:13	0	pada	N	path	keep	n448; Dh 114
+14:179:10	1	pada	N	track	keep	n448; Dh 179 (apada)
+14:179:12	0	pada	N	track	keep	n447; Dh 179
+14:180:9	1	pada	N	track	keep	n448; Dh 179 (apada; 180 same line)
+14:180:11	0	pada	N	track	keep	n447
+18:254:2	0	pada	N	path	keep	n448; Dh 254
+18:255:1	0	pada	N	path	keep	n447
+20:273:4	0	pada	N	word	keep	n448; Dh 273 (under 4 word/verse; also under 1 with ?)
+24:352:2	1	pada	N	word	keep	n448
+25:368:7	0	pada	N	path	keep	n448; Dh 368
+25:381:6	0	pada	N	path	keep	n447
+1:15:5	0	pāpa	N	wrongdoing	keep	n492; Dh 15 (-karin)
+1:17:5	0	pāpa	N	wrongdoing	keep	n492; Dh 17 (-karin)
+1:17:8	0	pāpa	N	evil	keep	n492
+3:39:2	1	pāpa	N	evil	keep	n492
+5:69:5	0	pāpa	N	wrongdoing	keep	n492
+5:69:11	0	pāpa	N	wrongdoing	keep	n492
+5:71:3	0	pāpa	N	evil	keep	n492
+9:116:2	0	pāpa	N	evil	keep	n492
+9:116:8	0	pāpa	N	evil	keep	n492
+9:117:1	0	pāpa	N	evil	change	n492; Dh 117
+9:117:13	0	pāpa	N	evil	change	n492; Dh 117
+9:119:1	0	pāpa	N	evil	keep	n492; Dh 119
+9:119:5	0	pāpa	N	evil	keep	n492
+9:119:11	0	pāpa	N	evil	keep	n492
+9:119:13	0	pāpa	N	evil	keep	n492; Dh 119
+9:119:14	0	pāpa	N	wrongdoing	keep	n492; Dh 119 (pl.)
+9:120:2	0	pāpa	N	evil	keep	n492
+9:121:2	0	pāpa	N	evil	keep	n492
+9:121:11	0	pāpa	N	evil	keep	n492
+9:123:8	0	pāpa	N	evil	keep	n492
+9:124:11	0	pāpa	N	evil	keep	n492
+9:125:11	0	pāpa	N	evil	keep	n492
+9:126:4	0	pāpa	N	evil	keep	n492; Dh 126 (-kammin)
+9:127:15	0	pāpa	N	evil	keep	n492; Dh 127 (-kamma)
+9:128:16	0	pāpa	N	evil	keep	n492
+10:136:2	0	pāpa	N	evil	keep	n492
+12:161:4	0	pāpa	N	evil	keep	n492
+12:165:4	0	pāpa	N	evil	keep	n492
+12:165:9	0	pāpa	N	evil	keep	n492
+13:173:2	0	pāpa	N	evil	keep	n492
+13:176:8	0	pāpa	N	evil	keep	n492
+14:183:1	1	pāpa	N	evil	change	n492; Dh 183
+18:248:4	0	pāpa	N	evil	keep	n492; Dh 248 (-dhamma)
+19:265:3	0	pāpa	N	wrongdoing	keep	n492; Dh 265
+19:265:8	0	pāpa	N	wrongdoing	keep	n492; Dh 265
+19:267:2	0	pāpa	N	evil	keep	n492
+19:269:0	0	pāpa	N	wrongdoing	keep	n492
+22:307:3	0	pāpa	N	evil	keep	n492; Dh 307 (-dhamma)
+22:307:5	0	pāpa	N	evil	keep	n492
+22:307:6	0	pāpa	N	evil	keep	n492
+23:330:10	0	pāpa	N	wrongdoing	keep	n492
+23:333:10	0	pāpa	N	wrongdoing	keep	n492
+26:388:1	1	pāpa	N	evil	keep	n492
+26:412:3	0	pāpa	N	evil	keep	n492
+26:423:36	0	pāpa	N	evil	keep	n492
+26:423:90	0	pāpa	N	evil	keep	n492
+26:423:142	0	pāpa	N	evil	keep	n492

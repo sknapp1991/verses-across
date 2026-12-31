@@ -1,0 +1,1870 @@
+at	k	id	lemma	here
+1:1:1	0	VA-PLI0003	dhamma	phenomenon
+1:1:3	1	VA-PLI0005	maya	made of
+1:1:11	0	VA-PLI0011	tato	from that
+1:1:12	0	VA-PLI0012	ta	him
+1:1:13	0	VA-PLI0013	dukkha	suffering
+1:1:16	0	VA-PLI0018	pada	foot
+1:2:2	0	VA-PLI0003	dhamma	phenomenon
+1:2:4	1	VA-PLI0005	maya	made of
+1:2:12	0	VA-PLI0011	tato	from that
+1:2:13	0	VA-PLI0012	ta	him
+1:2:14	0	VA-PLI0022	sukha	happiness
+1:3:2	0	VA-PLI0029	ahaṁ	me
+1:3:4	0	VA-PLI0029	ahaṁ	me
+1:3:5	0	VA-PLI0031	jināti	to conquer
+1:3:6	0	VA-PLI0029	ahaṁ	me
+1:3:7	0	VA-PLI0032	harati	to steal
+1:3:8	0	VA-PLI0029	ahaṁ	me
+1:3:9	0	VA-PLI0033	ya	those who
+1:3:10	0	VA-PLI0034	ca	and
+1:3:11	0	VA-PLI0012	ta	it
+1:3:14	0	VA-PLI0012	ta	their
+1:4:1	0	VA-PLI0029	ahaṁ	me
+1:4:3	0	VA-PLI0029	ahaṁ	me
+1:4:4	0	VA-PLI0031	jināti	to conquer
+1:4:5	0	VA-PLI0029	ahaṁ	me
+1:4:6	0	VA-PLI0032	harati	to steal
+1:4:7	0	VA-PLI0029	ahaṁ	me
+1:4:8	0	VA-PLI0033	ya	those who
+1:4:9	0	VA-PLI0034	ca	but
+1:4:10	0	VA-PLI0012	ta	it
+1:4:13	0	VA-PLI0012	ta	in them
+1:5:2	0	VA-PLI0042	hi	indeed
+1:5:5	1	VA-PLI0043	idha	in this world
+1:5:8	0	VA-PLI0034	ca	but
+1:5:10	0	VA-PLI0045	eta	this
+1:5:11	0	VA-PLI0003	dhamma	law
+1:6:1	0	VA-PLI0048	para	opponents
+1:6:2	0	VA-PLI0034	ca	and
+1:6:5	0	VA-PLI0029	ahaṁ	we
+1:6:7	0	VA-PLI0033	ya	those who
+1:6:8	0	VA-PLI0034	ca	but
+1:6:9	0	VA-PLI0052	tattha	there
+1:6:11	0	VA-PLI0011	tato	from that
+1:7:1	0	VA-PLI0055	subha	beautiful
+1:7:6	0	VA-PLI0034	ca	and
+1:7:8	0	VA-PLI0063	hīna	lacking
+1:7:9	0	VA-PLI0012	ta	him
+1:8:0	1	VA-PLI0055	subha	beautiful
+1:8:5	0	VA-PLI0034	ca	and
+1:8:7	0	VA-PLI0072	saddha	faithful
+1:8:9	0	VA-PLI0012	ta	him
+1:8:14	0	VA-PLI0074	sela	rocky
+1:9:3	0	VA-PLI0033	ya	he who
+1:9:7	1	VA-PLI0083	sacca	truth
+1:9:9	0	VA-PLI0012	ta	he
+1:10:0	0	VA-PLI0033	ya	he who
+1:10:1	0	VA-PLI0034	ca	but
+1:10:6	1	VA-PLI0083	sacca	truth
+1:10:7	0	VA-PLI0012	ta	he
+1:11:4	0	VA-PLI0034	ca	and
+1:11:5	0	VA-PLI0012	ta	they
+1:11:8	2	VA-PLI0097	gocara	range
+1:12:0	1	VA-PLI0034	ca	and
+1:12:3	2	VA-PLI0034	ca	and
+1:12:5	0	VA-PLI0012	ta	they
+1:12:8	2	VA-PLI0097	gocara	range
+1:13:0	0	VA-PLI0100	Nanda	Nanda (a monk)
+1:15:1	0	VA-PLI0043	idha	in this world
+1:15:5	0	VA-PLI0116	pāpa	wrongdoing
+1:15:8	0	VA-PLI0012	ta	he
+1:15:10	0	VA-PLI0012	ta	he
+1:15:13	0	VA-PLI0121	kamma	deed (kamma)
+1:15:13	2	VA-PLI0123	attan	oneself
+1:16:0	0	VA-PLI0124	Dhammika	Dhammika (a lay follower)
+1:16:1	0	VA-PLI0043	idha	in this world
+1:16:8	0	VA-PLI0012	ta	he
+1:16:10	0	VA-PLI0012	ta	he
+1:16:13	0	VA-PLI0121	kamma	deed (kamma)
+1:16:13	2	VA-PLI0123	attan	oneself
+1:17:1	0	VA-PLI0043	idha	in this world
+1:17:5	0	VA-PLI0116	pāpa	wrongdoing
+1:17:8	0	VA-PLI0116	pāpa	evil
+1:17:9	0	VA-PLI0029	ahaṁ	by me
+1:18:0	1	VA-PLI0137	devī	goddess
+1:18:1	0	VA-PLI0043	idha	in this world
+1:18:9	0	VA-PLI0029	ahaṁ	by me
+1:19:1	1	VA-PLI0144	api	even
+1:19:3	0	VA-PLI0145	saṁhita	to the point
+1:19:6	0	VA-PLI0012	ta	that
+1:19:13	0	VA-PLI0048	para	other
+1:20:0	1	VA-PLI0144	api	even
+1:20:2	0	VA-PLI0145	saṁhita	to the point
+1:20:4	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+1:20:7	1	VA-PLI0034	ca	and
+1:20:8	1	VA-PLI0034	ca	and
+1:20:14	0	VA-PLI0043	idha	in this world
+1:20:18	0	VA-PLI0012	ta	he
+2:21:1	2	VA-PLI0018	pada	path
+2:21:4	0	VA-PLI0018	pada	path
+2:21:8	0	VA-PLI0033	ya	those who
+2:22:7	0	VA-PLI0174	ariya	noble one
+2:22:8	0	VA-PLI0097	gocara	range
+2:23:0	0	VA-PLI0012	ta	they
+2:23:3	0	VA-PLI0178	nicca	always
+2:23:5	0	VA-PLI0181	phusati	to reach
+2:23:7	0	VA-PLI0183	nibbāna	nibbana
+2:24:3	1	VA-PLI0121	kamma	deed (kamma)
+2:24:6	0	VA-PLI0003	dhamma	right conduct
+2:25:1	0	VA-PLI0197	uṭṭhāna	exertion
+2:25:4	0	VA-PLI0034	ca	and
+2:25:8	0	VA-PLI0033	ya	which
+2:26:0	1	VA-PLI0204	nakkhatta	festival
+2:26:5	2	VA-PLI0034	ca	but
+2:26:9	0	VA-PLI0210	rakkhati	to guard
+2:27:3	0	VA-PLI0212	kāma	sensual pleasure
+2:27:5	0	VA-PLI0042	hi	for
+2:27:6	0	VA-PLI0215	jhāyati	to meditate
+2:27:9	0	VA-PLI0022	sukha	happiness
+2:28:11	0	VA-PLI0228	bhūmi	ground
+2:30:0	0	VA-PLI0238	Magha	Magha (a young man, later Sakka)
+2:30:2	0	VA-PLI0239	Maghavant	Maghavā (Sakka, king of the gods)
+2:30:3	0	VA-PLI0240	deva	god
+2:32:8	0	VA-PLI0183	nibbāna	nibbana
+3:34:4	1	VA-PLI0274	ima	this
+3:35:2	0	VA-PLI0277	lahu	quick
+3:35:3	1	VA-PLI0212	kāma	desire
+3:35:6	0	VA-PLI0281	sādhu	good
+3:35:9	0	VA-PLI0022	sukha	happiness
+3:36:3	1	VA-PLI0212	kāma	desire
+3:36:5	0	VA-PLI0210	rakkhati	to guard
+3:36:8	0	VA-PLI0287	gutta	guarded
+3:36:9	0	VA-PLI0022	sukha	happiness
+3:37:2	0	VA-PLI0291	eka	alone
+3:37:5	0	VA-PLI0033	ya	those who
+3:39:2	1	VA-PLI0116	pāpa	evil
+3:40:2	1	VA-PLI0274	ima	this
+3:40:3	0	VA-PLI0316	vindati	to know
+3:40:5	1	VA-PLI0274	ima	this
+3:40:10	0	VA-PLI0321	jita	victory
+3:40:10	1	VA-PLI0034	ca	and
+3:40:11	0	VA-PLI0210	rakkhati	to protect
+3:41:2	1	VA-PLI0274	ima	this
+3:42:0	0	VA-PLI0100	Nanda	Nanda (a cowherd)
+3:42:3	0	VA-PLI0033	ya	which
+3:42:4	0	VA-PLI0012	ta	that
+3:42:13	0	VA-PLI0012	ta	him
+3:42:14	0	VA-PLI0011	tato	further
+3:43:2	0	VA-PLI0012	ta	that
+3:43:7	1	VA-PLI0144	api	also
+3:43:8	0	VA-PLI0034	ca	and
+3:43:13	0	VA-PLI0012	ta	him
+3:43:14	0	VA-PLI0011	tato	further
+4:44:0	0	VA-PLI0346	ka	who
+4:44:1	0	VA-PLI0274	ima	this
+4:44:4	2	VA-PLI0034	ca	and
+4:44:5	0	VA-PLI0274	ima	this
+4:44:7	0	VA-PLI0346	ka	who
+4:44:8	0	VA-PLI0351	dhammapada	stanza of Dhamma
+4:44:10	0	VA-PLI0353	kusala	skilful
+4:44:12	0	VA-PLI0355	pacinati	to discern
+4:45:3	2	VA-PLI0034	ca	and
+4:45:4	0	VA-PLI0274	ima	this
+4:45:7	0	VA-PLI0351	dhammapada	stanza of Dhamma
+4:45:9	0	VA-PLI0353	kusala	skilful
+4:45:11	0	VA-PLI0355	pacinati	to discern
+4:46:2	1	VA-PLI0274	ima	this
+4:46:3	0	VA-PLI0316	vindati	to know
+4:46:4	1	VA-PLI0003	dhamma	quality
+4:47:2	0	VA-PLI0042	hi	indeed
+4:47:3	0	VA-PLI0355	pacinati	to gather
+4:48:2	0	VA-PLI0042	hi	indeed
+4:48:3	0	VA-PLI0355	pacinati	to gather
+4:48:7	0	VA-PLI0212	kāma	sensual pleasure
+4:49:1	1	VA-PLI0144	api	even
+4:49:4	0	VA-PLI0378	vaṇṇa	colour
+4:49:6	0	VA-PLI0382	rasa	juice
+4:49:10	0	VA-PLI0384	carati	to go about
+4:50:2	0	VA-PLI0048	para	other
+4:50:5	0	VA-PLI0048	para	other
+4:50:7	0	VA-PLI0123	attan	oneself
+4:50:11	0	VA-PLI0034	ca	and
+4:51:1	1	VA-PLI0144	api	even
+4:51:9	1	VA-PLI0393	phala	fruit
+4:52:0	1	VA-PLI0144	api	even
+4:53:1	1	VA-PLI0144	api	even
+4:53:4	1	VA-PLI0399	guṇa	cluster
+4:53:7	0	VA-PLI0400	jāta	born
+4:53:10	0	VA-PLI0353	kusala	good
+4:54:3	1	VA-PLI0406	eti	to go
+4:54:8	0	VA-PLI0410	sant	good
+4:54:8	1	VA-PLI0034	ca	but
+4:54:10	1	VA-PLI0406	eti	to go
+4:55:2	1	VA-PLI0144	api	also
+4:55:4	0	VA-PLI0416	atha	and
+4:55:6	0	VA-PLI0045	eta	of these
+4:55:7	1	VA-PLI0400	jāta	kind
+4:56:1	1	VA-PLI0420	matta	measure
+4:56:2	0	VA-PLI0274	ima	this
+4:56:4	0	VA-PLI0033	ya	which
+4:56:4	1	VA-PLI0274	ima	this
+4:56:6	0	VA-PLI0033	ya	which
+4:56:7	0	VA-PLI0034	ca	but
+4:56:11	0	VA-PLI0240	deva	god
+4:57:1	0	VA-PLI0012	ta	of those
+4:57:8	0	VA-PLI0316	vindati	to find
+4:58:6	0	VA-PLI0052	tattha	there
+4:58:7	0	VA-PLI0437	jāyati	to arise
+4:59:1	1	VA-PLI0439	bhūta	become
+4:59:2	1	VA-PLI0439	bhūta	become
+5:60:4	0	VA-PLI0448	santa	tired
+5:61:1	0	VA-PLI0384	carati	to go about
+5:61:4	1	VA-PLI0123	attan	oneself
+5:61:5	0	VA-PLI0291	eka	alone
+5:62:2	0	VA-PLI0029	ahaṁ	my
+5:62:4	0	VA-PLI0029	ahaṁ	my
+5:62:8	0	VA-PLI0123	attan	oneself
+5:62:9	0	VA-PLI0042	hi	indeed
+5:62:10	0	VA-PLI0123	attan	oneself
+5:63:1	0	VA-PLI0033	ya	who
+5:63:6	1	VA-PLI0144	api	even
+5:63:7	0	VA-PLI0012	ta	by that
+5:63:8	0	VA-PLI0012	ta	he
+5:63:10	0	VA-PLI0034	ca	but
+5:63:12	0	VA-PLI0012	ta	he
+5:64:1	1	VA-PLI0144	api	even
+5:64:7	0	VA-PLI0012	ta	he
+5:64:8	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+5:64:11	1	VA-PLI0382	rasa	flavour
+5:65:1	1	VA-PLI0144	api	even
+5:65:7	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+5:65:10	1	VA-PLI0382	rasa	flavour
+5:66:1	0	VA-PLI0384	carati	to go about
+5:66:5	0	VA-PLI0123	attan	oneself
+5:66:8	0	VA-PLI0121	kamma	deed (kamma)
+5:66:9	0	VA-PLI0033	ya	which
+5:66:11	1	VA-PLI0393	phala	result
+5:67:2	0	VA-PLI0012	ta	that
+5:67:3	0	VA-PLI0121	kamma	deed (kamma)
+5:67:5	0	VA-PLI0281	sādhu	well
+5:67:6	0	VA-PLI0033	ya	which
+5:67:9	0	VA-PLI0033	ya	whose
+5:67:10	1	VA-PLI0484	mukha	face
+5:68:1	0	VA-PLI0012	ta	that
+5:68:1	1	VA-PLI0034	ca	but
+5:68:2	0	VA-PLI0121	kamma	deed (kamma)
+5:68:4	0	VA-PLI0281	sādhu	well
+5:68:5	0	VA-PLI0033	ya	which
+5:68:8	0	VA-PLI0033	ya	whose
+5:69:4	0	VA-PLI0495	yāva	as long as
+5:69:5	0	VA-PLI0116	pāpa	wrongdoing
+5:69:9	0	VA-PLI0034	ca	but
+5:69:11	0	VA-PLI0116	pāpa	wrongdoing
+5:69:12	0	VA-PLI0416	atha	then
+5:69:13	0	VA-PLI0013	dukkha	suffering
+5:70:3	1	VA-PLI0501	agga	tip
+5:70:8	0	VA-PLI0012	ta	he
+5:70:9	1	VA-PLI0003	dhamma	Dhamma (the teaching)
+5:70:12	0	VA-PLI0506	soḷasa	sixteenth
+5:71:2	0	VA-PLI0042	hi	indeed
+5:71:3	0	VA-PLI0116	pāpa	evil
+5:71:5	0	VA-PLI0121	kamma	deed (kamma)
+5:72:0	1	VA-PLI0516	kūṭa	hammer
+5:72:1	0	VA-PLI0495	yāva	as far as
+5:72:2	1	VA-PLI0517	attha	welfare
+5:72:5	0	VA-PLI0437	jāyati	to arise
+5:72:6	0	VA-PLI0519	hanati	to destroy
+5:72:8	0	VA-PLI0520	sukka	bright
+5:72:9	1	VA-PLI0274	ima	his
+5:73:1	1	VA-PLI0410	sant	existing
+5:73:3	1	VA-PLI0034	ca	and
+5:73:6	0	VA-PLI0034	ca	and
+5:73:9	0	VA-PLI0048	para	other
+5:73:9	1	VA-PLI0532	kula	household
+5:73:10	0	VA-PLI0034	ca	and
+5:74:0	0	VA-PLI0029	ahaṁ	my
+5:74:6	0	VA-PLI0029	ahaṁ	my
+5:74:9	0	VA-PLI0346	ka	in anything
+5:74:15	0	VA-PLI0034	ca	and
+5:75:2	0	VA-PLI0042	hi	indeed
+5:75:5	0	VA-PLI0183	nibbāna	nibbana
+5:75:5	1	VA-PLI0546	gāmin	leading to
+5:75:6	1	VA-PLI0045	eta	this
+5:75:9	0	VA-PLI0548	buddha	Buddha
+6:76:2	0	VA-PLI0033	ya	whom
+6:76:5	0	VA-PLI0557	niggaṇhāti	to rebuke
+6:77:3	0	VA-PLI0034	ca	and
+6:77:5	0	VA-PLI0410	sant	good
+6:77:5	1	VA-PLI0042	hi	for
+6:77:6	0	VA-PLI0012	ta	he
+6:77:7	0	VA-PLI0567	piya	pleasant
+6:77:9	1	VA-PLI0410	sant	good
+6:77:11	1	VA-PLI0567	piya	pleasant
+6:78:0	0	VA-PLI0568	Channa	Channa (the Buddha's charioteer, later a monk)
+6:79:0	0	VA-PLI0572	Mahākappina	Mahākappina (a monk, once a king)
+6:79:1	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+6:79:2	0	VA-PLI0022	sukha	happiness
+6:79:6	0	VA-PLI0174	ariya	noble one
+6:79:7	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+6:80:1	1	VA-PLI0042	hi	indeed
+6:80:10	0	VA-PLI0123	attan	oneself
+6:81:1	0	VA-PLI0074	sela	rock
+6:81:3	0	VA-PLI0291	eka	one
+6:82:0	0	VA-PLI0592	Kāṇā	Kāṇā (a young woman; her mother's story)
+6:82:1	1	VA-PLI0144	api	even
+6:82:7	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+6:83:6	0	VA-PLI0212	kāma	sensual pleasure
+6:83:6	1	VA-PLI0212	kāma	desiring
+6:83:8	0	VA-PLI0410	sant	good
+6:83:9	0	VA-PLI0022	sukha	happiness
+6:83:11	0	VA-PLI0416	atha	or
+6:83:13	0	VA-PLI0013	dukkha	suffering
+6:84:0	0	VA-PLI0124	Dhammika	Dhammika (a monk)
+6:84:2	0	VA-PLI0123	attan	oneself
+6:84:4	0	VA-PLI0048	para	other
+6:84:14	1	VA-PLI0003	dhamma	right conduct
+6:84:15	1	VA-PLI0123	attan	oneself
+6:84:16	0	VA-PLI0012	ta	he
+6:85:0	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+6:85:0	1	VA-PLI0610	savana	hearing
+6:85:1	0	VA-PLI0611	appaka	few
+6:85:2	0	VA-PLI0012	ta	those
+6:85:4	0	VA-PLI0033	ya	who
+6:85:6	1	VA-PLI0546	gāmin	going
+6:85:7	0	VA-PLI0416	atha	but
+6:85:7	1	VA-PLI0274	ima	this
+6:86:0	0	VA-PLI0033	ya	who
+6:86:1	0	VA-PLI0034	ca	but
+6:86:4	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+6:86:5	0	VA-PLI0003	dhamma	moral law
+6:86:6	0	VA-PLI0012	ta	those
+6:86:8	1	VA-PLI0406	eti	to go
+6:87:2	0	VA-PLI0003	dhamma	quality
+6:87:4	0	VA-PLI0520	sukka	good
+6:88:0	0	VA-PLI0627	tatra	in this
+6:88:2	0	VA-PLI0212	kāma	sensual pleasure
+6:88:5	0	VA-PLI0123	attan	oneself
+6:89:0	0	VA-PLI0033	ya	whose
+6:89:7	0	VA-PLI0033	ya	who
+6:89:11	0	VA-PLI0012	ta	they
+7:90:0	1	VA-PLI0641	addhan	journey
+7:91:6	0	VA-PLI0012	ta	they
+7:91:12	0	VA-PLI0012	ta	they
+7:92:1	0	VA-PLI0033	ya	whose
+7:92:4	0	VA-PLI0033	ya	who
+7:92:8	0	VA-PLI0034	ca	and
+7:92:10	0	VA-PLI0033	ya	whose
+7:92:11	0	VA-PLI0097	gocara	range
+7:92:14	0	VA-PLI0660	gati	course
+7:92:15	0	VA-PLI0012	ta	their
+7:93:0	0	VA-PLI0662	Anuruddha	Anuruddha (the Buddha's cousin, a monk)
+7:93:1	0	VA-PLI0033	ya	whose
+7:93:4	0	VA-PLI0034	ca	and
+7:93:8	0	VA-PLI0034	ca	and
+7:93:10	0	VA-PLI0033	ya	whose
+7:93:11	0	VA-PLI0097	gocara	range
+7:93:14	0	VA-PLI0018	pada	path
+7:93:15	0	VA-PLI0012	ta	his
+7:94:1	0	VA-PLI0033	ya	whose
+7:94:9	0	VA-PLI0240	deva	god
+7:94:9	1	VA-PLI0144	api	even
+7:94:10	0	VA-PLI0012	ta	him
+7:95:1	1	VA-PLI0672	sama	equal
+7:96:1	0	VA-PLI0448	santa	peaceful
+7:96:2	0	VA-PLI0012	ta	his
+7:96:5	0	VA-PLI0448	santa	peaceful
+7:96:7	0	VA-PLI0034	ca	and
+7:96:8	0	VA-PLI0121	kamma	deed (kamma)
+7:96:9	0	VA-PLI0034	ca	and
+7:97:1	1	VA-PLI0072	saddha	credulous
+7:97:3	0	VA-PLI0034	ca	and
+7:97:5	0	VA-PLI0034	ca	and
+7:97:6	0	VA-PLI0033	ya	who
+7:97:10	0	VA-PLI0012	ta	he
+7:98:13	0	VA-PLI0012	ta	that
+7:98:14	0	VA-PLI0228	bhūmi	ground
+7:99:10	0	VA-PLI0012	ta	they
+7:99:11	0	VA-PLI0212	kāma	sensual pleasure
+8:100:0	1	VA-PLI0144	api	even
+8:100:3	1	VA-PLI0517	attha	meaning
+8:100:3	2	VA-PLI0018	pada	word
+8:100:3	3	VA-PLI0145	saṁhita	connected with
+8:100:4	0	VA-PLI0291	eka	one
+8:100:5	0	VA-PLI0517	attha	meaning
+8:100:5	1	VA-PLI0018	pada	word
+8:100:7	0	VA-PLI0033	ya	which
+8:101:1	1	VA-PLI0144	api	even
+8:101:4	1	VA-PLI0517	attha	meaning
+8:101:4	2	VA-PLI0018	pada	word
+8:101:4	3	VA-PLI0145	saṁhita	connected with
+8:101:5	0	VA-PLI0291	eka	one
+8:101:6	1	VA-PLI0018	pada	line (of verse)
+8:101:8	0	VA-PLI0033	ya	which
+8:102:1	0	VA-PLI0033	ya	who
+8:102:2	0	VA-PLI0034	ca	and
+8:102:6	1	VA-PLI0517	attha	meaning
+8:102:6	2	VA-PLI0018	pada	word
+8:102:6	3	VA-PLI0145	saṁhita	connected with
+8:102:7	0	VA-PLI0291	eka	one
+8:102:8	0	VA-PLI0351	dhammapada	stanza of Dhamma
+8:102:10	0	VA-PLI0033	ya	which
+8:103:0	0	VA-PLI0033	ya	who
+8:103:5	0	VA-PLI0031	jināti	to conquer
+8:103:6	0	VA-PLI0291	eka	one
+8:103:6	1	VA-PLI0034	ca	but
+8:103:7	0	VA-PLI0031	jināti	to conquer
+8:103:7	1	VA-PLI0123	attan	oneself
+8:103:8	0	VA-PLI0012	ta	he
+8:104:0	1	VA-PLI0517	attha	welfare
+8:104:1	0	VA-PLI0123	attan	oneself
+8:104:3	0	VA-PLI0321	jita	conquered
+8:104:5	0	VA-PLI0033	ya	which
+8:104:6	0	VA-PLI0034	ca	and
+8:104:6	1	VA-PLI0274	ima	this
+8:104:9	0	VA-PLI0123	attan	self
+8:104:11	0	VA-PLI0178	nicca	always
+8:105:1	0	VA-PLI0240	deva	god
+8:105:8	0	VA-PLI0321	jita	victory
+8:106:5	0	VA-PLI0033	ya	who
+8:106:9	0	VA-PLI0291	eka	one
+8:106:9	1	VA-PLI0034	ca	but
+8:106:10	1	VA-PLI0123	attan	self
+8:106:11	1	VA-PLI0144	api	even
+8:106:13	0	VA-PLI0012	ta	that
+8:106:16	0	VA-PLI0033	ya	which
+8:106:17	0	VA-PLI0722	vassa	year
+8:107:2	0	VA-PLI0033	ya	who
+8:107:3	0	VA-PLI0034	ca	and
+8:107:4	0	VA-PLI0722	vassa	year
+8:107:9	0	VA-PLI0291	eka	one
+8:107:9	1	VA-PLI0034	ca	but
+8:107:10	1	VA-PLI0123	attan	self
+8:107:11	1	VA-PLI0144	api	even
+8:107:13	0	VA-PLI0012	ta	that
+8:107:16	0	VA-PLI0033	ya	which
+8:107:17	0	VA-PLI0722	vassa	year
+8:108:2	0	VA-PLI0033	ya	whatever
+8:108:3	0	VA-PLI0346	ka	whatever
+8:108:12	1	VA-PLI0144	api	even
+8:108:13	0	VA-PLI0012	ta	it
+8:108:15	2	VA-PLI0406	eti	to go
+8:109:0	1	VA-PLI0732	kumāra	boy
+8:109:2	0	VA-PLI0178	nicca	always
+8:109:5	0	VA-PLI0003	dhamma	quality
+8:109:8	0	VA-PLI0378	vaṇṇa	beauty
+8:109:9	0	VA-PLI0022	sukha	happiness
+8:110:1	0	VA-PLI0033	ya	who
+8:110:2	0	VA-PLI0034	ca	and
+8:110:3	0	VA-PLI0722	vassa	year
+8:110:7	0	VA-PLI0291	eka	one
+8:111:1	0	VA-PLI0033	ya	who
+8:111:2	0	VA-PLI0034	ca	and
+8:111:3	0	VA-PLI0722	vassa	year
+8:111:7	0	VA-PLI0291	eka	one
+8:112:1	0	VA-PLI0033	ya	who
+8:112:2	0	VA-PLI0034	ca	and
+8:112:3	0	VA-PLI0722	vassa	year
+8:112:6	0	VA-PLI0063	hīna	lacking
+8:112:7	0	VA-PLI0291	eka	one
+8:113:1	0	VA-PLI0033	ya	who
+8:113:2	0	VA-PLI0034	ca	and
+8:113:3	0	VA-PLI0722	vassa	year
+8:113:6	1	VA-PLI0749	vaya	decay
+8:113:7	0	VA-PLI0291	eka	one
+8:113:11	1	VA-PLI0749	vaya	decay
+8:114:1	0	VA-PLI0033	ya	who
+8:114:2	0	VA-PLI0034	ca	and
+8:114:3	0	VA-PLI0722	vassa	year
+8:114:7	0	VA-PLI0018	pada	path
+8:114:8	0	VA-PLI0291	eka	one
+8:114:13	0	VA-PLI0018	pada	path
+8:115:1	0	VA-PLI0033	ya	who
+8:115:2	0	VA-PLI0034	ca	and
+8:115:3	0	VA-PLI0722	vassa	year
+8:115:6	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+8:115:7	0	VA-PLI0291	eka	one
+8:115:11	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+9:116:2	0	VA-PLI0116	pāpa	evil
+9:116:5	1	VA-PLI0042	hi	for
+9:116:8	0	VA-PLI0116	pāpa	evil
+9:117:1	0	VA-PLI0116	pāpa	wrongdoing
+9:117:5	0	VA-PLI0012	ta	it
+9:117:9	0	VA-PLI0012	ta	in it
+9:117:12	0	VA-PLI0013	dukkha	painful
+9:117:13	0	VA-PLI0116	pāpa	wrongdoing
+9:118:5	0	VA-PLI0012	ta	it
+9:118:7	0	VA-PLI0012	ta	in it
+9:118:10	0	VA-PLI0022	sukha	pleasant
+9:119:1	0	VA-PLI0116	pāpa	evil
+9:119:1	1	VA-PLI0144	api	even
+9:119:3	0	VA-PLI0762	bhadra	good
+9:119:4	0	VA-PLI0495	yāva	as long as
+9:119:5	0	VA-PLI0116	pāpa	evil
+9:119:9	0	VA-PLI0034	ca	but
+9:119:11	0	VA-PLI0116	pāpa	evil
+9:119:12	0	VA-PLI0416	atha	then
+9:119:13	0	VA-PLI0116	pāpa	evil
+9:119:14	0	VA-PLI0116	pāpa	wrongdoing
+9:120:0	0	VA-PLI0762	bhadra	good
+9:120:0	1	VA-PLI0144	api	even
+9:120:2	0	VA-PLI0116	pāpa	evil
+9:120:3	0	VA-PLI0495	yāva	as long as
+9:120:4	0	VA-PLI0762	bhadra	good deed
+9:120:8	0	VA-PLI0034	ca	but
+9:120:10	0	VA-PLI0762	bhadra	good deed
+9:120:11	0	VA-PLI0416	atha	then
+9:120:12	0	VA-PLI0762	bhadra	good
+9:120:13	0	VA-PLI0762	bhadra	good deed
+9:121:2	0	VA-PLI0116	pāpa	evil
+9:121:4	0	VA-PLI0029	ahaṁ	me
+9:121:4	1	VA-PLI0012	ta	it
+9:121:7	2	VA-PLI0144	api	even
+9:121:11	0	VA-PLI0116	pāpa	evil
+9:121:13	1	VA-PLI0144	api	even
+9:122:4	0	VA-PLI0029	ahaṁ	me
+9:122:4	1	VA-PLI0012	ta	it
+9:122:7	2	VA-PLI0144	api	even
+9:122:13	1	VA-PLI0144	api	even
+9:123:0	0	VA-PLI0772	Mahādhana	Mahādhana (a merchant)
+9:123:7	1	VA-PLI0212	kāma	desiring
+9:123:8	0	VA-PLI0116	pāpa	evil
+9:124:5	0	VA-PLI0032	harati	to carry
+9:124:11	0	VA-PLI0116	pāpa	evil
+9:125:1	0	VA-PLI0033	ya	who
+9:125:8	0	VA-PLI0012	ta	that
+9:125:11	0	VA-PLI0116	pāpa	evil
+9:125:13	0	VA-PLI0789	rajo	dust
+9:126:1	1	VA-PLI0291	eka	some
+9:126:2	0	VA-PLI0793	uppajjati	to be reborn
+9:126:4	0	VA-PLI0116	pāpa	evil
+9:127:11	0	VA-PLI0012	ta	that
+9:127:15	0	VA-PLI0116	pāpa	evil
+9:127:15	1	VA-PLI0121	kamma	deed (kamma)
+9:128:11	0	VA-PLI0012	ta	that
+9:128:16	0	VA-PLI0116	pāpa	evil
+10:129:2	0	VA-PLI0811	daṇḍa	punishment
+10:129:6	0	VA-PLI0123	attan	oneself
+10:129:10	0	VA-PLI0519	hanati	to kill
+10:130:3	0	VA-PLI0811	daṇḍa	punishment
+10:130:6	0	VA-PLI0567	piya	dear
+10:130:7	0	VA-PLI0123	attan	oneself
+10:130:11	0	VA-PLI0519	hanati	to kill
+10:131:1	0	VA-PLI0022	sukha	happiness
+10:131:1	1	VA-PLI0212	kāma	desiring
+10:131:2	0	VA-PLI0439	bhūta	beings
+10:131:3	0	VA-PLI0033	ya	who
+10:131:4	0	VA-PLI0811	daṇḍa	punishment
+10:131:6	0	VA-PLI0123	attan	oneself
+10:131:7	0	VA-PLI0022	sukha	happiness
+10:131:9	0	VA-PLI0012	ta	he
+10:131:12	0	VA-PLI0022	sukha	happiness
+10:132:0	0	VA-PLI0022	sukha	happiness
+10:132:0	1	VA-PLI0212	kāma	desiring
+10:132:1	0	VA-PLI0439	bhūta	beings
+10:132:2	0	VA-PLI0033	ya	who
+10:132:3	0	VA-PLI0811	daṇḍa	punishment
+10:132:5	0	VA-PLI0822	hiṁsati	to hurt
+10:132:6	0	VA-PLI0123	attan	oneself
+10:132:7	0	VA-PLI0022	sukha	happiness
+10:132:9	0	VA-PLI0012	ta	he
+10:132:11	0	VA-PLI0022	sukha	happiness
+10:133:3	0	VA-PLI0346	ka	anyone
+10:133:6	0	VA-PLI0828	tvaṁ	you
+10:133:7	0	VA-PLI0013	dukkha	painful
+10:133:8	0	VA-PLI0042	hi	for
+10:133:11	0	VA-PLI0181	phusati	to touch
+10:133:12	0	VA-PLI0828	tvaṁ	you
+10:134:2	0	VA-PLI0123	attan	oneself
+10:134:6	0	VA-PLI0045	eta	this
+10:134:7	0	VA-PLI0836	patta	attained
+10:134:8	0	VA-PLI0183	nibbāna	nibbana
+10:134:10	0	VA-PLI0828	tvaṁ	in you
+10:135:2	0	VA-PLI0811	daṇḍa	stick
+10:135:6	0	VA-PLI0097	gocara	pasture
+10:135:9	0	VA-PLI0034	ca	and
+10:135:11	0	VA-PLI0034	ca	and
+10:136:1	0	VA-PLI0416	atha	but
+10:136:2	0	VA-PLI0116	pāpa	evil
+10:136:3	0	VA-PLI0121	kamma	deed (kamma)
+10:136:9	0	VA-PLI0121	kamma	deed (kamma)
+10:137:1	0	VA-PLI0033	ya	who
+10:137:2	0	VA-PLI0811	daṇḍa	stick
+10:137:3	1	VA-PLI0811	daṇḍa	stick
+10:137:7	0	VA-PLI0848	ṭhāna	condition
+10:138:5	0	VA-PLI0851	bhedana	destruction
+10:138:6	0	VA-PLI0852	garuka	serious
+10:138:7	1	VA-PLI0144	api	also
+10:140:0	0	VA-PLI0416	atha	or
+10:140:1	1	VA-PLI0274	ima	his
+10:140:10	0	VA-PLI0012	ta	he
+10:141:10	0	VA-PLI0789	rajo	dust
+10:141:14	1	VA-PLI0876	vitiṇṇa	overcome
+10:142:2	1	VA-PLI0144	api	even
+10:142:4	0	VA-PLI0384	carati	to live
+10:142:5	0	VA-PLI0448	santa	peaceful
+10:142:10	0	VA-PLI0439	bhūta	beings
+10:142:12	0	VA-PLI0811	daṇḍa	stick
+10:142:13	0	VA-PLI0012	ta	he
+10:142:15	0	VA-PLI0012	ta	he
+10:142:17	0	VA-PLI0012	ta	he
+10:143:3	0	VA-PLI0346	ka	anyone
+10:143:6	0	VA-PLI0033	ya	who
+10:143:8	0	VA-PLI0890	apabodheti	to ward off
+10:143:10	0	VA-PLI0762	bhadra	good
+10:144:2	0	VA-PLI0762	bhadra	good
+10:144:9	0	VA-PLI0034	ca	and
+10:144:11	0	VA-PLI0034	ca	and
+10:144:13	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+10:144:14	0	VA-PLI0034	ca	and
+10:144:18	0	VA-PLI0013	dukkha	suffering
+10:144:18	1	VA-PLI0274	ima	this
+10:144:19	1	VA-PLI0611	appaka	little
+10:145:1	1	VA-PLI0042	hi	indeed
+10:145:10	0	VA-PLI0123	attan	oneself
+10:145:13	0	VA-PLI0811	daṇḍa	punishment
+11:146:0	0	VA-PLI0346	ka	what
+11:146:3	0	VA-PLI0346	ka	what
+11:146:4	0	VA-PLI0178	nicca	always
+11:147:8	0	VA-PLI0033	ya	whose
+11:148:0	0	VA-PLI0920	Uttarā	Uttarā (a nun)
+11:148:1	1	VA-PLI0274	ima	this
+11:148:7	1	VA-PLI0928	anta	end
+11:148:7	2	VA-PLI0042	hi	for
+11:149:1	0	VA-PLI0033	ya	which
+11:149:1	1	VA-PLI0274	ima	these
+11:149:7	0	VA-PLI0012	ta	them
+11:149:9	0	VA-PLI0346	ka	what
+11:150:7	0	VA-PLI0034	ca	and
+11:150:9	0	VA-PLI0034	ca	and
+11:150:12	0	VA-PLI0034	ca	and
+11:151:0	1	VA-PLI0137	devī	queen
+11:151:6	1	VA-PLI0144	api	also
+11:151:9	0	VA-PLI0410	sant	good
+11:151:9	1	VA-PLI0034	ca	but
+11:151:10	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+11:151:14	0	VA-PLI0410	sant	good
+11:151:16	0	VA-PLI0410	sant	good
+11:152:1	2	VA-PLI0274	ima	this
+11:152:6	0	VA-PLI0012	ta	his
+11:152:9	0	VA-PLI0012	ta	his
+11:153:1	1	VA-PLI0291	eka	one
+11:153:6	0	VA-PLI0013	dukkha	painful
+11:154:7	0	VA-PLI0828	tvaṁ	your
+11:154:10	1	VA-PLI0516	kūṭa	roof
+11:155:0	0	VA-PLI0772	Mahādhana	Mahādhana (a rich man's son)
+11:155:1	1	VA-PLI0384	carati	to live
+11:155:7	0	VA-PLI0215	jhāyati	to waste away
+11:156:0	1	VA-PLI0384	carati	to live
+12:157:0	0	VA-PLI0123	attan	oneself
+12:157:1	0	VA-PLI0567	piya	dear
+12:157:3	0	VA-PLI0210	rakkhati	to protect
+12:157:4	0	VA-PLI0012	ta	it
+12:158:1	0	VA-PLI0123	attan	oneself
+12:158:5	0	VA-PLI0416	atha	then
+12:159:1	0	VA-PLI0123	attan	oneself
+12:159:8	0	VA-PLI0123	attan	oneself
+12:159:9	0	VA-PLI0042	hi	for
+12:160:1	0	VA-PLI0123	attan	oneself
+12:160:2	0	VA-PLI0042	hi	indeed
+12:160:3	0	VA-PLI0123	attan	oneself
+12:160:5	0	VA-PLI0346	ka	who
+12:160:6	0	VA-PLI0042	hi	indeed
+12:160:8	0	VA-PLI0048	para	other
+12:160:10	0	VA-PLI0123	attan	oneself
+12:160:11	0	VA-PLI0042	hi	indeed
+12:161:1	0	VA-PLI0123	attan	oneself
+12:161:2	0	VA-PLI0042	hi	indeed
+12:161:4	0	VA-PLI0116	pāpa	evil
+12:161:5	0	VA-PLI0123	attan	oneself
+12:161:6	0	VA-PLI0123	attan	oneself
+12:161:9	3	VA-PLI0005	maya	made of
+12:162:1	0	VA-PLI0033	ya	whose
+12:162:6	0	VA-PLI0012	ta	he
+12:162:7	1	VA-PLI0123	attan	oneself
+12:162:9	0	VA-PLI0012	ta	him
+12:163:0	0	VA-PLI1003	saṅgha	Sangha
+12:163:2	1	VA-PLI0281	sādhu	good
+12:163:3	0	VA-PLI0123	attan	oneself
+12:163:5	0	VA-PLI0034	ca	and
+12:163:6	0	VA-PLI0033	ya	which
+12:163:8	1	VA-PLI0034	ca	and
+12:163:9	0	VA-PLI0281	sādhu	good
+12:163:9	1	VA-PLI0034	ca	and
+12:163:10	0	VA-PLI0012	ta	that
+12:164:0	0	VA-PLI1009	Kāla	Kāla (a monk)
+12:164:1	0	VA-PLI0033	ya	who
+12:164:4	0	VA-PLI0174	ariya	noble one
+12:164:5	0	VA-PLI0003	dhamma	right conduct
+12:164:11	0	VA-PLI0393	phala	fruit
+12:164:13	0	VA-PLI0123	attan	self
+12:165:1	0	VA-PLI0123	attan	oneself
+12:165:2	0	VA-PLI0042	hi	indeed
+12:165:4	0	VA-PLI0116	pāpa	evil
+12:165:5	0	VA-PLI0123	attan	oneself
+12:165:7	0	VA-PLI0123	attan	oneself
+12:165:9	0	VA-PLI0116	pāpa	evil
+12:165:10	0	VA-PLI0123	attan	oneself
+12:166:1	0	VA-PLI0123	attan	oneself
+12:166:1	1	VA-PLI0517	attha	welfare
+12:166:2	0	VA-PLI0048	para	other
+12:166:2	1	VA-PLI0517	attha	welfare
+12:166:3	1	VA-PLI0144	api	even
+12:166:6	0	VA-PLI0123	attan	oneself
+12:166:6	1	VA-PLI0517	attha	welfare
+12:166:7	1	VA-PLI0517	attha	welfare
+12:166:9	0	VA-PLI0123	attan	self
+13:167:0	0	VA-PLI0063	hīna	low
+13:167:1	0	VA-PLI0003	dhamma	thing
+13:168:1	0	VA-PLI1031	uṭṭhahati	to rise
+13:168:3	0	VA-PLI0003	dhamma	right conduct
+13:168:5	0	VA-PLI0384	carati	to live
+13:168:6	0	VA-PLI0003	dhamma	right conduct
+13:168:7	0	VA-PLI0022	sukha	ease
+13:168:9	0	VA-PLI0274	ima	in this
+13:168:11	0	VA-PLI0048	para	beyond
+13:168:12	0	VA-PLI0034	ca	and
+13:169:0	0	VA-PLI0003	dhamma	right conduct
+13:169:1	0	VA-PLI0384	carati	to live
+13:169:4	0	VA-PLI0012	ta	it
+13:169:6	0	VA-PLI0384	carati	to live
+13:169:7	0	VA-PLI0003	dhamma	right conduct
+13:169:8	0	VA-PLI0022	sukha	ease
+13:169:10	0	VA-PLI0274	ima	in this
+13:169:12	0	VA-PLI0048	para	beyond
+13:169:13	0	VA-PLI0034	ca	and
+13:171:0	2	VA-PLI0732	kumāra	son
+13:171:1	0	VA-PLI0406	eti	to come
+13:171:2	1	VA-PLI0274	ima	this
+13:172:1	0	VA-PLI0033	ya	who
+13:172:2	0	VA-PLI0034	ca	and
+13:172:6	0	VA-PLI0012	ta	he
+13:172:8	0	VA-PLI0012	ta	he
+13:172:8	1	VA-PLI0274	ima	this
+13:173:1	0	VA-PLI0033	ya	whose
+13:173:2	0	VA-PLI0116	pāpa	evil
+13:173:4	0	VA-PLI0121	kamma	deed (kamma)
+13:173:5	0	VA-PLI0353	kusala	good
+13:173:7	0	VA-PLI0012	ta	he
+13:173:7	1	VA-PLI0274	ima	this
+13:174:1	1	VA-PLI0439	bhūta	become
+13:174:2	0	VA-PLI0274	ima	this
+13:175:9	0	VA-PLI0031	jināti	to conquer
+13:176:1	0	VA-PLI0291	eka	one
+13:176:2	0	VA-PLI0003	dhamma	principle
+13:176:3	0	VA-PLI1063	atīta	transgressed
+13:176:6	0	VA-PLI0876	vitiṇṇa	given up
+13:176:6	1	VA-PLI0048	para	beyond
+13:176:8	0	VA-PLI0116	pāpa	evil
+13:177:4	0	VA-PLI0240	deva	god
+13:177:11	0	VA-PLI0034	ca	but
+13:177:14	0	VA-PLI0012	ta	by that
+13:177:15	0	VA-PLI0012	ta	he
+13:178:0	2	VA-PLI1009	Kāla	Kāla (a lay son)
+13:178:2	0	VA-PLI0291	eka	one
+13:178:7	1	VA-PLI0393	phala	fruit
+13:178:8	0	VA-PLI1076	vara	better
+14:179:0	0	VA-PLI0033	ya	whose
+14:179:1	0	VA-PLI0321	jita	victory
+14:179:3	0	VA-PLI0321	jita	victory
+14:179:4	0	VA-PLI0033	ya	whose
+14:179:6	0	VA-PLI0346	ka	anyone
+14:179:8	0	VA-PLI0012	ta	that
+14:179:9	0	VA-PLI0548	buddha	Buddha
+14:179:9	2	VA-PLI0928	anta	end
+14:179:9	3	VA-PLI0097	gocara	range
+14:179:10	1	VA-PLI0018	pada	track
+14:179:11	0	VA-PLI0346	ka	by what
+14:179:12	0	VA-PLI0018	pada	track
+14:180:0	0	VA-PLI0033	ya	whose
+14:180:7	0	VA-PLI0012	ta	that
+14:180:8	0	VA-PLI0548	buddha	Buddha
+14:180:8	2	VA-PLI0928	anta	end
+14:180:8	3	VA-PLI0097	gocara	range
+14:180:9	1	VA-PLI0018	pada	track
+14:180:10	0	VA-PLI0346	ka	by what
+14:180:11	0	VA-PLI0018	pada	track
+14:181:0	0	VA-PLI0240	deva	god
+14:181:1	0	VA-PLI0033	ya	those who
+14:181:6	0	VA-PLI0240	deva	god
+14:181:6	1	VA-PLI0144	api	even
+14:181:7	0	VA-PLI0012	ta	them
+14:182:0	1	VA-PLI1089	nāga	serpent (nāga)
+14:182:7	1	VA-PLI0610	savana	hearing
+14:182:9	0	VA-PLI0548	buddha	Buddha
+14:183:1	1	VA-PLI0116	pāpa	wrongdoing
+14:183:3	0	VA-PLI0353	kusala	good
+14:183:6	0	VA-PLI0045	eta	this
+14:183:7	0	VA-PLI0548	buddha	Buddha
+14:184:4	0	VA-PLI0183	nibbāna	nibbana
+14:184:7	0	VA-PLI0548	buddha	Buddha
+14:184:9	0	VA-PLI0042	hi	indeed
+14:184:11	0	VA-PLI0048	para	other
+14:184:15	0	VA-PLI0048	para	other
+14:185:3	0	VA-PLI0034	ca	and
+14:185:6	0	VA-PLI0034	ca	and
+14:185:8	1	VA-PLI0034	ca	and
+14:185:11	0	VA-PLI0034	ca	and
+14:185:13	0	VA-PLI0045	eta	this
+14:185:14	0	VA-PLI0548	buddha	Buddha
+14:186:2	1	VA-PLI0722	vassa	rain
+14:186:4	0	VA-PLI0212	kāma	sensual pleasure
+14:186:7	0	VA-PLI0013	dukkha	painful
+14:186:8	0	VA-PLI0212	kāma	sensual pleasure
+14:187:0	0	VA-PLI0144	api	even
+14:187:2	0	VA-PLI0212	kāma	sensual pleasure
+14:187:4	0	VA-PLI0012	ta	he
+14:188:7	0	VA-PLI0034	ca	and
+14:188:8	0	VA-PLI1120	ārāma	park
+14:189:0	1	VA-PLI0045	eta	this
+14:189:4	1	VA-PLI0045	eta	this
+14:189:6	1	VA-PLI0045	eta	this
+14:189:8	1	VA-PLI0013	dukkha	suffering
+14:190:0	0	VA-PLI0033	ya	who
+14:190:1	0	VA-PLI0034	ca	but
+14:190:2	0	VA-PLI0548	buddha	Buddha
+14:190:2	1	VA-PLI0034	ca	and
+14:190:3	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+14:190:3	1	VA-PLI0034	ca	and
+14:190:4	0	VA-PLI1003	saṅgha	Sangha
+14:190:4	1	VA-PLI0034	ca	and
+14:190:8	0	VA-PLI0174	ariya	noble
+14:190:8	1	VA-PLI0083	sacca	truth
+14:191:0	0	VA-PLI0013	dukkha	suffering
+14:191:1	0	VA-PLI0013	dukkha	suffering
+14:191:2	0	VA-PLI0013	dukkha	suffering
+14:191:3	0	VA-PLI0034	ca	and
+14:191:5	0	VA-PLI0174	ariya	noble
+14:191:6	0	VA-PLI0034	ca	and
+14:191:8	0	VA-PLI0013	dukkha	suffering
+14:191:8	2	VA-PLI0546	gāmin	leading to
+14:192:0	0	VA-PLI0045	eta	this
+14:192:4	0	VA-PLI0045	eta	this
+14:192:6	0	VA-PLI0045	eta	this
+14:192:8	1	VA-PLI0013	dukkha	suffering
+14:193:4	0	VA-PLI0012	ta	he
+14:193:6	0	VA-PLI0437	jāyati	to be born
+14:193:8	0	VA-PLI0012	ta	he
+14:193:9	0	VA-PLI0437	jāyati	to be born
+14:193:11	0	VA-PLI0012	ta	that
+14:193:12	0	VA-PLI0532	kula	family
+14:193:13	0	VA-PLI0022	sukha	in happiness
+14:194:1	0	VA-PLI0022	sukha	pleasant
+14:194:2	0	VA-PLI0548	buddha	Buddha
+14:194:3	0	VA-PLI0022	sukha	pleasant
+14:194:5	0	VA-PLI0022	sukha	pleasant
+14:194:6	0	VA-PLI1003	saṅgha	Sangha
+14:194:10	0	VA-PLI0022	sukha	pleasant
+14:195:3	0	VA-PLI0548	buddha	Buddha
+14:196:0	0	VA-PLI0012	ta	those (people)
+14:196:8	0	VA-PLI1143	saṅkhāti	to calculate
+14:196:9	0	VA-PLI0274	ima	this
+14:196:9	2	VA-PLI0144	api	even
+14:196:10	0	VA-PLI0346	ka	by anyone
+14:196:11	0	VA-PLI0548	buddha	Buddha
+15:200:4	0	VA-PLI0033	ya	whose
+15:200:5	0	VA-PLI0029	ahaṁ	our
+15:200:10	0	VA-PLI0240	deva	god
+15:201:4	0	VA-PLI0013	dukkha	pain
+15:201:8	0	VA-PLI0022	sukha	ease
+15:202:0	1	VA-PLI0532	kula	family
+15:202:2	1	VA-PLI0672	sama	equal
+15:202:5	1	VA-PLI0672	sama	equal
+15:202:6	0	VA-PLI1157	kali	bad luck
+15:202:8	1	VA-PLI0672	sama	equal
+15:202:9	0	VA-PLI0013	dukkha	suffering
+15:202:11	1	VA-PLI0048	para	beyond
+15:202:12	0	VA-PLI0022	sukha	happiness
+15:203:0	0	VA-PLI0291	eka	a certain
+15:203:4	0	VA-PLI0013	dukkha	suffering
+15:203:5	0	VA-PLI0045	eta	this
+15:203:7	1	VA-PLI0439	bhūta	true
+15:203:8	0	VA-PLI0183	nibbāna	nibbana
+15:203:10	0	VA-PLI0022	sukha	happiness
+15:204:7	0	VA-PLI0183	nibbāna	nibbana
+15:204:9	0	VA-PLI0022	sukha	happiness
+15:205:1	1	VA-PLI0382	rasa	flavour
+15:205:3	0	VA-PLI0382	rasa	flavour
+15:205:5	0	VA-PLI0034	ca	and
+15:205:9	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+15:205:9	2	VA-PLI0382	rasa	flavour
+15:206:1	0	VA-PLI0281	sādhu	good
+15:206:2	1	VA-PLI0174	ariya	noble one
+15:206:5	0	VA-PLI0022	sukha	pleasant
+15:206:8	0	VA-PLI0178	nicca	always
+15:207:1	0	VA-PLI0042	hi	indeed
+15:207:2	1	VA-PLI0641	addhan	time
+15:207:4	0	VA-PLI0013	dukkha	painful
+15:207:10	0	VA-PLI0034	ca	but
+15:207:11	0	VA-PLI0022	sukha	pleasant
+15:208:1	0	VA-PLI0042	hi	indeed
+15:208:2	1	VA-PLI0034	ca	and
+15:208:3	1	VA-PLI0034	ca	and
+15:208:4	2	VA-PLI0034	ca	and
+15:208:6	1	VA-PLI0174	ariya	noble one
+15:208:7	0	VA-PLI0012	ta	that
+15:208:12	0	VA-PLI0204	nakkhatta	constellation
+15:208:14	0	VA-PLI0022	sukha	happiness
+16:209:0	1	VA-PLI1182	yoga	concentration
+16:209:1	1	VA-PLI0123	attan	oneself
+16:209:2	0	VA-PLI1182	yoga	concentration
+16:209:2	1	VA-PLI0034	ca	and
+16:209:4	0	VA-PLI0517	attha	welfare
+16:209:6	0	VA-PLI0567	piya	pleasant
+16:209:7	1	VA-PLI0123	attan	oneself
+16:210:1	0	VA-PLI0567	piya	dear
+16:210:3	1	VA-PLI0567	piya	dear
+16:210:5	0	VA-PLI0567	piya	dear
+16:210:7	0	VA-PLI0013	dukkha	painful
+16:210:8	1	VA-PLI0567	piya	dear
+16:210:8	2	VA-PLI0034	ca	and
+16:211:1	0	VA-PLI0567	piya	pleasant
+16:211:4	0	VA-PLI0567	piya	dear
+16:211:4	1	VA-PLI1188	apāya	loss
+16:211:5	0	VA-PLI0042	hi	for
+16:211:8	0	VA-PLI0012	ta	for them
+16:211:11	0	VA-PLI0033	ya	whose
+16:211:13	0	VA-PLI0567	piya	pleasant
+16:211:13	2	VA-PLI0567	piya	pleasant
+16:212:1	0	VA-PLI0567	piya	dear
+16:212:2	0	VA-PLI0437	jāyati	to arise
+16:212:4	0	VA-PLI0567	piya	dear
+16:212:5	0	VA-PLI0437	jāyati	to arise
+16:212:7	0	VA-PLI0567	piya	dear
+16:213:2	0	VA-PLI0437	jāyati	to arise
+16:213:5	0	VA-PLI0437	jāyati	to arise
+16:214:2	0	VA-PLI0437	jāyati	to arise
+16:214:5	0	VA-PLI0437	jāyati	to arise
+16:215:0	1	VA-PLI0732	kumāra	boy
+16:215:1	0	VA-PLI0212	kāma	sensual pleasure
+16:215:2	0	VA-PLI0437	jāyati	to arise
+16:215:4	0	VA-PLI0212	kāma	sensual pleasure
+16:215:5	0	VA-PLI0437	jāyati	to arise
+16:215:7	0	VA-PLI0212	kāma	sensual pleasure
+16:216:2	0	VA-PLI0437	jāyati	to arise
+16:216:5	0	VA-PLI0437	jāyati	to arise
+16:217:2	0	VA-PLI0003	dhamma	right conduct
+16:217:3	0	VA-PLI0083	sacca	truth
+16:217:4	0	VA-PLI0123	attan	oneself
+16:217:5	0	VA-PLI0121	kamma	action
+16:217:7	0	VA-PLI0012	ta	him
+16:217:10	0	VA-PLI0567	piya	dear
+16:218:0	0	VA-PLI0291	eka	a certain
+16:218:1	1	VA-PLI0400	jāta	arisen
+16:218:4	0	VA-PLI0034	ca	and
+16:218:7	0	VA-PLI0212	kāma	sensual pleasure
+16:218:8	0	VA-PLI0034	ca	and
+16:218:10	1	VA-PLI1199	sota	stream
+16:219:7	0	VA-PLI0034	ca	and
+16:220:1	2	VA-PLI0144	api	also
+16:220:2	0	VA-PLI0274	ima	from this
+16:220:4	0	VA-PLI0048	para	beyond
+16:220:8	0	VA-PLI0567	piya	dear
+16:220:11	0	VA-PLI0567	piya	dear
+17:221:6	0	VA-PLI0012	ta	him
+17:221:9	1	VA-PLI1212	anupatati	to befall
+17:221:10	0	VA-PLI0013	dukkha	suffering
+17:222:1	0	VA-PLI0033	ya	who
+17:222:8	0	VA-PLI0012	ta	him
+17:222:8	1	VA-PLI0029	ahaṁ	I
+17:223:0	0	VA-PLI0920	Uttarā	Uttarā (a laywoman)
+17:223:2	0	VA-PLI0031	jināti	to conquer
+17:223:4	1	VA-PLI0281	sādhu	good
+17:223:5	0	VA-PLI0281	sādhu	good
+17:223:6	0	VA-PLI0031	jināti	to conquer
+17:223:7	0	VA-PLI0031	jināti	to conquer
+17:223:10	0	VA-PLI0083	sacca	truth
+17:224:1	0	VA-PLI0083	sacca	truth
+17:224:6	1	VA-PLI0144	api	even
+17:224:8	0	VA-PLI0045	eta	by these
+17:224:10	0	VA-PLI0848	ṭhāna	ground
+17:224:12	0	VA-PLI0240	deva	god
+17:225:0	0	VA-PLI0548	buddha	Buddha
+17:225:2	0	VA-PLI0033	ya	those who
+17:225:4	0	VA-PLI0178	nicca	always
+17:225:7	0	VA-PLI0012	ta	they
+17:225:10	0	VA-PLI0848	ṭhāna	place
+17:226:4	0	VA-PLI0183	nibbāna	nibbana
+17:226:6	0	VA-PLI0517	attha	disappearance
+17:227:1	1	VA-PLI0045	eta	this
+17:227:3	1	VA-PLI0045	eta	this
+17:227:9	2	VA-PLI0144	api	even
+17:228:1	0	VA-PLI0034	ca	and
+17:228:3	0	VA-PLI0034	ca	and
+17:228:6	0	VA-PLI0034	ca	and
+17:229:0	0	VA-PLI0033	ya	whom
+17:230:2	0	VA-PLI0346	ka	who
+17:230:3	0	VA-PLI0012	ta	him
+17:230:5	0	VA-PLI0240	deva	god
+17:230:5	1	VA-PLI0144	api	even
+17:230:6	0	VA-PLI0012	ta	him
+17:230:8	1	VA-PLI0144	api	even
+17:231:2	0	VA-PLI0210	rakkhati	guard
+17:231:10	0	VA-PLI0384	carati	to live
+17:232:1	0	VA-PLI0210	rakkhati	guard
+17:232:9	0	VA-PLI0384	carati	to live
+17:233:1	0	VA-PLI0210	rakkhati	guard
+17:233:9	0	VA-PLI0384	carati	to live
+17:234:9	0	VA-PLI0012	ta	they
+18:235:2	2	VA-PLI0144	api	also
+18:235:3	0	VA-PLI0034	ca	and
+18:235:4	0	VA-PLI0828	tvaṁ	to you
+18:235:6	1	VA-PLI0484	mukha	entrance
+18:235:7	0	VA-PLI0034	ca	and
+18:235:8	0	VA-PLI1260	tiṭṭhati	to stand
+18:235:9	1	VA-PLI0144	api	even
+18:235:10	0	VA-PLI0034	ca	and
+18:235:11	0	VA-PLI0828	tvaṁ	for you
+18:236:0	0	VA-PLI0012	ta	you
+18:236:2	1	VA-PLI0123	attan	oneself
+18:236:10	0	VA-PLI0174	ariya	noble
+18:236:10	1	VA-PLI0228	bhūmi	level
+18:237:0	1	VA-PLI0749	vaya	age
+18:237:1	0	VA-PLI0034	ca	and
+18:237:7	0	VA-PLI0828	tvaṁ	for you
+18:237:10	1	VA-PLI0144	api	even
+18:237:11	0	VA-PLI0034	ca	and
+18:237:12	0	VA-PLI0828	tvaṁ	for you
+18:238:0	0	VA-PLI0012	ta	you
+18:238:2	1	VA-PLI0123	attan	oneself
+18:239:10	1	VA-PLI0123	attan	oneself
+18:240:4	0	VA-PLI0011	tato	from that
+18:240:4	1	VA-PLI1031	uṭṭhahati	to rise
+18:240:5	0	VA-PLI0012	ta	it
+18:240:10	0	VA-PLI0121	kamma	deed (kamma)
+18:240:11	0	VA-PLI1278	nayati	to lead
+18:241:2	0	VA-PLI1280	manta	the Scriptures
+18:241:3	1	VA-PLI0197	uṭṭhāna	exertion
+18:241:6	0	VA-PLI0378	vaṇṇa	beauty
+18:241:9	0	VA-PLI0210	rakkhati	guard
+18:242:9	0	VA-PLI0003	dhamma	quality
+18:242:10	0	VA-PLI0274	ima	in this
+18:242:12	0	VA-PLI0048	para	beyond
+18:242:13	0	VA-PLI0034	ca	and
+18:243:0	0	VA-PLI0011	tato	from that
+18:243:6	0	VA-PLI0045	eta	this
+18:245:1	0	VA-PLI0034	ca	but
+18:245:3	0	VA-PLI0178	nicca	always
+18:246:1	0	VA-PLI0033	ya	who
+18:246:3	1	VA-PLI0034	ca	and
+18:246:7	0	VA-PLI0048	para	another
+18:246:7	2	VA-PLI0034	ca	and
+18:247:0	3	VA-PLI0034	ca	and
+18:247:1	0	VA-PLI0033	ya	who
+18:247:4	0	VA-PLI0043	idha	here
+18:247:5	0	VA-PLI0045	eta	this
+18:247:7	0	VA-PLI1305	mūla	origin
+18:247:9	0	VA-PLI0123	attan	oneself
+18:248:4	0	VA-PLI0116	pāpa	evil
+18:248:4	1	VA-PLI0003	dhamma	conduct
+18:248:7	0	VA-PLI0828	tvaṁ	you
+18:248:9	1	VA-PLI0003	dhamma	right conduct
+18:248:10	0	VA-PLI0034	ca	and
+18:248:12	0	VA-PLI0013	dukkha	suffering
+18:249:6	0	VA-PLI0052	tattha	in that
+18:249:7	0	VA-PLI0033	ya	who
+18:249:8	0	VA-PLI0034	ca	and
+18:249:11	0	VA-PLI0048	para	others
+18:249:14	0	VA-PLI0012	ta	he
+18:250:0	0	VA-PLI0033	ya	whose
+18:250:1	0	VA-PLI0034	ca	but
+18:250:1	1	VA-PLI0045	eta	this
+18:250:3	0	VA-PLI1305	mūla	root
+18:250:5	0	VA-PLI0012	ta	he
+18:251:2	1	VA-PLI0672	sama	equal
+18:251:5	1	VA-PLI0672	sama	equal
+18:251:8	1	VA-PLI0672	sama	equal
+18:251:11	1	VA-PLI0672	sama	equal
+18:252:3	0	VA-PLI0123	attan	oneself
+18:252:6	0	VA-PLI0048	para	others
+18:252:7	0	VA-PLI0042	hi	indeed
+18:252:8	0	VA-PLI0012	ta	he
+18:252:12	0	VA-PLI1323	bhusa	chaff
+18:252:13	0	VA-PLI0123	attan	oneself
+18:252:16	0	VA-PLI1157	kali	unlucky die
+18:253:1	0	VA-PLI0048	para	others
+18:253:2	0	VA-PLI0178	nicca	always
+18:253:5	0	VA-PLI0012	ta	his
+18:253:8	0	VA-PLI0012	ta	he
+18:254:0	0	VA-PLI1331	Subhadda	Subhadda
+18:254:2	0	VA-PLI0018	pada	path
+18:255:1	0	VA-PLI0018	pada	track
+18:255:10	0	VA-PLI0548	buddha	Buddha
+19:256:1	0	VA-PLI0012	ta	by that
+19:256:4	0	VA-PLI0033	ya	by which
+19:256:4	1	VA-PLI0517	attha	case
+19:256:6	0	VA-PLI1278	nayati	to lead (a cause)
+19:256:7	0	VA-PLI0033	ya	he who
+19:256:8	0	VA-PLI0034	ca	but
+19:256:9	0	VA-PLI0517	attha	case
+19:256:10	1	VA-PLI0517	attha	case
+19:256:10	2	VA-PLI0034	ca	and
+19:257:1	0	VA-PLI0003	dhamma	justice
+19:257:2	0	VA-PLI0672	sama	impartially
+19:257:3	0	VA-PLI1278	nayati	to lead
+19:257:4	0	VA-PLI0048	para	others
+19:257:5	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+19:257:6	0	VA-PLI0287	gutta	guardian
+19:258:2	0	VA-PLI0012	ta	by that
+19:259:3	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+19:259:3	1	VA-PLI1347	dhara	knowing by heart
+19:259:7	0	VA-PLI0033	ya	who
+19:259:8	0	VA-PLI0034	ca	but
+19:259:9	1	VA-PLI0144	api	even
+19:259:11	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+19:259:14	0	VA-PLI0012	ta	he
+19:259:16	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+19:259:16	1	VA-PLI1347	dhara	knowing by heart
+19:259:18	0	VA-PLI0033	ya	who
+19:259:19	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+19:260:2	0	VA-PLI0012	ta	by that
+19:260:4	0	VA-PLI0012	ta	he
+19:260:6	0	VA-PLI0033	ya	by which
+19:260:6	1	VA-PLI0274	ima	his
+19:260:10	0	VA-PLI0749	vaya	age
+19:260:11	0	VA-PLI0012	ta	his
+19:261:0	0	VA-PLI0033	ya	in whom
+19:261:1	0	VA-PLI0083	sacca	truth
+19:261:1	1	VA-PLI0034	ca	and
+19:261:2	0	VA-PLI0003	dhamma	right conduct
+19:261:3	0	VA-PLI0034	ca	and
+19:261:7	0	VA-PLI0012	ta	he
+19:262:2	1	VA-PLI0420	matta	mere
+19:262:3	0	VA-PLI0378	vaṇṇa	colour
+19:262:5	0	VA-PLI0281	sādhu	good
+19:263:0	0	VA-PLI0033	ya	whose
+19:263:1	0	VA-PLI0034	ca	but
+19:263:1	1	VA-PLI0045	eta	this
+19:263:3	0	VA-PLI1305	mūla	root
+19:263:5	0	VA-PLI0012	ta	he
+19:263:8	0	VA-PLI0281	sādhu	good
+19:264:9	0	VA-PLI0346	ka	what
+19:265:0	0	VA-PLI0033	ya	he who
+19:265:1	0	VA-PLI0034	ca	but
+19:265:3	0	VA-PLI0116	pāpa	wrongdoing
+19:265:7	0	VA-PLI0042	hi	for
+19:265:8	0	VA-PLI0116	pāpa	wrongdoing
+19:266:2	0	VA-PLI0012	ta	by that
+19:266:4	0	VA-PLI0012	ta	he
+19:266:8	0	VA-PLI0048	para	others
+19:266:10	0	VA-PLI0003	dhamma	practice
+19:267:0	0	VA-PLI0033	ya	who
+19:267:0	1	VA-PLI0043	idha	in this world
+19:267:1	1	VA-PLI0034	ca	and
+19:267:2	0	VA-PLI0116	pāpa	evil
+19:267:2	1	VA-PLI0034	ca	and
+19:267:5	0	VA-PLI1143	saṅkhāti	having considered
+19:267:7	0	VA-PLI0384	carati	to live
+19:267:8	0	VA-PLI0012	ta	he
+19:268:7	0	VA-PLI0033	ya	he who
+19:268:8	0	VA-PLI0034	ca	but
+19:268:11	0	VA-PLI1076	vara	best
+19:269:0	0	VA-PLI0116	pāpa	wrongdoing
+19:269:2	0	VA-PLI0012	ta	he
+19:269:4	0	VA-PLI0012	ta	by that
+19:269:5	0	VA-PLI0012	ta	he
+19:269:7	0	VA-PLI0033	ya	he who
+19:269:12	0	VA-PLI0012	ta	for that reason
+19:270:2	0	VA-PLI0012	ta	by that
+19:270:3	0	VA-PLI0174	ariya	noble
+19:270:5	0	VA-PLI0033	ya	by which
+19:270:7	0	VA-PLI0822	hiṁsati	to kill
+19:270:10	0	VA-PLI0174	ariya	noble
+19:271:0	2	VA-PLI1377	ādi	and so on
+19:271:2	2	VA-PLI0420	matta	mere
+19:271:6	0	VA-PLI0416	atha	nor
+19:272:0	0	VA-PLI0181	phusati	reach
+19:272:1	1	VA-PLI0022	sukha	happiness
+19:272:5	1	VA-PLI0836	patta	attained
+20:273:2	0	VA-PLI0083	sacca	truth
+20:273:4	0	VA-PLI0018	pada	word
+20:273:7	0	VA-PLI0003	dhamma	phenomenon
+20:273:8	1	VA-PLI0034	ca	and
+20:274:0	0	VA-PLI0045	eta	this
+20:274:5	0	VA-PLI0045	eta	this
+20:274:5	1	VA-PLI0042	hi	indeed
+20:274:6	0	VA-PLI0828	tvaṁ	you
+20:274:8	1	VA-PLI0045	eta	this
+20:275:0	0	VA-PLI0045	eta	this
+20:275:0	1	VA-PLI0042	hi	indeed
+20:275:1	0	VA-PLI0828	tvaṁ	you
+20:275:3	0	VA-PLI0013	dukkha	suffering
+20:275:3	1	VA-PLI0928	anta	end
+20:275:6	0	VA-PLI0828	tvaṁ	to you
+20:275:7	0	VA-PLI0029	ahaṁ	by me
+20:276:0	0	VA-PLI0828	tvaṁ	by you
+20:277:0	1	VA-PLI0178	nicca	permanent
+20:277:3	1	VA-PLI0178	nicca	permanent
+20:277:7	0	VA-PLI0416	atha	then
+20:277:9	0	VA-PLI0013	dukkha	suffering
+20:277:10	0	VA-PLI0045	eta	this
+20:278:0	0	VA-PLI0013	dukkha	suffering
+20:278:3	0	VA-PLI0013	dukkha	suffering
+20:278:7	0	VA-PLI0416	atha	then
+20:278:9	0	VA-PLI0013	dukkha	suffering
+20:278:10	0	VA-PLI0045	eta	this
+20:279:0	1	VA-PLI0123	attan	self
+20:279:2	0	VA-PLI0003	dhamma	phenomenon
+20:279:3	1	VA-PLI0123	attan	self
+20:279:7	0	VA-PLI0416	atha	then
+20:279:9	0	VA-PLI0013	dukkha	suffering
+20:279:10	0	VA-PLI0045	eta	this
+20:280:1	0	VA-PLI0197	uṭṭhāna	rising
+20:280:2	1	VA-PLI1031	uṭṭhahati	exert oneself
+20:280:13	0	VA-PLI0316	vindati	find
+20:281:5	0	VA-PLI0034	ca	and
+20:281:6	2	VA-PLI0353	kusala	good
+20:281:8	0	VA-PLI0045	eta	these
+20:281:10	0	VA-PLI0121	kamma	action
+20:282:1	0	VA-PLI1182	yoga	concentration
+20:282:3	0	VA-PLI0437	jāyati	to arise
+20:282:5	1	VA-PLI1182	yoga	concentration
+20:282:7	0	VA-PLI0045	eta	this
+20:282:12	0	VA-PLI0034	ca	and
+20:282:13	1	VA-PLI0123	attan	oneself
+20:283:6	0	VA-PLI0437	jāyati	to arise
+20:283:9	1	VA-PLI0034	ca	and
+20:283:10	0	VA-PLI1415	vanatha	thicket
+20:283:10	1	VA-PLI0034	ca	and
+20:284:0	0	VA-PLI0495	yāva	as long as
+20:284:1	0	VA-PLI0042	hi	indeed
+20:284:2	0	VA-PLI1415	vanatha	desire
+20:284:5	1	VA-PLI0420	matta	measure
+20:284:5	2	VA-PLI0144	api	even
+20:284:10	0	VA-PLI0012	ta	he
+20:285:2	1	VA-PLI0123	attan	oneself
+20:285:8	0	VA-PLI0183	nibbāna	nibbana
+20:285:9	0	VA-PLI1428	sugata	the Buddha
+20:286:0	0	VA-PLI0772	Mahādhana	Mahādhana (a merchant)
+20:286:1	0	VA-PLI0043	idha	here
+20:286:2	0	VA-PLI0722	vassa	rainy season
+20:286:4	0	VA-PLI0043	idha	here
+20:287:1	0	VA-PLI0012	ta	that
+20:288:7	1	VA-PLI0144	api	even
+20:289:0	0	VA-PLI0045	eta	this
+20:289:0	1	VA-PLI0517	attha	meaning
+20:289:4	0	VA-PLI0183	nibbāna	nibbana
+21:290:0	1	VA-PLI0022	sukha	happiness
+21:290:4	0	VA-PLI0022	sukha	happiness
+21:290:6	1	VA-PLI0022	sukha	happiness
+21:290:10	0	VA-PLI0022	sukha	happiness
+21:291:1	0	VA-PLI0048	para	others
+21:291:1	1	VA-PLI0013	dukkha	suffering
+21:291:2	0	VA-PLI0123	attan	oneself
+21:291:3	0	VA-PLI0022	sukha	happiness
+21:291:4	2	VA-PLI1450	saṁsaṭṭha	associating with
+21:291:6	0	VA-PLI0012	ta	he
+21:292:1	0	VA-PLI0033	ya	what
+21:292:1	1	VA-PLI0042	hi	indeed
+21:292:9	0	VA-PLI0012	ta	their
+21:293:0	0	VA-PLI0033	ya	whose
+21:293:0	1	VA-PLI0034	ca	but
+21:293:2	0	VA-PLI0178	nicca	always
+21:293:6	0	VA-PLI0012	ta	they
+21:293:13	0	VA-PLI0517	attha	disappearance
+21:294:3	0	VA-PLI0519	hanati	to kill
+21:294:6	0	VA-PLI0034	ca	and
+21:294:10	0	VA-PLI0519	hanati	to kill
+21:295:2	0	VA-PLI0519	hanati	to kill
+21:295:5	0	VA-PLI0034	ca	and
+21:295:8	0	VA-PLI0519	hanati	to kill
+21:296:5	0	VA-PLI0033	ya	whose
+21:296:7	0	VA-PLI0034	ca	and
+21:296:9	0	VA-PLI0034	ca	and
+21:296:10	0	VA-PLI0178	nicca	always
+21:296:11	0	VA-PLI0548	buddha	Buddha
+21:297:4	0	VA-PLI0033	ya	whose
+21:297:6	0	VA-PLI0034	ca	and
+21:297:8	0	VA-PLI0034	ca	and
+21:297:9	0	VA-PLI0178	nicca	always
+21:297:10	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+21:298:4	0	VA-PLI0033	ya	whose
+21:298:6	0	VA-PLI0034	ca	and
+21:298:8	0	VA-PLI0034	ca	and
+21:298:9	0	VA-PLI0178	nicca	always
+21:298:10	0	VA-PLI1003	saṅgha	Sangha
+21:299:4	0	VA-PLI0033	ya	whose
+21:299:6	0	VA-PLI0034	ca	and
+21:299:8	0	VA-PLI0034	ca	and
+21:299:9	0	VA-PLI0178	nicca	always
+21:300:4	0	VA-PLI0033	ya	whose
+21:300:6	0	VA-PLI0034	ca	and
+21:300:8	0	VA-PLI0034	ca	and
+21:301:4	0	VA-PLI0033	ya	whose
+21:301:6	0	VA-PLI0034	ca	and
+21:301:8	0	VA-PLI0034	ca	and
+21:302:5	0	VA-PLI0013	dukkha	painful
+21:302:6	0	VA-PLI0013	dukkha	painful
+21:302:7	0	VA-PLI0013	dukkha	suffering
+21:302:10	0	VA-PLI0034	ca	and
+21:302:13	0	VA-PLI0034	ca	and
+21:302:14	0	VA-PLI0013	dukkha	suffering
+21:303:1	0	VA-PLI0072	saddha	faithful
+21:303:4	2	VA-PLI1477	samappita	possessed of
+21:303:5	0	VA-PLI0033	ya	whatever
+21:303:6	0	VA-PLI0033	ya	whatever
+21:303:9	0	VA-PLI0052	tattha	there
+21:303:10	0	VA-PLI0052	tattha	there
+21:304:2	0	VA-PLI0410	sant	good
+21:304:6	1	VA-PLI0410	sant	good
+21:305:1	0	VA-PLI0291	eka	alone
+21:305:2	0	VA-PLI0291	eka	alone
+21:305:3	0	VA-PLI0291	eka	alone
+21:305:4	0	VA-PLI0384	carati	to go about
+21:305:5	0	VA-PLI0291	eka	alone
+21:305:6	1	VA-PLI0123	attan	oneself
+21:305:7	1	VA-PLI0928	anta	edge
+22:306:0	1	VA-PLI0439	bhūta	true
+22:306:3	0	VA-PLI0033	ya	who
+22:306:4	1	VA-PLI0144	api	also
+22:306:8	0	VA-PLI0034	ca	and
+22:306:9	1	VA-PLI0144	api	also
+22:306:10	0	VA-PLI0012	ta	they
+22:306:12	0	VA-PLI0672	sama	equal
+22:306:14	1	VA-PLI0121	kamma	character
+22:307:0	1	VA-PLI0393	phala	result
+22:307:3	0	VA-PLI0116	pāpa	evil
+22:307:3	1	VA-PLI0003	dhamma	conduct
+22:307:5	0	VA-PLI0116	pāpa	evil
+22:307:6	0	VA-PLI0116	pāpa	evil
+22:307:7	0	VA-PLI0121	kamma	deed (kamma)
+22:307:9	0	VA-PLI0012	ta	they
+22:308:6	0	VA-PLI0033	ya	than that
+22:309:2	0	VA-PLI0848	ṭhāna	condition
+22:309:6	0	VA-PLI0048	para	another
+22:310:1	0	VA-PLI0034	ca	and
+22:310:2	0	VA-PLI0660	gati	state
+22:310:3	0	VA-PLI0034	ca	and
+22:310:8	0	VA-PLI0034	ca	and
+22:310:11	0	VA-PLI0034	ca	and
+22:310:12	0	VA-PLI0811	daṇḍa	punishment
+22:310:13	0	VA-PLI0852	garuka	heavy
+22:310:17	0	VA-PLI0048	para	another
+22:312:0	0	VA-PLI0033	ya	whatever
+22:312:1	0	VA-PLI0346	ka	whatever
+22:312:3	0	VA-PLI0121	kamma	action
+22:312:4	1	VA-PLI0034	ca	and
+22:312:5	0	VA-PLI0033	ya	whatever
+22:312:10	0	VA-PLI0012	ta	that
+22:312:12	1	VA-PLI0393	phala	fruit
+22:313:2	1	VA-PLI0012	ta	it
+22:313:3	1	VA-PLI0012	ta	it
+22:313:6	0	VA-PLI0042	hi	for
+22:313:10	0	VA-PLI0789	rajo	impurity
+22:314:7	1	VA-PLI0034	ca	but
+22:314:10	0	VA-PLI0033	ya	which
+22:315:4	0	VA-PLI0287	gutta	guarded
+22:315:8	0	VA-PLI0123	attan	oneself
+22:315:10	0	VA-PLI0828	tvaṁ	you
+22:315:12	0	VA-PLI1525	upātigacchati	pass by
+22:315:13	1	VA-PLI1063	atīta	past
+22:315:14	0	VA-PLI0042	hi	for
+22:315:17	0	VA-PLI1477	samappita	consigned
+22:317:3	0	VA-PLI0034	ca	and
+22:318:4	0	VA-PLI0034	ca	and
+22:319:0	1	VA-PLI0034	ca	and
+22:319:3	2	VA-PLI0034	ca	and
+23:320:0	0	VA-PLI0029	ahaṁ	I
+23:320:1	0	VA-PLI1089	nāga	elephant
+23:320:9	0	VA-PLI0042	hi	for
+23:321:1	0	VA-PLI1278	nayati	to lead
+23:321:8	0	VA-PLI0033	ya	who
+23:322:0	0	VA-PLI1076	vara	best
+23:322:3	0	VA-PLI0034	ca	and
+23:322:6	0	VA-PLI0034	ca	and
+23:322:7	1	VA-PLI1089	nāga	elephant
+23:322:8	0	VA-PLI0123	attan	self
+23:322:9	0	VA-PLI0011	tato	from that
+23:322:10	0	VA-PLI1076	vara	better
+23:323:2	0	VA-PLI0042	hi	indeed
+23:323:3	0	VA-PLI0045	eta	by these
+23:323:8	1	VA-PLI0123	attan	oneself
+23:324:2	0	VA-PLI1545	nāma	by name
+23:324:4	1	VA-PLI0851	bhedana	breaking
+23:324:11	0	VA-PLI1089	nāga	elephant
+23:325:5	0	VA-PLI0034	ca	and
+23:326:1	0	VA-PLI0274	ima	this
+23:326:3	1	VA-PLI0384	carati	to go about
+23:326:5	0	VA-PLI0033	ya	by which (way)
+23:326:6	1	VA-PLI0212	kāma	desire
+23:326:7	1	VA-PLI0022	sukha	liking
+23:326:8	0	VA-PLI0012	ta	it
+23:326:8	2	VA-PLI0029	ahaṁ	I
+23:326:9	0	VA-PLI0557	niggaṇhāti	to restrain
+23:327:5	1	VA-PLI0123	attan	oneself
+23:328:6	0	VA-PLI0384	carati	to go about
+23:328:7	0	VA-PLI0281	sādhu	good
+23:328:11	0	VA-PLI0384	carati	to go about
+23:328:12	0	VA-PLI0012	ta	with him
+23:329:6	0	VA-PLI0384	carati	to go about
+23:329:7	0	VA-PLI0281	sādhu	good
+23:329:12	0	VA-PLI0291	eka	alone
+23:329:13	0	VA-PLI0384	carati	to go about
+23:329:15	0	VA-PLI1089	nāga	elephant
+23:330:0	0	VA-PLI0291	eka	alone
+23:330:6	0	VA-PLI0291	eka	alone
+23:330:7	0	VA-PLI0384	carati	to go about
+23:330:9	0	VA-PLI0034	ca	and
+23:330:10	0	VA-PLI0116	pāpa	wrongdoing
+23:330:14	0	VA-PLI1089	nāga	elephant
+23:331:1	0	VA-PLI0517	attha	need
+23:331:2	0	VA-PLI0400	jāta	arisen
+23:331:3	0	VA-PLI0022	sukha	pleasant
+23:331:6	0	VA-PLI0022	sukha	pleasant
+23:331:7	0	VA-PLI0033	ya	which
+23:331:10	0	VA-PLI0022	sukha	pleasant
+23:331:13	0	VA-PLI0013	dukkha	suffering
+23:331:14	0	VA-PLI0022	sukha	pleasant
+23:332:0	0	VA-PLI0022	sukha	pleasant
+23:332:5	0	VA-PLI0022	sukha	pleasant
+23:332:6	0	VA-PLI0022	sukha	pleasant
+23:332:11	0	VA-PLI0022	sukha	pleasant
+23:333:0	0	VA-PLI0022	sukha	pleasant
+23:333:1	0	VA-PLI0495	yāva	as far as
+23:333:4	0	VA-PLI0022	sukha	pleasant
+23:333:7	0	VA-PLI0022	sukha	pleasant
+23:333:10	0	VA-PLI0116	pāpa	wrongdoing
+23:333:12	0	VA-PLI0022	sukha	pleasant
+23:333:13	0	VA-PLI1089	nāga	elephant
+24:334:6	0	VA-PLI0012	ta	he
+24:334:10	0	VA-PLI0393	phala	fruit
+24:335:0	0	VA-PLI0033	ya	whom
+24:335:1	0	VA-PLI0045	eta	this
+24:335:8	0	VA-PLI0012	ta	his
+24:336:0	0	VA-PLI0033	ya	he who
+24:336:1	0	VA-PLI0034	ca	but
+24:336:1	1	VA-PLI0045	eta	this
+24:336:8	0	VA-PLI0012	ta	from him
+24:337:0	0	VA-PLI0012	ta	that
+24:337:1	0	VA-PLI0828	tvaṁ	to you
+24:337:3	0	VA-PLI0762	bhadra	hail to thee
+24:337:4	0	VA-PLI0828	tvaṁ	to you
+24:337:8	0	VA-PLI1305	mūla	origin
+24:337:10	1	VA-PLI0517	attha	need
+24:337:13	0	VA-PLI0828	tvaṁ	you
+24:337:15	0	VA-PLI1199	sota	stream
+24:338:1	1	VA-PLI0144	api	even
+24:338:2	0	VA-PLI1305	mūla	root
+24:338:5	1	VA-PLI0144	api	even
+24:338:9	1	VA-PLI0144	api	also
+24:338:13	0	VA-PLI0013	dukkha	suffering
+24:338:13	1	VA-PLI0274	ima	this
+24:339:0	0	VA-PLI0033	ya	whose
+24:339:2	0	VA-PLI1199	sota	stream
+24:339:3	1	VA-PLI0610	savana	flowing
+24:339:4	0	VA-PLI1323	bhusa	strong
+24:340:2	0	VA-PLI1199	sota	stream
+24:340:4	0	VA-PLI0793	uppajjati	to arise
+24:340:5	0	VA-PLI1260	tiṭṭhati	to stay
+24:340:6	0	VA-PLI0012	ta	that
+24:340:6	1	VA-PLI0034	ca	and
+24:340:9	0	VA-PLI0400	jāta	born
+24:340:10	0	VA-PLI1305	mūla	root
+24:341:2	0	VA-PLI0034	ca	and
+24:341:6	0	VA-PLI0012	ta	they
+24:341:8	0	VA-PLI0022	sukha	happiness
+24:341:9	0	VA-PLI0012	ta	they
+24:342:7	0	VA-PLI0013	dukkha	suffering
+24:343:10	1	VA-PLI0123	attan	oneself
+24:344:1	0	VA-PLI0033	ya	who
+24:344:7	0	VA-PLI0012	ta	that
+24:344:8	1	VA-PLI0406	eti	to come
+24:345:2	0	VA-PLI0012	ta	that
+24:345:6	0	VA-PLI0033	ya	which
+24:345:7	2	VA-PLI0034	ca	and
+24:345:12	0	VA-PLI0034	ca	and
+24:345:13	0	VA-PLI0033	ya	which
+24:346:0	0	VA-PLI0045	eta	this
+24:346:7	0	VA-PLI0045	eta	this
+24:346:7	1	VA-PLI0144	api	even
+24:346:11	0	VA-PLI0212	kāma	sensual pleasure
+24:346:11	1	VA-PLI0022	sukha	happiness
+24:347:0	0	VA-PLI1646	Khemā	Khemā
+24:347:1	0	VA-PLI0033	ya	those who
+24:347:2	2	VA-PLI1212	anupatati	to follow
+24:347:3	0	VA-PLI1199	sota	stream
+24:347:7	0	VA-PLI0045	eta	this
+24:347:7	1	VA-PLI0144	api	even
+24:347:12	1	VA-PLI0013	dukkha	suffering
+24:348:1	0	VA-PLI1650	muñcati	to give up
+24:348:3	0	VA-PLI1650	muñcati	to give up
+24:348:6	0	VA-PLI1650	muñcati	to give up
+24:349:4	0	VA-PLI0055	subha	beautiful
+24:349:8	0	VA-PLI0045	eta	this one
+24:350:1	0	VA-PLI0034	ca	but
+24:350:2	0	VA-PLI0033	ya	who
+24:350:4	1	VA-PLI0055	subha	beautiful
+24:350:8	0	VA-PLI0045	eta	this one
+24:350:12	0	VA-PLI0045	eta	this one
+24:351:7	1	VA-PLI0274	ima	this
+24:352:2	1	VA-PLI0018	pada	word
+24:352:7	0	VA-PLI0034	ca	and
+24:352:8	0	VA-PLI0012	ta	he
+24:353:2	2	VA-PLI0029	ahaṁ	I
+24:353:4	0	VA-PLI0003	dhamma	phenomenon
+24:353:11	0	VA-PLI0346	ka	whom
+24:354:2	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+24:354:3	0	VA-PLI0031	jināti	to surpass
+24:354:4	1	VA-PLI0382	rasa	flavour
+24:354:5	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+24:354:5	1	VA-PLI0382	rasa	flavour
+24:354:6	0	VA-PLI0031	jināti	to surpass
+24:354:8	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+24:354:9	0	VA-PLI0031	jināti	to surpass
+24:354:11	1	VA-PLI0013	dukkha	suffering
+24:354:12	0	VA-PLI0031	jināti	to conquer
+24:355:1	0	VA-PLI0519	hanati	to destroy
+24:355:5	0	VA-PLI0034	ca	but
+24:355:9	0	VA-PLI0519	hanati	to destroy
+24:355:11	0	VA-PLI0123	attan	oneself
+24:356:4	0	VA-PLI0274	ima	this
+24:356:7	0	VA-PLI0042	hi	indeed
+24:356:11	1	VA-PLI0393	phala	fruit
+24:357:3	0	VA-PLI0274	ima	this
+24:357:6	0	VA-PLI0042	hi	indeed
+24:357:10	1	VA-PLI0393	phala	fruit
+24:358:3	0	VA-PLI0274	ima	this
+24:358:6	0	VA-PLI0042	hi	indeed
+24:358:10	1	VA-PLI0393	phala	fruit
+24:359:3	0	VA-PLI0274	ima	this
+24:359:6	0	VA-PLI0042	hi	indeed
+24:359:10	1	VA-PLI0393	phala	fruit
+25:360:2	0	VA-PLI0281	sādhu	good
+25:360:3	0	VA-PLI0281	sādhu	good
+25:360:4	0	VA-PLI1199	sota	ear
+25:360:8	0	VA-PLI0281	sādhu	good
+25:360:9	0	VA-PLI0281	sādhu	good
+25:361:2	0	VA-PLI0281	sādhu	good
+25:361:3	0	VA-PLI0281	sādhu	good
+25:361:8	0	VA-PLI0281	sādhu	good
+25:361:9	0	VA-PLI0281	sādhu	good
+25:361:15	1	VA-PLI0013	dukkha	suffering
+25:362:7	0	VA-PLI0291	eka	alone
+25:362:9	0	VA-PLI0012	ta	him
+25:363:1	0	VA-PLI0033	ya	who
+25:363:2	0	VA-PLI0484	mukha	mouth
+25:363:4	0	VA-PLI1280	manta	wisdom
+25:363:6	0	VA-PLI0517	attha	meaning
+25:363:7	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+25:363:7	1	VA-PLI0034	ca	and
+25:363:10	0	VA-PLI0012	ta	his
+25:364:1	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+25:364:1	1	VA-PLI1120	ārāma	pleasure
+25:364:2	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+25:364:3	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+25:364:5	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+25:365:5	0	VA-PLI0384	carati	to live
+25:366:0	2	VA-PLI0144	api	even
+25:366:5	0	VA-PLI0012	ta	him
+25:366:7	0	VA-PLI0240	deva	god
+25:367:0	1	VA-PLI0501	agga	best part
+25:367:3	0	VA-PLI0033	ya	whose
+25:367:6	1	VA-PLI0410	sant	existing
+25:367:7	0	VA-PLI0034	ca	and
+25:367:10	0	VA-PLI0012	ta	he
+25:368:2	0	VA-PLI0033	ya	who
+25:368:5	0	VA-PLI0548	buddha	Buddha
+25:368:7	0	VA-PLI0018	pada	path
+25:368:8	0	VA-PLI0448	santa	peaceful
+25:368:10	0	VA-PLI0022	sukha	pleasant
+25:369:2	0	VA-PLI0274	ima	this
+25:369:5	0	VA-PLI0828	tvaṁ	by you
+25:369:6	0	VA-PLI0277	lahu	quickly
+25:369:6	1	VA-PLI0406	eti	to go
+25:369:8	1	VA-PLI0034	ca	and
+25:369:9	1	VA-PLI0034	ca	and
+25:369:10	0	VA-PLI0011	tato	further
+25:369:11	0	VA-PLI0183	nibbāna	nibbana
+25:369:11	1	VA-PLI0406	eti	to go
+25:370:5	0	VA-PLI0034	ca	and
+25:371:0	0	VA-PLI0215	jhāyati	to meditate
+25:371:5	0	VA-PLI0828	tvaṁ	your
+25:371:6	0	VA-PLI0212	kāma	sensual pleasure
+25:371:6	1	VA-PLI0399	guṇa	strand
+25:371:15	0	VA-PLI0013	dukkha	suffering
+25:371:15	1	VA-PLI0274	ima	this
+25:372:5	1	VA-PLI0215	jhāyati	to meditate
+25:372:6	0	VA-PLI0033	ya	in whom
+25:372:7	1	VA-PLI0034	ca	and
+25:372:9	0	VA-PLI0034	ca	and
+25:372:10	0	VA-PLI0012	ta	he
+25:372:12	0	VA-PLI0183	nibbāna	nibbana
+25:373:2	0	VA-PLI0448	santa	peaceful
+25:373:8	0	VA-PLI0003	dhamma	phenomenon
+25:374:4	1	VA-PLI0749	vaya	decay
+25:374:8	0	VA-PLI0012	ta	that
+25:375:0	0	VA-PLI0627	tatra	there
+25:375:0	1	VA-PLI0274	ima	this
+25:375:0	2	VA-PLI1377	ādi	beginning
+25:375:2	0	VA-PLI0043	idha	here
+25:375:8	0	VA-PLI0034	ca	and
+25:376:6	1	VA-PLI0353	kusala	good
+25:376:8	0	VA-PLI0011	tato	further
+25:376:10	0	VA-PLI0013	dukkha	suffering
+25:376:10	1	VA-PLI0928	anta	end
+25:377:7	1	VA-PLI0034	ca	and
+25:377:8	1	VA-PLI0034	ca	and
+25:378:1	0	VA-PLI0448	santa	peaceful
+25:378:2	0	VA-PLI0448	santa	peaceful
+25:379:0	0	VA-PLI1729	Naṅgalakula	Naṅgalakula
+25:379:1	0	VA-PLI0123	attan	oneself
+25:379:2	1	VA-PLI0123	attan	oneself
+25:379:4	0	VA-PLI0123	attan	oneself
+25:379:5	0	VA-PLI0012	ta	he
+25:379:6	0	VA-PLI0123	attan	self
+25:379:6	1	VA-PLI0287	gutta	guarded
+25:379:8	0	VA-PLI0022	sukha	happily
+25:380:0	0	VA-PLI0123	attan	oneself
+25:380:1	0	VA-PLI0042	hi	indeed
+25:380:2	0	VA-PLI0123	attan	oneself
+25:380:4	0	VA-PLI0346	ka	who
+25:380:5	0	VA-PLI0042	hi	indeed
+25:380:7	0	VA-PLI0048	para	other
+25:380:9	0	VA-PLI0123	attan	oneself
+25:380:10	0	VA-PLI0042	hi	indeed
+25:380:11	0	VA-PLI0123	attan	oneself
+25:380:12	0	VA-PLI0660	gati	destiny
+25:380:14	1	VA-PLI0123	attan	oneself
+25:380:16	0	VA-PLI0762	bhadra	good
+25:381:4	0	VA-PLI0548	buddha	Buddha
+25:381:6	0	VA-PLI0018	pada	path
+25:381:7	0	VA-PLI0448	santa	peaceful
+25:381:9	0	VA-PLI0022	sukha	pleasant
+25:382:1	0	VA-PLI0033	ya	who
+25:382:6	0	VA-PLI0548	buddha	Buddha
+25:382:7	0	VA-PLI0012	ta	he
+25:382:7	1	VA-PLI0274	ima	this
+26:383:1	0	VA-PLI1199	sota	stream
+26:383:3	0	VA-PLI0212	kāma	sensual pleasure
+26:384:3	0	VA-PLI0003	dhamma	phenomenon
+26:384:7	0	VA-PLI0416	atha	then
+26:384:7	1	VA-PLI0274	ima	his
+26:384:10	0	VA-PLI0517	attha	disappearance
+26:385:1	0	VA-PLI0033	ya	for whom
+26:385:10	0	VA-PLI0012	ta	him
+26:385:10	1	VA-PLI0029	ahaṁ	I
+26:386:4	1	VA-PLI0517	attha	welfare
+26:386:5	0	VA-PLI0012	ta	him
+26:386:5	1	VA-PLI0029	ahaṁ	I
+26:387:12	0	VA-PLI0416	atha	but
+26:387:14	0	VA-PLI0548	buddha	Buddha
+26:388:1	1	VA-PLI0116	pāpa	evil
+26:388:6	1	VA-PLI0123	attan	oneself
+26:389:4	1	VA-PLI0274	ima	at him
+26:389:5	0	VA-PLI1650	muñcati	to let loose
+26:389:10	0	VA-PLI0011	tato	further
+26:389:12	0	VA-PLI0033	ya	of him who
+26:389:12	1	VA-PLI0274	ima	on him
+26:389:13	0	VA-PLI1650	muñcati	to let loose
+26:390:1	1	VA-PLI0045	eta	this
+26:390:1	3	VA-PLI0346	ka	any
+26:390:6	0	VA-PLI0567	piya	pleasant
+26:390:11	0	VA-PLI0011	tato	from that
+26:390:12	0	VA-PLI0011	tato	from that
+26:390:14	0	VA-PLI0013	dukkha	suffering
+26:391:1	0	VA-PLI0033	ya	whose
+26:391:9	0	VA-PLI0848	ṭhāna	ground
+26:391:10	0	VA-PLI0012	ta	him
+26:391:10	1	VA-PLI0029	ahaṁ	I
+26:392:1	0	VA-PLI0033	ya	from whom
+26:392:2	0	VA-PLI0003	dhamma	Dhamma (the teaching)
+26:392:6	0	VA-PLI0012	ta	him
+26:393:9	0	VA-PLI0033	ya	in whom
+26:393:10	0	VA-PLI0083	sacca	truth
+26:393:10	1	VA-PLI0034	ca	and
+26:393:11	0	VA-PLI0003	dhamma	right conduct
+26:393:12	0	VA-PLI0034	ca	and
+26:393:13	0	VA-PLI0012	ta	he
+26:393:15	0	VA-PLI0012	ta	he
+26:393:16	0	VA-PLI0034	ca	and
+26:394:1	0	VA-PLI0346	ka	what
+26:394:2	0	VA-PLI0828	tvaṁ	to you
+26:394:5	0	VA-PLI0346	ka	what
+26:394:6	0	VA-PLI0828	tvaṁ	to you
+26:394:9	0	VA-PLI0828	tvaṁ	your
+26:395:1	1	VA-PLI1347	dhara	wearing
+26:395:5	0	VA-PLI0291	eka	alone
+26:395:7	0	VA-PLI0215	jhāyati	to meditate
+26:395:8	0	VA-PLI0012	ta	him
+26:395:8	1	VA-PLI0029	ahaṁ	I
+26:396:0	0	VA-PLI0291	eka	a certain
+26:396:2	0	VA-PLI0034	ca	and
+26:396:2	1	VA-PLI0029	ahaṁ	I
+26:396:8	0	VA-PLI1545	nāma	by name
+26:396:9	0	VA-PLI0012	ta	he
+26:396:16	0	VA-PLI0012	ta	him
+26:396:16	1	VA-PLI0029	ahaṁ	I
+26:397:3	0	VA-PLI0033	ya	who
+26:397:9	0	VA-PLI0012	ta	him
+26:397:9	1	VA-PLI0029	ahaṁ	I
+26:398:3	1	VA-PLI0034	ca	and
+26:398:7	0	VA-PLI0548	buddha	awakened one
+26:398:8	0	VA-PLI0012	ta	him
+26:398:8	1	VA-PLI0029	ahaṁ	I
+26:399:2	2	VA-PLI0034	ca	and
+26:399:4	0	VA-PLI0033	ya	who
+26:399:8	0	VA-PLI0012	ta	him
+26:399:8	1	VA-PLI0029	ahaṁ	I
+26:400:7	0	VA-PLI0012	ta	him
+26:400:7	1	VA-PLI0029	ahaṁ	I
+26:401:2	1	VA-PLI0836	patta	leaf
+26:401:3	1	VA-PLI0501	agga	tip
+26:401:5	0	VA-PLI0033	ya	who
+26:401:8	0	VA-PLI0212	kāma	sensual pleasure
+26:401:9	0	VA-PLI0012	ta	him
+26:401:9	1	VA-PLI0029	ahaṁ	I
+26:402:1	0	VA-PLI0033	ya	who
+26:402:2	0	VA-PLI0013	dukkha	suffering
+26:402:4	0	VA-PLI0043	idha	here
+26:402:5	1	VA-PLI0123	attan	oneself
+26:402:8	0	VA-PLI0012	ta	him
+26:402:8	1	VA-PLI0029	ahaṁ	I
+26:403:0	0	VA-PLI1646	Khemā	Khemā
+26:403:5	1	VA-PLI0517	attha	welfare
+26:403:6	0	VA-PLI0012	ta	him
+26:403:6	1	VA-PLI0029	ahaṁ	I
+26:404:1	1	VA-PLI1450	saṁsaṭṭha	living in society
+26:404:4	0	VA-PLI0034	ca	and
+26:404:6	0	VA-PLI0012	ta	him
+26:404:6	1	VA-PLI0029	ahaṁ	I
+26:405:2	0	VA-PLI0811	daṇḍa	punishment
+26:405:3	0	VA-PLI0439	bhūta	beings
+26:405:6	0	VA-PLI0034	ca	and
+26:405:7	0	VA-PLI0033	ya	who
+26:405:9	0	VA-PLI0519	hanati	to kill
+26:405:12	0	VA-PLI0012	ta	him
+26:405:12	1	VA-PLI0029	ahaṁ	I
+26:406:3	0	VA-PLI0123	attan	taken up
+26:406:3	1	VA-PLI0811	daṇḍa	stick
+26:406:7	0	VA-PLI0012	ta	him
+26:406:7	1	VA-PLI0029	ahaṁ	I
+26:407:1	0	VA-PLI0033	ya	whose
+26:407:3	0	VA-PLI0034	ca	and
+26:407:5	0	VA-PLI0034	ca	and
+26:407:8	0	VA-PLI0034	ca	and
+26:407:11	1	VA-PLI0501	agga	tip
+26:407:12	0	VA-PLI0012	ta	him
+26:407:12	1	VA-PLI0029	ahaṁ	I
+26:408:4	0	VA-PLI0083	sacca	true
+26:408:5	0	VA-PLI0033	ya	by which
+26:408:7	0	VA-PLI0346	ka	anyone
+26:408:8	0	VA-PLI0012	ta	him
+26:408:8	1	VA-PLI0029	ahaṁ	I
+26:409:1	0	VA-PLI0033	ya	who
+26:409:1	1	VA-PLI0043	idha	here
+26:409:8	0	VA-PLI0055	subha	beautiful
+26:409:8	2	VA-PLI0055	subha	beautiful
+26:409:12	0	VA-PLI0012	ta	him
+26:409:12	1	VA-PLI0029	ahaṁ	I
+26:410:2	0	VA-PLI0033	ya	whose
+26:410:5	0	VA-PLI0274	ima	in this
+26:410:7	0	VA-PLI0048	para	beyond
+26:410:8	0	VA-PLI0034	ca	and
+26:410:11	0	VA-PLI0012	ta	him
+26:410:11	1	VA-PLI0029	ahaṁ	I
+26:411:1	0	VA-PLI0033	ya	whose
+26:411:7	0	VA-PLI0012	ta	him
+26:411:7	1	VA-PLI0029	ahaṁ	I
+26:412:1	0	VA-PLI0033	ya	who
+26:412:1	1	VA-PLI0043	idha	here
+26:412:2	1	VA-PLI0034	ca	and
+26:412:3	0	VA-PLI0116	pāpa	evil
+26:412:3	1	VA-PLI0034	ca	and
+26:412:5	1	VA-PLI1525	upātigacchati	to overcome
+26:412:9	0	VA-PLI0012	ta	him
+26:412:9	1	VA-PLI0029	ahaṁ	I
+26:413:6	0	VA-PLI0012	ta	him
+26:413:6	1	VA-PLI0029	ahaṁ	I
+26:414:1	0	VA-PLI0033	ya	who
+26:414:1	1	VA-PLI0274	ima	this
+26:414:13	0	VA-PLI0012	ta	him
+26:414:13	1	VA-PLI0029	ahaṁ	I
+26:415:1	0	VA-PLI0033	ya	who
+26:415:1	1	VA-PLI0043	idha	here
+26:415:2	0	VA-PLI0212	kāma	sensual pleasure
+26:415:6	0	VA-PLI0212	kāma	desire
+26:415:7	0	VA-PLI0012	ta	him
+26:415:7	1	VA-PLI0029	ahaṁ	I
+26:416:1	0	VA-PLI0033	ya	who
+26:416:1	1	VA-PLI0043	idha	here
+26:416:7	0	VA-PLI0012	ta	him
+26:416:7	1	VA-PLI0029	ahaṁ	I
+26:416:13	0	VA-PLI0012	ta	him
+26:416:13	1	VA-PLI0029	ahaṁ	I
+26:417:0	0	VA-PLI1824	Naṭaputtaka	Naṭaputtaka
+26:417:3	0	VA-PLI1182	yoga	connection
+26:417:5	0	VA-PLI1182	yoga	connection
+26:417:6	0	VA-PLI1525	upātigacchati	to overcome
+26:417:7	1	VA-PLI1182	yoga	bond
+26:417:8	0	VA-PLI0012	ta	him
+26:417:8	1	VA-PLI0029	ahaṁ	I
+26:418:0	0	VA-PLI1824	Naṭaputtaka	Naṭaputtaka
+26:418:2	1	VA-PLI0034	ca	and
+26:418:3	2	VA-PLI0034	ca	and
+26:418:8	0	VA-PLI0012	ta	him
+26:418:8	1	VA-PLI0029	ahaṁ	I
+26:419:2	0	VA-PLI0033	ya	who
+26:419:3	0	VA-PLI0316	vindati	to know
+26:419:5	1	VA-PLI0034	ca	and
+26:419:8	0	VA-PLI1428	sugata	faring well
+26:419:9	0	VA-PLI0548	buddha	awakened one
+26:419:10	0	VA-PLI0012	ta	him
+26:419:10	1	VA-PLI0029	ahaṁ	I
+26:420:0	0	VA-PLI0033	ya	whose
+26:420:1	0	VA-PLI0660	gati	destiny
+26:420:4	0	VA-PLI0240	deva	god
+26:420:8	0	VA-PLI0012	ta	him
+26:420:8	1	VA-PLI0029	ahaṁ	I
+26:421:1	0	VA-PLI0033	ya	whose
+26:421:3	0	VA-PLI0034	ca	and
+26:421:5	0	VA-PLI0034	ca	and
+26:421:7	0	VA-PLI0034	ca	and
+26:421:12	0	VA-PLI0012	ta	him
+26:421:12	1	VA-PLI0029	ahaṁ	I
+26:422:8	0	VA-PLI0548	buddha	awakened one
+26:422:9	0	VA-PLI0012	ta	him
+26:422:9	1	VA-PLI0029	ahaṁ	I
+26:423:2	0	VA-PLI0033	ya	who
+26:423:3	0	VA-PLI0316	vindati	to know
+26:423:4	1	VA-PLI1188	apāya	state of woe
+26:423:4	2	VA-PLI0034	ca	and
+26:423:6	0	VA-PLI0416	atha	and
+26:423:8	0	VA-PLI0836	patta	attained
+26:423:12	0	VA-PLI0012	ta	him
+26:423:12	1	VA-PLI0029	ahaṁ	I
+26:423:36	0	VA-PLI0116	pāpa	evil
+26:423:38	0	VA-PLI0811	daṇḍa	punishment
+26:423:42	0	VA-PLI0123	attan	self
+26:423:46	0	VA-PLI0548	buddha	Buddha
+26:423:48	0	VA-PLI0022	sukha	happiness
+26:423:50	0	VA-PLI0567	piya	dear
+26:423:64	0	VA-PLI1089	nāga	elephant
+26:423:76	1	VA-PLI0083	sacca	truth
+26:423:77	2	VA-PLI0034	ca	and
+26:423:81	0	VA-PLI0351	dhammapada	Dhammapada (book)
+26:423:89	1	VA-PLI0034	ca	and
+26:423:90	0	VA-PLI0116	pāpa	evil
+26:423:91	0	VA-PLI0811	daṇḍa	punishment
+26:423:92	0	VA-PLI0012	ta	those
+26:423:95	0	VA-PLI0123	attan	self
+26:423:96	0	VA-PLI0034	ca	and
+26:423:98	0	VA-PLI0034	ca	and
+26:423:99	0	VA-PLI0548	buddha	Buddha
+26:423:100	0	VA-PLI0022	sukha	happiness
+26:423:101	0	VA-PLI0567	piya	dear
+26:423:102	0	VA-PLI0034	ca	and
+26:423:104	1	VA-PLI0034	ca	and
+26:423:110	0	VA-PLI1089	nāga	elephant
+26:423:113	0	VA-PLI0034	ca	and
+26:423:115	0	VA-PLI0045	eta	these
+26:423:128	0	VA-PLI0506	soḷasa	sixteen
+26:423:130	0	VA-PLI0034	ca	and
+26:423:131	0	VA-PLI0506	soḷasa	sixteen
+26:423:140	0	VA-PLI0506	soḷasa	sixteen
+26:423:142	0	VA-PLI0116	pāpa	evil
+26:423:143	0	VA-PLI0811	daṇḍa	punishment
+26:423:146	0	VA-PLI0034	ca	and
+26:423:150	0	VA-PLI0123	attan	self
+26:423:151	0	VA-PLI0012	ta	those
+26:423:155	0	VA-PLI0548	buddha	Buddha
+26:423:157	0	VA-PLI0022	sukha	happiness
+26:423:158	0	VA-PLI0034	ca	and
+26:423:159	0	VA-PLI0567	piya	dear
+26:423:160	0	VA-PLI0034	ca	and
+26:423:168	0	VA-PLI0034	ca	and
+26:423:173	0	VA-PLI0506	soḷasa	sixteen
+26:423:176	0	VA-PLI1089	nāga	elephant
+26:423:177	0	VA-PLI0034	ca	and
+26:423:189	0	VA-PLI0034	ca	and
+26:423:191	0	VA-PLI0351	dhammapada	Dhammapada (book)
+26:423:194	0	VA-PLI0351	dhammapada	Dhammapada (book)

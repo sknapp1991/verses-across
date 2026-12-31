@@ -1,0 +1,346 @@
+# Review packet 1: entries in Pali alphabetical order. Each: id<TAB>lemma~pos<TAB>count<TAB>short meaning<TAB>PED leaves where the OCR has it capitalised
+#   then each here meaning shown at its places: chapter:verse:word#component=printed word (the verse number is the Dh number the PED cites)
+
+VA-PLI0024	a~P	241	not, un-	n13 (p.), n14 (p.), n17 (p.), n18 (p.)
+    here "not" at 1:2:16#0=anapāyinī 1:5:7#0=Averena 1:7:6#1=cāmattaññuṁ 1:8:0#0=Asubhānupassiṁ 1:9:1#0=Anikkasāvo 1:11:1#0=Asāre 1:11:4#1=cāsāradassino 1:12:3#0=asārañca 1:12:4#0=asārato 1:20:13#0=Anupādiyāno 2:21:0#0=Appamādo 2:21:1#0=amatapadaṁ 2:21:5#0=Appamattā 2:22:3#0=appamādamhi 2:22:5#0=Appamāde 2:24:7#0=Appamattassa 2:25:1#1=Uṭṭhānenappamādena 2:26:5#0=Appamādañca 2:27:4#0=Appamatto 2:28:2#0=appamādena 2:28:7#0=asoko 2:29:0#1=Pamattāpamattadvesahāyakabhikkhuvatthu 2:29:1#0=Appamatto 2:29:5#0=Abalassaṁva 2:30:1#0=Appamādena 2:30:6#0=Appamādaṁ 2:31:1#0=Appamādarato 2:32:1#0=Appamādarato 2:32:6#0=Abhabbo 2:32:10#0=Appamādavaggo 3:37:3#0=asarīraṁ 3:38:3#0=avijānato 3:39:0#0=Anavassutacittassa 3:39:1#0=ananvāhatacetaso 3:40:12#0=anivesano 3:41:1#0=Aciraṁ 4:46:9#0=Adassanaṁ 4:48:6#0=Atittaññeva 4:49:4#2=vaṇṇagandhamaheṭhayaṁ 4:50:6#1=katākataṁ 4:50:10#0=akatāni 4:51:5#0=agandhakaṁ 4:51:9#0=aphalā 4:51:11#0=akubbato 4:57:3#0=appamādavihārinaṁ 5:60:10#0=avijānataṁ 5:66:4#0=amitteneva 5:72:2#0=anatthāya 5:73:1#0=Asantaṁ 5:74:8#1=kiccākiccesu 6:77:2#0=asabbhā 6:77:9#0=asataṁ 6:77:11#0=appiyo 6:82:5#0=anāvilo 6:84:14#0=adhammena 6:87:8#0=anokamāgamma 6:88:3#0=akiñcano 6:89:6#0=anupādāya 7:92:7#0=animitto 7:93:5#0=anissito 7:93:7#0=animitto 7:94:8#0=anāsavassa 7:97:1#0=Assaddho 7:97:2#0=akataññū 8:100:3#0=anatthapadasaṁhitā 8:101:4#0=anatthapadasaṁhitā 8:102:6#0=anatthapadasaṁhitā 8:104:0#0=Anatthapucchakabrāhmaṇavatthu 8:110:6#0=asamāhito 8:111:6#0=asamāhito 8:113:5#0=apassaṁ 8:114:5#0=apassaṁ 8:114:6#0=amataṁ 8:114:12#0=amataṁ 8:115:5#0=apassaṁ 9:121:0#0=Asaññataparikkhāravatthu 9:124:8#1=Nābbaṇaṁ 9:124:12#0=akubbato 9:125:2#0=appaduṭṭhassa 9:125:7#0=anaṅgaṇassa 9:126:9#0=anāsavā 10:137:3#0=adaṇḍesu 10:137:4#0=appaduṭṭhesu 10:141:7#1=Nānāsakā 10:141:14#0=avitiṇṇakaṅkhaṁ 10:144:19#0=anappakaṁ 11:153:1#0=Anekajātisaṁsāraṁ 11:153:3#0=anibbisaṁ 11:155:1#0=Acaritvā 11:155:3#0=aladdhā 11:156:0#0=Acaritvā 11:156:2#0=aladdhā 12:163:2#0=asādhūni 12:163:4#0=ahitāni 12:165:8#0=akataṁ 12:165:13#0=asuddhi 13:176:9#0=akāriyaṁ 13:177:0#0=Asadisadānavatthu 14:179:9#1=buddhamanantagocaraṁ 14:179:10#0=Apadaṁ 14:180:8#1=buddhamanantagocaraṁ 14:180:9#0=Apadaṁ 14:183:2#0=akaraṇaṁ 14:185:0#0=Anūpavādo 14:185:1#0=anūpaghāto 14:186:0#0=Anabhiratabhikkhuvatthu 14:196:4#0=akutobhaye 15:197:4#0=averino 15:197:8#0=averino 15:198:4#0=anāturā 15:198:8#0=anāturā 15:199:4#0=anussukā 15:199:8#0=anussukā 15:206:6#0=Adassanena 15:207:7#0=amitteneva 16:209:0#0=Ayoge 16:209:3#0=ayojayaṁ 16:210:3#0=appiyehi 16:210:6#0=adassanaṁ 16:210:8#0=appiyānañca 16:211:13#1=piyāppiyaṁ 16:218:2#0=anakkhāte 16:218:9#0=appaṭibaddhacitto 17:221:7#1=nāmarūpasmimasajjamānaṁ 17:221:8#0=Akiñcanaṁ 17:223:1#0=Akkodhena 17:223:4#0=asādhuṁ 17:225:1#0=Ahiṁsakā 17:225:9#0=accutaṁ 17:227:13#0=anindito 17:229:6#0=Acchiddavuttiṁ 18:236:8#0=anaṅgaṇo 18:238:8#0=anaṅgaṇo 18:241:1#0=Asajjhāyamalā 18:241:3#0=anuṭṭhānamalā 18:243:3#0=avijjā 18:244:2#0=ahirikena 18:245:5#0=Alīnenāppagabbhena 18:245:5#2=Alīnenāppagabbhena 18:246:6#0=adinnamādiyati 18:248:5#0=asaññatā 18:248:9#0=adhammo 19:256:10#0=anatthañca 19:257:0#0=Asāhasena 19:258:9#0=averī 19:258:10#0=abhayo 19:261:4#0=ahiṁsā 19:264:4#0=abbato 19:268:6#0=aviddasu 19:270:8#0=Ahiṁsā 19:272:2#0=aputhujjanasevitaṁ 19:272:5#0=appatto 20:277:0#0=Aniccalakkhaṇavatthu 20:277:3#0=aniccā”ti 20:279:0#0=Anattalakkhaṇavatthu 20:279:3#0=anattā”ti 20:280:2#0=anuṭṭhahāno 20:281:6#1=nākusalaṁ 20:282:5#0=ayogā 21:292:4#0=akiccaṁ 21:293:5#0=Akiccaṁ 21:294:11#0=anīgho 21:295:9#0=anīgho 21:300:9#0=ahiṁsāya 21:302:6#1=Dukkhosamānasaṁvāso 21:304:6#0=Asantettha 21:305:4#1=caramatandito 22:306:0#0=Abhūtavādī 22:307:4#0=asaññatā 22:308:9#2=raṭṭhapiṇḍamasaññato 22:309:7#0=Apuññalābhaṁ 22:310:0#0=Apuññalābho 22:314:1#0=Akataṁ 22:316:1#0=Alajjitāye 22:317:0#0=Abhaye 22:317:3#1=cābhayadassino 22:318:1#0=Avajje 22:318:4#1=cāvajjadassino 22:319:3#0=avajjañca 22:319:4#0=avajjato 23:323:6#0=agataṁ 23:327:1#0=Appamādaratā 23:333:11#0=akaraṇaṁ 24:338:3#0=anupaddave 24:338:11#0=anūhate 24:346:10#0=Anapekkhino 24:347:11#0=Anapekkhino 24:350:4#0=Asubhaṁ 24:351:2#0=asantāsī 24:351:4#0=anaṅgaṇo 24:352:1#0=anādāno 24:353:5#0=anūpalitto 24:355:0#0=Aputtakaseṭṭhivatthu 25:363:5#0=anuddhato 25:366:10#0=atanditaṁ 25:367:6#0=Asatā 25:372:5#0=ajhāyato 25:373:4#0=Amānusī 25:376:4#0=atandite 26:383:9#0=akataññūsi 26:385:3#0=apāraṁ 26:385:5#1=pārāpāraṁ 26:390:1#2=brāhmaṇassetadakiñci 26:396:15#0=anādānaṁ 26:399:3#0=aduṭṭho 26:403:3#1=maggāmaggassa 26:404:1#0=Asaṁsaṭṭhaṁ 26:406:1#0=Aviruddhaṁ 26:406:6#0=anādānaṁ 26:408:1#0=Akakkasaṁ 26:409:8#1=subhāsubhaṁ 26:409:10#0=adinnaṁ 26:413:4#1=vippasannamanāvilaṁ 26:414:11#0=Anupādāya 26:418:3#0=aratiñca 26:419:7#0=Asattaṁ 26:421:11#0=anādānaṁ 26:423:22#0=appamādavagge 26:423:83#1=Yamakappamādo 26:423:123#0=appamādamhi
+    here "un-" at 1:7:4#0=asaṁvutaṁ 1:13:7#0=abhāvitaṁ 2:23:9#0=anuttaraṁ 3:38:1#0=Anavaṭṭhitacittassa 4:55:9#0=anuttaro
+    here "not, without" at 25:372:2#0=apaññassa
+    here "without" at 26:386:3#2=katakiccamanāsavaṁ 26:396:14#0=Akiñcanaṁ 26:400:1#0=Akkodhanaṁ 26:400:4#0=anussadaṁ 26:404:3#0=anāgārehi 26:404:5#0=Anokasārimappicchaṁ 26:411:5#0=akathaṅkathī 26:412:6#0=Asokaṁ 26:414:10#0=akathaṅkathī 26:415:4#0=anāgāro 26:416:4#0=anāgāro 26:416:10#0=anāgāro 26:421:10#0=Akiñcanaṁ
+    here "free from" at 26:414:9#0=anejo 26:422:6#0=Anejaṁ
+VA-PLI1782	akkosa~N	1	abuse, insult	n23 (p.)
+    here "insult" at 26:399:1#0=Akkosaṁ
+VA-PLI1780	akkosaka~N	1	abuser, reviler	n23 (p.)
+    here "insulter" at 26:399:0#0=Akkosakabhāradvājavatthu
+VA-PLI0028	akkosati~V	2	to abuse, to revile	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to abuse" at 1:3:1#0=Akkocchi 1:4:0#0=Akkocchi
+VA-PLI1667	akkhara~N	1	letter, syllable	n23 (p.)
+    here "syllable" at 24:352:3#0=Akkharānaṁ
+VA-PLI0618	akkhāta~N	3	declared, taught	n23 (p.)
+    here "taught" at 6:86:3#1=sammadakkhāte 20:275:5#0=Akkhāto
+    here "declared" at 16:218:2#1=anakkhāte
+VA-PLI1392	akkhātar~N	1	one who points out, teacher	n23 (p.)
+    here "teacher" at 20:276:2#0=akkhātāro
+VA-PLI0102	agāra~N	9	house, home	n24 (p.), n118 (p.95)
+    here "house" at 1:13:2#0=agāraṁ 1:14:1#0=agāraṁ 10:140:2#0=agārāni 24:345:0#1=Bandhanāgāravatthu 25:373:0#1=Suññāgāraṁ 26:404:3#1=anāgārehi 26:415:4#1=anāgāro 26:416:4#1=anāgāro 26:416:10#1=anāgāro
+VA-PLI0502	agga~N	4	tip, top; foremost	n25 (p.)
+    here "tip" at 5:70:3#1=kusaggena
+    here "first portion" at 25:367:0#1=Pañcaggadāyakabrāhmaṇavatthu
+    here "point, tip" at 26:401:3#1=āraggeriva 26:407:11#1=āraggā
+VA-PLI0251	aggi~N	8	fire	n25 (p.), n26 (p.5)
+VA-PLI0506	agghati~V	1	to be worth	n26 (p.5)
+VA-PLI1567	aṅkusa~N	1	elephant hook, goad	n27 (p.6)
+    here "goad" at 23:326:13#0=aṅkusaggaho
+VA-PLI0633	aṅga~N	1	limb; factor, part	n27 (p.6)
+    here "factor" at 6:89:1#1=sambodhiyaṅgesu
+VA-PLI0786	aṅgaṇa~N	4	blemish, stain	n27 (p.6), n28 (p.7)
+    here "blemish" at 9:125:7#1=anaṅgaṇassa 18:236:8#1=anaṅgaṇo 18:238:8#1=anaṅgaṇo 24:351:4#1=anaṅgaṇo
+VA-PLI0996	accanta~N	1	utter, extreme	n28 (p.7)
+    here "extreme" at 12:162:2#0=accantadussilyaṁ
+VA-PLI0842	ajagara~N	1	python	n31 (p.10)
+VA-PLI1763	ajina~N	1	antelope skin	n31 (p.10)
+VA-PLI1564	ajja~P	1	today, now	n31 (p.10)
+    here "today" at 23:326:8#1=Tadajjahaṁ
+VA-PLI1232	ajjatana~N	1	of today, recent	n31 (p.10)
+    here "of today" at 17:227:4#0=ajjatanāmiva
+VA-PLI1689	ajjhatta~N	1	inward, internal	n31 (p.10)
+    here "within oneself" at 25:362:5#0=Ajjhattarato
+VA-PLI0342	añña~N	12	other, another	n35 (p.14), n70 (p.49)
+    here "other" at 3:43:6#0=aññe 24:355:10#0=aññeva
+    here "one" at 5:75:1#0=Aññā
+    here "another" at 5:75:4#0=aññā 12:158:5#1=Athaññamanusāseyya 12:159:4#1=yathāññamanusāsati 12:165:15#1=nāñño 12:165:16#0=aññaṁ 20:274:2#2=natthañño
+    here "others" at 18:252:2#1=vajjamaññesaṁ
+    here "of others" at 25:365:3#1=nāññesaṁ 25:365:6#0=Aññesaṁ
+VA-PLI0245	aññatara~N	18	a certain, one of	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "a certain" at 2:31:0#0=Aññatarabhikkhuvatthu 3:35:0#0=Aññatarabhikkhuvatthu 3:36:0#0=Aññataraukkaṇṭhitabhikkhuvatthu 7:99:0#0=Aññataraitthivatthu 15:202:0#0=Aññatarakuladārikāvatthu 16:212:0#0=Aññatarakuṭumbikavatthu 16:216:0#0=Aññatarabrāhmaṇavatthu 17:222:0#0=Aññatarabhikkhuvatthu 18:239:0#0=Aññatarabrāhmaṇavatthu 18:242:0#0=Aññatarakulaputtavatthu 19:266:0#0=Aññatarabrāhmaṇavatthu 26:386:0#0=Aññatarabrāhmaṇavatthu 26:388:0#0=Aññatarabrāhmaṇapabbajitavatthu 26:402:0#0=Aññatarabrāhmaṇavatthu 26:405:0#0=Aññatarabhikkhuvatthu 26:409:0#0=Aññatarattheravatthu
+    here "one of" at 10:137:6#1=Dasannamaññataraṁ 12:157:7#0=aññataraṁ
+VA-PLI0429	aññā~N	2	final knowledge	n35 (p.14), n70 (p.49)
+VA-PLI1851	aṭṭha~N	3	eight	n36 (p.15), n37 (p.16), n44 (p.23), n45 (p.24)
+VA-PLI1125	aṭṭhaṅgika~N	2	eightfold	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0752	aṭṭhama~N	1	eighth	n37 (p.16)
+VA-PLI1863	aṭṭhārasa~N	1	eighteen	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1337	aṭṭhārasama~N	1	eighteenth	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0932	aṭṭhi~N	2	bone	n37 (p.16)
+VA-PLI0248	aṇu~N	4	small, minute	n54 (p.33), n55 (p.34), n56 (p.35), n158 (p.135)
+    here "small" at 2:31:7#0=aṇuṁ 19:265:4#0=aṇuṁthūlāni 20:284:5#0=Aṇumattopi 26:409:6#0=aṇuṁ
+VA-PLI1445	aṇḍa~N	1	egg	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1124	atikkama~N	1	overcoming, passing beyond	n39 (p.18)
+    here "overcoming" at 14:191:4#0=atikkamaṁ
+VA-PLI1207	atikkamati~V	1	to overcome, to pass beyond	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "pass beyond" at 17:221:5#1=sabbamatikkameyya
+VA-PLI0971	atikhīṇa~N	1	worn out, spent	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "worn out" at 11:156:6#1=cāpātikhīṇāva
+VA-PLI1711	atiga~N	2	gone beyond, overcome	n39 (p.18)
+    here "gone beyond" at 25:370:8#1=saṅgātigo 26:397:7#1=Saṅgātigaṁ
+VA-PLI1822	atigacchati~V	1	to go beyond, overcome	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to go beyond" at 26:414:5#1=mohamaccagā
+VA-PLI1276	atidhona~N	1	excessive use (of necessities)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1298	atipāteti~V	1	to kill, destroy	n40 (p.19)
+    here "kill" at 18:246:2#1=pāṇamatipāteti
+VA-PLI1702	atimaññati~V	2	to look down on, despise	n41 (p.20)
+    here "to despise" at 25:365:2#1=nātimaññeyya 25:366:4#1=nātimaññati
+VA-PLI0443	atirocati~V	1	to outshine	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0536	ativasa~N	1	subject to, under the control of	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "under the control of" at 5:74:6#2=Mamevātivasā
+VA-PLI1534	ativākya~N	2	abuse, insult	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "abuse" at 23:320:6#0=Ativākyaṁ 23:321:8#1=yotivākyaṁ
+VA-PLI1061	atīta~N	2	transgressed; past, gone beyond	n42 (p.21), n43 (p.22)
+    here "transgressed" at 13:176:3#0=atītassa
+    here "gone past" at 22:315:13#1=Khaṇātītā
+VA-PLI0123	attan~N	78	self, oneself	n43 (p.22), n44 (p.23), n548 (p.127)
+    here "oneself" at 1:15:13#2=kammakiliṭṭhamattano 1:16:13#2=kammavisuddhimattano 4:50:7#0=Attanova 5:61:4#1=sadisamattano 5:62:10#0=attano 5:66:5#0=attanā 6:80:10#0=Attānaṁ 6:84:2#0=attahetu 6:84:15#1=samiddhimattano 6:88:5#0=attānaṁ 8:103:7#1=jeyyamattānaṁ 8:104:1#0=Attā 8:104:9#0=Attadantassa 16:217:4#0=Attano 18:239:10#1=malamattano 18:247:9#0=attano 18:252:3#0=attano 18:252:13#0=Attano 20:282:13#1=Tathāttānaṁ 20:285:2#1=sinehamattano 21:291:2#0=attano 21:305:6#1=damayamattānaṁ 22:315:8#0=attānaṁ 23:322:8#0=attadanto 23:323:8#1=Yathāttanā 24:343:10#1=virāgamattano 24:355:11#0=attanaṁ 25:379:2#1=codayattānaṁ 25:380:14#1=saṁyamamattānaṁ 26:388:6#1=Pabbājayamattano
+    here "self" at 5:62:8#0=Attā 8:106:10#1=bhāvitattānaṁ 8:107:10#1=bhāvitattānaṁ 10:129:6#0=Attānaṁ 10:130:7#0=Attānaṁ 10:131:6#0=Attano 10:132:6#0=Attano 10:134:2#0=attānaṁ 10:145:10#0=Attānaṁ 12:157:0#0=Attānañce 12:158:1#0=Attānameva 12:159:1#0=Attānañce 12:159:8#0=attā 12:160:1#0=Attā 12:160:3#0=attano 12:160:10#0=Attanā 12:161:1#0=Attanā 12:161:5#0=Attajaṁ 12:161:6#0=attasambhavaṁ 12:162:7#1=tathattānaṁ 12:163:3#0=attano 12:164:13#0=attaghātāya 12:165:1#0=Attanā 12:165:5#0=attanā 12:165:7#0=Attanā 12:165:10#0=attanāva 12:166:1#0=Attadatthaṁ 12:166:6#0=Attadatthamabhiññāya 12:166:9#0=Attavaggo 16:209:1#1=yuñjamattānaṁ 16:209:7#1=pihetattānuyoginaṁ 20:279:0#1=Anattalakkhaṇavatthu 20:279:3#1=anattā”ti 25:379:6#0=attagutto 25:380:0#0=Attā 25:380:9#0=Attā 26:406:3#0=attadaṇḍesu 26:423:42#0=attavagge 26:423:95#0=attā 26:423:150#0=attavaggamhi
+    here "yourself" at 18:236:2#1=dīpamattano 18:238:2#1=dīpamattano
+    here "yourselves" at 23:327:5#1=uddharathattānaṁ
+    here "by oneself" at 25:379:1#0=Attanā 25:379:4#0=attanā
+    here "of oneself" at 25:380:2#0=attano 25:380:11#0=attano 26:402:5#1=khayamattano
+VA-PLI1577	attamana~N	1	pleased, delighted	n44 (p.23)
+    here "pleased" at 23:328:12#1=tenattamano
+VA-PLI0517	attha~N	23	welfare, benefit; meaning; goal	n36 (p.15), n37 (p.16), n44 (p.23), n45 (p.24)
+    here "welfare, benefit" at 5:72:2#1=anatthāya 8:104:0#1=Anatthapucchakabrāhmaṇavatthu
+    here "meaning" at 8:100:3#1=anatthapadasaṁhitā 8:100:5#0=atthapadaṁ 8:101:4#1=anatthapadasaṁhitā 8:102:6#1=anatthapadasaṁhitā 20:289:0#1=Etamatthavasaṁ 25:363:6#0=Atthaṁ
+    here "welfare" at 12:166:1#1=Attadatthaṁ 12:166:2#1=paratthena 12:166:6#1=Attadatthamabhiññāya 12:166:7#1=sadatthapasuto 16:209:4#0=Atthaṁ
+    here "disappearance" at 17:226:6#0=atthaṁ 21:293:13#0=atthaṁ
+    here "matter, case" at 19:256:4#1=yenatthaṁ
+    here "benefit" at 19:256:9#0=atthaṁ 19:256:10#1=anatthañca
+    here "need" at 23:331:1#0=Atthamhi
+    here "wanting, seeking" at 24:337:10#1=usīratthova
+    here "end" at 26:384:10#0=atthaṁ
+    here "goal" at 26:386:4#1=Uttamatthamanuppattaṁ 26:403:5#1=Uttamatthamanuppattaṁ
+VA-PLI0309	atthi~V	69	to be, to exist	n37 (p.16)
+    here "to be" at 3:39:3#1=natthi 3:40:13#0=siyā 5:61:8#1=Natthi 5:62:2#1=matthi 5:62:4#1=matthi 5:62:11#1=natthi 5:74:7#0=assu 6:84:20#0=siyā 7:92:3#1=natthi 9:124:4#1=nāssa 10:134:7#1=pattosi 11:154:1#1=diṭṭhosi 12:166:8#0=siyā 13:167:11#0=siyā 13:171:9#1=natthi 13:176:7#1=natthi 14:180:4#1=natthi 15:200:6#1=natthi 15:202:1#1=Natthi 15:202:4#1=Natthi 15:202:7#1=Natthi 15:202:10#1=Natthi 15:206:10#0=siyā 16:211:12#1=natthi 16:212:9#1=natthi 16:213:9#1=natthi 16:214:9#1=natthi 23:330:3#1=Natthi 24:353:2#3=sabbavidūhamasmi 25:367:4#1=natthi 25:372:0#1=Natthi 25:372:4#1=natthi 25:376:5#2=Paṭisanthāravutyassa 25:376:7#0=siyā 25:380:8#0=siyā 26:383:9#3=akataññūsi 26:391:5#1=natthi 26:421:8#1=natthi
+    here "there is" at 9:124:10#1=natthi 11:147:9#1=natthi
+    here "while being" at 11:146:6#0=sati
+    here "there could be" at 12:160:9#0=siyā
+    here "is" at 16:215:9#1=natthi 16:216:9#1=natthi 17:227:11#1=natthi 18:237:8#1=natthi 18:251:1#1=Natthi 18:251:4#1=natthi 18:251:7#1=Natthi 18:251:10#1=natthi 18:254:3#1=natthi 18:254:5#1=natthi 18:255:2#1=natthi 18:255:4#1=natthi 18:255:8#1=natthi 18:255:9#1=natthi 20:274:2#1=natthañño 20:288:10#1=natthi
+    here "be" at 16:218:6#0=siyā 17:231:5#0=siyā 17:232:4#0=siyā 17:233:4#0=siyā 21:302:11#0=siyā 21:302:15#0=siyā 21:305:9#0=siyā
+    here "are" at 18:235:1#1=dānisi 18:237:2#1=dānisi 18:237:3#1=Sampayātosi 20:288:2#0=santi
+VA-PLI0417	atha~P	16	then; and, also	n46 (p.25)
+    here "and" at 4:55:4#0=atha
+    here "then" at 5:69:12#0=atha 9:119:12#0=Atha 9:120:11#0=Atha 10:136:1#0=Atha 10:140:0#0=Atha 12:158:5#0=Athaññamanusāseyya 20:277:7#0=Atha 20:278:7#0=Atha 20:279:7#0=Atha 26:384:7#0=Athassa
+    here "or" at 6:83:11#0=atha
+    here "but" at 6:85:7#0=Athāyaṁ 26:387:12#0=Atha
+    here "also" at 19:271:6#0=Atha
+    here "and also" at 26:423:6#0=Atho
+VA-PLI0944	atho~P	4	and also, and then	n46 (p.25)
+    here "and also" at 11:151:5#0=Atho 17:234:3#0=atho 23:332:3#0=atho 23:332:9#0=atho
+VA-PLI1475	addhagū~N	2	traveller (on the long road)	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0641	addhan~N	2	road, journey; length of time	n47 (p.26)
+    here "journey" at 7:90:0#1=Gataddhino
+    here "long time" at 15:207:2#1=dīghamaddhāna
+VA-PLI0570	adhama~N	1	lowest, worst	n48 (p.27)
+    here "lowest" at 6:78:7#1=purisādhame
+VA-PLI1853	adhika~N	2	more, plus, exceeding	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "exceeding, more" at 26:423:72#1=pañcādhikāni 26:423:79#1=pañcādhikaṁ
+VA-PLI0094	adhigacchati~V	10	to reach, to attain	n49 (p.28)
+    here "to attain" at 1:11:7#1=nādhigacchanti 1:12:7#0=adhigacchanti 5:61:2#1=nādhigaccheyya 11:154:15#1=khayamajjhagā 25:365:10#1=nādhigacchati 25:368:6#0=Adhigacche 25:381:5#0=Adhigacche
+    here "to find" at 14:187:5#1=nādhigacchati
+    here "attain" at 18:249:19#1=samādhimadhigacchati 18:250:11#1=samādhimadhigacchati
+VA-PLI1109	adhicitta~N	1	higher mind	n49 (p.28)
+VA-PLI1438	adhipanna~N	1	overcome, seized	n49 (p.28), n50 (p.29)
+    here "seized" at 20:288:9#1=Antakenādhipannassa
+VA-PLI0927	adhimānika~N	1	overestimating oneself	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1229	adhimutta~N	2	intent on, resolved on	n50 (p.29)
+    here "intent on" at 17:226:5#0=adhimuttānaṁ 24:344:3#1=vanādhimutto
+VA-PLI0328	adhiseti~V	1	to lie on	n51 (p.30)
+VA-PLI1193	anāgāmin~N	1	non-returner	n52 (p.31), n53 (p.32), n468 (p.51), n750 (p.157)
+VA-PLI1786	anīka~N	1	army, troop	n54 (p.33)
+    here "army" at 26:399:7#1=balānīkaṁ
+VA-PLI1510	anukantati~V	1	to cut	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI1777	anukkama~N	1	succession, order; harness	n55 (p.34)
+    here "bridle" at 26:398:5#1=sahanukkamaṁ
+VA-PLI1461	anucara~N	1	attendant, follower	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "follower" at 21:294:9#1=sānucaraṁ
+VA-PLI0483	anutappati~V	3	to regret, to repent	n57 (p.36)
+    here "to regret" at 5:67:8#0=anutappati 5:68:7#1=nānutappati
+    here "regret" at 22:314:12#1=nānutappati
+VA-PLI0973	anutthunāti~V	1	to lament, to bemoan	n57 (p.36)
+    here "to lament" at 11:156:8#0=anutthunaṁ
+VA-PLI0156	anudhamma~N	1	in accordance with the Dhamma	n58 (p.37)
+VA-PLI0616	anudhāvati~V	1	to run along, to run after	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to run along" at 6:85:10#2=tīramevānudhāvati
+VA-PLI1210	anupatati~V	2	to fall upon, to befall	n58 (p.37)
+    here "befall" at 17:221:9#1=nānupatanti
+    here "to follow" at 24:347:2#2=rāgarattānupatanti
+VA-PLI1474	anupatita~N	2	fallen upon, afflicted	n58 (p.37)
+    here "afflicted" at 21:302:7#1=Dukkhānupatitaddhagū 21:302:14#1=dukkhānupatito
+VA-PLI0056	anupassin~N	4	contemplating, seeing	n60 (p.39)
+    here "contemplating" at 1:7:1#1=Subhānupassiṁ 1:8:0#2=Asubhānupassiṁ
+    here "seeing" at 18:253:1#2=Paravajjānupassissa
+    here "observing" at 24:349:4#1=subhānupassino
+VA-PLI1267	anupubba~N	1	gradual, in order	n60 (p.39), n124 (p.101)
+    here "gradual" at 18:239:1#0=Anupubbena
+VA-PLI1744	anuppatta~N	3	attained, reached	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "reached" at 26:386:4#2=Uttamatthamanuppattaṁ 26:403:5#2=Uttamatthamanuppattaṁ 26:411:6#2=Amatogadhamanuppattaṁ
+VA-PLI0552	anubrūheti~V	1	to cultivate, to devote oneself to	n61 (p.40)
+    here "to cultivate" at 5:75:13#1=vivekamanubrūhaye
+VA-PLI1067	anumodati~V	1	to rejoice in, to approve	n62 (p.41)
+    here "to rejoice in" at 13:177:13#0=anumodamāno
+VA-PLI0206	anuyuñjati~V	3	to devote oneself to, to pursue	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to devote oneself to" at 2:26:1#1=Pamādamanuyuñjanti 2:27:1#1=pamādamanuyuñjetha
+    here "devote oneself to" at 18:247:3#0=anuyuñjati
+VA-PLI1184	anuyogin~N	1	devoted to, practising	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "devoted to" at 16:209:7#2=pihetattānuyoginaṁ
+VA-PLI1568	anurakkhati~V	1	to guard, protect	n62 (p.41)
+    here "guard" at 23:327:3#2=sacittamanurakkhatha
+VA-PLI1403	anurakkhin~N	1	guarding, protecting	n62 (p.41)
+    here "guarding" at 20:281:1#1=Vācānurakkhī
+VA-PLI0619	anuvattin~N	1	following, conforming to	n63 (p.42)
+    here "following" at 6:86:5#1=dhammānuvattino
+VA-PLI1697	anuvicinteti~V	1	to reflect upon	n64 (p.43)
+VA-PLI1242	anuvijjati~V	1	to find, to examine	n64 (p.43)
+    here "examine" at 17:229:3#0=anuvicca
+VA-PLI1611	anusaya~N	1	underlying tendency	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0564	anusāsati~V	3	to instruct, to teach	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to instruct" at 6:77:1#1=Ovadeyyānusāseyya 12:158:5#2=Athaññamanusāseyya 12:159:4#2=yathāññamanusāsati
+VA-PLI1228	anusikkhin~N	1	training, learning	n65 (p.44)
+    here "training" at 17:226:3#1=ahorattānusikkhinaṁ
+VA-PLI1698	anussarati~V	1	to remember, recollect	n66 (p.45)
+    here "to recollect" at 25:364:6#0=anussaraṁ
+VA-PLI0926	anta~N	6	end, limit	n67 (p.46), n68 (p.47)
+    here "end" at 11:148:7#1=maraṇantañhi 14:179:9#2=buddhamanantagocaraṁ 14:180:8#2=buddhamanantagocaraṁ 20:275:3#1=dukkhassantaṁ 25:376:10#1=dukkhassantaṁ
+    here "edge" at 21:305:7#1=vanante
+VA-PLI0373	antaka~N	2	ender, death	n68 (p.47), n575 (p.154)
+    here "death" at 4:48:8#0=antako 20:288:9#0=Antakenādhipannassa
+VA-PLI1524	antara~N	1	inside, inner; interval	n68 (p.47), n69 (p.48), n787 (p.194)
+    here "inside" at 22:315:5#1=santarabāhiraṁ
+VA-PLI1266	antarā~P	1	in between, on the way	n68 (p.47), n69 (p.48), n787 (p.194)
+    here "on the way" at 18:237:9#0=antarā
+VA-PLI1433	antarāya~N	1	danger, obstacle	n69 (p.48)
+    here "danger" at 20:286:9#0=antarāyaṁ
+VA-PLI0800	antalikkha~N	2	sky, air	n69 (p.48)
+    here "sky" at 9:127:2#0=antalikkhe 9:128:2#0=antalikkhe
+VA-PLI1663	antima~N	3	last, final	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "last" at 24:351:7#0=antimoyaṁ 24:352:10#0=antimasārīro 26:400:6#0=antimasārīraṁ
+VA-PLI0441	andha~N	2	blind	n70 (p.49)
+VA-PLI0907	andhakāra~N	1	darkness	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0306	anvāhata~N	1	struck, assailed	n71 (p.50)
+    here "assailed" at 3:39:1#1=ananvāhatacetaso
+VA-PLI0014	anveti~V	4	to follow	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0735	apacāyin~N	1	respectful, honouring	n72 (p.51)
+    here "honouring" at 8:109:3#1=vuḍḍhāpacāyino
+VA-PLI0714	apajita~N	1	defeated; defeat	n72 (p.51)
+    here "defeat" at 8:105:9#0=apajitaṁ
+VA-PLI0928	apattha~N	1	thrown away, discarded	n72 (p.51)
+    here "thrown away" at 11:149:2#0=apatthāni
+VA-PLI0889	apabodheti~V	1	to ward off, to avoid	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to ward off" at 10:143:8#0=apabodheti
+VA-PLI1670	apara~N	2	later, next; other	n73 (p.52), n75 (p.54)
+    here "after" at 24:352:6#1=pubbāparāni
+    here "further" at 26:423:190#1=punāpare
+VA-PLI1452	apaviddha~N	1	thrown away, neglected	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "neglected" at 21:292:3#0=apaviddhaṁ
+VA-PLI1186	apāya~N	2	loss; separation; bad rebirth	n75 (p.54)
+    here "loss" at 16:211:4#1=piyāpāyo
+    here "state of woe" at 26:423:4#1=saggāpāyañca
+VA-PLI0025	apāyin~N	1	departing, going away	n75 (p.54)
+    here "departing" at 1:2:16#1=anapāyinī
+VA-PLI0144	api~P	50	even, also	n400 (p.199), n717 (p.124)
+    here "even" at 1:19:1#1=Bahumpi 1:20:0#1=Appampi 4:49:1#1=Yathāpi 4:51:1#1=Yathāpi 4:52:0#1=Yathāpi 4:53:1#1=Yathāpi 5:63:6#1=vāpi 5:64:1#1=Yāvajīvampi 5:65:1#1=Muhuttamapi 6:82:1#1=Yathāpi 7:94:9#1=Devāpi 8:100:0#1=Sahassamapi 8:101:1#1=Sahassamapi 8:106:11#1=muhuttamapi 8:107:11#1=muhuttamapi 8:108:12#1=Sabbampi 9:119:1#1=Pāpopi 9:120:0#1=Bhadropi 9:121:7#2=udakumbhopi 9:121:13#1=thokampi 9:122:7#2=udakumbhopi 9:122:13#1=thokampi 10:138:7#1=vāpi 10:142:2#1=cepi 12:166:3#1=bahunāpi 14:181:6#1=Devāpi 14:187:0#0=Api 14:196:9#2=imettamapi 17:224:6#1=appampi 17:227:9#2=Mitabhāṇimpi 17:230:5#1=Devāpi 17:230:8#1=brahmunāpi 18:235:9#1=Pātheyyampi 18:237:10#1=Pātheyyampi 19:259:9#1=appampi 20:284:5#2=Aṇumattopi 20:288:7#1=nāpi 24:338:1#1=Yathāpi 24:338:5#1=Chinnopi 24:346:7#1=Etampi 24:347:7#1=Etampi 25:366:0#2=Appalābhopi
+    here "also" at 3:43:7#1=vāpi 4:55:2#1=vāpi 11:151:6#1=sarīrampi 16:220:1#2=katapuññampi 18:235:2#2=Yamapurisāpi 22:306:4#1=vāpi 22:306:9#1=Ubhopi 24:338:9#1=Evampi
+VA-PLI0727	apekkha~N	1	expecting, looking for	n76 (p.55)
+    here "looking for" at 8:108:11#1=puññapekkho
+VA-PLI1643	apekkhā~N	1	longing, attachment	n76 (p.55)
+    here "longing" at 24:345:14#0=apekkhā
+VA-PLI1647	apekkhin~N	2	longing for, attached	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "longing for" at 24:346:10#1=Anapekkhino 24:347:11#1=Anapekkhino
+VA-PLI0081	apeta~N	3	gone away; devoid of	n76 (p.55)
+    here "devoid of" at 1:9:6#0=Apeto 3:41:7#0=apetaviññāṇo 7:95:8#0=apetakaddamo
+VA-PLI0155	appa~N	11	little, few	n76 (p.55), n77 (p.56)
+    here "little" at 1:20:0#0=Appampi 4:56:1#0=Appamatto 9:123:4#0=appasattho 11:152:1#0=Appassutāyaṁ 14:186:6#0=Appassādā 17:224:6#0=appampi 19:259:9#0=appampi 23:330:12#0=Appossukko 25:366:0#0=Appalābhopi 26:404:5#3=Anokasārimappicchaṁ
+    here "few" at 13:174:8#0=appo
+VA-PLI0611	appaka~N	2	few, little	n77 (p.56)
+    here "few" at 6:85:1#0=Appakā
+    here "little" at 10:144:19#1=anappakaṁ
+VA-PLI1043	abbha~N	3	cloud	n80 (p.59)
+VA-PLI0857	abbhakkhāna~N	1	false accusation, slander	n80 (p.59)
+    here "false accusation" at 10:139:3#0=Abbhakkhānaṁ
+VA-PLI1765	abbhantara~N	1	inside, within	n80 (p.59)
+    here "inside" at 26:394:8#0=Abbhantaraṁ
+VA-PLI0202	abhikīrati~V	1	to overwhelm, to sweep over	n83 (p.62)
+    here "to overwhelm" at 2:25:10#1=nābhikīrati
+VA-PLI0547	abhijānāti~V	3	to know fully, to understand	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to know fully" at 5:75:7#0=abhiññāya 12:166:6#2=Attadatthamabhiññāya
+    here "to know directly" at 24:353:10#0=abhiññāya
+VA-PLI1841	abhiññā~N	1	direct knowledge	n84 (p.63), n85 (p.64), n144 (p.121)
+VA-PLI0753	abhittharati~V	1	to hasten, to hurry	n85 (p.64)
+    here "to hasten" at 9:116:0#0=Abhittharetha
+VA-PLI0550	abhinandati~V	2	to delight in, to welcome	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to delight in" at 5:75:12#1=nābhinandeyya
+    here "welcome" at 16:219:8#0=abhinandanti
+VA-PLI1575	abhibhavati~V	1	to overcome, master	n88 (p.67)
+    here "overcome" at 23:328:8#0=Abhibhuyya
+VA-PLI1673	abhibhū~N	2	conqueror, overcoming	n88 (p.67), n231 (p.32)
+    here "overcoming" at 24:353:1#1=Sabbābhibhū 26:418:6#2=Sabbalokābhibhuṁ
+VA-PLI0992	abhimatthati~V	1	to crush, to grind	n89 (p.68)
+    here "to crush" at 12:161:7#0=Abhimatthati
+VA-PLI1111	abhirata~N	2	delighting in, devoted to	n89 (p.68)
+    here "delighting" at 14:186:0#1=Anabhiratabhikkhuvatthu
+    here "delighting in" at 18:254:7#1=Papañcābhiratā
+VA-PLI0628	abhirati~N	1	delight, delighting in	n89 (p.68)
+    here "delight" at 6:88:0#1=Tatrābhiratimiccheyya
+VA-PLI1537	abhirūhati~V	1	to mount, climb	n89 (p.68)
+    here "mount" at 23:321:4#1=rājābhirūhati
+VA-PLI1596	abhivaṭṭha~N	1	rained upon	no OCR hit: find by alphabet (ped-find.mts heads)
+VA-PLI0195	abhivaḍḍhati~V	1	to increase, to grow	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to grow" at 2:24:8#1=yasobhivaḍḍhati
+VA-PLI0730	abhivādana~N	2	respectful greeting, salutation	n90 (p.69)
+    here "respectful greeting" at 8:108:16#0=Abhivādanā 8:109:1#0=Abhivādanasīlissa
+VA-PLI1810	abhisajati~V	1	to offend, give offence	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to offend" at 26:408:6#1=nābhisaje
+VA-PLI0360	abhisambujjhati~V	1	to understand fully, to awaken	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to understand fully" at 4:46:5#0=abhisambudhāno
+VA-PLI1721	amata~N	2	deathless, the deathless	n94 (p.73), n127 (p.104), n278 (p.79), n363 (p.162)
+    here "deathless" at 25:374:7#0=amataṁ 26:411:6#0=Amatogadhamanuppattaṁ
+VA-PLI0521	aṁsa~N	1	part, share; shoulder	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "part, share" at 5:72:8#1=sukkaṁsaṁ
+VA-PLI1272	ayo~N	2	iron	n96 (p.75)
+VA-PLI0690	arañña~N	4	forest, wilderness	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "forest" at 7:98:4#1=vāraññe 7:99:2#0=araññāni 23:329:14#1=mātaṅgaraññeva 23:330:13#1=mātaṅgaraññeva
+VA-PLI1134	araha~N	1	worthy, deserving	n97 (p.76), n131 (p.108), n132 (p.109)
+    here "worthy of" at 14:195:1#1=Pūjārahe
+VA-PLI0084	arahati~V	3	to be worthy of, to deserve	n97 (p.76)
+    here "to deserve" at 1:9:10#1=kāsāvamarahati 1:10:9#1=kāsāvamarahati
+    here "deserve" at 17:230:4#1=ninditumarahati
+VA-PLI0692	arahant~N	7	perfected one (arahant)	n23 (p.), n27 (p.6), n37 (p.16), n43 (p.22)
+VA-PLI0174	ariya~N	10	noble; noble one	n98 (p.77), n99 (p.78), n132 (p.109)
+    here "noble one" at 2:22:7#0=ariyānaṁ 6:79:6#0=Ariyappavedite 12:164:4#0=ariyānaṁ 15:206:2#1=dassanamariyānaṁ 15:208:6#1=vatavantamariyaṁ 19:270:3#0=ariyo 19:270:10#0=ariyo”ti
+    here "noble" at 14:190:8#0=ariyasaccāni 14:191:5#0=Ariyaṁ 18:236:10#0=ariyabhūmiṁ
+VA-PLI0913	aru~N	1	wound, sore	n99 (p.78)
+    here "wound" at 11:147:4#0=arukāyaṁ
+VA-PLI0880	alaṅkata~N	1	adorned, decorated	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "adorned" at 10:142:1#0=Alaṅkato
+VA-PLI1401	alasa~N	1	lazy, idle	n100 (p.79)
+    here "lazy" at 20:280:11#0=alaso
+VA-PLI0929	alābu~N	1	gourd	n100 (p.79)
+VA-PLI1218	alika~N	2	false, untrue	n133 (p.110), n134 (p.111)
+    here "false" at 17:223:10#1=saccenālikavādinaṁ 19:264:5#0=alikaṁ
+VA-PLI0684	avakāsa~N	1	space, room; opportunity	n102 (p.81)
+    here "opportunity" at 7:97:8#1=Hatāvakāso
+VA-PLI0603	avaca~N	1	low	n102 (p.81)
+VA-PLI1076	avajīyati~V	1	to be undone, to be lost	n103 (p.82)
+    here "to be undone" at 14:179:2#1=nāvajīyati
+VA-PLI0300	avaṭṭhita~N	1	steady, settled	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "steady" at 3:38:1#1=Anavaṭṭhitacittassa
+VA-PLI0764	avamaññati~V	2	to despise, to look down on	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to think lightly of" at 9:121:1#1=Māvamaññetha 9:122:1#1=Māvamaññetha
+VA-PLI0305	avassuta~N	1	soaked (with lust), leaking	n105 (p.84)
+    here "soaked (with lust)" at 3:39:0#1=Anavassutacittassa
+VA-PLI0229	avekkhati~V	3	to look at, to consider	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "to look at" at 2:28:14#0=avekkhati 4:50:8#0=avekkheyya
+    here "to look upon" at 13:170:9#0=avekkhantaṁ
+VA-PLI0994	asman~N	1	stone, rock	n110 (p.89)
+    here "stone" at 12:161:9#2=Vajiraṁvasmamayaṁ
+VA-PLI0233	assa~N	6	horse	n111 (p.90)
+VA-PLI1538	assatara~N	1	mule	n111 (p.90)
+VA-PLI1114	assāda~N	1	gratification, sweetness	n112 (p.91)
+    here "enjoyment" at 14:186:6#1=Appassādā
+VA-PLI0484	assu~N	1	tear (crying)	n112 (p.91)
+VA-PLI0741	aha~N	6	day	n37 (p.16), n112 (p.91), n134 (p.111), n140 (p.117)
+VA-PLI0029	ahaṁ~PRON	57	I, me	no OCR hit: find by alphabet (ped-find.mts heads)
+    here "me" at 1:3:2#0=maṁ 1:3:4#0=maṁ 1:3:6#0=maṁ 1:3:8#0=me 1:4:1#0=maṁ 1:4:3#0=maṁ 1:4:5#0=maṁ 1:4:7#0=me
+    here "we" at 1:6:5#0=mayamettha
+    here "by me" at 1:17:9#0=me 1:18:9#0=me 20:275:7#0=mayā
+    here "my" at 5:62:2#0=matthi 5:62:4#0=matthi 5:74:0#0=Mameva 5:74:6#0=Mamevātivasā
+    here "to me" at 9:121:4#0=mantaṁ 9:122:4#0=mandaṁ
+    here "our" at 15:200:5#0=no
+    here "I" at 17:222:8#1=Tamahaṁ 23:320:0#0=Ahaṁ 23:326:8#2=Tadajjahaṁ 24:353:2#2=sabbavidūhamasmi 26:385:10#1=tamahaṁ 26:386:5#1=tamahaṁ 26:391:10#1=tamahaṁ 26:395:8#1=tamahaṁ 26:396:2#1=cāhaṁ 26:396:16#1=tamahaṁ 26:397:9#1=tamahaṁ 26:398:8#1=tamahaṁ 26:399:8#1=tamahaṁ 26:400:7#1=tamahaṁ 26:401:9#1=tamahaṁ 26:402:8#1=tamahaṁ 26:403:6#1=tamahaṁ 26:404:6#1=tamahaṁ 26:405:12#1=tamahaṁ 26:406:7#1=tamahaṁ 26:407:12#1=tamahaṁ 26:408:8#1=tamahaṁ 26:409:12#1=tamahaṁ 26:410:11#1=tamahaṁ 26:411:7#1=tamahaṁ 26:412:9#1=tamahaṁ 26:413:6#1=tamahaṁ 26:414:13#1=tamahaṁ 26:415:7#1=tamahaṁ 26:416:7#1=tamahaṁ 26:416:13#1=tamahaṁ 26:417:8#1=tamahaṁ 26:418:8#1=tamahaṁ 26:419:10#1=tamahaṁ 26:420:8#1=tamahaṁ 26:421:12#1=tamahaṁ 26:422:9#1=tamahaṁ 26:423:12#1=tamahaṁ

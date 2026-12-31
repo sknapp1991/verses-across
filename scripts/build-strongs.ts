@@ -618,6 +618,10 @@ async function pack() {
   // build; workbench/quran-word-numbers)
   const ARA_FILE = path.join(ROOT, "data", "lexicon", "arabic-va.json");
   if (await exists(ARA_FILE)) for (const [k, e] of Object.entries(JSON.parse(await readFile(ARA_FILE, "utf8")) as Lex)) ext[k] = e;
+  // the Dhammapada's Pali: VA-PLI ids with lemmas and meanings written by AI (scripts/pali-numbers/run.mts build;
+  // workbench/dhammapada-word-numbers)
+  const PLI_FILE = path.join(ROOT, "data", "lexicon", "pali-va.json");
+  if (await exists(PLI_FILE)) for (const [k, e] of Object.entries(JSON.parse(await readFile(PLI_FILE, "utf8")) as Lex)) ext[k] = e;
   if (await exists(KX_FILE)) for (const [k, e] of Object.entries(JSON.parse(await readFile(KX_FILE, "utf8")) as Lex)) ext[k] = e;
   const shards = new Map<string, Lex>();
   for (const [k, e] of [...Object.entries(lex), ...Object.entries(ext).filter(([k]) => !lex[k])]) {

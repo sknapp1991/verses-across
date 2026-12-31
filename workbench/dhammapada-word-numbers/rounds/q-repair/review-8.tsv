@@ -1,0 +1,163 @@
+id	lemma	pos	old_gloss	new_gloss	ped	reason
+VA-PLI1219	bhaṇati	V	to speak, to say	to speak	Bhaṇati p.120 n541	synonym cut; Dh 224, 264 cited
+VA-PLI0865	bhaṇḍika	N	having goods, possessions	having goods, possessions	Bhaṇḍa p.120 n541 (bahu° having many goods, of a bhikkhu); Bhaṇḍikā p.121 n542 = heap	not a PED word in this sense; retagged to bhaṇḍa
+VA-PLI1105	bhatta	N	food, meal	food	Bhatta p.121 n542	synonym cut; Dh 185 cited
+VA-PLI1601	bhadda	N	good, fortunate; blessing	good, fortunate; blessing	Bhadda & Bhadra (one headword) p.121 n542	one PED headword; joined to bhadra
+VA-PLI0762	bhadra	N	good, fortunate; good person	good; good deed	Bhadda & Bhadra 1 p.121 n542 (Dh 143, 380; bhadraṁ a good deed Dh 120)	PED senses; synonym cut
+VA-PLI1212	bhanta	N	swerving, running wild	swerving	Bhanta p.122 n543 (Dh 222)	synonym cut
+VA-PLI0255	bhabba	N	capable, able	capable	Bhabba 1 p.122 n543	synonym cut
+VA-PLI0377	bhamara	N	bee	bee	Bhamara 1 p.122 n543 (Dh 49)	
+VA-PLI0246	bhaya	N	fear, danger	fear	Bhaya p.122 n543 (Dh 39, 123, 212; abhaya Dh 317)	one PED sense; "danger" not a PED sense
+VA-PLI1410	bhava	N	becoming, existence; growth	existence	Bhava p.123 n544 (Dh 348)	"growth" not a PED sense; one sense
+VA-PLI0677	bhavati	V	to be; to become	to be	Bhavati p.123 n544 (to become, to be, exist; Dh 249, 375, 236, 144, 228, 264, 200)	one PED sense
+VA-PLI0512	bhasman	N	ashes	ashes	Bhasma(n) p.124 n545 (-acchanna Dh 71)	
+VA-PLI0729	bhāga	N	part, share, portion	part	Bhāga 1 p.124 n545	synonym cut
+VA-PLI0153	bhāgavant	N	sharing in, partaker	sharing in	Bhāgavant p.125 n546 (Dh 19, 20)	PED wording; one sense
+VA-PLI0289	bhāgineyya	N	sister's son, nephew	nephew	Bhāgineyya p.125 n546	synonym cut
+VA-PLI1144	bhāṇavāra	N	recitation section	recitation section	Bhāṇa -vāra p.125 n546 (section for recitation, a recital)	
+VA-PLI1236	bhāṇin	N	speaking, speaker	speaking	Bhāṇin p.125 n546 (manta° Dh 363)	one PED sense; "speaker" not printed
+VA-PLI0812	bhāyati	V	to fear, to be afraid	to fear	Bhāyati p.126 n547 (bhāyanti Dh 129)	synonym cut
+VA-PLI1794	bhāra	N	burden, load	burden	Bhāra 3-4 p.126 n547 (panna-bhāra Dh 402)	synonym cut
+VA-PLI0526	bhāvanā	N	development, cultivation; esteem	cultivation	Bhāvanā p.127 n548 (Dh 73, 301 in one sense)	"esteem" not a PED sense; one sense
+VA-PLI0107	bhāvita	N	developed, cultivated	developed	Bhāvita p.127 n548; Bhāvitatta Dh 106, 107	synonym cut
+VA-PLI0624	bhāveti	V	to develop, to cultivate	to develop	Bhāveti p.127 n548 (Dh 87, 350, 370)	synonym cut
+VA-PLI0008	bhāsati	V	to speak, to say	to speak	Bhāsati¹ p.127 n548 (Dh 1, 246, 258; bhāse Dh 102; bhāsamāna Dh 19)	synonym cut
+VA-PLI1695	bhāsita	N	speech, what is said	speech	Bhāsita (nt.) p.127 n548 (Dh 363)	synonym cut
+VA-PLI1363	bhikkhati	V	to beg	to beg	Bhikkhati p.128 n549 (Dh 266)	
+VA-PLI0142	bhikkhu	N	monk (bhikkhu)	monk (bhikkhu)	Bhikkhu p.128 n549	
+VA-PLI1795	bhikkhunī	N	nun (bhikkhuni)	nun (bhikkhuni)	Bhikkhunī p.128 n549	
+VA-PLI0923	bhijjati	V	to break, to break up	to break	Bhijjati p.128 n549 (Dh 148)	synonym cut
+VA-PLI0133	bhiyyo	P	more, further	more	Bhiyyo p.129 n550 (Dh 18, 313, 349)	synonym cut
+VA-PLI1504	bhīta	N	afraid, frightened	frightened	Bhīta p.129 n550 (Dh 310)	synonym cut
+VA-PLI0503	bhuñjati	V	to eat	to eat	Bhuñjati¹ p.130 n551 (Dh 324, 308, 70)	
+VA-PLI1497	bhutta	N	eaten	eaten	Bhutta 1 p.130 n551	
+VA-PLI1322	bhusa	N	chaff; strong, abundant	chaff; strong	Bhusa¹ (Dh 252) & Bhusa² (Dh 339) p.131 n552	extra synonym cut
+VA-PLI0440	bhūta	N	become, being; creature	become; beings	Bhūta p.131 n552 (meanings 1 beings Dh 131, 405; 5 having become such, andha°; 3 true, a° Dh 306)	PED senses
+VA-PLI0228	bhūmi	N	ground, earth; level, stage	ground; level	Bhūmi 1, 3 p.132 n553	synonyms cut
+VA-PLI1407	bhūri	N	wisdom; abundant	wisdom; abundant	Bhūrī (f.) p.132 n553 (knowledge, understanding Dh 282); Bhūri¹ = earth, Bhūri² = abundant	Dh 282 word is PED Bhūrī; retagged
+VA-PLI0863	bheda	N	breaking, break-up; division	breaking	Bheda 1 p.133 n554 (bhedā Dh 140; saṅgha° disunion)	one PED sense
+VA-PLI0459	bhedaka	N	breaker, cutter	divider	Bhedaka p.133 n554 (breaking, dividing; m. divider)	"cutter" not printed
+VA-PLI0851	bhedana	N	breaking, injury	breaking; destruction	Bhedana 1, 2 p.133 n554 (Dh 138 under 2)	PED senses
+VA-PLI1306	bho	P	sir (form of address)	sir	Bho p.133 n554	PED wording
+VA-PLI0861	bhoga	N	wealth, possessions; enjoyment	wealth	Bhoga¹ 2 p.133 n554 (Dh 139, 355)	one sense used
+VA-PLI0060	bhojana	N	food, meal	food	Bhojana p.134 n555 (Dh 7, 70)	synonym cut
+VA-PLI1650	makkaṭaka	N	spider	spider	Makkaṭaka p.135 n556 (Dh 347)	
+VA-PLI0938	makkha	N	contempt, denigration	hypocrisy	Makkha¹ p.135 n556 (Dh 150, 407)	PED sense at the cited verses
+VA-PLI0431	magga	N	path	path	Magga p.136 n557	
+VA-PLI1311	maṅku	N	troubled, discontented	discontented	Maṅku p.137 n558 (Dh 249)	synonym cut
+VA-PLI0402	macca	N	mortal, man	mortal	Macca p.137 n558 (Dh 53, 141, 182)	synonym cut
+VA-PLI0170	maccu	N	death	death	Maccu p.137 n558	
+VA-PLI0969	maccha	N	fish	fish	Maccha p.137 n558	
+VA-PLI1355	maccharin	N	stingy, miserly	selfish	Maccharin p.138 n559 (Dh 263)	"stingy" not printed
+VA-PLI0375	macchariya	N	stinginess, avarice	stinginess	Macchariya p.138 n559 (macchera Dh 242)	synonym cut
+VA-PLI0802	majjha	N	middle	middle	Majjha p.138 n559	
+VA-PLI0461	maññati	V	to think, to imagine	to think	Maññati 1 p.139 n560	synonym cut
+VA-PLI0995	maṇi	N	gem, jewel	gem	Maṇi 1 p.140 n561 (Dh 161; -kuṇḍala Dh 345)	synonym cut
+VA-PLI0790	maṇikāra	N	jeweller	jeweller	Maṇi -kāra p.140 n561	
+VA-PLI0169	mata	N	dead	dead	Mata² p.141 n562	
+VA-PLI0092	matin	N	thinking, imagining (as)	thinking, imagining (as)	Mati p.141 n562 (no -matin listed)	PED lists mati only; retagged to mati
+VA-PLI0421	matta	N	measure, amount; mere, only	measure; mere	Matta¹ p.141 n562	synonyms cut
+VA-PLI0061	mattaññu	N	knowing moderation	moderate	Matta -ññu p.141 n562 (Dh 8)	PED wording
+VA-PLI1104	mattaññutā	N	moderation	moderation	Matta -ññutā p.141 n562 (Dh 185)	
+VA-PLI1441	mattā	N	measure; small amount	measure	Mattā p.141 n562 (-sukha Dh 290)	"small amount" not a PED sense; one sense
+VA-PLI1585	matteyyatā	N	reverence for one's mother	filial love	Matteyyatā p.142 n563 (Dh 332)	PED wording
+VA-PLI1658	mathita	N	churned, agitated	upset	Mathita 2 p.142 n563	"churned" is the literal sense; Dh 349 is mental upset
+VA-PLI1726	maddava	N	withered; soft	withered	Maddava 3 p.142 n563 (Dh 377)	one sense used
+VA-PLI0495	madhu	N	honey	honey	Madhu p.143 n564	
+VA-PLI1694	madhura	N	sweet	sweetness	Madhura 3 p.143 n564 (Dh 363)	PED sense at the cited verse
+VA-PLI1615	manāpa	N	pleasing, agreeable	pleasing	Manāpa p.143 n564 (Dh 339)	synonym cut
+VA-PLI1491	manuja	N	human being	human being	Manuja p.143 n564 (Dh 306, 334)	
+VA-PLI0612	manussa	N	human being	human being	Manussa p.144 n565	
+VA-PLI0001	mano	N	mind	mind	Mano p.144 n565	
+VA-PLI1279	manta	N	sacred verse, mantra; wise counsel	sacred text; wisdom	Manta p.146 n567 (1 the Scriptures, Dh 241; manta = paññā under -bhāṇin Dh 363)	PED senses
+VA-PLI1559	manda	N	dull, foolish	dull	Manda p.147 n568 (Dh 325)	synonym cut
+VA-PLI1705	mamāyita	N	cherished as mine	attachment	Mamāyita p.147 n568 (Dh 367)	PED wording
+VA-PLI0935	maṁsa	N	flesh, meat	flesh	Maṁsa p.135 n556 (Dh 152; -lohita Dh 150)	synonym cut
+VA-PLI0005	maya	N	made of, consisting of	made of, consisting of	Maya p.147 n568	
+VA-PLI0925	maraṇa	N	death	death	Maraṇa p.148 n569	
+VA-PLI0357	marīci	N	mirage	mirage	Marīci 2 p.148 n569 (Dh 46)	
+VA-PLI1035	marīcikā	N	mirage	mirage	Marīcikā p.148 n569 (Dh 170)	
+VA-PLI1262	mala	N	stain, impurity, dirt	stain	Mala p.148 n569 (Dh 239, 243)	synonyms cut
+VA-PLI0410	mallikā	N	jasmine	jasmine	Mallikā p.149 n570 (Dh 54)	
+VA-PLI0368	mahant	N	great, big	great	Mahant p.149 n570	synonym cut
+VA-PLI1413	mahallaka	N	old, aged	old	Mahallaka p.151 n572	synonym cut
+VA-PLI0879	mahāmatta	N	minister, high official	chief minister	Mahā -matta p.150 n571 (king's chief minister)	PED wording; synonym cut
+VA-PLI0211	mā	P	do not	do not	Mā p.151 n572 (Dh 27)	
+VA-PLI1060	māṇavikā	N	young woman	brahmin girl	Māṇavaka f. -ikā p.151 n572	PED wording
+VA-PLI1579	mātaṅga	N	elephant	elephant	Mātaṅga p.151 n572 (Dh 329)	
+VA-PLI0340	mātar	N	mother	mother	Mātar p.151 n572	
+VA-PLI0717	mātula	N	maternal uncle	mother's brother	Mātula p.152 n573	PED wording
+VA-PLI0540	māna	N	pride, conceit	pride	Māna¹ p.152 n573 (Dh 74, 150, 407)	synonym cut
+VA-PLI1655	mānasa	N	mind	mind	Mānasa p.153 n574	
+VA-PLI0463	mānin	N	thinking oneself (to be)	proud	Mānin p.153 n574 (Dh 63)	PED wording
+VA-PLI0705	mānusa	N	human	human	Mānusa p.153 n574	
+VA-PLI1827	mānusaka	N	human	human	Mānusaka p.153 n574 (Dh 417)	
+VA-PLI0399	mālā	N	garland	garland	Mālā p.154 n575 (-guṇa Dh 53)	
+VA-PLI0490	mālākāra	N	garland maker	garland-maker	Mālā -kāra p.154 n575	PED wording
+VA-PLI0998	māluvā	N	creeper, vine	creeper	Māluvā p.155 n576 (Dh 162, 334)	synonym cut
+VA-PLI0500	māsa	N	month	month	Māsa p.155 n576	
+VA-PLI0095	micchā	P	wrongly, false	wrong	Micchā p.156 n577 (-diṭṭhi Dh 167, 316)	one sense
+VA-PLI1237	mita	N	measured, moderate	measured	Mita p.156 n577 (-bhāṇin Dh 227)	synonym cut
+VA-PLI0479	mitta	N	friend	friend	Mitta p.156 n577	
+VA-PLI1551	middhin	N	drowsy, torpid	torpid	Middhin p.157 n578 (Dh 325)	synonym cut
+VA-PLI0171	mīyati	V	to die	to die	Mīyati p.157 n578 (Dh 21)	
+VA-PLI0485	mukha	N	face; mouth	mouth; face	Mukha 1, 2 p.158 n579 (assu° Dh 67; 3 entrance)	order: PED sense 1 first
+VA-PLI0297	muccati	V	to be freed, to be released	to be freed	Muñcati B (pass. muccati) p.159 n580 (mokkhanti Dh 37, mucceyya Dh 127); Mucchati p.159 n580 / Note p.160 n581: muccati at Dh 71 = curdle	one sense; Dh 71 retagged to mucchati
+VA-PLI1652	muñcati	V	to let go, release	to give up; to let loose	Muñcati 6, 7 p.159 n580 (Dh 389 let loose on; Dh 348 abandon, give up)	PED senses at the cited verses
+VA-PLI1357	muṇḍaka	N	shaven head; shaveling	shaven	Muṇḍaka = Muṇḍa p.160 n581 (Dh 264)	PED wording; one sense
+VA-PLI1044	mutta	N	freed, released	freed	Mutta¹ 1 p.161 n582 (Dh 172, 344, 382)	synonym cut
+VA-PLI0522	muddhan	N	head	head	Muddha & Muddhan p.162 n583 (Dh 72)	
+VA-PLI1374	munāti	V	to know, understand	to know	Munāti p.162 n583 (Dh 269)	synonym cut
+VA-PLI0383	muni	N	sage	sage	Muni p.162 n583	
+VA-PLI1062	musā	P	falsely, lying	falsely	Musā p.163 n584 (-vādin Dh 176)	synonym cut
+VA-PLI1299	musāvāda	N	lying, false speech	lying	Musā -vāda p.163 n584 (Dh 246)	synonym cut
+VA-PLI0472	muhutta	N	moment	moment	Muhutta p.163 n584	
+VA-PLI1304	mūla	N	root; foundation	root; origin	Mūla 1, 4 p.163 n584 (Dh 247, 337 under 4)	PED senses at the cited verses
+VA-PLI1370	mūḷha	N	confused, deluded, foolish	foolish	Mūḷha 2 p.164 n585 (-rūpa foolish Dh 268)	synonyms cut; PED sense at the cited verse
+VA-PLI1706	mettā	N	loving-kindness, goodwill	friendliness	Mettā p.164 n585 (-vihārin Dh 368)	"loving-kindness" not printed
+VA-PLI0053	medhaga	N	quarrel, strife	quarrel	Medhaga p.165 n586 (Dh 6)	synonym cut
+VA-PLI0200	medhāvin	N	wise, intelligent	wise	Medhāvin p.165 n586 (Dh 36)	synonym cut
+VA-PLI1302	meraya	N	fermented liquor	intoxicating liquor	Meraya p.165 n586 (Dh 247)	PED wording
+VA-PLI1350	mogha	N	empty, vain, useless	vain	Mogha p.166 n587 (-jiṇṇa Dh 260)	synonyms cut
+VA-PLI0126	modati	V	to rejoice	to rejoice	Modati p.166 n587	
+VA-PLI1369	mona	N	silence; wisdom	wisdom	Mona p.166 n587	"silence" only in DhA under Muni, not a Mona sense
+VA-PLI0160	moha	N	delusion	delusion	Moha p.167 n588	
+VA-PLI0033	ya	PRON	who, which	who; which	Ya° p.1 n592	senses split with "; "
+VA-PLI0041	yakkhinī	N	female yakkha, ogress	female yakkha	Yakkhinī p.4 n595	PED wording; synonym cut
+VA-PLI0718	yajati	V	to sacrifice, to offer	to sacrifice	Yajati p.4 n595 (yajetha Dh 106, 108)	synonym cut
+VA-PLI1718	yato	P	whenever, since; from where	from which	Yato 3 p.5 n596 (Dh 374, 390)	PED sense at the cited verses
+VA-PLI0278	yattha	P	where	where	Yattha p.6 n597 (Dh 87, 127)	
+VA-PLI0101	yathā	P	as, just as	as	Yathā p.6 n597 (yathā pi ... evaṁ Dh 51-52)	one PED sense
+VA-PLI0219	yadā	P	when	when	Yadā p.7 n598	
+VA-PLI0689	yadi	P	if; whether	or	Yadi 1 p.8 n599 (yadi vā "or" Dh 195)	every place is yadi vā; PED sense at the cited verse
+VA-PLI0165	yamaka	N	pair, twin	pair	Yamaka 3 p.8 n599	synonym cut
+VA-PLI0051	yamati	V	to perish, to come to an end; to restrain	to restrain	Yamati p.8 n599 (Dh 6 yamāmase "to control oneself")	PED sense at the cited verse
+VA-PLI0194	yaso	N	fame, glory	fame	Yaso & Yasa p.9 n600 (Dh 24, 303)	synonym cut
+VA-PLI1222	yācita	N	asked, begged	asked	Yācita p.10 n601 (Dh 224)	synonym cut
+VA-PLI0236	yāti	V	to go	to go	Yāti p.10 n601	
+VA-PLI1545	yāna	N	vehicle, carriage	vehicle	Yāna 2 p.11 n602 (Dh 323)	synonym cut
+VA-PLI0976	yāma	N	watch (of the night)	watch (of the night)	Yāma 2 p.12 n603 (Dh 157)	
+VA-PLI0496	yāva	P	as long as, until	as long as; as far as	Yāva 1, 3 p.12 n603 (Dh 69 under 3); yāvad-eva Dh 72 p.12	separator; PED senses
+VA-PLI0466	yāvajīvaṁ	P	all one's life	all one's life	Yāva -jīvaṁ p.13 n604 (Dh 64, 284)	
+VA-PLI1342	yāvatā	P	as far as, as much as	because	Yāvatā p.13 n604 (Dh 258 = yattakena kāraṇena, 259, 266)	"as much as" not printed; PED sense at the cited verses
+VA-PLI1602	yāvant	N	as many as, as much as	as many as	Yāvant 1 p.13 n604 (Dh 337)	one sense
+VA-PLI0725	yiṭṭha	N	sacrificed, offered; sacrifice	offered	Yiṭṭha p.13-14 n604-605 (Dh 108: "given, offered as alms")	PED sense at the cited verse
+VA-PLI1181	yuñjati	V	to apply oneself, to engage	to engage in	Yuñjati p.14 n605 (Dh 382)	one PED sense
+VA-PLI1397	yuvan	N	young; young man	youth	Yuvan p.15 n606 (yuvā Dh 280)	PED wording
+VA-PLI1180	yoga	N	effort, practice; bond	concentration; bond	Yoga 3, 5 p.16 n607 (Dh 209, 282 under 5; Dh 417 under 2, 3)	PED senses at the cited verses
+VA-PLI0184	yogakkhema	N	security from bondage, safety	peace from bondage	Yoga -kkhema p.16 n607 (Dh 23)	PED wording
+VA-PLI0450	yojana	N	league (a distance)	measure of length	Yojana 2 p.17 n608 (Dh 60)	PED wording
+VA-PLI1182	yojeti	V	to apply, to engage	to engage	Yojeti 4 p.17 n608	one sense
+VA-PLI0319	yodheti	V	to fight	to fight	Yodheti p.17 n608 (Dh 40)	
+VA-PLI1772	yoni	N	womb, origin	womb	Yoni 1 p.17 n608; -ja Dh 396 p.18 n609	one sense used
+VA-PLI1565	yoniso	P	wisely, thoroughly	wisely	Yoni -yoniso p.17 n608	synonym cut
+VA-PLI0966	yobbana	N	youth	youth	Yobbana p.18 n609 (Dh 155, 156)	
+VA-PLI0210	rakkhati	V	to guard, to protect	to guard; to protect	Rakkhati 1, 2 p.18 n609	separator; PED senses 1 protect, 2 guard
+VA-PLI1518	raja	N	dust; defilement	dust; defilement	Rajo & Raja (one headword) p.20 n611	one PED headword; joined to rajo
+VA-PLI1270	rajata	N	silver	silver	Rajata p.19 n610	
+VA-PLI0789	rajo	N	dust; impurity	dust; impurity	Rajo & Raja p.20 n611 (1 dust; 2 stain, impurity)	
+VA-PLI1070	rajja	N	kingship, sovereignty	kingship	Rajja p.20 n611	synonym cut
+new	bhaṇḍa	N		goods	Bhaṇḍa 1 p.120 n541	retag target for bhaṇḍika
+new	bhūrī	N		knowledge	Bhūrī (f.) p.132 n553 (Dh 282)	retag target for bhūri
+new	mati	N		opinion	Mati p.141 n562	retag target for matin
+new	mucchati	V		to curdle	Mucchati 1 p.159 n580 (spelt muccati, Dh 71); Note p.160 n581	retag target for muccati at Dh 71

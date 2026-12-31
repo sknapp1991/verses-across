@@ -1,0 +1,776 @@
+# Check packet 8: chapters 26-26. Each verse, then each word: place<TAB>word<TAB>components (lemma ~ pos ~ meaning shown here), split by " | "
+
+## 26:383  Chinda sotaṁ parakkamma, kāme panuda brāhmaṇa; Saṅkhārānaṁ khayaṁ ñatvā, akataññūsi brāhmaṇa.
+26:383:0	Chinda	chindati ~ V ~ to cut
+26:383:1	sotaṁ	sota ~ N ~ stream
+26:383:2	parakkamma	parakkamati ~ V ~ to strive
+26:383:3	kāme	kāma ~ N ~ sensual pleasure
+26:383:4	panuda	panudati ~ V ~ to dispel
+26:383:5	brāhmaṇa	brāhmaṇa ~ N ~ brahmin
+26:383:6	Saṅkhārānaṁ	saṅkhāra ~ N ~ conditioned things
+26:383:7	khayaṁ	khaya ~ N ~ destruction
+26:383:8	ñatvā	jānāti ~ V ~ to know
+26:383:9	akataññūsi	a ~ P ~ not | kata ~ N ~ made | ññū ~ N ~ knowing | atthi ~ V ~ to be
+26:383:10	brāhmaṇa	brāhmaṇa ~ N ~ brahmin
+
+## 26:384  Sambahulabhikkhuvatthu Yadā dvayesu dhammesu, pāragū hoti brāhmaṇo; Athassa sabbe saṁyogā, atthaṁ gacchanti jānato.
+26:384:0	Sambahulabhikkhuvatthu	sambahula ~ N ~ many | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+26:384:1	Yadā	yadā ~ P ~ when
+26:384:2	dvayesu	dvaya ~ N ~ twofold
+26:384:3	dhammesu	dhamma ~ N ~ things, phenomena
+26:384:4	pāragū	pāragū ~ N ~ gone beyond
+26:384:5	hoti	hoti ~ V ~ to be
+26:384:6	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+26:384:7	Athassa	atha ~ P ~ then | ima ~ PRON ~ his
+26:384:8	sabbe	sabba ~ N ~ all
+26:384:9	saṁyogā	saṁyoga ~ N ~ bond
+26:384:10	atthaṁ	attha ~ N ~ end
+26:384:11	gacchanti	gacchati ~ V ~ to go
+26:384:12	jānato	jānāti ~ V ~ to know
+
+## 26:385  Māravatthu Yassa pāraṁ apāraṁ vā, pārāpāraṁ na vijjati; Vītaddaraṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:385:0	Māravatthu	Māra ~ NAME ~ Māra (the tempter) | vatthu ~ N ~ story
+26:385:1	Yassa	ya ~ PRON ~ for whom
+26:385:2	pāraṁ	pāra ~ N ~ the far shore
+26:385:3	apāraṁ	a ~ P ~ not | pāra ~ N ~ the far shore
+26:385:4	vā	vā ~ P ~ or
+26:385:5	pārāpāraṁ	pāra ~ N ~ the far shore | a ~ P ~ not | pāra ~ N ~ the far shore
+26:385:6	na	na ~ P ~ not
+26:385:7	vijjati	vijjati ~ V ~ to exist
+26:385:8	Vītaddaraṁ	vīta ~ N ~ free from | dara ~ N ~ distress
+26:385:9	visaṁyuttaṁ	visaṁyutta ~ N ~ unbound
+26:385:10	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:385:11	brūmi	brūti ~ V ~ to call
+26:385:12	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:386  Aññatarabrāhmaṇavatthu Jhāyiṁ virajamāsīnaṁ, katakiccamanāsavaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:386:0	Aññatarabrāhmaṇavatthu	aññatara ~ N ~ a certain | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+26:386:1	Jhāyiṁ	jhāyin ~ N ~ meditator
+26:386:2	virajamāsīnaṁ	viraja ~ N ~ free from impurity | āsīna ~ N ~ seated
+26:386:3	katakiccamanāsavaṁ	kata ~ N ~ done | kicca ~ N ~ duty | a ~ P ~ without | āsava ~ N ~ taint
+26:386:4	Uttamatthamanuppattaṁ	uttama ~ N ~ highest | attha ~ N ~ goal | anuppatta ~ N ~ reached
+26:386:5	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:386:6	brūmi	brūti ~ V ~ to call
+26:386:7	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:387  Ānandattheravatthu Divā tapati ādicco, rattimābhāti candimā; Sannaddho khattiyo tapati, jhāyī tapati brāhmaṇo; Atha sabbamahorattiṁ, buddho tapati tejasā.
+26:387:0	Ānandattheravatthu	Ānanda ~ NAME ~ Ānanda (the Buddha's attendant) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:387:1	Divā	divā ~ P ~ by day
+26:387:2	tapati	tapati ~ V ~ to shine
+26:387:3	ādicco	ādicca ~ N ~ sun
+26:387:4	rattimābhāti	ratti ~ N ~ night | ābhāti ~ V ~ to shine
+26:387:5	candimā	candimā ~ N ~ moon
+26:387:6	Sannaddho	sannaddha ~ N ~ armoured
+26:387:7	khattiyo	khattiya ~ N ~ warrior noble
+26:387:8	tapati	tapati ~ V ~ to shine
+26:387:9	jhāyī	jhāyin ~ N ~ meditator
+26:387:10	tapati	tapati ~ V ~ to shine
+26:387:11	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+26:387:12	Atha	atha ~ P ~ but
+26:387:13	sabbamahorattiṁ	sabba ~ N ~ all | ahoratta ~ N ~ day and night
+26:387:14	buddho	buddha ~ N ~ Buddha, awakened one
+26:387:15	tapati	tapati ~ V ~ to shine
+26:387:16	tejasā	tejo ~ N ~ radiance
+
+## 26:388  Aññatarabrāhmaṇapabbajitavatthu Bāhitapāpoti brāhmaṇo, Samacariyā samaṇoti vuccati; Pabbājayamattano malaṁ, Tasmā “pabbajito”ti vuccati.
+26:388:0	Aññatarabrāhmaṇapabbajitavatthu	aññatara ~ N ~ a certain | brāhmaṇa ~ N ~ brahmin | pabbajita ~ N ~ one gone forth | vatthu ~ N ~ story
+26:388:1	Bāhitapāpoti	bāhita ~ N ~ warded off | pāpa ~ N ~ evil | iti ~ P ~ thus (quotation mark)
+26:388:2	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+26:388:3	Samacariyā	sama ~ N ~ calm | cariyā ~ N ~ conduct
+26:388:4	samaṇoti	samaṇa ~ N ~ ascetic | iti ~ P ~ thus (quotation mark)
+26:388:5	vuccati	vuccati ~ V ~ to be called
+26:388:6	Pabbājayamattano	pabbājeti ~ V ~ to send away | attan ~ N ~ oneself
+26:388:7	malaṁ	mala ~ N ~ stain
+26:388:8	Tasmā	tasmā ~ P ~ therefore
+26:388:9	pabbajito”ti	pabbajita ~ N ~ one gone forth | iti ~ P ~ thus (quotation mark)
+26:388:10	vuccati	vuccati ~ V ~ to be called
+
+## 26:389  Sāriputtattheravatthu Na brāhmaṇassa pahareyya, nāssa muñcetha brāhmaṇo; Dhī brāhmaṇassa hantāraṁ, tato dhī yassa muñcati.
+26:389:0	Sāriputtattheravatthu	Sāriputta ~ NAME ~ Sāriputta (a chief disciple) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:389:1	Na	na ~ P ~ not
+26:389:2	brāhmaṇassa	brāhmaṇa ~ N ~ brahmin
+26:389:3	pahareyya	paharati ~ V ~ to strike
+26:389:4	nāssa	na ~ P ~ not | ima ~ PRON ~ at him
+26:389:5	muñcetha	muñcati ~ V ~ to let loose
+26:389:6	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+26:389:7	Dhī	dhī ~ P ~ shame (on)!
+26:389:8	brāhmaṇassa	brāhmaṇa ~ N ~ brahmin
+26:389:9	hantāraṁ	hantar ~ N ~ killer
+26:389:10	tato	tato ~ P ~ more than that
+26:389:11	dhī	dhī ~ P ~ shame (on)!
+26:389:12	yassa	ya ~ PRON ~ who
+26:389:13	muñcati	muñcati ~ V ~ to let loose
+
+## 26:390  Na brāhmaṇassetadakiñci seyyo, Yadā nisedho manaso piyehi; Yato yato hiṁsamano nivattati, Tato tato sammatimeva dukkhaṁ.
+26:390:0	Na	na ~ P ~ not
+26:390:1	brāhmaṇassetadakiñci	brāhmaṇa ~ N ~ brahmin | eta ~ PRON ~ this | a ~ P ~ not | ka ~ PRON ~ any | ci ~ P ~ any (indefinite)
+26:390:2	seyyo	seyya ~ N ~ better
+26:390:3	Yadā	yadā ~ P ~ when
+26:390:4	nisedho	nisedha ~ N ~ restraining
+26:390:5	manaso	mano ~ N ~ mind
+26:390:6	piyehi	piya ~ N ~ dear
+26:390:7	Yato	yato ~ P ~ from whatever
+26:390:8	yato	yato ~ P ~ from whatever
+26:390:9	hiṁsamano	hiṁsā ~ N ~ harming | mano ~ N ~ mind
+26:390:10	nivattati	nivattati ~ V ~ to turn back
+26:390:11	Tato	tato ~ P ~ from that
+26:390:12	tato	tato ~ P ~ from that
+26:390:13	sammatimeva	sammati ~ V ~ to cease | eva ~ P ~ indeed
+26:390:14	dukkhaṁ	dukkha ~ N ~ suffering
+
+## 26:391  Mahāpajāpatigotamīvatthu Yassa kāyena vācāya, manasā natthi dukkaṭaṁ; Saṁvutaṁ tīhi ṭhānehi, tamahaṁ brūmi brāhmaṇaṁ.
+26:391:0	Mahāpajāpatigotamīvatthu	Mahāpajāpatī ~ NAME ~ Mahāpajāpatī (the Buddha's foster-mother) | Gotamī ~ NAME ~ Gotamī (woman of the Gotama clan) | vatthu ~ N ~ story
+26:391:1	Yassa	ya ~ PRON ~ by whom
+26:391:2	kāyena	kāya ~ N ~ body
+26:391:3	vācāya	vācā ~ N ~ speech
+26:391:4	manasā	mano ~ N ~ mind
+26:391:5	natthi	na ~ P ~ not | atthi ~ V ~ to be
+26:391:6	dukkaṭaṁ	dukkaṭa ~ N ~ wrong action
+26:391:7	Saṁvutaṁ	saṁvuta ~ N ~ restrained
+26:391:8	tīhi	ti ~ N ~ three
+26:391:9	ṭhānehi	ṭhāna ~ N ~ ways
+26:391:10	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:391:11	brūmi	brūti ~ V ~ to call
+26:391:12	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:392  Sāriputtattheravatthu Yamhā dhammaṁ vijāneyya, sammāsambuddhadesitaṁ; Sakkaccaṁ taṁ namasseyya, aggihuttaṁva brāhmaṇo.
+26:392:0	Sāriputtattheravatthu	Sāriputta ~ NAME ~ Sāriputta (a chief disciple) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:392:1	Yamhā	ya ~ PRON ~ from whom
+26:392:2	dhammaṁ	dhamma ~ N ~ the Dhamma (teaching)
+26:392:3	vijāneyya	vijānāti ~ V ~ to learn
+26:392:4	sammāsambuddhadesitaṁ	sammāsambuddha ~ N ~ perfectly awakened one (the Buddha) | desita ~ N ~ taught
+26:392:5	Sakkaccaṁ	sakkaccaṁ ~ P ~ respectfully
+26:392:6	taṁ	ta ~ PRON ~ him
+26:392:7	namasseyya	namassati ~ V ~ to revere
+26:392:8	aggihuttaṁva	aggi ~ N ~ fire | hutta ~ N ~ sacrifice | iva ~ P ~ like
+26:392:9	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+
+## 26:393  Jaṭilabrāhmaṇavatthu Na jaṭāhi na gottena, na jaccā hoti brāhmaṇo; Yamhi saccañca dhammo ca, so sucī so ca brāhmaṇo.
+26:393:0	Jaṭilabrāhmaṇavatthu	jaṭila ~ N ~ matted-hair ascetic | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+26:393:1	Na	na ~ P ~ not
+26:393:2	jaṭāhi	jaṭā ~ N ~ matted hair
+26:393:3	na	na ~ P ~ not
+26:393:4	gottena	gotta ~ N ~ clan, lineage
+26:393:5	na	na ~ P ~ not
+26:393:6	jaccā	jāti ~ N ~ birth
+26:393:7	hoti	hoti ~ V ~ to be
+26:393:8	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+26:393:9	Yamhi	ya ~ PRON ~ in whom
+26:393:10	saccañca	sacca ~ N ~ truth | ca ~ P ~ and
+26:393:11	dhammo	dhamma ~ N ~ the Dhamma (teaching)
+26:393:12	ca	ca ~ P ~ and
+26:393:13	so	ta ~ PRON ~ he
+26:393:14	sucī	suci ~ N ~ pure
+26:393:15	so	ta ~ PRON ~ he
+26:393:16	ca	ca ~ P ~ and
+26:393:17	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+
+## 26:394  Kuhakabrāhmaṇavatthu Kiṁ te jaṭāhi dummedha, kiṁ te ajinasāṭiyā; Abbhantaraṁ te gahanaṁ, bāhiraṁ parimajjasi.
+26:394:0	Kuhakabrāhmaṇavatthu	kuhaka ~ N ~ deceitful | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+26:394:1	Kiṁ	ka ~ PRON ~ what
+26:394:2	te	tvaṁ ~ PRON ~ to you
+26:394:3	jaṭāhi	jaṭā ~ N ~ matted hair
+26:394:4	dummedha	dummedha ~ N ~ foolish
+26:394:5	kiṁ	ka ~ PRON ~ what
+26:394:6	te	tvaṁ ~ PRON ~ to you
+26:394:7	ajinasāṭiyā	ajina ~ N ~ antelope skin | sāṭī ~ N ~ cloth
+26:394:8	Abbhantaraṁ	abbhantara ~ N ~ inside
+26:394:9	te	tvaṁ ~ PRON ~ your
+26:394:10	gahanaṁ	gahana ~ N ~ thicket, tangle
+26:394:11	bāhiraṁ	bāhira ~ N ~ outside
+26:394:12	parimajjasi	parimajjati ~ V ~ to polish
+
+## 26:395  Kisāgotamīvatthu Paṁsukūladharaṁ jantuṁ, kisaṁ dhamanisanthataṁ; Ekaṁ vanasmiṁ jhāyantaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:395:0	Kisāgotamīvatthu	Kisāgotamī ~ NAME ~ Kisāgotamī (a nun) | vatthu ~ N ~ story
+26:395:1	Paṁsukūladharaṁ	paṁsukūla ~ N ~ rag-robe | dhara ~ N ~ wearing
+26:395:2	jantuṁ	jantu ~ N ~ person
+26:395:3	kisaṁ	kisa ~ N ~ lean
+26:395:4	dhamanisanthataṁ	dhamani ~ N ~ vein | santhata ~ N ~ spread over
+26:395:5	Ekaṁ	eka ~ N ~ alone
+26:395:6	vanasmiṁ	vana ~ N ~ forest
+26:395:7	jhāyantaṁ	jhāyati ~ V ~ to meditate
+26:395:8	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:395:9	brūmi	brūti ~ V ~ to call
+26:395:10	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:396  Ekabrāhmaṇavatthu Na cāhaṁ brāhmaṇaṁ brūmi, yonijaṁ mattisambhavaṁ; Bhovādi nāma so hoti, sace hoti sakiñcano; Akiñcanaṁ anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:396:0	Ekabrāhmaṇavatthu	eka ~ N ~ a certain | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+26:396:1	Na	na ~ P ~ not
+26:396:2	cāhaṁ	ca ~ P ~ and | ahaṁ ~ PRON ~ I
+26:396:3	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+26:396:4	brūmi	brūti ~ V ~ to call
+26:396:5	yonijaṁ	yoni ~ N ~ womb | ja ~ N ~ born
+26:396:6	mattisambhavaṁ	mātar ~ N ~ mother | sambhava ~ N ~ origin
+26:396:7	Bhovādi	bho ~ P ~ sir (form of address) | vādin ~ N ~ one who says
+26:396:8	nāma	nāma ~ N ~ by name
+26:396:9	so	ta ~ PRON ~ he
+26:396:10	hoti	hoti ~ V ~ to be
+26:396:11	sace	sace ~ P ~ if
+26:396:12	hoti	hoti ~ V ~ to be
+26:396:13	sakiñcano	sa ~ N ~ own | kiñcana ~ N ~ attachment, possession
+26:396:14	Akiñcanaṁ	a ~ P ~ without | kiñcana ~ N ~ attachment, possession
+26:396:15	anādānaṁ	a ~ P ~ not | ādāna ~ N ~ grasping
+26:396:16	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:396:17	brūmi	brūti ~ V ~ to call
+26:396:18	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:397  Uggasenaseṭṭhiputtavatthu Sabbasaṁyojanaṁ chetvā, yo ve na paritassati; Saṅgātigaṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:397:0	Uggasenaseṭṭhiputtavatthu	Uggasena ~ NAME ~ Uggasena (an acrobat) | seṭṭhi ~ N ~ wealthy merchant | putta ~ N ~ son | vatthu ~ N ~ story
+26:397:1	Sabbasaṁyojanaṁ	sabba ~ N ~ all | saṁyojana ~ N ~ fetter
+26:397:2	chetvā	chindati ~ V ~ to cut
+26:397:3	yo	ya ~ PRON ~ who
+26:397:4	ve	ve ~ P ~ indeed
+26:397:5	na	na ~ P ~ not
+26:397:6	paritassati	paritassati ~ V ~ to tremble
+26:397:7	Saṅgātigaṁ	saṅga ~ N ~ attachment | atiga ~ N ~ gone beyond
+26:397:8	visaṁyuttaṁ	visaṁyutta ~ N ~ unbound
+26:397:9	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:397:10	brūmi	brūti ~ V ~ to call
+26:397:11	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:398  Dvebrāhmaṇavatthu Chetvā naddhiṁ varattañca, sandānaṁ sahanukkamaṁ; Ukkhittapalighaṁ buddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:398:0	Dvebrāhmaṇavatthu	dvi ~ N ~ two | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+26:398:1	Chetvā	naddhi ~ N ~ strap
+26:398:2	naddhiṁ	naddhi ~ N ~ strap
+26:398:3	varattañca	varattā ~ N ~ thong | ca ~ P ~ and
+26:398:4	sandānaṁ	sandāna ~ N ~ rope
+26:398:5	sahanukkamaṁ	saha ~ P ~ along with | anukkama ~ N ~ bridle
+26:398:6	Ukkhittapalighaṁ	ukkhitta ~ N ~ lifted | paligha ~ N ~ bar
+26:398:7	buddhaṁ	buddha ~ N ~ awakened one
+26:398:8	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:398:9	brūmi	brūti ~ V ~ to call
+26:398:10	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:399  Akkosakabhāradvājavatthu Akkosaṁ vadhabandhañca, aduṭṭho yo titikkhati; Khantībalaṁ balānīkaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:399:0	Akkosakabhāradvājavatthu	akkosaka ~ N ~ insulter | Bhāradvāja ~ NAME ~ Bhāradvāja (a brahmin clan) | vatthu ~ N ~ story
+26:399:1	Akkosaṁ	akkosa ~ N ~ insult
+26:399:2	vadhabandhañca	vadha ~ N ~ beating | bandha ~ N ~ binding | ca ~ P ~ and
+26:399:3	aduṭṭho	a ~ P ~ not | duṭṭha ~ N ~ angry
+26:399:4	yo	ya ~ PRON ~ who
+26:399:5	titikkhati	titikkhati ~ V ~ to endure
+26:399:6	Khantībalaṁ	khanti ~ N ~ patience | bala ~ N ~ strength
+26:399:7	balānīkaṁ	bala ~ N ~ strength | anīka ~ N ~ army
+26:399:8	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:399:9	brūmi	brūti ~ V ~ to call
+26:399:10	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:400  Sāriputtattheravatthu Akkodhanaṁ vatavantaṁ, sīlavantaṁ anussadaṁ; Dantaṁ antimasārīraṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:400:0	Sāriputtattheravatthu	Sāriputta ~ NAME ~ Sāriputta (a chief disciple) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:400:1	Akkodhanaṁ	a ~ P ~ without | kodhana ~ N ~ angry
+26:400:2	vatavantaṁ	vatavant ~ N ~ dutiful, observant
+26:400:3	sīlavantaṁ	sīlavant ~ N ~ virtuous
+26:400:4	anussadaṁ	a ~ P ~ without | ussada ~ N ~ arrogance
+26:400:5	Dantaṁ	danta ~ N ~ tamed
+26:400:6	antimasārīraṁ	antima ~ N ~ last | sārīra ~ N ~ body
+26:400:7	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:400:8	brūmi	brūti ~ V ~ to call
+26:400:9	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:401  Uppalavaṇṇāttherīvatthu Vāri pokkharapatteva, āraggeriva sāsapo; Yo na limpati kāmesu, tamahaṁ brūmi brāhmaṇaṁ.
+26:401:0	Uppalavaṇṇāttherīvatthu	Uppalavaṇṇā ~ NAME ~ Uppalavaṇṇā (a chief nun) | therī ~ N ~ elder nun | vatthu ~ N ~ story
+26:401:1	Vāri	vāri ~ N ~ water
+26:401:2	pokkharapatteva	pokkhara ~ N ~ lotus | patta ~ N ~ leaf | iva ~ P ~ like
+26:401:3	āraggeriva	āra ~ N ~ awl | agga ~ N ~ point, tip | iva ~ P ~ like
+26:401:4	sāsapo	sāsapa ~ N ~ mustard seed
+26:401:5	Yo	ya ~ PRON ~ who
+26:401:6	na	na ~ P ~ not
+26:401:7	limpati	limpati ~ V ~ to cling
+26:401:8	kāmesu	kāma ~ N ~ sensual pleasure
+26:401:9	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:401:10	brūmi	brūti ~ V ~ to call
+26:401:11	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:402  Aññatarabrāhmaṇavatthu Yo dukkhassa pajānāti, idheva khayamattano; Pannabhāraṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:402:0	Aññatarabrāhmaṇavatthu	aññatara ~ N ~ a certain | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+26:402:1	Yo	ya ~ PRON ~ who
+26:402:2	dukkhassa	dukkha ~ N ~ suffering
+26:402:3	pajānāti	pajānāti ~ V ~ to understand
+26:402:4	idheva	idha ~ P ~ here | eva ~ P ~ indeed
+26:402:5	khayamattano	khaya ~ N ~ destruction | attan ~ N ~ of oneself
+26:402:6	Pannabhāraṁ	panna ~ N ~ put down | bhāra ~ N ~ burden
+26:402:7	visaṁyuttaṁ	visaṁyutta ~ N ~ unbound
+26:402:8	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:402:9	brūmi	brūti ~ V ~ to call
+26:402:10	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:403  Khemābhikkhunīvatthu Gambhīrapaññaṁ medhāviṁ, maggāmaggassa kovidaṁ; Uttamatthamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:403:0	Khemābhikkhunīvatthu	Khemā ~ NAME ~ Khemā | bhikkhunī ~ N ~ nun (bhikkhuni) | vatthu ~ N ~ story
+26:403:1	Gambhīrapaññaṁ	gambhīra ~ N ~ deep | paññā ~ N ~ wisdom
+26:403:2	medhāviṁ	medhāvin ~ N ~ wise
+26:403:3	maggāmaggassa	magga ~ N ~ path | a ~ P ~ not | magga ~ N ~ path
+26:403:4	kovidaṁ	kovida ~ N ~ skilled
+26:403:5	Uttamatthamanuppattaṁ	uttama ~ N ~ highest | attha ~ N ~ goal | anuppatta ~ N ~ reached
+26:403:6	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:403:7	brūmi	brūti ~ V ~ to call
+26:403:8	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:404  Pabbhāravāsitissattheravatthu Asaṁsaṭṭhaṁ gahaṭṭhehi, anāgārehi cūbhayaṁ; Anokasārimappicchaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:404:0	Pabbhāravāsitissattheravatthu	pabbhāra ~ N ~ mountain slope | vāsin ~ N ~ dweller | Tissa ~ NAME ~ Tissa (name of several monks) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:404:1	Asaṁsaṭṭhaṁ	a ~ P ~ not | saṁsaṭṭha ~ N ~ associating, mixing
+26:404:2	gahaṭṭhehi	gahaṭṭha ~ N ~ householder
+26:404:3	anāgārehi	a ~ P ~ without | agāra ~ N ~ house
+26:404:4	cūbhayaṁ	ca ~ P ~ and | ubhaya ~ N ~ both
+26:404:5	Anokasārimappicchaṁ	a ~ P ~ without | oka ~ N ~ house, home | sārin ~ N ~ going | appa ~ N ~ little | icchā ~ N ~ desire
+26:404:6	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:404:7	brūmi	brūti ~ V ~ to call
+26:404:8	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:405  Aññatarabhikkhuvatthu Nidhāya daṇḍaṁ bhūtesu, tasesu thāvaresu ca; Yo na hanti na ghāteti, tamahaṁ brūmi brāhmaṇaṁ.
+26:405:0	Aññatarabhikkhuvatthu	aññatara ~ N ~ a certain | bhikkhu ~ N ~ monk (bhikkhu) | vatthu ~ N ~ story
+26:405:1	Nidhāya	nidahati ~ V ~ to put down
+26:405:2	daṇḍaṁ	daṇḍa ~ N ~ violence
+26:405:3	bhūtesu	bhūta ~ N ~ beings
+26:405:4	tasesu	tasa ~ N ~ trembling
+26:405:5	thāvaresu	thāvara ~ N ~ standing firm
+26:405:6	ca	ca ~ P ~ and
+26:405:7	Yo	ya ~ PRON ~ who
+26:405:8	na	na ~ P ~ not
+26:405:9	hanti	hanati ~ V ~ to kill
+26:405:10	na	na ~ P ~ not
+26:405:11	ghāteti	ghāteti ~ V ~ to cause to kill
+26:405:12	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:405:13	brūmi	brūti ~ V ~ to call
+26:405:14	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:406  Sāmaṇerānaṁvatthu Aviruddhaṁ viruddhesu, attadaṇḍesu nibbutaṁ; Sādānesu anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:406:0	Sāmaṇerānaṁvatthu	sāmaṇera ~ N ~ novice | vatthu ~ N ~ story
+26:406:1	Aviruddhaṁ	a ~ P ~ not | viruddha ~ N ~ hostile, opposing
+26:406:2	viruddhesu	viruddha ~ N ~ hostile, opposing
+26:406:3	attadaṇḍesu	attan ~ N ~ self | daṇḍa ~ N ~ stick, rod
+26:406:4	nibbutaṁ	nibbuta ~ N ~ extinguished
+26:406:5	Sādānesu	sa ~ N ~ own | ādāna ~ N ~ grasping
+26:406:6	anādānaṁ	a ~ P ~ not | ādāna ~ N ~ grasping
+26:406:7	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:406:8	brūmi	brūti ~ V ~ to call
+26:406:9	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:407  Mahāpanthakattheravatthu Yassa rāgo ca doso ca, māno makkho ca pātito; Sāsaporiva āraggā, tamahaṁ brūmi brāhmaṇaṁ.
+26:407:0	Mahāpanthakattheravatthu	Mahāpanthaka ~ NAME ~ Mahāpanthaka (a monk) | thera ~ N ~ elder
+26:407:1	Yassa	ya ~ PRON ~ whose
+26:407:2	rāgo	rāga ~ N ~ passion
+26:407:3	ca	ca ~ P ~ and
+26:407:4	doso	dosa ~ N ~ hatred
+26:407:5	ca	ca ~ P ~ and
+26:407:6	māno	māna ~ N ~ conceit, pride
+26:407:7	makkho	makkha ~ N ~ contempt
+26:407:8	ca	ca ~ P ~ and
+26:407:9	pātito	pātita ~ N ~ made to fall
+26:407:10	Sāsaporiva	sāsapa ~ N ~ mustard seed | iva ~ P ~ like
+26:407:11	āraggā	āra ~ N ~ awl | agga ~ N ~ point, tip
+26:407:12	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:407:13	brūmi	brūti ~ V ~ to call
+26:407:14	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:408  Pilindavacchattheravatthu Akakkasaṁ viññāpaniṁ, giraṁ saccamudīraye; Yāya nābhisaje kañci, tamahaṁ brūmi brāhmaṇaṁ.
+26:408:0	Pilindavacchattheravatthu	Pilindavaccha ~ NAME ~ Pilindavaccha (a monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:408:1	Akakkasaṁ	a ~ P ~ not | kakkasa ~ N ~ harsh
+26:408:2	viññāpaniṁ	viññāpana ~ N ~ instructive
+26:408:3	giraṁ	girā ~ N ~ speech
+26:408:4	saccamudīraye	sacca ~ N ~ truth | udīreti ~ V ~ to utter
+26:408:5	Yāya	ya ~ PRON ~ by which
+26:408:6	nābhisaje	na ~ P ~ not | abhisajati ~ V ~ to offend
+26:408:7	kañci	ka ~ PRON ~ anyone | ci ~ P ~ any (indefinite)
+26:408:8	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:408:9	brūmi	brūti ~ V ~ to call
+26:408:10	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:409  Aññatarattheravatthu Yodha dīghaṁ va rassaṁ vā, aṇuṁ thūlaṁ subhāsubhaṁ; Loke adinnaṁ nādiyati, tamahaṁ brūmi brāhmaṇaṁ.
+26:409:0	Aññatarattheravatthu	aññatara ~ N ~ a certain | thera ~ N ~ elder | vatthu ~ N ~ story
+26:409:1	Yodha	ya ~ PRON ~ who | idha ~ P ~ here
+26:409:2	dīghaṁ	dīgha ~ N ~ long
+26:409:3	va	vā ~ P ~ or
+26:409:4	rassaṁ	rassa ~ N ~ short
+26:409:5	vā	vā ~ P ~ or
+26:409:6	aṇuṁ	aṇu ~ N ~ small
+26:409:7	thūlaṁ	thūla ~ N ~ large
+26:409:8	subhāsubhaṁ	subha ~ N ~ beautiful | a ~ P ~ not | subha ~ N ~ beautiful
+26:409:9	Loke	loka ~ N ~ world
+26:409:10	adinnaṁ	a ~ P ~ not | dinna ~ N ~ given
+26:409:11	nādiyati	na ~ P ~ not | ādiyati ~ V ~ to take
+26:409:12	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:409:13	brūmi	brūti ~ V ~ to call
+26:409:14	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:410  Sāriputtattheravatthu Āsā yassa na vijjanti, asmiṁ loke paramhi ca; Nirāsāsaṁ visaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:410:0	Sāriputtattheravatthu	Sāriputta ~ NAME ~ Sāriputta (a chief disciple) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:410:1	Āsā	āsā ~ N ~ longing
+26:410:2	yassa	ya ~ PRON ~ whose
+26:410:3	na	na ~ P ~ not
+26:410:4	vijjanti	vijjati ~ V ~ to exist
+26:410:5	asmiṁ	ima ~ PRON ~ this
+26:410:6	loke	loka ~ N ~ world
+26:410:7	paramhi	para ~ N ~ next
+26:410:8	ca	ca ~ P ~ and
+26:410:9	Nirāsāsaṁ	nirāsāsa ~ N ~ without longing
+26:410:10	visaṁyuttaṁ	visaṁyutta ~ N ~ unbound
+26:410:11	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:410:12	brūmi	brūti ~ V ~ to call
+26:410:13	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:411  Mahāmoggallānattheravatthu Yassālayā na vijjanti, aññāya akathaṅkathī; Amatogadhamanuppattaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:411:0	Mahāmoggallānattheravatthu	Mahāmoggallāna ~ NAME ~ Mahāmoggallāna (a chief disciple) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:411:1	Yassālayā	ya ~ PRON ~ whose | ālaya ~ N ~ attachment
+26:411:2	na	na ~ P ~ not
+26:411:3	vijjanti	vijjati ~ V ~ to exist
+26:411:4	aññāya	a ~ P ~ without | kathaṅkathin ~ N ~ doubter
+26:411:5	akathaṅkathī	ājānāti ~ V ~ to understand
+26:411:6	Amatogadhamanuppattaṁ	amata ~ N ~ deathless | ogadha ~ N ~ plunging into | anuppatta ~ N ~ reached
+26:411:7	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:411:8	brūmi	brūti ~ V ~ to call
+26:411:9	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:412  Revatattheravatthu Yodha puññañca pāpañca, ubho saṅgamupaccagā; Asokaṁ virajaṁ suddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:412:0	Revatattheravatthu	Revata ~ NAME ~ Revata (an elder monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:412:1	Yodha	ya ~ PRON ~ who | idha ~ P ~ here
+26:412:2	puññañca	puñña ~ N ~ merit | ca ~ P ~ and
+26:412:3	pāpañca	pāpa ~ N ~ evil | ca ~ P ~ and
+26:412:4	ubho	ubha ~ N ~ both
+26:412:5	saṅgamupaccagā	saṅga ~ N ~ clinging | upātigacchati ~ V ~ to overcome
+26:412:6	Asokaṁ	a ~ P ~ without | soka ~ N ~ sorrow
+26:412:7	virajaṁ	viraja ~ N ~ free from impurity
+26:412:8	suddhaṁ	suddha ~ N ~ pure
+26:412:9	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:412:10	brūmi	brūti ~ V ~ to call
+26:412:11	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:413  Candābhattheravatthu Candaṁva vimalaṁ suddhaṁ, vippasannamanāvilaṁ; Nandībhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:413:0	Candābhattheravatthu	Candābha ~ NAME ~ Candābha (a monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:413:1	Candaṁva	canda ~ N ~ moon | iva ~ P ~ like
+26:413:2	vimalaṁ	vimala ~ N ~ stainless
+26:413:3	suddhaṁ	suddha ~ N ~ pure
+26:413:4	vippasannamanāvilaṁ	vippasanna ~ N ~ clear | a ~ P ~ not | āvila ~ N ~ turbid
+26:413:5	Nandībhavaparikkhīṇaṁ	nandī ~ N ~ delight | bhava ~ N ~ existence | parikkhīṇa ~ N ~ exhausted
+26:413:6	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:413:7	brūmi	brūti ~ V ~ to call
+26:413:8	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:414  Sīvalittheravatthu Yomaṁ palipathaṁ duggaṁ, saṁsāraṁ mohamaccagā; Tiṇṇo pāraṅgato jhāyī, anejo akathaṅkathī; Anupādāya nibbuto, tamahaṁ brūmi brāhmaṇaṁ.
+26:414:0	Sīvalittheravatthu	Sīvali ~ NAME ~ Sīvali (a monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:414:1	Yomaṁ	ya ~ PRON ~ who | ima ~ PRON ~ this
+26:414:2	palipathaṁ	palipatha ~ N ~ quagmire
+26:414:3	duggaṁ	dugga ~ N ~ difficult path
+26:414:4	saṁsāraṁ	saṁsāra ~ N ~ samsara
+26:414:5	mohamaccagā	moha ~ N ~ delusion | atigacchati ~ V ~ to go beyond
+26:414:6	Tiṇṇo	tiṇṇa ~ N ~ crossed over
+26:414:7	pāraṅgato	pāra ~ N ~ far shore | gata ~ N ~ gone
+26:414:8	jhāyī	jhāyin ~ N ~ meditator
+26:414:9	anejo	a ~ P ~ free from | ejā ~ N ~ craving, agitation
+26:414:10	akathaṅkathī	a ~ P ~ without | kathaṅkathin ~ N ~ doubter
+26:414:11	Anupādāya	a ~ P ~ not | upādiyati ~ V ~ to cling
+26:414:12	nibbuto	nibbuta ~ N ~ extinguished
+26:414:13	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:414:14	brūmi	brūti ~ V ~ to call
+26:414:15	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:415  Sundarasamuddattheravatthu Yodha kāme pahantvāna, anāgāro paribbaje; Kāmabhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:415:0	Sundarasamuddattheravatthu	Sundarasamudda ~ NAME ~ Sundarasamudda (a monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:415:1	Yodha	ya ~ PRON ~ who | idha ~ P ~ here
+26:415:2	kāme	kāma ~ N ~ sensual pleasure
+26:415:3	pahantvāna	pajahati ~ V ~ to give up
+26:415:4	anāgāro	a ~ P ~ without | agāra ~ N ~ house
+26:415:5	paribbaje	paribbajati ~ V ~ to go forth
+26:415:6	Kāmabhavaparikkhīṇaṁ	kāma ~ N ~ sensual desire | bhava ~ N ~ existence | parikkhīṇa ~ N ~ exhausted
+26:415:7	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:415:8	brūmi	brūti ~ V ~ to call
+26:415:9	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:416  Jaṭilattheravatthu Yodha taṇhaṁ pahantvāna, anāgāro paribbaje; Taṇhābhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ. anāgāro paribbaje; Taṇhābhavaparikkhīṇaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:416:0	Jaṭilattheravatthu	Jaṭila ~ NAME ~ Jaṭila (a monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:416:1	Yodha	ya ~ PRON ~ who | idha ~ P ~ here
+26:416:2	taṇhaṁ	taṇhā ~ N ~ craving
+26:416:3	pahantvāna	pajahati ~ V ~ to give up
+26:416:4	anāgāro	a ~ P ~ without | agāra ~ N ~ house
+26:416:5	paribbaje	paribbajati ~ V ~ to go forth
+26:416:6	Taṇhābhavaparikkhīṇaṁ	taṇhā ~ N ~ craving | bhava ~ N ~ existence | parikkhīṇa ~ N ~ exhausted
+26:416:7	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:416:8	brūmi	brūti ~ V ~ to call
+26:416:9	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+26:416:10	anāgāro	a ~ P ~ without | agāra ~ N ~ house
+26:416:11	paribbaje	paribbajati ~ V ~ to go forth
+26:416:12	Taṇhābhavaparikkhīṇaṁ	taṇhā ~ N ~ craving | bhava ~ N ~ existence | parikkhīṇa ~ N ~ exhausted
+26:416:13	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:416:14	brūmi	brūti ~ V ~ to call
+26:416:15	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:417  Naṭaputtakattheravatthu Hitvā mānusakaṁ yogaṁ, dibbaṁ yogaṁ upaccagā; Sabbayogavisaṁyuttaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:417:0	Naṭaputtakattheravatthu	Naṭaputtaka ~ NAME ~ Naṭaputtaka | thera ~ N ~ elder | vatthu ~ N ~ story
+26:417:1	Hitvā	jahati ~ V ~ to give up
+26:417:2	mānusakaṁ	mānusaka ~ N ~ human
+26:417:3	yogaṁ	yoga ~ N ~ bond, yoke
+26:417:4	dibbaṁ	dibba ~ N ~ divine, heavenly
+26:417:5	yogaṁ	yoga ~ N ~ bond, yoke
+26:417:6	upaccagā	upātigacchati ~ V ~ to overcome
+26:417:7	Sabbayogavisaṁyuttaṁ	sabba ~ N ~ all | yoga ~ N ~ bond, yoke | visaṁyutta ~ N ~ unbound
+26:417:8	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:417:9	brūmi	brūti ~ V ~ to call
+26:417:10	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:418  Naṭaputtakattheravatthu Hitvā ratiñca aratiñca, sītibhūtaṁ nirūpadhiṁ; Sabbalokābhibhuṁ vīraṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:418:0	Naṭaputtakattheravatthu	Naṭaputtaka ~ NAME ~ Naṭaputtaka | thera ~ N ~ elder | vatthu ~ N ~ story
+26:418:1	Hitvā	jahati ~ V ~ to give up
+26:418:2	ratiñca	rati ~ N ~ delight | ca ~ P ~ and
+26:418:3	aratiñca	a ~ P ~ not | rati ~ N ~ delight | ca ~ P ~ and
+26:418:4	sītibhūtaṁ	sītibhūta ~ N ~ become cool
+26:418:5	nirūpadhiṁ	nirūpadhi ~ N ~ free from attachments
+26:418:6	Sabbalokābhibhuṁ	sabba ~ N ~ all | loka ~ N ~ world | abhibhū ~ N ~ overcoming
+26:418:7	vīraṁ	vīra ~ N ~ hero
+26:418:8	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:418:9	brūmi	brūti ~ V ~ to call
+26:418:10	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:419  Vaṅgīsattheravatthu Cutiṁ yo vedi sattānaṁ, upapattiñca sabbaso; Asattaṁ sugataṁ buddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:419:0	Vaṅgīsattheravatthu	Vaṅgīsa ~ NAME ~ Vaṅgīsa (a monk and poet) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:419:1	Cutiṁ	cuti ~ N ~ passing away
+26:419:2	yo	ya ~ PRON ~ who
+26:419:3	vedi	vindati ~ V ~ to know
+26:419:4	sattānaṁ	satta ~ N ~ living being
+26:419:5	upapattiñca	upapatti ~ N ~ rebirth | ca ~ P ~ and
+26:419:6	sabbaso	sabbaso ~ P ~ in every way
+26:419:7	Asattaṁ	a ~ P ~ not | satta ~ N ~ attached
+26:419:8	sugataṁ	sugata ~ N ~ well-gone (the Buddha)
+26:419:9	buddhaṁ	buddha ~ N ~ awakened one
+26:419:10	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:419:11	brūmi	brūti ~ V ~ to call
+26:419:12	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:420  Yassa gatiṁ na jānanti, devā gandhabbamānusā; Khīṇāsavaṁ arahantaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:420:0	Yassa	ya ~ PRON ~ whose
+26:420:1	gatiṁ	gati ~ N ~ destination
+26:420:2	na	na ~ P ~ not
+26:420:3	jānanti	jānāti ~ V ~ to know
+26:420:4	devā	deva ~ N ~ god, deity
+26:420:5	gandhabbamānusā	gandhabba ~ N ~ gandhabba (heavenly musician) | mānusa ~ N ~ human
+26:420:6	Khīṇāsavaṁ	khīṇa ~ N ~ destroyed | āsava ~ N ~ taint
+26:420:7	arahantaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:420:8	tamahaṁ	arahant ~ N ~ perfected one (arahant)
+26:420:9	brūmi	brūti ~ V ~ to call
+26:420:10	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:421  Dhammadinnāttherīvatthu Yassa pure ca pacchā ca, majjhe ca natthi kiñcanaṁ; Akiñcanaṁ anādānaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:421:0	Dhammadinnāttherīvatthu	Dhammadinnā ~ NAME ~ Dhammadinnā (a nun) | therī ~ N ~ elder nun | vatthu ~ N ~ story
+26:421:1	Yassa	ya ~ PRON ~ whose
+26:421:2	pure	pure ~ P ~ in front, the past
+26:421:3	ca	ca ~ P ~ and
+26:421:4	pacchā	pacchā ~ P ~ behind, the future
+26:421:5	ca	ca ~ P ~ and
+26:421:6	majjhe	majjha ~ N ~ middle
+26:421:7	ca	ca ~ P ~ and
+26:421:8	natthi	na ~ P ~ not | atthi ~ V ~ to be
+26:421:9	kiñcanaṁ	kiñcana ~ N ~ something
+26:421:10	Akiñcanaṁ	a ~ P ~ without | kiñcana ~ N ~ attachment, possession
+26:421:11	anādānaṁ	a ~ P ~ not | ādāna ~ N ~ grasping
+26:421:12	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:421:13	brūmi	brūti ~ V ~ to call
+26:421:14	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:422  Aṅgulimālattheravatthu Usabhaṁ pavaraṁ vīraṁ, mahesiṁ vijitāvinaṁ; Anejaṁ nhātakaṁ buddhaṁ, tamahaṁ brūmi brāhmaṇaṁ.
+26:422:0	Aṅgulimālattheravatthu	Aṅgulimāla ~ NAME ~ Aṅgulimāla (a robber turned monk) | thera ~ N ~ elder | vatthu ~ N ~ story
+26:422:1	Usabhaṁ	usabha ~ N ~ bull
+26:422:2	pavaraṁ	pavara ~ N ~ excellent
+26:422:3	vīraṁ	vīra ~ N ~ hero
+26:422:4	mahesiṁ	mahant ~ N ~ great | isi ~ N ~ seer, sage
+26:422:5	vijitāvinaṁ	vijitāvin ~ N ~ victorious
+26:422:6	Anejaṁ	a ~ P ~ free from | ejā ~ N ~ craving, agitation
+26:422:7	nhātakaṁ	nhātaka ~ N ~ one who has bathed
+26:422:8	buddhaṁ	buddha ~ N ~ awakened one
+26:422:9	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:422:10	brūmi	brūti ~ V ~ to call
+26:422:11	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+
+## 26:423  Devahitabrāhmaṇavatthu Pubbenivāsaṁ yo vedi, saggāpāyañca passati; Atho jātikkhayaṁ patto, abhiññāvosito muni; Sabbavositavosānaṁ, tamahaṁ brūmi brāhmaṇaṁ. Brāhmaṇavaggo chabbīsatimo. Ettāvatā sabbapaṭhame yamakavagge cuddasa vatthūni, appamādavagge nava, cittavagge nava, pupphavagge dvādasa, bālavagge pannarasa, paṇḍitavagge ekādasa, arahantavagge dasa, sahassavagge cuddasa, pāpavagge dvādasa, daṇḍavagge ekādasa, jarāvagge nava, attavagge dasa, lokavagge ekādasa, buddhavagge nava, sukhavagge aṭṭha, piyavagge nava, kodhavagge aṭṭha, malavagge dvādasa, dhammaṭṭhavagge dasa, maggavagge dvādasa, pakiṇṇakavagge nava, nirayavagge nava, nāgavagge aṭṭha, taṇhāvagge dvādasa, bhikkhuvagge dvādasa, brāhmaṇavagge cattālīsāti pañcādhikāni tīṇi vatthusatāni. Satevīsacatussatā, catusaccavibhāvinā; Satattayañca vatthūnaṁ, pañcādhikaṁ samuṭṭhitāti. Dhammapade vaggānamuddānaṁ Yamakappamādo cittaṁ, pupphaṁ bālena paṇḍito; Arahanto sahassañca, pāpaṁ daṇḍena te dasa. Jarā attā ca loko ca, buddho sukhaṁ piyena ca; Kodho malañca dhammaṭṭho, maggavaggena vīsati. Pakiṇṇaṁ nirayo nāgo, taṇhā bhikkhu ca brāhmaṇo; Ete chabbīsati vaggā, desitādiccabandhunā. Gāthānamuddānaṁ Yamake vīsati gāthā, appamādamhi dvādasa; Ekādasa cittavagge, pupphavaggamhi soḷasa. Bāle ca soḷasa gāthā, paṇḍitamhi catuddasa; Arahante dasa gāthā, sahasse honti soḷasa. Terasa pāpavaggamhi, daṇḍamhi dasa satta ca; Ekādasa jarā vagge, attavaggamhi tā dasa. Dvādasa lokavaggamhi, buddhavaggamhi ṭhārasa; Sukhe ca piyavagge ca, gāthāyo honti dvādasa. Cuddasa kodhavaggamhi, malavaggekavīsati; Sattarasa ca dhammaṭṭhe, maggavagge sattarasa. Pakiṇṇe soḷasa gāthā, niraye nāge ca cuddasa; Chabbīsa taṇhāvaggamhi, tevīsa bhikkhuvaggikā. Ekatālīsagāthāyo, brāhmaṇe vaggamuttame; Gāthāsatāni cattāri, tevīsa ca punāpare; Dhammapade nipātamhi, desitādiccabandhunāti. Dhammapadapāḷi samattā.
+26:423:0	Devahitabrāhmaṇavatthu	Devahita ~ NAME ~ Devahita (a brahmin) | brāhmaṇa ~ N ~ brahmin | vatthu ~ N ~ story
+26:423:1	Pubbenivāsaṁ	pubbe ~ P ~ before, former | nivāsa ~ N ~ dwelling, life
+26:423:2	yo	ya ~ PRON ~ who
+26:423:3	vedi	vindati ~ V ~ to know
+26:423:4	saggāpāyañca	sagga ~ N ~ heaven | apāya ~ N ~ state of woe | ca ~ P ~ and
+26:423:5	passati	passati ~ V ~ to see
+26:423:6	Atho	atha ~ P ~ and also
+26:423:7	jātikkhayaṁ	jāti ~ N ~ birth | khaya ~ N ~ destruction
+26:423:8	patto	patta ~ N ~ reached
+26:423:9	abhiññāvosito	abhiññā ~ N ~ direct knowledge | vosita ~ N ~ perfected
+26:423:10	muni	muni ~ N ~ sage
+26:423:11	Sabbavositavosānaṁ	sabba ~ N ~ all | vosita ~ N ~ perfected | vosāna ~ N ~ perfection
+26:423:12	tamahaṁ	ta ~ PRON ~ him | ahaṁ ~ PRON ~ I
+26:423:13	brūmi	brūti ~ V ~ to call
+26:423:14	brāhmaṇaṁ	brāhmaṇa ~ N ~ brahmin
+26:423:15	Brāhmaṇavaggo	brāhmaṇa ~ N ~ brahmin | vagga ~ N ~ chapter
+26:423:16	chabbīsatimo	chabbīsatima ~ N ~ twenty-sixth
+26:423:17	Ettāvatā	ettāvatā ~ P ~ so far, up to here
+26:423:18	sabbapaṭhame	sabba ~ N ~ all | paṭhama ~ N ~ first
+26:423:19	yamakavagge	yamaka ~ N ~ pair | vagga ~ N ~ chapter
+26:423:20	cuddasa	cuddasa ~ N ~ fourteen
+26:423:21	vatthūni	vatthu ~ N ~ story
+26:423:22	appamādavagge	a ~ P ~ not | pamāda ~ N ~ heedlessness | vagga ~ N ~ chapter
+26:423:23	nava	nava ~ N ~ nine
+26:423:24	cittavagge	citta ~ N ~ mind | vagga ~ N ~ chapter
+26:423:25	nava	nava ~ N ~ nine
+26:423:26	pupphavagge	puppha ~ N ~ flower | vagga ~ N ~ chapter
+26:423:27	dvādasa	dvādasa ~ N ~ twelve
+26:423:28	bālavagge	bāla ~ N ~ fool | vagga ~ N ~ chapter
+26:423:29	pannarasa	pannarasa ~ N ~ fifteen
+26:423:30	paṇḍitavagge	paṇḍita ~ N ~ wise person | vagga ~ N ~ chapter
+26:423:31	ekādasa	ekādasa ~ N ~ eleven
+26:423:32	arahantavagge	arahant ~ N ~ perfected one (arahant) | vagga ~ N ~ chapter
+26:423:33	dasa	dasa ~ N ~ ten
+26:423:34	sahassavagge	sahassa ~ N ~ thousand | vagga ~ N ~ chapter
+26:423:35	cuddasa	cuddasa ~ N ~ fourteen
+26:423:36	pāpavagge	pāpa ~ N ~ evil | vagga ~ N ~ chapter
+26:423:37	dvādasa	dvādasa ~ N ~ twelve
+26:423:38	daṇḍavagge	daṇḍa ~ N ~ violence | vagga ~ N ~ chapter
+26:423:39	ekādasa	ekādasa ~ N ~ eleven
+26:423:40	jarāvagge	jarā ~ N ~ old age | vagga ~ N ~ chapter
+26:423:41	nava	nava ~ N ~ nine
+26:423:42	attavagge	attan ~ N ~ self | vagga ~ N ~ chapter
+26:423:43	dasa	dasa ~ N ~ ten
+26:423:44	lokavagge	loka ~ N ~ world | vagga ~ N ~ chapter
+26:423:45	ekādasa	ekādasa ~ N ~ eleven
+26:423:46	buddhavagge	buddha ~ N ~ Buddha, awakened one | vagga ~ N ~ chapter
+26:423:47	nava	nava ~ N ~ nine
+26:423:48	sukhavagge	sukha ~ N ~ happiness | vagga ~ N ~ chapter
+26:423:49	aṭṭha	aṭṭha ~ N ~ eight
+26:423:50	piyavagge	piya ~ N ~ dear | vagga ~ N ~ chapter
+26:423:51	nava	nava ~ N ~ nine
+26:423:52	kodhavagge	kodha ~ N ~ anger | vagga ~ N ~ chapter
+26:423:53	aṭṭha	aṭṭha ~ N ~ eight
+26:423:54	malavagge	mala ~ N ~ stain | vagga ~ N ~ chapter
+26:423:55	dvādasa	dvādasa ~ N ~ twelve
+26:423:56	dhammaṭṭhavagge	dhammaṭṭha ~ N ~ just, righteous | vagga ~ N ~ chapter
+26:423:57	dasa	dasa ~ N ~ ten
+26:423:58	maggavagge	magga ~ N ~ path | vagga ~ N ~ chapter
+26:423:59	dvādasa	dvādasa ~ N ~ twelve
+26:423:60	pakiṇṇakavagge	pakiṇṇaka ~ N ~ miscellaneous | vagga ~ N ~ chapter
+26:423:61	nava	nava ~ N ~ nine
+26:423:62	nirayavagge	niraya ~ N ~ hell | vagga ~ N ~ chapter
+26:423:63	nava	nava ~ N ~ nine
+26:423:64	nāgavagge	nāga ~ N ~ elephant | vagga ~ N ~ chapter
+26:423:65	aṭṭha	aṭṭha ~ N ~ eight
+26:423:66	taṇhāvagge	taṇhā ~ N ~ craving | vagga ~ N ~ chapter
+26:423:67	dvādasa	dvādasa ~ N ~ twelve
+26:423:68	bhikkhuvagge	bhikkhu ~ N ~ monk (bhikkhu) | vagga ~ N ~ chapter
+26:423:69	dvādasa	dvādasa ~ N ~ twelve
+26:423:70	brāhmaṇavagge	brāhmaṇa ~ N ~ brahmin | vagga ~ N ~ chapter
+26:423:71	cattālīsāti	cattālīsa ~ N ~ forty | iti ~ P ~ thus (quotation mark)
+26:423:72	pañcādhikāni	pañca ~ N ~ five | adhika ~ N ~ exceeding, more
+26:423:73	tīṇi	ti ~ N ~ three
+26:423:74	vatthusatāni	vatthu ~ N ~ story | sata ~ N ~ hundred
+26:423:75	Satevīsacatussatā	sa ~ N ~ own | tevīsati ~ N ~ twenty-three | catu ~ N ~ four | sata ~ N ~ hundred
+26:423:76	catusaccavibhāvinā	catu ~ N ~ four | sacca ~ N ~ truth | vibhāvin ~ N ~ explaining
+26:423:77	Satattayañca	sata ~ N ~ hundred | taya ~ N ~ triad | ca ~ P ~ and
+26:423:78	vatthūnaṁ	vatthu ~ N ~ story
+26:423:79	pañcādhikaṁ	pañca ~ N ~ five | adhika ~ N ~ exceeding, more
+26:423:80	samuṭṭhitāti	samuṭṭhita ~ N ~ arisen | iti ~ P ~ thus (quotation mark)
+26:423:81	Dhammapade	dhammapada ~ N ~ Dhammapada
+26:423:82	vaggānamuddānaṁ	vagga ~ N ~ chapter | uddāna ~ N ~ summary list
+26:423:83	Yamakappamādo	yamaka ~ N ~ pair | a ~ P ~ not | pamāda ~ N ~ heedlessness
+26:423:84	cittaṁ	citta ~ N ~ mind
+26:423:85	pupphaṁ	puppha ~ N ~ flower
+26:423:86	bālena	bāla ~ N ~ fool
+26:423:87	paṇḍito	paṇḍita ~ N ~ wise person
+26:423:88	Arahanto	arahant ~ N ~ perfected one (arahant)
+26:423:89	sahassañca	sahassa ~ N ~ thousand | ca ~ P ~ and
+26:423:90	pāpaṁ	pāpa ~ N ~ evil
+26:423:91	daṇḍena	daṇḍa ~ N ~ stick, rod
+26:423:92	te	ta ~ PRON ~ those
+26:423:93	dasa	dasa ~ N ~ ten
+26:423:94	Jarā	jarā ~ N ~ old age
+26:423:95	attā	attan ~ N ~ self
+26:423:96	ca	ca ~ P ~ and
+26:423:97	loko	loka ~ N ~ world
+26:423:98	ca	ca ~ P ~ and
+26:423:99	buddho	buddha ~ N ~ Buddha, awakened one
+26:423:100	sukhaṁ	sukha ~ N ~ happiness
+26:423:101	piyena	piya ~ N ~ dear
+26:423:102	ca	ca ~ P ~ and
+26:423:103	Kodho	kodha ~ N ~ anger
+26:423:104	malañca	mala ~ N ~ stain | ca ~ P ~ and
+26:423:105	dhammaṭṭho	dhammaṭṭha ~ N ~ just, righteous
+26:423:106	maggavaggena	magga ~ N ~ path | vagga ~ N ~ chapter
+26:423:107	vīsati	vīsati ~ N ~ twenty
+26:423:108	Pakiṇṇaṁ	pakiṇṇa ~ N ~ miscellaneous
+26:423:109	nirayo	niraya ~ N ~ hell
+26:423:110	nāgo	nāga ~ N ~ elephant
+26:423:111	taṇhā	taṇhā ~ N ~ craving
+26:423:112	bhikkhu	bhikkhu ~ N ~ monk (bhikkhu)
+26:423:113	ca	ca ~ P ~ and
+26:423:114	brāhmaṇo	brāhmaṇa ~ N ~ brahmin
+26:423:115	Ete	eta ~ PRON ~ these
+26:423:116	chabbīsati	chabbīsati ~ N ~ twenty-six
+26:423:117	vaggā	vagga ~ N ~ chapter
+26:423:118	desitādiccabandhunā	desita ~ N ~ taught | ādicca ~ N ~ sun | bandhu ~ N ~ kinsman
+26:423:119	Gāthānamuddānaṁ	gāthā ~ N ~ verse | uddāna ~ N ~ summary list
+26:423:120	Yamake	yamaka ~ N ~ pair
+26:423:121	vīsati	vīsati ~ N ~ twenty
+26:423:122	gāthā	gāthā ~ N ~ verse
+26:423:123	appamādamhi	a ~ P ~ not | pamāda ~ N ~ heedlessness
+26:423:124	dvādasa	dvādasa ~ N ~ twelve
+26:423:125	Ekādasa	ekādasa ~ N ~ eleven
+26:423:126	cittavagge	citta ~ N ~ mind | vagga ~ N ~ chapter
+26:423:127	pupphavaggamhi	puppha ~ N ~ flower | vagga ~ N ~ chapter
+26:423:128	soḷasa	soḷasa ~ N ~ sixteen
+26:423:129	Bāle	bāla ~ N ~ fool
+26:423:130	ca	ca ~ P ~ and
+26:423:131	soḷasa	soḷasa ~ N ~ sixteen
+26:423:132	gāthā	gāthā ~ N ~ verse
+26:423:133	paṇḍitamhi	paṇḍita ~ N ~ wise person
+26:423:134	catuddasa	catuddasa ~ N ~ fourteen
+26:423:135	Arahante	arahant ~ N ~ perfected one (arahant)
+26:423:136	dasa	dasa ~ N ~ ten
+26:423:137	gāthā	gāthā ~ N ~ verse
+26:423:138	sahasse	sahassa ~ N ~ thousand
+26:423:139	honti	hoti ~ V ~ to be
+26:423:140	soḷasa	soḷasa ~ N ~ sixteen
+26:423:141	Terasa	terasa ~ N ~ thirteen
+26:423:142	pāpavaggamhi	pāpa ~ N ~ evil | vagga ~ N ~ chapter
+26:423:143	daṇḍamhi	daṇḍa ~ N ~ violence
+26:423:144	dasa	dasa ~ N ~ ten
+26:423:145	satta	satta ~ N ~ seven
+26:423:146	ca	ca ~ P ~ and
+26:423:147	Ekādasa	ekādasa ~ N ~ eleven
+26:423:148	jarā	jarā ~ N ~ old age
+26:423:149	vagge	vagga ~ N ~ chapter
+26:423:150	attavaggamhi	attan ~ N ~ self | vagga ~ N ~ chapter
+26:423:151	tā	ta ~ PRON ~ those
+26:423:152	dasa	dasa ~ N ~ ten
+26:423:153	Dvādasa	dvādasa ~ N ~ twelve
+26:423:154	lokavaggamhi	loka ~ N ~ world | vagga ~ N ~ chapter
+26:423:155	buddhavaggamhi	buddha ~ N ~ Buddha, awakened one | vagga ~ N ~ chapter
+26:423:156	ṭhārasa	aṭṭhārasa ~ N ~ eighteen
+26:423:157	Sukhe	sukha ~ N ~ happiness
+26:423:158	ca	ca ~ P ~ and
+26:423:159	piyavagge	piya ~ N ~ dear | vagga ~ N ~ chapter
+26:423:160	ca	ca ~ P ~ and
+26:423:161	gāthāyo	gāthā ~ N ~ verse
+26:423:162	honti	hoti ~ V ~ to be
+26:423:163	dvādasa	dvādasa ~ N ~ twelve
+26:423:164	Cuddasa	cuddasa ~ N ~ fourteen
+26:423:165	kodhavaggamhi	kodha ~ N ~ anger | vagga ~ N ~ chapter
+26:423:166	malavaggekavīsati	mala ~ N ~ stain | vagga ~ N ~ chapter | ekavīsati ~ N ~ twenty-one
+26:423:167	Sattarasa	sattarasa ~ N ~ seventeen
+26:423:168	ca	ca ~ P ~ and
+26:423:169	dhammaṭṭhe	dhammaṭṭha ~ N ~ just, righteous
+26:423:170	maggavagge	magga ~ N ~ path | vagga ~ N ~ chapter
+26:423:171	sattarasa	sattarasa ~ N ~ seventeen
+26:423:172	Pakiṇṇe	pakiṇṇa ~ N ~ miscellaneous
+26:423:173	soḷasa	soḷasa ~ N ~ sixteen
+26:423:174	gāthā	gāthā ~ N ~ verse
+26:423:175	niraye	niraya ~ N ~ hell
+26:423:176	nāge	nāga ~ N ~ elephant
+26:423:177	ca	ca ~ P ~ and
+26:423:178	cuddasa	cuddasa ~ N ~ fourteen
+26:423:179	Chabbīsa	chabbīsati ~ N ~ twenty-six
+26:423:180	taṇhāvaggamhi	taṇhā ~ N ~ craving | vagga ~ N ~ chapter
+26:423:181	tevīsa	tevīsati ~ N ~ twenty-three
+26:423:182	bhikkhuvaggikā	bhikkhu ~ N ~ monk (bhikkhu) | vaggika ~ N ~ belonging to a chapter
+26:423:183	Ekatālīsagāthāyo	ekacattālīsa ~ N ~ forty-one | gāthā ~ N ~ verse
+26:423:184	brāhmaṇe	brāhmaṇa ~ N ~ brahmin
+26:423:185	vaggamuttame	vagga ~ N ~ chapter | uttama ~ N ~ highest
+26:423:186	Gāthāsatāni	gāthā ~ N ~ verse | sata ~ N ~ hundred
+26:423:187	cattāri	catu ~ N ~ four
+26:423:188	tevīsa	tevīsati ~ N ~ twenty-three
+26:423:189	ca	ca ~ P ~ and
+26:423:190	punāpare	puna ~ P ~ again | apara ~ N ~ further
+26:423:191	Dhammapade	dhammapada ~ N ~ Dhammapada
+26:423:192	nipātamhi	nipāta ~ N ~ falling
+26:423:193	desitādiccabandhunāti	desita ~ N ~ taught | ādicca ~ N ~ sun | bandhu ~ N ~ kinsman | iti ~ P ~ thus (quotation mark)
+26:423:194	Dhammapadapāḷi	dhammapada ~ N ~ Dhammapada | pāḷi ~ N ~ canonical text
+26:423:195	samattā	samatta ~ N ~ complete

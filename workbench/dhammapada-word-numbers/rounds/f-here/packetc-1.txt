@@ -1,0 +1,7 @@
+# Per-place packet: place<TAB>component index<TAB>word<TAB>all its components<TAB>this component<TAB>its short meaning (senses split by "; " or ", ")
+
+## 3:37  Saṅgharakkhitabhāgineyyattheravatthu Dūraṅgamaṁ ekacaraṁ, asarīraṁ guhāsayaṁ; Ye cittaṁ saṁyamissanti, mokkhanti mārabandhanā.
+3:37:4	1	guhāsayaṁ	guhā~N|āsaya~N	āsaya~N	abode, resting place; inclination
+
+## 14:196  Te tādise pūjayato, nibbute akutobhaye; Na sakkā puññaṁ saṅkhātuṁ, imettamapi kenaci. Buddhavaggo cuddasamo. Paṭhamabhāṇavāraṁ.
+14:196:9	1	imettamapi	ima~PRON|ettaka~N|api~P	ettaka~N	so much, this much
