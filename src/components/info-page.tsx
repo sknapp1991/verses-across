@@ -90,7 +90,7 @@ export function InfoPage({
           <div className="mt-6 md:mt-8 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
             {/* (the rail's own box stretches the grid row, so the rail inside can stick all the way down) */}
             <div className={railOnPhone ? "" : "hidden lg:block"}>
-              <SectionNav sections={sections} flash />
+              <SectionNav sections={sections} flash wrap />
             </div>
             <div className="min-w-0 space-y-10 md:space-y-12">{children}</div>
           </div>

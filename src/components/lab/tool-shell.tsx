@@ -334,7 +334,7 @@ function measureSections(list: string[]): { on: string; seen: string[] } | null 
  * overridden by the section beside it); `spy="seen"` lights every section in view; `flash` lights the chosen section
  * briefly with a slow fade (.lab-flash, as on the Study lab landing; still and quick with reduced motion).
  */
-export function SectionNav({ sections, label = "On this page", spy: mode = "one", flash = false }: { sections: ShellSection[]; label?: string; spy?: RailSpy; flash?: boolean }) {
+export function SectionNav({ sections, label = "On this page", spy: mode = "one", flash = false, wrap = false }: { sections: ShellSection[]; label?: string; spy?: RailSpy; flash?: boolean; /** phones: wrap the chips onto more lines instead of a sideways-scrolling row (info pages; a row cut at the screen edge read as overflow, Dec 30) */ wrap?: boolean }) {
   const [on, setOn] = useState(sections[0]?.id ?? "");
   const [seen, setSeen] = useState<string[]>([]);
   // "you are here" is claimed only while the measuring can keep it true (none before it runs)
@@ -466,7 +466,7 @@ export function SectionNav({ sections, label = "On this page", spy: mode = "one"
       <p className="mb-2 hidden text-xs font-semibold uppercase tracking-[0.18em] text-faint lg:block">{label}</p>
       {/* (a computer's rail no taller than the window, scrolling itself if it must; its thread is the rail's own
           background, so it runs the whole list as the list scrolls: .lab-rail in globals.css) */}
-      <ul ref={row} style={thread} className={`${orbs ? "lab-rail-orbs " : ""}lab-rail relative flex gap-2 overflow-x-auto pb-1 lg:max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-1.5rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0`}>
+      <ul ref={row} style={thread} className={`${orbs ? "lab-rail-orbs " : ""}lab-rail relative flex gap-2 ${wrap ? "flex-wrap lg:flex-nowrap" : "overflow-x-auto"} pb-1 lg:max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-1.5rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0`}>
         {sections.map((s) => {
           const cur = s.id === on;
           // "seen": every section in view; "one": the one being read
