@@ -947,6 +947,81 @@ checked any of these.
   yreNT, mva, pibNT, hrw, kfw, cafNT, qxnNT, bzh. **References typed into verses** (by the screen's count, not yet read):
   qveNT, kekNT, mca, mva.
 
+## Shown as published, wave 6 (15 texts shown, 1 held after import, more held at the screen)
+
+These texts are under CC BY-NC-ND 4.0 or CC BY-ND 4.0 (bvd), which allow no changes, so nothing below was fixed: every
+fault is listed and left as published (docs/shown-as-published.md). Each is the only text in its language on eBible.org,
+and each is the New Testament only. Found by a first screen (every book of the plain-text file against the publisher's
+USFM, before import, for 90 candidates, with counts of verses divided into a and b, `\vp` numbers, references typed into
+verses, unusual marks, unbalanced brackets, brackets in headings, words standing under a heading after a verse, open
+footnote and cross-reference marks, and books the copyright page doesn't name), the full compare after import (every
+book of all 15 identical, whitespace ignored), a spot check of 200 verses each (200/200 in every one; and every cell the
+map moves, joins or labels, 1,226 in all, holding exactly the USFM verses sent to it), the leftover scan, a scan of
+every verse for combining marks (for the reader's letter spacing), a look at the longest verses against the KJV
+(explanatory renderings; no pasted text found), the repeated-verse check (no runs of repeats in any of them; every single
+repeat was read: parallels, quotations, refrains and retellings, and allowed) and a comparison with the KJV verse grid.
+None of the 15 has a verse divided into a and b, a `\vp` number, an unbalanced bracket, a heading holding a bracket, or
+words standing under a heading after the last verse of Mark 16. Source files downloaded 2026-12-31; each copyright page
+read on eBible.org and again in the copr.htm inside the USFM download (the same text). "Left out" means Verses Across
+leaves it out (footnotes, cross-references, headings); no words are. No fluent reader has checked any of these.
+
+1. **agm (Angaataha).** Mark 9:46 is empty in the source (as in most modern translations) and is shown as a gap. The
+   copyright page credits the translation to the PNG Bible Translation Association; the copyright is Wycliffe's.
+2. **amrNT, capNT (Amarakaeri, Chipaya): Revelation 12:17-18.** Each gives Revelation 12:17-18 as one verse, shown under
+   12:17 with "17–18" beside it. amrNT's holds the words of the KJV's 12:17 (its 13:1 opens with John at the shore of
+   the sea); capNT's ends with the dragon standing at the shore.
+3. **boaNT (Bora).** 2 Corinthians 13 ends at verse 13, which holds the greeting of the saints and the grace (the
+   KJV's 13:13-14): shown as 13:13-14 with its own number, 13. Revelation 12:17-18 is one verse, shown under 12:17
+   ("17–18"), holding the words of the KJV's 12:17.
+4. **bef (Benabena).** Its 2 Corinthians 13:12 holds the kiss and the greeting of the saints (the KJV's 13:12-13), and
+   the verse it numbers 13:13-14 the grace: shown as 13:12-13 and under 13:14 ("13–14").
+5. **bvd (Baeggu, CC BY-ND 4.0).** 2 Corinthians 13 ends at 13: its 13:12 holds the KJV's 13:12-13 and its 13:13 the
+   grace; shown as 13:12-13 and under 13:14, with their own numbers. The copyright page credits the translation to
+   SITAG; the copyright is Wycliffe's.
+6. **aucNT (Waorani).** Revelation 12 ends at verse 17; its 13:1 opens with the dragon standing at the shore of the sea,
+   the words the KJV gives in 13:1.
+7. **cavNT (Cavineña).** 3 John ends at verse 14, which holds the peace and the greetings, and Revelation 12 at verse 17
+   (its 13:1 opens with standing on the sand of the sea), as in the KJV. 2 Corinthians 13:14 ends with "Pablo" and 3
+   John 14 with "Juan", the writers' names, as published. Numbers in figures ("12.000" in Revelation 7) are the
+   translation's own.
+8. **cgc (Kagayanen).** The title on its copyright page reads "Genesis daw bag-o na kasugtanan" (Genesis and the New
+   Testament), but its download holds only the New Testament, which is what is shown.
+9. **apr (Arop-Lokep).** The translation is in the Arop dialect, as its copyright page says.
+10. **arlNT, atbNT, bkd, cbk, caxNT (Arabela, Zaiwa, Binukid, Chavacano, Chiquitano).** Nothing to report beyond the
+    joined verses and numbering here: listed so that their /reuse pages point here like the others'.
+11. **Every one: 2 Corinthians 13, 3 John and Revelation 12-13, read in all 15.** 2 Corinthians 13:12-14 give the kiss
+    (or the greeting of one another), the greeting of the saints and the grace apart, as the KJV does, in agm, amrNT,
+    apr, arlNT, atbNT, bkd, capNT, cbk, cgc, aucNT, caxNT and cavNT (boaNT, bef and bvd are under 3 to 5 above). 3 John
+    15, the peace and the greetings, is shown with 14, as in English numbering, in all but cavNT (7 above). Revelation
+    12:18, the dragon standing on the shore, is shown with 13:1, as the KJV counts it, in agm, apr, arlNT, atbNT, bef,
+    bkd, bvd, cbk, cgc and caxNT; amrNT, capNT and boaNT join 12:17-18 (2 and 3 above); aucNT and cavNT have no 12:18 (6
+    and 7 above). Verses the source gives together are shown together, with the source's own numbers beside them.
+
+**Held after import:**
+
+- **cabNT (Garifuna, CC BY-NC-ND 4.0).** Every book matched the USFM, but 1 Timothy 5:22 holds a copy of most of 5:19
+  pasted inside its first word ("Míchigabádǘgabá gásu luágu líchugún lidúnrun ában fádiri ánjein úa jabeí biáma o ǘrüwa
+  lun jíchugun fe luágu lidá ni ..."; 5:19 reads "Madǘgabá gásu luágu líchugún lidúnrun ..."), in the USFM too. Shown
+  as it is, the verse would read as Scripture with another verse's words inside it, and it can't be mended under this
+  licence. Worth telling the publisher.
+
+**Held at the screen, not imported:**
+
+- **abx (Inabaknon).** After Mark 16:20 the shorter ending stands under a heading without a verse number, opening
+  "[(9) ...", so in eBible.org's files it would read as part of verse 20 (as wave 5's Helong, Lole and Tii); for a later
+  wave, with Mark 16 left out, if wanted.
+- **amf (Hamer-Banna).** Its files call 2 John and Revelation a draft.
+- **akeNT (Akawaio).** Brackets in headings (not read further).
+- **Screened only, the plain-text file differs from the USFM in at least one book:** aak, acfNT, agd, agg, agn, agt,
+  aia, alpNT, ameNT, amk, aon, apnNT, arnNT, aso, auy, awb, bgt, bjk, bjp, bmh, bssNT, cjv.
+- **References typed into verses** (by the screen's count, not yet read): aby, apz, atgNT, bki, bwd (and a few in
+  anvNT, bjvNT, cniNT).
+- **Unusual marks in many verses, not yet read** (glossary "*" and the like): bjz, boxNT, cmeNT, bdd, bkqNT, and tone
+  numbers in cntNT.
+- **Clean at the screen, not yet taken** (for a later wave; each still needs the full checks): aau, amm, amp, amuNT,
+  aom, apb, atdNT, avt, azgNT, azzNT, baoNT, blw, bmrNT, bon, bpr, bsnNT, bzj, caoNT, cbcNT, cbsNT, cbv, ccoNT, chdNT,
+  chfNT, chqNT, chzNTps, cjoNT, clu, cnlNT, cofNT, cotNT, cpbNT, cpcNT, cpuNT, crnNT.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

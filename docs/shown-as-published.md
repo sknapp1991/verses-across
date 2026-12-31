@@ -231,3 +231,19 @@ holds exactly the USFM verses sent to it. Ngindo was imported and held (its 2 Co
 in place of the saints' greeting), and Ayautla Mazatec too ("=" and "_" inside words in about 3,900 verses, not
 confirmed as its spelling). docs/errata/ebible.md ("Shown as published, wave 5") lists each, with the faults left as
 published. No fluent reader has checked any of them.
+
+## Wave 6 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org and each the New Testament only, fourteen under CC
+BY-NC-ND 4.0 and one under CC BY-ND 4.0 (Baeggu; flagged `nd`): Angaataha, Amarakaeri, Arop-Lokep, Arabela, Zaiwa,
+Benabena, Binukid, Bora, Baeggu, Chipaya, Chavacano, Kagayanen, Waorani, Chiquitano and Cavineña. Ninety candidates
+were screened first (every book of eBible.org's plain-text file against the publisher's USFM, before import, with counts
+of divided verses, printed numbers, typed references, unusual marks, unbalanced brackets, brackets in headings and words
+under a heading after a verse); the fifteen taken have none of these. Kagayanen's title names Genesis too, but its
+download holds only the New Testament. 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their
+words in every one before the maps were written (Bora's 2 Corinthians 13:13 holds the greeting and the grace, shown as
+13:13-14; Benabena and Baeggu give the kiss and the greeting in 13:12, shown as 13:12-13). Every book of each is
+identical to the publisher's USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins
+or labels holds exactly the USFM verses sent to it. Garifuna was imported and held (its 1 Timothy 5:22 holds a copy of
+most of 5:19 pasted inside its first word). docs/errata/ebible.md ("Shown as published, wave 6") lists each, with what
+was found. No fluent reader has checked any of them.
