@@ -577,6 +577,17 @@ fluent reader has checked any of these.
    in Guaraní, Mbyá" (© 2004), so only the New Testament is shown until that is clear.
 8. **Every one:** 3 John 15 (where the source has it) is shown with 14 and Revelation 12:18 with 13:1, as in English
    numbering; verses the source gives together are shown together. The source's own numbers are shown beside them.
+9. **azb, gubBl, gun, agr (Azerbaijani, Guajajára, Mbyá Guaraní, Awajún): 2 Corinthians 13 (map corrected 2026-12-30).**
+   2 Corinthians 13 ends at verse 13, as in many modern Bibles. In azb, gubBl and gun its 13:12 holds the KJV's
+   13:12-13 (the kiss and the greeting of the saints) and its last verse the KJV's 13:14 (the grace): 13:12 is shown as
+   13:12-13 and the last verse under 13:14, with their own numbers (gubBl's USFM numbers the grace "13-14", shown as
+   "13–14"; azb's own footnote says the same). Before, the grace stood under 13:13 (13:13-14 in gubBl), because the
+   maps came only from the USFM's joins. In agr, 13:12 is the kiss alone and 13:13 holds the greeting of the saints and
+   the grace; it stood under 13:13 alone and is now shown as 13:13-14. Not a fault of the source. Read again in all 11
+   at 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1: the rest give 2 Corinthians 13:12, 13 and 14
+   apart, as the KJV does, except cac, which numbers the greeting of the saints and the grace "13-14" (shown as
+   13:13-14). meu: its Revelation 12:17 ends with the dragon standing on the shore ("Bena kone ai e gini"), words the
+   KJV counts in 13:1; left in 12:17, as published.
 
 **Held, not imported** (each is CC BY-NC-ND 4.0 and could be shown, but not yet without a change or a doubt):
 

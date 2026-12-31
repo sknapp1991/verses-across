@@ -73,6 +73,7 @@
  "guerber": {"file":"gutenberg.md","scope":"version"},
  "guggenheimer": {"file":"sefaria.md","scope":"source"},
  "gum-wbt": {"file":"ebible.md","scope":"version"},
+ "gun-wbt": {"file":"ebible.md","scope":"version"},
  "hil-biblica": {"file":"ebible.md","scope":"version"},
  "hirschfeld": {"file":"wikisource.md","scope":"source"},
  "hlb-twftw": {"file":"ebible.md","scope":"version"},
