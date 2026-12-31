@@ -4,7 +4,7 @@
  * Sources and hashes: workbench/gita-word-numbers/SOURCES.md.
  */
 import { readFileSync } from "node:fs";
-import { iast, rel, verses, words, type Word } from "./lib.mjs";
+import { CHAPTER, iast, rel, verses, words, type Word } from "./lib.mjs";
 
 export const RAW = rel("data", "raw", "dcs-gita");
 /** Two letters the DCS files carry in a broken encoding: ﾱ is ḷ (kﾱp = kḷp), ￞ is ṝ (āp￞ = āpṝ). Logged in problems.md. */
@@ -183,14 +183,14 @@ export function align(A: string[], B: string[], band = 400): AlignOp[] {
 export type OurWord = Word & { v: string; at: string; iast: string };
 export type Mapped = { tok: DTok; sent: DSent; at: string | null; cost: number; ops: string };
 
-/** Our chapter as sounds, each sound knowing its word. */
-export function ourChapter() {
+/** Our chapter as sounds, each sound knowing its word. `prefix` (e.g. "3:") goes before each place (chapters 1, 3-6). */
+export function ourChapter(ch = CHAPTER, prefix = "") {
   const ws: OurWord[] = [];
   const S: string[] = [];
   const owner: number[] = [];
-  for (const v of verses())
+  for (const v of verses(ch))
     for (const w of words(v.t)) {
-      const o: OurWord = { ...w, v: v.v, at: `${v.v}:${w.i}`, iast: iast(w.w) };
+      const o: OurWord = { ...w, v: v.v, at: `${prefix}${v.v}:${w.i}`, iast: iast(w.w) };
       for (const s of sounds(o.iast)) S.push(s), owner.push(ws.length);
       ws.push(o);
     }
@@ -198,8 +198,8 @@ export function ourChapter() {
 }
 
 /** Map every DCS token of the chapter to one of our surface words (or none), with the alignment's local cost. */
-export function mapChapter(sents: DSent[]) {
-  const { ws, S, owner } = ourChapter();
+export function mapChapter(sents: DSent[], ch = CHAPTER, prefix = "") {
+  const { ws, S, owner } = ourChapter(ch, prefix);
   const A: string[] = [];
   const tokOf: number[] = [];
   const toks: { tok: DTok; sent: DSent }[] = [];

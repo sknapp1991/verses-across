@@ -31,6 +31,7 @@ texts, which keep their own licenses.
 | [gutenberg.md](gutenberg.md) | Project Gutenberg | yes (eBook #72815) |
 | [perseus.md](perseus.md) | Perseus Digital Library | yes (Hippocrates, Epidemics) |
 | [wikisource.md](wikisource.md) | Wikisource (en, fr, fa, zh) | yes (Ynglinga saga) |
+| [gita-sanskrit-besant.md](gita-sanskrit-besant.md) | Wikisource: the Gita's Devanagari (Besant 1922); to check on the scan first | no |
 | [sacred-texts.md](sacred-texts.md) | Internet Sacred Text Archive | no |
 | [sefaria.md](sefaria.md) | Sefaria | no |
 | [justus-anglican.md](justus-anglican.md) | 1928 Book of Common Prayer transcription | no |

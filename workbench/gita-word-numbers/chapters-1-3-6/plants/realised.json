@@ -1,0 +1,146 @@
+[
+ {
+  "n": 1,
+  "at": "6:1:13",
+  "kind": "meaning",
+  "before": "niragni = having no (consecrated) fire | na = not",
+  "after": "niragni = that; he, she, it | na = not"
+ },
+ {
+  "n": 2,
+  "at": "4:33:0",
+  "kind": "swap",
+  "also": "4:33:1",
+  "before": "śreyas = better | dravya = a substance; thing | maya = consisting or made of | yajña = yajña | jñāna = knowledge | yajña = yajña",
+  "after": "paraṃtapa = destroying foes (said of heroes)"
+ },
+ {
+  "n": 3,
+  "at": "6:44:1",
+  "kind": "lemma",
+  "before": "tad = that; he, she, it | eva = indeed; surely",
+  "after": "hṛ = carry away; take | eva = indeed; surely"
+ },
+ {
+  "n": 4,
+  "at": "1:7:8",
+  "kind": "meaning",
+  "before": "sainya = army",
+  "after": "sainya = Karṇa"
+ },
+ {
+  "n": 5,
+  "at": "5:11:6",
+  "kind": "lemma",
+  "before": "kṛ = do; make",
+  "after": "saṅga = attachment"
+ },
+ {
+  "n": 6,
+  "at": "5:12:7",
+  "kind": "swap",
+  "also": "5:12:8",
+  "before": "phala = fruit; result",
+  "after": "sañj = adhere"
+ },
+ {
+  "n": 7,
+  "at": "3:43:3",
+  "kind": "swap",
+  "also": "3:43:4",
+  "before": "budh = to wake; to wake up",
+  "after": "saṃstambh = to make firm; to support | ātman = self; soul | ātman = self; soul"
+ },
+ {
+  "n": 8,
+  "at": "6:1:5",
+  "kind": "meaning",
+  "before": "kṛ = do; make",
+  "after": "kṛ = yogin"
+ },
+ {
+  "n": 9,
+  "at": "3:41:2",
+  "kind": "lemma",
+  "before": "bharata = name of Agni (kept alive by the care of men); name of a particular Agni (father of Bharata and Bharatī) | ṛṣabha = bull; best of",
+  "after": "pāpman = hurtful; injurious | ṛṣabha = bull; best of"
+ },
+ {
+  "n": 10,
+  "at": "4:16:9",
+  "kind": "meaning",
+  "before": "muc = liberate | aśubha = bad; unpleasant",
+  "after": "muc = and | aśubha = bad; unpleasant"
+ },
+ {
+  "n": 11,
+  "at": "3:6:2",
+  "kind": "lemma",
+  "before": "yad = who; which",
+  "after": "ās = to sit; to sit down"
+ },
+ {
+  "n": 12,
+  "at": "6:30:13",
+  "kind": "meaning",
+  "before": "mad = I",
+  "after": "mad = to divide; to distribute"
+ },
+ {
+  "n": 13,
+  "at": "1:1:2",
+  "kind": "lemma",
+  "before": "vac = say; call",
+  "after": "dharma = duty; right way"
+ },
+ {
+  "n": 14,
+  "at": "3:12:4",
+  "kind": "lemma",
+  "before": "yajña = yajña | bhāvay = to cause to be or become; to call into existence or life",
+  "after": "tad = that; he, she, it | bhāvay = to cause to be or become; to call into existence or life"
+ },
+ {
+  "n": 15,
+  "at": "6:22:8",
+  "kind": "lemma",
+  "before": "na = not",
+  "after": "duḥkha = suffering; pain"
+ },
+ {
+  "n": 16,
+  "at": "1:7:4",
+  "kind": "swap",
+  "also": "1:7:5",
+  "before": "tad = that; he, she, it | nibudh = come to know",
+  "after": "dvijottama = Brahmin"
+ },
+ {
+  "n": 17,
+  "at": "3:30:3",
+  "kind": "drop",
+  "before": "saṃnyas = renounce | adhyātma = the Supreme spirit | cetas = mind",
+  "after": "saṃnyas = renounce | adhyātma = the Supreme spirit"
+ },
+ {
+  "n": 18,
+  "at": "1:33:12",
+  "kind": "lemma",
+  "before": "ca = and",
+  "after": "dhana = wealth"
+ },
+ {
+  "n": 19,
+  "at": "3:16:5",
+  "kind": "drop",
+  "before": "aghāyu = intending to injure; malicious | indriya = sense | ārāma = delight",
+  "after": "aghāyu = intending to injure; malicious | indriya = sense"
+ },
+ {
+  "n": 20,
+  "at": "5:15:6",
+  "kind": "lemma",
+  "before": "ajñāna = ignorance | āvṛ = envelop",
+  "after": "jñāna = knowledge | āvṛ = envelop"
+ }
+]

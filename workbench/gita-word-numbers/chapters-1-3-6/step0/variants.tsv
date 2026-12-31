@@ -1,0 +1,20 @@
+at	ours	dcs	kind	what we think
+1:1:0	ॐ (oṃ)	(not in the DCS file)	ours only	the invocation oṃ that opens our print; DCS's chapter starts at dhṛtarāṣṭra uvāca. Lemma from pass B and the ruling only
+1:21:4-1:21:5	अर्जुन उवाच	(not in the DCS file)	speaker line missing in DCS	DCS has no token for this speaker line; lemmas from pass B and the ruling only
+1:24:0-1:24:1	सञ्जय उवाच	(not in the DCS file)	speaker line missing in DCS	as above
+1:28:3-1:28:4	अर्जुन उवाच	(not in the DCS file)	speaker line missing in DCS	as above
+1:28:5-1:28:9	दृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम्	dṛṣṭvemān svajanān kṛṣṇa yuyutsūn samavasthitān	reading	our print has the singular and samupasthitam (a common vulgate reading); DCS has the plural and samavasthitān. The lemma of the last word differs (samupasthā / samavasthā)
+1:34:8	श्यालाः (śyālāḥ)	syālāḥ	spelling variant	śyāla and syāla are the same word (brother-in-law); both spellings are printed
+1:37:3	धार्तराष्ट्रान्स्वबान्धवान् (sva-)	dhārtarāṣṭrān sabāndhavān (sa-)	reading	sva-bāndhava 'own kinsmen' vs sa-bāndhava 'with their kinsmen'; prints differ
+1:47:0-1:47:1	सञ्जय उवाच	(not in the DCS file)	speaker line missing in DCS	as above
+3:2:0	व्यामिश्रेणेव (…iva)	vyāmiśreṇaiva (…eva)	reading	iva 'as if' vs eva; prints differ
+3:43:3	बुध्वा (budhvā)	buddhvā	likely typo in our text	बुद्ध्वा (ddh) is the absolutive of budh; our text drops a d. Same lemma. Errata: docs/errata/gita-sanskrit.md
+4:6:5	स्वामधिष्टाय (…ṣṭāya)	svām adhiṣṭhāya	likely typo in our text	अधिष्ठाय (ṭh) is the form; our text has ट (ṭ), the same slip as 2:3:8. Same lemma (adhiṣṭhā)
+4:14:13	बद्ध्यते (baddhyate)	badhyate	likely typo in our text	बध्यते is the passive of bandh; our text adds a d. Same lemma
+4:29:6	रुध्वा (rudhvā)	ruddhvā	likely typo in our text	रुद्ध्वा (ddh) is the absolutive of rudh; our text drops a d. Same lemma
+5:6:5-5:6:6	न चिरेणाधिगच्छति	nacireṇādhigacchati	spacing	our print separates na from cireṇa; DCS writes them as one surface word, and the alignment did not give our na its DCS token
+5:8:5	…गच्छञ्श्वसन्स्वपन् (śvasan svapan)	…gacchan svapañ śvasan	reading	the last two participles in the other order; same lemmas
+6:7:6	मानापमानयोः (māna-apamāna)	mānāvamānayoḥ (māna-avamāna)	reading	apamāna and avamāna are both 'dishonour'; prints differ
+6:11:6	चेलाजिनकुशोत्तरम् (cela-)	cailājinakuśottaram (caila-)	reading	cela 'cloth' vs caila 'made of cloth; a cloth'; prints differ
+6:24:0	सङ्कल्पप्रभावान्… (prabhāvān)	saṃkalpaprabhavān (prabhavān)	likely typo in our text	prabhava 'arising from' is the reading of the prints and fits the sense; prabhāva 'power' does not. Lemma follows our letters only if the ruler says so
+6:31:5	वर्त्तमानोऽपि (varttamāno)	vartamāno 'pi	spelling convention	older prints double t after r; the same word (vṛt). Not a typo

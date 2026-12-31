@@ -1,0 +1,11 @@
+verse	our_words	ours_iast	dcs	kind	detail
+5:6	5:6:5	na		no-dcs-token	no DCS token mapped onto this word
+5:6	5:6:6	cireṇādhigacchati	yogayukto munirbrahma nacireṇādhigacchati	spelling	DCS "na" / ours "-"
+5:8	5:8:5	paśyanśṛṇvanspṛśañjighrannaśnangacchanśvasansvapan	paśyañśṛṇvanspṛśañjighrannaśnangacchansvapañśvasan	spelling	DCS "s" / ours "ś"
+5:8	5:8:5	paśyanśṛṇvanspṛśañjighrannaśnangacchanśvasansvapan	paśyañśṛṇvanspṛśañjighrannaśnangacchansvapañśvasan	spelling	DCS "p" / ours "s"
+5:8	5:8:5	paśyanśṛṇvanspṛśañjighrannaśnangacchanśvasansvapan	paśyañśṛṇvanspṛśañjighrannaśnangacchansvapañśvasan	spelling	DCS "ś" / ours "s"
+5:8	5:8:5	paśyanśṛṇvanspṛśañjighrannaśnangacchanśvasansvapan	paśyañśṛṇvanspṛśañjighrannaśnangacchansvapañśvasan	spelling	DCS "s" / ours "p"
+5:21	5:21:0 5:21:1 5:21:2	bāhyasparśeṣvasaktātmā vindatyātmani yatsukham	bāhyasparśeṣv asaktātmā vindatyātmani yatsukham	spacing	same letters, cut into words differently
+5:23	5:23:0 5:23:1 5:23:2 5:23:3 5:23:4	śaknotīhaiva yaḥ soḍhuṃ prāk śarīravimokṣaṇāt	śaknotīhaiva yaḥ soḍhuṃ prākśarīravimokṣaṇāt	spacing	same letters, cut into words differently
+5:24	5:24:0 5:24:1	yo'ntaḥsukho'ntarārāmastathāntarjyotireva yaḥ	yo 'ntaḥsukho 'ntarārāmastathāntarjyotireva yaḥ	spacing	same letters, cut into words differently
+5:24	5:24:2 5:24:3 5:24:4 5:24:5	sa yogī brahmanirvāṇaṃ brahmabhūto'dhigacchati	sa yogī brahmanirvāṇaṃ brahmabhūto 'dhigacchati	spacing	same letters, cut into words differently

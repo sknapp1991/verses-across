@@ -1,0 +1,107 @@
+{
+ "about": "Gita ch 1, 3-6 word numbers: where the planted errors go (ch:verse:word index from 0) and their kind. Realised on the final tags by scripts/gita-words/batch.mts plant, by the rules in ../passbar.json plants.rules, within the word's chapter.",
+ "seed": "gita-ch1-3-6-plants-2026-12-31",
+ "drawnAt": "2026-12-31T03:54:16.016Z",
+ "plants": [
+  {
+   "n": 1,
+   "at": "6:1:13",
+   "kind": "meaning"
+  },
+  {
+   "n": 2,
+   "at": "4:33:0",
+   "kind": "swap"
+  },
+  {
+   "n": 3,
+   "at": "6:44:1",
+   "kind": "lemma"
+  },
+  {
+   "n": 4,
+   "at": "1:7:8",
+   "kind": "meaning"
+  },
+  {
+   "n": 5,
+   "at": "5:11:6",
+   "kind": "drop"
+  },
+  {
+   "n": 6,
+   "at": "5:12:7",
+   "kind": "swap"
+  },
+  {
+   "n": 7,
+   "at": "3:43:3",
+   "kind": "swap"
+  },
+  {
+   "n": 8,
+   "at": "6:1:5",
+   "kind": "meaning"
+  },
+  {
+   "n": 9,
+   "at": "3:41:2",
+   "kind": "lemma"
+  },
+  {
+   "n": 10,
+   "at": "4:16:9",
+   "kind": "meaning"
+  },
+  {
+   "n": 11,
+   "at": "3:6:2",
+   "kind": "drop"
+  },
+  {
+   "n": 12,
+   "at": "6:30:13",
+   "kind": "meaning"
+  },
+  {
+   "n": 13,
+   "at": "1:1:2",
+   "kind": "lemma"
+  },
+  {
+   "n": 14,
+   "at": "3:12:4",
+   "kind": "lemma"
+  },
+  {
+   "n": 15,
+   "at": "6:22:8",
+   "kind": "lemma"
+  },
+  {
+   "n": 16,
+   "at": "1:7:4",
+   "kind": "swap"
+  },
+  {
+   "n": 17,
+   "at": "3:30:3",
+   "kind": "drop"
+  },
+  {
+   "n": 18,
+   "at": "1:33:12",
+   "kind": "lemma"
+  },
+  {
+   "n": 19,
+   "at": "3:16:5",
+   "kind": "drop"
+  },
+  {
+   "n": 20,
+   "at": "5:15:6",
+   "kind": "lemma"
+  }
+ ]
+}

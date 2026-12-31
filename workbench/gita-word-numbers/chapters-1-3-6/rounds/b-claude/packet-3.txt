@@ -1,0 +1,595 @@
+## 3:1
+Devanagari: अर्जुन उवाच । ज्यायसी चेत्कर्मणस्ते मता बुद्धिर्जनार्दन । तत्किं कर्मणि घोरे मां नियोजयसि केशव ॥
+IAST: arjuna uvāca । jyāyasī cetkarmaṇaste matā buddhirjanārdana । tatkiṃ karmaṇi ghore māṃ niyojayasi keśava ॥
+Besant (English, for sense only): Arjuna said: If it be thought by Thee that knowledge is superior to action, O Janârdana, why dost Thou, O Keshava, enjoin on me this terrible action?
+3:1:0	अर्जुन	arjuna
+3:1:1	उवाच	uvāca
+3:1:2	ज्यायसी	jyāyasī
+3:1:3	चेत्कर्मणस्ते	cetkarmaṇaste
+3:1:4	मता	matā
+3:1:5	बुद्धिर्जनार्दन	buddhirjanārdana
+3:1:6	तत्किं	tatkiṃ
+3:1:7	कर्मणि	karmaṇi
+3:1:8	घोरे	ghore
+3:1:9	मां	māṃ
+3:1:10	नियोजयसि	niyojayasi
+3:1:11	केशव	keśava
+
+## 3:2
+Devanagari: व्यामिश्रेणेव वाक्येन बुद्धिं मोहयसीव मे । तदेकं वद निश्चित्य येन श्रेयोऽहमाप्नुयाम् ॥
+IAST: vyāmiśreṇeva vākyena buddhiṃ mohayasīva me । tadekaṃ vada niścitya yena śreyo'hamāpnuyām ॥
+Besant (English, for sense only): With these perplexing words Thou only confusest my understanding; therefore tell me with certainty the one way by which I may reach bliss.
+3:2:0	व्यामिश्रेणेव	vyāmiśreṇeva
+3:2:1	वाक्येन	vākyena
+3:2:2	बुद्धिं	buddhiṃ
+3:2:3	मोहयसीव	mohayasīva
+3:2:4	मे	me
+3:2:5	तदेकं	tadekaṃ
+3:2:6	वद	vada
+3:2:7	निश्चित्य	niścitya
+3:2:8	येन	yena
+3:2:9	श्रेयोऽहमाप्नुयाम्	śreyo'hamāpnuyām
+
+## 3:3
+Devanagari: श्रीभगवानुवाच । लोकेऽस्मिन्द्विविधा निष्ठा पुरा प्रोक्ता मयाऽनघ । ज्ञानयोगेन साङ्ख्यानां कर्मयोगेन योगिनाम् ॥
+IAST: śrībhagavānuvāca । loke'smindvividhā niṣṭhā purā proktā mayā'nagha । jñānayogena sāṅkhyānāṃ karmayogena yoginām ॥
+Besant (English, for sense only): The Blessed Lord said: In this world there is a twofold path, as I before said, O sinless one: that of yoga by knowledge, of the Sâñkhyas; and that of yoga by action, of the Yogis.
+3:3:0	श्रीभगवानुवाच	śrībhagavānuvāca
+3:3:1	लोकेऽस्मिन्द्विविधा	loke'smindvividhā
+3:3:2	निष्ठा	niṣṭhā
+3:3:3	पुरा	purā
+3:3:4	प्रोक्ता	proktā
+3:3:5	मयाऽनघ	mayā'nagha
+3:3:6	ज्ञानयोगेन	jñānayogena
+3:3:7	साङ्ख्यानां	sāṅkhyānāṃ
+3:3:8	कर्मयोगेन	karmayogena
+3:3:9	योगिनाम्	yoginām
+
+## 3:4
+Devanagari: न कर्मणामनारम्भान्नैष्कर्म्यं पुरुषोऽश्नुते । न च संन्यसनादेव सिद्धिं समधिगच्छति ॥
+IAST: na karmaṇāmanārambhānnaiṣkarmyaṃ puruṣo'śnute । na ca saṃnyasanādeva siddhiṃ samadhigacchati ॥
+Besant (English, for sense only): Man winneth not freedom from action by abstaining from activity, nor by mere renunciation doth he rise to perfection.
+3:4:0	न	na
+3:4:1	कर्मणामनारम्भान्नैष्कर्म्यं	karmaṇāmanārambhānnaiṣkarmyaṃ
+3:4:2	पुरुषोऽश्नुते	puruṣo'śnute
+3:4:3	न	na
+3:4:4	च	ca
+3:4:5	संन्यसनादेव	saṃnyasanādeva
+3:4:6	सिद्धिं	siddhiṃ
+3:4:7	समधिगच्छति	samadhigacchati
+
+## 3:5
+Devanagari: न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृत् । कार्यते ह्यवशः कर्म सर्वः प्रकृतिजैर्गुणैः ॥
+IAST: na hi kaścitkṣaṇamapi jātu tiṣṭhatyakarmakṛt । kāryate hyavaśaḥ karma sarvaḥ prakṛtijairguṇaiḥ ॥
+Besant (English, for sense only): Nor can anyone, even for an instant, remain really actionless; for helplessly is everyone driven to action by the qualities born of nature.
+3:5:0	न	na
+3:5:1	हि	hi
+3:5:2	कश्चित्क्षणमपि	kaścitkṣaṇamapi
+3:5:3	जातु	jātu
+3:5:4	तिष्ठत्यकर्मकृत्	tiṣṭhatyakarmakṛt
+3:5:5	कार्यते	kāryate
+3:5:6	ह्यवशः	hyavaśaḥ
+3:5:7	कर्म	karma
+3:5:8	सर्वः	sarvaḥ
+3:5:9	प्रकृतिजैर्गुणैः	prakṛtijairguṇaiḥ
+
+## 3:6
+Devanagari: कर्मेन्द्रियाणि संयम्य य आस्ते मनसा स्मरन् । इन्द्रियार्थान्विमूढात्मा मिथ्याचारः स उच्यते ॥
+IAST: karmendriyāṇi saṃyamya ya āste manasā smaran । indriyārthānvimūḍhātmā mithyācāraḥ sa ucyate ॥
+Besant (English, for sense only): Who sitteth, controlling the organs of action, but dwelling in his mind on the objects of the senses, that bewildered man is called a hypocrite.
+3:6:0	कर्मेन्द्रियाणि	karmendriyāṇi
+3:6:1	संयम्य	saṃyamya
+3:6:2	य	ya
+3:6:3	आस्ते	āste
+3:6:4	मनसा	manasā
+3:6:5	स्मरन्	smaran
+3:6:6	इन्द्रियार्थान्विमूढात्मा	indriyārthānvimūḍhātmā
+3:6:7	मिथ्याचारः	mithyācāraḥ
+3:6:8	स	sa
+3:6:9	उच्यते	ucyate
+
+## 3:7
+Devanagari: यस्त्विन्द्रियाणि मनसा नियम्यारभतेऽर्जुन । कर्मेन्द्रियैः कर्मयोगमसक्तः स विशिष्यते ॥
+IAST: yastvindriyāṇi manasā niyamyārabhate'rjuna । karmendriyaiḥ karmayogamasaktaḥ sa viśiṣyate ॥
+Besant (English, for sense only): But who, controlling the senses by the mind, O Arjuna, with the organs of action without attachment, performeth yoga by action, he is worthy.
+3:7:0	यस्त्विन्द्रियाणि	yastvindriyāṇi
+3:7:1	मनसा	manasā
+3:7:2	नियम्यारभतेऽर्जुन	niyamyārabhate'rjuna
+3:7:3	कर्मेन्द्रियैः	karmendriyaiḥ
+3:7:4	कर्मयोगमसक्तः	karmayogamasaktaḥ
+3:7:5	स	sa
+3:7:6	विशिष्यते	viśiṣyate
+
+## 3:8
+Devanagari: नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः । शरीरयात्राऽपि च ते न प्रसिध्येदकर्मणः ॥
+IAST: niyataṃ kuru karma tvaṃ karma jyāyo hyakarmaṇaḥ । śarīrayātrā'pi ca te na prasidhyedakarmaṇaḥ ॥
+Besant (English, for sense only): Perform thou right action, for, action is superior to inaction, and, inactive, even the maintenance of thy body would not be possible.
+3:8:0	नियतं	niyataṃ
+3:8:1	कुरु	kuru
+3:8:2	कर्म	karma
+3:8:3	त्वं	tvaṃ
+3:8:4	कर्म	karma
+3:8:5	ज्यायो	jyāyo
+3:8:6	ह्यकर्मणः	hyakarmaṇaḥ
+3:8:7	शरीरयात्राऽपि	śarīrayātrā'pi
+3:8:8	च	ca
+3:8:9	ते	te
+3:8:10	न	na
+3:8:11	प्रसिध्येदकर्मणः	prasidhyedakarmaṇaḥ
+
+## 3:9
+Devanagari: यज्ञार्थात्कर्मणोऽन्यत्र लोकोऽयं कर्मबन्धनः । तदर्थं कर्म कौन्तेय मुक्तसङ्गः समाचर ॥
+IAST: yajñārthātkarmaṇo'nyatra loko'yaṃ karmabandhanaḥ । tadarthaṃ karma kaunteya muktasaṅgaḥ samācara ॥
+Besant (English, for sense only): The world is bound by action, unless performed for the sake of sacrifice; for that sake, free from attachment, O son of Kuntî, perform thou action.
+3:9:0	यज्ञार्थात्कर्मणोऽन्यत्र	yajñārthātkarmaṇo'nyatra
+3:9:1	लोकोऽयं	loko'yaṃ
+3:9:2	कर्मबन्धनः	karmabandhanaḥ
+3:9:3	तदर्थं	tadarthaṃ
+3:9:4	कर्म	karma
+3:9:5	कौन्तेय	kaunteya
+3:9:6	मुक्तसङ्गः	muktasaṅgaḥ
+3:9:7	समाचर	samācara
+
+## 3:10
+Devanagari: सहयज्ञाः प्रजाः सृष्ट्वा पुरोवाच प्रजापतिः । अनेन प्रसविष्यध्वमेष वोऽस्त्विष्टकामधुक् ॥
+IAST: sahayajñāḥ prajāḥ sṛṣṭvā purovāca prajāpatiḥ । anena prasaviṣyadhvameṣa vo'stviṣṭakāmadhuk ॥
+Besant (English, for sense only): Having in ancient times emanated mankind together with sacrifice, the Lord of emanation said: "By this shall ye propagate; be this to you the giver of desire;
+3:10:0	सहयज्ञाः	sahayajñāḥ
+3:10:1	प्रजाः	prajāḥ
+3:10:2	सृष्ट्वा	sṛṣṭvā
+3:10:3	पुरोवाच	purovāca
+3:10:4	प्रजापतिः	prajāpatiḥ
+3:10:5	अनेन	anena
+3:10:6	प्रसविष्यध्वमेष	prasaviṣyadhvameṣa
+3:10:7	वोऽस्त्विष्टकामधुक्	vo'stviṣṭakāmadhuk
+
+## 3:11
+Devanagari: देवान्भावयतानेन ते देवा भावयन्तु वः । परस्परं भावयन्तः श्रेयः परमवाप्स्यथ ॥
+IAST: devānbhāvayatānena te devā bhāvayantu vaḥ । parasparaṃ bhāvayantaḥ śreyaḥ paramavāpsyatha ॥
+Besant (English, for sense only): "With this nourish ye the Shining Ones, and may the Shining Ones nourish you; thus nourishing one another ye shall reap the supremest good.
+3:11:0	देवान्भावयतानेन	devānbhāvayatānena
+3:11:1	ते	te
+3:11:2	देवा	devā
+3:11:3	भावयन्तु	bhāvayantu
+3:11:4	वः	vaḥ
+3:11:5	परस्परं	parasparaṃ
+3:11:6	भावयन्तः	bhāvayantaḥ
+3:11:7	श्रेयः	śreyaḥ
+3:11:8	परमवाप्स्यथ	paramavāpsyatha
+
+## 3:12
+Devanagari: इष्टान्भोगान्हि वो देवा दास्यन्ते यज्ञभाविताः । तैर्दत्तानप्रदायैभ्यो यो भुङ्क्ते स्तेन एव सः ॥
+IAST: iṣṭānbhogānhi vo devā dāsyante yajñabhāvitāḥ । tairdattānapradāyaibhyo yo bhuṅkte stena eva saḥ ॥
+Besant (English, for sense only): "For, nourished by sacrifice, the Shining Ones shall bestow on you the enjoyments you desire." A thief verily is he who enjoyeth what is given by Them without returning Them aught.
+3:12:0	इष्टान्भोगान्हि	iṣṭānbhogānhi
+3:12:1	वो	vo
+3:12:2	देवा	devā
+3:12:3	दास्यन्ते	dāsyante
+3:12:4	यज्ञभाविताः	yajñabhāvitāḥ
+3:12:5	तैर्दत्तानप्रदायैभ्यो	tairdattānapradāyaibhyo
+3:12:6	यो	yo
+3:12:7	भुङ्क्ते	bhuṅkte
+3:12:8	स्तेन	stena
+3:12:9	एव	eva
+3:12:10	सः	saḥ
+
+## 3:13
+Devanagari: यज्ञशिष्टाशिनः सन्तो मुच्यन्ते सर्वकिल्बिषैः । भुञ्जते ते त्वघं पापा ये पचन्त्यात्मकारणात् ॥
+IAST: yajñaśiṣṭāśinaḥ santo mucyante sarvakilbiṣaiḥ । bhuñjate te tvaghaṃ pāpā ye pacantyātmakāraṇāt ॥
+Besant (English, for sense only): The righteous, who eat the remains of the sacrifice, are freed from all sins; but the impious, who dress food for their own sakes, they verily eat sin.
+3:13:0	यज्ञशिष्टाशिनः	yajñaśiṣṭāśinaḥ
+3:13:1	सन्तो	santo
+3:13:2	मुच्यन्ते	mucyante
+3:13:3	सर्वकिल्बिषैः	sarvakilbiṣaiḥ
+3:13:4	भुञ्जते	bhuñjate
+3:13:5	ते	te
+3:13:6	त्वघं	tvaghaṃ
+3:13:7	पापा	pāpā
+3:13:8	ये	ye
+3:13:9	पचन्त्यात्मकारणात्	pacantyātmakāraṇāt
+
+## 3:14
+Devanagari: अन्नाद्भवन्ति भूतानि पर्जन्यादन्नसंभवः । यज्ञाद्भवति पर्जन्यो यज्ञः कर्मसमुद्भवः ॥
+IAST: annādbhavanti bhūtāni parjanyādannasaṃbhavaḥ । yajñādbhavati parjanyo yajñaḥ karmasamudbhavaḥ ॥
+Besant (English, for sense only): From food creatures become; from rain is the production of food; rain proceedeth from sacrifice; sacrifice ariseth out of action.
+3:14:0	अन्नाद्भवन्ति	annādbhavanti
+3:14:1	भूतानि	bhūtāni
+3:14:2	पर्जन्यादन्नसंभवः	parjanyādannasaṃbhavaḥ
+3:14:3	यज्ञाद्भवति	yajñādbhavati
+3:14:4	पर्जन्यो	parjanyo
+3:14:5	यज्ञः	yajñaḥ
+3:14:6	कर्मसमुद्भवः	karmasamudbhavaḥ
+
+## 3:15
+Devanagari: कर्म ब्रह्मोद्भवं विद्धि ब्रह्माऽक्षरसमुद्भवम् । तस्मात्सर्वगतं ब्रह्म नित्यं यज्ञे प्रतिष्ठितम् ॥
+IAST: karma brahmodbhavaṃ viddhi brahmā'kṣarasamudbhavam । tasmātsarvagataṃ brahma nityaṃ yajñe pratiṣṭhitam ॥
+Besant (English, for sense only): Know thou that from Brahma action groweth, and Brahma from the Imperishable cometh. Therefore the Eternal, the all-permeating, is ever present in sacrifice.
+3:15:0	कर्म	karma
+3:15:1	ब्रह्मोद्भवं	brahmodbhavaṃ
+3:15:2	विद्धि	viddhi
+3:15:3	ब्रह्माऽक्षरसमुद्भवम्	brahmā'kṣarasamudbhavam
+3:15:4	तस्मात्सर्वगतं	tasmātsarvagataṃ
+3:15:5	ब्रह्म	brahma
+3:15:6	नित्यं	nityaṃ
+3:15:7	यज्ञे	yajñe
+3:15:8	प्रतिष्ठितम्	pratiṣṭhitam
+
+## 3:16
+Devanagari: एवं प्रवर्तितं चक्रं नानुवर्तयतीह यः । अघायुरिन्द्रियारामो मोघं पार्थ स जीवति ॥
+IAST: evaṃ pravartitaṃ cakraṃ nānuvartayatīha yaḥ । aghāyurindriyārāmo moghaṃ pārtha sa jīvati ॥
+Besant (English, for sense only): He who on earth doth not follow the wheel thus revolving, sinful of life and rejoicing in the senses, he, O son of Pritha, liveth in vain.
+3:16:0	एवं	evaṃ
+3:16:1	प्रवर्तितं	pravartitaṃ
+3:16:2	चक्रं	cakraṃ
+3:16:3	नानुवर्तयतीह	nānuvartayatīha
+3:16:4	यः	yaḥ
+3:16:5	अघायुरिन्द्रियारामो	aghāyurindriyārāmo
+3:16:6	मोघं	moghaṃ
+3:16:7	पार्थ	pārtha
+3:16:8	स	sa
+3:16:9	जीवति	jīvati
+
+## 3:17
+Devanagari: यस्त्वात्मरतिरेव स्यादात्मतृप्तश्च मानवः । आत्मन्येव च सन्तुष्टस्तस्य कार्यं न विद्यते ॥
+IAST: yastvātmaratireva syādātmatṛptaśca mānavaḥ । ātmanyeva ca santuṣṭastasya kāryaṃ na vidyate ॥
+Besant (English, for sense only): But the man who rejoiceth in the Self, with the Self is satisfied, and is content in the Self, for him verily there is nothing to do;
+3:17:0	यस्त्वात्मरतिरेव	yastvātmaratireva
+3:17:1	स्यादात्मतृप्तश्च	syādātmatṛptaśca
+3:17:2	मानवः	mānavaḥ
+3:17:3	आत्मन्येव	ātmanyeva
+3:17:4	च	ca
+3:17:5	सन्तुष्टस्तस्य	santuṣṭastasya
+3:17:6	कार्यं	kāryaṃ
+3:17:7	न	na
+3:17:8	विद्यते	vidyate
+
+## 3:18
+Devanagari: नैव तस्य कृतेनार्थो नाकृतेनेह कश्चन । न चास्य सर्वभूतेषु कश्चिदर्थव्यपाश्रयः ॥
+IAST: naiva tasya kṛtenārtho nākṛteneha kaścana । na cāsya sarvabhūteṣu kaścidarthavyapāśrayaḥ ॥
+Besant (English, for sense only): For him there is no interest in things done, in this world, nor any in things not done, nor doth any object of his depend on any being.
+3:18:0	नैव	naiva
+3:18:1	तस्य	tasya
+3:18:2	कृतेनार्थो	kṛtenārtho
+3:18:3	नाकृतेनेह	nākṛteneha
+3:18:4	कश्चन	kaścana
+3:18:5	न	na
+3:18:6	चास्य	cāsya
+3:18:7	सर्वभूतेषु	sarvabhūteṣu
+3:18:8	कश्चिदर्थव्यपाश्रयः	kaścidarthavyapāśrayaḥ
+
+## 3:19
+Devanagari: तस्मादसक्तः सततं कार्यं कर्म समाचर । असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः ॥
+IAST: tasmādasaktaḥ satataṃ kāryaṃ karma samācara । asakto hyācarankarma paramāpnoti pūruṣaḥ ॥
+Besant (English, for sense only): Therefore, without attachment, constantly perform action which is duty, for, by performing action without attachment, man verily reacheth the Supreme.
+3:19:0	तस्मादसक्तः	tasmādasaktaḥ
+3:19:1	सततं	satataṃ
+3:19:2	कार्यं	kāryaṃ
+3:19:3	कर्म	karma
+3:19:4	समाचर	samācara
+3:19:5	असक्तो	asakto
+3:19:6	ह्याचरन्कर्म	hyācarankarma
+3:19:7	परमाप्नोति	paramāpnoti
+3:19:8	पूरुषः	pūruṣaḥ
+
+## 3:20
+Devanagari: कर्मणैव हि संसिद्धिमास्थिता जनकादयः । लोकसङ्ग्रहमेवापि सम्पश्यन्कर्तुमर्हसि ॥
+IAST: karmaṇaiva hi saṃsiddhimāsthitā janakādayaḥ । lokasaṅgrahamevāpi sampaśyankartumarhasi ॥
+Besant (English, for sense only): Janaka and others indeed attained to perfection by action: then having an eye to the welfare of he world also, thou shouldst perform action.
+3:20:0	कर्मणैव	karmaṇaiva
+3:20:1	हि	hi
+3:20:2	संसिद्धिमास्थिता	saṃsiddhimāsthitā
+3:20:3	जनकादयः	janakādayaḥ
+3:20:4	लोकसङ्ग्रहमेवापि	lokasaṅgrahamevāpi
+3:20:5	सम्पश्यन्कर्तुमर्हसि	sampaśyankartumarhasi
+
+## 3:21
+Devanagari: यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः । स यत्प्रमाणं कुरुते लोकस्तदनुवर्तते ॥
+IAST: yadyadācarati śreṣṭhastattadevetaro janaḥ । sa yatpramāṇaṃ kurute lokastadanuvartate ॥
+Besant (English, for sense only): Whatsoever a great man doeth, that other men also do; the standard he setteth up, by that the people go.
+3:21:0	यद्यदाचरति	yadyadācarati
+3:21:1	श्रेष्ठस्तत्तदेवेतरो	śreṣṭhastattadevetaro
+3:21:2	जनः	janaḥ
+3:21:3	स	sa
+3:21:4	यत्प्रमाणं	yatpramāṇaṃ
+3:21:5	कुरुते	kurute
+3:21:6	लोकस्तदनुवर्तते	lokastadanuvartate
+
+## 3:22
+Devanagari: न मे पार्थास्ति कर्तव्यं त्रिषु लोकेषु किञ्चन । नानवाप्तमवाप्तव्यं वर्त एव च कर्मणि ॥
+IAST: na me pārthāsti kartavyaṃ triṣu lokeṣu kiñcana । nānavāptamavāptavyaṃ varta eva ca karmaṇi ॥
+Besant (English, for sense only): There is nothing in the three worlds, O Pârtha, that should be done by Me, nor anything unattained that might be attained; yet I mingle in action.
+3:22:0	न	na
+3:22:1	मे	me
+3:22:2	पार्थास्ति	pārthāsti
+3:22:3	कर्तव्यं	kartavyaṃ
+3:22:4	त्रिषु	triṣu
+3:22:5	लोकेषु	lokeṣu
+3:22:6	किञ्चन	kiñcana
+3:22:7	नानवाप्तमवाप्तव्यं	nānavāptamavāptavyaṃ
+3:22:8	वर्त	varta
+3:22:9	एव	eva
+3:22:10	च	ca
+3:22:11	कर्मणि	karmaṇi
+
+## 3:23
+Devanagari: यदि ह्यहं न वर्तेयं जातु कर्मण्यतन्द्रितः । मम वर्त्मानुवर्तन्ते मनुष्याः पार्थ सर्वशः ॥
+IAST: yadi hyahaṃ na varteyaṃ jātu karmaṇyatandritaḥ । mama vartmānuvartante manuṣyāḥ pārtha sarvaśaḥ ॥
+Besant (English, for sense only): For if I mingled not ever in action unwearied, men all around would follow My path, O son of Prithâ.
+3:23:0	यदि	yadi
+3:23:1	ह्यहं	hyahaṃ
+3:23:2	न	na
+3:23:3	वर्तेयं	varteyaṃ
+3:23:4	जातु	jātu
+3:23:5	कर्मण्यतन्द्रितः	karmaṇyatandritaḥ
+3:23:6	मम	mama
+3:23:7	वर्त्मानुवर्तन्ते	vartmānuvartante
+3:23:8	मनुष्याः	manuṣyāḥ
+3:23:9	पार्थ	pārtha
+3:23:10	सर्वशः	sarvaśaḥ
+
+## 3:24
+Devanagari: उत्सीदेयुरिमे लोका न कुर्यां कर्म चेदहम् । सङ्करस्य च कर्ता स्यामुपहन्यामिमाः प्रजाः ॥
+IAST: utsīdeyurime lokā na kuryāṃ karma cedaham । saṅkarasya ca kartā syāmupahanyāmimāḥ prajāḥ ॥
+Besant (English, for sense only): These worlds would fall into ruin, if I did not perform action; I should be the author of confusion of castes, and should destroy these creatures.
+3:24:0	उत्सीदेयुरिमे	utsīdeyurime
+3:24:1	लोका	lokā
+3:24:2	न	na
+3:24:3	कुर्यां	kuryāṃ
+3:24:4	कर्म	karma
+3:24:5	चेदहम्	cedaham
+3:24:6	सङ्करस्य	saṅkarasya
+3:24:7	च	ca
+3:24:8	कर्ता	kartā
+3:24:9	स्यामुपहन्यामिमाः	syāmupahanyāmimāḥ
+3:24:10	प्रजाः	prajāḥ
+
+## 3:25
+Devanagari: सक्ताः कर्मण्यविद्वांसो यथा कुर्वन्ति भारत । कुर्याद्विद्वांस्तथाऽसक्तश्चिकीर्षुर्लोकसङ्ग्रहम् ॥
+IAST: saktāḥ karmaṇyavidvāṃso yathā kurvanti bhārata । kuryādvidvāṃstathā'saktaścikīrṣurlokasaṅgraham ॥
+Besant (English, for sense only): As the ignorant act from attachment to action, O Bhârata, so should the wise act without attachment, desiring the welfare of the world.
+3:25:0	सक्ताः	saktāḥ
+3:25:1	कर्मण्यविद्वांसो	karmaṇyavidvāṃso
+3:25:2	यथा	yathā
+3:25:3	कुर्वन्ति	kurvanti
+3:25:4	भारत	bhārata
+3:25:5	कुर्याद्विद्वांस्तथाऽसक्तश्चिकीर्षुर्लोकसङ्ग्रहम्	kuryādvidvāṃstathā'saktaścikīrṣurlokasaṅgraham
+
+## 3:26
+Devanagari: न बुद्धिभेदं जनयेदज्ञानां कर्मसङ्गिनाम् । जोषयेत्सर्वकर्माणि विद्वान्युक्तः समाचरन् ॥
+IAST: na buddhibhedaṃ janayedajñānāṃ karmasaṅginām । joṣayetsarvakarmāṇi vidvānyuktaḥ samācaran ॥
+Besant (English, for sense only): Let no wise man unsettle the mind of ignorant people attached to action; but acting in harmony with Me let him render all action attractive.
+3:26:0	न	na
+3:26:1	बुद्धिभेदं	buddhibhedaṃ
+3:26:2	जनयेदज्ञानां	janayedajñānāṃ
+3:26:3	कर्मसङ्गिनाम्	karmasaṅginām
+3:26:4	जोषयेत्सर्वकर्माणि	joṣayetsarvakarmāṇi
+3:26:5	विद्वान्युक्तः	vidvānyuktaḥ
+3:26:6	समाचरन्	samācaran
+
+## 3:27
+Devanagari: प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः । अहङ्कारविमूढात्मा कर्ताऽहमिति मन्यते ॥
+IAST: prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ । ahaṅkāravimūḍhātmā kartā'hamiti manyate ॥
+Besant (English, for sense only): All actions are wrought by the quali ties of nature only. The self, deluded by egoism, thinketh: "I am the doer."
+3:27:0	प्रकृतेः	prakṛteḥ
+3:27:1	क्रियमाणानि	kriyamāṇāni
+3:27:2	गुणैः	guṇaiḥ
+3:27:3	कर्माणि	karmāṇi
+3:27:4	सर्वशः	sarvaśaḥ
+3:27:5	अहङ्कारविमूढात्मा	ahaṅkāravimūḍhātmā
+3:27:6	कर्ताऽहमिति	kartā'hamiti
+3:27:7	मन्यते	manyate
+
+## 3:28
+Devanagari: तत्त्ववित्तु महाबाहो गुणकर्मविभागयोः । गुणा गुणेषु वर्तन्त इति मत्वा न सज्जते ॥
+IAST: tattvavittu mahābāho guṇakarmavibhāgayoḥ । guṇā guṇeṣu vartanta iti matvā na sajjate ॥
+Besant (English, for sense only): But he, O mighty-armed, who knoweth the essence of the divisions of the qualities and functions, holding that "the qualities move amid the qualities," is not attached.
+3:28:0	तत्त्ववित्तु	tattvavittu
+3:28:1	महाबाहो	mahābāho
+3:28:2	गुणकर्मविभागयोः	guṇakarmavibhāgayoḥ
+3:28:3	गुणा	guṇā
+3:28:4	गुणेषु	guṇeṣu
+3:28:5	वर्तन्त	vartanta
+3:28:6	इति	iti
+3:28:7	मत्वा	matvā
+3:28:8	न	na
+3:28:9	सज्जते	sajjate
+
+## 3:29
+Devanagari: प्रकृतेर्गुणसम्मूढाः सज्जन्ते गुणकर्मसु । तानकृत्स्नविदो मन्दान्कृत्स्नविन्न विचालयेत् ॥
+IAST: prakṛterguṇasammūḍhāḥ sajjante guṇakarmasu । tānakṛtsnavido mandānkṛtsnavinna vicālayet ॥
+Besant (English, for sense only): Those deluded by the qualities of nature are attached to the functions of the qualities. The man of perfect knowledge should not unsettle the foolish whose knowledge is imperfect.
+3:29:0	प्रकृतेर्गुणसम्मूढाः	prakṛterguṇasammūḍhāḥ
+3:29:1	सज्जन्ते	sajjante
+3:29:2	गुणकर्मसु	guṇakarmasu
+3:29:3	तानकृत्स्नविदो	tānakṛtsnavido
+3:29:4	मन्दान्कृत्स्नविन्न	mandānkṛtsnavinna
+3:29:5	विचालयेत्	vicālayet
+
+## 3:30
+Devanagari: मयि सर्वाणि कर्माणि संन्यस्याऽध्यात्मचेतसा । निराशीर्निर्ममो भूत्वा युध्यस्व विगतज्वरः ॥
+IAST: mayi sarvāṇi karmāṇi saṃnyasyā'dhyātmacetasā । nirāśīrnirmamo bhūtvā yudhyasva vigatajvaraḥ ॥
+Besant (English, for sense only): Surrendering all actions to Me, with thy thoughts resting on the supreme Self, from hope and egoism freed, and of mental fever cured, engage in battle.
+3:30:0	मयि	mayi
+3:30:1	सर्वाणि	sarvāṇi
+3:30:2	कर्माणि	karmāṇi
+3:30:3	संन्यस्याऽध्यात्मचेतसा	saṃnyasyā'dhyātmacetasā
+3:30:4	निराशीर्निर्ममो	nirāśīrnirmamo
+3:30:5	भूत्वा	bhūtvā
+3:30:6	युध्यस्व	yudhyasva
+3:30:7	विगतज्वरः	vigatajvaraḥ
+
+## 3:31
+Devanagari: ये मे मतमिदं नित्यमनुतिष्ठन्ति मानवाः । श्रद्धावन्तोऽनसूयन्तो मुच्यन्ते तेऽपि कर्मभिः ॥
+IAST: ye me matamidaṃ nityamanutiṣṭhanti mānavāḥ । śraddhāvanto'nasūyanto mucyante te'pi karmabhiḥ ॥
+Besant (English, for sense only): Who abide ever in this teaching of Mine full of faith and free from caviling, they too are released from actions.
+3:31:0	ये	ye
+3:31:1	मे	me
+3:31:2	मतमिदं	matamidaṃ
+3:31:3	नित्यमनुतिष्ठन्ति	nityamanutiṣṭhanti
+3:31:4	मानवाः	mānavāḥ
+3:31:5	श्रद्धावन्तोऽनसूयन्तो	śraddhāvanto'nasūyanto
+3:31:6	मुच्यन्ते	mucyante
+3:31:7	तेऽपि	te'pi
+3:31:8	कर्मभिः	karmabhiḥ
+
+## 3:32
+Devanagari: ये त्वेतदभ्यसूयन्तो नानुतिष्ठन्ति मे मतम् । सर्वज्ञानविमूढांस्तान्विद्धि नष्टानचेतसः ॥
+IAST: ye tvetadabhyasūyanto nānutiṣṭhanti me matam । sarvajñānavimūḍhāṃstānviddhi naṣṭānacetasaḥ ॥
+Besant (English, for sense only): Who carp at My teaching and act not thereon, senseless, deluded in all knowledge, know thou these mindless ones as fated to be destroyed.
+3:32:0	ये	ye
+3:32:1	त्वेतदभ्यसूयन्तो	tvetadabhyasūyanto
+3:32:2	नानुतिष्ठन्ति	nānutiṣṭhanti
+3:32:3	मे	me
+3:32:4	मतम्	matam
+3:32:5	सर्वज्ञानविमूढांस्तान्विद्धि	sarvajñānavimūḍhāṃstānviddhi
+3:32:6	नष्टानचेतसः	naṣṭānacetasaḥ
+
+## 3:33
+Devanagari: सदृशं चेष्टते स्वस्याः प्रकृतेर्ज्ञानवानपि । प्रकृतिं यान्ति भूतानि निग्रहः किं करिष्यति ॥
+IAST: sadṛśaṃ ceṣṭate svasyāḥ prakṛterjñānavānapi । prakṛtiṃ yānti bhūtāni nigrahaḥ kiṃ kariṣyati ॥
+Besant (English, for sense only): Even the man of knowledge behaves in conformity with his own nature; beings follow nature; what shall restraint avail?
+3:33:0	सदृशं	sadṛśaṃ
+3:33:1	चेष्टते	ceṣṭate
+3:33:2	स्वस्याः	svasyāḥ
+3:33:3	प्रकृतेर्ज्ञानवानपि	prakṛterjñānavānapi
+3:33:4	प्रकृतिं	prakṛtiṃ
+3:33:5	यान्ति	yānti
+3:33:6	भूतानि	bhūtāni
+3:33:7	निग्रहः	nigrahaḥ
+3:33:8	किं	kiṃ
+3:33:9	करिष्यति	kariṣyati
+
+## 3:34
+Devanagari: इन्द्रियस्येन्द्रियस्यार्थे रागद्वेषौ व्यवस्थितौ । तयोर्न वशमागच्छेत्तौ ह्यस्य परिपन्थिनौ ॥
+IAST: indriyasyendriyasyārthe rāgadveṣau vyavasthitau । tayorna vaśamāgacchettau hyasya paripanthinau ॥
+Besant (English, for sense only): Affection and aversion for the objects of sense abide in the senses; let none come under the dominion of these two; they are obstructors of the path.
+3:34:0	इन्द्रियस्येन्द्रियस्यार्थे	indriyasyendriyasyārthe
+3:34:1	रागद्वेषौ	rāgadveṣau
+3:34:2	व्यवस्थितौ	vyavasthitau
+3:34:3	तयोर्न	tayorna
+3:34:4	वशमागच्छेत्तौ	vaśamāgacchettau
+3:34:5	ह्यस्य	hyasya
+3:34:6	परिपन्थिनौ	paripanthinau
+
+## 3:35
+Devanagari: श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् । स्वधर्मे निधनं श्रेयः परधर्मो भयावहः ॥
+IAST: śreyānsvadharmo viguṇaḥ paradharmātsvanuṣṭhitāt । svadharme nidhanaṃ śreyaḥ paradharmo bhayāvahaḥ ॥
+Besant (English, for sense only): Better one's own duty, though destitute of merit, than the duty of another, well discharged. Better death in the discharge of one's own duty; the duty of another is full of danger.
+3:35:0	श्रेयान्स्वधर्मो	śreyānsvadharmo
+3:35:1	विगुणः	viguṇaḥ
+3:35:2	परधर्मात्स्वनुष्ठितात्	paradharmātsvanuṣṭhitāt
+3:35:3	स्वधर्मे	svadharme
+3:35:4	निधनं	nidhanaṃ
+3:35:5	श्रेयः	śreyaḥ
+3:35:6	परधर्मो	paradharmo
+3:35:7	भयावहः	bhayāvahaḥ
+
+## 3:36
+Devanagari: अर्जुन उवाच । अथ केन प्रयुक्तोऽयं पापं चरति पूरुषः । अनिच्छन्नपि वार्ष्णेय बलादिव नियोजितः ॥
+IAST: arjuna uvāca । atha kena prayukto'yaṃ pāpaṃ carati pūruṣaḥ । anicchannapi vārṣṇeya balādiva niyojitaḥ ॥
+Besant (English, for sense only): Arjuna said: But dragged on by what does a man commit sin, reluctantly indeed, O Varshneya, as it were by force constrained?
+3:36:0	अर्जुन	arjuna
+3:36:1	उवाच	uvāca
+3:36:2	अथ	atha
+3:36:3	केन	kena
+3:36:4	प्रयुक्तोऽयं	prayukto'yaṃ
+3:36:5	पापं	pāpaṃ
+3:36:6	चरति	carati
+3:36:7	पूरुषः	pūruṣaḥ
+3:36:8	अनिच्छन्नपि	anicchannapi
+3:36:9	वार्ष्णेय	vārṣṇeya
+3:36:10	बलादिव	balādiva
+3:36:11	नियोजितः	niyojitaḥ
+
+## 3:37
+Devanagari: श्रीभगवानुवाच । काम एष क्रोध एष रजोगुणसमुद्भवः । महाशनो महापाप्मा विद्ध्येनमिह वैरिणम् ॥
+IAST: śrībhagavānuvāca । kāma eṣa krodha eṣa rajoguṇasamudbhavaḥ । mahāśano mahāpāpmā viddhyenamiha vairiṇam ॥
+Besant (English, for sense only): The Blessed Lord said: It is desire, it is wrath, begotten by the quality of motion; all-consuming, all-polluting, know thou this as our foe here on earth.
+3:37:0	श्रीभगवानुवाच	śrībhagavānuvāca
+3:37:1	काम	kāma
+3:37:2	एष	eṣa
+3:37:3	क्रोध	krodha
+3:37:4	एष	eṣa
+3:37:5	रजोगुणसमुद्भवः	rajoguṇasamudbhavaḥ
+3:37:6	महाशनो	mahāśano
+3:37:7	महापाप्मा	mahāpāpmā
+3:37:8	विद्ध्येनमिह	viddhyenamiha
+3:37:9	वैरिणम्	vairiṇam
+
+## 3:38
+Devanagari: धूमेनाऽव्रियते वह्निर्यथाऽऽदर्शो मलेन च । यथोल्बेनावृतो गर्भस्तथा तेनेदमावृतम् ॥
+IAST: dhūmenā'vriyate vahniryathā''darśo malena ca । yatholbenāvṛto garbhastathā tenedamāvṛtam ॥
+Besant (English, for sense only): As a flame is enveloped by smoke, as a mirror by dust, as an embryo is wrapped by the amnion, so This is enveloped by it.
+3:38:0	धूमेनाऽव्रियते	dhūmenā'vriyate
+3:38:1	वह्निर्यथाऽऽदर्शो	vahniryathā''darśo
+3:38:2	मलेन	malena
+3:38:3	च	ca
+3:38:4	यथोल्बेनावृतो	yatholbenāvṛto
+3:38:5	गर्भस्तथा	garbhastathā
+3:38:6	तेनेदमावृतम्	tenedamāvṛtam
+
+## 3:39
+Devanagari: आवृतं ज्ञानमेतेन ज्ञानिनो नित्यवैरिणा । कामरूपेण कौन्तेय दुष्पूरेणानलेन च ॥
+IAST: āvṛtaṃ jñānametena jñānino nityavairiṇā । kāmarūpeṇa kaunteya duṣpūreṇānalena ca ॥
+Besant (English, for sense only): Enveloped is wisdom by this constant enemy of the wise in the form of desire, which is insatiable as a flame.
+3:39:0	आवृतं	āvṛtaṃ
+3:39:1	ज्ञानमेतेन	jñānametena
+3:39:2	ज्ञानिनो	jñānino
+3:39:3	नित्यवैरिणा	nityavairiṇā
+3:39:4	कामरूपेण	kāmarūpeṇa
+3:39:5	कौन्तेय	kaunteya
+3:39:6	दुष्पूरेणानलेन	duṣpūreṇānalena
+3:39:7	च	ca
+
+## 3:40
+Devanagari: इन्द्रियाणि मनो बुद्धिरस्याधिष्ठानमुच्यते । एतैर्विमोहयत्येष ज्ञानमावृत्य देहिनम् ॥
+IAST: indriyāṇi mano buddhirasyādhiṣṭhānamucyate । etairvimohayatyeṣa jñānamāvṛtya dehinam ॥
+Besant (English, for sense only): The senses, the mind and the Reason are said to be its seat; by these enveloping wisdom, it bewilders the dweller in the body.
+3:40:0	इन्द्रियाणि	indriyāṇi
+3:40:1	मनो	mano
+3:40:2	बुद्धिरस्याधिष्ठानमुच्यते	buddhirasyādhiṣṭhānamucyate
+3:40:3	एतैर्विमोहयत्येष	etairvimohayatyeṣa
+3:40:4	ज्ञानमावृत्य	jñānamāvṛtya
+3:40:5	देहिनम्	dehinam
+
+## 3:41
+Devanagari: तस्मात्त्वमिन्द्रियाण्यादौ नियम्य भरतर्षभ । पाप्मानं प्रजहि ह्येनं ज्ञानविज्ञाननाशनम् ॥
+IAST: tasmāttvamindriyāṇyādau niyamya bharatarṣabha । pāpmānaṃ prajahi hyenaṃ jñānavijñānanāśanam ॥
+Besant (English, for sense only): Therefore, O best of the Bhâratas, mastering first the senses, do thou slay this thing of sin, destructive of wisdom and knowledge.
+3:41:0	तस्मात्त्वमिन्द्रियाण्यादौ	tasmāttvamindriyāṇyādau
+3:41:1	नियम्य	niyamya
+3:41:2	भरतर्षभ	bharatarṣabha
+3:41:3	पाप्मानं	pāpmānaṃ
+3:41:4	प्रजहि	prajahi
+3:41:5	ह्येनं	hyenaṃ
+3:41:6	ज्ञानविज्ञाननाशनम्	jñānavijñānanāśanam
+
+## 3:42
+Devanagari: इन्द्रियाणि पराण्याहुरिन्द्रियेभ्यः परं मनः । मनसस्तु परा बुद्धिर्यो बुद्धेः परतस्तु सः ॥
+IAST: indriyāṇi parāṇyāhurindriyebhyaḥ paraṃ manaḥ । manasastu parā buddhiryo buddheḥ paratastu saḥ ॥
+Besant (English, for sense only): It is said that the senses are great; greater than the senses is the mind: greater than the mind is the Reason; but what is greater than the Reason, is He.
+3:42:0	इन्द्रियाणि	indriyāṇi
+3:42:1	पराण्याहुरिन्द्रियेभ्यः	parāṇyāhurindriyebhyaḥ
+3:42:2	परं	paraṃ
+3:42:3	मनः	manaḥ
+3:42:4	मनसस्तु	manasastu
+3:42:5	परा	parā
+3:42:6	बुद्धिर्यो	buddhiryo
+3:42:7	बुद्धेः	buddheḥ
+3:42:8	परतस्तु	paratastu
+3:42:9	सः	saḥ
+
+## 3:43
+Devanagari: एवं बुद्धेः परं बुध्वा संस्तभ्यात्मानमात्मना । जहि शत्रुं महाबाहो कामरूपं दुरासदम् ॥
+IAST: evaṃ buddheḥ paraṃ budhvā saṃstabhyātmānamātmanā । jahi śatruṃ mahābāho kāmarūpaṃ durāsadam ॥
+Besant (English, for sense only): Thus understanding Him as greater than the Reason, restraining the self by the Self, slay thou, O mighty-armed, the enemy in the form of desire, difficult to overcome.
+3:43:0	एवं	evaṃ
+3:43:1	बुद्धेः	buddheḥ
+3:43:2	परं	paraṃ
+3:43:3	बुध्वा	budhvā
+3:43:4	संस्तभ्यात्मानमात्मना	saṃstabhyātmānamātmanā
+3:43:5	जहि	jahi
+3:43:6	शत्रुं	śatruṃ
+3:43:7	महाबाहो	mahābāho
+3:43:8	कामरूपं	kāmarūpaṃ
+3:43:9	दुरासदम्	durāsadam

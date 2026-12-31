@@ -1,0 +1,586 @@
+## 4:1
+Devanagari: श्रीभगवानुवाच । इमं विवस्वते योगं प्रोक्तवानहमव्ययम् । विवस्वान्मनवे प्राह मनुरिक्ष्वाकवेऽब्रवीत् ॥
+IAST: śrībhagavānuvāca । imaṃ vivasvate yogaṃ proktavānahamavyayam । vivasvānmanave prāha manurikṣvākave'bravīt ॥
+Besant (English, for sense only): The Blessed Lord said: This imperishable yoga I declared to Vivasvân; Vivasvân taught it to Manu; Manu to Ikshvâku told it.
+4:1:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+4:1:1	इमं	imaṃ	idam = this
+4:1:2	विवस्वते	vivasvate	vivasvant = name of the sun (sometimes regarded as one of the eight Ādityas or sons of Aditi); the Soma priest
+4:1:3	योगं	yogaṃ	yoga = yoga; concentration of thought
+4:1:4	प्रोक्तवानहमव्ययम्	proktavānahamavyayam	pravac = tell | mad = I | avyaya = imperishable
+4:1:5	विवस्वान्मनवे	vivasvānmanave	vivasvant = name of the sun (sometimes regarded as one of the eight Ādityas or sons of Aditi); the Soma priest | manu = man; mankind
+4:1:6	प्राह	prāha	prāh = to announce; to declare
+4:1:7	मनुरिक्ष्वाकवेऽब्रवीत्	manurikṣvākave'bravīt	manu = man; mankind | ikṣvāku = name of a man; name of a son of Manu Vaivasvata (father of Kukṣi and first king of the solar dynasty in Ayodhyā) | brū = tell
+
+## 4:2
+Devanagari: एवं परम्पराप्राप्तमिमं राजर्षयो विदुः । स कालेनेह महता योगो नष्टः परन्तप ॥
+IAST: evaṃ paramparāprāptamimaṃ rājarṣayo viduḥ । sa kāleneha mahatā yogo naṣṭaḥ parantapa ॥
+Besant (English, for sense only): This, handed on down the line, the King-Sages knew. This yoga by great efflux of time decayed in the world, O Parantapa.
+4:2:0	एवं	evaṃ	evam = so
+4:2:1	परम्पराप्राप्तमिमं	paramparāprāptamimaṃ	paramparā = an uninterrupted row or series; order | prāp = to attain to; to reach | idam = this
+4:2:2	राजर्षयो	rājarṣayo	rājarṣi = a royal Ṛṣi or saint; a Ṛṣi of royal descent
+4:2:3	विदुः	viduḥ	vid = know
+4:2:4	स	sa	tad = that; he, she, it
+4:2:5	कालेनेह	kāleneha	kāla = time | iha = in this world; here
+4:2:6	महता	mahatā	mahat = great; large
+4:2:7	योगो	yogo	yoga = yoga; concentration of thought
+4:2:8	नष्टः	naṣṭaḥ	naś = perish
+4:2:9	परन्तप	parantapa	paraṃtapa = destroying foes (said of heroes)
+
+## 4:3
+Devanagari: स एवाऽयं मया तेऽद्य योगः प्रोक्तः पुरातनः । भक्तोऽसि मे सखा चेति रहस्यं ह्येतदुत्तमम् ॥
+IAST: sa evā'yaṃ mayā te'dya yogaḥ proktaḥ purātanaḥ । bhakto'si me sakhā ceti rahasyaṃ hyetaduttamam ॥
+Besant (English, for sense only): This same ancient yoga hath been to-day declared to thee by Me, for thou art My devotee and My friend; it is the supreme Secret.
+4:3:0	स	sa	tad = that; he, she, it
+4:3:1	एवाऽयं	evā'yaṃ	eva = indeed; surely | idam = this
+4:3:2	मया	mayā	mad = I
+4:3:3	तेऽद्य	te'dya	tvad = you | adya = to-day; now-a-days
+4:3:4	योगः	yogaḥ	yoga = yoga; concentration of thought
+4:3:5	प्रोक्तः	proktaḥ	pravac = tell
+4:3:6	पुरातनः	purātanaḥ	purātana = belonging to the past; former
+4:3:7	भक्तोऽसि	bhakto'si	bhakta = a worshipper; votary (esp. as name of a division of the Śāktas) | as = exist; be
+4:3:8	मे	me	mad = I
+4:3:9	सखा	sakhā	sakhi = friend
+4:3:10	चेति	ceti	ca = and | iti = so
+4:3:11	रहस्यं	rahasyaṃ	rahasya = a secret; any secret doctrine or mystery
+4:3:12	ह्येतदुत्तमम्	hyetaduttamam	hi = for; indeed | etad = this; he,she,it (pers. pron.) | uttama = best
+
+## 4:4
+Devanagari: अर्जुन उवाच । अपरं भवतो जन्म परं जन्म विवस्वतः । कथमेतद्विजानीयां त्वमादौ प्रोक्तवानिति ॥
+IAST: arjuna uvāca । aparaṃ bhavato janma paraṃ janma vivasvataḥ । kathametadvijānīyāṃ tvamādau proktavāniti ॥
+Besant (English, for sense only): Arjuna said: Later was Thy birth, earlier the birth of Vivasvân; how then am I to understand that Thou declaredst it in the beginning?
+4:4:0	अर्जुन	arjuna	arjuna = Arjuna
+4:4:1	उवाच	uvāca	vac = say; call
+4:4:2	अपरं	aparaṃ	apara = other
+4:4:3	भवतो	bhavato	bhavat = honorable
+4:4:4	जन्म	janma	janman = birth
+4:4:5	परं	paraṃ	para = supreme; intent on
+4:4:6	जन्म	janma	janman = birth
+4:4:7	विवस्वतः	vivasvataḥ	vivasvant = name of the sun (sometimes regarded as one of the eight Ādityas or sons of Aditi); the Soma priest
+4:4:8	कथमेतद्विजानीयां	kathametadvijānīyāṃ	katham = how | etad = this; he,she,it (pers. pron.) | vijñā = know
+4:4:9	त्वमादौ	tvamādau	tvad = you | ādau = first
+4:4:10	प्रोक्तवानिति	proktavāniti	pravac = tell | iti = so
+
+## 4:5
+Devanagari: श्रीभगवानुवाच । बहूनि मे व्यतीतानि जन्मानि तव चार्जुन । तान्यहं वेद सर्वाणि न त्वं वेत्थ परन्तप ॥
+IAST: śrībhagavānuvāca । bahūni me vyatītāni janmāni tava cārjuna । tānyahaṃ veda sarvāṇi na tvaṃ vettha parantapa ॥
+Besant (English, for sense only): The Blessed Lord said: Many births have been left behind by Me and by thee, O Arjuna. I know them all, but thou knowest not thine, O Parantapa.
+4:5:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+4:5:1	बहूनि	bahūni	bahu = much; many
+4:5:2	मे	me	mad = I
+4:5:3	व्यतीतानि	vyatītāni	vyatī = to pass away; to elapse
+4:5:4	जन्मानि	janmāni	janman = birth
+4:5:5	तव	tava	tvad = you
+4:5:6	चार्जुन	cārjuna	ca = and | arjuna = Arjuna
+4:5:7	तान्यहं	tānyahaṃ	tad = that; he, she, it | mad = I
+4:5:8	वेद	veda	vid = know
+4:5:9	सर्वाणि	sarvāṇi	sarva = all; each
+4:5:10	न	na	na = not
+4:5:11	त्वं	tvaṃ	tvad = you
+4:5:12	वेत्थ	vettha	vid = know
+4:5:13	परन्तप	parantapa	paraṃtapa = destroying foes (said of heroes)
+
+## 4:6
+Devanagari: अजोऽपि सन्नव्ययात्मा भूतानामीश्वरोऽपि सन् । प्रकृतिं स्वामधिष्टाय सम्भवाम्यात्ममायया ॥
+IAST: ajo'pi sannavyayātmā bhūtānāmīśvaro'pi san । prakṛtiṃ svāmadhiṣṭāya sambhavāmyātmamāyayā ॥
+Besant (English, for sense only): Though unborn, the imperishable Self, and also the Lord of all beings, brooding over nature which is Mine own, yet I am born through My own Power.
+4:6:0	अजोऽपि	ajo'pi	aja = unborn | api = even; also
+4:6:1	सन्नव्ययात्मा	sannavyayātmā	as = exist; be | avyaya = imperishable | ātman = self; soul
+4:6:2	भूतानामीश्वरोऽपि	bhūtānāmīśvaro'pi	bhūta = being | īśvara = ruler | api = even; also
+4:6:3	सन्	san	as = exist; be
+4:6:4	प्रकृतिं	prakṛtiṃ	prakṛti = the original or natural form or condition of anything; original or primary substance (opp. to vi-kṛti)
+4:6:5	स्वामधिष्टाय	svāmadhiṣṭāya	sva = own | adhiṣṭhā = to stand upon; to depend upon
+4:6:6	सम्भवाम्यात्ममायया	sambhavāmyātmamāyayā	sambhū = to be or come together; to assemble | ātman = self; soul | māyā = art; wisdom
+
+## 4:7
+Devanagari: यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदाऽऽत्मानं सृजाम्यहम् ॥
+IAST: yadā yadā hi dharmasya glānirbhavati bhārata । abhyutthānamadharmasya tadā''tmānaṃ sṛjāmyaham ॥
+Besant (English, for sense only): Whenever there is decay of righteousness, O Bhârata, and there is exaltation of unrighteousness, then I Myself come forth;
+4:7:0	यदा	yadā	yadā = when; at what time
+4:7:1	यदा	yadā	yadā = when; at what time
+4:7:2	हि	hi	hi = for; indeed
+4:7:3	धर्मस्य	dharmasya	dharma = duty; right way
+4:7:4	ग्लानिर्भवति	glānirbhavati	glāni = exhaustion; fatigue of the body | bhū = exist; become
+4:7:5	भारत	bhārata	bhārata = descendant of Bharata
+4:7:6	अभ्युत्थानमधर्मस्य	abhyutthānamadharmasya	abhyutthāna = rising from a seat through politeness; rising | adharma = Adharma
+4:7:7	तदाऽऽत्मानं	tadā''tmānaṃ	tadā = at that time; then | ātman = self; soul
+4:7:8	सृजाम्यहम्	sṛjāmyaham	sṛj = create; cause | mad = I
+
+## 4:8
+Devanagari: परित्राणाय साधूनां विनाशाय च दुष्कृताम् । धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥
+IAST: paritrāṇāya sādhūnāṃ vināśāya ca duṣkṛtām । dharmasaṃsthāpanārthāya sambhavāmi yuge yuge ॥
+Besant (English, for sense only): For the protection of the good, for the destruction of evil-doers, for the sake of firmly establishing righteousness, I am born from age to age.
+4:8:0	परित्राणाय	paritrāṇāya	paritrāṇa = rescue; preservation
+4:8:1	साधूनां	sādhūnāṃ	sādhu = straight; right
+4:8:2	विनाशाय	vināśāya	vināśa = destruction
+4:8:3	च	ca	ca = and
+4:8:4	दुष्कृताम्	duṣkṛtām	duṣkṛt = acting wickedly; criminal
+4:8:5	धर्मसंस्थापनार्थाय	dharmasaṃsthāpanārthāya	dharma = duty; right way | saṃsthāpana = fixing; setting up | artha = wealth; purpose
+4:8:6	सम्भवामि	sambhavāmi	sambhū = to be or come together; to assemble
+4:8:7	युगे	yuge	yuga = a yoke; a pair
+4:8:8	युगे	yuge	yuga = a yoke; a pair
+
+## 4:9
+Devanagari: जन्म कर्म च मे दिव्यमेवं यो वेत्ति तत्त्वतः । त्यक्त्वा देहं पुनर्जन्म नैति मामेति सोऽर्जुन ॥
+IAST: janma karma ca me divyamevaṃ yo vetti tattvataḥ । tyaktvā dehaṃ punarjanma naiti māmeti so'rjuna ॥
+Besant (English, for sense only): He who thus knoweth My divine birth and action, in its essence, having abandoned the body, cometh not to birth again, but cometh unto Me, O Arjuna.
+4:9:0	जन्म	janma	janman = birth
+4:9:1	कर्म	karma	karman = act; action
+4:9:2	च	ca	ca = and
+4:9:3	मे	me	mad = I
+4:9:4	दिव्यमेवं	divyamevaṃ	divya = divine | evam = so
+4:9:5	यो	yo	yad = who; which
+4:9:6	वेत्ति	vetti	vid = know
+4:9:7	तत्त्वतः	tattvataḥ	tattva = truth
+4:9:8	त्यक्त्वा	tyaktvā	tyaj = abandon
+4:9:9	देहं	dehaṃ	deha = body
+4:9:10	पुनर्जन्म	punarjanma	punarjanman = reincarnation
+4:9:11	नैति	naiti	na = not | i = enter (a state)
+4:9:12	मामेति	māmeti	mad = I | i = enter (a state)
+4:9:13	सोऽर्जुन	so'rjuna	tad = that; he, she, it | arjuna = Arjuna
+
+## 4:10
+Devanagari: वीतरागभयक्रोधा मन्मया मामुपाश्रिताः । बहवो ज्ञानतपसा पूता मद्भावमागताः ॥
+IAST: vītarāgabhayakrodhā manmayā māmupāśritāḥ । bahavo jñānatapasā pūtā madbhāvamāgatāḥ ॥
+Besant (English, for sense only): Freed from passion, fear and anger, filled with Me, taking refuge in Me, purified in the fire of wisdom, many have entered into My Being.
+4:10:0	वीतरागभयक्रोधा	vītarāgabhayakrodhā	vī = go away; depart | rāga = passion; attachment | bhaya = fear; alarm | krodha = anger; wrath
+4:10:1	मन्मया	manmayā	mad = I | maya = consisting or made of
+4:10:2	मामुपाश्रिताः	māmupāśritāḥ	mad = I | upāśri = to lean against; to rest on
+4:10:3	बहवो	bahavo	bahu = much; many
+4:10:4	ज्ञानतपसा	jñānatapasā	jñāna = knowledge | tapas = penance
+4:10:5	पूता	pūtā	pū = to make clean or clear or pure or bright; to cleanse
+4:10:6	मद्भावमागताः	madbhāvamāgatāḥ	mad = I | bhāva = being | āgam = to come; to make one's appearance
+
+## 4:11
+Devanagari: ये यथा मां प्रपद्यन्ते तांस्तथैव भजाम्यहम् । मम वर्त्मानुवर्तन्ते मनुष्याः पार्थ सर्वशः ॥
+IAST: ye yathā māṃ prapadyante tāṃstathaiva bhajāmyaham । mama vartmānuvartante manuṣyāḥ pārtha sarvaśaḥ ॥
+Besant (English, for sense only): However men approach Me, even so do I welcome them, for the path men take from every side is Mine, O Pârtha.
+4:11:0	ये	ye	yad = who; which
+4:11:1	यथा	yathā	yathā = as
+4:11:2	मां	māṃ	mad = I
+4:11:3	प्रपद्यन्ते	prapadyante	prapad = take refuge in; resort to
+4:11:4	तांस्तथैव	tāṃstathaiva	tad = that; he, she, it | tathā = so; thus | eva = indeed; surely
+4:11:5	भजाम्यहम्	bhajāmyaham	bhaj = to divide; to distribute | mad = I
+4:11:6	मम	mama	mad = I
+4:11:7	वर्त्मानुवर्तन्ते	vartmānuvartante	vartman = the track or rut of a wheel; path | anuvṛt = to go after; to follow
+4:11:8	मनुष्याः	manuṣyāḥ	manuṣya = man
+4:11:9	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+4:11:10	सर्वशः	sarvaśaḥ	sarvaśas = wholly; completely
+
+## 4:12
+Devanagari: काङ्क्षन्तः कर्मणां सिद्धिं यजन्त इह देवताः । क्षिप्रं हि मानुषे लोके सिद्धिर्भवति कर्मजा ॥
+IAST: kāṅkṣantaḥ karmaṇāṃ siddhiṃ yajanta iha devatāḥ । kṣipraṃ hi mānuṣe loke siddhirbhavati karmajā ॥
+Besant (English, for sense only): They who long after success in action on earth worship the Shining Ones; for in brief space verily, in this world of men, success is born of action.
+4:12:0	काङ्क्षन्तः	kāṅkṣantaḥ	kāṅkṣ = desire
+4:12:1	कर्मणां	karmaṇāṃ	karman = act; action
+4:12:2	सिद्धिं	siddhiṃ	siddhi = success
+4:12:3	यजन्त	yajanta	yaj = to worship; to adore
+4:12:4	इह	iha	iha = in this world; here
+4:12:5	देवताः	devatāḥ	devatā = godhead; divinity (abstr. & concr.)
+4:12:6	क्षिप्रं	kṣipraṃ	kṣipram = quickly
+4:12:7	हि	hi	hi = for; indeed
+4:12:8	मानुषे	mānuṣe	mānuṣa = belonging to mankind; human
+4:12:9	लोके	loke	loka = world
+4:12:10	सिद्धिर्भवति	siddhirbhavati	siddhi = success | bhū = exist; become
+4:12:11	कर्मजा	karmajā	karman = act; action | ja = born of; produced by
+
+## 4:13
+Devanagari: चातुर्वर्ण्यं मया सृष्टं गुणकर्मविभागशः । तस्य कर्तारमपि मां विद्ध्यकर्तारमव्ययम् ॥
+IAST: cāturvarṇyaṃ mayā sṛṣṭaṃ guṇakarmavibhāgaśaḥ । tasya kartāramapi māṃ viddhyakartāramavyayam ॥
+Besant (English, for sense only): The four castes were emanated by Me, by the different distribution of qualities and actions; know Me to be the author of them, though the actionless and inexhaustible.
+4:13:0	चातुर्वर्ण्यं	cāturvarṇyaṃ	cāturvarṇya = the four castes
+4:13:1	मया	mayā	mad = I
+4:13:2	सृष्टं	sṛṣṭaṃ	sṛj = create; cause
+4:13:3	गुणकर्मविभागशः	guṇakarmavibhāgaśaḥ	guṇa = a single thread or strand of a cord or twine; string or thread | karman = act; action | vibhāgaśaḥ = according to their parts
+4:13:4	तस्य	tasya	tad = that; he, she, it
+4:13:5	कर्तारमपि	kartāramapi	kartṛ = actor | api = even; also
+4:13:6	मां	māṃ	mad = I
+4:13:7	विद्ध्यकर्तारमव्ययम्	viddhyakartāramavyayam	vid = know | akartṛ = not an agent; not active | avyaya = imperishable
+
+## 4:14
+Devanagari: न मां कर्माणि लिम्पन्ति न मे कर्मफले स्पृहा । इति मां योऽभिजानाति कर्मभिर्न स बद्ध्यते ॥
+IAST: na māṃ karmāṇi limpanti na me karmaphale spṛhā । iti māṃ yo'bhijānāti karmabhirna sa baddhyate ॥
+Besant (English, for sense only): Nor do actions affect Me, nor is the fruit of action desired by Me. He who thus knoweth Me is not bound by actions.
+4:14:0	न	na	na = not
+4:14:1	मां	māṃ	mad = I
+4:14:2	कर्माणि	karmāṇi	karman = act; action
+4:14:3	लिम्पन्ति	limpanti	lip = tarnish
+4:14:4	न	na	na = not
+4:14:5	मे	me	mad = I
+4:14:6	कर्मफले	karmaphale	karman = act; action | phala = fruit; result
+4:14:7	स्पृहा	spṛhā	spṛhā = eager desire; desire
+4:14:8	इति	iti	iti = so
+4:14:9	मां	māṃ	mad = I
+4:14:10	योऽभिजानाति	yo'bhijānāti	yad = who; which | abhijñā = to recognize; to perceive
+4:14:11	कर्मभिर्न	karmabhirna	karman = act; action | na = not
+4:14:12	स	sa	tad = that; he, she, it
+4:14:13	बद्ध्यते	baddhyate	bandh = to bind; to tie
+
+## 4:15
+Devanagari: एवं ज्ञात्वा कृतं कर्म पूर्वैरपि मुमुक्षुभिः । कुरु कर्मैव तस्मात्त्वं पूर्वैः पूर्वतरं कृतम् ॥
+IAST: evaṃ jñātvā kṛtaṃ karma pūrvairapi mumukṣubhiḥ । kuru karmaiva tasmāttvaṃ pūrvaiḥ pūrvataraṃ kṛtam ॥
+Besant (English, for sense only): Having thus known, our forefathers, ever seeking liberation, performed action; therefore do thou also perform action, as did our forefathers in the olden time.
+4:15:0	एवं	evaṃ	evam = so
+4:15:1	ज्ञात्वा	jñātvā	jñā = know
+4:15:2	कृतं	kṛtaṃ	kṛ = do; make
+4:15:3	कर्म	karma	karman = act; action
+4:15:4	पूर्वैरपि	pūrvairapi	pūrva = being before or in front fore; first | api = even; also
+4:15:5	मुमुक्षुभिः	mumukṣubhiḥ	mumukṣu = desirous of freeing; wishing to deliver from (abl.)
+4:15:6	कुरु	kuru	kṛ = do; make
+4:15:7	कर्मैव	karmaiva	karman = act; action | eva = indeed; surely
+4:15:8	तस्मात्त्वं	tasmāttvaṃ	tad = that; he, she, it | tvad = you
+4:15:9	पूर्वैः	pūrvaiḥ	pūrva = being before or in front fore; first
+4:15:10	पूर्वतरं	pūrvataraṃ	pūrvatara = earlier; previous
+4:15:11	कृतम्	kṛtam	kṛ = do; make
+
+## 4:16
+Devanagari: किं कर्म किमकर्मेति कवयोऽप्यत्र मोहिताः । तत्ते कर्म प्रवक्ष्यामि यज्ज्ञात्वा मोक्ष्यसेऽशुभात् ॥
+IAST: kiṃ karma kimakarmeti kavayo'pyatra mohitāḥ । tatte karma pravakṣyāmi yajjñātvā mokṣyase'śubhāt ॥
+Besant (English, for sense only): "What is action, what inaction"? Even the wise are herein perplexed. Therefore I will declare to thee the action by knowing which thou shalt be loosed from evil.
+4:16:0	किं	kiṃ	ka = who; what
+4:16:1	कर्म	karma	karman = act; action
+4:16:2	किमकर्मेति	kimakarmeti	ka = who; what | akarman = inaction | iti = so
+4:16:3	कवयोऽप्यत्र	kavayo'pyatra	kavi = a thinker; intelligent man | api = even; also | atra = there; here
+4:16:4	मोहिताः	mohitāḥ	mohay = to stupefy; to bewilder
+4:16:5	तत्ते	tatte	tad = that; he, she, it | tvad = you
+4:16:6	कर्म	karma	karman = act; action
+4:16:7	प्रवक्ष्यामि	pravakṣyāmi	pravac = tell
+4:16:8	यज्ज्ञात्वा	yajjñātvā	yad = who; which | jñā = know
+4:16:9	मोक्ष्यसेऽशुभात्	mokṣyase'śubhāt	muc = and | aśubha = bad; unpleasant
+
+## 4:17
+Devanagari: कर्मणो ह्यपि बोद्धव्यं बोद्धव्यं च विकर्मणः । अकर्मणश्च बोद्धव्यं गहना कर्मणो गतिः ॥
+IAST: karmaṇo hyapi boddhavyaṃ boddhavyaṃ ca vikarmaṇaḥ । akarmaṇaśca boddhavyaṃ gahanā karmaṇo gatiḥ ॥
+Besant (English, for sense only): It is needful to discriminate action, to discriminate unlawful action, and to discriminate inaction; mysterious is the path of action.
+4:17:0	कर्मणो	karmaṇo	karman = act; action
+4:17:1	ह्यपि	hyapi	hi = for; indeed | api = even; also
+4:17:2	बोद्धव्यं	boddhavyaṃ	budh = to wake; to wake up
+4:17:3	बोद्धव्यं	boddhavyaṃ	budh = to wake; to wake up
+4:17:4	च	ca	ca = and
+4:17:5	विकर्मणः	vikarmaṇaḥ	vikarman = prohibited or unlawful act; fraud
+4:17:6	अकर्मणश्च	akarmaṇaśca	akarman = inaction | ca = and
+4:17:7	बोद्धव्यं	boddhavyaṃ	budh = to wake; to wake up
+4:17:8	गहना	gahanā	gahana = deep; dense
+4:17:9	कर्मणो	karmaṇo	karman = act; action
+4:17:10	गतिः	gatiḥ	gati = obtaining; arriving at
+
+## 4:18
+Devanagari: कर्मण्यकर्म यः पश्येदकर्मणि च कर्म यः । स बुद्धिमान्मनुष्येषु स युक्तः कृत्स्नकर्मकृत् ॥
+IAST: karmaṇyakarma yaḥ paśyedakarmaṇi ca karma yaḥ । sa buddhimānmanuṣyeṣu sa yuktaḥ kṛtsnakarmakṛt ॥
+Besant (English, for sense only): He who seeth inaction in action, and action in inaction, he is wise among men, he is harmonious, even while performing all action.
+4:18:0	कर्मण्यकर्म	karmaṇyakarma	karman = act; action | akarman = inaction
+4:18:1	यः	yaḥ	yad = who; which
+4:18:2	पश्येदकर्मणि	paśyedakarmaṇi	paś = see; watch | akarman = inaction
+4:18:3	च	ca	ca = and
+4:18:4	कर्म	karma	karman = act; action
+4:18:5	यः	yaḥ	yad = who; which
+4:18:6	स	sa	tad = that; he, she, it
+4:18:7	बुद्धिमान्मनुष्येषु	buddhimānmanuṣyeṣu	buddhimat = endowed with understanding; intelligent | manuṣya = man
+4:18:8	स	sa	tad = that; he, she, it
+4:18:9	युक्तः	yuktaḥ	yuj = join; make ready
+4:18:10	कृत्स्नकर्मकृत्	kṛtsnakarmakṛt	kṛtsna = whole | karman = act; action | kṛt = making; doing
+
+## 4:19
+Devanagari: यस्य सर्वे समारम्भाः कामसङ्कल्पवर्जिताः । ज्ञानाग्निदग्धकर्माणं तमाहुः पण्डितं बुधाः ॥
+IAST: yasya sarve samārambhāḥ kāmasaṅkalpavarjitāḥ । jñānāgnidagdhakarmāṇaṃ tamāhuḥ paṇḍitaṃ budhāḥ ॥
+Besant (English, for sense only): Whose works are all free from the moulding of desire, whose actions are burned up by the fire of wisdom, him the wise have called a Sage.
+4:19:0	यस्य	yasya	yad = who; which
+4:19:1	सर्वे	sarve	sarva = all; each
+4:19:2	समारम्भाः	samārambhāḥ	samārambha = undertaking; enterprise
+4:19:3	कामसङ्कल्पवर्जिताः	kāmasaṅkalpavarjitāḥ	kāma = desire | saṃkalpa = conception or idea or notion formed in the mind or heart; will | varjay = to avoid
+4:19:4	ज्ञानाग्निदग्धकर्माणं	jñānāgnidagdhakarmāṇaṃ	jñāna = knowledge | agni = fire; sacrificial fire | dah = burn | karman = act; action
+4:19:5	तमाहुः	tamāhuḥ	tad = that; he, she, it | ah = say
+4:19:6	पण्डितं	paṇḍitaṃ	paṇḍita = wise man; learned
+4:19:7	बुधाः	budhāḥ	budha = wise
+
+## 4:20
+Devanagari: त्यक्त्वा कर्मफलासङ्गं नित्यतृप्तो निराश्रयः । कर्मण्यभिप्रवृत्तोऽपि नैव किञ्चित्करोति सः ॥
+IAST: tyaktvā karmaphalāsaṅgaṃ nityatṛpto nirāśrayaḥ । karmaṇyabhipravṛtto'pi naiva kiñcitkaroti saḥ ॥
+Besant (English, for sense only): Having abandoned attachment to the fruit of action, always content, nowhere seeking refuge, he is not doing anything, although doing actions.
+4:20:0	त्यक्त्वा	tyaktvā	tyaj = abandon
+4:20:1	कर्मफलासङ्गं	karmaphalāsaṅgaṃ	karman = act; action | phala = fruit; result | āsaṅga = the act of clinging to or hooking on; association
+4:20:2	नित्यतृप्तो	nityatṛpto	nitya = everlasting; continuous | tṛp = to enjoy; to satisfy
+4:20:3	निराश्रयः	nirāśrayaḥ	nirāśraya = shelterless; supportless
+4:20:4	कर्मण्यभिप्रवृत्तोऽपि	karmaṇyabhipravṛtto'pi	karman = act; action | abhipravṛt = to advance up to (acc.); to disembogue into (acc.) | api = even; also
+4:20:5	नैव	naiva	na = not | eva = indeed; surely
+4:20:6	किञ्चित्करोति	kiñcitkaroti	kaścit = any | kṛ = do; make
+4:20:7	सः	saḥ	tad = that; he, she, it
+
+## 4:21
+Devanagari: निराशीर्यतचित्तात्मा त्यक्तसर्वपरिग्रहः । शारीरं केवलं कर्म कुर्वन्नाप्नोति किल्बिषम् ॥
+IAST: nirāśīryatacittātmā tyaktasarvaparigrahaḥ । śārīraṃ kevalaṃ karma kurvannāpnoti kilbiṣam ॥
+Besant (English, for sense only): Hoping for naught, his mind and self controlled, having abandoned all greed, performing action by the body alone, he doth not commit sin.
+4:21:0	निराशीर्यतचित्तात्मा	nirāśīryatacittātmā	nirāśī = hopeless; despairing | yam = concentrate | citta = attending; observing | ātman = self; soul
+4:21:1	त्यक्तसर्वपरिग्रहः	tyaktasarvaparigrahaḥ	tyaj = abandon | sarva = all; each | parigraha = laying hold of on all sides; surrounding
+4:21:2	शारीरं	śārīraṃ	śārīra = bodily; corporeal
+4:21:3	केवलं	kevalaṃ	kevala = all
+4:21:4	कर्म	karma	karman = act; action
+4:21:5	कुर्वन्नाप्नोति	kurvannāpnoti	kṛ = do; make | na = not | āp = attain; obtain
+4:21:6	किल्बिषम्	kilbiṣam	kilbiṣa = fault; offence
+
+## 4:22
+Devanagari: यदृच्छालाभसन्तुष्टो द्वन्द्वातीतो विमत्सरः । समः सिद्धावसिद्धौ च कृत्वाऽपि न निबध्यते ॥
+IAST: yadṛcchālābhasantuṣṭo dvandvātīto vimatsaraḥ । samaḥ siddhāvasiddhau ca kṛtvā'pi na nibadhyate ॥
+Besant (English, for sense only): Content with whatsoever he obtaineth without effort, free from the pairs of opposites, without envy, balanced in success and failure, though acting he is not bound.
+4:22:0	यदृच्छालाभसन्तुष्टो	yadṛcchālābhasantuṣṭo	yadṛcchā = chance | lābha = gain | saṃtuṣ = to feel satisfied; to have great pleasure in
+4:22:1	द्वन्द्वातीतो	dvandvātīto	dvaṃdva = pair; couple | atī = to pass by; to elapse
+4:22:2	विमत्सरः	vimatsaraḥ	vimatsara = free from envy or jealousy; unenvious
+4:22:3	समः	samaḥ	sama = equal
+4:22:4	सिद्धावसिद्धौ	siddhāvasiddhau	siddhi = success | asiddhi = failure
+4:22:5	च	ca	ca = and
+4:22:6	कृत्वाऽपि	kṛtvā'pi	kṛ = do; make | api = even; also
+4:22:7	न	na	na = not
+4:22:8	निबध्यते	nibadhyate	nibandh = bind
+
+## 4:23
+Devanagari: गतसङ्गस्य मुक्तस्य ज्ञानावस्थितचेतसः । यज्ञायाचरतः कर्म समग्रं प्रविलीयते ॥
+IAST: gatasaṅgasya muktasya jñānāvasthitacetasaḥ । yajñāyācarataḥ karma samagraṃ pravilīyate ॥
+Besant (English, for sense only): Of one with attachment dead, harmonious, with his thoughts established in wisdom, his works sacrifices, all action melts away.
+4:23:0	गतसङ्गस्य	gatasaṅgasya	gam = enter (a state); go | saṅga = attachment
+4:23:1	मुक्तस्य	muktasya	muc = liberate
+4:23:2	ज्ञानावस्थितचेतसः	jñānāvasthitacetasaḥ	jñāna = knowledge | avasthā = stand | cetas = mind
+4:23:3	यज्ञायाचरतः	yajñāyācarataḥ	yajña = yajña | ācar = to come near to (acc.); to approach
+4:23:4	कर्म	karma	karman = act; action
+4:23:5	समग्रं	samagraṃ	samagra = entire; whole
+4:23:6	प्रविलीयते	pravilīyate	pravilī = to become dissolved; to melt or vanish away
+
+## 4:24
+Devanagari: ब्रह्मार्पणं ब्रह्म हविर्ब्रह्माग्नौ ब्रह्मणा हुतम् । ब्रह्मैव तेन गन्तव्यं ब्रह्मकर्मसमाधिना ॥
+IAST: brahmārpaṇaṃ brahma havirbrahmāgnau brahmaṇā hutam । brahmaiva tena gantavyaṃ brahmakarmasamādhinā ॥
+Besant (English, for sense only): The Eternal the oblation, the Eternal the clarified butter, are offered in the Eternal the fire by the Eternal; unto the Eternal verily shall he go who in his action meditateth wholly upon the Eternal.
+4:24:0	ब्रह्मार्पणं	brahmārpaṇaṃ	brahman = brahman | arpaṇa = inserting; fixing
+4:24:1	ब्रह्म	brahma	brahman = brahman
+4:24:2	हविर्ब्रह्माग्नौ	havirbrahmāgnau	havis = an oblation or burnt offering; anything offered as an oblation with fire | brahman = brahman | agni = fire; sacrificial fire
+4:24:3	ब्रह्मणा	brahmaṇā	brahman = Brahman, the Absolute
+4:24:4	हुतम्	hutam	hu = sacrifice
+4:24:5	ब्रह्मैव	brahmaiva	brahman = brahman | eva = indeed; surely
+4:24:6	तेन	tena	tad = that; he, she, it
+4:24:7	गन्तव्यं	gantavyaṃ	gam = enter (a state); go
+4:24:8	ब्रह्मकर्मसमाधिना	brahmakarmasamādhinā	brahman = brahman | karman = act; action | samādhi = concentration; absorption
+
+## 4:25
+Devanagari: दैवमेवापरे यज्ञं योगिनः पर्युपासते । ब्रह्माग्नावपरे यज्ञं यज्ञेनैवोपजुह्वति ॥
+IAST: daivamevāpare yajñaṃ yoginaḥ paryupāsate । brahmāgnāvapare yajñaṃ yajñenaivopajuhvati ॥
+Besant (English, for sense only): Some Yogis offer up sacrifice to the Shining Ones; others sacrifice only by pouring sacrifice into the fire of the Eternal;
+4:25:0	दैवमेवापरे	daivamevāpare	daiva = divine; sacred to the gods | eva = indeed; surely | apara = other
+4:25:1	यज्ञं	yajñaṃ	yajña = yajña
+4:25:2	योगिनः	yoginaḥ	yogin = yogin
+4:25:3	पर्युपासते	paryupāsate	paryupās = to sit round; to surround
+4:25:4	ब्रह्माग्नावपरे	brahmāgnāvapare	brahman = brahman | agni = fire; sacrificial fire | apara = other
+4:25:5	यज्ञं	yajñaṃ	yajña = yajña
+4:25:6	यज्ञेनैवोपजुह्वति	yajñenaivopajuhvati	yajña = yajña | eva = indeed; surely | upahu = to sacrifice or offer a libation in addition to
+
+## 4:26
+Devanagari: श्रोत्रादीनीन्द्रियाण्यन्ये संयमाग्निषु जुह्वति । शब्दादीन्विषयानन्य इन्द्रियाग्निषु जुह्वति ॥
+IAST: śrotrādīnīndriyāṇyanye saṃyamāgniṣu juhvati । śabdādīnviṣayānanya indriyāgniṣu juhvati ॥
+Besant (English, for sense only): Some pour as sacrifice hearing and the other senses into the fires of restraint; some pour sound and the other objects of sense into the fires of the senses as sacrifice;
+4:26:0	श्रोत्रादीनीन्द्रियाण्यन्ये	śrotrādīnīndriyāṇyanye	śrotra = the organ of hearing; ear | ādi = beginning | indriya = sense | anya = other
+4:26:1	संयमाग्निषु	saṃyamāgniṣu	saṃyama = holding together; restraint | agni = fire; sacrificial fire
+4:26:2	जुह्वति	juhvati	hu = sacrifice
+4:26:3	शब्दादीन्विषयानन्य	śabdādīnviṣayānanya	śabda = sound | ādi = beginning | viṣaya = sense object; domain | anya = other
+4:26:4	इन्द्रियाग्निषु	indriyāgniṣu	indriya = sense | agni = fire; sacrificial fire
+4:26:5	जुह्वति	juhvati	hu = sacrifice
+
+## 4:27
+Devanagari: सर्वाणीन्द्रियकर्माणि प्राणकर्माणि चापरे । आत्मसंयमयोगाग्नौ जुह्वति ज्ञानदीपिते ॥
+IAST: sarvāṇīndriyakarmāṇi prāṇakarmāṇi cāpare । ātmasaṃyamayogāgnau juhvati jñānadīpite ॥
+Besant (English, for sense only): Others again into the wisdom-kindled fire of union attained by self-control, pour as sacrifice all the functions of the senses and the functions of life;
+4:27:0	सर्वाणीन्द्रियकर्माणि	sarvāṇīndriyakarmāṇi	sarva = all; each | indriya = sense | karman = act; action
+4:27:1	प्राणकर्माणि	prāṇakarmāṇi	prāṇa = life; prāṇa (coll.) | karman = act; action
+4:27:2	चापरे	cāpare	ca = and | apara = other
+4:27:3	आत्मसंयमयोगाग्नौ	ātmasaṃyamayogāgnau	ātman = self; soul | saṃyama = holding together; restraint | yoga = yoga; concentration of thought | agni = fire; sacrificial fire
+4:27:4	जुह्वति	juhvati	hu = sacrifice
+4:27:5	ज्ञानदीपिते	jñānadīpite	jñāna = knowledge | dīpay = ignite
+
+## 4:28
+Devanagari: द्रव्ययज्ञास्तपोयज्ञा योगयज्ञास्तथाऽपरे । स्वाध्यायज्ञानयज्ञाश्च यतयः संशितव्रताः ॥
+IAST: dravyayajñāstapoyajñā yogayajñāstathā'pare । svādhyāyajñānayajñāśca yatayaḥ saṃśitavratāḥ ॥
+Besant (English, for sense only): Yet others the sacrifice of wealth, the sacrifice of austerity, the sacrifice of yoga, the sacrifice of silent reading and wisdom, men concentrated and of effectual vows;
+4:28:0	द्रव्ययज्ञास्तपोयज्ञा	dravyayajñāstapoyajñā	dravya = a substance; thing | yajña = yajña | tapas = penance | yajña = yajña
+4:28:1	योगयज्ञास्तथाऽपरे	yogayajñāstathā'pare	yoga = yoga; concentration of thought | yajña = yajña | tathā = so; thus | apara = other
+4:28:2	स्वाध्यायज्ञानयज्ञाश्च	svādhyāyajñānayajñāśca	svādhyāya = reciting or repeating or rehearsing to one's self; repetition or recitation of the Veda in a low voice to one's self | jñāna = knowledge | yajña = yajña | ca = and
+4:28:3	यतयः	yatayaḥ	yati = ascetic
+4:28:4	संशितव्रताः	saṃśitavratāḥ	saṃśo = sharpen; make strict | vrata = will; command
+
+## 4:29
+Devanagari: अपाने जुह्वति प्राणं प्राणेऽपानं तथाऽपरे । प्राणापानगती रुध्वा प्राणायामपरायणाः ॥
+IAST: apāne juhvati prāṇaṃ prāṇe'pānaṃ tathā'pare । prāṇāpānagatī rudhvā prāṇāyāmaparāyaṇāḥ ॥
+Besant (English, for sense only): Yet others pour as sacrifice the outgoing breath in the incoming, and the incoming in the outgoing, restraining the flow of the outgoing and incoming breaths, solely absorbed in the control of breathing.
+4:29:0	अपाने	apāne	apāna = apāna
+4:29:1	जुह्वति	juhvati	hu = sacrifice
+4:29:2	प्राणं	prāṇaṃ	prāṇa = life; prāṇa (coll.)
+4:29:3	प्राणेऽपानं	prāṇe'pānaṃ	prāṇa = life; prāṇa (coll.) | apāna = apāna
+4:29:4	तथाऽपरे	tathā'pare	tathā = so; thus | apara = other
+4:29:5	प्राणापानगती	prāṇāpānagatī	prāṇa = life; prāṇa (coll.) | apāna = apāna | gati = obtaining; arriving at
+4:29:6	रुध्वा	rudhvā	rudh = to obstruct; to check
+4:29:7	प्राणायामपरायणाः	prāṇāyāmaparāyaṇāḥ	prāṇāyāma = name of the three "breath-exercises" performed during Saṃdhyā | parāyaṇa = aim
+
+## 4:30
+Devanagari: अपरे नियताहाराः प्राणान्प्राणेषु जुह्वति । सर्वेऽप्येते यज्ञविदो यज्ञक्षपितकल्मषाः ॥
+IAST: apare niyatāhārāḥ prāṇānprāṇeṣu juhvati । sarve'pyete yajñavido yajñakṣapitakalmaṣāḥ ॥
+Besant (English, for sense only): Others regular in food, pour as sacrifice their life-breaths in life-breaths. All these are knowers of sacrifice, and by sacrifice have destroyed their sins.
+4:30:0	अपरे	apare	apara = other
+4:30:1	नियताहाराः	niyatāhārāḥ	niyam = to stop (trans.); to hold back | āhāra = taking; fetching
+4:30:2	प्राणान्प्राणेषु	prāṇānprāṇeṣu	prāṇa = life; prāṇa (coll.) | prāṇa = life; prāṇa (coll.)
+4:30:3	जुह्वति	juhvati	hu = sacrifice
+4:30:4	सर्वेऽप्येते	sarve'pyete	sarva = all; each | api = even; also | etad = this; he,she,it (pers. pron.)
+4:30:5	यज्ञविदो	yajñavido	yajña = yajña | vid = conversant
+4:30:6	यज्ञक्षपितकल्मषाः	yajñakṣapitakalmaṣāḥ	yajña = yajña | kṣapay = to destroy; to ruin | kalmaṣa = evildoing; sin
+
+## 4:31
+Devanagari: यज्ञशिष्टामृतभुजो यान्ति ब्रह्म सनातनम् । नायं लोकोऽस्त्ययज्ञस्य कुतोऽन्यः कुरुसत्तम ॥
+IAST: yajñaśiṣṭāmṛtabhujo yānti brahma sanātanam । nāyaṃ loko'styayajñasya kuto'nyaḥ kurusattama ॥
+Besant (English, for sense only): The eaters of the life-giving remains of sacrifice go to the changeless Eternal. This world is not for the non-sacrificer, much less the other, O best of the Kurus.
+4:31:0	यज्ञशिष्टामृतभुजो	yajñaśiṣṭāmṛtabhujo	yajña = yajña | śiṣṭa = anything that remains or is left; remains | amṛta = collective body of immortals; world of immortality | bhuj = enjoying; eating
+4:31:1	यान्ति	yānti	yā = to go; to move
+4:31:2	ब्रह्म	brahma	brahman = brahman
+4:31:3	सनातनम्	sanātanam	sanātana = everlasting
+4:31:4	नायं	nāyaṃ	na = not | idam = this
+4:31:5	लोकोऽस्त्ययज्ञस्य	loko'styayajñasya	loka = world | as = exist; be | ayajña = not offering a sacrifice
+4:31:6	कुतोऽन्यः	kuto'nyaḥ	kutas = whence; how | anya = other
+4:31:7	कुरुसत्तम	kurusattama	kurusattama = name of Arjuna; name of Yudhiṣṭhira
+
+## 4:32
+Devanagari: एवं बहुविधा यज्ञा वितता ब्रह्मणो मुखे । कर्मजान्विद्धि तान्सर्वानेवं ज्ञात्वा विमोक्ष्यसे ॥
+IAST: evaṃ bahuvidhā yajñā vitatā brahmaṇo mukhe । karmajānviddhi tānsarvānevaṃ jñātvā vimokṣyase ॥
+Besant (English, for sense only): Many and various sacrifices are thus spread out before the Eternal. Know thou that all these are born of action, and thus knowing thou shalt be free.
+4:32:0	एवं	evaṃ	evam = so
+4:32:1	बहुविधा	bahuvidhā	bahuvidha = of many sorts or kinds; manifold
+4:32:2	यज्ञा	yajñā	yajña = yajña
+4:32:3	वितता	vitatā	vitan = perform
+4:32:4	ब्रह्मणो	brahmaṇo	brahman = Brahman, the Absolute
+4:32:5	मुखे	mukhe	mukha = mouth
+4:32:6	कर्मजान्विद्धि	karmajānviddhi	karman = act; action | ja = born of; produced by | vid = know
+4:32:7	तान्सर्वानेवं	tānsarvānevaṃ	tad = that; he, she, it | sarva = all; each | evam = so
+4:32:8	ज्ञात्वा	jñātvā	jñā = know
+4:32:9	विमोक्ष्यसे	vimokṣyase	vimuc = to unloose; to unharness
+
+## 4:33
+Devanagari: श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः परन्तप । सर्वं कर्माखिलं पार्थ ज्ञाने परिसमाप्यते ॥
+IAST: śreyāndravyamayādyajñājjñānayajñaḥ parantapa । sarvaṃ karmākhilaṃ pārtha jñāne parisamāpyate ॥
+Besant (English, for sense only): Better than the sacrifice of any objects is the sacrifice of wisdom, O Parantapa. All actions in their entirety, O Pârtha, culminate in wisdom.
+4:33:0	श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः	śreyāndravyamayādyajñājjñānayajñaḥ	paraṃtapa = destroying foes (said of heroes)
+4:33:1	परन्तप	parantapa	śreyas = better | dravya = a substance; thing | maya = consisting or made of | yajña = yajña | jñāna = knowledge | yajña = yajña
+4:33:2	सर्वं	sarvaṃ	sarva = all; each
+4:33:3	कर्माखिलं	karmākhilaṃ	karman = act; action | akhila = without a gap; complete
+4:33:4	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+4:33:5	ज्ञाने	jñāne	jñāna = knowledge
+4:33:6	परिसमाप्यते	parisamāpyate	parisamāp = to be fully completed; to arrive at completion
+
+## 4:34
+Devanagari: तद्विद्धि प्रणिपातेन परिप्रश्नेन सेवया । उपदेक्ष्यन्ति ते ज्ञानं ज्ञानिनस्तत्त्वदर्शिनः ॥
+IAST: tadviddhi praṇipātena paripraśnena sevayā । upadekṣyanti te jñānaṃ jñāninastattvadarśinaḥ ॥
+Besant (English, for sense only): Learn thou this by discipleship, by investiga tion, and by service. The wise, the seers of the essence of things, will instruct thee in wisdom.
+4:34:0	तद्विद्धि	tadviddhi	tad = that; he, she, it | vid = know
+4:34:1	प्रणिपातेन	praṇipātena	praṇipāta = falling at a person's feet; prostration
+4:34:2	परिप्रश्नेन	paripraśnena	paripraśna = question; interrogation
+4:34:3	सेवया	sevayā	sevā = going or resorting to; visiting
+4:34:4	उपदेक्ष्यन्ति	upadekṣyanti	upadiś = to point out to; to indicate
+4:34:5	ते	te	tvad = you
+4:34:6	ज्ञानं	jñānaṃ	jñāna = knowledge
+4:34:7	ज्ञानिनस्तत्त्वदर्शिनः	jñāninastattvadarśinaḥ	jñānin = knowing; endowed with knowledge or intelligence | tattva = truth | darśin = seeing; seer
+
+## 4:35
+Devanagari: यज्ज्ञात्वा न पुनर्मोहमेवं यास्यसि पाण्डव । येन भूतान्यशेषेण द्रक्ष्यस्यात्मन्यथो मयि ॥
+IAST: yajjñātvā na punarmohamevaṃ yāsyasi pāṇḍava । yena bhūtānyaśeṣeṇa drakṣyasyātmanyatho mayi ॥
+Besant (English, for sense only): And having known this, thou shalt not again fall into this confusion, O Pândava; for by this thou wilt see all beings without exception in the Self, and thus in Me.
+4:35:0	यज्ज्ञात्वा	yajjñātvā	yad = who; which | jñā = know
+4:35:1	न	na	na = not
+4:35:2	पुनर्मोहमेवं	punarmohamevaṃ	punar = again | moha = delusion | evam = so
+4:35:3	यास्यसि	yāsyasi	yā = to go; to move
+4:35:4	पाण्डव	pāṇḍava	pāṇḍava = Pāṇḍava
+4:35:5	येन	yena	yad = who; which
+4:35:6	भूतान्यशेषेण	bhūtānyaśeṣeṇa	bhūta = being | aśeṣa = without remainder; entire
+4:35:7	द्रक्ष्यस्यात्मन्यथो	drakṣyasyātmanyatho	dṛś = see | ātman = self; soul | atha = but; now | u = a particle; also
+4:35:8	मयि	mayi	mad = I
+
+## 4:36
+Devanagari: अपि चेदसि पापेभ्यः सर्वेभ्यः पापकृत्तमः । सर्वं ज्ञानप्लवेनैव वृजिनं सन्तरिष्यसि ॥
+IAST: api cedasi pāpebhyaḥ sarvebhyaḥ pāpakṛttamaḥ । sarvaṃ jñānaplavenaiva vṛjinaṃ santariṣyasi ॥
+Besant (English, for sense only): Even if thou art the most sinful of all sinners, yet shalt thou cross over all sin by the raft of wisdom.
+4:36:0	अपि	api	api = even; also
+4:36:1	चेदसि	cedasi	ced = if | as = exist; be
+4:36:2	पापेभ्यः	pāpebhyaḥ	pāpa = bad; wicked
+4:36:3	सर्वेभ्यः	sarvebhyaḥ	sarva = all; each
+4:36:4	पापकृत्तमः	pāpakṛttamaḥ	pāpa = sin; evil | kṛttama = (ifc.) doing most of ...
+4:36:5	सर्वं	sarvaṃ	sarva = all; each
+4:36:6	ज्ञानप्लवेनैव	jñānaplavenaiva	jñāna = knowledge | plava = a kind of aquatic bird; a frog | eva = indeed; surely
+4:36:7	वृजिनं	vṛjinaṃ	vṛjina = guile; sin
+4:36:8	सन्तरिष्यसि	santariṣyasi	saṃtṛ = to cross or traverse together; to pass through (acc.)
+
+## 4:37
+Devanagari: यथैधांसि समिद्धोऽग्निर्भस्मसात्कुरुतेऽर्जुन । ज्ञानाग्निः सर्वकर्माणि भस्मसात्कुरुते तथा ॥
+IAST: yathaidhāṃsi samiddho'gnirbhasmasātkurute'rjuna । jñānāgniḥ sarvakarmāṇi bhasmasātkurute tathā ॥
+Besant (English, for sense only): As the burning fire reduces fuel to ashes, O Arjuna, so doth the fire of wisdom reduce all actions to ashes.
+4:37:0	यथैधांसि	yathaidhāṃsi	yathā = as | edhas = fuel
+4:37:1	समिद्धोऽग्निर्भस्मसात्कुरुतेऽर्जुन	samiddho'gnirbhasmasātkurute'rjuna	samindh = to set fire to; to set alight | agni = fire; sacrificial fire | bhasmasāt = to or into ashes | kṛ = do; make | arjuna = Arjuna
+4:37:2	ज्ञानाग्निः	jñānāgniḥ	jñāna = knowledge | agni = fire; sacrificial fire
+4:37:3	सर्वकर्माणि	sarvakarmāṇi	sarva = all; each | karman = act; action
+4:37:4	भस्मसात्कुरुते	bhasmasātkurute	bhasmasāt = to or into ashes | kṛ = do; make
+4:37:5	तथा	tathā	tathā = so; thus
+
+## 4:38
+Devanagari: न हि ज्ञानेन सदृशं पवित्रमिह विद्यते । तत्स्वयं योगसंसिद्धः कालेनात्मनि विन्दति ॥
+IAST: na hi jñānena sadṛśaṃ pavitramiha vidyate । tatsvayaṃ yogasaṃsiddhaḥ kālenātmani vindati ॥
+Besant (English, for sense only): Verily there is no purifier in this world like wisdom; he that is perfected in yoga finds it in the Self in due season.
+4:38:0	न	na	na = not
+4:38:1	हि	hi	hi = for; indeed
+4:38:2	ज्ञानेन	jñānena	jñāna = knowledge
+4:38:3	सदृशं	sadṛśaṃ	sadṛśa = like; resembling
+4:38:4	पवित्रमिह	pavitramiha	pavitra = a means of purification; filter | iha = in this world; here
+4:38:5	विद्यते	vidyate	vid = be found; exist
+4:38:6	तत्स्वयं	tatsvayaṃ	tad = that; he, she, it | svayam = self; one's self (applicable to all persons)
+4:38:7	योगसंसिद्धः	yogasaṃsiddhaḥ	yoga = yoga; concentration of thought | saṃsidh = to be accomplished or performed thoroughly; to succeed
+4:38:8	कालेनात्मनि	kālenātmani	kāla = time | ātman = self; soul
+4:38:9	विन्दति	vindati	vid = be found; exist
+
+## 4:39
+Devanagari: श्रद्धावाँल्लभते ज्ञानं तत्परः संयतेन्द्रियः । ज्ञानं लब्ध्वा परां शान्तिमचिरेणाधिगच्छति ॥
+IAST: śraddhāvām̐llabhate jñānaṃ tatparaḥ saṃyatendriyaḥ । jñānaṃ labdhvā parāṃ śāntimacireṇādhigacchati ॥
+Besant (English, for sense only): The man who is full of faith obtaineth wisdom, and he also who hath mastery over his senses; and, having obtained wisdom, he goeth swiftly to the supreme Peace.
+4:39:0	श्रद्धावाँल्लभते	śraddhāvām̐llabhate	śraddhāvat = consenting; assenting | labh = obtain; gain
+4:39:1	ज्ञानं	jñānaṃ	jñāna = knowledge
+4:39:2	तत्परः	tatparaḥ	tad = that; he, she, it | para = supreme; intent on
+4:39:3	संयतेन्द्रियः	saṃyatendriyaḥ	saṃyam = restrain; control | indriya = sense
+4:39:4	ज्ञानं	jñānaṃ	jñāna = knowledge
+4:39:5	लब्ध्वा	labdhvā	labh = obtain; gain
+4:39:6	परां	parāṃ	para = supreme; intent on
+4:39:7	शान्तिमचिरेणाधिगच्छति	śāntimacireṇādhigacchati	śānti = tranquillity; peace | acireṇa = soon | adhigam = attain; reach
+
+## 4:40
+Devanagari: अज्ञश्चाश्रद्दधानश्च संशयात्मा विनश्यति । नायं लोकोऽस्ति न परो न सुखं संशयात्मनः ॥
+IAST: ajñaścāśraddadhānaśca saṃśayātmā vinaśyati । nāyaṃ loko'sti na paro na sukhaṃ saṃśayātmanaḥ ॥
+Besant (English, for sense only): But the ignorant, faithless, doubting self goeth to destruction; nor this world, nor that beyond, nor happiness, is there for the doubting self.
+4:40:0	अज्ञश्चाश्रद्दधानश्च	ajñaścāśraddadhānaśca	a = not | jña = knowing; familiar with (chiefly in comp.) | ca = and | a = not | śraddhā = to have faith or faithfulness; to have belief or confidence | ca = and
+4:40:1	संशयात्मा	saṃśayātmā	saṃśaya = lying down to rest or sleep; uncertainty | ātman = self; soul
+4:40:2	विनश्यति	vinaśyati	vinaś = to be utterly lost; to perish
+4:40:3	नायं	nāyaṃ	na = not | idam = this
+4:40:4	लोकोऽस्ति	loko'sti	loka = world | as = exist; be
+4:40:5	न	na	na = not
+4:40:6	परो	paro	para = supreme; intent on
+4:40:7	न	na	na = not
+4:40:8	सुखं	sukhaṃ	sukha = joy; pleasure
+4:40:9	संशयात्मनः	saṃśayātmanaḥ	saṃśaya = lying down to rest or sleep; uncertainty | ātman = self; soul
+
+## 4:41
+Devanagari: योगसंन्यस्तकर्माणं ज्ञानसञ्छिन्नसंशयम् । आत्मवन्तं न कर्माणि निबध्नन्ति धनञ्जय ॥
+IAST: yogasaṃnyastakarmāṇaṃ jñānasañchinnasaṃśayam । ātmavantaṃ na karmāṇi nibadhnanti dhanañjaya ॥
+Besant (English, for sense only): He who hath renounced actions by yoga, who hath cloven asunder doubt by wisdom, who is ruled by the Self, actions do not bind him, O Dhananjaya.
+4:41:0	योगसंन्यस्तकर्माणं	yogasaṃnyastakarmāṇaṃ	yoga = yoga; concentration of thought | saṃnyas = renounce | karman = act; action
+4:41:1	ज्ञानसञ्छिन्नसंशयम्	jñānasañchinnasaṃśayam	jñāna = knowledge | saṃchid = to cut to pieces; to cut through | saṃśaya = lying down to rest or sleep; uncertainty
+4:41:2	आत्मवन्तं	ātmavantaṃ	ātmavat = self-possessed
+4:41:3	न	na	na = not
+4:41:4	कर्माणि	karmāṇi	karman = act; action
+4:41:5	निबध्नन्ति	nibadhnanti	nibandh = bind
+4:41:6	धनञ्जय	dhanañjaya	dhanaṃjaya = Dhanaṃjaya (name of Arjuna)
+
+## 4:42
+Devanagari: तस्मादज्ञानसम्भूतं हृत्स्थं ज्ञानासिनाऽऽत्मनः । छित्त्वैनं संशयं योगमातिष्ठोत्तिष्ठ भारत ॥
+IAST: tasmādajñānasambhūtaṃ hṛtsthaṃ jñānāsinā''tmanaḥ । chittvainaṃ saṃśayaṃ yogamātiṣṭhottiṣṭha bhārata ॥
+Besant (English, for sense only): Therefore, with the sword of the wisdom of the Self cleaving asunder this ignorance-born doubt dwelling in thy heart, be established in yoga. Stand up, O Bhârata.
+4:42:0	तस्मादज्ञानसम्भूतं	tasmādajñānasambhūtaṃ	tad = that; he, she, it | ajñāna = ignorance | sambhū = to be or come together; to assemble
+4:42:1	हृत्स्थं	hṛtsthaṃ	hṛd = the heart (as the seat of feelings and emotions); soul | stha = abiding in; established in
+4:42:2	ज्ञानासिनाऽऽत्मनः	jñānāsinā''tmanaḥ	jñāna = knowledge | asi = sword | ātman = self; soul
+4:42:3	छित्त्वैनं	chittvainaṃ	chid = cut | enad = him; her
+4:42:4	संशयं	saṃśayaṃ	saṃśaya = lying down to rest or sleep; uncertainty
+4:42:5	योगमातिष्ठोत्तिष्ठ	yogamātiṣṭhottiṣṭha	yoga = yoga; concentration of thought | āsthā = practice | utthā = stand up; rise
+4:42:6	भारत	bhārata	bhārata = descendant of Bharata

@@ -1,0 +1,404 @@
+## 5:1
+Devanagari: अर्जुन उवाच । संन्यासं कर्मणां कृष्ण पुनर्योगं च शंससि । यच्छ्रेय एतयोरेकं तन्मे ब्रूहि सुनिश्चितम् ॥
+IAST: arjuna uvāca । saṃnyāsaṃ karmaṇāṃ kṛṣṇa punaryogaṃ ca śaṃsasi । yacchreya etayorekaṃ tanme brūhi suniścitam ॥
+Besant (English, for sense only): Arjuna said: Renunciation of actions Thou praisest, O Krishna, and then also yoga. Of the two which one is the better? That tell me conclusively.
+5:1:0	अर्जुन	arjuna	arjuna = Arjuna
+5:1:1	उवाच	uvāca	vac = say; call
+5:1:2	संन्यासं	saṃnyāsaṃ	saṃnyāsa = renunciation
+5:1:3	कर्मणां	karmaṇāṃ	karman = act; action
+5:1:4	कृष्ण	kṛṣṇa	kṛṣṇa = Krishna
+5:1:5	पुनर्योगं	punaryogaṃ	punar = again | yoga = yoga; concentration of thought
+5:1:6	च	ca	ca = and
+5:1:7	शंससि	śaṃsasi	śaṃs = praise
+5:1:8	यच्छ्रेय	yacchreya	yad = who; which | śreyas = better
+5:1:9	एतयोरेकं	etayorekaṃ	etad = this; he,she,it (pers. pron.) | eka = one; alone
+5:1:10	तन्मे	tanme	tad = that; he, she, it | mad = I
+5:1:11	ब्रूहि	brūhi	brū = tell
+5:1:12	सुनिश्चितम्	suniścitam	su = good-; very | niścitam = surely
+
+## 5:2
+Devanagari: श्रीभगवानुवाच । संन्यासः कर्मयोगश्च निःश्रेयसकरावुभौ । तयोस्तु कर्मसंन्यासात्कर्मयोगो विशिष्यते ॥
+IAST: śrībhagavānuvāca । saṃnyāsaḥ karmayogaśca niḥśreyasakarāvubhau । tayostu karmasaṃnyāsātkarmayogo viśiṣyate ॥
+Besant (English, for sense only): The Blessed Lord said: Renunciation and yoga by action both lead to the highest bliss; of the two, yoga by action is verily better than renunciation of action.
+5:2:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+5:2:1	संन्यासः	saṃnyāsaḥ	saṃnyāsa = renunciation
+5:2:2	कर्मयोगश्च	karmayogaśca	karman = act; action | yoga = yoga; concentration of thought | ca = and
+5:2:3	निःश्रेयसकरावुभौ	niḥśreyasakarāvubhau	niḥśreyasa = final emancipation | kara = causing | ubh = both
+5:2:4	तयोस्तु	tayostu	tad = that; he, she, it | tu = now; but
+5:2:5	कर्मसंन्यासात्कर्मयोगो	karmasaṃnyāsātkarmayogo	karman = act; action | saṃnyāsa = renunciation | karman = act; action | yoga = yoga; concentration of thought
+5:2:6	विशिष्यते	viśiṣyate	viśiṣ = excel
+
+## 5:3
+Devanagari: ज्ञेयः स नित्यसंन्यासी यो न द्वेष्टि न काङ्क्षति । निर्द्वन्द्वो हि महाबाहो सुखं बन्धात्प्रमुच्यते ॥
+IAST: jñeyaḥ sa nityasaṃnyāsī yo na dveṣṭi na kāṅkṣati । nirdvandvo hi mahābāho sukhaṃ bandhātpramucyate ॥
+Besant (English, for sense only): He should be known as a perpetual ascetic, who neither hateth nor desireth; free from the pairs of opposites, O mighty-armed, he is easily set free from bondage.
+5:3:0	ज्ञेयः	jñeyaḥ	jñā = know
+5:3:1	स	sa	tad = that; he, she, it
+5:3:2	नित्यसंन्यासी	nityasaṃnyāsī	nitya = everlasting; continuous | saṃnyāsin = renouncing
+5:3:3	यो	yo	yad = who; which
+5:3:4	न	na	na = not
+5:3:5	द्वेष्टि	dveṣṭi	dviṣ = to hate; to show hatred against
+5:3:6	न	na	na = not
+5:3:7	काङ्क्षति	kāṅkṣati	kāṅkṣ = desire
+5:3:8	निर्द्वन्द्वो	nirdvandvo	nirdvaṃdva = free from the pairs of opposites
+5:3:9	हि	hi	hi = for; indeed
+5:3:10	महाबाहो	mahābāho	mahat = great; large | bāhu = arm
+5:3:11	सुखं	sukhaṃ	sukham = easily; pleasantly
+5:3:12	बन्धात्प्रमुच्यते	bandhātpramucyate	bandha = bond; bondage | pramuc = free
+
+## 5:4
+Devanagari: साङ्ख्ययोगौ पृथग्बालाः प्रवदन्ति न पण्डिताः । एकमप्यास्थितः सम्यगुभयोर्विन्दते फलम् ॥
+IAST: sāṅkhyayogau pṛthagbālāḥ pravadanti na paṇḍitāḥ । ekamapyāsthitaḥ samyagubhayorvindate phalam ॥
+Besant (English, for sense only): Children, not sages, speak of the Sânkhya and the Yoga as different; he who is duly established in one obtaineth the fruits of both.
+5:4:0	साङ्ख्ययोगौ	sāṅkhyayogau	sāṃkhya = Sāṃkhya (doctrine) | yoga = yoga; concentration of thought
+5:4:1	पृथग्बालाः	pṛthagbālāḥ	pṛthak = each; individually | bāla = fool
+5:4:2	प्रवदन्ति	pravadanti	pravad = to speak out; to pronounce
+5:4:3	न	na	na = not
+5:4:4	पण्डिताः	paṇḍitāḥ	paṇḍita = wise man; learned
+5:4:5	एकमप्यास्थितः	ekamapyāsthitaḥ	eka = one; alone | api = even; also | āsthā = practice
+5:4:6	सम्यगुभयोर्विन्दते	samyagubhayorvindate	samyak = correctly | ubhaya = both | vid = be found; exist
+5:4:7	फलम्	phalam	phala = fruit; result
+
+## 5:5
+Devanagari: यत्साङ्ख्यैः प्राप्यते स्थानं तद्योगैरपि गम्यते । एकं साङ्ख्यं च योगं च यः पश्यति स पश्यति ॥
+IAST: yatsāṅkhyaiḥ prāpyate sthānaṃ tadyogairapi gamyate । ekaṃ sāṅkhyaṃ ca yogaṃ ca yaḥ paśyati sa paśyati ॥
+Besant (English, for sense only): That place which is gained by the Sânkhyas is reached by the Yogîs also. He seeth, who seeth that the Sânkhya and the Yoga are one.
+5:5:0	यत्साङ्ख्यैः	yatsāṅkhyaiḥ	yad = who; which | sāṃkhya = Sāṃkhya (doctrine)
+5:5:1	प्राप्यते	prāpyate	prāp = to attain to; to reach
+5:5:2	स्थानं	sthānaṃ	sthāna = goal
+5:5:3	तद्योगैरपि	tadyogairapi	tad = that; he, she, it | yoga = yoga; concentration of thought | api = even; also
+5:5:4	गम्यते	gamyate	gam = enter (a state); go
+5:5:5	एकं	ekaṃ	eka = one; alone
+5:5:6	साङ्ख्यं	sāṅkhyaṃ	sāṃkhya = Sāṃkhya (doctrine)
+5:5:7	च	ca	ca = and
+5:5:8	योगं	yogaṃ	yoga = yoga; concentration of thought
+5:5:9	च	ca	ca = and
+5:5:10	यः	yaḥ	yad = who; which
+5:5:11	पश्यति	paśyati	dṛś = see
+5:5:12	स	sa	tad = that; he, she, it
+5:5:13	पश्यति	paśyati	dṛś = see
+
+## 5:6
+Devanagari: संन्यासस्तु महाबाहो दुःखमाप्तुमयोगतः । योगयुक्तो मुनिर्ब्रह्म न चिरेणाधिगच्छति ॥
+IAST: saṃnyāsastu mahābāho duḥkhamāptumayogataḥ । yogayukto munirbrahma na cireṇādhigacchati ॥
+Besant (English, for sense only): But without yoga, O mighty-armed, renunciation is hard to attain to; the yoga-harmonised Muni swiftly goeth to the Eternal.
+5:6:0	संन्यासस्तु	saṃnyāsastu	saṃnyāsa = renunciation | tu = now; but
+5:6:1	महाबाहो	mahābāho	mahat = great; large | bāhu = arm
+5:6:2	दुःखमाप्तुमयोगतः	duḥkhamāptumayogataḥ	duḥkham = hardly | āp = attain; obtain | a = not | yoga = yoga; concentration of thought
+5:6:3	योगयुक्तो	yogayukto	yoga = yoga; concentration of thought | yuj = join; make ready
+5:6:4	मुनिर्ब्रह्म	munirbrahma	muni = sage; ascetic | brahman = brahman
+5:6:5	न	na	na = not
+5:6:6	चिरेणाधिगच्छति	cireṇādhigacchati	cira = delay | adhigam = attain; reach
+
+## 5:7
+Devanagari: योगयुक्तो विशुद्धात्मा विजितात्मा जितेन्द्रियः । सर्वभूतात्मभूतात्मा कुर्वन्नपि न लिप्यते ॥
+IAST: yogayukto viśuddhātmā vijitātmā jitendriyaḥ । sarvabhūtātmabhūtātmā kurvannapi na lipyate ॥
+Besant (English, for sense only): He who is harmonised by yoga, the self purified, Self -ruled, the senses subdued, whose Self is the Self of all beings, although acting he is not affected.
+5:7:0	योगयुक्तो	yogayukto	yoga = yoga; concentration of thought | yuj = join; make ready
+5:7:1	विशुद्धात्मा	viśuddhātmā	viśudh = become pure | ātman = self; soul
+5:7:2	विजितात्मा	vijitātmā	viji = overcome | ātman = self; soul
+5:7:3	जितेन्द्रियः	jitendriyaḥ	ji = win | indriya = sense
+5:7:4	सर्वभूतात्मभूतात्मा	sarvabhūtātmabhūtātmā	sarva = all; each | bhūta = being | ātman = self; soul | bhū = exist; become | ātman = self; soul
+5:7:5	कुर्वन्नपि	kurvannapi	kṛ = do; make | api = even; also
+5:7:6	न	na	na = not
+5:7:7	लिप्यते	lipyate	lip = tarnish
+
+## 5:8
+Devanagari: नैव किञ्चित्करोमीति युक्तो मन्येत तत्त्ववित् । पश्यन्शृण्वन्स्पृशञ्जिघ्रन्नश्नन्गच्छन्श्वसन्स्वपन् ॥
+IAST: naiva kiñcitkaromīti yukto manyeta tattvavit । paśyanśṛṇvanspṛśañjighrannaśnangacchanśvasansvapan ॥
+Besant (English, for sense only): "I do not anything," should think the harmonised one, who knoweth the essence of things; seeing, hearing, touching, smelling, eating, moving, sleeping, breathing.
+5:8:0	नैव	naiva	na = not | eva = indeed; surely
+5:8:1	किञ्चित्करोमीति	kiñcitkaromīti	kaścit = any | kṛ = do; make | iti = so
+5:8:2	युक्तो	yukto	yuj = join; make ready
+5:8:3	मन्येत	manyeta	man = think; regard
+5:8:4	तत्त्ववित्	tattvavit	tattva = truth | vid = conversant
+5:8:5	पश्यन्शृण्वन्स्पृशञ्जिघ्रन्नश्नन्गच्छन्श्वसन्स्वपन्	paśyanśṛṇvanspṛśañjighrannaśnangacchanśvasansvapan	dṛś = see | śru = hear | spṛś = touch | ghrā = smell | aś = eat | gam = enter (a state); go | śvas = breathe | svap = sleep
+
+## 5:9
+Devanagari: प्रलपन्विसृजन्गृह्णन्नुन्मिषन्निमिषन्नपि । इन्द्रियाणीन्द्रियार्थेषु वर्तन्त इति धारयन् ॥
+IAST: pralapanvisṛjangṛhṇannunmiṣannimiṣannapi । indriyāṇīndriyārtheṣu vartanta iti dhārayan ॥
+Besant (English, for sense only): Speaking, giving, grasping, opening and closing the eyes, he holdeth: "The senses move among the objects of the senses."
+5:9:0	प्रलपन्विसृजन्गृह्णन्नुन्मिषन्निमिषन्नपि	pralapanvisṛjangṛhṇannunmiṣannimiṣannapi	pralap = converse | visṛj = throw; emit | grah = take | unmiṣ = open the eyes | nimiṣ = blink | api = even; also
+5:9:1	इन्द्रियाणीन्द्रियार्थेषु	indriyāṇīndriyārtheṣu	indriya = sense | indriya = sense | artha = wealth; purpose
+5:9:2	वर्तन्त	vartanta	vṛt = dwell; exist
+5:9:3	इति	iti	iti = so
+5:9:4	धारयन्	dhārayan	dhāray = understand
+
+## 5:10
+Devanagari: ब्रह्मण्याधाय कर्माणि सङ्गं त्यक्त्वा करोति यः । लिप्यते न स पापेन पद्मपत्रमिवाम्भसा ॥
+IAST: brahmaṇyādhāya karmāṇi saṅgaṃ tyaktvā karoti yaḥ । lipyate na sa pāpena padmapatramivāmbhasā ॥
+Besant (English, for sense only): He who acteth, placing all actions in the Eternal, abandoning attachment, is unaffected by sin as a lotus leaf by the waters.
+5:10:0	ब्रह्मण्याधाय	brahmaṇyādhāya	brahman = brahman | ādhā = put
+5:10:1	कर्माणि	karmāṇi	karman = act; action
+5:10:2	सङ्गं	saṅgaṃ	saṅga = attachment
+5:10:3	त्यक्त्वा	tyaktvā	tyaj = abandon
+5:10:4	करोति	karoti	kṛ = do; make
+5:10:5	यः	yaḥ	yad = who; which
+5:10:6	लिप्यते	lipyate	lip = tarnish
+5:10:7	न	na	na = not
+5:10:8	स	sa	tad = that; he, she, it
+5:10:9	पापेन	pāpena	pāpa = sin; evil
+5:10:10	पद्मपत्रमिवाम्भसा	padmapatramivāmbhasā	padma = lotus | pattra = leaf | iva = as it were; like | ambhas = body of water; water
+
+## 5:11
+Devanagari: कायेन मनसा बुद्ध्या केवलैरिन्द्रियैरपि । योगिनः कर्म कुर्वन्ति सङ्गं त्यक्त्वाऽऽत्मशुद्धये ॥
+IAST: kāyena manasā buddhyā kevalairindriyairapi । yoginaḥ karma kurvanti saṅgaṃ tyaktvā''tmaśuddhaye ॥
+Besant (English, for sense only): Yogis, having abandoned attachment, perform action only by the body, by the mind, by the Reason, and even by the senses, for the purification of the self.
+5:11:0	कायेन	kāyena	kāya = body
+5:11:1	मनसा	manasā	manas = mind
+5:11:2	बुद्ध्या	buddhyā	buddhi = understanding; intelligence
+5:11:3	केवलैरिन्द्रियैरपि	kevalairindriyairapi	kevala = all | indriya = sense | api = even; also
+5:11:4	योगिनः	yoginaḥ	yogin = yogin
+5:11:5	कर्म	karma	karman = act; action
+5:11:6	कुर्वन्ति	kurvanti	saṅga = attachment
+5:11:7	सङ्गं	saṅgaṃ	saṅga = attachment
+5:11:8	त्यक्त्वाऽऽत्मशुद्धये	tyaktvā''tmaśuddhaye	tyaj = abandon | ātman = self; soul | śuddhi = purification
+
+## 5:12
+Devanagari: युक्तः कर्मफलं त्यक्त्वा शान्तिमाप्नोति नैष्ठिकीम् । अयुक्तः कामकारेण फले सक्तो निबध्यते ॥
+IAST: yuktaḥ karmaphalaṃ tyaktvā śāntimāpnoti naiṣṭhikīm । ayuktaḥ kāmakāreṇa phale sakto nibadhyate ॥
+Besant (English, for sense only): The harmonised man, having abandoned the fruit of action, attaineth to the eternal Peace; the non-harmonised, impelled by desire, attached to fruit, are bound.
+5:12:0	युक्तः	yuktaḥ	yuj = join; make ready
+5:12:1	कर्मफलं	karmaphalaṃ	karman = act; action | phala = fruit; result
+5:12:2	त्यक्त्वा	tyaktvā	tyaj = abandon
+5:12:3	शान्तिमाप्नोति	śāntimāpnoti	śānti = tranquillity; peace | āp = attain; obtain
+5:12:4	नैष्ठिकीम्	naiṣṭhikīm	naiṣṭhika = perfect
+5:12:5	अयुक्तः	ayuktaḥ	a = not | yuj = join; make ready
+5:12:6	कामकारेण	kāmakāreṇa	kāmakāra = free will
+5:12:7	फले	phale	sañj = adhere
+5:12:8	सक्तो	sakto	phala = fruit; result
+5:12:9	निबध्यते	nibadhyate	nibandh = bind
+
+## 5:13
+Devanagari: सर्वकर्माणि मनसा संन्यस्यास्ते सुखं वशी । नवद्वारे पुरे देही नैव कुर्वन्न कारयन् ॥
+IAST: sarvakarmāṇi manasā saṃnyasyāste sukhaṃ vaśī । navadvāre pure dehī naiva kurvanna kārayan ॥
+Besant (English, for sense only): Mentally renouncing all actions, the sovereign dweller in the body resteth serenely in the nine-gated city, neither acting nor causing to act.
+5:13:0	सर्वकर्माणि	sarvakarmāṇi	sarva = all; each | karman = act; action
+5:13:1	मनसा	manasā	manas = mind
+5:13:2	संन्यस्यास्ते	saṃnyasyāste	saṃnyas = renounce | ās = to sit; to sit down
+5:13:3	सुखं	sukhaṃ	sukham = easily; pleasantly
+5:13:4	वशी	vaśī	vaśin = powerful
+5:13:5	नवद्वारे	navadvāre	navan = nine | dvāra = door; gate
+5:13:6	पुरे	pure	pura = town
+5:13:7	देही	dehī	dehin = embodied one; soul
+5:13:8	नैव	naiva	na = not | eva = indeed; surely
+5:13:9	कुर्वन्न	kurvanna	kṛ = do; make | na = not
+5:13:10	कारयन्	kārayan	kāray = cause
+
+## 5:14
+Devanagari: न कर्तृत्वं न कर्माणि लोकस्य सृजति प्रभुः । न कर्मफलसंयोगं स्वभावस्तु प्रवर्तते ॥
+IAST: na kartṛtvaṃ na karmāṇi lokasya sṛjati prabhuḥ । na karmaphalasaṃyogaṃ svabhāvastu pravartate ॥
+Besant (English, for sense only): The Lord of the world produceth not the idea of agency, nor actions, nor the union together of action and its fruit; nature, however, manifesteth.
+5:14:0	न	na	na = not
+5:14:1	कर्तृत्वं	kartṛtvaṃ	kartṛ = actor | tva = state
+5:14:2	न	na	na = not
+5:14:3	कर्माणि	karmāṇi	karman = act; action
+5:14:4	लोकस्य	lokasya	loka = world
+5:14:5	सृजति	sṛjati	sṛj = create; cause
+5:14:6	प्रभुः	prabhuḥ	prabhu = mighty
+5:14:7	न	na	na = not
+5:14:8	कर्मफलसंयोगं	karmaphalasaṃyogaṃ	karman = act; action | phala = fruit; result | saṃyoga = attachment
+5:14:9	स्वभावस्तु	svabhāvastu	svabhāva = nature | tu = now; but
+5:14:10	प्रवर्तते	pravartate	pravṛt = begin; issue
+
+## 5:15
+Devanagari: नादत्ते कस्यचित्पापं न चैव सुकृतं विभुः । अज्ञानेनावृतं ज्ञानं तेन मुह्यन्ति जन्तवः ॥
+IAST: nādatte kasyacitpāpaṃ na caiva sukṛtaṃ vibhuḥ । ajñānenāvṛtaṃ jñānaṃ tena muhyanti jantavaḥ ॥
+Besant (English, for sense only): The Lord accepteth neither the evil-doing nor yet the well-doing of any. Wisdom is enveloped by unwisdom; therewith mortals are deluded.
+5:15:0	नादत्ते	nādatte	na = not | ādā = take
+5:15:1	कस्यचित्पापं	kasyacitpāpaṃ	kaścit = any | pāpa = sin; evil
+5:15:2	न	na	na = not
+5:15:3	चैव	caiva	ca = and | eva = indeed; surely
+5:15:4	सुकृतं	sukṛtaṃ	sukṛta = good deed
+5:15:5	विभुः	vibhuḥ	vibhu = mighty
+5:15:6	अज्ञानेनावृतं	ajñānenāvṛtaṃ	jñāna = knowledge | āvṛ = envelop
+5:15:7	ज्ञानं	jñānaṃ	jñāna = knowledge
+5:15:8	तेन	tena	tad = that; he, she, it
+5:15:9	मुह्यन्ति	muhyanti	muh = be deluded; be bewildered
+5:15:10	जन्तवः	jantavaḥ	jantu = being; man
+
+## 5:16
+Devanagari: ज्ञानेन तु तदज्ञानं येषां नाशितमात्मनः । तेषामादित्यवज्ज्ञानं प्रकाशयति तत्परम् ॥
+IAST: jñānena tu tadajñānaṃ yeṣāṃ nāśitamātmanaḥ । teṣāmādityavajjñānaṃ prakāśayati tatparam ॥
+Besant (English, for sense only): Verily, in whom unwisdom is destroyed by the wisdom of the Self, in them wisdom, shining as the sun, reveals the Supreme.
+5:16:0	ज्ञानेन	jñānena	jñāna = knowledge
+5:16:1	तु	tu	tu = now; but
+5:16:2	तदज्ञानं	tadajñānaṃ	tad = that; he, she, it | ajñāna = ignorance
+5:16:3	येषां	yeṣāṃ	yad = who; which
+5:16:4	नाशितमात्मनः	nāśitamātmanaḥ	nāśay = destroy | ātman = self; soul
+5:16:5	तेषामादित्यवज्ज्ञानं	teṣāmādityavajjñānaṃ	tad = that; he, she, it | āditya = sun | vat = like | jñāna = knowledge
+5:16:6	प्रकाशयति	prakāśayati	prakāśay = light
+5:16:7	तत्परम्	tatparam	tad = that; he, she, it | para = supreme; intent on
+
+## 5:17
+Devanagari: तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः । गच्छन्त्यपुनरावृत्तिं ज्ञाननिर्धूतकल्मषाः ॥
+IAST: tadbuddhayastadātmānastanniṣṭhāstatparāyaṇāḥ । gacchantyapunarāvṛttiṃ jñānanirdhūtakalmaṣāḥ ॥
+Besant (English, for sense only): Thinking on That, merged in That, established in That, solely devoted to That, they go whence there is no return, their sins dispelled by wisdom.
+5:17:0	तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः	tadbuddhayastadātmānastanniṣṭhāstatparāyaṇāḥ	tad = that; he, she, it | buddhi = understanding; intelligence | tad = that; he, she, it | ātman = self; soul | tad = that; he, she, it | niṣṭhā = firmness | tad = that; he, she, it | parāyaṇa = aim
+5:17:1	गच्छन्त्यपुनरावृत्तिं	gacchantyapunarāvṛttiṃ	gam = enter (a state); go | apunarāvṛtti = freedom from rebirth
+5:17:2	ज्ञाननिर्धूतकल्मषाः	jñānanirdhūtakalmaṣāḥ	jñāna = knowledge | nirdhū = remove | kalmaṣa = evildoing; sin
+
+## 5:18
+Devanagari: विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि । शुनि चैव श्वपाके च पण्डिताः समदर्शिनः ॥
+IAST: vidyāvinayasampanne brāhmaṇe gavi hastini । śuni caiva śvapāke ca paṇḍitāḥ samadarśinaḥ ॥
+Besant (English, for sense only): Sages look equally on a Brâhmana adorned with learning and humility, a cow, an elephant, and even a dog and an outcaste.
+5:18:0	विद्याविनयसम्पन्ने	vidyāvinayasampanne	vidyā = eruditeness | vinaya = discipline | sampad = endow
+5:18:1	ब्राह्मणे	brāhmaṇe	brāhmaṇa = brahmin; knower of Brahman
+5:18:2	गवि	gavi	go = cow
+5:18:3	हस्तिनि	hastini	hastin = elephant
+5:18:4	शुनि	śuni	śvan = dog
+5:18:5	चैव	caiva	ca = and | eva = indeed; surely
+5:18:6	श्वपाके	śvapāke	śvapāka = Śvapāka
+5:18:7	च	ca	ca = and
+5:18:8	पण्डिताः	paṇḍitāḥ	paṇḍita = wise man; learned
+5:18:9	समदर्शिनः	samadarśinaḥ	sama = equal | darśin = seeing; seer
+
+## 5:19
+Devanagari: इहैव तैर्जितः सर्गो येषां साम्ये स्थितं मनः । निर्दोषं हि समं ब्रह्म तस्माद्ब्रह्मणि ते स्थिताः ॥
+IAST: ihaiva tairjitaḥ sargo yeṣāṃ sāmye sthitaṃ manaḥ । nirdoṣaṃ hi samaṃ brahma tasmādbrahmaṇi te sthitāḥ ॥
+Besant (English, for sense only): Even here on earth everything is overcome by those whose mind remains balanced; the Eternal is incorruptible and balanced; therefore they are established in the Eternal.
+5:19:0	इहैव	ihaiva	iha = in this world; here | eva = indeed; surely
+5:19:1	तैर्जितः	tairjitaḥ	tad = that; he, she, it | ji = win
+5:19:2	सर्गो	sargo	sarga = metempsychosis
+5:19:3	येषां	yeṣāṃ	yad = who; which
+5:19:4	साम्ये	sāmye	sāmya = equilibrium
+5:19:5	स्थितं	sthitaṃ	sthā = stand; be firm
+5:19:6	मनः	manaḥ	manas = mind
+5:19:7	निर्दोषं	nirdoṣaṃ	nirdoṣa = flawless
+5:19:8	हि	hi	hi = for; indeed
+5:19:9	समं	samaṃ	sama = equal
+5:19:10	ब्रह्म	brahma	brahman = brahman
+5:19:11	तस्माद्ब्रह्मणि	tasmādbrahmaṇi	tad = that; he, she, it | brahman = brahman
+5:19:12	ते	te	tad = that; he, she, it
+5:19:13	स्थिताः	sthitāḥ	sthā = stand; be firm
+
+## 5:20
+Devanagari: न प्रहृष्येत्प्रियं प्राप्य नोद्विजेत्प्राप्य चाप्रियम् । स्थिरबुद्धिरसंमूढो ब्रह्मविद्ब्रह्मणि स्थितः ॥
+IAST: na prahṛṣyetpriyaṃ prāpya nodvijetprāpya cāpriyam । sthirabuddhirasaṃmūḍho brahmavidbrahmaṇi sthitaḥ ॥
+Besant (English, for sense only): With Reason firm, unperplexed, the knower of the Eternal established in the Eternal, neither rejoiceth on obtaining what is pleasant, nor sorroweth on obtaining what is unpleasant.
+5:20:0	न	na	na = not
+5:20:1	प्रहृष्येत्प्रियं	prahṛṣyetpriyaṃ	prahṛṣ = rejoice | priya = wanted; pleasant
+5:20:2	प्राप्य	prāpya	prāp = to attain to; to reach
+5:20:3	नोद्विजेत्प्राप्य	nodvijetprāpya	na = not | udvij = grieve | prāp = to attain to; to reach
+5:20:4	चाप्रियम्	cāpriyam	ca = and | apriya = disagreeable
+5:20:5	स्थिरबुद्धिरसंमूढो	sthirabuddhirasaṃmūḍho	sthira = calm | buddhi = understanding; intelligence | asaṃmūḍha = unbaffled
+5:20:6	ब्रह्मविद्ब्रह्मणि	brahmavidbrahmaṇi	brahman = brahman | vid = conversant | brahman = brahman
+5:20:7	स्थितः	sthitaḥ	sthā = stand; be firm
+
+## 5:21
+Devanagari: बाह्यस्पर्शेष्वसक्तात्मा विन्दत्यात्मनि यत्सुखम् । स ब्रह्मयोगयुक्तात्मा सुखमक्षयमश्नुते ॥
+IAST: bāhyasparśeṣvasaktātmā vindatyātmani yatsukham । sa brahmayogayuktātmā sukhamakṣayamaśnute ॥
+Besant (English, for sense only): He, whose self is unattached to external contacts and findeth joy in the Self, having the self harmonised with the Eternal by yoga, enjoys imperishable bliss.
+5:21:0	बाह्यस्पर्शेष्वसक्तात्मा	bāhyasparśeṣvasaktātmā	bāhya = outer | sparśa = contact | a = not | sañj = adhere | ātman = self; soul
+5:21:1	विन्दत्यात्मनि	vindatyātmani	vid = be found; exist | ātman = self; soul
+5:21:2	यत्सुखम्	yatsukham	yad = who; which | sukha = joy; pleasure
+5:21:3	स	sa	tad = that; he, she, it
+5:21:4	ब्रह्मयोगयुक्तात्मा	brahmayogayuktātmā	brahman = brahman | yoga = yoga; concentration of thought | yuj = join; make ready | ātman = self; soul
+5:21:5	सुखमक्षयमश्नुते	sukhamakṣayamaśnute	sukha = joy; pleasure | akṣaya = undecaying | aś = reach; get
+
+## 5:22
+Devanagari: ये हि संस्पर्शजा भोगा दुःखयोनय एव ते । आद्यन्तवन्तः कौन्तेय न तेषु रमते बुधः ॥
+IAST: ye hi saṃsparśajā bhogā duḥkhayonaya eva te । ādyantavantaḥ kaunteya na teṣu ramate budhaḥ ॥
+Besant (English, for sense only): The delights that are contact-born, they are verily wombs of pain, for they have beginning and ending, O Kaunteya; not in them may rejoice the wise.
+5:22:0	ये	ye	yad = who; which
+5:22:1	हि	hi	hi = for; indeed
+5:22:2	संस्पर्शजा	saṃsparśajā	saṃsparśa = contact | ja = born of; produced by
+5:22:3	भोगा	bhogā	bhoga = enjoyment
+5:22:4	दुःखयोनय	duḥkhayonaya	duḥkha = suffering; pain | yoni = origin
+5:22:5	एव	eva	eva = indeed; surely
+5:22:6	ते	te	tad = that; he, she, it
+5:22:7	आद्यन्तवन्तः	ādyantavantaḥ	ādi = beginning | antavat = perishable
+5:22:8	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+5:22:9	न	na	na = not
+5:22:10	तेषु	teṣu	tad = that; he, she, it
+5:22:11	रमते	ramate	ram = delight in; rejoice
+5:22:12	बुधः	budhaḥ	budha = wise
+
+## 5:23
+Devanagari: शक्नोतीहैव यः सोढुं प्राक् शरीरविमोक्षणात् । कामक्रोधोद्भवं वेगं स युक्तः स सुखी नरः ॥
+IAST: śaknotīhaiva yaḥ soḍhuṃ prāk śarīravimokṣaṇāt । kāmakrodhodbhavaṃ vegaṃ sa yuktaḥ sa sukhī naraḥ ॥
+Besant (English, for sense only): He who is able to endure here on earth, ere he be liberated from the body, the force born from desire and passion, he is harmonised, he is a happy man.
+5:23:0	शक्नोतीहैव	śaknotīhaiva	śak = can | iha = in this world; here | eva = indeed; surely
+5:23:1	यः	yaḥ	yad = who; which
+5:23:2	सोढुं	soḍhuṃ	sah = endure
+5:23:3	प्राक्	prāk	prāk = earlier
+5:23:4	शरीरविमोक्षणात्	śarīravimokṣaṇāt	śarīravimokṣaṇa = death
+5:23:5	कामक्रोधोद्भवं	kāmakrodhodbhavaṃ	kāma = desire | krodha = anger; wrath | udbhava = produced
+5:23:6	वेगं	vegaṃ	vega = rush
+5:23:7	स	sa	tad = that; he, she, it
+5:23:8	युक्तः	yuktaḥ	yuj = join; make ready
+5:23:9	स	sa	tad = that; he, she, it
+5:23:10	सुखी	sukhī	sukhin = happy
+5:23:11	नरः	naraḥ	nara = man
+
+## 5:24
+Devanagari: योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव यः । स योगी ब्रह्मनिर्वाणं ब्रह्मभूतोऽधिगच्छति ॥
+IAST: yo'ntaḥsukho'ntarārāmastathāntarjyotireva yaḥ । sa yogī brahmanirvāṇaṃ brahmabhūto'dhigacchati ॥
+Besant (English, for sense only): He who is happy within, who rejoiceth within, who is illuminated within, that Yogî, becoming the Eternal, goeth to the Peace of the Eternal.
+5:24:0	योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव	yo'ntaḥsukho'ntarārāmastathāntarjyotireva	yad = who; which | antar = inside | sukha = content | antara = other; another | ārāma = delight | tathā = so; thus | antar = inside | jyotis = light | eva = indeed; surely
+5:24:1	यः	yaḥ	yad = who; which
+5:24:2	स	sa	tad = that; he, she, it
+5:24:3	योगी	yogī	yogin = yogin
+5:24:4	ब्रह्मनिर्वाणं	brahmanirvāṇaṃ	brahman = brahman | nirvāṇa = extinction; release (nirvāṇa)
+5:24:5	ब्रह्मभूतोऽधिगच्छति	brahmabhūto'dhigacchati	brahman = brahman | bhū = exist; become | adhigam = attain; reach
+
+## 5:25
+Devanagari: लभन्ते ब्रह्मनिर्वाणमृषयः क्षीणकल्मषाः । छिन्नद्वैधा यतात्मानः सर्वभूतहिते रताः ॥
+IAST: labhante brahmanirvāṇamṛṣayaḥ kṣīṇakalmaṣāḥ । chinnadvaidhā yatātmānaḥ sarvabhūtahite ratāḥ ॥
+Besant (English, for sense only): Rishis, their sins destroyed, their duality removed, their selves controlled, intent upon the welfare of all beings, obtain the Peace of the Eternal.
+5:25:0	लभन्ते	labhante	labh = obtain; gain
+5:25:1	ब्रह्मनिर्वाणमृषयः	brahmanirvāṇamṛṣayaḥ	brahman = brahman | nirvāṇa = extinction; release (nirvāṇa) | ṛṣi = Ṛṣi
+5:25:2	क्षीणकल्मषाः	kṣīṇakalmaṣāḥ	kṣi = vanish | kalmaṣa = evildoing; sin
+5:25:3	छिन्नद्वैधा	chinnadvaidhā	chid = cut | dvaidha = dualism
+5:25:4	यतात्मानः	yatātmānaḥ	yam = concentrate | ātman = self; soul
+5:25:5	सर्वभूतहिते	sarvabhūtahite	sarva = all; each | bhūta = being | hita = benefit
+5:25:6	रताः	ratāḥ	ram = delight in; rejoice
+
+## 5:26
+Devanagari: कामक्रोधवियुक्तानां यतीनां यतचेतसाम् । अभितो ब्रह्मनिर्वाणं वर्तते विदितात्मनाम् ॥
+IAST: kāmakrodhaviyuktānāṃ yatīnāṃ yatacetasām । abhito brahmanirvāṇaṃ vartate viditātmanām ॥
+Besant (English, for sense only): The Peace of the Eternal lies near to those who know themselves, who are disjoined from desire and passion, subdued in nature, of subdued thoughts.
+5:26:0	कामक्रोधवियुक्तानां	kāmakrodhaviyuktānāṃ	kāma = desire | krodha = anger; wrath | viyuj = to disjoin; to detach
+5:26:1	यतीनां	yatīnāṃ	yati = ascetic
+5:26:2	यतचेतसाम्	yatacetasām	yam = concentrate | cetas = mind
+5:26:3	अभितो	abhito	abhitas = around
+5:26:4	ब्रह्मनिर्वाणं	brahmanirvāṇaṃ	brahman = brahman | nirvāṇa = extinction; release (nirvāṇa)
+5:26:5	वर्तते	vartate	vṛt = dwell; exist
+5:26:6	विदितात्मनाम्	viditātmanām	vid = know | ātman = self; soul
+
+## 5:27
+Devanagari: स्पर्शान्कृत्वा बहिर्बाह्यांश्चक्षुश्चैवान्तरे भ्रुवोः । प्राणापानौ समौ कृत्वा नासाभ्यन्तरचारिणौ ॥
+IAST: sparśānkṛtvā bahirbāhyāṃścakṣuścaivāntare bhruvoḥ । prāṇāpānau samau kṛtvā nāsābhyantaracāriṇau ॥
+Besant (English, for sense only): Having external contacts excluded, and with gaze fixed between the eyebrows; having made equal the outgoing and ingoing breaths moving within the nostrils;
+5:27:0	स्पर्शान्कृत्वा	sparśānkṛtvā	sparśa = contact | kṛ = do; make
+5:27:1	बहिर्बाह्यांश्चक्षुश्चैवान्तरे	bahirbāhyāṃścakṣuścaivāntare	bahis = away | bāhya = outer | cakṣus = eye | ca = and | eva = indeed; surely | antara = the interior; a hole
+5:27:2	भ्रुवोः	bhruvoḥ	bhrū = eyebrow
+5:27:3	प्राणापानौ	prāṇāpānau	prāṇa = life; prāṇa (coll.) | apāna = apāna
+5:27:4	समौ	samau	sama = equal
+5:27:5	कृत्वा	kṛtvā	kṛ = do; make
+5:27:6	नासाभ्यन्तरचारिणौ	nāsābhyantaracāriṇau	nāsā = nose | abhyantara = cavity | cārin = moving
+
+## 5:28
+Devanagari: यतेन्द्रियमनोबुद्धिर्मुनिर्मोक्षपरायणः । विगतेच्छाभयक्रोधो यः सदा मुक्त एव सः ॥
+IAST: yatendriyamanobuddhirmunirmokṣaparāyaṇaḥ । vigatecchābhayakrodho yaḥ sadā mukta eva saḥ ॥
+Besant (English, for sense only): With senses, mind, and Reason ever controlled, solely pursuing liberation, the Sage, having for ever cast away desire, fear and passion, verily is liberated.
+5:28:0	यतेन्द्रियमनोबुद्धिर्मुनिर्मोक्षपरायणः	yatendriyamanobuddhirmunirmokṣaparāyaṇaḥ	yam = concentrate | indriya = sense | manas = mind | buddhi = understanding; intelligence | muni = sage; ascetic | mokṣa = final emancipation | parāyaṇa = aim
+5:28:1	विगतेच्छाभयक्रोधो	vigatecchābhayakrodho	vigam = go away; depart | icchā = desire | bhaya = fear; alarm | krodha = anger; wrath
+5:28:2	यः	yaḥ	yad = who; which
+5:28:3	सदा	sadā	sadā = always
+5:28:4	मुक्त	mukta	muc = liberate
+5:28:5	एव	eva	eva = indeed; surely
+5:28:6	सः	saḥ	tad = that; he, she, it
+
+## 5:29
+Devanagari: भोक्तारं यज्ञतपसां सर्वलोकमहेश्वरम् । सुहृदं सर्वभूतानां ज्ञात्वा मां शान्तिमृच्छति ॥
+IAST: bhoktāraṃ yajñatapasāṃ sarvalokamaheśvaram । suhṛdaṃ sarvabhūtānāṃ jñātvā māṃ śāntimṛcchati ॥
+Besant (English, for sense only): Having known Me, as the Enjoyer of sacrifice and of austerity, the mighty Ruler of all the worlds, and the Lover of all beings, he goeth to Peace.
+5:29:0	भोक्तारं	bhoktāraṃ	bhoktṛ = enjoyer
+5:29:1	यज्ञतपसां	yajñatapasāṃ	yajña = yajña | tapas = penance
+5:29:2	सर्वलोकमहेश्वरम्	sarvalokamaheśvaram	sarva = all; each | loka = world | mahat = great; large | īśvara = ruler
+5:29:3	सुहृदं	suhṛdaṃ	suhṛd = friend
+5:29:4	सर्वभूतानां	sarvabhūtānāṃ	sarva = all; each | bhūta = being
+5:29:5	ज्ञात्वा	jñātvā	jñā = know
+5:29:6	मां	māṃ	mad = I
+5:29:7	शान्तिमृच्छति	śāntimṛcchati	śānti = tranquillity; peace | ṛch = attain; reach

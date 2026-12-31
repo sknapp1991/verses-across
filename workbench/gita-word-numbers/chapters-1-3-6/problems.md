@@ -1,0 +1,15 @@
+# Problems log (chapters 1 and 3-6)
+
+What went wrong, who or what found it, what we did, and whether a rule changed.
+
+| Date | Problem | Found by | What we did | Rule changed? |
+|---|---|---|---|---|
+| 2026-12-31 | DCS has no tokens for four speaker lines in chapter 1 (1:21, 1:24, 1:28, 1:47) or for the opening ॐ of our print | step 0 (pass A gave those 9 words no DCS token) | listed in `step0/variants.tsv`; their lemmas come from pass B and the ruling only (arjuna, saṃjaya, vac; oṃ) | no |
+| 2026-12-31 | Five likely typing slips in our Devanagari: 3:43 बुध्वा, 4:6 अधिष्टाय, 4:14 बद्ध्यते, 4:29 रुध्वा, 6:24 प्रभावान् | step 0 | `step0/variants.tsv`; logged with chapter 2's three in `docs/errata/gita-sanskrit-besant.md` (not checked on a scan of the 1922 print, not sent); words keep the intended lemma; our text is NOT changed | no |
+| 2026-12-31 | Readings that differ from DCS's edition (1:28 singular and samupasthitam, 1:34 śyāla, 1:37 svabāndhavān, 3:2 iva/eva, 5:8 order, 6:7 apamāna/avamāna, 6:11 cela/caila, 6:31 varttamāna) and one spacing (5:6 na cireṇa) | step 0 | `step0/variants.tsv`; these 28 words are left out of the agreement figure and ruled like the rest | no |
+| 2026-12-31 | Three lemmas with no English meaning in DCS: yuṣmad (only a "[gramm.]" stub), saṃśo (no dictionary entry for the lemma DCS gives), ekāntam (German only) | merge | short meanings written by AI in `va-glosses.tsv`, `src: "VA"` | no |
+| 2026-12-31 | One spelling, two ids: DCS splits 18 spellings into homographs (guru "venerable" / "heavy", yudh "fight" / "battle", śraddhā verb / noun, brahman n. / m.), so a lemma in these chapters can get an id beside chapter 2's | merge (checked by hand) | kept: ids follow DCS's lemma ids, as chapter 2's vid and yat do; the homographs test in `scripts/test-gita-words.mts` checks they keep their own meanings | no |
+| 2026-12-31 | The check rulers gave a gloss at a word that does not hold the lemma (bherī at 1:13:1) and put several members in one fix | `batch.mts apply-check` (refused to guess) | place corrected from the ruler's own note; multi-member fixes split | METHOD-CHANGES 1, 2 |
+| 2026-12-31 | The full check found far more misleading short meanings than in chapter 2 (214 gloss rulings, 138 ids then 142 after the split; one member fix): DCS's first senses again | the full check | ruled one by one; then round h read every entry | no |
+| 2026-12-31 | Round j's readers saw 193 of 315 items only on the page's OCR text (chapter 2's: 3 of 220) | reading `read-<N>.tsv` | reported in RESULTS; the sample prompts were told to use images (all 60 sample items were) | METHOD-CHANGES 3 |
+| 2026-12-31 | **Sample 1 FAILED: 7 wrong of 30 (bar 2).** Every miss is a two-part short meaning ("even; also", "say; call") with one part another place's sense; the frozen rule judges one place. Two of the five lemmas (api, vac) are chapter 2's shipped meanings, unchanged | the sample 1 reader | reported as it is; nothing changed after the fail; the batch is not wired. Next round is the owner's or coordinator's call (RESULTS.md) | no |

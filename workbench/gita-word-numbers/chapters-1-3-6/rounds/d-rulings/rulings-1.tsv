@@ -1,0 +1,141 @@
+at	decision	components	reason
+1:1:0	C	oṃ	the opening invocation, not in DCS; lemma oṃ in IAST (pass B wrote om)
+1:1:4	A	kurukṣetra	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+1:1:9	A	ka|kṛ	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:3:0	A	paś|etad	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:5:1	A	kāśi|rāja|ca	rāja is the compound-final form of rājan, listed by DCS as its own lemma; keep DCS
+1:5:2	A	vīryavat	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:6:3	A	vīryavat	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:7:0	B	asmad	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:7:5	A	dvijottama	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+1:8:0	A	bhavat|bhīṣma|ca	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:10:0	A	aparyāpta	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+1:10:1	B	tad|asmad	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:11:3	A	yathābhāgam|avasthā	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+1:11:5	A	bhavat	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:12:1	A	saṃjanay|harṣa	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:12:2	A	kuruvṛddha	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+1:12:4	A	siṃhanāda	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+1:12:7	A	dham	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:12:8	A	pratāpavat	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:14:9	A	pradham	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:15:5	A	dham	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:17:7	A	sātyaki|ca|aparājita	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+1:18:3	A	pṛthivīpati	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+1:18:6	A	śaṅkha|dham	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:19:4	A	vidāray	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:19:9	A	vyanunāday	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:20:2	A	dhārtarāṣṭra|kapidhvaja	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+1:20:4	A	śastra|sampāta	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:21:3	A	mahīpati	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+1:21:4	B	arjuna	speaker line DCS has no token for; pass B's lemma is right
+1:21:5	B	vac	speaker line DCS has no token for; pass B's lemma is right
+1:21:6	A	senā|ubhaya|madhya	ubhaya vs ubha: same word; FORMAT.md silent, keep DCS
+1:21:8	A	sthāpay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:22:1	B	yudh|kāma|avasthā	FORMAT.md puts infinitives under the root: yoddhum-kāma -> yudh; DCS's yoddhu is the infinitive stem
+1:22:2	A	ka|mad	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:24:0	B	saṃjaya	speaker line DCS has no token for; pass B's lemma is right
+1:24:1	B	vac	speaker line DCS has no token for; pass B's lemma is right
+1:24:6	A	senā|ubhaya|madhya	ubhaya vs ubha: same word; FORMAT.md silent, keep DCS
+1:24:7	A	sthāpay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:25:6	A	paś|etad|samave|kuru|iti	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:26:0	A	tatra|paś|sthā|pārtha	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:27:1	A	senā|ubhaya|api	ubhaya vs ubha: same word; FORMAT.md silent, keep DCS
+1:28:3	B	arjuna	speaker line DCS has no token for; pass B's lemma is right
+1:28:4	B	vac	speaker line DCS has no token for; pass B's lemma is right
+1:28:9	B	samupasthā	our text reads samupasthitam (DCS edition has samavasthitān); lemma for our word is samupasthā
+1:29:9	A	romaharṣa|ca	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+1:31:2	A	paś	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:31:7	A	śreyas|anupaś	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:32:9	A	ka	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:32:10	B	asmad	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:32:13	A	ka	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:33:2	B	asmad	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:34:8	A	syāla	śyāla and syāla are spellings of the same word (step 0); spell as DCS for its id
+1:34:9	A	sambandhin|tathā	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:35:7	A	ka	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:36:1	B	dhārtarāṣṭra|asmad	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:36:2	A	ka	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:36:5	B	pāpa|eva|āśri|asmad|han|etad|ātatāyin	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:37:0	B	tad|na|arha	FORMAT.md puts tasmāt under tad; DCS keeps tasmāt as its own indeclinable
+1:37:1	B	asmad	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:37:3	B	dhārtarāṣṭra|sva|bāndhava	our text reads sva-bāndhava (DCS edition sa-bāndhava); sva is right for our word
+1:39:2	B	jñā|asmad	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:39:6	A	prapaś|janārdana	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:40:7	A	kṛtsna|adharma|abhibhū|uta	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+1:41:0	A	adharma|abhibhava|kṛṣṇa	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+1:42:7	A	hi|idam	eṣām is the genitive plural of idam (etad would be eteṣām); A is right, B wrong
+1:43:3	A	utsāday	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:44:4	A	niyatam	niyatam here is the adverb 'surely' (narake niyataṃ vāsaḥ); DCS's indeclinable kept
+1:45:4	A	vyavasā	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+1:45:5	B	asmad	FORMAT.md lists asmad for first-person plural (vayam, naḥ...); DCS's mad is the same analysis under another stem
+1:45:6	A	yat|rājya|sukha|lobha	yat here is the conjunction 'that'; DCS's indeclinable yat kept, FORMAT.md silent
+1:46:1	A	mad|apratīkāra|aśastra	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+1:47:0	B	saṃjaya	speaker line DCS has no token for; pass B's lemma is right
+1:47:1	B	vac	speaker line DCS has no token for; pass B's lemma is right
+1:47:4	A	rathopastha	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+3:1:10	A	niyojay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:2:0	B	vyāmiśra|iva	our text reads iva (DCS edition eva); lemma for our word is iva
+3:2:3	A	mohay|iva	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:3:5	A	mad|anagha	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:3:7	A	sāṃkhya	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:4:1	A	karman|anārambha|naiṣkarmya	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:5:2	A	kaścit|kṣaṇa|api	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:5:5	A	kāray	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:5:6	A	hi|avaśa	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:6:0	A	karmendriya	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+3:7:3	A	karmendriya	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+3:8:6	A	hi|akarman	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:10:7	C	yuṣmad|as|iṣ|kāmaduh	vaḥ is yuṣmad per FORMAT.md (A has tvad); astu is the imperative of as, so B's extra 'tu' is not in the word; kāmaduh kept whole as DCS lists it
+3:11:0	A	deva|bhāvay|idam	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:11:3	A	bhāvay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:11:4	B	yuṣmad	FORMAT.md lists yuṣmad for second-person plural (vaḥ); DCS's tvad is the same analysis under another stem
+3:11:6	A	bhāvay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:12:1	B	yuṣmad	FORMAT.md lists yuṣmad for second-person plural (vaḥ); DCS's tvad is the same analysis under another stem
+3:12:4	A	yajña|bhāvay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:13:0	B	yajña|śiṣ|āśin	FORMAT.md: past participles go under their root; śiṣṭa (left over) -> śiṣ
+3:13:1	B	as	santaḥ is the present participle of as; FORMAT.md puts participles under the root
+3:14:2	A	parjanya|anna|sambhava	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:15:3	A	brahman|akṣara|samudbhava	akṣara 'imperishable' is a DCS headword; METHOD-CHANGES item 2 keeps it whole
+3:15:4	B	tad|sarva|gam	FORMAT.md puts tasmāt under tad; DCS keeps tasmāt as its own indeclinable
+3:15:6	A	nityam	nityam here is the adverb 'ever'; DCS's indeclinable kept
+3:16:1	A	pravartay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:16:3	A	na|anuvartay|iha	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:16:5	A	aghāyu|indriya|ārāma	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:17:6	B	kṛ	kāryam is the gerundive of kṛ; FORMAT.md puts gerundives under the root
+3:18:3	A	na|akṛta|iha	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:18:4	A	kaścana	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+3:18:8	A	kaścit|artha|vyapāśraya	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:19:0	B	tad|a|sañj	FORMAT.md puts tasmāt under tad; DCS keeps tasmāt as its own indeclinable
+3:19:8	A	pūruṣa	surface pūruṣa; DCS has the headword pūruṣa; keep DCS
+3:20:4	A	loka|saṃgraha|eva|api	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:22:6	A	kaścana	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+3:22:7	A	na|anavāpta|avāp	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:23:5	A	karman|atandrita	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:24:6	A	saṃkara	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:25:5	A	kṛ|vid|tathā|a|sañj|cikīrṣu|loka|saṃgraha	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:26:2	A	janay|ajña	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:26:4	A	joṣay|sarva|karman	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:26:5	B	vid|yuj	vidvān is the perfect participle of vid; FORMAT.md puts participles under the root (DCS itself gives vid at 3:25:5)
+3:27:5	A	ahaṃkāra|vimuh|ātman	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:27:6	B	kartṛ|mad|iti	kartā aham iti = kartṛ + mad + iti; A lost aham and gave the agent noun kartṛ as kṛ
+3:29:0	A	prakṛti|guṇa|sammuh	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:29:3	A	tad|akṛtsna|vid	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:29:5	A	vicālay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:30:4	A	nirāśī|nirmama	nirāśī/nirāśis are the same stem; FORMAT.md silent, spell as DCS
+3:31:2	A	mata|idam	matam here is the noun 'teaching'; DCS's headword mata kept (FORMAT.md's participle rule is for verbal/adjectival use)
+3:31:3	A	nityam|anuṣṭhā	nityam here is the adverb 'constantly'; DCS's indeclinable kept
+3:31:5	A	śraddhāvat|anasūyat	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:32:4	A	mata	matam here is the noun 'teaching'; DCS's headword mata kept
+3:32:6	A	naś|acetas	METHOD-CHANGES item 2: DCS lists the negated word whole as its own headword; B split off a-
+3:33:3	A	prakṛti|jñānavat|api	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:33:8	A	ka	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:35:0	A	śreyas|svadharma	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+3:35:3	A	svadharma	DCS keeps this compound whole as a dictionary headword; FORMAT.md silent, so keep DCS (B's cut is the same analysis)
+3:36:3	A	ka	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:36:7	A	pūruṣa	surface pūruṣa; DCS has the headword pūruṣa; keep DCS
+3:36:11	A	niyojay	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:40:3	A	etad|vimohay|etad	same analysis written two ways (stem spelling, causative stem, DCS pronoun/indeclinable form); FORMAT.md silent, so keep DCS with its dictionary id
+3:41:0	C	tad|tvad|indriya|ādau	tasmāt under tad per FORMAT.md; ādau kept as DCS's indeclinable (B's ādi is the same word under its stem)
+3:41:5	B	hi|enad	hy-enaṃ holds hi + enad; A lost the hi (script put the token elsewhere)
+#DONE 139

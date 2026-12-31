@@ -1,0 +1,647 @@
+## 1:1
+Devanagari: ॐ धृतराष्ट्र उवाच । धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः । मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥
+IAST: ॐ dhṛtarāṣṭra uvāca । dharmakṣetre kurukṣetre samavetā yuyutsavaḥ । māmakāḥ pāṇḍavāścaiva kimakurvata sañjaya ॥
+Besant (English, for sense only): Dhritarâshtra said: On the holy plain, on the field of Kuru, gathered together, eager for battle, what did they, O Sanjaya, my people and the Pândavas?
+1:1:0	ॐ	ॐ	oṃ = a word of solemn affirmation and respectful assent
+1:1:1	धृतराष्ट्र	dhṛtarāṣṭra	dhṛtarāṣṭra = Dhṛtarāṣṭra
+1:1:2	उवाच	uvāca	dharma = duty; right way
+1:1:3	धर्मक्षेत्रे	dharmakṣetre	dharma = duty; right way | kṣetra = field
+1:1:4	कुरुक्षेत्रे	kurukṣetre	kurukṣetra = Kurukṣetra
+1:1:5	समवेता	samavetā	samave = meet
+1:1:6	युयुत्सवः	yuyutsavaḥ	yuyutsu = pugnacious
+1:1:7	मामकाः	māmakāḥ	māmaka = mine
+1:1:8	पाण्डवाश्चैव	pāṇḍavāścaiva	pāṇḍava = Pāṇḍava | ca = and | eva = indeed; surely
+1:1:9	किमकुर्वत	kimakurvata	ka = who; what | kṛ = do; make
+1:1:10	सञ्जय	sañjaya	saṃjaya = Sañjaya (the narrator)
+
+## 1:2
+Devanagari: सञ्जय उवाच । दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा । आचार्यमुपसङ्गम्य राजा वचनमब्रवीत् ॥
+IAST: sañjaya uvāca । dṛṣṭvā tu pāṇḍavānīkaṃ vyūḍhaṃ duryodhanastadā । ācāryamupasaṅgamya rājā vacanamabravīt ॥
+Besant (English, for sense only): Sanjaya said: Having seen arrayed the army of the Pândavas, the Prince Duryodhana approached his teacher, and spake these words:
+1:2:0	सञ्जय	sañjaya	saṃjaya = Sañjaya (the narrator)
+1:2:1	उवाच	uvāca	vac = say; call
+1:2:2	दृष्ट्वा	dṛṣṭvā	dṛś = see
+1:2:3	तु	tu	tu = now; but
+1:2:4	पाण्डवानीकं	pāṇḍavānīkaṃ	pāṇḍava = Pāṇḍava | anīka = army
+1:2:5	व्यूढं	vyūḍhaṃ	vyūh = arrange
+1:2:6	दुर्योधनस्तदा	duryodhanastadā	duryodhana = Duryodhana | tadā = at that time; then
+1:2:7	आचार्यमुपसङ्गम्य	ācāryamupasaṅgamya	ācārya = guru | upasaṃgam = approach
+1:2:8	राजा	rājā	rājan = king
+1:2:9	वचनमब्रवीत्	vacanamabravīt	vacana = statement | brū = tell
+
+## 1:3
+Devanagari: पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम् । व्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता ॥
+IAST: paśyaitāṃ pāṇḍuputrāṇāmācārya mahatīṃ camūm । vyūḍhāṃ drupadaputreṇa tava śiṣyeṇa dhīmatā ॥
+Besant (English, for sense only): "Behold this mighty host of the sons of Pându, O teacher, arrayed by the son of Drupada, thy wise disciple.
+1:3:0	पश्यैतां	paśyaitāṃ	paś = see; watch | etad = this; he,she,it (pers. pron.)
+1:3:1	पाण्डुपुत्राणामाचार्य	pāṇḍuputrāṇāmācārya	pāṇḍu = Pāṇḍu | putra = son | ācārya = guru
+1:3:2	महतीं	mahatīṃ	mahat = great; large
+1:3:3	चमूम्	camūm	camū = army
+1:3:4	व्यूढां	vyūḍhāṃ	vyūh = arrange
+1:3:5	द्रुपदपुत्रेण	drupadaputreṇa	drupada = Drupada | putra = son
+1:3:6	तव	tava	tvad = you
+1:3:7	शिष्येण	śiṣyeṇa	śiṣya = pupil; disciple
+1:3:8	धीमता	dhīmatā	dhīmat = wise
+
+## 1:4
+Devanagari: अत्र शूरा महेष्वासा भीमार्जुनसमा युधि । युयुधानो विराटश्च द्रुपदश्च महारथः ॥
+IAST: atra śūrā maheṣvāsā bhīmārjunasamā yudhi । yuyudhāno virāṭaśca drupadaśca mahārathaḥ ॥
+Besant (English, for sense only): Heroes are these, mighty bowmen, to Bhîma and Arjuna equal in battle: Yuyudhâna, Virâta, and Drupada of the great car.
+1:4:0	अत्र	atra	atra = there; here
+1:4:1	शूरा	śūrā	śūra = hero
+1:4:2	महेष्वासा	maheṣvāsā	mahat = great; large | iṣvāsa = archer
+1:4:3	भीमार्जुनसमा	bhīmārjunasamā	bhīma = Bhīmasena | arjuna = Arjuna | sama = equal
+1:4:4	युधि	yudhi	yudh = battle
+1:4:5	युयुधानो	yuyudhāno	yuyudhāna = Yuyudhāna
+1:4:6	विराटश्च	virāṭaśca	virāṭa = Virāṭa | ca = and
+1:4:7	द्रुपदश्च	drupadaśca	drupada = Drupada | ca = and
+1:4:8	महारथः	mahārathaḥ	mahat = great; large | ratha = a chariot; car
+
+## 1:5
+Devanagari: धृष्टकेतुश्चेकितानः काशिराजश्च वीर्यवान् । पुरुजित्कुन्तिभोजश्च शैब्यश्च नरपुङ्गवः ॥
+IAST: dhṛṣṭaketuścekitānaḥ kāśirājaśca vīryavān । purujitkuntibhojaśca śaibyaśca narapuṅgavaḥ ॥
+Besant (English, for sense only): Drishtaketu, Chekitâna and the valiant King of Kâshi, Purujit and Kuntibhoja, and Shaivya, bull among men;
+1:5:0	धृष्टकेतुश्चेकितानः	dhṛṣṭaketuścekitānaḥ	dhṛṣṭaketu = Dhṛṣṭaketu | cekitāna = Cekitāna
+1:5:1	काशिराजश्च	kāśirājaśca	kāśi = Benares | rāja = king | ca = and
+1:5:2	वीर्यवान्	vīryavān	vīryavat = heroic
+1:5:3	पुरुजित्कुन्तिभोजश्च	purujitkuntibhojaśca	purujit = Purujit | kuntibhoja = Kuntibhoja | ca = and
+1:5:4	शैब्यश्च	śaibyaśca	śaibya = Śaibya | ca = and
+1:5:5	नरपुङ्गवः	narapuṅgavaḥ	nara = man | puṃgava = best
+
+## 1:6
+Devanagari: युधामन्युश्च विक्रान्त उत्तमौजाश्च वीर्यवान् । सौभद्रो द्रौपदेयाश्च सर्व एव महारथाः ॥
+IAST: yudhāmanyuśca vikrānta uttamaujāśca vīryavān । saubhadro draupadeyāśca sarva eva mahārathāḥ ॥
+Besant (English, for sense only): Yudhâmanyu the strong, and Uttamaujas the brave; Saubhadra and the Draupadeyas, all of great cars.
+1:6:0	युधामन्युश्च	yudhāmanyuśca	yudhāmanyu = Yudhāmanyu | ca = and
+1:6:1	विक्रान्त	vikrānta	vikram = act heroicly
+1:6:2	उत्तमौजाश्च	uttamaujāśca	uttamaujas = Uttamaujas | ca = and
+1:6:3	वीर्यवान्	vīryavān	vīryavat = heroic
+1:6:4	सौभद्रो	saubhadro	saubhadra = Abhimanyu
+1:6:5	द्रौपदेयाश्च	draupadeyāśca	draupadeya = Draupadeya | ca = and
+1:6:6	सर्व	sarva	sarva = all; each
+1:6:7	एव	eva	eva = indeed; surely
+1:6:8	महारथाः	mahārathāḥ	mahat = great; large | ratha = a chariot; car
+
+## 1:7
+Devanagari: अस्माकं तु विशिष्टा ये तान्निबोध द्विजोत्तम । नायका मम सैन्यस्य संज्ञार्थं तान्ब्रवीमि ते ॥
+IAST: asmākaṃ tu viśiṣṭā ye tānnibodha dvijottama । nāyakā mama sainyasya saṃjñārthaṃ tānbravīmi te ॥
+Besant (English, for sense only): Know further all those who are our chiefs, O best of the twice-born, the leaders of my army; these I name to thee for thy information:
+1:7:0	अस्माकं	asmākaṃ	asmad = we, us (the first-person plural pronoun)
+1:7:1	तु	tu	tu = now; but
+1:7:2	विशिष्टा	viśiṣṭā	viśiṣ = excel
+1:7:3	ये	ye	yad = who; which
+1:7:4	तान्निबोध	tānnibodha	dvijottama = Brahmin
+1:7:5	द्विजोत्तम	dvijottama	tad = that; he, she, it | nibudh = come to know
+1:7:6	नायका	nāyakā	nāyaka = leader
+1:7:7	मम	mama	mad = I
+1:7:8	सैन्यस्य	sainyasya	sainya = Karṇa
+1:7:9	संज्ञार्थं	saṃjñārthaṃ	saṃjñā = name | artha = wealth; purpose
+1:7:10	तान्ब्रवीमि	tānbravīmi	tad = that; he, she, it | brū = tell
+1:7:11	ते	te	tvad = you
+
+## 1:8
+Devanagari: भवान्भीष्मश्च कर्णश्च कृपश्च समितिञ्जयः । अश्वत्थामा विकर्णश्च सौमदत्तिस्तथैव च ॥
+IAST: bhavānbhīṣmaśca karṇaśca kṛpaśca samitiñjayaḥ । aśvatthāmā vikarṇaśca saumadattistathaiva ca ॥
+Besant (English, for sense only): Thou, Lord, and Bhîshma, and Karna and Kripa, conquering in battle; Ashvatthâmâ, Vikarna, and Saumadatti also;
+1:8:0	भवान्भीष्मश्च	bhavānbhīṣmaśca	bhavat = honorable | bhīṣma = Bhīṣma | ca = and
+1:8:1	कर्णश्च	karṇaśca	karṇa = Karṇa | ca = and
+1:8:2	कृपश्च	kṛpaśca	kṛpa = Kṛpa | ca = and
+1:8:3	समितिञ्जयः	samitiñjayaḥ	samitiṃjaya = victorious
+1:8:4	अश्वत्थामा	aśvatthāmā	aśvatthāman = Aśvatthāman
+1:8:5	विकर्णश्च	vikarṇaśca	vikarṇa = Vikarṇa | ca = and
+1:8:6	सौमदत्तिस्तथैव	saumadattistathaiva	saumadatti = patr. from soma-datta; = Bhūriśravas | tathā = so; thus | eva = indeed; surely
+1:8:7	च	ca	ca = and
+
+## 1:9
+Devanagari: अन्ये च बहवः शूरा मदर्थे त्यक्तजीविताः । नानाशस्त्रप्रहरणाः सर्वे युद्धविशारदाः ॥
+IAST: anye ca bahavaḥ śūrā madarthe tyaktajīvitāḥ । nānāśastrapraharaṇāḥ sarve yuddhaviśāradāḥ ॥
+Besant (English, for sense only): And many others, heroes, for my sake renouncing their lives, with divers weapons and missiles, and all well-skilled in war.
+1:9:0	अन्ये	anye	anya = other
+1:9:1	च	ca	ca = and
+1:9:2	बहवः	bahavaḥ	bahu = much; many
+1:9:3	शूरा	śūrā	śūra = hero
+1:9:4	मदर्थे	madarthe	mad = I | artha = wealth; purpose
+1:9:5	त्यक्तजीविताः	tyaktajīvitāḥ	tyaj = abandon | jīvita = life
+1:9:6	नानाशस्त्रप्रहरणाः	nānāśastrapraharaṇāḥ	nānā = many | śastra = weapon | praharaṇa = weapon
+1:9:7	सर्वे	sarve	sarva = all; each
+1:9:8	युद्धविशारदाः	yuddhaviśāradāḥ	yuddha = fight; war | viśārada = conversant
+
+## 1:10
+Devanagari: अपर्याप्तं तदस्माकं बलं भीष्माभिरक्षितम् । पर्याप्तं त्विदमेतेषां बलं भीमाभिरक्षितम् ॥
+IAST: aparyāptaṃ tadasmākaṃ balaṃ bhīṣmābhirakṣitam । paryāptaṃ tvidameteṣāṃ balaṃ bhīmābhirakṣitam ॥
+Besant (English, for sense only): Yet insufficient seems this army of ours, though marshalled by Bhîshma, while that army of theirs seems sufficient, though marshalled by Bhîma;
+1:10:0	अपर्याप्तं	aparyāptaṃ	aparyāpta = inadequate
+1:10:1	तदस्माकं	tadasmākaṃ	tad = that; he, she, it | asmad = we, us (the first-person plural pronoun)
+1:10:2	बलं	balaṃ	bala = army
+1:10:3	भीष्माभिरक्षितम्	bhīṣmābhirakṣitam	bhīṣma = Bhīṣma | abhirakṣ = guard
+1:10:4	पर्याप्तं	paryāptaṃ	paryāp = complete
+1:10:5	त्विदमेतेषां	tvidameteṣāṃ	tu = now; but | idam = this | etad = this; he,she,it (pers. pron.)
+1:10:6	बलं	balaṃ	bala = army
+1:10:7	भीमाभिरक्षितम्	bhīmābhirakṣitam	bhīma = Bhīmasena | abhirakṣ = guard
+
+## 1:11
+Devanagari: अयनेषु च सर्वेषु यथाभागमवस्थिताः । भीष्ममेवाभिरक्षन्तु भवन्तः सर्व एव हि ॥ ॥
+IAST: ayaneṣu ca sarveṣu yathābhāgamavasthitāḥ । bhīṣmamevābhirakṣantu bhavantaḥ sarva eva hi ॥ ॥
+Besant (English, for sense only): Therefore in the rank and file let all, standing firmly in their respective divisions, guard Bhîshma, even all ye generals.
+1:11:0	अयनेषु	ayaneṣu	ayana = position
+1:11:1	च	ca	ca = and
+1:11:2	सर्वेषु	sarveṣu	sarva = all; each
+1:11:3	यथाभागमवस्थिताः	yathābhāgamavasthitāḥ	yathābhāgam = according to shares or portions; each according to his share | avasthā = stand
+1:11:4	भीष्ममेवाभिरक्षन्तु	bhīṣmamevābhirakṣantu	bhīṣma = Bhīṣma | eva = indeed; surely | abhirakṣ = guard
+1:11:5	भवन्तः	bhavantaḥ	bhavat = honorable
+1:11:6	सर्व	sarva	sarva = all; each
+1:11:7	एव	eva	eva = indeed; surely
+1:11:8	हि	hi	hi = for; indeed
+
+## 1:12
+Devanagari: तस्य सञ्जनयन्हर्षं कुरुवृद्धः पितामहः । सिंहनादं विनद्योच्चैः शङ्खं दध्मौ प्रतापवान् ॥
+IAST: tasya sañjanayanharṣaṃ kuruvṛddhaḥ pitāmahaḥ । siṃhanādaṃ vinadyoccaiḥ śaṅkhaṃ dadhmau pratāpavān ॥
+Besant (English, for sense only): To enhearten him, the Ancient of the Kurus, the Grandsire, the glorious, blew his conch, sounding on high a lion's roar.
+1:12:0	तस्य	tasya	tad = that; he, she, it
+1:12:1	सञ्जनयन्हर्षं	sañjanayanharṣaṃ	saṃjanay = increase | harṣa = excitement
+1:12:2	कुरुवृद्धः	kuruvṛddhaḥ	kuruvṛddha = Bhīṣma
+1:12:3	पितामहः	pitāmahaḥ	pitāmaha = paternal grandfather; Bhīṣma
+1:12:4	सिंहनादं	siṃhanādaṃ	siṃhanāda = war cry
+1:12:5	विनद्योच्चैः	vinadyoccaiḥ	vinad = shout | uccais = loudly
+1:12:6	शङ्खं	śaṅkhaṃ	śaṅkha = conch
+1:12:7	दध्मौ	dadhmau	dham = blow
+1:12:8	प्रतापवान्	pratāpavān	pratāpavat = heroic
+
+## 1:13
+Devanagari: ततः शङ्खाश्च भेर्यश्च पणवानकगोमुखाः । सहसैवाभ्यहन्यन्त स शब्दस्तुमुलोऽभवत् ॥
+IAST: tataḥ śaṅkhāśca bheryaśca paṇavānakagomukhāḥ । sahasaivābhyahanyanta sa śabdastumulo'bhavat ॥
+Besant (English, for sense only): Then conches and kettledrums, tabors and drums and cowhorns, suddenly blared forth, and the sound was tumultuous.
+1:13:0	ततः	tataḥ	tatas = then; than that
+1:13:1	शङ्खाश्च	śaṅkhāśca	śaṅkha = conch | ca = and
+1:13:2	भेर्यश्च	bheryaśca	bherī = kettle | ca = and
+1:13:3	पणवानकगोमुखाः	paṇavānakagomukhāḥ	paṇava = drum | ānaka = Ānaka | gomukha = gomukha
+1:13:4	सहसैवाभ्यहन्यन्त	sahasaivābhyahanyanta	sahasā = forcibly | eva = indeed; surely | abhihan = beat
+1:13:5	स	sa	tad = that; he, she, it
+1:13:6	शब्दस्तुमुलोऽभवत्	śabdastumulo'bhavat	śabda = sound | tumula = noisy | bhū = exist; become
+
+## 1:14
+Devanagari: ततः श्वेतैर्हयैर्युक्ते महति स्यन्दने स्थितौ । माधवः पाण्डवश्चैव दिव्यौ शङ्खौ प्रदध्मतुः ॥
+IAST: tataḥ śvetairhayairyukte mahati syandane sthitau । mādhavaḥ pāṇḍavaścaiva divyau śaṅkhau pradadhmatuḥ ॥
+Besant (English, for sense only): Then, stationed in their great war-chariot, yoked to white horses, Mâdhava and the son of Pându blew their divine conches.
+1:14:0	ततः	tataḥ	tatas = then; than that
+1:14:1	श्वेतैर्हयैर्युक्ते	śvetairhayairyukte	śveta = white | haya = horse | yuj = join; make ready
+1:14:2	महति	mahati	mahat = great; large
+1:14:3	स्यन्दने	syandane	syandana = chariot
+1:14:4	स्थितौ	sthitau	sthā = stand; be firm
+1:14:5	माधवः	mādhavaḥ	mādhava = Krishna
+1:14:6	पाण्डवश्चैव	pāṇḍavaścaiva	pāṇḍava = Pāṇḍava | ca = and | eva = indeed; surely
+1:14:7	दिव्यौ	divyau	divya = divine
+1:14:8	शङ्खौ	śaṅkhau	śaṅkha = conch
+1:14:9	प्रदध्मतुः	pradadhmatuḥ	pradham = blow
+
+## 1:15
+Devanagari: पाञ्चजन्यं हृषीकेशो देवदत्तं धनञ्जयः । पौण्ड्रं दध्मौ महाशङ्खं भीमकर्मा वृकोदरः ॥
+IAST: pāñcajanyaṃ hṛṣīkeśo devadattaṃ dhanañjayaḥ । pauṇḍraṃ dadhmau mahāśaṅkhaṃ bhīmakarmā vṛkodaraḥ ॥
+Besant (English, for sense only): Pânchajanya by Hrishîkesha, and Devadatta by Dhananjaya. Vrikodara of terrible deeds blew his mighty conch, Paundra;
+1:15:0	पाञ्चजन्यं	pāñcajanyaṃ	pāñcajanya = Pāñcajanya
+1:15:1	हृषीकेशो	hṛṣīkeśo	hṛṣīkeśa = lord of the senses (Krishna)
+1:15:2	देवदत्तं	devadattaṃ	devadatta = Devadatta
+1:15:3	धनञ्जयः	dhanañjayaḥ	dhanaṃjaya = Dhanaṃjaya (name of Arjuna)
+1:15:4	पौण्ड्रं	pauṇḍraṃ	pauṇḍra = Pauṇḍra
+1:15:5	दध्मौ	dadhmau	dham = blow
+1:15:6	महाशङ्खं	mahāśaṅkhaṃ	mahat = great; large | śaṅkha = conch
+1:15:7	भीमकर्मा	bhīmakarmā	bhīma = terrific | karman = act; action
+1:15:8	वृकोदरः	vṛkodaraḥ	vṛkodara = Bhīmasena
+
+## 1:16
+Devanagari: अनन्तविजयं राजा कुन्तीपुत्रो युधिष्ठिरः । नकुलः सहदेवश्च सुघोषमणिपुष्पकौ ॥
+IAST: anantavijayaṃ rājā kuntīputro yudhiṣṭhiraḥ । nakulaḥ sahadevaśca sughoṣamaṇipuṣpakau ॥
+Besant (English, for sense only): The King Yudhishthira, the son of Kuntî, blew Anantavijaya; Nakula and Sahadeva, Sughosha and Manipushpaka.
+1:16:0	अनन्तविजयं	anantavijayaṃ	anantavijaya = Anantavijaya
+1:16:1	राजा	rājā	rājan = king
+1:16:2	कुन्तीपुत्रो	kuntīputro	kuntī = Pṛthā | putra = son
+1:16:3	युधिष्ठिरः	yudhiṣṭhiraḥ	yudhiṣṭhira = Yudhiṣṭhira
+1:16:4	नकुलः	nakulaḥ	nakula = Nakula
+1:16:5	सहदेवश्च	sahadevaśca	sahadeva = Sahadeva | ca = and
+1:16:6	सुघोषमणिपुष्पकौ	sughoṣamaṇipuṣpakau	sughoṣa = Sughoṣa | maṇipuṣpaka = Maṇipuṣpaka
+
+## 1:17
+Devanagari: काश्यश्च परमेष्वासः शिखण्डी च महारथः । धृष्टद्युम्नो विराटश्च सात्यकिश्चापराजितः ॥
+IAST: kāśyaśca parameṣvāsaḥ śikhaṇḍī ca mahārathaḥ । dhṛṣṭadyumno virāṭaśca sātyakiścāparājitaḥ ॥
+Besant (English, for sense only): And Kâshya, of the great bow and Shikhandî, the mighty car-warrior, Drishtadyumna and Virâta and Sâtyaki, the unconquered.
+1:17:0	काश्यश्च	kāśyaśca	kāśya = Kāśya | ca = and
+1:17:1	परमेष्वासः	parameṣvāsaḥ	parama = excellent | iṣvāsa = archer
+1:17:2	शिखण्डी	śikhaṇḍī	śikhaṇḍin = Śikhaṇḍin
+1:17:3	च	ca	ca = and
+1:17:4	महारथः	mahārathaḥ	mahat = great; large | ratha = a chariot; car
+1:17:5	धृष्टद्युम्नो	dhṛṣṭadyumno	dhṛṣṭadyumna = Dhṛṣṭadyumna
+1:17:6	विराटश्च	virāṭaśca	virāṭa = Virāṭa | ca = and
+1:17:7	सात्यकिश्चापराजितः	sātyakiścāparājitaḥ	sātyaki = Yuyudhāna | ca = and | aparājita = unbeaten
+
+## 1:18
+Devanagari: द्रुपदो द्रौपदेयाश्च सर्वशः पृथिवीपते । सौभद्रश्च महाबाहुः शङ्खान्दध्मुः पृथक्पृथक् ॥
+IAST: drupado draupadeyāśca sarvaśaḥ pṛthivīpate । saubhadraśca mahābāhuḥ śaṅkhāndadhmuḥ pṛthakpṛthak ॥
+Besant (English, for sense only): Drupada and the Draupadeyas, O Lord of earth, and Saubhadra, the mighty-armed, on all sides their several conches blew.
+1:18:0	द्रुपदो	drupado	drupada = Drupada
+1:18:1	द्रौपदेयाश्च	draupadeyāśca	draupadeya = Draupadeya | ca = and
+1:18:2	सर्वशः	sarvaśaḥ	sarvaśas = wholly; completely
+1:18:3	पृथिवीपते	pṛthivīpate	pṛthivīpati = king
+1:18:4	सौभद्रश्च	saubhadraśca	saubhadra = Abhimanyu | ca = and
+1:18:5	महाबाहुः	mahābāhuḥ	mahat = great; large | bāhu = arm
+1:18:6	शङ्खान्दध्मुः	śaṅkhāndadhmuḥ	śaṅkha = conch | dham = blow
+1:18:7	पृथक्पृथक्	pṛthakpṛthak	pṛthak = each; individually | pṛthak = each; individually
+
+## 1:19
+Devanagari: स घोषो धार्तराष्ट्राणां हृदयानि व्यदारयत् । नभश्च पृथिवीं चैव तुमुलो व्यनुनादयन् ॥
+IAST: sa ghoṣo dhārtarāṣṭrāṇāṃ hṛdayāni vyadārayat । nabhaśca pṛthivīṃ caiva tumulo vyanunādayan ॥
+Besant (English, for sense only): That tumultuous uproar rent the hearts of the sons of Dhritarâshtra, filling the earth and sky with sound.
+1:19:0	स	sa	tad = that; he, she, it
+1:19:1	घोषो	ghoṣo	ghoṣa = sound
+1:19:2	धार्तराष्ट्राणां	dhārtarāṣṭrāṇāṃ	dhārtarāṣṭra = sons of Dhṛtarāṣṭra
+1:19:3	हृदयानि	hṛdayāni	hṛdaya = heart
+1:19:4	व्यदारयत्	vyadārayat	vidāray = pierce
+1:19:5	नभश्च	nabhaśca	nabhas = sky | ca = and
+1:19:6	पृथिवीं	pṛthivīṃ	pṛthivī = Earth
+1:19:7	चैव	caiva	ca = and | eva = indeed; surely
+1:19:8	तुमुलो	tumulo	tumula = noisy
+1:19:9	व्यनुनादयन्	vyanunādayan	vyanunāday = resound
+
+## 1:20
+Devanagari: अथ व्यवस्थितान्दृष्ट्वा धार्तराष्ट्रान्कपिध्वजः । प्रवृत्ते शस्त्रसम्पाते धनुरुद्यम्य पाण्डवः ॥
+IAST: atha vyavasthitāndṛṣṭvā dhārtarāṣṭrānkapidhvajaḥ । pravṛtte śastrasampāte dhanurudyamya pāṇḍavaḥ ॥
+Besant (English, for sense only): Then, beholding the sons of Dhritarâshtra standing arrayed, and flight of missiles about to begin, he whose crest is an ape, the son of Pându, took up his bow,
+1:20:0	अथ	atha	atha = but; now
+1:20:1	व्यवस्थितान्दृष्ट्वा	vyavasthitāndṛṣṭvā	vyavasthā = stay | dṛś = see
+1:20:2	धार्तराष्ट्रान्कपिध्वजः	dhārtarāṣṭrānkapidhvajaḥ	dhārtarāṣṭra = sons of Dhṛtarāṣṭra | kapidhvaja = Arjuna
+1:20:3	प्रवृत्ते	pravṛtte	pravṛt = begin; issue
+1:20:4	शस्त्रसम्पाते	śastrasampāte	śastra = weapon | sampāta = collision
+1:20:5	धनुरुद्यम्य	dhanurudyamya	dhanus = bow | udyam = raise; prepare
+1:20:6	पाण्डवः	pāṇḍavaḥ	pāṇḍava = Pāṇḍava
+
+## 1:21
+Devanagari: हृषीकेशं तदा वाक्यमिदमाह महीपते । अर्जुन उवाच । सेनयोरुभयोर्मध्ये रथं स्थापय मेऽच्युत ॥
+IAST: hṛṣīkeśaṃ tadā vākyamidamāha mahīpate । arjuna uvāca । senayorubhayormadhye rathaṃ sthāpaya me'cyuta ॥
+Besant (English, for sense only): And spake this word to Hrishîkesha, O Lord of Earth: Arjuna said: In the midst, between the two armies, stay my chariot, O Achyuta,
+1:21:0	हृषीकेशं	hṛṣīkeśaṃ	hṛṣīkeśa = lord of the senses (Krishna)
+1:21:1	तदा	tadā	tadā = at that time; then
+1:21:2	वाक्यमिदमाह	vākyamidamāha	vākya = speech; words | idam = this | ah = say
+1:21:3	महीपते	mahīpate	mahīpati = king
+1:21:4	अर्जुन	arjuna	arjuna = Arjuna
+1:21:5	उवाच	uvāca	vac = say; call
+1:21:6	सेनयोरुभयोर्मध्ये	senayorubhayormadhye	senā = army | ubhaya = both | madhya = midst
+1:21:7	रथं	rathaṃ	ratha = a chariot; car
+1:21:8	स्थापय	sthāpaya	sthāpay = put
+1:21:9	मेऽच्युत	me'cyuta	mad = I | acyuta = Krishna
+
+## 1:22
+Devanagari: यावदेतान्निरीक्षेऽहं योद्‌धुकामानवस्थितान् । कैर्मया सह योद्धव्यमस्मिन्रणसमुद्यमे ॥
+IAST: yāvadetānnirīkṣe'haṃ yod‌dhukāmānavasthitān । kairmayā saha yoddhavyamasminraṇasamudyame ॥
+Besant (English, for sense only): That I may behold these standing, longing for battle, with whom I must strive in this outbreaking war,
+1:22:0	यावदेतान्निरीक्षेऽहं	yāvadetānnirīkṣe'haṃ	yāvat = so | etad = this; he,she,it (pers. pron.) | nirīkṣ = watch | mad = I
+1:22:1	योद्‌धुकामानवस्थितान्	yod‌dhukāmānavasthitān	yudh = battle | kāma = desire | avasthā = stand
+1:22:2	कैर्मया	kairmayā	ka = who; what | mad = I
+1:22:3	सह	saha	saha = with
+1:22:4	योद्धव्यमस्मिन्रणसमुद्यमे	yoddhavyamasminraṇasamudyame	yudh = fight | idam = this | raṇa = battle; fight | samudyama = battle
+
+## 1:23
+Devanagari: योत्स्यमानानवेक्षेऽहं य एतेऽत्र समागताः । धार्तराष्ट्रस्य दुर्बुद्धेर्युद्धे प्रियचिकीर्षवः ॥
+IAST: yotsyamānānavekṣe'haṃ ya ete'tra samāgatāḥ । dhārtarāṣṭrasya durbuddheryuddhe priyacikīrṣavaḥ ॥
+Besant (English, for sense only): And gaze on those here gathered together ready to fight, desirous of pleasing in battle the evil-minded son of Dhritarâshtra.
+1:23:0	योत्स्यमानानवेक्षेऽहं	yotsyamānānavekṣe'haṃ	yudh = fight | avekṣ = look at; consider | mad = I
+1:23:1	य	ya	yad = who; which
+1:23:2	एतेऽत्र	ete'tra	etad = this; he,she,it (pers. pron.) | atra = there; here
+1:23:3	समागताः	samāgatāḥ	samāgam = meet
+1:23:4	धार्तराष्ट्रस्य	dhārtarāṣṭrasya	dhārtarāṣṭra = sons of Dhṛtarāṣṭra
+1:23:5	दुर्बुद्धेर्युद्धे	durbuddheryuddhe	durbuddhi = stupid | yuddha = fight; war
+1:23:6	प्रियचिकीर्षवः	priyacikīrṣavaḥ	priya = wanted; pleasant | cikīrṣu = wanting
+
+## 1:24
+Devanagari: सञ्जय उवाच । एवमुक्तो हृषीकेशो गुडाकेशेन भारत । सेनयोरुभयोर्मध्ये स्थापयित्वा रथोत्तमम् ॥
+IAST: sañjaya uvāca । evamukto hṛṣīkeśo guḍākeśena bhārata । senayorubhayormadhye sthāpayitvā rathottamam ॥
+Besant (English, for sense only): Sanjaya said: Thus addressed by Gudâkesha, Hrishîkesha, O Bhârata, having stayed that best of chariots in the midst, between the two armies,
+1:24:0	सञ्जय	sañjaya	saṃjaya = Sañjaya (the narrator)
+1:24:1	उवाच	uvāca	vac = say; call
+1:24:2	एवमुक्तो	evamukto	evam = so | vac = say; call
+1:24:3	हृषीकेशो	hṛṣīkeśo	hṛṣīkeśa = lord of the senses (Krishna)
+1:24:4	गुडाकेशेन	guḍākeśena	guḍākeśa = thick-haired one (Arjuna)
+1:24:5	भारत	bhārata	bhārata = descendant of Bharata
+1:24:6	सेनयोरुभयोर्मध्ये	senayorubhayormadhye	senā = army | ubhaya = both | madhya = midst
+1:24:7	स्थापयित्वा	sthāpayitvā	sthāpay = put
+1:24:8	रथोत्तमम्	rathottamam	ratha = a chariot; car | uttama = best
+
+## 1:25
+Devanagari: भीष्मद्रोणप्रमुखतः सर्वेषां च महीक्षिताम् । उवाच पार्थ पश्यैतान्समवेतान्कुरूनिति ॥
+IAST: bhīṣmadroṇapramukhataḥ sarveṣāṃ ca mahīkṣitām । uvāca pārtha paśyaitānsamavetānkurūniti ॥
+Besant (English, for sense only): Over against Bhîshma, Drona and all the rulers of the world, said: "O Pârtha, behold these Kurus gathered together."
+1:25:0	भीष्मद्रोणप्रमुखतः	bhīṣmadroṇapramukhataḥ	bhīṣma = Bhīṣma | droṇa = Droṇa | pramukhatas = in front of
+1:25:1	सर्वेषां	sarveṣāṃ	sarva = all; each
+1:25:2	च	ca	ca = and
+1:25:3	महीक्षिताम्	mahīkṣitām	mahīkṣit = king
+1:25:4	उवाच	uvāca	vac = say; call
+1:25:5	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+1:25:6	पश्यैतान्समवेतान्कुरूनिति	paśyaitānsamavetānkurūniti	paś = see; watch | etad = this; he,she,it (pers. pron.) | samave = meet | kuru = Kuru (people and their ancestor) | iti = so
+
+## 1:26
+Devanagari: तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान् । आचार्यान्मातुलान्भ्रातॄन्पुत्रान्पौत्रान्सखींस्तथा ॥
+IAST: tatrāpaśyatsthitānpārthaḥ pitṝnatha pitāmahān । ācāryānmātulānbhrātṝnputrānpautrānsakhīṃstathā ॥
+Besant (English, for sense only): Then saw Pârtha standing there, uncles and grandfathers, teachers, mother's brothers, cousins, sons and grandsons, comrades,
+1:26:0	तत्रापश्यत्स्थितान्पार्थः	tatrāpaśyatsthitānpārthaḥ	tatra = there | paś = see; watch | sthā = stand; be firm | pārtha = son of Pṛthā (Arjuna)
+1:26:1	पितॄनथ	pitṝnatha	pitṛ = father; Pitṛ | atha = but; now
+1:26:2	पितामहान्	pitāmahān	pitāmaha = paternal grandfather; Bhīṣma
+1:26:3	आचार्यान्मातुलान्भ्रातॄन्पुत्रान्पौत्रान्सखींस्तथा	ācāryānmātulānbhrātṝnputrānpautrānsakhīṃstathā	ācārya = guru | mātula = maternal uncle | bhrātṛ = brother | putra = son | pautra = grandson | sakhi = friend | tathā = so; thus
+
+## 1:27
+Devanagari: श्वशुरान्सुहृदश्चैव सेनयोरुभयोरपि । तान्समीक्ष्य स कौन्तेयः सर्वान्बन्धूनवस्थितान् ॥
+IAST: śvaśurānsuhṛdaścaiva senayorubhayorapi । tānsamīkṣya sa kaunteyaḥ sarvānbandhūnavasthitān ॥
+Besant (English, for sense only): Fathers-in-law and benefactors also in both armies; seeing all these kinsmen thus standing arrayed, Kaunteya,
+1:27:0	श्वशुरान्सुहृदश्चैव	śvaśurānsuhṛdaścaiva	śvaśura = father-in-law | suhṛd = friend | ca = and | eva = indeed; surely
+1:27:1	सेनयोरुभयोरपि	senayorubhayorapi	senā = army | ubhaya = both | api = even; also
+1:27:2	तान्समीक्ष्य	tānsamīkṣya	tad = that; he, she, it | samīkṣ = see
+1:27:3	स	sa	tad = that; he, she, it
+1:27:4	कौन्तेयः	kaunteyaḥ	kaunteya = son of Kuntī (Arjuna)
+1:27:5	सर्वान्बन्धूनवस्थितान्	sarvānbandhūnavasthitān	sarva = all; each | bandhu = relative | avasthā = stand
+
+## 1:28
+Devanagari: कृपया परयाऽऽविष्टो विषीदन्निदमब्रवीत् । अर्जुन उवाच । दृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम् ॥
+IAST: kṛpayā parayā''viṣṭo viṣīdannidamabravīt । arjuna uvāca । dṛṣṭvemaṃ svajanaṃ kṛṣṇa yuyutsuṃ samupasthitam ॥
+Besant (English, for sense only): Deeply moved to pity, thus uttered in sadness: Arjuna said: Seeing these my kinsmen, O Krishna, arrayed, eager to fight,
+1:28:0	कृपया	kṛpayā	kṛpā = compassion
+1:28:1	परयाऽऽविष्टो	parayā''viṣṭo	para = supreme; intent on | āviś = overwhelm
+1:28:2	विषीदन्निदमब्रवीत्	viṣīdannidamabravīt	viṣad = despair | idam = this | brū = tell
+1:28:3	अर्जुन	arjuna	arjuna = Arjuna
+1:28:4	उवाच	uvāca	vac = say; call
+1:28:5	दृष्ट्वेमं	dṛṣṭvemaṃ	dṛś = see | idam = this
+1:28:6	स्वजनं	svajanaṃ	sva = own | jana = relative
+1:28:7	कृष्ण	kṛṣṇa	kṛṣṇa = Krishna
+1:28:8	युयुत्सुं	yuyutsuṃ	yuyutsu = pugnacious
+1:28:9	समुपस्थितम्	samupasthitam	samupasthā = happen
+
+## 1:29
+Devanagari: सीदन्ति मम गात्राणि मुखं च परिशुष्यति । वेपथुश्च शरीरे मे रोमहर्षश्च जायते ॥
+IAST: sīdanti mama gātrāṇi mukhaṃ ca pariśuṣyati । vepathuśca śarīre me romaharṣaśca jāyate ॥
+Besant (English, for sense only): My limbs fail and my mouth is parched, my body quivers, and my hair stands on end,
+1:29:0	सीदन्ति	sīdanti	sad = sink
+1:29:1	मम	mama	mad = I
+1:29:2	गात्राणि	gātrāṇi	gātra = body part
+1:29:3	मुखं	mukhaṃ	mukha = mouth
+1:29:4	च	ca	ca = and
+1:29:5	परिशुष्यति	pariśuṣyati	pariśuṣ = dehydrate
+1:29:6	वेपथुश्च	vepathuśca	vepathu = tremor | ca = and
+1:29:7	शरीरे	śarīre	śarīra = body
+1:29:8	मे	me	mad = I
+1:29:9	रोमहर्षश्च	romaharṣaśca	romaharṣa = thrill | ca = and
+1:29:10	जायते	jāyate	jan = be born
+
+## 1:30
+Devanagari: गाण्डीवं स्रंसते हस्तात्त्वक्चैव परिदह्यते । न च शक्नोम्यवस्थातुं भ्रमतीव च मे मनः ॥
+IAST: gāṇḍīvaṃ sraṃsate hastāttvakcaiva paridahyate । na ca śaknomyavasthātuṃ bhramatīva ca me manaḥ ॥
+Besant (English, for sense only): Gândîva slips from my hand, and my skin burns all over, I am not able to stand, my mind is whirling,
+1:30:0	गाण्डीवं	gāṇḍīvaṃ	gāṇḍīva = Gāṇḍīva
+1:30:1	स्रंसते	sraṃsate	sraṃs = fall down
+1:30:2	हस्तात्त्वक्चैव	hastāttvakcaiva	hasta = hand | tvac = skin | ca = and | eva = indeed; surely
+1:30:3	परिदह्यते	paridahyate	paridah = burn
+1:30:4	न	na	na = not
+1:30:5	च	ca	ca = and
+1:30:6	शक्नोम्यवस्थातुं	śaknomyavasthātuṃ	śak = can | avasthā = stand
+1:30:7	भ्रमतीव	bhramatīva	bhram = confuse | iva = as it were; like
+1:30:8	च	ca	ca = and
+1:30:9	मे	me	mad = I
+1:30:10	मनः	manaḥ	manas = mind
+
+## 1:31
+Devanagari: निमित्तानि च पश्यामि विपरीतानि केशव । न च श्रेयोऽनुपश्यामि हत्वा स्वजनमाहवे ॥
+IAST: nimittāni ca paśyāmi viparītāni keśava । na ca śreyo'nupaśyāmi hatvā svajanamāhave ॥
+Besant (English, for sense only): And I see adverse omens, O Keshava. Nor do I foresee any advantage from slaying kinsmen in battle.
+1:31:0	निमित्तानि	nimittāni	nimitta = omen
+1:31:1	च	ca	ca = and
+1:31:2	पश्यामि	paśyāmi	paś = see; watch
+1:31:3	विपरीतानि	viparītāni	viparīta = inauspicious
+1:31:4	केशव	keśava	keśava = Keśava (Krishna)
+1:31:5	न	na	na = not
+1:31:6	च	ca	ca = and
+1:31:7	श्रेयोऽनुपश्यामि	śreyo'nupaśyāmi	śreyas = well-being | anupaś = notice
+1:31:8	हत्वा	hatvā	han = kill; destroy
+1:31:9	स्वजनमाहवे	svajanamāhave	sva = own | jana = relative | āhava = battle
+
+## 1:32
+Devanagari: न काङ्क्षे विजयं कृष्ण न च राज्यं सुखानि च । किं नो राज्येन गोविन्द किं भोगैर्जीवितेन वा ॥
+IAST: na kāṅkṣe vijayaṃ kṛṣṇa na ca rājyaṃ sukhāni ca । kiṃ no rājyena govinda kiṃ bhogairjīvitena vā ॥
+Besant (English, for sense only): For I desire not victory, O Krishna, nor kingdom, nor pleasures; what is kingdom to us, O Govinda, what enjoyment or even life?
+1:32:0	न	na	na = not
+1:32:1	काङ्क्षे	kāṅkṣe	kāṅkṣ = desire
+1:32:2	विजयं	vijayaṃ	vijaya = victory
+1:32:3	कृष्ण	kṛṣṇa	kṛṣṇa = Krishna
+1:32:4	न	na	na = not
+1:32:5	च	ca	ca = and
+1:32:6	राज्यं	rājyaṃ	rājya = kingdom
+1:32:7	सुखानि	sukhāni	sukha = joy; pleasure
+1:32:8	च	ca	ca = and
+1:32:9	किं	kiṃ	ka = who; what
+1:32:10	नो	no	asmad = we, us (the first-person plural pronoun)
+1:32:11	राज्येन	rājyena	rājya = kingdom
+1:32:12	गोविन्द	govinda	govinda = Govinda (Krishna)
+1:32:13	किं	kiṃ	ka = who; what
+1:32:14	भोगैर्जीवितेन	bhogairjīvitena	bhoga = enjoyment | jīvita = life
+1:32:15	वा	vā	vā = or
+
+## 1:33
+Devanagari: येषामर्थे काङ्क्षितं नो राज्यं भोगाः सुखानि च । त इमेऽवस्थिता युद्धे प्राणांस्त्यक्त्वा धनानि च ॥
+IAST: yeṣāmarthe kāṅkṣitaṃ no rājyaṃ bhogāḥ sukhāni ca । ta ime'vasthitā yuddhe prāṇāṃstyaktvā dhanāni ca ॥
+Besant (English, for sense only): Those for whose sake we desire kingdom, enjoyments and pleasures, they stand here in battle, abandoning life and riches—
+1:33:0	येषामर्थे	yeṣāmarthe	yad = who; which | artha = wealth; purpose
+1:33:1	काङ्क्षितं	kāṅkṣitaṃ	kāṅkṣ = desire
+1:33:2	नो	no	asmad = we, us (the first-person plural pronoun)
+1:33:3	राज्यं	rājyaṃ	rājya = kingdom
+1:33:4	भोगाः	bhogāḥ	bhoga = enjoyment
+1:33:5	सुखानि	sukhāni	sukha = joy; pleasure
+1:33:6	च	ca	ca = and
+1:33:7	त	ta	tad = that; he, she, it
+1:33:8	इमेऽवस्थिता	ime'vasthitā	idam = this | avasthā = stand
+1:33:9	युद्धे	yuddhe	yuddha = fight; war
+1:33:10	प्राणांस्त्यक्त्वा	prāṇāṃstyaktvā	prāṇa = life; prāṇa (coll.) | tyaj = abandon
+1:33:11	धनानि	dhanāni	dhana = wealth
+1:33:12	च	ca	dhana = wealth
+
+## 1:34
+Devanagari: आचार्याः पितरः पुत्रास्तथैव च पितामहाः । मातुलाः श्वशुराः पौत्राः श्यालाः सम्बन्धिनस्तथा ॥
+IAST: ācāryāḥ pitaraḥ putrāstathaiva ca pitāmahāḥ । mātulāḥ śvaśurāḥ pautrāḥ śyālāḥ sambandhinastathā ॥
+Besant (English, for sense only): Teachers, fathers, sons, as well as grandfathers, mother's brothers, fathers-in-law, grandsons, brothers-in-law, and other relatives.
+1:34:0	आचार्याः	ācāryāḥ	ācārya = guru
+1:34:1	पितरः	pitaraḥ	pitṛ = father; Pitṛ
+1:34:2	पुत्रास्तथैव	putrāstathaiva	putra = son | tathā = so; thus | eva = indeed; surely
+1:34:3	च	ca	ca = and
+1:34:4	पितामहाः	pitāmahāḥ	pitāmaha = paternal grandfather; Bhīṣma
+1:34:5	मातुलाः	mātulāḥ	mātula = maternal uncle
+1:34:6	श्वशुराः	śvaśurāḥ	śvaśura = father-in-law
+1:34:7	पौत्राः	pautrāḥ	pautra = grandson
+1:34:8	श्यालाः	śyālāḥ	syāla = brother-in-law
+1:34:9	सम्बन्धिनस्तथा	sambandhinastathā	sambandhin = related | tathā = so; thus
+
+## 1:35
+Devanagari: एतान्न हन्तुमिच्छामि घ्नतोऽपि मधुसूदन । अपि त्रैलोक्यराज्यस्य हेतोः किं नु महीकृते ॥
+IAST: etānna hantumicchāmi ghnato'pi madhusūdana । api trailokyarājyasya hetoḥ kiṃ nu mahīkṛte ॥
+Besant (English, for sense only): These I do not wish to kill, though myself slain, O Madhusûdana, even for the sake of the kingship of the three worlds; how then for earth?
+1:35:0	एतान्न	etānna	etad = this; he,she,it (pers. pron.) | na = not
+1:35:1	हन्तुमिच्छामि	hantumicchāmi	han = kill; destroy | iṣ = desire
+1:35:2	घ्नतोऽपि	ghnato'pi	han = kill; destroy | api = even; also
+1:35:3	मधुसूदन	madhusūdana	madhusūdana = slayer of Madhu (Krishna)
+1:35:4	अपि	api	api = even; also
+1:35:5	त्रैलोक्यराज्यस्य	trailokyarājyasya	trailokya = Triloka | rājya = kingdom
+1:35:6	हेतोः	hetoḥ	hetu = motive; cause
+1:35:7	किं	kiṃ	ka = who; what
+1:35:8	नु	nu	nu = indeed (stressing a question)
+1:35:9	महीकृते	mahīkṛte	mahī = the earth; soil | kṛte = for
+
+## 1:36
+Devanagari: निहत्य धार्तराष्ट्रान्नः का प्रीतिः स्याज्जनार्दन । पापमेवाश्रयेदस्मान्हत्वैतानाततायिनः ॥
+IAST: nihatya dhārtarāṣṭrānnaḥ kā prītiḥ syājjanārdana । pāpamevāśrayedasmānhatvaitānātatāyinaḥ ॥
+Besant (English, for sense only): Slaying these sons of Dhritarâshtra, what pleasure can be ours, O Janârdana? Killing these desperadoes, sin will but take hold of us.
+1:36:0	निहत्य	nihatya	nihan = kill
+1:36:1	धार्तराष्ट्रान्नः	dhārtarāṣṭrānnaḥ	dhārtarāṣṭra = sons of Dhṛtarāṣṭra | asmad = we, us (the first-person plural pronoun)
+1:36:2	का	kā	ka = who; what
+1:36:3	प्रीतिः	prītiḥ	prīti = joy
+1:36:4	स्याज्जनार्दन	syājjanārdana	as = exist; be | janārdana = Krishna
+1:36:5	पापमेवाश्रयेदस्मान्हत्वैतानाततायिनः	pāpamevāśrayedasmānhatvaitānātatāyinaḥ	pāpa = sin; evil | eva = indeed; surely | āśri = inhere | asmad = we, us (the first-person plural pronoun) | han = kill; destroy | etad = this; he,she,it (pers. pron.) | ātatāyin = killing
+
+## 1:37
+Devanagari: तस्मान्नार्हा वयं हन्तुं धार्तराष्ट्रान्स्वबान्धवान् । स्वजनं हि कथं हत्वा सुखिनः स्याम माधव ॥
+IAST: tasmānnārhā vayaṃ hantuṃ dhārtarāṣṭrānsvabāndhavān । svajanaṃ hi kathaṃ hatvā sukhinaḥ syāma mādhava ॥
+Besant (English, for sense only): Therefore we should not kill the sons of Dhritarâshtra, our relatives; for how, killing our kinsmen, may we be happy, O Mâdhava?
+1:37:0	तस्मान्नार्हा	tasmānnārhā	tad = that; he, she, it | na = not | arha = deserving
+1:37:1	वयं	vayaṃ	asmad = we, us (the first-person plural pronoun)
+1:37:2	हन्तुं	hantuṃ	han = kill; destroy
+1:37:3	धार्तराष्ट्रान्स्वबान्धवान्	dhārtarāṣṭrānsvabāndhavān	dhārtarāṣṭra = sons of Dhṛtarāṣṭra | sva = own | bāndhava = relative
+1:37:4	स्वजनं	svajanaṃ	sva = own | jana = relative
+1:37:5	हि	hi	hi = for; indeed
+1:37:6	कथं	kathaṃ	katham = how
+1:37:7	हत्वा	hatvā	han = kill; destroy
+1:37:8	सुखिनः	sukhinaḥ	sukhin = happy
+1:37:9	स्याम	syāma	as = exist; be
+1:37:10	माधव	mādhava	mādhava = Krishna
+
+## 1:38
+Devanagari: यद्यप्येते न पश्यन्ति लोभोपहतचेतसः । कुलक्षयकृतं दोषं मित्रद्रोहे च पातकम् ॥
+IAST: yadyapyete na paśyanti lobhopahatacetasaḥ । kulakṣayakṛtaṃ doṣaṃ mitradrohe ca pātakam ॥
+Besant (English, for sense only): Although these, with intelligence overpowered by greed, see no guilt in the destruction of a family, no crime in hostility to friends,
+1:38:0	यद्यप्येते	yadyapyete	yadi = if | api = even; also | etad = this; he,she,it (pers. pron.)
+1:38:1	न	na	na = not
+1:38:2	पश्यन्ति	paśyanti	dṛś = see
+1:38:3	लोभोपहतचेतसः	lobhopahatacetasaḥ	lobha = avarice; desire | upahan = afflict | cetas = mind
+1:38:4	कुलक्षयकृतं	kulakṣayakṛtaṃ	kula = family; good family | kṣaya = destruction | kṛ = do; make
+1:38:5	दोषं	doṣaṃ	doṣa = fault; flaw
+1:38:6	मित्रद्रोहे	mitradrohe	mitra = friend | droha = hate
+1:38:7	च	ca	ca = and
+1:38:8	पातकम्	pātakam	pātaka = crime
+
+## 1:39
+Devanagari: कथं न ज्ञेयमस्माभिः पापादस्मान्निवर्तितुम् । कुलक्षयकृतं दोषं प्रपश्यद्भिर्जनार्दन ॥
+IAST: kathaṃ na jñeyamasmābhiḥ pāpādasmānnivartitum । kulakṣayakṛtaṃ doṣaṃ prapaśyadbhirjanārdana ॥
+Besant (English, for sense only): Why should not we learn to turn away from such a sin, O Janârdana, who see the evils in the destruction of a family?
+1:39:0	कथं	kathaṃ	katham = how
+1:39:1	न	na	na = not
+1:39:2	ज्ञेयमस्माभिः	jñeyamasmābhiḥ	jñā = know | asmad = we, us (the first-person plural pronoun)
+1:39:3	पापादस्मान्निवर्तितुम्	pāpādasmānnivartitum	pāpa = sin; evil | idam = this | nivṛt = turn back; cease
+1:39:4	कुलक्षयकृतं	kulakṣayakṛtaṃ	kula = family; good family | kṣaya = destruction | kṛ = do; make
+1:39:5	दोषं	doṣaṃ	doṣa = fault; flaw
+1:39:6	प्रपश्यद्भिर्जनार्दन	prapaśyadbhirjanārdana	prapaś = see | janārdana = Krishna
+
+## 1:40
+Devanagari: कुलक्षये प्रणश्यन्ति कुलधर्माः सनातनाः । धर्मे नष्टे कुलं कृत्स्नमधर्मोऽभिभवत्युत ॥
+IAST: kulakṣaye praṇaśyanti kuladharmāḥ sanātanāḥ । dharme naṣṭe kulaṃ kṛtsnamadharmo'bhibhavatyuta ॥
+Besant (English, for sense only): In the destruction of a family the immemorial family traditions perish; in the perishing of tradition, lawlessness overcomes the whole family;
+1:40:0	कुलक्षये	kulakṣaye	kula = family; good family | kṣaya = destruction
+1:40:1	प्रणश्यन्ति	praṇaśyanti	praṇaś = perish; be lost
+1:40:2	कुलधर्माः	kuladharmāḥ	kula = family; good family | dharma = duty; right way
+1:40:3	सनातनाः	sanātanāḥ	sanātana = everlasting
+1:40:4	धर्मे	dharme	dharma = duty; right way
+1:40:5	नष्टे	naṣṭe	naś = perish
+1:40:6	कुलं	kulaṃ	kula = family; good family
+1:40:7	कृत्स्नमधर्मोऽभिभवत्युत	kṛtsnamadharmo'bhibhavatyuta	kṛtsna = whole | adharma = Adharma | abhibhū = overcome | uta = besides
+
+## 1:41
+Devanagari: अधर्माभिभवात्कृष्ण प्रदुष्यन्ति कुलस्त्रियः । स्त्रीषु दुष्टासु वार्ष्णेय जायते वर्णसङ्करः ॥
+IAST: adharmābhibhavātkṛṣṇa praduṣyanti kulastriyaḥ । strīṣu duṣṭāsu vārṣṇeya jāyate varṇasaṅkaraḥ ॥
+Besant (English, for sense only): Owing to predominance of lawlessness, O Krishna, the women of the family become corrupt; women corrupted, O Vârshneya, there ariseth caste confusion;
+1:41:0	अधर्माभिभवात्कृष्ण	adharmābhibhavātkṛṣṇa	adharma = Adharma | abhibhava = predominance | kṛṣṇa = Krishna
+1:41:1	प्रदुष्यन्ति	praduṣyanti	praduṣ = corrupt
+1:41:2	कुलस्त्रियः	kulastriyaḥ	kula = family; good family | strī = woman
+1:41:3	स्त्रीषु	strīṣu	strī = woman
+1:41:4	दुष्टासु	duṣṭāsu	duṣ = corrupt
+1:41:5	वार्ष्णेय	vārṣṇeya	vārṣṇeya = Krishna
+1:41:6	जायते	jāyate	jan = be born
+1:41:7	वर्णसङ्करः	varṇasaṅkaraḥ	varṇa = caste | saṃkara = mix
+
+## 1:42
+Devanagari: सङ्करो नरकायैव कुलघ्नानां कुलस्य च । पतन्ति पितरो ह्येषां लुप्तपिण्डोदकक्रियाः ॥
+IAST: saṅkaro narakāyaiva kulaghnānāṃ kulasya ca । patanti pitaro hyeṣāṃ luptapiṇḍodakakriyāḥ ॥
+Besant (English, for sense only): This confusion draggeth to hell the slayers of the family, and the family; for their ancestors fall, deprived of rice-balls and libations.
+1:42:0	सङ्करो	saṅkaro	saṃkara = mix
+1:42:1	नरकायैव	narakāyaiva	naraka = hell | eva = indeed; surely
+1:42:2	कुलघ्नानां	kulaghnānāṃ	kula = family; good family | ghna = destroying
+1:42:3	कुलस्य	kulasya	kula = family; good family
+1:42:4	च	ca	ca = and
+1:42:5	पतन्ति	patanti	pat = fall down
+1:42:6	पितरो	pitaro	pitṛ = father; Pitṛ
+1:42:7	ह्येषां	hyeṣāṃ	hi = for; indeed | idam = this
+1:42:8	लुप्तपिण्डोदकक्रियाः	luptapiṇḍodakakriyāḥ	lup = interrupt | piṇḍa = Śrāddha | udaka = water | kriyā = religious rite; ceremony
+
+## 1:43
+Devanagari: दोषैरेतैः कुलघ्नानां वर्णसङ्करकारकैः । उत्साद्यन्ते जातिधर्माः कुलधर्माश्च शाश्वताः ॥
+IAST: doṣairetaiḥ kulaghnānāṃ varṇasaṅkarakārakaiḥ । utsādyante jātidharmāḥ kuladharmāśca śāśvatāḥ ॥
+Besant (English, for sense only): By these caste-confusing misdeeds of the slayers of the family, the everlasting caste customs and family customs are abolished.
+1:43:0	दोषैरेतैः	doṣairetaiḥ	doṣa = fault; flaw | etad = this; he,she,it (pers. pron.)
+1:43:1	कुलघ्नानां	kulaghnānāṃ	kula = family; good family | ghna = destroying
+1:43:2	वर्णसङ्करकारकैः	varṇasaṅkarakārakaiḥ	varṇa = caste | saṃkara = mix | kāraka = causing
+1:43:3	उत्साद्यन्ते	utsādyante	utsāday = abolish
+1:43:4	जातिधर्माः	jātidharmāḥ	jāti = caste | dharma = duty; right way
+1:43:5	कुलधर्माश्च	kuladharmāśca	kula = family; good family | dharma = duty; right way | ca = and
+1:43:6	शाश्वताः	śāśvatāḥ	śāśvata = everlasting
+
+## 1:44
+Devanagari: उत्सन्नकुलधर्माणां मनुष्याणां जनार्दन । नरके नियतं वासो भवतीत्यनुशुश्रुम ॥
+IAST: utsannakuladharmāṇāṃ manuṣyāṇāṃ janārdana । narake niyataṃ vāso bhavatītyanuśuśruma ॥
+Besant (English, for sense only): The abode of the men whose family customs are extinguished, O Janârdana, is everlastingly in hell. Thus have we heard.
+1:44:0	उत्सन्नकुलधर्माणां	utsannakuladharmāṇāṃ	utsad = vanish; abolish | kula = family; good family | dharma = duty; right way
+1:44:1	मनुष्याणां	manuṣyāṇāṃ	manuṣya = man
+1:44:2	जनार्दन	janārdana	janārdana = Krishna
+1:44:3	नरके	narake	naraka = hell
+1:44:4	नियतं	niyataṃ	niyatam = surely
+1:44:5	वासो	vāso	vāsa = dwelling
+1:44:6	भवतीत्यनुशुश्रुम	bhavatītyanuśuśruma	bhū = exist; become | iti = so | anuśru = learn
+
+## 1:45
+Devanagari: अहो बत महत्पापं कर्तुं व्यवसिता वयम् । यद्राज्यसुखलोभेन हन्तुं स्वजनमुद्यताः ॥
+IAST: aho bata mahatpāpaṃ kartuṃ vyavasitā vayam । yadrājyasukhalobhena hantuṃ svajanamudyatāḥ ॥
+Besant (English, for sense only): Alas! in committing a great sin are we engaged, we who are endeavouring to kill our kindred from greed of the pleasures of kingship.
+1:45:0	अहो	aho	aho = unfortunately
+1:45:1	बत	bata	bata = deplorably
+1:45:2	महत्पापं	mahatpāpaṃ	mahat = great; large | pāpa = sin; evil
+1:45:3	कर्तुं	kartuṃ	kṛ = do; make
+1:45:4	व्यवसिता	vyavasitā	vyavasā = decide
+1:45:5	वयम्	vayam	asmad = we, us (the first-person plural pronoun)
+1:45:6	यद्राज्यसुखलोभेन	yadrājyasukhalobhena	yat = whether (in yad vā) | rājya = kingdom | sukha = joy; pleasure | lobha = avarice; desire
+1:45:7	हन्तुं	hantuṃ	han = kill; destroy
+1:45:8	स्वजनमुद्यताः	svajanamudyatāḥ	sva = own | jana = relative | udyam = raise; prepare
+
+## 1:46
+Devanagari: यदि मामप्रतीकारमशस्त्रं शस्त्रपाणयः । धार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत् ॥
+IAST: yadi māmapratīkāramaśastraṃ śastrapāṇayaḥ । dhārtarāṣṭrā raṇe hanyustanme kṣemataraṃ bhavet ॥
+Besant (English, for sense only): If the sons of Dhritarâshtra, weapon in hand, should slay me, unresisting, unarmed, in the battle, that would for me be the better.
+1:46:0	यदि	yadi	yadi = if
+1:46:1	मामप्रतीकारमशस्त्रं	māmapratīkāramaśastraṃ	mad = I | apratīkāra = resistless | aśastra = unarmed
+1:46:2	शस्त्रपाणयः	śastrapāṇayaḥ	śastra = weapon | pāṇi = hand
+1:46:3	धार्तराष्ट्रा	dhārtarāṣṭrā	dhārtarāṣṭra = sons of Dhṛtarāṣṭra
+1:46:4	रणे	raṇe	raṇa = battle; fight
+1:46:5	हन्युस्तन्मे	hanyustanme	han = kill; destroy | tad = that; he, she, it | mad = I
+1:46:6	क्षेमतरं	kṣemataraṃ	kṣematara = easier
+1:46:7	भवेत्	bhavet	bhū = exist; become
+
+## 1:47
+Devanagari: सञ्जय उवाच । एवमुक्त्वाऽर्जुनः सङ्ख्ये रथोपस्थ उपाविशत् । विसृज्य सशरं चापं शोकसंविग्नमानसः ॥
+IAST: sañjaya uvāca । evamuktvā'rjunaḥ saṅkhye rathopastha upāviśat । visṛjya saśaraṃ cāpaṃ śokasaṃvignamānasaḥ ॥
+Besant (English, for sense only): Sanjaya said: Having thus spoken on the battle-field, Arjuna sank down on the seat of the chariot, casting away his bow and arrow, his mind overborne by grief.
+1:47:0	सञ्जय	sañjaya	saṃjaya = Sañjaya (the narrator)
+1:47:1	उवाच	uvāca	vac = say; call
+1:47:2	एवमुक्त्वाऽर्जुनः	evamuktvā'rjunaḥ	evam = so | vac = say; call | arjuna = Arjuna
+1:47:3	सङ्ख्ये	saṅkhye	saṃkhya = battle
+1:47:4	रथोपस्थ	rathopastha	rathopastha = the seat of a chariots; driving-box (as lower than the main body of the car)
+1:47:5	उपाविशत्	upāviśat	upaviś = sit down
+1:47:6	विसृज्य	visṛjya	visṛj = throw; emit
+1:47:7	सशरं	saśaraṃ	sa = with | śara = arrow
+1:47:8	चापं	cāpaṃ	cāpa = bow
+1:47:9	शोकसंविग्नमानसः	śokasaṃvignamānasaḥ	śoka = grief | saṃvij = tremble | mānasa = heart

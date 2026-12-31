@@ -1,0 +1,42 @@
+{
+ "text": "Bhagavad Gita chapters 1, 3, 4, 5, 6, our Devanagari (data/texts/gita/sanskrit/gita/<ch>.json)",
+ "date": "2026-12-31",
+ "passed": false,
+ "readyToShip": false,
+ "failedLines": ["dictionarySample"],
+ "coverage": { "words": 1849, "withIds": 1849, "skipped": 0, "bar": "100%, skips at most 3%", "pass": true },
+ "agreement": {
+  "componentsCompared": 2957, "agreeing": 2671, "rate": 0.9033, "bar": 0.85, "pass": true,
+  "wholeWordSame": 1553, "wholeWordCompared": 1821, "wholeWordRate": 0.8528, "wordsLeftOutForStep0": 28,
+  "perChapter": { "1": 0.8973, "3": 0.8939, "4": 0.9085, "5": 0.9234, "6": 0.9 }
+ },
+ "rulings": { "disagreements": 287, "A": 237, "B": 46, "C": 4 },
+ "plants": { "caught": 20, "of": 20, "bar": 18, "pass": true, "note": "2 drop plants fell on one-member words and became lemma plants (the rule)" },
+ "fullCheck": { "findings": 253, "plantsAmongThem": 24, "realFindings": 229, "ruledYes": 215, "ruledNo": 14, "memberFixes": 1, "glossRulings": 214, "glossFixedIds": 142, "glossConflictsNotApplied": 12 },
+ "roundH": { "entriesRead": 971, "proposed": { "keep": 790, "gloss": 170, "drop": 14 }, "ruled": { "yes": 177, "fix": 4, "no": 0, "add": 0 }, "glossesRewritten": 170, "defItemsDropped": 16 },
+ "roundJ": { "checked": 315, "readers": 6, "readerResults": { "ok": 278, "fix": 35, "noEntry": 2 }, "seen": { "scanImage": 122, "scanOcrText": 193 }, "ruled": { "yes": 32, "fix": 5, "no": 0 }, "glossesChanged": 37 },
+ "dictionarySample": {
+  "folder": "rounds/g-mw-sample", "seed": "gita-ch1-3-6-mw-words-2026-12-31", "items": 30,
+  "ok": 23, "wrong": 7, "notFound": 0, "bar": "at most 2 wrong; STRICT: the short meaning must be the sense used at that place", "pass": false,
+  "seen": "all 30 on the scan images",
+  "wrongItems": [
+   "api (VA-SAN0064, 4:17:1) 'even; also': 'even' not the sense there",
+   "api (VA-SAN0064, 5:7:5) 'even; also': 'also' not the sense there",
+   "api (VA-SAN0064, 4:20:4) 'even; also': 'also' not the sense there",
+   "vac (VA-SAN0002, 1:1:2) 'say; call': 'call' not the sense there",
+   "cala (VA-SAN1157, 6:35:5) 'moving; trembling': 'trembling' not the sense there",
+   "brahman (VA-SAN0761, 6:38:5) 'Brahman; the Veda': 'the Veda' not the sense there",
+   "lip (VA-SAN0889, 5:7:7) 'to stain; smear': 'smear' not the sense there"
+  ],
+  "note": "every miss is a two-part short meaning with one part another place's sense; api and vac are chapter 2's shipped short meanings, unchanged by this batch; under chapter 2's first-sample rule (any MW sense) all 30 would pass"
+ },
+ "aiGlossSample": {
+  "folder": "rounds/k-mw-sample-ai", "seed": "gita-ch1-3-6-mw-ai-glosses-2026-12-31", "pool": 315, "items": 30,
+  "ok": 29, "wrong": 1, "notFound": 0, "bar": "at most 2 wrong; strict, against the item's places", "pass": true,
+  "seen": "all 30 on the scan images",
+  "wrongItems": ["anātman (VA-SAN1071) 'one whose self is unsubdued': MW gives no such sense for an-ātman (nearest an-ātma-vat)"]
+ },
+ "ids": { "inUse": 971, "sharedWithChapter2": 248, "new": 723, "newRange": "VA-SAN0472..VA-SAN1194", "sharedChanged": 16, "srcInUse": { "DCS": 554, "DCSVA": 413, "VA": 4 } },
+ "checkedByAFluentReader": false,
+ "wired": "no: data/strongs/sanskrit/gita.json and data/lexicon/sanskrit-va.json hold nothing of this batch"
+}

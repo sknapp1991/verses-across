@@ -134,6 +134,51 @@ eq(frozenFiles, 5, "freeze.sha256 lists the five frozen files");
 for (const [id, e] of Object.entries(lex))
   ok(!/[äöüß]|\[(ibc|gramm|alchemy)|\((a|p)\)|\b(und|der|das|sich|seinen|etwas|irgendwann)\b/.test(`${e.gloss} ${e.def ?? ""}`), `${id} ${e.translit}: German or a DCS marker in its meaning`);
 
+/* ---- the second batch (chapters 1, 3-6): its own record, bar and readyToShip; wired per chapter ---- */
+// The Gita is wired per text (BETA_LINKED), but which chapters carry numbers is decided per batch: the reader's tags
+// file holds a batch's chapters only while that batch's RESULTS.json says readyToShip (scripts/gita-words/batch.mts ship).
+const BWB = `${WB}/chapters-1-3-6`;
+const BATCH_CHAPTERS = [1, 3, 4, 5, 6];
+const bres = (existsSync(path.join(root, BWB, "RESULTS.json")) ? JSON.parse(read(`${BWB}/RESULTS.json`)) : { passed: false, readyToShip: false }) as { passed: boolean; readyToShip: boolean };
+const ch2Given = (JSON.parse(read(`${WB}/RESULTS.json`)) as { ids: { given: number } }).ids.given;
+const tagChapters = [...new Set(Object.keys(tags).map((k) => Number(k.split(":")[0])))].sort((a, b) => a - b);
+let bFrozen = 0;
+for (const l of read(`${BWB}/freeze.sha256`).split("\n")) {
+  const m = /^([0-9a-f]{64}) \*?(.+)$/.exec(l.trim());
+  if (!m) continue;
+  bFrozen++;
+  const frozenCopy = path.join(root, BWB, "freeze", m[2]);
+  eq(sha256(readFileSync(existsSync(frozenCopy) ? frozenCopy : path.join(root, BWB, m[2]))), m[1], `batch freeze.sha256: ${m[2]}`);
+}
+eq(bFrozen, 5, "the batch's freeze.sha256 lists its five frozen files");
+const blexFile = path.join(root, BWB, "lexicon.json");
+const blex = (existsSync(blexFile) ? JSON.parse(readFileSync(blexFile, "utf8")) : {}) as Record<string, Entry>;
+// the batch's new ids continue chapter 2's sequence with no gaps (ids are never reused)
+const bNew = Object.keys(blex).filter((id) => Number(id.slice(6)) > ch2Given).sort();
+eq(bNew, bNew.map((_, i) => `VA-SAN${String(ch2Given + 1 + i).padStart(4, "0")}`), "the batch's new ids run on from chapter 2's last, with no gaps");
+for (const [id, e] of Object.entries(blex)) {
+  ok(!!e.lemma && !!e.translit && !!e.gloss && ["DCS", "DCSVA", "VA"].includes(e.src), `batch ${id}: lemma, translit, gloss and source`);
+  ok(!/[äöüß]|\[(ibc|gramm|alchemy)|\((a|p)\)|\b(und|der|das|sich|seinen|etwas|irgendwann)\b/.test(`${e.gloss} ${e.def ?? ""}`), `batch ${id} ${e.translit}: German or a DCS marker in its meaning`);
+}
+if (bres.readyToShip) {
+  ok(bres.passed, "batch: ready to ship only after its frozen bar passed");
+  eq(tagChapters, [1, 2, 3, 4, 5, 6], "batch shipped: the tags file holds chapters 1-6");
+  for (const [id, e] of Object.entries(blex)) eq(lex[id], e, `batch shipped: ${id} is in the site's dictionary as the batch has it`);
+  for (const c of BATCH_CHAPTERS) {
+    const tf = `data/texts/gita/sanskrit/gita/${c}.json`;
+    const vs = JSON.parse(read(tf)).verses as { v: string; t: string }[];
+    const r = rows(read(`${BWB}/current/gita-${c}.tsv`)).map((x) => ({ ...x, at: x.at.split(":").slice(1).join(":") }));
+    const p = problems(c, vs, r, tags, lex);
+    for (const x of p.slice(0, 10)) console.error(`  ${x}`);
+    ok(p.length === 0, `chapter ${c}: ${p.length} data problems`);
+    const fz = /`([0-9a-f]{64})`/.exec(read(`${BWB}/SOURCES.md`).split("\n").find((l) => l.includes(tf)) ?? "")?.[1];
+    eq(sha256(readFileSync(path.join(root, tf))), fz, `chapter ${c}: the Sanskrit text is the one the tags were made for`);
+  }
+} else {
+  eq(tagChapters, [2], "batch not shipped: the tags file holds chapter 2 only");
+  ok(Object.keys(lex).every((id) => Number(id.slice(6)) <= ch2Given), "batch not shipped: the site's dictionary holds no id the batch gave");
+}
+
 /* ---- planted bad data: each must be caught ---- */
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 const plants: [string, () => string[]][] = [

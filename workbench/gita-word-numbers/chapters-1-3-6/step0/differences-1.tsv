@@ -1,0 +1,26 @@
+verse	our_words	ours_iast	dcs	kind	detail
+1:1	1:1:0	ॐ		no-dcs-token	no DCS token mapped onto this word
+1:21	1:21:4	arjuna		no-dcs-token	no DCS token mapped onto this word
+1:21	1:21:5	uvāca		no-dcs-token	no DCS token mapped onto this word
+1:24	1:24:0	sañjaya		no-dcs-token	no DCS token mapped onto this word
+1:24	1:24:1	uvāca		no-dcs-token	no DCS token mapped onto this word
+1:28	1:28:3	arjuna		no-dcs-token	no DCS token mapped onto this word
+1:28	1:28:4	uvāca		no-dcs-token	no DCS token mapped onto this word
+1:47	1:47:0	sañjaya		no-dcs-token	no DCS token mapped onto this word
+1:47	1:47:1	uvāca		no-dcs-token	no DCS token mapped onto this word
+1:13	1:13:4 1:13:5 1:13:6	sahasaivābhyahanyanta sa śabdastumulo'bhavat	sahasaivābhyahanyanta sa śabdastumulo 'bhavat	spacing	same letters, cut into words differently
+1:21	1:21:6 1:21:7 1:21:8 1:21:9	senayorubhayormadhye rathaṃ sthāpaya me'cyuta	senayorubhayormadhye rathaṃ sthāpaya me 'cyuta	spacing	same letters, cut into words differently
+1:22	1:22:0 1:22:1	yāvadetānnirīkṣe'haṃ yod‌dhukāmānavasthitān	yāvadetānnirīkṣe 'haṃ yoddhukāmānavasthitān	spacing	same letters, cut into words differently
+1:23	1:23:0 1:23:1 1:23:2 1:23:3	yotsyamānānavekṣe'haṃ ya ete'tra samāgatāḥ	yotsyamānānavekṣe 'haṃ ya ete 'tra samāgatāḥ	spacing	same letters, cut into words differently
+1:28	1:28:5	dṛṣṭvemaṃ	dṛṣṭvemānsvajanānkṛṣṇa yuyutsūnsamavasthitān	spelling	DCS "ā" / ours "a"
+1:28	1:28:6	svajanaṃ	dṛṣṭvemānsvajanānkṛṣṇa yuyutsūnsamavasthitān	spelling	DCS "ā" / ours "a"
+1:28	1:28:8	yuyutsuṃ	dṛṣṭvemānsvajanānkṛṣṇa yuyutsūnsamavasthitān	spelling	DCS "ū" / ours "u"
+1:28	1:28:9	samupasthitam	dṛṣṭvemānsvajanānkṛṣṇa yuyutsūnsamavasthitān	spelling	DCS "-" / ours "up"
+1:28	1:28:9	samupasthitam	dṛṣṭvemānsvajanānkṛṣṇa yuyutsūnsamavasthitān	spelling	DCS "va" / ours "-"
+1:28	1:28:9	samupasthitam	dṛṣṭvemānsvajanānkṛṣṇa yuyutsūnsamavasthitān	spelling	DCS "ā" / ours "a"
+1:31	1:31:5 1:31:6 1:31:7 1:31:8 1:31:9	na ca śreyo'nupaśyāmi hatvā svajanamāhave	na ca śreyo 'nupaśyāmi hatvā svajanamāhave	spacing	same letters, cut into words differently
+1:33	1:33:7 1:33:8 1:33:9 1:33:10 1:33:11 1:33:12	ta ime'vasthitā yuddhe prāṇāṃstyaktvā dhanāni ca	ta ime 'vasthitā yuddhe prāṇāṃstyaktvā dhanāni ca	spacing	same letters, cut into words differently
+1:34	1:34:8	śyālāḥ	mātulāḥ śvaśurāḥ pautrāḥ syālāḥ sambandhinastathā	spelling	DCS "s" / ours "ś"
+1:35	1:35:0 1:35:1 1:35:2 1:35:3	etānna hantumicchāmi ghnato'pi madhusūdana	etānna hantumicchāmi ghnato 'pi madhusūdana	spacing	same letters, cut into words differently
+1:37	1:37:3	dhārtarāṣṭrānsvabāndhavān	tasmānnārhā vayaṃ hantuṃ dhārtarāṣṭrānsabāndhavān	spelling	DCS "-" / ours "v"
+1:40	1:40:4 1:40:5 1:40:6 1:40:7	dharme naṣṭe kulaṃ kṛtsnamadharmo'bhibhavatyuta	dharme naṣṭe kulaṃ kṛtsnamadharmo 'bhibhavatyuta	spacing	same letters, cut into words differently

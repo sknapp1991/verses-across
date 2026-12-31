@@ -1,0 +1,32 @@
+n	id	lemma	result	mw_headword	page_col	seen	mw_sense_supporting	why
+1	VA-SAN0138	sarva	ok	sárva	1184,3	seen: scan	whole, entire, all, every (m. sg. 'every one'; pl. 'all')	sarvabhūta-hite 'welfare of all beings': all; 'each' = MW 'every', same sense
+2	VA-SAN0712	yogin	ok	yogin	857,3	seen: scan	m. a follower of the Yoga system, a Yogin ... contemplative saint, devotee, ascetic, Bhag.	6:8 the yogin
+3	VA-SAN0113	evam	ok	evám	232,2-3	seen: scan	thus, in this way, in such a manner ... (so, thus)	3:43 evaṃ = thus/so
+4	VA-SAN0389	manas	ok	mánas	783,3	seen: scan	mind (in its widest sense as applied to all the mental powers)	6:35 the mind
+5	VA-SAN1157	cala	wrong	cala	391,1	seen: scan	moving, trembling, shaking, loose, unsteady, fluctuating	both parts are MW senses, but at 6:35 calam = restless/unsteady (Besant 'restless'); 'trembling' is not the sense used there
+6	VA-SAN0415	pramāthin	ok	pra-√math (°māthin)	685,2	seen: scan	°māthin: stirring about, tearing, rending, troubling, harassing (pra-mātha: racking, paining, tormenting)	6:34 the agitating, harassing mind (Besant 'impetuous'): turbulent = stirring about/troubling, tormenting = harassing; MW has no own headword, it is under pra-√math (686,2 refers there)
+7	VA-SAN0653	kula	ok	kúla	294,2	seen: scan	a race, family, community, tribe, caste ... (-dharma: family duty)	1:43 kula-dharmāḥ = family customs; clan = MW race/tribe/family, same sense
+8	VA-SAN0761	brahman	wrong	bráhman	737,3; 738,1	seen: scan	737,3 the sacred word, the Veda; 738,1 the one self-existent impersonal Spirit ... the Absolute, the Eternal	'Brahman' passes (Besant 'path of the Eternal'), but 'the Veda' is not the sense at 6:38 brahmaṇaḥ pathi
+9	VA-SAN0688	aśastra	ok	2. a-śastra	113,1	seen: scan	weaponless, unarmed	1:46 aśastram = unarmed
+10	VA-SAN0064	api	wrong	ápi	55,1	seen: scan	also, moreover, besides, assuredly ... even, also, very	4:17 karmaṇo hy api boddhavyam = 'also'; 'even' is a separate MW sense not used here
+11	VA-SAN0049	ca	ok	2. ca	380,1	seen: scan	and, both, also, moreover, as well as	3:18 na cāsya = and (not)
+12	VA-SAN0481	vyūh	ok	vy-√1. ūh	1041,1	seen: scan	to arrange, place in order, draw up in battle-array (vy-ūḍha: drawn up in battle-array)	1:2 vyūḍham = arrayed for battle
+13	VA-SAN0952	upadiś	ok	upa-√diś	199,1	seen: scan	to point out ... explain, inform, instruct, teach	4:34 upadekṣyanti = will teach/instruct
+14	VA-SAN0699	jyāyas	ok	jyā́yas	426,3	seen: scan	superior, more excellent, greater, stronger	3:1 jyāyasī = superior
+15	VA-SAN0035	na	ok	2. ná	523,1	seen: scan	not, no, nor, neither	3:18 naiva = not
+16	VA-SAN0889	lip	wrong	lip	902,2	seen: scan	to smear, anoint ... stain, soil, pollute, defile; Pass. lipyate, to be smeared; to be attached to, stick	'stain' passes (5:7 na lipyate = is not tainted, Besant 'not affected'), but literal 'smear' is not the sense used there
+17	VA-SAN0002	vac	wrong	vac	912,1	seen: scan	to speak, say, tell, utter ...; with double acc. 'to name, call'	'say' passes (1:1 uvāca = said), but 'call' (name) is not the sense used there
+18	VA-SAN0478	māmaka	ok	Māmaka	810,3	seen: scan	my, mine	1:1 māmakāḥ = mine (my sons)
+19	VA-SAN0658	jñā	ok	1. jñā	425,2-3; 426,2	seen: scan	to know, have knowledge, become acquainted with; jñeya 'to be known' citing Bhag. i, 39	1:39 jñeyam = to be known; MW cites this very verse
+20	VA-SAN1122	yatra	ok	yátra	841,2	seen: scan	in or to which place, where, wherein	6:20 yatra = where/wherein
+21	VA-SAN0138	sarva	ok	sárva	1184,3	seen: scan	whole, entire, all, every	4:5 sarvāṇi = all
+22	VA-SAN0322	ātman	ok	ātmán	135,1	seen: scan	the individual soul, self ...; ifc. 'the understanding, intellect, mind' (e.g. naṣṭātman)	4:40 saṃśayātmā: Besant 'doubting self'; MW's ifc. 'mind' (cf. naṣṭātman) fits the same compound type; soul = MW 'individual soul, self'
+23	VA-SAN0904	āsaṅga	ok	ā-saṅga	160,1	seen: scan	the act of clinging to or hooking on ...; attachment, devotedness	4:20 karmaphalāsaṅgam = attachment to fruit
+24	VA-SAN0138	sarva	ok	sárva	1184,3	seen: scan	whole, entire, all, every	6:18 sarvakāmebhyaḥ = from all desires
+25	VA-SAN0138	sarva	ok	sárva	1184,3	seen: scan	whole, entire, all, every	6:29 sarvabhūtāni = all beings
+26	VA-SAN0064	api	wrong	ápi	55,1	seen: scan	also, moreover ... even, also	5:7 kurvann api = even though acting (Besant 'although acting'); 'also' is not the sense used
+27	VA-SAN0025	a	ok	3. a	1,1	seen: scan	a prefix ... having a negative or privative or contrary sense	6:37 aprāpya = not having attained
+28	VA-SAN1024	sarga	ok	sárga	1183,3; 1184,1	seen: scan	creation of the world ...; sarge 'in the created world'	5:19 jitaḥ sargaḥ = the created world (birth/creation) overcome
+29	VA-SAN0712	yogin	ok	yogin	857,3	seen: scan	m. a follower of the Yoga system, a Yogin ... devotee, ascetic, Bhag.	6:46 the yogin
+30	VA-SAN0064	api	wrong	ápi	55,1	seen: scan	also, moreover ... even, also	4:20 abhipravṛtto 'pi = even though engaged (Besant 'although doing'); 'also' is not the sense used
+#DONE ok=23 wrong=7 not_found=0

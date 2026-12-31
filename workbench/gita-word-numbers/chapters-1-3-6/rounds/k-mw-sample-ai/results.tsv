@@ -1,0 +1,32 @@
+n	id	lemma	result	mw_headword	page_col	seen	mw_sense_supporting	why
+1	VA-SAN0927	dravya	ok	Dravya	501,1	seen: scan	a substance, thing, object; the ingredients or materials of anything; object of possession, wealth, goods, money	4:28 dravya-yajña (Besant 'sacrifice of wealth'; MW s.v. -yajña 'offering a material sacrifice, Bhag.') and 4:33 dravyamaya 'material'; all three parts given by MW
+2	VA-SAN0675	piṇḍa	ok	Piṇḍa	625,2	seen: scan	(esp.) a ball of rice or flour &c. offered to the Pitṛis or deceased ancestors, a Śrāddha oblation	1:42 lupta-piṇḍodaka-kriyāḥ: deprived of rice-balls and libations
+3	VA-SAN0957	plava	ok	Plavá	715,2	seen: scan	m. n. a float, raft, boat, small ship	4:36 jñāna-plavena: the raft of wisdom
+4	VA-SAN0725	smṛ	ok	smṛi	1271,3	seen: scan	to remember, recollect, bear in mind, call to mind, think of; Pass. smaryate ... to be declared or regarded as	3:6 smaran (dwelling in mind on, remembering); 6:19 smṛtā (is likened/regarded as): both parts supported
+5	VA-SAN1017	vidyā	ok	Vidyā	963,3	seen: scan	f. knowledge, science, learning, scholarship, philosophy	5:18 vidyā-vinaya-sampanne: adorned with learning and humility
+6	VA-SAN0905	nirāśraya	ok	nir- -āśraya (under nir)	540,2	seen: scan	shelterless; supportless, having or offering no prop or stay, destitute, alone	4:20 nirāśrayaḥ: depending on nothing (Besant 'nowhere seeking refuge') = supportless, without prop
+7	VA-SAN0810	jvara	ok	Jvara	428,1	seen: scan	fever ...; fever of the soul, mental pain, affliction, grief	3:30 vigata-jvaraḥ: freed from (mental) fever; 'anguish' = mental pain/affliction
+8	VA-SAN0582	vidāray	ok	vi-√dṝ (Caus. -dārayati)	966,1	seen: scan	Caus. -dārayati, to cause to burst asunder, rend or tear to pieces, lacerate	1:19 vyadārayat: (the uproar) rent the hearts
+9	VA-SAN0996	dhāray	ok	dhṛi (Caus. dhārayati, 'more commonly in the same sense')	519,1	seen: scan	to hold, bear, carry, maintain, preserve, keep	6:13 dhārayan: holding body, head and neck erect; 5:9 dhārayan: holding (the view)
+10	VA-SAN0690	kṣematara	ok	kshema -tara (under kshema)	332,3	seen: scan	-tara, n. a more comfortable state, greater happiness, Bhag. i, 46	MW cites this very verse (1:46)
+11	VA-SAN1127	adhika	ok	Adhika	20,2	seen: scan	surpassing (in number or quantity or quality), superior, more numerous	6:22 nādhikam (no greater gain); 6:46 adhikaḥ (yogī is greater/superior)
+12	VA-SAN0928	svādhyāya	ok	1. Svâdhyāya (under sva)	1277,2	seen: scan	reciting or repeating or rehearsing to one's self, repetition or recitation of the Veda in a low voice to one's self; recitation or perusal of any sacred texts	4:28 svādhyāya-jñāna-yajñāḥ (Besant 'silent reading'): study/recitation of scripture
+13	VA-SAN0931	vrata	ok	vratá	1042,2	seen: scan	a religious vow or practice ... solemn vow; any vow or firm purpose	4:28 saṃśita-vratāḥ (of effectual vows); 6:14 brahmacāri-vrate (vow of the brahmacārī)
+14	VA-SAN0717	samadhigam	ok	sam-adhi-√gam	1154,1	seen: scan	to go towards together, come quite near, approach; to acquire, obtain	3:4 samadhigacchati: attains/reaches (perfection); attain = obtain, reach = come near
+15	VA-SAN1087	deśa	ok	deśá	496,2	seen: scan	point, region, spot, place, part, portion	6:11 śucau deśe: in a pure place
+16	VA-SAN0089	upahan	ok	upa-√han	211,3	seen: scan	to hit, hurt, damage, visit, afflict, impede, spoil	1:38 lobhopahata-cetasaḥ (minds struck/afflicted by greed); 3:24 upahanyām (I would ruin/destroy) = damage, spoil
+17	VA-SAN1159	vairāgya	ok	Vairāgya	1025,2	seen: scan	freedom from all worldly desires, indifference to worldly objects and to life (also: distaste for, Bhag.)	6:35 vairāgyeṇa: by dispassion
+18	VA-SAN1071	anātman	wrong	an-ātman	27,3	seen: scan	(none for the given sense) m. not self, another; something different from spirit or soul; mfn. not spiritual, corporeal; destitute of spirit or mind, ŚBr.	MW gives no sense 'one whose self is unsubdued' for an-ātman; nearest is an-ātma-vat 'not self-possessed', a different headword. Gita 6:6 anātmanaḥ (Besant 'the unsubdued self') is not supported by MW for this lemma
+19	VA-SAN0842	vimohay	ok	vi-√muh (Caus. -mohayati)	980,3	seen: scan	Caus. -mohayati, to confuse, bewilder, infatuate; to confound	3:40 vimohayati: it bewilders the dweller in the body
+20	VA-SAN1007	prabhu	ok	Pra-bhú (under pra-√bhū)	684,3	seen: scan	m. a master, lord, king (also applied to gods)	5:14 prabhuḥ: the Lord
+21	VA-SAN0571	sughoṣa	ok	su- -ghosha (under su)	1223,1	seen: scan	N. of the conch of Nakula, Bhag.	1:16 sughoṣa: Nakula's conch; MW cites the Gita
+22	VA-SAN0825	prayuj	ok	pra-√yuj	688,2	seen: scan	to set in motion ...; to direct, order, urge to (dat. or loc.)	3:36 prayuktaḥ: impelled/urged (to sin); impel = set in motion, urge
+23	VA-SAN0535	ayana	ok	Ayana	84,2	seen: scan	n. walking, a road, a path; way, progress, manner	1:11 ayaneṣu: in the ways/entrances of the array (Śaṅkara: paths of entry); Besant renders 'divisions', a sense MW lacks, but the gloss 'way, path' matches the traditional reading
+24	VA-SAN0528	nānā	ok	1. nānā	535,1	seen: scan	differently, variously ... (often used as an adj. = various, different, distinct from	1:9 nānā-śastra-praharaṇāḥ: with divers weapons
+25	VA-SAN0811	mata	ok	Matá	783,1	seen: scan	n. a thought, idea, opinion, sentiment, view, belief, doctrine	3:31 matam idam, 3:32 matam: this teaching (doctrine/view) of Mine
+26	VA-SAN0867	māyā	ok	Māyā	811,1	seen: scan	f. art, wisdom, extraordinary or supernatural power (only in the earlier language)	4:6 ātma-māyayā: by My own Power (Besant)
+27	VA-SAN0857	paramparā	ok	para -m-parā (under para)	587,1	seen: scan	f. an uninterrupted row or series, order, succession ...; -prâpta (Bhag.) mfn. received (by tradition)	4:2 paramparā-prāptam: handed down in succession; MW cites the Gita compound
+28	VA-SAN0818	ceṣṭ	ok	ceshṭ	402,1	seen: scan	to make effort, exert one's self, struggle, strive, be active; to act, do, perform	3:33 ceṣṭate: (the wise man) acts/behaves according to his nature
+29	VA-SAN1175	tāta	ok	tāta	441,3	seen: scan	m. a father; (tāta), voc. a term of affection addressed to a junior or senior	6:40 tāta: O beloved (vocative of affection)
+30	VA-SAN0865	adhiṣṭhā	ok	adhi-shṭhā	22,2	seen: scan	to stand over; to superintend, govern (adhi-shṭhātṛi: superintending, presiding, governing)	4:6 prakṛtiṃ svām adhiṣṭhāya: governing/presiding over My own nature
+#DONE ok=29 wrong=1 not_found=0

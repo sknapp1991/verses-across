@@ -1,0 +1,288 @@
+at	word	pass_a (DCS)	pass_b (Claude)	A lemmas not in B	B note
+1:1:0	ॐ		om	(step-0 difference: not counted)	
+1:1:4	कुरुक्षेत्रे	kurukṣetra	kuru|kṣetra	kurukṣetra	
+1:1:9	किमकुर्वत	ka|kṛ	kim|kṛ	ka	
+1:3:0	पश्यैतां	paś|etad	dṛś|etad	paś	
+1:5:1	काशिराजश्च	kāśi|rāja|ca	kāśi|rājan|ca	rāja	
+1:5:2	वीर्यवान्	vīryavat	vīryavant	vīryavat	
+1:6:3	वीर्यवान्	vīryavat	vīryavant	vīryavat	
+1:7:0	अस्माकं	mad	asmad	mad	
+1:7:5	द्विजोत्तम	dvijottama	dvija|uttama	dvijottama	
+1:8:0	भवान्भीष्मश्च	bhavat|bhīṣma|ca	bhavant|bhīṣma|ca	bhavat	
+1:10:0	अपर्याप्तं	aparyāpta	a|paryāp	aparyāpta	
+1:10:1	तदस्माकं	tad|mad	tad|asmad	mad	
+1:11:3	यथाभागमवस्थिताः	yathābhāgam|avasthā	yathā|bhāga|avasthā	yathābhāgam	unsure: yathābhāgam may be one indeclinable
+1:11:5	भवन्तः	bhavat	bhavant	bhavat	
+1:12:1	सञ्जनयन्हर्षं	saṃjanay|harṣa	saṃjan|harṣa	saṃjanay	
+1:12:2	कुरुवृद्धः	kuruvṛddha	kuru|vṛdh	kuruvṛddha	
+1:12:4	सिंहनादं	siṃhanāda	siṃha|nāda	siṃhanāda	
+1:12:7	दध्मौ	dham	dhmā	dham	
+1:12:8	प्रतापवान्	pratāpavat	pratāpavant	pratāpavat	
+1:14:9	प्रदध्मतुः	pradham	pradhmā	pradham	
+1:15:5	दध्मौ	dham	dhmā	dham	
+1:17:7	सात्यकिश्चापराजितः	sātyaki|ca|aparājita	sātyaki|ca|a|parāji	aparājita	
+1:18:3	पृथिवीपते	pṛthivīpati	pṛthivī|pati	pṛthivīpati	
+1:18:6	शङ्खान्दध्मुः	śaṅkha|dham	śaṅkha|dhmā	dham	
+1:19:4	व्यदारयत्	vidāray	vidṝ	vidāray	
+1:19:9	व्यनुनादयन्	vyanunāday	vyanunad	vyanunāday	
+1:20:2	धार्तराष्ट्रान्कपिध्वजः	dhārtarāṣṭra|kapidhvaja	dhārtarāṣṭra|kapi|dhvaja	kapidhvaja	
+1:20:4	शस्त्रसम्पाते	śastra|sampāta	śastra|saṃpāta	sampāta	
+1:21:3	महीपते	mahīpati	mahī|pati	mahīpati	
+1:21:4	अर्जुन		arjuna	(step-0 difference: not counted)	
+1:21:5	उवाच		vac	(step-0 difference: not counted)	
+1:21:6	सेनयोरुभयोर्मध्ये	senā|ubhaya|madhya	senā|ubha|madhya	ubhaya	
+1:21:8	स्थापय	sthāpay	sthā	sthāpay	
+1:22:1	योद्‌धुकामानवस्थितान्	yoddhu|kāma|avasthā	yudh|kāma|avasthā	yoddhu	
+1:22:2	कैर्मया	ka|mad	kim|mad	ka	
+1:24:0	सञ्जय		saṃjaya	(step-0 difference: not counted)	
+1:24:1	उवाच		vac	(step-0 difference: not counted)	
+1:24:6	सेनयोरुभयोर्मध्ये	senā|ubhaya|madhya	senā|ubha|madhya	ubhaya	
+1:24:7	स्थापयित्वा	sthāpay	sthā	sthāpay	
+1:25:6	पश्यैतान्समवेतान्कुरूनिति	paś|etad|samave|kuru|iti	dṛś|etad|samave|kuru|iti	paś	
+1:26:0	तत्रापश्यत्स्थितान्पार्थः	tatra|paś|sthā|pārtha	tatra|dṛś|sthā|pārtha	paś	
+1:27:1	सेनयोरुभयोरपि	senā|ubhaya|api	senā|ubha|api	ubhaya	
+1:28:3	अर्जुन		arjuna	(step-0 difference: not counted)	
+1:28:4	उवाच		vac	(step-0 difference: not counted)	
+1:28:9	समुपस्थितम्	samavasthā	samupasthā	(step-0 difference: not counted)	
+1:29:9	रोमहर्षश्च	romaharṣa|ca	roman|harṣa|ca	romaharṣa	
+1:31:2	पश्यामि	paś	dṛś	paś	
+1:31:7	श्रेयोऽनुपश्यामि	śreyas|anupaś	śreyas|anudṛś	anupaś	
+1:32:9	किं	ka	kim	ka	
+1:32:10	नो	mad	asmad	mad	
+1:32:13	किं	ka	kim	ka	
+1:33:2	नो	mad	asmad	mad	
+1:34:8	श्यालाः	syāla	śyāla	(step-0 difference: not counted)	
+1:34:9	सम्बन्धिनस्तथा	sambandhin|tathā	saṃbandhin|tathā	sambandhin	
+1:35:7	किं	ka	kim	ka	
+1:36:1	धार्तराष्ट्रान्नः	dhārtarāṣṭra|mad	dhārtarāṣṭra|asmad	mad	
+1:36:2	का	ka	kim	ka	
+1:36:5	पापमेवाश्रयेदस्मान्हत्वैतानाततायिनः	pāpa|eva|āśri|mad|han|etad|ātatāyin	pāpa|eva|āśri|asmad|han|etad|ātatāyin	mad	
+1:37:0	तस्मान्नार्हा	tasmāt|na|arha	tad|na|arha	tasmāt	
+1:37:1	वयं	mad	asmad	mad	
+1:37:3	धार्तराष्ट्रान्स्वबान्धवान्	dhārtarāṣṭra|sa|bāndhava	dhārtarāṣṭra|sva|bāndhava	(step-0 difference: not counted)	
+1:39:2	ज्ञेयमस्माभिः	jñā|mad	jñā|asmad	mad	
+1:39:6	प्रपश्यद्भिर्जनार्दन	prapaś|janārdana	pradṛś|janārdana	prapaś	
+1:40:7	कृत्स्नमधर्मोऽभिभवत्युत	kṛtsna|adharma|abhibhū|uta	kṛtsna|a|dharma|abhibhū|uta	adharma	
+1:41:0	अधर्माभिभवात्कृष्ण	adharma|abhibhava|kṛṣṇa	a|dharma|abhibhava|kṛṣṇa	adharma	
+1:42:7	ह्येषां	hi|idam	hi|etad	idam	
+1:43:3	उत्साद्यन्ते	utsāday	utsad	utsāday	
+1:44:4	नियतं	niyatam	niyam	niyatam	
+1:45:4	व्यवसिता	vyavasā	vyavaso	vyavasā	
+1:45:5	वयम्	mad	asmad	mad	
+1:45:6	यद्राज्यसुखलोभेन	yat|rājya|sukha|lobha	yad|rājya|sukha|lobha	yat	
+1:46:1	मामप्रतीकारमशस्त्रं	mad|apratīkāra|aśastra	mad|a|pratīkāra|a|śastra	apratīkāra,aśastra	
+1:47:0	सञ्जय		saṃjaya	(step-0 difference: not counted)	
+1:47:1	उवाच		vac	(step-0 difference: not counted)	
+1:47:4	रथोपस्थ	rathopastha	ratha|upastha	rathopastha	
+3:1:10	नियोजयसि	niyojay	niyuj	niyojay	
+3:2:0	व्यामिश्रेणेव	vyāmiśra|eva	vyāmiśra|iva	(step-0 difference: not counted)	
+3:2:3	मोहयसीव	mohay|iva	muh|iva	mohay	
+3:3:5	मयाऽनघ	mad|anagha	mad|a|agha	anagha	
+3:3:7	साङ्ख्यानां	sāṃkhya	sāṅkhya	sāṃkhya	
+3:4:1	कर्मणामनारम्भान्नैष्कर्म्यं	karman|anārambha|naiṣkarmya	karman|a|ārambha|naiṣkarmya	anārambha	
+3:5:2	कश्चित्क्षणमपि	kaścit|kṣaṇa|api	ka|cid|kṣaṇa|api	kaścit	
+3:5:5	कार्यते	kāray	kṛ	kāray	
+3:5:6	ह्यवशः	hi|avaśa	hi|a|vaśa	avaśa	
+3:6:0	कर्मेन्द्रियाणि	karmendriya	karman|indriya	karmendriya	
+3:7:3	कर्मेन्द्रियैः	karmendriya	karman|indriya	karmendriya	
+3:8:6	ह्यकर्मणः	hi|akarman	hi|a|karman	akarman	
+3:10:7	वोऽस्त्विष्टकामधुक्	tvad|as|iṣ|kāmaduh	yuṣmad|as|tu|iṣ|kāma|duh	tvad,kāmaduh	
+3:11:0	देवान्भावयतानेन	deva|bhāvay|idam	deva|bhū|idam	bhāvay	
+3:11:3	भावयन्तु	bhāvay	bhū	bhāvay	
+3:11:4	वः	tvad	yuṣmad	tvad	
+3:11:6	भावयन्तः	bhāvay	bhū	bhāvay	
+3:12:1	वो	tvad	yuṣmad	tvad	
+3:12:4	यज्ञभाविताः	yajña|bhāvay	yajña|bhū	bhāvay	
+3:13:0	यज्ञशिष्टाशिनः	yajña|śiṣṭa|āśin	yajña|śiṣ|āśin	śiṣṭa	
+3:13:1	सन्तो	sat	as	sat	
+3:14:2	पर्जन्यादन्नसंभवः	parjanya|anna|sambhava	parjanya|anna|saṃbhava	sambhava	
+3:15:3	ब्रह्माऽक्षरसमुद्भवम्	brahman|akṣara|samudbhava	brahman|a|kṣara|samudbhava	akṣara	akṣara split by negative rule; or akṣara
+3:15:4	तस्मात्सर्वगतं	tasmāt|sarva|gam	tad|sarva|gam	tasmāt	
+3:15:6	नित्यं	nityam	nitya	nityam	
+3:16:1	प्रवर्तितं	pravartay	pravṛt	pravartay	
+3:16:3	नानुवर्तयतीह	na|anuvartay|iha	na|anuvṛt|iha	anuvartay	
+3:16:5	अघायुरिन्द्रियारामो	aghāyu|indriya|ārāma	agha|āyus|indriya|ārāma	aghāyu	
+3:17:6	कार्यं	kārya	kṛ	kārya	
+3:18:3	नाकृतेनेह	na|akṛta|iha	na|a|kṛ|iha	akṛta	
+3:18:4	कश्चन	kaścana	ka|cana	kaścana	
+3:18:8	कश्चिदर्थव्यपाश्रयः	kaścit|artha|vyapāśraya	ka|cid|artha|vyapāśraya	kaścit	
+3:19:0	तस्मादसक्तः	tasmāt|a|sañj	tad|a|sañj	tasmāt	
+3:19:8	पूरुषः	pūruṣa	puruṣa	pūruṣa	surface pūruṣa, metrical for puruṣa
+3:20:4	लोकसङ्ग्रहमेवापि	loka|saṃgraha|eva|api	loka|saṅgraha|eva|api	saṃgraha	
+3:22:6	किञ्चन	kaścana	kim|cana	kaścana	
+3:22:7	नानवाप्तमवाप्तव्यं	na|anavāpta|avāp	na|a|avāp|avāp	anavāpta	
+3:23:5	कर्मण्यतन्द्रितः	karman|atandrita	karman|a|tandrita	atandrita	
+3:24:6	सङ्करस्य	saṃkara	saṅkara	saṃkara	
+3:25:5	कुर्याद्विद्वांस्तथाऽसक्तश्चिकीर्षुर्लोकसङ्ग्रहम्	kṛ|vid|tathā|a|sañj|cikīrṣu|loka|saṃgraha	kṛ|vid|tathā|a|sañj|cikīrṣu|loka|saṅgraha	saṃgraha	
+3:26:2	जनयेदज्ञानां	janay|ajña	jan|a|jña	janay,ajña	
+3:26:4	जोषयेत्सर्वकर्माणि	joṣay|sarva|karman	juṣ|sarva|karman	joṣay	
+3:26:5	विद्वान्युक्तः	vidvas|yuj	vid|yuj	vidvas	
+3:27:5	अहङ्कारविमूढात्मा	ahaṃkāra|vimuh|ātman	ahaṅkāra|vimuh|ātman	ahaṃkāra	
+3:27:6	कर्ताऽहमिति	kṛ|iti	kartṛ|mad|iti	kṛ	
+3:29:0	प्रकृतेर्गुणसम्मूढाः	prakṛti|guṇa|sammuh	prakṛti|guṇa|saṃmuh	sammuh	
+3:29:3	तानकृत्स्नविदो	tad|akṛtsna|vid	tad|a|kṛtsna|vid	akṛtsna	
+3:29:5	विचालयेत्	vicālay	vical	vicālay	
+3:30:4	निराशीर्निर्ममो	nirāśī|nirmama	nirāśis|nirmama	nirāśī	
+3:31:2	मतमिदं	mata|idam	man|idam	mata	
+3:31:3	नित्यमनुतिष्ठन्ति	nityam|anuṣṭhā	nitya|anuṣṭhā	nityam	
+3:31:5	श्रद्धावन्तोऽनसूयन्तो	śraddhāvat|anasūyat	śraddhāvant|a|asūy	śraddhāvat,anasūyat	
+3:32:4	मतम्	mata	man	mata	
+3:32:6	नष्टानचेतसः	naś|acetas	naś|a|cetas	acetas	
+3:33:3	प्रकृतेर्ज्ञानवानपि	prakṛti|jñānavat|api	prakṛti|jñānavant|api	jñānavat	
+3:33:8	किं	ka	kim	ka	
+3:35:0	श्रेयान्स्वधर्मो	śreyas|svadharma	śreyas|sva|dharma	svadharma	
+3:35:3	स्वधर्मे	svadharma	sva|dharma	svadharma	
+3:36:3	केन	ka	kim	ka	
+3:36:7	पूरुषः	pūruṣa	puruṣa	pūruṣa	surface pūruṣa, metrical for puruṣa
+3:36:11	नियोजितः	niyojay	niyuj	niyojay	
+3:40:3	एतैर्विमोहयत्येष	etad|vimohay|etad	etad|vimuh|etad	vimohay	
+3:41:0	तस्मात्त्वमिन्द्रियाण्यादौ	tasmāt|tvad|indriya|ādau	tad|tvad|indriya|ādi	tasmāt,ādau	
+3:41:5	ह्येनं	enad	hi|enad		
+4:1:4	प्रोक्तवानहमव्ययम्	pravac|mad|avyaya	pravac|mad|a|vyaya	avyaya	
+4:1:6	प्राह	prāh	prah	prāh	
+4:2:2	राजर्षयो	rājarṣi	rājan|ṛṣi	rājarṣi	
+4:3:7	भक्तोऽसि	bhakta|as	bhaj|as	bhakta	
+4:4:3	भवतो	bhavat	bhavant	bhavat	
+4:4:9	त्वमादौ	tvad|ādau	tvad|ādi	ādau	
+4:6:0	अजोऽपि	aja|api	a|ja|api	aja	
+4:6:1	सन्नव्ययात्मा	as|avyaya|ātman	as|a|vyaya|ātman	avyaya	
+4:6:6	सम्भवाम्यात्ममायया	sambhū|ātman|māyā	saṃbhū|ātman|māyā	sambhū	
+4:7:6	अभ्युत्थानमधर्मस्य	abhyutthāna|adharma	abhyutthāna|a|dharma	adharma	
+4:8:4	दुष्कृताम्	duṣkṛt	dus|kṛt	duṣkṛt	
+4:8:6	सम्भवामि	sambhū	saṃbhū	sambhū	
+4:9:7	तत्त्वतः	tattva	tattvatas	tattva	
+4:9:10	पुनर्जन्म	punarjanman	punar|janman	punarjanman	
+4:12:6	क्षिप्रं	kṣipram	kṣipra	kṣipram	
+4:13:3	गुणकर्मविभागशः	guṇa|karman|vibhāgaśaḥ	guṇa|karman|vibhāgaśas	vibhāgaśaḥ	
+4:13:7	विद्ध्यकर्तारमव्ययम्	vid|akartṛ|avyaya	vid|a|kartṛ|a|vyaya	akartṛ,avyaya	
+4:15:8	तस्मात्त्वं	tasmāt|tvad	tad|tvad	tasmāt	
+4:16:0	किं	ka	kim	ka	
+4:16:2	किमकर्मेति	ka|akarman|iti	kim|a|karman|iti	ka,akarman	
+4:16:4	मोहिताः	mohay	muh	mohay	
+4:16:9	मोक्ष्यसेऽशुभात्	muc|aśubha	muc|a|śubha	aśubha	
+4:17:6	अकर्मणश्च	akarman|ca	a|karman|ca	akarman	
+4:18:0	कर्मण्यकर्म	karman|akarman	karman|a|karman	akarman	
+4:18:2	पश्येदकर्मणि	paś|akarman	dṛś|a|karman	paś,akarman	
+4:18:7	बुद्धिमान्मनुष्येषु	buddhimat|manuṣya	buddhimant|manuṣya	buddhimat	
+4:19:3	कामसङ्कल्पवर्जिताः	kāma|saṃkalpa|varjay	kāma|saṅkalpa|varj	saṃkalpa,varjay	
+4:20:6	किञ्चित्करोति	kaścit|kṛ	kim|cid|kṛ	kaścit	
+4:21:0	निराशीर्यतचित्तात्मा	nirāśī|yam|citta|ātman	nirāśis|yam|citta|ātman	nirāśī	
+4:21:5	कुर्वन्नाप्नोति	kṛ|āp	kṛ|na|āp		
+4:22:1	द्वन्द्वातीतो	dvaṃdva|atī	dvandva|atī	dvaṃdva	
+4:22:4	सिद्धावसिद्धौ	siddhi|asiddhi	siddhi|a|siddhi	asiddhi	
+4:24:2	हविर्ब्रह्माग्नौ	havis|brahman|agni	haviṣ|brahman|agni	havis	
+4:27:5	ज्ञानदीपिते	jñāna|dīpay	jñāna|dīp	dīpay	
+4:28:4	संशितव्रताः	saṃśita|vrata	saṃśo|vrata	saṃśita	
+4:30:6	यज्ञक्षपितकल्मषाः	yajña|kṣapay|kalmaṣa	yajña|kṣi|kalmaṣa	kṣapay	
+4:31:0	यज्ञशिष्टामृतभुजो	yajña|śiṣṭa|amṛta|bhuj	yajña|śiṣ|amṛta|bhuj	śiṣṭa	
+4:31:5	लोकोऽस्त्ययज्ञस्य	loka|as|ayajña	loka|as|a|yajña	ayajña	
+4:31:7	कुरुसत्तम	kurusattama	kuru|sattama	kurusattama	
+4:32:1	बहुविधा	bahuvidha	bahu|vidha	bahuvidha	
+4:35:6	भूतान्यशेषेण	bhūta|aśeṣa	bhūta|a|śeṣa	aśeṣa	
+4:35:7	द्रक्ष्यस्यात्मन्यथो	dṛś|ātman|atha|u	dṛś|ātman|atho	atha,u	
+4:36:4	पापकृत्तमः	pāpa|kṛttama	pāpa|kṛt	kṛttama	kṛttama, superlative of -kṛt
+4:36:8	सन्तरिष्यसि	saṃtṛ	saṃtṝ	saṃtṛ	
+4:39:0	श्रद्धावाँल्लभते	śraddhāvat|labh	śraddhāvant|labh	śraddhāvat	
+4:39:7	शान्तिमचिरेणाधिगच्छति	śānti|acireṇa|adhigam	śānti|a|cira|adhigam	acireṇa	
+4:41:2	आत्मवन्तं	ātmavat	ātmavant	ātmavat	
+4:42:0	तस्मादज्ञानसम्भूतं	tasmāt|ajñāna|sambhū	tad|a|jñāna|saṃbhū	tasmāt,ajñāna,sambhū	
+4:42:3	छित्त्वैनं	chid|enad	chid|etad	enad	
+5:1:12	सुनिश्चितम्	su|niścitam	su|niści	niścitam	
+5:2:3	निःश्रेयसकरावुभौ	niḥśreyasa|kara|ubh	niḥśreyasa|kara|ubha	ubh	
+5:3:8	निर्द्वन्द्वो	nirdvaṃdva	nirdvandva	nirdvaṃdva	unsure: or nis|dvandva
+5:3:11	सुखं	sukham	sukha	sukham	
+5:4:6	सम्यगुभयोर्विन्दते	samyak|ubhaya|vid	samyak|ubha|vid	ubhaya	
+5:6:2	दुःखमाप्तुमयोगतः	duḥkham|āp|a|yoga	duḥkha|āp|a|yoga	duḥkham	unsure: ayogataḥ, -tas adverb of a|yoga
+5:6:5	न		na	(step-0 difference: not counted)	
+5:6:6	चिरेणाधिगच्छति	nacireṇa|adhigam	cira|adhigam	(step-0 difference: not counted)	
+5:8:1	किञ्चित्करोमीति	kaścit|kṛ|iti	kim|cit|kṛ|iti	kaścit	
+5:8:5	पश्यन्शृण्वन्स्पृशञ्जिघ्रन्नश्नन्गच्छन्श्वसन्स्वपन्	dṛś|śru|spṛś|ghrā|aś|gam|svap|śvas	dṛś|śru|spṛś|ghrā|aś|gam|śvas|svap	(step-0 difference: not counted)	
+5:9:4	धारयन्	dhāray	dhṛ	dhāray	
+5:10:10	पद्मपत्रमिवाम्भसा	padma|pattra|iva|ambhas	padma|patra|iva|ambhas	pattra	
+5:12:6	कामकारेण	kāmakāra	kāma|kāra	kāmakāra	
+5:13:3	सुखं	sukham	sukha	sukham	
+5:13:5	नवद्वारे	navan|dvāra	nava|dvāra	navan	
+5:13:10	कारयन्	kāray	kṛ	kāray	
+5:14:1	कर्तृत्वं	kartṛ|tva	kartṛtva	kartṛ,tva	
+5:15:1	कस्यचित्पापं	kaścit|pāpa	kim|cit|pāpa	kaścit	
+5:15:4	सुकृतं	sukṛta	su|kṛ	sukṛta	
+5:15:6	अज्ञानेनावृतं	ajñāna|āvṛ	a|jñāna|āvṛ	ajñāna	
+5:15:8	तेन	tena	tad	tena	
+5:16:2	तदज्ञानं	tad|ajñāna	tad|a|jñāna	ajñāna	
+5:16:4	नाशितमात्मनः	nāśay|ātman	naś|ātman	nāśay	
+5:16:6	प्रकाशयति	prakāśay	prakāś	prakāśay	
+5:17:0	तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः	tad|buddhi|tad|ātman|tad|niṣṭhā|tad|parāyaṇa	tad|buddhi|tad|ātman|tad|niṣṭha|tad|parāyaṇa	niṣṭhā	
+5:17:1	गच्छन्त्यपुनरावृत्तिं	gam|apunarāvṛtti	gam|a|punar|āvṛtti	apunarāvṛtti	
+5:18:0	विद्याविनयसम्पन्ने	vidyā|vinaya|sampad	vidyā|vinaya|saṃpad	sampad	
+5:19:11	तस्माद्ब्रह्मणि	tasmāt|brahman	tad|brahman	tasmāt	
+5:20:4	चाप्रियम्	ca|apriya	ca|a|priya	apriya	
+5:20:5	स्थिरबुद्धिरसंमूढो	sthira|buddhi|asaṃmūḍha	sthira|buddhi|a|saṃmuh	asaṃmūḍha	
+5:21:5	सुखमक्षयमश्नुते	sukha|akṣaya|aś	sukha|a|kṣaya|aś	akṣaya	
+5:22:7	आद्यन्तवन्तः	ādi|antavat	ādi|antavant	antavat	
+5:23:4	शरीरविमोक्षणात्	śarīravimokṣaṇa	śarīra|vimokṣaṇa	śarīravimokṣaṇa	
+5:24:0	योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव	yad|antar|sukha|antara|ārāma|tathā|antar|jyotis|eva	yad|antar|sukha|antar|ārāma|tathā|antar|jyotis|eva	antara	
+5:29:7	शान्तिमृच्छति	śānti|ṛch	śānti|ṛ	ṛch	
+6:1:1	अनाश्रितः	anāśrita	a|āśri	anāśrita	
+6:1:13	निरग्निर्न	niragni|na	nis|agni|na	niragni	unsure: nis- treated as prefix member (or niragni as one lemma)
+6:1:14	चाक्रियः	ca|akriya	ca|a|kriyā	akriya	
+6:2:7	ह्यसंन्यस्तसङ्कल्पो	hi|asaṃnyasta|saṃkalpa	hi|a|saṃnyas|saṅkalpa	asaṃnyasta,saṃkalpa	
+6:2:10	कश्चन	kaścana	kim|cana	kaścana	
+6:3:0	आरुरुक्षोर्मुनेर्योगं	ārurukṣu|muni|yoga	āruh|muni|yoga	ārurukṣu	unsure: ārurukṣu (desiderative adj) put under root āruh
+6:4:5	सर्वसङ्कल्पसंन्यासी	sarva|saṃkalpa|saṃnyāsin	sarva|saṅkalpa|saṃnyāsin	saṃkalpa	
+6:5:1	नात्मानमवसादयेत्	na|ātman|avasāday	na|ātman|avasad	avasāday	
+6:6:3	अनात्मनस्तु	anātman|tu	a|ātman|tu	anātman	
+6:6:4	शत्रुत्वे	śatru|tva	śatrutva	śatru,tva	
+6:7:2	परमात्मा	paramātman	parama|ātman	paramātman	
+6:7:6	मानापमानयोः	māna|avamāna	māna|apamāna	(step-0 difference: not counted)	
+6:8:1	कूटस्थो	kūṭastha	kūṭa|stha	kūṭastha	
+6:9:0	सुहृन्मित्रार्युदासीनमध्यस्थद्वेष्यबन्धुषु	suhṛd|mitra|ari|udāsīna|madhyastha|dviṣ|bandhu	suhṛd|mitra|ari|udāsīna|madhya|stha|dviṣ|bandhu	madhyastha	unsure: udāsīna kept as lemma (irregular participle of ud-ās)
+6:10:2	सततमात्मानं	satatam|ātman	satata|ātman	satatam	
+6:10:7	निराशीरपरिग्रहः	nirāśī|aparigraha	nis|āśis|a|parigraha	nirāśī,aparigraha	
+6:11:2	प्रतिष्ठाप्य	pratiṣṭhāpay	pratiṣṭhā	pratiṣṭhāpay	
+6:11:6	चेलाजिनकुशोत्तरम्	caila|ajina|kuśa|uttara	cela|ajina|kuśa|uttara	(step-0 difference: not counted)	
+6:12:0	तत्रैकाग्रं	tatra|ekāgra	tatra|eka|agra	ekāgra	
+6:13:1	कायशिरोग्रीवं	kāya|śiras|grīva	kāya|śiras|grīvā	grīva	
+6:13:2	धारयन्नचलं	dhāray|acala	dhṛ|a|cala	dhāray,acala	
+6:13:4	संप्रेक्ष्य	samprekṣ	saṃprekṣ	samprekṣ	
+6:13:7	दिशश्चानवलोकयन्	diś|ca|anavalokayat	diś|ca|a|avalok	anavalokayat	
+6:16:0	नात्यश्नतस्तु	na|atyaś|tu	na|ati|aś|tu	atyaś	
+6:16:3	चैकान्तमनश्नतः	ca|ekāntam|a|aś	ca|ekānta|a|aś	ekāntam	
+6:17:1	युक्तचेष्टस्य	yukta|ceṣṭā	yuj|ceṣṭā	yukta	
+6:18:3	निःस्पृहः	niḥspṛha	nis|spṛhā	niḥspṛha	
+6:21:2	बुद्धिग्राह्यमतीन्द्रियम्	buddhi|grah|atīndriya	buddhi|grah|ati|indriya	atīndriya	
+6:21:8	तत्त्वतः	tattva	tattvatas	tattva	
+6:22:11	विचाल्यते	vicālay	vical	vicālay	
+6:23:3	योगसंज्ञितम्	yoga|saṃjñita	yoga|saṃjñā	saṃjñita	unsure: saṃjñita under saṃjñā (denominative)
+6:23:7	योगोऽनिर्विण्णचेतसा	yoga|anirviṇṇa|cetas	yoga|a|nirvid|cetas	anirviṇṇa	
+6:24:0	सङ्कल्पप्रभावान्कामांस्त्यक्त्वा	saṃkalpa|prabhava|kāma|tyaj	saṅkalpa|prabhava|kāma|tyaj	(step-0 difference: not counted)	unsure: text prabhāvān, likely misprint for prabhavān (prabhava)
+6:24:1	सर्वानशेषतः	sarva|aśeṣatas	sarva|a|śeṣa	aśeṣatas	unsure: aśeṣatas adverb; -tas dropped
+6:24:4	समन्ततः	samantataḥ	samantatas	samantataḥ	
+6:25:7	किञ्चिदपि	kaścit|api	kim|cit|api	kaścit	
+6:25:8	चिन्तयेत्	cintay	cint	cintay	
+6:26:3	मनश्चञ्चलमस्थिरम्	manas|cañcala|asthira	manas|cañcala|a|sthira	asthira	
+6:27:6	ब्रह्मभूतमकल्मषम्	brahman|bhū|akalmaṣa	brahman|bhū|a|kalmaṣa	akalmaṣa	
+6:28:4	सुखेन	sukhena	sukha	sukhena	
+6:31:3	भजत्येकत्वमास्थितः	bhaj|eka|tva|āsthā	bhaj|ekatva|āsthā	eka,tva	
+6:33:10	चञ्चलत्वात्स्थितिं	cañcala|tva|sthiti	cañcalatva|sthiti	cañcala,tva	
+6:34:5	बलवद्‌	balavat	balavant	balavat	
+6:34:6	दृढम्	dṛḍham	dṛḍha	dṛḍham	
+6:35:1	असंशयं	asaṃśayam	a|saṃśaya	asaṃśayam	
+6:35:4	दुर्निग्रहं	durnigraha	dus|nigraha	durnigraha	
+6:36:0	असंयतात्मना	asaṃyata|ātman	a|saṃyam|ātman	asaṃyata	
+6:36:2	दुष्प्राप	duṣprāpa	dus|prāpa	duṣprāpa	
+6:36:9	शक्योऽवाप्तुमुपायतः	śakya|avāp|upāya	śak|avāp|upāya	śakya	unsure: upāyatas adverb; -tas dropped
+6:37:2	अयतिः	ayati	a|yati	ayati	
+6:37:7	कां	ka	kim	ka	
+6:38:2	अप्रतिष्ठो	apratiṣṭha	a|pratiṣṭhā	apratiṣṭha	
+6:39:4	छेत्तुमर्हस्यशेषतः	chid|arh|aśeṣatas	chid|arh|a|śeṣa	aśeṣatas	unsure: aśeṣatas adverb; -tas dropped
+6:40:8	कल्याणकृत्कश्चिद्‌दुर्गतिं	kalyāṇa|kṛt|kaścit|durgati	kalyāṇa|kṛt|kim|cit|dus|gati	kaścit,durgati	
+6:41:6	श्रीमतां	śrīmat	śrīmant	śrīmat	
+6:42:4	धीमताम्	dhīmat	dhīmant	dhīmat	
+6:42:6	दुर्लभतरं	durlabhatara	dus|labha	durlabhatara	unsure: comparative -tara dropped (durlabhatara)
+6:44:3	ह्यवशोऽपि	hi|avaśa|api	hi|a|vaśa|api	avaśa	
+6:44:7	शब्दब्रह्मातिवर्तते	śabdabrahman|ativṛt	śabda|brahman|ativṛt	śabdabrahman	
+6:45:3	अनेकजन्मसंसिद्धस्ततो	aneka|janman|saṃsidh|tatas	a|eka|janman|saṃsidh|tatas	aneka	
+6:46:6	तस्माद्योगी	tasmāt|yogin	tad|yogin	tasmāt	
+6:47:2	मद्गतेनान्तरात्मना	mad|gam|antarātman	mad|gam|antara|ātman	antarātman	
+6:47:3	श्रद्धावान्भजते	śraddhāvat|bhaj	śraddhāvant|bhaj	śraddhāvat	
+6:47:8	युक्ततमो	yuktatama	yuj	yuktatama	unsure: superlative yuktatama under root yuj
