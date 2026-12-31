@@ -1,0 +1,32 @@
+n	id	lemma	result	mw_headword	page_col	seen	mw_sense_supporting	why
+1	VA-SAN0029	arjuna	ok	arjuna	90,1	scan	N. of the third of the Pandava princes (son of Indra and Kunti)	vocative to Arjuna; name sense
+2	VA-SAN1227	sāttvika	ok	sāttvika	1200,1	scan	relating to or endowed with the quality Sattva	sāttvikā bhāvāḥ; adjectival, number-neutral
+3	VA-SAN0277	bahu	ok	bahu	724,2	scan	much, many, frequent, numerous	here 'many' (bahūdaraṃ, many bellies); short 'much; many' both MW
+4	VA-SAN0389	manas	ok	manas	783,3	scan	mind (in its widest sense)	manaś cāsmi: 'of the senses I am mind'
+5	VA-SAN0694	sa	ok	7. sa	1111,2	scan	inseparable prefix; may be translated by 'with'	sa-gadgadaṃ 'with stammering'
+6	VA-SAN0003	tad	ok	tad (2. ta)	434,1	scan	m. he, f. she, n. it, that, this	tān acc. pl. m. = those (desires, kāmān); plural matches; short meaning all MW
+7	VA-SAN0069	tu	ok	2. tu	449,3	scan	now, then; but	na tu mām abhijānanti: 'but'; short 'now; but' both MW
+8	VA-SAN1045	kṣi	ok	2. kṣi	328,1	scan	to destroy...; Pass. to be diminished, decrease, waste away, perish	kṣīṇe puṇye 'merit wasted away'; short 'to destroy; waste away' both MW
+9	VA-SAN0044	katham	ok	katham	247,2	scan	how? in what manner? whence? why?	kathaṃ vidyām 'how'
+10	VA-SAN0973	hṛd	ok	hṛd	1302,2	scan	the heart (as the seat of feelings and emotions), soul, mind	manaḥ hṛdi nirudhya 'in the heart'; short both parts MW
+11	VA-SAN0003	tad	ok	tad (2. ta)	434,1	scan	that, this; m. he	taṃ acc. sg. m. = that (heaven-world, svargalokaṃ); singular matches
+12	VA-SAN0018	tvad	ok	2. tva (abl. tvad; tvat in comp.)	463,2	scan	base of the 2nd personal pron.: acc. tvām	tvāṃ acc. sg. 'you (thee)'; English 'you' fits acc. sg.
+13	VA-SAN0322	ātman	ok	ātman	135,1	scan	the individual soul, self; used as reflexive; (ifc.) the understanding, intellect, mind	ātma-yogāt 'by (my) own/self yoga'; short 'self; soul; mind' all MW
+14	VA-SAN0432	car	ok	car	389,1	scan	to move...; to undertake, observe, practise, do or act in general	brahmacaryaṃ caranti 'practise'; short both MW
+15	VA-SAN0003	tad	ok	6. sa / tad	434,1; 1111,2	scan	nom. sg. m. sa: he	sa nom. sg. m. 'he' (the wise one)
+16	VA-SAN0002	vac	ok	vac	912,1	scan	to speak, say, tell...; with double acc. to name, call	uvāca 'said'; short 'say; call' both MW
+17	VA-SAN0046	mad	ok	1. mad	777,2	scan	base of the first pers. pron. in the sg.	mama gen. sg. 'my' matches; short 'I' = first pers. pron. MW
+18	VA-SAN0082	yad	ok	yad	844,1	scan	who, which, what, whichever	yo nom. sg. m. 'who'
+19	VA-SAN0710	jñāna	ok	jñāna	426,1	scan	knowing, becoming acquainted with, knowledge	'the knowledge of knowers'
+20	VA-SAN0082	yad	ok	yad	844,1	scan	who, which	ye nom. pl. m. 'who' (English who fits plural)
+21	VA-SAN1600	dīptimat	ok	dīpti-mat (under dīpti)	481,3	scan	mfn. bright, splendid, brilliant	'shining everywhere'
+22	VA-SAN1455	prādhānya	ok	prādhānya (under prādhā-)	702,1	scan	n. predominance, prevalence, ascendency, supremacy; -tas ind. in regard to the chief matter, chiefly	prādhānyataḥ 'by prominence/chief ones'; base noun sense predominance is the one used
+23	VA-SAN0003	tad	ok	6. sa / tad	434,1; 1111,2	scan	nom. sg. m. sa: he	sa nom. sg. m. 'he goes to the highest path'
+24	VA-SAN0881	bhaj	ok	bhaj	743,1	scan	to serve, honour, revere, love, adore	bhajatāṃ prītipūrvakam 'worshipping in love'; short 'honour; revere; adore' all MW
+25	VA-SAN1595	viśvarūpa	ok	viśva-rūpa (under viśva)	993,3	scan	wearing all forms, manifold; N. of Vishnu-Krishna	vocative 'O universal form'
+26	VA-SAN1284	dhātṛ	ok	dhātṛ	514,1	scan	establisher, founder, creator, bearer, supporter, orderer, arranger	dhātā 'the Supporter' (Besant); short both MW
+27	VA-SAN0003	tad	ok	6. sa / tad	434,1; 1111,2	scan	nom. sg. m. sa: he	sa nom. sg. m. 'he comes to me'
+28	VA-SAN0035	na	ok	2. na	523,1	scan	ind. not, no, nor, neither	na me bhaktaḥ praṇaśyati 'not'
+29	VA-SAN0154	kaunteya	ok	kaunteya	316,2	scan	metron. fr. Kunti, N. of Yudhishthira, Bhima-sena, and Arjuna	vocative to Arjuna
+30	VA-SAN0002	vac	ok	vac	912,1	scan	to speak, say...; to name, call	uvāca 'said'
+#DONE ok=30 wrong=0 not_found=0

@@ -1,0 +1,18 @@
+id	decision	gloss	drop_def	reason
+VA-SAN0015	yes	holy (honorific); prosperity		10:34 śrīḥ (among feminine qualities) is fortune/prosperity; honorific fits the uvāca places
+VA-SAN0235	yes	fixed; constant		12:3 kūṭastham acalaṃ dhruvam: fixed, constant; 'certain' misleads
+VA-SAN0340	yes	goodness; being, creature		10:36 goodness fits; 10:41 vibhūtimat sattvam = being/entity
+VA-SAN0437	yes	be gracious; be pleased		prasīda (11:25, 31, 45) and prasannena (11:47) = be gracious/pleased (MW); 'be clear' misleads
+VA-SAN0468	yes	Brahmā (the creator god)		all four places masculine Brahmā (realm, day of Brahmā; 11:15 on the lotus; 11:37)
+VA-SAN0532	yes	strength; power		balaṃ balavatām (7:11), yogabalena (8:10) = strength, power; not army
+VA-SAN0540	yes	grandfather; grandsire		9:17 grandsire of this world; not Bhīṣma
+VA-SAN0632	yes	instrument; cause		11:33 nimittamātram = mere instrument (MW instrumental cause); 'omen' wrong
+VA-SAN0669	yes	colour		ādityavarṇa, nānāvarṇa, anekavarṇa = colour; 'caste' wrong here
+VA-SAN0693	yes	send forth; emit		9:7-8 visṛjāmi = send forth (creatures), MW sense; 'cast aside' wrong
+VA-SAN0745	fix	imbue		single place 8:6 tadbhāvabhāvitaḥ = imbued with; 'cause to be' not used here
+VA-SAN0763	yes	imperishable; syllable, letter		8:11, 11:18 imperishable; 8:13, 10:25 syllable; 10:33 letter
+VA-SAN0784	yes	summary; in brief		8:11 saṃgraheṇa = briefly, in summary (MW); 'maintenance' wrong
+VA-SAN0165	add	man; Person, the Supreme Spirit		'man' fits 9:3 only; 8:4, 8:8, 8:10, 8:22, 10:12, 11:18, 11:38 are the (supreme) Puruṣa/Spirit (MW)
+VA-SAN0173	add	state; nature; being		7:12-13 states (sāttvika bhāvāḥ), 7:15, 7:24, 9:11 nature (āsuraṃ/paraṃ bhāvam), 10:8 feeling; 'being' misleads at most places
+VA-SAN0808	add	relating to the self; the self		8:3 svabhāvo 'dhyātmam, 10:32 adhyātmavidyā: the self / what concerns the self; 'the Supreme spirit' misleads (Gita sets it apart from brahman)
+#DONE yes=12 no=0 fix=1 add=3

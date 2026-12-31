@@ -1,0 +1,357 @@
+id	at	decision	here	source	reason
+VA-SAN0002	7:1:0	yes	say	part	
+VA-SAN0002	7:2:3	yes	say	part	
+VA-SAN0002	8:1:1	yes	say	part	
+VA-SAN0002	8:1:12	yes	call	part	
+VA-SAN0002	8:3:0	yes	say	part	
+VA-SAN0002	8:3:4	yes	call	part	
+VA-SAN0002	8:21:1	yes	call	part	
+VA-SAN0002	8:23:9	yes	say	part	
+VA-SAN0002	9:1:0	yes	say	part	
+VA-SAN0002	10:1:0	yes	say	part	
+VA-SAN0002	10:1:10	yes	say	part	
+VA-SAN0002	10:12:1	yes	say	part	
+VA-SAN0002	10:16:0	yes	say	part	
+VA-SAN0002	10:19:0	yes	say	part	
+VA-SAN0002	11:1:1	yes	say	part	
+VA-SAN0002	11:1:5	yes	say	part	
+VA-SAN0002	11:5:0	yes	say	part	
+VA-SAN0002	11:9:1	yes	say	part	
+VA-SAN0002	11:9:2	yes	say	part	
+VA-SAN0002	11:15:1	yes	say	part	
+VA-SAN0002	11:21:8	yes	say	part	
+VA-SAN0002	11:32:0	yes	say	part	
+VA-SAN0002	11:35:1	yes	say	part	
+VA-SAN0002	11:36:1	yes	say	part	
+VA-SAN0002	11:41:3	yes	say	part	
+VA-SAN0002	11:47:0	yes	say	part	
+VA-SAN0002	11:50:1	yes	say	part	
+VA-SAN0002	11:50:3	yes	say	part	
+VA-SAN0002	11:51:1	yes	say	part	
+VA-SAN0002	11:52:0	yes	say	part	
+VA-SAN0002	12:1:1	yes	say	part	
+VA-SAN0002	12:2:0	yes	say	part	
+VA-SAN0002	12:20:3	yes	say	part	
+VA-SAN0003	7:1:10	yes	that	form	
+VA-SAN0003	7:12:8	yes	them	form	
+VA-SAN0003	7:12:11	yes	in them	form	
+VA-SAN0003	7:12:12	yes	they	form	
+VA-SAN0003	7:14:11	yes	they	form	
+VA-SAN0003	7:17:0	yes	of them	form	
+VA-SAN0003	7:17:7	yes	he	form	
+VA-SAN0003	7:18:8	yes	he	form	
+VA-SAN0003	7:19:6	yes	that	form	
+VA-SAN0003	7:20:0	yes	by those	form	
+VA-SAN0003	7:20:2	yes	that	form	
+VA-SAN0003	7:20:3	yes	that	form	
+VA-SAN0003	7:21:7	yes	his	form	
+VA-SAN0003	7:21:8	yes	his	form	
+VA-SAN0003	7:21:10	yes	that	form	
+VA-SAN0003	7:22:0	yes	he	form	
+VA-SAN0003	7:22:1	yes	with that	form	
+VA-SAN0003	7:22:3	yes	his	form	
+VA-SAN0003	7:22:9	yes	those	form	
+VA-SAN0003	7:23:2	yes	of those	form	
+VA-SAN0003	7:23:3	yes	that	form	
+VA-SAN0003	7:28:5	yes	they	form	
+VA-SAN0003	7:29:4	yes	they	form	
+VA-SAN0003	7:29:6	yes	that	form	
+VA-SAN0003	7:30:9	yes	they	form	
+VA-SAN0003	8:1:3	yes	that	form	
+VA-SAN0003	8:5:7	yes	he	form	
+VA-SAN0003	8:6:6	yes	that	form	
+VA-SAN0003	8:6:7	yes	that	form	
+VA-SAN0003	8:6:10	yes	that	form	
+VA-SAN0003	8:10:9	yes	he	form	
+VA-SAN0003	8:10:10	yes	that	form	
+VA-SAN0003	8:11:9	yes	that	form	
+VA-SAN0003	8:13:6	yes	he	form	
+VA-SAN0003	8:14:6	fix	of him	form	tasya is genitive: "of him" (Besant), not "for him"
+VA-SAN0003	8:17:4	yes	they	form	
+VA-SAN0003	8:19:1	yes	that	form	
+VA-SAN0003	8:20:0	yes	than that	form	
+VA-SAN0003	8:20:3	yes	that	form	
+VA-SAN0003	8:21:1	yes	it	form	
+VA-SAN0003	8:21:8	yes	that	form	
+VA-SAN0003	8:22:1	yes	that	form	
+VA-SAN0003	8:23:7	yes	that	form	
+VA-SAN0003	8:28:8	yes	that	form	
+VA-SAN0003	9:4:8	yes	in them	form	
+VA-SAN0003	9:7:6	yes	them	form	
+VA-SAN0003	9:9:3	yes	those	form	
+VA-SAN0003	9:9:8	yes	in those	form	
+VA-SAN0003	9:20:7	yes	they	form	
+VA-SAN0003	9:21:0	yes	they	form	
+VA-SAN0003	9:21:1	yes	that	form	
+VA-SAN0003	9:22:5	yes	of them	form	
+VA-SAN0003	9:23:3	yes	they	form	
+VA-SAN0003	9:24:11	yes	they	form	
+VA-SAN0003	9:26:8	yes	that	form	
+VA-SAN0003	9:27:7	yes	that	form	
+VA-SAN0003	9:29:13	yes	they	form	
+VA-SAN0003	9:29:14	yes	in them	form	
+VA-SAN0003	9:30:5	yes	he	form	
+VA-SAN0003	9:30:9	yes	he	form	
+VA-SAN0003	9:32:9	yes	they	form	
+VA-SAN0003	10:3:6	yes	he	form	
+VA-SAN0003	10:7:8	yes	he	form	
+VA-SAN0003	10:10:0	yes	to them	form	
+VA-SAN0003	10:10:6	yes	that	form	
+VA-SAN0003	10:10:9	yes	they	form	
+VA-SAN0003	10:11:0	yes	for them	form	
+VA-SAN0003	10:39:3	yes	that	form	
+VA-SAN0003	10:39:5	yes	that	form	
+VA-SAN0003	10:41:3	yes	that	form	
+VA-SAN0003	11:1:6	yes	by that	form	
+VA-SAN0003	11:4:2	yes	that	form	
+VA-SAN0003	11:12:6	yes	that	form	
+VA-SAN0003	11:12:7	yes	of that	form	
+VA-SAN0003	11:14:1	yes	he	form	
+VA-SAN0003	11:33:0	yes	therefore	form	
+VA-SAN0003	11:37:10	yes	that	form	
+VA-SAN0003	11:42:3	yes	those	form	
+VA-SAN0003	11:42:4	yes	that	form	
+VA-SAN0003	11:44:0	yes	therefore	form	
+VA-SAN0003	11:45:8	yes	that	form	
+VA-SAN0003	11:46:6	yes	with that	form	
+VA-SAN0003	11:49:12	yes	that	form	
+VA-SAN0003	11:55:6	yes	he	form	
+VA-SAN0003	12:1:9	yes	of them	form	
+VA-SAN0003	12:2:8	yes	they	form	
+VA-SAN0003	12:4:3	yes	they	form	
+VA-SAN0003	12:5:0	fix	of those	form	teṣām is genitive: "the difficulty of those"
+VA-SAN0003	12:7:0	yes	their	form	
+VA-SAN0003	12:14:8	yes	he	form	
+VA-SAN0003	12:15:7	yes	he	form	
+VA-SAN0003	12:16:7	yes	he	form	
+VA-SAN0003	12:17:11	yes	he	form	
+VA-SAN0003	12:20:7	yes	they	form	
+VA-SAN0033	7:28:1	yes	enter (a state)	part	
+VA-SAN0033	8:15:7	yes	enter (a state)	part	
+VA-SAN0033	8:24:6	yes	go	part	
+VA-SAN0033	9:21:11	yes	go	part	
+VA-SAN0033	10:9:1	yes	be in	new	
+VA-SAN0033	11:51:12	yes	enter (a state)	part	
+VA-SAN0033	12:16:3	yes	go away	new	
+VA-SAN0129	*	several	-		mourn is a narrower sense (lamenting a loss) than the place uses
+VA-SAN0129	12:17:6	add	grieve	part	na śocati: does not grieve; "mourn" (lament a loss) is not the sense here
+VA-SAN0139	9:24:10	yes	hence	part	
+VA-SAN0139	12:8:8	yes	henceforth	def	
+VA-SAN0151	7:15:3	yes	be deluded	part	
+VA-SAN0151	7:25:4	yes	be deluded	part	
+VA-SAN0151	8:27:4	yes	be deluded	part	
+VA-SAN0151	9:11:2	yes	be deluded	part	
+VA-SAN0166	7:11:6	yes	best of	part	
+VA-SAN0166	7:16:9	yes	best of	part	
+VA-SAN0166	8:23:10	yes	best of	part	
+VA-SAN0183	7:3:2	yes	someone	def	
+VA-SAN0183	7:3:6	yes	someone	def	
+VA-SAN0183	11:21:5	yes	some	new	
+VA-SAN0183	11:27:6	yes	some	new	
+VA-SAN0187	7:17:2	yes	continuous	part	
+VA-SAN0187	8:14:9	yes	continuous	part	
+VA-SAN0187	9:14:8	yes	continuous	part	
+VA-SAN0187	9:22:6	yes	continuous	part	
+VA-SAN0187	12:2:5	yes	continuous	part	
+VA-SAN0235	12:3:6	yes	fixed	def	
+VA-SAN0253	9:2:4	yes	righteous	part	
+VA-SAN0253	12:20:2	yes	righteous	part	
+VA-SAN0273	*	agree	-		
+VA-SAN0291	10:36:3	yes	victory	part	
+VA-SAN0293	7:1:4	yes	concentrate the mind	part	
+VA-SAN0293	7:17:2	yes	concentrate the mind	part	
+VA-SAN0293	7:18:10	yes	concentrate the mind	part	
+VA-SAN0293	7:22:3	yes	join	part	
+VA-SAN0293	7:30:10	yes	concentrate the mind	part	
+VA-SAN0293	8:8:0	yes	join	part	
+VA-SAN0293	8:10:3	yes	join	part	
+VA-SAN0293	8:14:9	yes	concentrate the mind	part	
+VA-SAN0293	8:27:8	yes	join	part	
+VA-SAN0293	9:14:8	yes	concentrate the mind	part	
+VA-SAN0293	9:28:3	yes	join	part	
+VA-SAN0293	9:34:7	yes	concentrate the mind	part	
+VA-SAN0293	10:7:10	yes	join	part	
+VA-SAN0293	10:10:1	yes	concentrate the mind	part	
+VA-SAN0293	12:1:3	yes	concentrate the mind	part	
+VA-SAN0293	12:2:5	yes	concentrate the mind	part	
+VA-SAN0297	7:1:3	yes	yoga	part	
+VA-SAN0297	7:25:3	fix	yoga	part	yoga-maya is contested; the term itself; "supernatural power" picks a reading and its MW wording is unsure
+VA-SAN0297	8:8:0	yes	yoga	part	
+VA-SAN0297	8:10:4	yes	yoga	part	
+VA-SAN0297	8:12:8	yes	yoga	part	
+VA-SAN0297	8:27:8	yes	yoga	part	
+VA-SAN0297	9:5:6	yes	yoga	part	
+VA-SAN0297	9:28:3	yes	yoga	part	
+VA-SAN0297	10:7:2	yes	yoga	part	
+VA-SAN0297	10:7:9	yes	yoga	part	
+VA-SAN0297	10:10:5	yes	yoga	part	
+VA-SAN0297	10:18:1	yes	yoga	part	
+VA-SAN0297	11:4:6	yes	yoga	part	
+VA-SAN0297	11:8:12	yes	yoga	part	
+VA-SAN0297	11:9:5	yes	yoga	part	
+VA-SAN0297	11:47:6	yes	yoga	part	
+VA-SAN0297	12:1:11	yes	yoga	part	
+VA-SAN0297	12:6:8	yes	yoga	part	
+VA-SAN0297	12:9:7	yes	yoga	part	
+VA-SAN0297	12:11:2	yes	yoga	part	
+VA-SAN0326	11:48:4	yes	rite	part	
+VA-SAN0330	7:18:12	yes	way, course	part	
+VA-SAN0330	8:13:9	yes	way, course	part	
+VA-SAN0330	8:21:3	yes	way, course	part	
+VA-SAN0330	8:26:1	yes	way, course	part	
+VA-SAN0330	9:18:0	yes	way, course	part	
+VA-SAN0330	9:20:5	yes	going	part	
+VA-SAN0330	9:32:12	yes	way, course	part	
+VA-SAN0330	12:5:3	yes	way, course	part	
+VA-SAN0367	10:11:0	yes	born of	part	
+VA-SAN0390	*	agree	-		
+VA-SAN0395	7:11:2	yes	passion	part	
+VA-SAN0395	8:11:5	yes	passion	part	
+VA-SAN0411	7:8:0	yes	taste	part	
+VA-SAN0414	*	agree	-		
+VA-SAN0425	7:27:4	yes	delusion	part	
+VA-SAN0443	*	agree	-		
+VA-SAN0455	*	agree	-		
+VA-SAN0486	11:35:3	yes	word	part	
+VA-SAN0487	9:5:4	yes	see	part	
+VA-SAN0487	11:5:1	yes	see	part	
+VA-SAN0487	11:6:0	yes	see	part	
+VA-SAN0487	11:6:3	yes	see	part	
+VA-SAN0487	11:7:2	yes	see	part	
+VA-SAN0487	11:8:10	yes	see	part	
+VA-SAN0487	11:13:3	yes	see	part	
+VA-SAN0574	*	agree	-		
+VA-SAN0591	11:10:2	yes	raise	part	
+VA-SAN0602	7:17:4	yes	dear	part	
+VA-SAN0602	7:17:10	yes	dear	part	
+VA-SAN0602	9:29:6	yes	dear	part	
+VA-SAN0602	11:44:9	yes	dear	part	
+VA-SAN0602	11:44:10	yes	dear	part	
+VA-SAN0602	12:14:10	yes	dear	part	
+VA-SAN0602	12:15:10	yes	dear	part	
+VA-SAN0602	12:16:9	yes	dear	part	
+VA-SAN0602	12:17:13	yes	dear	part	
+VA-SAN0602	12:19:5	yes	dear	part	
+VA-SAN0602	12:20:9	yes	dear	part	
+VA-SAN0607	9:17:0	yes	father	part	
+VA-SAN0607	9:25:3	yes	forefathers	part	
+VA-SAN0607	9:25:4	yes	forefathers	part	
+VA-SAN0607	10:29:4	yes	forefathers	part	
+VA-SAN0607	11:43:0	yes	father	part	
+VA-SAN0607	11:44:5	yes	father	part	
+VA-SAN0617	7:16:3	yes	people	part	
+VA-SAN0617	7:28:3	yes	people	part	
+VA-SAN0617	8:17:5	yes	people	part	
+VA-SAN0617	8:24:9	yes	people	part	
+VA-SAN0617	9:22:3	yes	people	part	
+VA-SAN0618	8:25:2	yes	dark fortnight	new	
+VA-SAN0719	11:32:2	yes	making	part	
+VA-SAN0719	11:55:0	yes	doing	part	
+VA-SAN0735	9:28:2	yes	bond	part	
+VA-SAN0754	9:32:6	yes	bad	part	
+VA-SAN0769	*	agree	-		
+VA-SAN0776	7:26:11	yes	anyone	part	
+VA-SAN0776	8:27:5	yes	anyone	part	
+VA-SAN0794	*	agree	-		
+VA-SAN0837	*	agree	-		
+VA-SAN0838	*	agree	-		
+VA-SAN0871	*	agree	-		
+VA-SAN0885	*	agree	-		
+VA-SAN0890	7:13:4	yes	to know	def	
+VA-SAN0890	7:25:5	yes	to know	def	
+VA-SAN0890	9:24:9	yes	to know	def	
+VA-SAN0940	9:19:4	yes	immortality	new	
+VA-SAN0940	10:18:10	yes	nectar	new	
+VA-SAN0940	10:27:2	yes	nectar	new	
+VA-SAN0940	12:20:2	yes	nectar	new	
+VA-SAN0947	*	agree	-		
+VA-SAN0964	10:13:6	yes	yourself	form	
+VA-SAN0964	10:15:0	yes	yourself	form	
+VA-SAN0983	8:28:12	yes	abode	part	
+VA-SAN0983	9:18:8	yes	place	part	
+VA-SAN0983	11:36:2	yes	rightly	new	
+VA-SAN1010	10:12:12	yes	all-pervading	part	
+VA-SAN1035	7:6:0	yes	source	part	
+VA-SAN1035	9:32:6	yes	womb	part	
+VA-SAN1044	*	agree	-		
+VA-SAN1076	*	agree	-		
+VA-SAN1113	11:42:1	yes	recreation	part	
+VA-SAN1149	11:10:0	yes	appearance	new	
+VA-SAN1149	11:52:9	yes	sight	new	
+VA-SAN1152	*	agree	-		
+VA-SAN1153	7:28:9	yes	firm	part	
+VA-SAN1153	9:14:4	yes	firm	part	
+VA-SAN1153	12:14:4	yes	firm	part	
+VA-SAN1165	7:21:6	yes	faith	part	
+VA-SAN1165	7:21:9	yes	faith	part	
+VA-SAN1165	7:22:2	yes	faith	part	
+VA-SAN1165	9:23:2	yes	faith	part	
+VA-SAN1165	12:2:7	yes	faith	part	
+VA-SAN1193	11:24:8	yes	heart	part	
+VA-SAN1234	7:15:7	yes	demoniac	part	
+VA-SAN1234	9:12:4	yes	demoniac	part	
+VA-SAN1250	7:22:3	yes	to endeavour to obtain	def	
+VA-SAN1278	*	agree	-		
+VA-SAN1285	*	agree	-		
+VA-SAN1295	8:14:7	yes	easy to be obtained	part	
+VA-SAN1301	*	agree	-		
+VA-SAN1305	*	agree	-		
+VA-SAN1308	8:21:8	yes	abode	def	
+VA-SAN1308	10:12:5	yes	abode	def	
+VA-SAN1308	11:38:11	yes	abode	def	
+VA-SAN1318	8:26:0	yes	dark	part	
+VA-SAN1321	8:28:4	yes	charity	part	
+VA-SAN1321	10:5:3	yes	giving	part	
+VA-SAN1321	11:48:2	yes	charity	part	
+VA-SAN1321	11:53:4	yes	charity	part	
+VA-SAN1328	9:2:3	yes	perceptible	def	
+VA-SAN1335	9:6:0	yes	the ether	def	
+VA-SAN1346	*	agree	-		
+VA-SAN1353	9:14:5	yes	to worship	part	
+VA-SAN1353	11:36:13	yes	to honour	part	
+VA-SAN1359	9:16:3	yes	herb	part	
+VA-SAN1374	*	agree	-		
+VA-SAN1388	9:22:7	yes	acquiring and keeping	part	
+VA-SAN1394	*	agree	-		
+VA-SAN1403	*	agree	-		
+VA-SAN1413	10:1:9	yes	be pleased	part	
+VA-SAN1413	11:49:10	yes	be pleased	part	
+VA-SAN1414	*	agree	-		
+VA-SAN1424	*	agree	-		
+VA-SAN1435	*	agree	-		
+VA-SAN1455	*	agree	-		
+VA-SAN1480	*	agree	-		
+VA-SAN1505	10:29:0	yes	Ananta (serpent Śeṣa)	part	
+VA-SAN1505	11:37:6	yes	the Infinite	part	
+VA-SAN1512	10:30:1	yes	a son of Diti	part	
+VA-SAN1529	10:34:5	yes	a woman	part	
+VA-SAN1545	10:38:3	yes	to want to win	part	
+VA-SAN1560	*	agree	-		
+VA-SAN1575	*	agree	-		
+VA-SAN1580	*	agree	-		
+VA-SAN1581	*	agree	-		
+VA-SAN1589	*	agree	-		
+VA-SAN1607	*	agree	-		
+VA-SAN1614	11:21:0	yes	those	form	
+VA-SAN1614	11:26:0	yes	those	form	
+VA-SAN1614	11:26:9	yes	that	form	
+VA-SAN1614	11:28:6	yes	those	form	
+VA-SAN1624	11:22:7	yes	Asura	part	
+VA-SAN1632	*	agree	-		
+VA-SAN1642	*	agree	-		
+VA-SAN1655	*	agree	-		
+VA-SAN1658	11:29:6	yes	to increase greatly	part	
+VA-SAN1658	11:29:13	yes	to increase greatly	part	
+VA-SAN1658	11:33:6	yes	prosper	part	
+VA-SAN1665	*	agree	-		
+VA-SAN1671	*	agree	-		
+VA-SAN1678	11:34:13	yes	to be distressed	part	
+VA-SAN1692	11:40:1	yes	before	part	
+VA-SAN1700	11:41:11	yes	greatness	part	
+VA-SAN1706	11:42:1	yes	eating	part	
+VA-SAN1712	*	agree	-		
+VA-SAN1720	*	agree	-		
+VA-SAN1729	*	agree	-		
+VA-SAN1734	11:53:8	yes	of such a kind	part	
+VA-SAN1734	11:54:3	yes	of such a kind	part	
+#DONE agree=43 several=1 yes=307 fix=3 add=1

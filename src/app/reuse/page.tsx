@@ -184,7 +184,7 @@ export default function ReusePage() {
           </a>
           . CC0 for our work; the Old Testament numbers come from the Open Scriptures Hebrew Bible, CC BY 4.0, so credit it. Which versions are
           ours and which are the publishers&rsquo; own tags is in LICENSES.md, under &ldquo;Word study data&rdquo;. The exception is the
-          Bhagavad Gita&rsquo;s Sanskrit (a beta, chapters 1-6 so far: data/strongs/sanskrit and data/lexicon/sanskrit-va.json): its ids,
+          Bhagavad Gita&rsquo;s Sanskrit (a beta, chapters 1-12 so far: data/strongs/sanskrit and data/lexicon/sanskrit-va.json): its ids,
           links and per-place meanings (gita.here.json, chosen by AI) are free to reuse with credit, and its lemmas and meanings come from the{" "}
           <a href="https://github.com/OliverHellwig/sanskrit" {...ext}>
             Digital Corpus of Sanskrit

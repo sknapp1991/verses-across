@@ -1,0 +1,286 @@
+## 12:1
+Devanagari: अर्जुन उवाच । एवं सततयुक्ता ये भक्तास्त्वां पर्युपासते । ये चाप्यक्षरमव्यक्तं तेषां के योगवित्तमाः ॥
+IAST: arjuna uvāca । evaṃ satatayuktā ye bhaktāstvāṃ paryupāsate । ye cāpyakṣaramavyaktaṃ teṣāṃ ke yogavittamāḥ ॥
+Besant (English, for sense only): Arjuna said: Those devotees who ever harmonised worship Thee, and those also who worship the Indestructible, the Unmanifested, whether of these is the more learned in yoga?
+12:1:0	अर्जुन	arjuna	arjuna = Arjuna
+12:1:1	उवाच	uvāca	vac = say; call
+12:1:2	एवं	evaṃ	evam = so
+12:1:3	सततयुक्ता	satatayuktā	satata = continual | yuj = join; make ready
+12:1:4	ये	ye	yad = who; which
+12:1:5	भक्तास्त्वां	bhaktāstvāṃ	bhakta = devotee; worshipper | tvad = you
+12:1:6	पर्युपासते	paryupāsate	paryupās = attend upon; worship
+12:1:7	ये	ye	yad = who; which
+12:1:8	चाप्यक्षरमव्यक्तं	cāpyakṣaramavyaktaṃ	ca = and | api = even; also | akṣara = imperishable | avyakta = Prakṛti
+12:1:9	तेषां	teṣāṃ	tad = that; he, she, it
+12:1:10	के	ke	ka = who; what
+12:1:11	योगवित्तमाः	yogavittamāḥ	yoga = yoga; concentration of thought | vittama = knowing most
+
+## 12:2
+Devanagari: श्रीभगवानुवाच । मय्यावेश्य मनो ये मां नित्ययुक्ता उपासते । श्रद्धया परयोपेतास्ते मे युक्ततमा मताः ॥
+IAST: śrībhagavānuvāca । mayyāveśya mano ye māṃ nityayuktā upāsate । śraddhayā parayopetāste me yuktatamā matāḥ ॥
+Besant (English, for sense only): The Blessed Lord said: They who with mind fixed on Me ever harmonised worship Me, with faith supreme endowed, these, in My opinion, are best in yoga.
+12:2:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+12:2:1	मय्यावेश्य	mayyāveśya	mad = I | āveśay = rest
+12:2:2	मनो	mano	manas = mind
+12:2:3	ये	ye	yad = who; which
+12:2:4	मां	māṃ	mad = I
+12:2:5	नित्ययुक्ता	nityayuktā	nitya = everlasting; continuous | yuj = join; make ready
+12:2:6	उपासते	upāsate	upās = worship
+12:2:7	श्रद्धया	śraddhayā	śraddhā = faith; confidence
+12:2:8	परयोपेतास्ते	parayopetāste	para = higher, supreme; other | upe = approach; reach | tad = that; he, she, it
+12:2:9	मे	me	mad = I
+12:2:10	युक्ततमा	yuktatamā	yuktatama = most fit or intent upon; devoted to
+12:2:11	मताः	matāḥ	man = think; regard
+
+## 12:3
+Devanagari: ये त्वक्षरमनिर्देश्यमव्यक्तं पर्युपासते । सर्वत्रगमचिन्त्यं च कूटस्थमचलं ध्रुवम् ॥
+IAST: ye tvakṣaramanirdeśyamavyaktaṃ paryupāsate । sarvatragamacintyaṃ ca kūṭasthamacalaṃ dhruvam ॥
+Besant (English, for sense only): They who worship the Indestructible, the Ineffable, the unmanifested, Omnipresent, and Unthinkable, the Unchanging, Immutable, Eternal,
+12:3:0	ये	ye	yad = who; which
+12:3:1	त्वक्षरमनिर्देश्यमव्यक्तं	tvakṣaramanirdeśyamavyaktaṃ	tu = now; but | akṣara = imperishable | a = not | nirdiś = to point to (acc.); to show | avyakta = Prakṛti
+12:3:2	पर्युपासते	paryupāsate	paryupās = attend upon; worship
+12:3:3	सर्वत्रगमचिन्त्यं	sarvatragamacintyaṃ	sarvatraga = all-pervading; omnipresent | a = not | cintay = to think; to have a thought or idea
+12:3:4	च	ca	ca = and
+12:3:5	कूटस्थमचलं	kūṭasthamacalaṃ	kūṭastha = unchanging; immovable | acala = immovable
+12:3:6	ध्रुवम्	dhruvam	dhruva = certain
+
+## 12:4
+Devanagari: संनियम्येन्द्रियग्रामं सर्वत्र समबुद्धयः । ते प्राप्नुवन्ति मामेव सर्वभूतहिते रताः ॥
+IAST: saṃniyamyendriyagrāmaṃ sarvatra samabuddhayaḥ । te prāpnuvanti māmeva sarvabhūtahite ratāḥ ॥
+Besant (English, for sense only): Restraining and subduing the senses, regarding everything equally, in the welfare of all rejoicing, these also come unto Me.
+12:4:0	संनियम्येन्द्रियग्रामं	saṃniyamyendriyagrāmaṃ	saṃniyam = restrain | indriya = sense | grāma = multitude; collection
+12:4:1	सर्वत्र	sarvatra	sarvatra = everywhere; in every case
+12:4:2	समबुद्धयः	samabuddhayaḥ	sama = equal | buddhi = understanding; intelligence
+12:4:3	ते	te	tad = that; he, she, it
+12:4:4	प्राप्नुवन्ति	prāpnuvanti	prāp = to attain to; to reach
+12:4:5	मामेव	māmeva	mad = I | eva = indeed; surely
+12:4:6	सर्वभूतहिते	sarvabhūtahite	sarva = all; each | bhūta = being | hita = benefit
+12:4:7	रताः	ratāḥ	ram = delight in; rejoice
+
+## 12:5
+Devanagari: क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम् । अव्यक्ता हि गतिर्दुःखं देहवद्भिरवाप्यते ॥
+IAST: kleśo'dhikatarasteṣāmavyaktāsaktacetasām । avyaktā hi gatirduḥkhaṃ dehavadbhiravāpyate ॥
+Besant (English, for sense only): The difficulty of those whose minds are set on the Unmanifested is greater; for the path of the Unmanifested is hard for the embodied to reach.
+12:5:0	क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम्	kleśo'dhikatarasteṣāmavyaktāsaktacetasām	kleśa = trouble | adhikatara = more | tad = that; he, she, it | avyakta = Prakṛti | āsañj = attach; adhere | cetas = mind
+12:5:1	अव्यक्ता	avyaktā	avyakta = unmanifest
+12:5:2	हि	hi	hi = for; indeed
+12:5:3	गतिर्दुःखं	gatirduḥkhaṃ	gati = going; way, course | duḥkham = with difficulty
+12:5:4	देहवद्भिरवाप्यते	dehavadbhiravāpyate	dehavat = bodied | avāp = get
+
+## 12:6
+Devanagari: ये तु सर्वाणि कर्माणि मयि संन्यस्य मत्पराः । अनन्येनैव योगेन मां ध्यायन्त उपासते ॥
+IAST: ye tu sarvāṇi karmāṇi mayi saṃnyasya matparāḥ । ananyenaiva yogena māṃ dhyāyanta upāsate ॥
+Besant (English, for sense only): Those verily who, renouncing all actions in Me and intent on Me, worship meditating on Me, with whole-hearted yoga,
+12:6:0	ये	ye	yad = who; which
+12:6:1	तु	tu	tu = now; but
+12:6:2	सर्वाणि	sarvāṇi	sarva = all; each
+12:6:3	कर्माणि	karmāṇi	karman = act; action
+12:6:4	मयि	mayi	mad = I
+12:6:5	संन्यस्य	saṃnyasya	saṃnyas = renounce
+12:6:6	मत्पराः	matparāḥ	mad = I | para = higher, supreme; other
+12:6:7	अनन्येनैव	ananyenaiva	an = not | anya = other | eva = indeed; surely
+12:6:8	योगेन	yogena	yoga = yoga; concentration of thought
+12:6:9	मां	māṃ	mad = I
+12:6:10	ध्यायन्त	dhyāyanta	dhyā = dwell on; think of
+12:6:11	उपासते	upāsate	upās = worship
+
+## 12:7
+Devanagari: तेषामहं समुद्धर्ता मृत्युसंसारसागरात् । भवामि न चिरात्पार्थ मय्यावेशितचेतसाम् ॥
+IAST: teṣāmahaṃ samuddhartā mṛtyusaṃsārasāgarāt । bhavāmi na cirātpārtha mayyāveśitacetasām ॥
+Besant (English, for sense only): These I speedily lift up from the ocean of death and existence, O Pârtha, their minds being fixed on Me.
+12:7:0	तेषामहं	teṣāmahaṃ	tad = that; he, she, it | mad = I
+12:7:1	समुद्धर्ता	samuddhartā	samuddhartṛ = redemptive
+12:7:2	मृत्युसंसारसागरात्	mṛtyusaṃsārasāgarāt	mṛtyu = death; dying | saṃsāra = Saṃsāra | sāgara = ocean
+12:7:3	भवामि	bhavāmi	bhū = exist; become
+12:7:4	न	na	na = not
+12:7:5	चिरात्पार्थ	cirātpārtha	cira = long time | pārtha = son of Pṛthā (Arjuna)
+12:7:6	मय्यावेशितचेतसाम्	mayyāveśitacetasām	mad = I | āveśay = rest | cetas = mind
+
+## 12:8
+Devanagari: मय्येव मन आधत्स्व मयि बुद्धिं निवेशय । निवसिष्यसि मय्येव अत ऊर्ध्वं न संशयः ॥
+IAST: mayyeva mana ādhatsva mayi buddhiṃ niveśaya । nivasiṣyasi mayyeva ata ūrdhvaṃ na saṃśayaḥ ॥
+Besant (English, for sense only): Place thy mind in me, into Me let thy Reason enter; then without doubt thou shalt abide in Me hereafter.
+12:8:0	मय्येव	mayyeva	mad = I | eva = indeed; surely
+12:8:1	मन	mana	manas = mind
+12:8:2	आधत्स्व	ādhatsva	ādhā = put
+12:8:3	मयि	mayi	mad = I
+12:8:4	बुद्धिं	buddhiṃ	buddhi = understanding; intelligence
+12:8:5	निवेशय	niveśaya	niveśay = fix
+12:8:6	निवसिष्यसि	nivasiṣyasi	nivas = dwell
+12:8:7	मय्येव	mayyeva	mad = I | eva = indeed; surely
+12:8:8	अत	ata	atas = from this; hence
+12:8:9	ऊर्ध्वं	ūrdhvaṃ	ūrdhvam = subsequently
+12:8:10	न	na	na = not
+12:8:11	संशयः	saṃśayaḥ	saṃśaya = doubt
+
+## 12:9
+Devanagari: अथ चित्तं समाधातुं न शक्नोषि मयि स्थिरम् । अभ्यासयोगेन ततो मामिच्छाप्तुं धनञ्जय ॥
+IAST: atha cittaṃ samādhātuṃ na śaknoṣi mayi sthiram । abhyāsayogena tato māmicchāptuṃ dhanañjaya ॥
+Besant (English, for sense only): And if thou art not able firmly to fix thy mind on Me, then by the yoga of practice seek to reach Me, O Dhananjaya.
+12:9:0	अथ	atha	atha = but; now
+12:9:1	चित्तं	cittaṃ	citta = mind; thought
+12:9:2	समाधातुं	samādhātuṃ	samādhā = to compose; fix (the mind)
+12:9:3	न	na	na = not
+12:9:4	शक्नोषि	śaknoṣi	śak = can
+12:9:5	मयि	mayi	mad = I
+12:9:6	स्थिरम्	sthiram	sthira = firm; steady
+12:9:7	अभ्यासयोगेन	abhyāsayogena	abhyāsa = practice | yoga = yoga; concentration of thought
+12:9:8	ततो	tato	tatas = then; from there
+12:9:9	मामिच्छाप्तुं	māmicchāptuṃ	mad = I | iṣ = desire | āp = attain; obtain
+12:9:10	धनञ्जय	dhanañjaya	dhanaṃjaya = Dhanaṃjaya (name of Arjuna)
+
+## 12:10
+Devanagari: अभ्यासेऽप्यसमर्थोऽसि मत्कर्मपरमो भव । मदर्थमपि कर्माणि कुर्वन्सिद्धिमवाप्स्यसि ॥
+IAST: abhyāse'pyasamartho'si matkarmaparamo bhava । madarthamapi karmāṇi kurvansiddhimavāpsyasi ॥
+Besant (English, for sense only): If also thou art not equal to constant practice, be intent on My service; performing actions for My sake, thou shalt attain perfection.
+12:10:0	अभ्यासेऽप्यसमर्थोऽसि	abhyāse'pyasamartho'si	abhyāsa = practice | api = even; also | asamartha = unable | as = exist; be
+12:10:1	मत्कर्मपरमो	matkarmaparamo	mad = I | karman = act; action | parama = highest; supreme
+12:10:2	भव	bhava	bhū = exist; become
+12:10:3	मदर्थमपि	madarthamapi	mad = I | artha = wealth; purpose | api = even; also
+12:10:4	कर्माणि	karmāṇi	karman = act; action
+12:10:5	कुर्वन्सिद्धिमवाप्स्यसि	kurvansiddhimavāpsyasi	kṛ = do; make | siddhi = success | avāp = get
+
+## 12:11
+Devanagari: अथैतदप्यशक्तोऽसि कर्तुं मद्योगमाश्रितः । सर्वकर्मफलत्यागं ततः कुरु यतात्मवान् ॥
+IAST: athaitadapyaśakto'si kartuṃ madyogamāśritaḥ । sarvakarmaphalatyāgaṃ tataḥ kuru yatātmavān ॥
+Besant (English, for sense only): If even to do this thou hast not strength, then, taking refuge in union with Me, renounce all fruit of action with the self controlled.
+12:11:0	अथैतदप्यशक्तोऽसि	athaitadapyaśakto'si	atha = but; now | etad = this; he,she,it (pers. pron.) | api = even; also | aśakta = unable | as = exist; be
+12:11:1	कर्तुं	kartuṃ	kṛ = do; make
+12:11:2	मद्योगमाश्रितः	madyogamāśritaḥ	mad = I | yoga = yoga; concentration of thought | āśri = attach to; rest on
+12:11:3	सर्वकर्मफलत्यागं	sarvakarmaphalatyāgaṃ	sarva = all; each | karman = act; action | phala = fruit; result | tyāga = abandonment; renunciation
+12:11:4	ततः	tataḥ	tatas = then; from there
+12:11:5	कुरु	kuru	kṛ = do; make
+12:11:6	यतात्मवान्	yatātmavān	yam = restrain; control | ātmavat = self-possessed
+
+## 12:12
+Devanagari: श्रेयो हि ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं विशिष्यते । ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम् ॥
+IAST: śreyo hi jñānamabhyāsājjñānāddhyānaṃ viśiṣyate । dhyānātkarmaphalatyāgastyāgācchāntiranantaram ॥
+Besant (English, for sense only): Better indeed is wisdom than constant-practice; than wisdom, meditation is better; than meditation, renunciation of the fruit of action; on renunciation follows peace.
+12:12:0	श्रेयो	śreyo	śreyas = better
+12:12:1	हि	hi	hi = for; indeed
+12:12:2	ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं	jñānamabhyāsājjñānāddhyānaṃ	jñāna = knowledge | abhyāsa = practice | jñāna = knowledge | dhyāna = contemplation
+12:12:3	विशिष्यते	viśiṣyate	viśiṣ = excel
+12:12:4	ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्	dhyānātkarmaphalatyāgastyāgācchāntiranantaram	dhyāna = contemplation | karman = act; action | phala = fruit; result | tyāga = abandonment; renunciation | tyāga = abandonment; renunciation | śānti = tranquillity; peace | anantaram = right after ...
+
+## 12:13
+Devanagari: अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च । निर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥
+IAST: adveṣṭā sarvabhūtānāṃ maitraḥ karuṇa eva ca । nirmamo nirahaṅkāraḥ samaduḥkhasukhaḥ kṣamī ॥
+Besant (English, for sense only): He who beareth no ill-will to any being, friendly and compassionate, without attachment and egoism, balanced in pleasure and pain, and forgiving,
+12:13:0	अद्वेष्टा	adveṣṭā	a = not | dveṣṭṛ = hating
+12:13:1	सर्वभूतानां	sarvabhūtānāṃ	sarva = all; each | bhūta = being
+12:13:2	मैत्रः	maitraḥ	maitra = friendly
+12:13:3	करुण	karuṇa	karuṇa = compassionate
+12:13:4	एव	eva	eva = indeed; surely
+12:13:5	च	ca	ca = and
+12:13:6	निर्ममो	nirmamo	nirmama = unselfish; free from worldly connections
+12:13:7	निरहङ्कारः	nirahaṅkāraḥ	nirahaṃkāra = free from egotism; unselfish
+12:13:8	समदुःखसुखः	samaduḥkhasukhaḥ	sama = equal | duḥkha = suffering; pain | sukha = joy; pleasure
+12:13:9	क्षमी	kṣamī	kṣamin = patient
+
+## 12:14
+Devanagari: सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः । मय्यर्पितमनोबुद्धिर्यो मे भक्तः स मे प्रियः ॥
+IAST: santuṣṭaḥ satataṃ yogī yatātmā dṛḍhaniścayaḥ । mayyarpitamanobuddhiryo me bhaktaḥ sa me priyaḥ ॥
+Besant (English, for sense only): Ever content, harmonious, with the self-controlled, resolute, with mind and Reason dedicated to Me, he, My devotee, is dear to Me.
+12:14:0	सन्तुष्टः	santuṣṭaḥ	saṃtuṣ = to feel satisfied; to have great pleasure in
+12:14:1	सततं	satataṃ	satatam = always
+12:14:2	योगी	yogī	yogin = yogin
+12:14:3	यतात्मा	yatātmā	yam = restrain; control | ātman = self; soul
+12:14:4	दृढनिश्चयः	dṛḍhaniścayaḥ	dṛḍha = fixed; firm | niścaya = resolve; determination
+12:14:5	मय्यर्पितमनोबुद्धिर्यो	mayyarpitamanobuddhiryo	mad = I | arpay = direct | manas = mind | buddhi = understanding; intelligence | yad = who; which
+12:14:6	मे	me	mad = I
+12:14:7	भक्तः	bhaktaḥ	bhakta = devotee; worshipper
+12:14:8	स	sa	tad = that; he, she, it
+12:14:9	मे	me	mad = I
+12:14:10	प्रियः	priyaḥ	priya = dear; pleasant
+
+## 12:15
+Devanagari: यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः । हर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः ॥
+IAST: yasmānnodvijate loko lokānnodvijate ca yaḥ । harṣāmarṣabhayodvegairmukto yaḥ sa ca me priyaḥ ॥
+Besant (English, for sense only): He from whom the world doth not shrink away, who doth not shrink away from the world, freed from the anxieties of joy, anger, and fear, he is dear to me.
+12:15:0	यस्मान्नोद्विजते	yasmānnodvijate	yad = who; which | na = not | udvij = to be agitated; be troubled
+12:15:1	लोको	loko	loka = world
+12:15:2	लोकान्नोद्विजते	lokānnodvijate	loka = world | na = not | udvij = to be agitated; be troubled
+12:15:3	च	ca	ca = and
+12:15:4	यः	yaḥ	yad = who; which
+12:15:5	हर्षामर्षभयोद्वेगैर्मुक्तो	harṣāmarṣabhayodvegairmukto	harṣa = joy; thrill | amarṣa = anger | bhaya = fear; alarm | udvega = agitation | muc = liberate
+12:15:6	यः	yaḥ	yad = who; which
+12:15:7	स	sa	tad = that; he, she, it
+12:15:8	च	ca	ca = and
+12:15:9	मे	me	mad = I
+12:15:10	प्रियः	priyaḥ	priya = dear; pleasant
+
+## 12:16
+Devanagari: अनपेक्षः शुचिर्दक्ष उदासीनो गतव्यथः । सर्वारम्भपरित्यागी यो मद्भक्तः स मे प्रियः ॥
+IAST: anapekṣaḥ śucirdakṣa udāsīno gatavyathaḥ । sarvārambhaparityāgī yo madbhaktaḥ sa me priyaḥ ॥
+Besant (English, for sense only): He who wants nothing, is pure, expert, passionless, untroubled, renouncing every undertaking, he, My devotee, is dear to Me.
+12:16:0	अनपेक्षः	anapekṣaḥ	anapekṣa = impartial
+12:16:1	शुचिर्दक्ष	śucirdakṣa	śuci = pure; clean | dakṣa = deft
+12:16:2	उदासीनो	udāsīno	udās = to sit separate or away from; to sit on one side or apart
+12:16:3	गतव्यथः	gatavyathaḥ	gam = enter (a state); go | vyathā = agitation
+12:16:4	सर्वारम्भपरित्यागी	sarvārambhaparityāgī	sarva = all; each | ārambha = undertaking
+12:16:5	यो	yo	yad = who; which
+12:16:6	मद्भक्तः	madbhaktaḥ	mad = I | bhakta = devotee; worshipper
+12:16:7	स	sa	tad = that; he, she, it
+12:16:8	मे	me	mad = I
+12:16:9	प्रियः	priyaḥ	priya = dear; pleasant
+
+## 12:17
+Devanagari: यो न हृष्यति न द्वेष्टि न शोचति न काङ्क्षति । शुभाशुभपरित्यागी भक्तिमान्यः स मे प्रियः ॥
+IAST: yo na hṛṣyati na dveṣṭi na śocati na kāṅkṣati । śubhāśubhaparityāgī bhaktimānyaḥ sa me priyaḥ ॥
+Besant (English, for sense only): He who neither loveth nor hateth, nor grieveth, nor desireth, renouncing good and evil, full of devotion, he is dear to Me.
+12:17:0	यो	yo	yad = who; which
+12:17:1	न	na	na = not
+12:17:2	हृष्यति	hṛṣyati	hṛṣ = rejoice
+12:17:3	न	na	na = not
+12:17:4	द्वेष्टि	dveṣṭi	dviṣ = to hate; to show hatred against
+12:17:5	न	na	na = not
+12:17:6	शोचति	śocati	śuc = grieve; mourn
+12:17:7	न	na	na = not
+12:17:8	काङ्क्षति	kāṅkṣati	kāṅkṣ = desire
+12:17:9	शुभाशुभपरित्यागी	śubhāśubhaparityāgī	śubha = good; pleasant | aśubha = bad; unpleasant | parityāgin = renouncing
+12:17:10	भक्तिमान्यः	bhaktimānyaḥ	bhaktimat = devoted | yad = who; which
+12:17:11	स	sa	tad = that; he, she, it
+12:17:12	मे	me	mad = I
+12:17:13	प्रियः	priyaḥ	priya = dear; pleasant
+
+## 12:18
+Devanagari: समः शत्रौ च मित्रे च तथा मानपमानयोः । शीतोष्णसुखदुःखेषु समः सङ्गविवर्जितः ॥
+IAST: samaḥ śatrau ca mitre ca tathā mānapamānayoḥ । śītoṣṇasukhaduḥkheṣu samaḥ saṅgavivarjitaḥ ॥
+Besant (English, for sense only): Alike to foe and friend, and also in fame and ignominy, alike in cold and heat, pleasures and pains, destitute of attachment,
+12:18:0	समः	samaḥ	sama = equal
+12:18:1	शत्रौ	śatrau	śatru = enemy
+12:18:2	च	ca	ca = and
+12:18:3	मित्रे	mitre	mitra = friend
+12:18:4	च	ca	ca = and
+12:18:5	तथा	tathā	tathā = so; thus
+12:18:6	मानपमानयोः	mānapamānayoḥ	māna = honour | apamāna = disrespect; contempt
+12:18:7	शीतोष्णसुखदुःखेषु	śītoṣṇasukhaduḥkheṣu	śīta = cold | uṣṇa = heat | sukha = joy; pleasure | duḥkha = suffering; pain
+12:18:8	समः	samaḥ	sama = equal
+12:18:9	सङ्गविवर्जितः	saṅgavivarjitaḥ	saṅga = attachment | vivarjay = get rid of; refrain from
+
+## 12:19
+Devanagari: तुल्यनिन्दास्तुतिर्मौनी सन्तुष्टो येनकेनचित् । अनिकेतः स्थिरमतिर्भक्तिमान्मे प्रियो नरः ॥
+IAST: tulyanindāstutirmaunī santuṣṭo yenakenacit । aniketaḥ sthiramatirbhaktimānme priyo naraḥ ॥
+Besant (English, for sense only): Taking equally praise and reproach, silent, wholly content with what cometh, homeless, firm in mind, full of devotion, that man is dear to Me.
+12:19:0	तुल्यनिन्दास्तुतिर्मौनी	tulyanindāstutirmaunī	tulya = equal | nindā = blame | stuti = praise | maunin = taciturn
+12:19:1	सन्तुष्टो	santuṣṭo	saṃtuṣ = to feel satisfied; to have great pleasure in
+12:19:2	येनकेनचित्	yenakenacit	yad = who; which | kaścit = any
+12:19:3	अनिकेतः	aniketaḥ	aniketa = dispossessed
+12:19:4	स्थिरमतिर्भक्तिमान्मे	sthiramatirbhaktimānme	sthira = firm; steady | mati = opinion; thought | bhaktimat = devoted | mad = I
+12:19:5	प्रियो	priyo	priya = dear; pleasant
+12:19:6	नरः	naraḥ	nara = man
+
+## 12:20
+Devanagari: ये तु धर्म्यामृतमिदं यथोक्तं पर्युपासते । श्रद्दधाना मत्परमा भक्तास्तेऽतीव मे प्रियाः ॥
+IAST: ye tu dharmyāmṛtamidaṃ yathoktaṃ paryupāsate । śraddadhānā matparamā bhaktāste'tīva me priyāḥ ॥
+Besant (English, for sense only): They verily who partake of this life-giving wisdom as taught herein, endued with faith, I their supreme Object, devotees, they are surpassingly dear to Me.
+12:20:0	ये	ye	yad = who; which
+12:20:1	तु	tu	tu = now; but
+12:20:2	धर्म्यामृतमिदं	dharmyāmṛtamidaṃ	dharmya = righteous; lawful | amṛta = nectar of immortality | idam = this
+12:20:3	यथोक्तं	yathoktaṃ	yathā = as | vac = say; call
+12:20:4	पर्युपासते	paryupāsate	paryupās = attend upon; worship
+12:20:5	श्रद्दधाना	śraddadhānā	śraddhā = to have faith or faithfulness; to have belief or confidence
+12:20:6	मत्परमा	matparamā	mad = I | parama = highest; supreme
+12:20:7	भक्तास्तेऽतीव	bhaktāste'tīva	bhakta = devotee; worshipper | tad = that; he, she, it | atīva = very
+12:20:8	मे	me	mad = I
+12:20:9	प्रियाः	priyāḥ	priya = dear; pleasant

@@ -1,0 +1,356 @@
+id	at	kind	here	source	note
+VA-SAN0002	7:1:0	here	say	part	
+VA-SAN0002	7:2:3	here	say	part	
+VA-SAN0002	8:1:1	here	say	part	
+VA-SAN0002	8:1:12	here	call	part	ucyate: is called
+VA-SAN0002	8:3:0	here	say	part	
+VA-SAN0002	8:3:4	here	call	part	ucyate: is called
+VA-SAN0002	8:21:1	here	call	part	uktaḥ: is called the Indestructible
+VA-SAN0002	8:23:9	here	say	part	
+VA-SAN0002	9:1:0	here	say	part	
+VA-SAN0002	10:1:0	here	say	part	
+VA-SAN0002	10:1:10	here	say	part	
+VA-SAN0002	10:12:1	here	say	part	
+VA-SAN0002	10:16:0	here	say	part	
+VA-SAN0002	10:19:0	here	say	part	
+VA-SAN0002	11:1:1	here	say	part	
+VA-SAN0002	11:1:5	here	say	part	
+VA-SAN0002	11:5:0	here	say	part	
+VA-SAN0002	11:9:1	here	say	part	
+VA-SAN0002	11:9:2	here	say	part	
+VA-SAN0002	11:15:1	here	say	part	
+VA-SAN0002	11:21:8	here	say	part	
+VA-SAN0002	11:32:0	here	say	part	
+VA-SAN0002	11:35:1	here	say	part	
+VA-SAN0002	11:36:1	here	say	part	
+VA-SAN0002	11:41:3	here	say	part	
+VA-SAN0002	11:47:0	here	say	part	
+VA-SAN0002	11:50:1	here	say	part	
+VA-SAN0002	11:50:3	here	say	part	
+VA-SAN0002	11:51:1	here	say	part	
+VA-SAN0002	11:52:0	here	say	part	
+VA-SAN0002	12:1:1	here	say	part	
+VA-SAN0002	12:2:0	here	say	part	
+VA-SAN0002	12:20:3	here	say	part	
+VA-SAN0003	7:1:10	here	that	form	
+VA-SAN0003	7:12:8	here	them	form	
+VA-SAN0003	7:12:11	here	in them	form	
+VA-SAN0003	7:12:12	here	they	form	
+VA-SAN0003	7:14:11	here	they	form	
+VA-SAN0003	7:17:0	here	of them	form	
+VA-SAN0003	7:17:7	here	he	form	
+VA-SAN0003	7:18:8	here	he	form	
+VA-SAN0003	7:19:6	here	that	form	adjectival: that great soul
+VA-SAN0003	7:20:0	here	by those	form	distributive tais taiḥ
+VA-SAN0003	7:20:2	here	that	form	adjectival: taṃ taṃ niyamam
+VA-SAN0003	7:20:3	here	that	form	adjectival: taṃ taṃ niyamam
+VA-SAN0003	7:21:7	here	his	form	
+VA-SAN0003	7:21:8	here	his	form	
+VA-SAN0003	7:21:10	here	that	form	adjectival: that faith
+VA-SAN0003	7:22:0	here	he	form	
+VA-SAN0003	7:22:1	here	with that	form	adjectival instr.: with that faith
+VA-SAN0003	7:22:3	here	his	form	of that (deity)
+VA-SAN0003	7:22:9	here	those	form	those (desires)
+VA-SAN0003	7:23:2	here	of those	form	
+VA-SAN0003	7:23:3	here	that	form	
+VA-SAN0003	7:28:5	here	they	form	
+VA-SAN0003	7:29:4	here	they	form	
+VA-SAN0003	7:29:6	here	that	form	
+VA-SAN0003	7:30:9	here	they	form	
+VA-SAN0003	8:1:3	here	that	form	
+VA-SAN0003	8:5:7	here	he	form	
+VA-SAN0003	8:6:6	here	that	form	adjectival: taṃ taṃ (bhāvam)
+VA-SAN0003	8:6:7	here	that	form	adjectival: taṃ taṃ (bhāvam)
+VA-SAN0003	8:6:10	here	that	form	compound tad-bhāva
+VA-SAN0003	8:10:9	here	he	form	
+VA-SAN0003	8:10:10	here	that	form	adjectival: that supreme Person
+VA-SAN0003	8:11:9	here	that	form	adjectival: that state
+VA-SAN0003	8:13:6	here	he	form	
+VA-SAN0003	8:14:6	here	for him	form	gen.: for him I am easy to reach
+VA-SAN0003	8:17:4	here	they	form	
+VA-SAN0003	8:19:1	here	that	form	adjectival: that same multitude
+VA-SAN0003	8:20:0	here	than that	form	abl. of comparison
+VA-SAN0003	8:20:3	here	that	form	
+VA-SAN0003	8:21:1	here	it	form	acc.: they call it
+VA-SAN0003	8:21:8	here	that	form	
+VA-SAN0003	8:22:1	here	that	form	adjectival: that supreme Person
+VA-SAN0003	8:23:7	here	that	form	adjectival: that time
+VA-SAN0003	8:28:8	here	that	form	
+VA-SAN0003	9:4:8	here	in them	form	
+VA-SAN0003	9:7:6	here	them	form	
+VA-SAN0003	9:9:3	here	those	form	adjectival: those actions
+VA-SAN0003	9:9:8	here	in those	form	adjectival: in those actions
+VA-SAN0003	9:20:7	here	they	form	
+VA-SAN0003	9:21:0	here	they	form	
+VA-SAN0003	9:21:1	here	that	form	adjectival: that heaven-world
+VA-SAN0003	9:22:5	here	of them	form	
+VA-SAN0003	9:23:3	here	they	form	
+VA-SAN0003	9:24:11	here	they	form	
+VA-SAN0003	9:26:8	here	that	form	
+VA-SAN0003	9:27:7	here	that	form	
+VA-SAN0003	9:29:13	here	they	form	
+VA-SAN0003	9:29:14	here	in them	form	
+VA-SAN0003	9:30:5	here	he	form	
+VA-SAN0003	9:30:9	here	he	form	
+VA-SAN0003	9:32:9	here	they	form	
+VA-SAN0003	10:3:6	here	he	form	
+VA-SAN0003	10:7:8	here	he	form	
+VA-SAN0003	10:10:0	here	to them	form	
+VA-SAN0003	10:10:6	here	that	form	adjectival: that buddhi-yoga
+VA-SAN0003	10:10:9	here	they	form	
+VA-SAN0003	10:11:0	here	for them	form	
+VA-SAN0003	10:39:3	here	that	form	
+VA-SAN0003	10:39:5	here	that	form	
+VA-SAN0003	10:41:3	here	that	form	
+VA-SAN0003	11:1:6	here	by that	form	adjectival: by that word
+VA-SAN0003	11:4:2	here	that	form	
+VA-SAN0003	11:12:6	here	that	form	
+VA-SAN0003	11:12:7	here	of that	form	adjectival: of that great one
+VA-SAN0003	11:14:1	here	he	form	
+VA-SAN0003	11:33:0	here	therefore	form	abl. tasmāt
+VA-SAN0003	11:37:10	here	that	form	
+VA-SAN0003	11:42:3	here	those	form	compound tat-samakṣam: in their presence
+VA-SAN0003	11:42:4	here	that	form	
+VA-SAN0003	11:44:0	here	therefore	form	abl. tasmāt
+VA-SAN0003	11:45:8	here	that	form	
+VA-SAN0003	11:46:6	here	with that	form	adjectival instr.: with that form
+VA-SAN0003	11:49:12	here	that	form	
+VA-SAN0003	11:55:6	here	he	form	
+VA-SAN0003	12:1:9	here	of them	form	
+VA-SAN0003	12:2:8	here	they	form	
+VA-SAN0003	12:4:3	here	they	form	
+VA-SAN0003	12:5:0	here	for them	form	
+VA-SAN0003	12:7:0	here	their	form	their deliverer
+VA-SAN0003	12:14:8	here	he	form	
+VA-SAN0003	12:15:7	here	he	form	
+VA-SAN0003	12:16:7	here	he	form	
+VA-SAN0003	12:17:11	here	he	form	
+VA-SAN0003	12:20:7	here	they	form	
+VA-SAN0033	7:28:1	here	enter (a state)	part	anta-gata: come to an end
+VA-SAN0033	8:15:7	here	enter (a state)	part	reached the highest perfection
+VA-SAN0033	8:24:6	here	go	part	
+VA-SAN0033	9:21:11	here	go	part	going and coming
+VA-SAN0033	10:9:1	here	be in	new	mad-gata: absorbed in me (as in ch. 2-3)
+VA-SAN0033	11:51:12	here	enter (a state)	part	returned to my nature
+VA-SAN0033	12:16:3	here	go away	new	gata-vyatha: whose distress is gone (as at 4:23)
+VA-SAN0129	*	one-sense	-		grieve and mourn are one sense (na śocati)
+VA-SAN0139	9:24:10	here	hence	part	therefore they fall
+VA-SAN0139	12:8:8	here	henceforth	def	ata ūrdhvam: thereafter
+VA-SAN0151	7:15:3	here	be deluded	part	
+VA-SAN0151	7:25:4	here	be deluded	part	
+VA-SAN0151	8:27:4	here	be deluded	part	
+VA-SAN0151	9:11:2	here	be deluded	part	
+VA-SAN0166	7:11:6	here	best of	part	bharatarṣabha
+VA-SAN0166	7:16:9	here	best of	part	bharatarṣabha
+VA-SAN0166	8:23:10	here	best of	part	bharatarṣabha
+VA-SAN0183	7:3:2	here	someone	def	
+VA-SAN0183	7:3:6	here	someone	def	
+VA-SAN0183	11:21:5	here	some	new	kecit, plural
+VA-SAN0183	11:27:6	here	some	new	kecit, plural
+VA-SAN0187	7:17:2	here	continuous	part	nitya-yukta: ever steadfast
+VA-SAN0187	8:14:9	here	continuous	part	nitya-yukta
+VA-SAN0187	9:14:8	here	continuous	part	nitya-yukta
+VA-SAN0187	9:22:6	here	continuous	part	nitya-abhiyukta
+VA-SAN0187	12:2:5	here	continuous	part	nitya-yukta
+VA-SAN0235	12:3:6	here	fixed	def	acalaṃ dhruvam
+VA-SAN0253	9:2:4	here	righteous	part	several: legal vs moral; righteous here
+VA-SAN0253	12:20:2	here	righteous	part	
+VA-SAN0273	*	one-sense	-		fear and alarm are one sense at all three places
+VA-SAN0291	10:36:3	here	victory	part	
+VA-SAN0293	7:1:4	here	concentrate the mind	part	yogaṃ yuñjan
+VA-SAN0293	7:17:2	here	concentrate the mind	part	nitya-yukta
+VA-SAN0293	7:18:10	here	concentrate the mind	part	yukta-ātmā
+VA-SAN0293	7:22:3	here	join	part	yukta with faith: endowed with
+VA-SAN0293	7:30:10	here	concentrate the mind	part	yukta-cetas
+VA-SAN0293	8:8:0	here	join	part	furnished with the yoga of practice
+VA-SAN0293	8:10:3	here	join	part	bhaktyā yuktaḥ: endowed with devotion
+VA-SAN0293	8:14:9	here	concentrate the mind	part	nitya-yukta
+VA-SAN0293	8:27:8	here	join	part	yoga-yukta: joined in yoga
+VA-SAN0293	9:14:8	here	concentrate the mind	part	nitya-yukta
+VA-SAN0293	9:28:3	here	join	part	saṃnyāsa-yoga-yukta
+VA-SAN0293	9:34:7	here	concentrate the mind	part	yuktvā ātmānam
+VA-SAN0293	10:7:10	here	join	part	yujyate: is united with
+VA-SAN0293	10:10:1	here	concentrate the mind	part	satata-yukta
+VA-SAN0293	12:1:3	here	concentrate the mind	part	satata-yukta
+VA-SAN0293	12:2:5	here	concentrate the mind	part	nitya-yukta
+VA-SAN0297	7:1:3	here	yoga	part	
+VA-SAN0297	7:25:3	here	supernatural power	new	yoga-māyā; kept ruling's sense; MW yoga 'magic, supernatural power' (check scan)
+VA-SAN0297	8:8:0	here	yoga	part	
+VA-SAN0297	8:10:4	here	yoga	part	
+VA-SAN0297	8:12:8	here	yoga	part	
+VA-SAN0297	8:27:8	here	yoga	part	
+VA-SAN0297	9:5:6	here	yoga	part	contested (lordly yoga/power): the term itself
+VA-SAN0297	9:28:3	here	yoga	part	
+VA-SAN0297	10:7:2	here	yoga	part	contested: the term itself
+VA-SAN0297	10:7:9	here	yoga	part	
+VA-SAN0297	10:10:5	here	yoga	part	buddhi-yoga
+VA-SAN0297	10:18:1	here	yoga	part	contested: the term itself
+VA-SAN0297	11:4:6	here	yoga	part	yoga-īśvara
+VA-SAN0297	11:8:12	here	yoga	part	contested: the term itself
+VA-SAN0297	11:9:5	here	yoga	part	mahā-yoga-īśvara
+VA-SAN0297	11:47:6	here	yoga	part	ātma-yoga: the term itself
+VA-SAN0297	12:1:11	here	yoga	part	yoga-vittama
+VA-SAN0297	12:6:8	here	yoga	part	
+VA-SAN0297	12:9:7	here	yoga	part	abhyāsa-yoga
+VA-SAN0297	12:11:2	here	yoga	part	mad-yoga
+VA-SAN0326	11:48:4	here	rite	part	kriyābhiḥ: rituals
+VA-SAN0330	7:18:12	here	way, course	part	the highest goal
+VA-SAN0330	8:13:9	here	way, course	part	paramāṃ gatim
+VA-SAN0330	8:21:3	here	way, course	part	paramāṃ gatim
+VA-SAN0330	8:26:1	here	way, course	part	the two paths
+VA-SAN0330	9:18:0	here	way, course	part	gatiḥ: the goal
+VA-SAN0330	9:20:5	here	going	part	svar-gati: going to heaven
+VA-SAN0330	9:32:12	here	way, course	part	parāṃ gatim
+VA-SAN0330	12:5:3	here	way, course	part	avyaktā gatiḥ
+VA-SAN0367	10:11:0	here	born of	part	ajñāna-ja: born of ignorance (figurative; several by doubt)
+VA-SAN0390	*	one-sense	-		content and satisfied are one sense
+VA-SAN0395	7:11:2	here	passion	part	kāma-rāga
+VA-SAN0395	8:11:5	here	passion	part	vīta-rāga: passion-free
+VA-SAN0411	7:8:0	here	taste	part	taste in water
+VA-SAN0414	*	one-sense	-		strive and endeavour are one sense
+VA-SAN0425	7:27:4	here	delusion	part	
+VA-SAN0443	*	one-sense	-		tranquillity and peace are one sense
+VA-SAN0455	*	one-sense	-		sea and ocean are one sense
+VA-SAN0486	11:35:3	here	word	part	vacanaṃ keśavasya: Keśava's word
+VA-SAN0487	9:5:4	here	see	part	
+VA-SAN0487	11:5:1	here	see	part	
+VA-SAN0487	11:6:0	here	see	part	
+VA-SAN0487	11:6:3	here	see	part	
+VA-SAN0487	11:7:2	here	see	part	
+VA-SAN0487	11:8:10	here	see	part	
+VA-SAN0487	11:13:3	here	see	part	
+VA-SAN0574	*	one-sense	-		highest and supreme are one sense
+VA-SAN0591	11:10:2	here	raise	part	udyata: upraised
+VA-SAN0602	7:17:4	here	dear	part	
+VA-SAN0602	7:17:10	here	dear	part	
+VA-SAN0602	9:29:6	here	dear	part	
+VA-SAN0602	11:44:9	here	dear	part	
+VA-SAN0602	11:44:10	here	dear	part	priyāya: to the beloved
+VA-SAN0602	12:14:10	here	dear	part	
+VA-SAN0602	12:15:10	here	dear	part	
+VA-SAN0602	12:16:9	here	dear	part	
+VA-SAN0602	12:17:13	here	dear	part	
+VA-SAN0602	12:19:5	here	dear	part	
+VA-SAN0602	12:20:9	here	dear	part	
+VA-SAN0607	9:17:0	here	father	part	
+VA-SAN0607	9:25:3	here	forefathers	part	
+VA-SAN0607	9:25:4	here	forefathers	part	pitṛ-vrata: vowed to the forefathers
+VA-SAN0607	10:29:4	here	forefathers	part	
+VA-SAN0607	11:43:0	here	father	part	
+VA-SAN0607	11:44:5	here	father	part	
+VA-SAN0617	7:16:3	here	people	part	
+VA-SAN0617	7:28:3	here	people	part	
+VA-SAN0617	8:17:5	here	people	part	
+VA-SAN0617	8:24:9	here	people	part	
+VA-SAN0617	9:22:3	here	people	part	
+VA-SAN0618	8:25:2	here	dark fortnight	new	kept ruling's sense; MW kṛṣṇa m. the dark half of the month
+VA-SAN0719	11:32:2	here	making	part	loka-kṣaya-kṛt: making destruction of worlds
+VA-SAN0719	11:55:0	here	doing	part	mat-karma-kṛt
+VA-SAN0735	9:28:2	here	bond	part	karma-bandhana: bonds of action
+VA-SAN0754	9:32:6	here	bad	part	pāpa-yoni: of bad (low) birth
+VA-SAN0769	*	one-sense	-		vain and fruitless are one sense
+VA-SAN0776	7:26:11	here	anyone	part	
+VA-SAN0776	8:27:5	here	anyone	part	
+VA-SAN0794	*	one-sense	-		path and way are one sense
+VA-SAN0837	*	one-sense	-		knowing / endowed with knowledge are one sense
+VA-SAN0838	*	one-sense	-		form and shape are one sense
+VA-SAN0871	*	one-sense	-		good and virtuous are one sense here
+VA-SAN0885	*	one-sense	-		belonging to mankind and human are one sense
+VA-SAN0890	7:13:4	here	to know	def	na abhijānāti: does not know (me)
+VA-SAN0890	7:25:5	here	to know	def	
+VA-SAN0890	9:24:9	here	to know	def	
+VA-SAN0940	9:19:4	here	immortality	new	kept ruling's sense; amṛtaṃ ca mṛtyuḥ ca
+VA-SAN0940	10:18:10	here	nectar	new	kept; MW amṛta n. nectar (figurative: your words)
+VA-SAN0940	10:27:2	here	nectar	new	kept; amṛta-udbhava: born of the nectar
+VA-SAN0940	12:20:2	here	nectar	new	kept; dharmya-amṛta
+VA-SAN0947	*	one-sense	-		without a gap and complete are one sense
+VA-SAN0964	10:13:6	here	yourself	form	svayaṃ bravīṣi: you yourself say
+VA-SAN0964	10:15:0	here	yourself	form	svayam eva vettha: you yourself know
+VA-SAN0983	8:28:12	here	abode	part	paraṃ sthānam
+VA-SAN0983	9:18:8	here	place	part	resting place
+VA-SAN0983	11:36:2	here	rightly	new	sthāne: rightly, fittingly (kept ruling)
+VA-SAN1010	10:12:12	here	all-pervading	part	
+VA-SAN1035	7:6:0	here	source	part	etad-yoni: having this as source
+VA-SAN1035	9:32:6	here	womb	part	pāpa-yoni
+VA-SAN1044	*	one-sense	-		sage and seer are one sense
+VA-SAN1076	*	one-sense	-		disrespect and contempt are one sense
+VA-SAN1113	11:42:1	here	recreation	part	at play
+VA-SAN1149	11:10:0	here	appearance	new	kept ruling; adbhuta-darśana: of wonderful appearance
+VA-SAN1149	11:52:9	here	sight	new	kept ruling; darśana-kāṅkṣin: longing for the sight
+VA-SAN1152	*	one-sense	-		possessing power and powerful are one sense
+VA-SAN1153	7:28:9	here	firm	part	dṛḍha-vrata
+VA-SAN1153	9:14:4	here	firm	part	dṛḍha-vrata
+VA-SAN1153	12:14:4	here	firm	part	dṛḍha-niścaya
+VA-SAN1165	7:21:6	here	faith	part	
+VA-SAN1165	7:21:9	here	faith	part	
+VA-SAN1165	7:22:2	here	faith	part	
+VA-SAN1165	9:23:2	here	faith	part	
+VA-SAN1165	12:2:7	here	faith	part	
+VA-SAN1193	11:24:8	here	heart	part	pravyathita-antarātman: my heart trembling
+VA-SAN1234	7:15:7	here	demoniac	part	āsuraṃ bhāvam
+VA-SAN1234	9:12:4	here	demoniac	part	āsurīṃ prakṛtim
+VA-SAN1250	7:22:3	here	to endeavour to obtain	def	ārādhanam īhate: seeks the worship
+VA-SAN1278	*	one-sense	-		certain and sure are one sense
+VA-SAN1285	*	one-sense	-		inconceivable and surpassing thought are one sense
+VA-SAN1295	8:14:7	here	easy to be obtained	part	
+VA-SAN1301	*	one-sense	-		end and limit are one sense (paryanta: lasting to the end)
+VA-SAN1305	*	one-sense	-		come forth and spring up are one sense
+VA-SAN1308	8:21:8	here	abode	def	dhāma paramam
+VA-SAN1308	10:12:5	here	abode	def	paraṃ dhāma
+VA-SAN1308	11:38:11	here	abode	def	paraṃ ca dhāma
+VA-SAN1318	8:26:0	here	dark	part	śukla-kṛṣṇa: bright and dark (paths)
+VA-SAN1321	8:28:4	here	charity	part	almsgiving
+VA-SAN1321	10:5:3	here	giving	part	generosity among qualities
+VA-SAN1321	11:48:2	here	charity	part	
+VA-SAN1321	11:53:4	here	charity	part	
+VA-SAN1328	9:2:3	here	perceptible	def	pratyakṣa-avagama: known directly
+VA-SAN1335	9:6:0	here	the ether	def	ākāśa-sthita: wind abiding in space
+VA-SAN1346	*	one-sense	-		hope and expectation are one sense
+VA-SAN1353	9:14:5	here	to worship	part	
+VA-SAN1353	11:36:13	here	to honour	part	Siddhas bow in homage
+VA-SAN1359	9:16:3	here	herb	part	aham auṣadham
+VA-SAN1374	*	one-sense	-		let loose and let go are one sense (send forth rain)
+VA-SAN1388	9:22:7	here	acquiring and keeping	part	
+VA-SAN1394	*	one-sense	-		master and lord are one sense
+VA-SAN1403	*	one-sense	-		ill-conducted and wicked are one sense
+VA-SAN1413	10:1:9	here	be pleased	part	prīyamāṇa: to you who are pleased
+VA-SAN1413	11:49:10	here	be pleased	part	prīta-manas: glad at heart
+VA-SAN1414	*	one-sense	-		wish and desire are one sense
+VA-SAN1424	*	one-sense	-		satisfaction and contentment are one sense
+VA-SAN1435	*	one-sense	-		come up and come near are one sense
+VA-SAN1455	*	one-sense	-		predominance and prevalence are one sense
+VA-SAN1480	*	one-sense	-		lake and large sheet of water are one sense
+VA-SAN1505	10:29:0	here	Ananta (serpent Śeṣa)	part	among the Nāgas
+VA-SAN1505	11:37:6	here	the Infinite	part	vocative to Krishna
+VA-SAN1512	10:30:1	here	a son of Diti	part	Prahlāda among the Daityas
+VA-SAN1529	10:34:5	here	a woman	part	among women (feminine qualities)
+VA-SAN1545	10:38:3	here	to want to win	part	of those seeking victory
+VA-SAN1560	*	one-sense	-		greatness and majesty are one sense
+VA-SAN1575	*	one-sense	-		wreath and garland are one sense
+VA-SAN1580	*	one-sense	-		light and lustre are one sense
+VA-SAN1581	*	one-sense	-		separate and divide are one sense
+VA-SAN1589	*	one-sense	-		master and lord are one sense
+VA-SAN1607	*	one-sense	-		protector and guardian are one sense
+VA-SAN1614	11:21:0	here	those	form	amī, nom. pl.
+VA-SAN1614	11:26:0	here	those	form	amī, nom. pl.
+VA-SAN1614	11:26:9	here	that	form	asau: that (son of the charioteer)
+VA-SAN1614	11:28:6	here	those	form	amī, nom. pl.
+VA-SAN1624	11:22:7	here	Asura	part	
+VA-SAN1632	*	one-sense	-		open wide and open (the mouth) are one sense
+VA-SAN1642	*	one-sense	-		hurry and make haste are one sense
+VA-SAN1655	*	one-sense	-		flame forth and burst into flames are one sense
+VA-SAN1658	11:29:6	here	to increase greatly	part	samṛddha-vega: with increased speed
+VA-SAN1658	11:29:13	here	to increase greatly	part	samṛddha-vega
+VA-SAN1658	11:33:6	here	prosper	part	samṛddhaṃ rājyam: prosperous kingdom
+VA-SAN1665	*	one-sense	-		tell and declare are one sense
+VA-SAN1671	*	one-sense	-		destroy and annihilate are one sense
+VA-SAN1678	11:34:13	here	to be distressed	part	mā vyathiṣṭhāḥ
+VA-SAN1692	11:40:1	here	before	part	in front
+VA-SAN1700	11:41:11	here	greatness	part	
+VA-SAN1706	11:42:1	here	eating	part	at meals
+VA-SAN1712	*	one-sense	-		might and power are one sense
+VA-SAN1720	*	one-sense	-		reading and studying are one sense
+VA-SAN1729	*	one-sense	-		form and figure are one sense
+VA-SAN1734	11:53:8	here	of such a kind	part	
+VA-SAN1734	11:54:3	here	of such a kind	part	
+#DONE entries=109 one_sense=44 here_lines=310 none=0

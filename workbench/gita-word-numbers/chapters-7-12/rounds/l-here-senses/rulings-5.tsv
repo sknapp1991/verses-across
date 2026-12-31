@@ -1,0 +1,399 @@
+id	at	decision	here	source	reason
+VA-SAN0004	7:6:7	yes	likewise	new	
+VA-SAN0004	8:25:1	yes	likewise	new	
+VA-SAN0004	9:6:5	yes	so	part	
+VA-SAN0004	9:32:8	yes	likewise	new	
+VA-SAN0004	9:33:4	yes	likewise	new	
+VA-SAN0004	10:6:4	yes	likewise	new	
+VA-SAN0004	10:13:2	yes	likewise	new	
+VA-SAN0004	10:35:1	yes	likewise	new	
+VA-SAN0004	11:6:1	yes	likewise	new	
+VA-SAN0004	11:15:6	yes	likewise	new	
+VA-SAN0004	11:23:9	yes	so	part	
+VA-SAN0004	11:26:9	yes	likewise	new	
+VA-SAN0004	11:28:5	yes	so	part	
+VA-SAN0004	11:29:7	yes	so	part	
+VA-SAN0004	11:34:7	yes	likewise	new	
+VA-SAN0004	11:46:5	yes	in that manner	def	
+VA-SAN0004	11:50:3	yes	thus	part	
+VA-SAN0004	12:18:5	yes	likewise	new	
+VA-SAN0017	11:43:8	yes	how	part	
+VA-SAN0062	9:21:2	yes	enjoy	part	
+VA-SAN0062	11:33:4	yes	enjoy	part	
+VA-SAN0069	7:5:0	yes	but	part	
+VA-SAN0069	7:12:10	yes	but	part	
+VA-SAN0069	7:18:4	yes	but	part	
+VA-SAN0069	7:23:0	yes	but	part	
+VA-SAN0069	7:26:8	yes	but	part	
+VA-SAN0069	7:28:1	yes	but	part	
+VA-SAN0069	8:16:3	yes	but	part	
+VA-SAN0069	8:20:0	yes	but	part	
+VA-SAN0069	8:22:5	yes	but	part	
+VA-SAN0069	8:23:2	yes	now	part	
+VA-SAN0069	9:1:2	yes	now	part	
+VA-SAN0069	9:13:0	yes	but	part	
+VA-SAN0069	9:24:8	yes	but	part	
+VA-SAN0069	9:29:9	yes	but	part	
+VA-SAN0069	10:40:6	yes	but	part	
+VA-SAN0069	11:8:1	yes	but	part	
+VA-SAN0069	11:54:1	yes	but	part	
+VA-SAN0069	12:3:1	yes	but	part	
+VA-SAN0069	12:6:1	yes	but	part	
+VA-SAN0069	12:20:1	yes	but	part	
+VA-SAN0070	7:4:4	yes	indeed	part	
+VA-SAN0070	7:12:1	yes	indeed	part	
+VA-SAN0070	7:12:7	yes	only	new	
+VA-SAN0070	7:14:6	yes	only	new	
+VA-SAN0070	7:18:2	yes	indeed	part	
+VA-SAN0070	7:18:4	yes	very	new	
+VA-SAN0070	7:18:11	yes	only	new	
+VA-SAN0070	7:21:10	yes	very	new	
+VA-SAN0070	7:22:7	yes	indeed	part	
+VA-SAN0070	8:4:4	yes	indeed	part	
+VA-SAN0070	8:5:2	yes	only	new	
+VA-SAN0070	8:6:7	yes	very	new	
+VA-SAN0070	8:7:5	yes	surely	part	
+VA-SAN0070	8:10:5	yes	indeed	part	
+VA-SAN0070	8:18:5	yes	very	new	
+VA-SAN0070	8:19:2	yes	very	new	
+VA-SAN0070	8:23:3	yes	indeed	part	
+VA-SAN0070	8:28:3	yes	indeed	part	
+VA-SAN0070	9:12:5	yes	indeed	part	
+VA-SAN0070	9:16:4	yes	indeed	part	
+VA-SAN0070	9:17:9	yes	indeed	part	
+VA-SAN0070	9:19:5	yes	indeed	part	
+VA-SAN0070	9:23:4	yes	indeed	part	
+VA-SAN0070	9:24:5	yes	indeed	part	
+VA-SAN0070	9:30:4	yes	indeed	part	
+VA-SAN0070	9:34:6	yes	surely	part	
+VA-SAN0070	10:1:2	yes	indeed	part	
+VA-SAN0070	10:4:9	yes	indeed	part	
+VA-SAN0070	10:5:9	yes	only	new	
+VA-SAN0070	10:11:0	yes	indeed	part	
+VA-SAN0070	10:13:7	yes	indeed	part	
+VA-SAN0070	10:15:0	yes	indeed	part	
+VA-SAN0070	10:20:7	yes	indeed	part	
+VA-SAN0070	10:32:2	yes	indeed	part	
+VA-SAN0070	10:33:4	yes	indeed	part	
+VA-SAN0070	10:38:5	yes	indeed	part	
+VA-SAN0070	10:41:1	yes	indeed	part	
+VA-SAN0070	10:41:3	yes	indeed	part	
+VA-SAN0070	11:8:4	yes	very	new	
+VA-SAN0070	11:22:10	yes	indeed	part	
+VA-SAN0070	11:25:4	yes	indeed	part	
+VA-SAN0070	11:26:6	yes	indeed	part	
+VA-SAN0070	11:28:3	yes	indeed	part	
+VA-SAN0070	11:29:7	yes	just so	def	
+VA-SAN0070	11:33:7	yes	indeed	part	
+VA-SAN0070	11:33:9	yes	indeed	part	
+VA-SAN0070	11:35:9	yes	indeed	part	
+VA-SAN0070	11:40:6	yes	indeed	part	
+VA-SAN0070	11:45:8	yes	very	new	
+VA-SAN0070	11:46:5	yes	just so	def	
+VA-SAN0070	11:46:6	yes	very	new	
+VA-SAN0070	11:49:12	yes	very	new	
+VA-SAN0070	12:4:5	yes	indeed	part	
+VA-SAN0070	12:6:7	yes	indeed	part	
+VA-SAN0070	12:8:0	yes	only	new	
+VA-SAN0070	12:8:7	yes	indeed	part	
+VA-SAN0070	12:13:4	yes	indeed	part	
+VA-SAN0078	11:42:0	yes	in that, because	part	
+VA-SAN0095	7:7:2	yes	exist	part	
+VA-SAN0095	7:8:2	yes	be	part	
+VA-SAN0095	7:9:4	yes	be	part	
+VA-SAN0095	7:9:8	yes	be	part	
+VA-SAN0095	7:10:6	yes	be	part	
+VA-SAN0095	7:11:1	yes	be	part	
+VA-SAN0095	7:11:5	yes	be	part	
+VA-SAN0095	8:2:7	yes	be	part	
+VA-SAN0095	8:5:10	yes	exist	part	
+VA-SAN0095	9:19:7	yes	exist	part	
+VA-SAN0095	9:29:4	yes	be	part	
+VA-SAN0095	9:32:5	yes	be	part	
+VA-SAN0095	10:17:9	yes	be	part	
+VA-SAN0095	10:18:9	yes	exist	part	
+VA-SAN0095	10:19:8	yes	exist	part	
+VA-SAN0095	10:21:3	yes	be	part	
+VA-SAN0095	10:22:1	yes	be	part	
+VA-SAN0095	10:22:2	yes	be	part	
+VA-SAN0095	10:22:5	yes	be	part	
+VA-SAN0095	10:22:6	yes	be	part	
+VA-SAN0095	10:23:1	yes	be	part	
+VA-SAN0095	10:23:5	yes	be	part	
+VA-SAN0095	10:24:9	yes	be	part	
+VA-SAN0095	10:25:2	yes	be	part	
+VA-SAN0095	10:25:4	yes	be	part	
+VA-SAN0095	10:28:2	yes	be	part	
+VA-SAN0095	10:28:4	yes	be	part	
+VA-SAN0095	10:28:6	yes	be	part	
+VA-SAN0095	10:29:0	yes	be	part	
+VA-SAN0095	10:29:5	yes	be	part	
+VA-SAN0095	10:30:0	yes	be	part	
+VA-SAN0095	10:31:1	yes	be	part	
+VA-SAN0095	10:31:5	yes	be	part	
+VA-SAN0095	10:31:6	yes	be	part	
+VA-SAN0095	10:33:0	yes	be	part	
+VA-SAN0095	10:36:1	yes	be	part	
+VA-SAN0095	10:36:3	yes	be	part	
+VA-SAN0095	10:36:4	yes	be	part	
+VA-SAN0095	10:37:1	yes	be	part	
+VA-SAN0095	10:38:1	yes	be	part	
+VA-SAN0095	10:38:2	yes	be	part	
+VA-SAN0095	10:38:5	yes	be	part	
+VA-SAN0095	10:39:5	yes	exist	part	
+VA-SAN0095	10:39:7	yes	exist	part	
+VA-SAN0095	10:40:0	yes	exist	part	
+VA-SAN0095	11:12:7	yes	be	part	
+VA-SAN0095	11:31:4	yes	be	part	
+VA-SAN0095	11:32:1	yes	be	part	
+VA-SAN0095	11:37:10	yes	exist	part	
+VA-SAN0095	11:38:6	yes	be	part	
+VA-SAN0095	11:39:5	yes	be	part	
+VA-SAN0095	11:40:3	yes	be	part	
+VA-SAN0095	11:40:11	yes	be	part	
+VA-SAN0095	11:42:0	yes	be	part	
+VA-SAN0095	11:43:0	yes	be	part	
+VA-SAN0095	11:43:7	yes	exist	part	
+VA-SAN0095	11:45:1	yes	be	part	
+VA-SAN0095	11:51:8	yes	be	part	
+VA-SAN0095	11:52:3	yes	be	part	
+VA-SAN0095	11:53:10	yes	be	part	
+VA-SAN0095	12:10:0	yes	be	part	
+VA-SAN0095	12:11:0	yes	be	part	
+VA-SAN0100	7:14:8	yes	take refuge in	part	
+VA-SAN0100	7:15:4	yes	take refuge in	part	
+VA-SAN0100	7:19:3	yes	take refuge in	part	
+VA-SAN0100	7:20:1	yes	resort to	part	
+VA-SAN0123	7:7:9	yes	like	part	
+VA-SAN0123	11:44:5	yes	like	part	
+VA-SAN0123	11:44:7	yes	like	part	
+VA-SAN0173	7:12:3	yes	state	new	
+VA-SAN0173	7:13:0	yes	state	new	
+VA-SAN0173	7:15:8	yes	nature	new	
+VA-SAN0173	7:24:5	yes	nature	new	
+VA-SAN0173	8:3:5	yes	existing	def	
+VA-SAN0173	8:4:2	yes	nature	new	
+VA-SAN0173	8:5:8	yes	nature	new	
+VA-SAN0173	8:6:3	yes	state	new	
+VA-SAN0173	8:6:10	yes	state	new	
+VA-SAN0173	8:20:1	yes	a being	new	
+VA-SAN0173	9:11:6	yes	nature	new	
+VA-SAN0173	10:5:6	yes	state	new	
+VA-SAN0173	10:6:5	yes	nature	new	
+VA-SAN0173	10:8:11	yes	feeling	new	
+VA-SAN0173	10:11:2	yes	nature	new	
+VA-SAN0173	10:17:8	yes	thing	new	
+VA-SAN0173	11:49:5	yes	state	new	
+VA-SAN0185	10:16:0	yes	should	part	
+VA-SAN0185	11:44:10	yes	should	part	
+VA-SAN0192	11:50:10	yes	him	form	
+VA-SAN0206	8:1:2	yes	what	form	
+VA-SAN0206	8:1:4	yes	what	form	
+VA-SAN0206	8:1:5	yes	what	form	
+VA-SAN0206	8:1:10	yes	what	form	
+VA-SAN0206	8:1:12	yes	what	form	
+VA-SAN0206	8:2:2	yes	who	form	
+VA-SAN0206	10:17:5	yes	in which	form	
+VA-SAN0206	10:17:6	yes	in which	form	
+VA-SAN0206	10:42:2	yes	what	form	
+VA-SAN0206	11:31:2	yes	who	form	
+VA-SAN0206	11:37:0	yes	why	form	
+VA-SAN0206	12:1:10	yes	which	form	
+VA-SAN0265	7:22:6	fix	from that	def	source sense 'from that (faith)', not a place
+VA-SAN0265	11:4:7	yes	then	part	
+VA-SAN0265	11:9:3	yes	then	part	
+VA-SAN0265	11:14:0	yes	then	part	
+VA-SAN0265	11:40:11	yes	consequently	def	
+VA-SAN0265	12:9:8	yes	then	part	
+VA-SAN0265	12:11:4	yes	then	part	
+VA-SAN0267	7:28:2	yes	sin	part	
+VA-SAN0267	9:20:3	yes	sin	part	
+VA-SAN0267	10:3:8	yes	sin	part	
+VA-SAN0274	*	agree	-		
+VA-SAN0277	7:19:0	yes	many	part	
+VA-SAN0277	10:42:1	yes	much	part	
+VA-SAN0277	11:6:2	yes	many	part	
+VA-SAN0277	11:23:2	yes	many	part	
+VA-SAN0277	11:23:4	yes	many	part	
+VA-SAN0277	11:23:5	yes	many	part	
+VA-SAN0277	11:23:6	yes	many	part	
+VA-SAN0277	11:28:2	yes	many	part	
+VA-SAN0278	7:23:5	yes	to go	part	
+VA-SAN0278	7:23:7	yes	to go	part	
+VA-SAN0278	7:27:6	yes	to go	part	
+VA-SAN0278	8:5:9	yes	to go	part	
+VA-SAN0278	8:8:6	yes	to go	part	
+VA-SAN0278	8:13:7	yes	to go	part	
+VA-SAN0278	8:23:6	yes	to go	part	
+VA-SAN0278	8:26:7	yes	to go	part	
+VA-SAN0278	9:7:3	yes	to go	part	
+VA-SAN0278	9:25:0	yes	to go	part	
+VA-SAN0278	9:25:3	yes	to go	part	
+VA-SAN0278	9:25:6	yes	to go	part	
+VA-SAN0278	9:25:8	yes	to go	part	
+VA-SAN0278	9:32:10	yes	to go	part	
+VA-SAN0286	*	agree	-		
+VA-SAN0304	7:19:8	yes	very	part	
+VA-SAN0304	9:2:5	yes	very	part	
+VA-SAN0304	9:30:1	yes	very	part	
+VA-SAN0304	11:52:1	yes	very	part	
+VA-SAN0316	10:34:4	yes	speech	part	
+VA-SAN0320	10:9:9	yes	rejoice	part	
+VA-SAN0320	12:4:7	yes	delight in	part	
+VA-SAN0324	7:23:1	yes	result	part	
+VA-SAN0324	8:28:5	yes	result	part	
+VA-SAN0324	9:26:2	yes	fruit	part	
+VA-SAN0324	9:28:0	yes	result	part	
+VA-SAN0324	12:11:3	yes	result	part	
+VA-SAN0324	12:12:4	yes	result	part	
+VA-SAN0350	9:33:1	yes	brahmin	part	
+VA-SAN0386	9:33:0	yes	how	form	
+VA-SAN0398	12:4:1	yes	everywhere	part	
+VA-SAN0400	9:28:0	yes	good	part	
+VA-SAN0400	12:17:9	yes	good	part	
+VA-SAN0413	8:21:7	yes	turn back	part	
+VA-SAN0413	8:25:9	yes	turn back	part	
+VA-SAN0413	9:3:6	yes	turn back	part	
+VA-SAN0419	9:8:7	yes	power	part	
+VA-SAN0432	8:11:8	yes	practise, do	part	
+VA-SAN0463	12:13:7	yes	free from egotism	part	
+VA-SAN0493	8:2:2	yes	here	part	
+VA-SAN0493	8:4:4	yes	here	part	
+VA-SAN0493	8:5:10	yes	in this matter	part	
+VA-SAN0493	10:7:11	yes	in this matter	part	
+VA-SAN0532	7:11:0	yes	strength	def	
+VA-SAN0532	8:10:4	yes	power	def	
+VA-SAN0540	9:17:4	yes	grandfather	new	
+VA-SAN0703	7:13:3	yes	to bewilder	part	
+VA-SAN0722	7:4:10	yes	nature	part	
+VA-SAN0722	7:5:1	yes	nature	part	
+VA-SAN0722	7:20:5	yes	nature	part	
+VA-SAN0722	9:7:2	yes	nature	part	
+VA-SAN0722	9:8:0	yes	nature	part	
+VA-SAN0722	9:8:7	yes	nature	part	
+VA-SAN0722	9:10:1	yes	nature	part	
+VA-SAN0722	9:12:6	yes	nature	part	
+VA-SAN0722	9:13:4	yes	nature	part	
+VA-SAN0722	11:51:11	yes	nature	part	
+VA-SAN0723	7:13:0	yes	-	-	
+VA-SAN0723	7:14:2	yes	-	-	
+VA-SAN0725	8:5:3	yes	remember	part	
+VA-SAN0725	8:6:3	yes	to think of	def	
+VA-SAN0725	8:14:4	yes	to think of	def	
+VA-SAN0745	8:6:10	yes	imbue	new	
+VA-SAN0784	8:11:11	yes	summary	new	
+VA-SAN0821	9:21:11	yes	to come	part	
+VA-SAN0844	7:11:6	yes	descendants of Bharata	new	
+VA-SAN0844	7:16:9	yes	descendants of Bharata	new	
+VA-SAN0844	8:23:10	yes	descendants of Bharata	new	
+VA-SAN0846	7:2:2	yes	understanding	part	
+VA-SAN0846	9:1:7	yes	understanding	part	
+VA-SAN0879	7:9:8	yes	austerity	part	
+VA-SAN0879	8:28:2	yes	austerity	part	
+VA-SAN0879	10:5:2	yes	austerity	part	
+VA-SAN0879	11:48:5	yes	austerity	part	
+VA-SAN0879	11:53:2	yes	austerity	part	
+VA-SAN0881	7:16:1	yes	adore	part	
+VA-SAN0881	7:28:7	yes	adore	part	
+VA-SAN0881	9:13:5	yes	adore	part	
+VA-SAN0881	9:29:8	yes	adore	part	
+VA-SAN0881	9:30:2	yes	adore	part	
+VA-SAN0881	9:33:8	yes	adore	part	
+VA-SAN0881	10:8:8	yes	adore	part	
+VA-SAN0881	10:10:2	yes	adore	part	
+VA-SAN0892	10:6:2	yes	ancient	part	
+VA-SAN0892	11:6:2	yes	before	new	
+VA-SAN0892	11:45:0	yes	before	new	
+VA-SAN0892	11:47:12	yes	before	new	
+VA-SAN0908	10:9:0	yes	mind	part	
+VA-SAN0908	12:9:1	yes	mind	part	
+VA-SAN0916	*	agree	-		
+VA-SAN0935	9:34:8	yes	final aim	part	
+VA-SAN0975	9:28:3	yes	-	-	
+VA-SAN1024	7:27:5	yes	creation	part	
+VA-SAN1024	10:32:0	yes	creation	part	
+VA-SAN1056	7:29:0	yes	release from	def	
+VA-SAN1066	10:4:4	yes	tranquillity	part	
+VA-SAN1066	11:24:12	yes	tranquillity	part	
+VA-SAN1099	11:14:6	yes	the head	part	
+VA-SAN1104	*	agree	-		
+VA-SAN1123	8:12:4	fix	to confine	new	mind confined in the heart (MW: confine)
+VA-SAN1182	10:42:0	yes	rather	part	
+VA-SAN1203	7:5:0	fix	from this	new	abl. of idam: other than this; not spatial
+VA-SAN1206	*	agree	-		
+VA-SAN1247	7:21:4	yes	form	part	
+VA-SAN1247	9:11:4	yes	body	part	
+VA-SAN1270	8:4:1	yes	perishable	part	
+VA-SAN1275	*	agree	-		
+VA-SAN1276	*	agree	-		
+VA-SAN1282	*	agree	-		
+VA-SAN1293	8:13:2	yes	to utter or pronounce a sound	part	
+VA-SAN1298	8:16:0	yes	(prep.) up to	part	
+VA-SAN1309	8:23:2	yes	non-return to a body	part	
+VA-SAN1309	8:26:7	yes	non-return to a body	part	
+VA-SAN1316	*	agree	-		
+VA-SAN1322	8:28:6	yes	to ordain	def	
+VA-SAN1333	9:5:7	yes	bearing	part	
+VA-SAN1344	*	agree	-		
+VA-SAN1352	*	agree	-		
+VA-SAN1370	9:18:3	yes	dwelling	part	
+VA-SAN1381	9:20:10	yes	heaven	part	
+VA-SAN1381	11:12:0	yes	the sky	part	
+VA-SAN1383	9:21:6	yes	merit	part	
+VA-SAN1397	9:25:9	yes	worshipper	part	
+VA-SAN1397	9:34:3	yes	worshipper	part	
+VA-SAN1398	*	agree	-		
+VA-SAN1408	9:32:3	yes	to go to for refuge	part	
+VA-SAN1417	*	agree	-		
+VA-SAN1421	10:4:9	yes	absence or removal of fear	part	
+VA-SAN1431	10:7:8	yes	unshakable	part	
+VA-SAN1449	*	agree	-		
+VA-SAN1452	10:18:0	yes	full detail	part	
+VA-SAN1452	10:19:9	yes	extent	part	
+VA-SAN1452	10:40:8	yes	extent	part	
+VA-SAN1474	10:23:7	yes	a peaked mountain	part	
+VA-SAN1503	*	agree	-		
+VA-SAN1521	*	several	-		a fish narrower 'large fish' vs any fish
+VA-SAN1542	10:38:0	yes	rod	part	
+VA-SAN1555	*	agree	-		
+VA-SAN1565	*	agree	-		
+VA-SAN1568	11:6:2	yes	unseen	part	
+VA-SAN1568	11:45:0	yes	unseen	part	
+VA-SAN1571	11:10:0	yes	the mouth	part	
+VA-SAN1571	11:16:0	yes	the mouth	part	
+VA-SAN1571	11:19:5	yes	the mouth	part	
+VA-SAN1571	11:23:2	yes	the mouth	part	
+VA-SAN1571	11:27:0	yes	the mouth	part	
+VA-SAN1571	11:28:9	yes	the mouth	part	
+VA-SAN1571	11:29:12	yes	the mouth	part	
+VA-SAN1578	11:11:1	yes	unguent so used	part	
+VA-SAN1600	*	agree	-		
+VA-SAN1606	11:18:4	yes	universe	part	
+VA-SAN1606	11:19:7	yes	universe	part	
+VA-SAN1606	11:22:5	yes	the Viśvedevas	part	
+VA-SAN1606	11:38:3	yes	universe	part	
+VA-SAN1606	11:38:14	yes	universe	part	
+VA-SAN1606	11:47:8	fix	universal	new	adjective of rupam here (MW: universal), not the noun universe
+VA-SAN1608	11:19:0	yes	power	def	
+VA-SAN1608	11:40:8	yes	power	def	
+VA-SAN1611	11:20:7	yes	terrible	part	
+VA-SAN1611	11:30:6	fix	fierce	new	rays are fierce; 'mighty' not the sense here
+VA-SAN1611	11:31:3	yes	terrible	part	
+VA-SAN1611	11:48:5	fix	fierce	new	fierce/severe austerities; 'mighty' not the sense here
+VA-SAN1619	*	agree	-		
+VA-SAN1627	11:23:4	yes	the thigh	part	
+VA-SAN1629	*	agree	-		
+VA-SAN1635	11:25:12	fix	comfort	new	'I find no comfort/peace' (MW: comfort, joy)
+VA-SAN1647	*	agree	-		
+VA-SAN1662	*	agree	-		
+VA-SAN1669	11:31:14	yes	activity	part	
+VA-SAN1674	*	agree	-		
+VA-SAN1684	11:36:5	yes	celebration	part	
+VA-SAN1695	*	agree	-		
+VA-SAN1703	*	agree	-		
+VA-SAN1710	11:43:7	yes	surpassing	part	
+VA-SAN1715	11:44:4	yes	to praise	part	
+VA-SAN1725	11:49:9	yes	to cease	part	
+VA-SAN1737	12:3:1	yes	to define	part	
+VA-SAN1521	10:31:4	add	a fish	part	fishes generally; makara is one of them
+#DONE agree=25 several=1 yes=363 fix=7 add=1

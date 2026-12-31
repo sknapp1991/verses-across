@@ -1,0 +1,40 @@
+at	problem	suggested
+9:5:0	analysis of na belongs to the next word (says 'and')	na = not
+9:5:1	analysis of ca belongs to the previous word (says 'not')	ca = and
+9:7:5	gloss: kalpa here is a world-age (aeon), not 'law; rule'	kalpa = world-age, aeon
+9:7:7	gloss: kalpa here is a world-age (aeon), not 'law; rule'	kalpa = world-age, aeon
+9:9:7	borderline gloss: udāsīna here is one sitting apart, unconcerned; 'unprejudiced' misleads	udāsīna = indifferent, sitting apart
+9:10:1	analysis belongs to the next word (sūyate); prakṛtiḥ is 'nature'	prakṛti
+9:10:2	gloss: sūyate is 'brings forth, produces'; 'set in motion; urge' is the other root sū	sū = bring forth, give birth
+9:10:3	borderline gloss: sacarācaram means with all that moves and does not move; 'the universe' drops that	sacarācara = with the moving and unmoving
+9:12:3	gloss: vicetas means senseless, the opposite of 'visible; clearly seen'	vicetas = senseless, mindless
+9:12:8	gloss: śritāḥ is 'having resorted to'; 'cause to lean; lay on' misleads	śri = resort to, take refuge in
+9:13:5	borderline: negative prefix lemma given as 'an'; the rule says 'a'	bhaj|a|anya|manas
+9:13:7	gloss: technical names (Supreme spirit, Sāṃkhya ahaṃkāra) where it means source of beings	bhūtādi = origin of beings
+9:14:7	borderline gloss: 'Bhakti' does not explain the word	bhakti = devotion
+9:16:1	gloss: kratu here is the Vedic sacrificial rite, not 'plan; design'	kratu = sacrificial rite
+9:16:3	gloss: svadhā here is the offering to the ancestors, not 'self-position; self-power'	svadhā = offering to the ancestors
+9:17:2	borderline gloss: '(applicable to animals)' misleads here	mātṛ = mother
+9:17:4	borderline gloss: 'Bhīṣma' does not belong here	pitāmaha = grandfather
+9:17:9	gloss: yajus here is the Yajur Veda formula, not 'religious reverence'	yajus = Yajur Veda, sacrificial formula
+9:18:2	gloss: sākṣin here is 'witness'	sākṣin = witness
+9:18:9	gloss: nidhāna here is the resting place or treasure-house, not the act of putting down	nidhāna = treasure-house, place of rest
+9:19:4	gloss: amṛta opposite death means immortality, not nectar	amṛta = immortality
+9:20:5	gloss: svar here is heaven, not 'the sun; sunshine'	svar = heaven
+9:20:8	gloss: āsādya means having reached; 'cause to sit down; set down' misleads	āsāday = reach, attain
+9:21:10	gloss: trayī here is the three Vedas, not 'the Buddhist triad; summit'	trayī = the three Vedas
+9:22:0	borderline: negative prefix lemma given as 'an'; the rule says 'a'	a|anya|cintay
+9:22:6	gloss: abhiyuj here means devoted, steadfast; 'harness horses; attack' is wrong	abhiyuj = be devoted, apply oneself
+9:23:2	borderline gloss: anvita means filled or endowed with, not 'follow'	anvi = be accompanied by, filled with
+9:23:6	gloss: avidhi gloss is garbled (= "a-vidhana"); pūrvaka here means 'in the manner of', not 'earlier'	avidhi = not the prescribed rule; pūrvaka = accompanied by
+9:24:10	gloss: cyu here is 'fall', not 'move to and fro; shake about'	cyu = fall
+9:26:3	gloss has stray markup '[min.] !!'	toya = water
+9:26:6	borderline gloss: 'Bhakti' does not explain the word	bhakti = devotion
+9:26:9	borderline gloss: 'Bhakti' does not explain the word	bhakti = devotion
+9:26:10	gloss: prayata here is self-restrained, pure; 'hold out, stretch forth' misleads	prayam = restrain (prayata: disciplined, pure)
+9:29:4	wrong first member: dveṣyo is 'hateful' (root dviṣ), not na 'not'	dviṣ|as
+9:29:11	borderline gloss: 'Bhakti' does not explain the word	bhakti = devotion
+9:30:3	borderline: negative prefix lemma given as 'an'; the rule says 'a'	mad|a|anya|bhāj
+9:31:4	gloss: nigacchati is 'goes to, attains'; 'settle down upon; inire feminam' is wrong and unfit	nigam = go to, attain
+9:34:6	gloss: mad means I, not 'now; but'	mad = I
+#DONE 38 read 329

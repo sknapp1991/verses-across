@@ -18,6 +18,8 @@ const DIR = path.join(WB, "rounds", "l-here-senses");
 const BWB = path.join(WB, "chapters-1-3-6");
 const HERE = rel("data", "strongs", "sanskrit", "gita.here.json");
 const TAGS = rel("data", "strongs", "sanskrit", "gita.json");
+/** Later batch records' here meanings (each written by that record's own round l; only wired chapters are built). */
+export const LATER_HERE = [path.join(WB, "chapters-7-12", "rounds", "l-here-senses", "here.tsv")];
 type Entry = { lemma: string; translit: string; gloss: string; def?: string; src: string; dcs?: number };
 const tsv = (f: string) =>
   existsSync(f) ? readFileSync(f, "utf8").replace(/\r/g, "").split("\n").slice(1).filter((l) => l && !l.startsWith("#")).map((l) => l.split("\t")) : [];
@@ -152,7 +154,9 @@ function applyScan() {
 export function buildHere() {
   const wired = new Set(Object.keys(JSON.parse(readFileSync(TAGS, "utf8"))).map((k) => k.split(":")[0]));
   const o: Record<string, Record<string, Record<string, string>>> = {};
-  for (const [at, id, here] of tsv(path.join(DIR, "here.tsv"))) {
+  // chapters 1-6 (this round) and every later batch record's own round l (chapters-7-12/rounds/l-here-senses/here.tsv)
+  const files = [path.join(DIR, "here.tsv"), ...LATER_HERE.filter((f) => existsSync(f))];
+  for (const [at, id, here] of files.flatMap((f) => tsv(f))) {
     const [ch, v, i] = at.split(":");
     if (!wired.has(ch)) continue;
     ((o[`${ch}:${v}`] ??= {})[i] ??= {})[id] = here;

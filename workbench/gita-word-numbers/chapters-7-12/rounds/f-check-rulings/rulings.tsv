@@ -1,0 +1,259 @@
+at	decision	kind	fix	reason
+7:2:6	yes	gloss	bhūyas = further, more; again	In bhūyo 'nyat jñātavyam "nothing further to be known" bhūyas is "further, more", a sense DCS itself lists; "again" misreads this place. Shared id: becomes this place's here meaning.
+7:3:2	yes	gloss	kaścit = someone, a certain one	Besant "scarce one striveth": kaścit names one person, not "any"; "someone" is the dictionary's first sense. Shared id: here meaning.
+7:3:6	yes	gloss	kaścit = someone, a certain one	Same as 7:3:2 in the second half-line ("scarce one knoweth Me"); shared id: here meaning.
+7:4:2	yes	gloss	kha = ether, space	"ākāśa" is a Sanskrit synonym, not English; in the list of elements kha is ether/space (Besant "ether"), a dictionary sense (vacuity, ether, sky).
+7:5:0	yes	gloss	apara = lower, inferior	apareyam is set against parām (higher) prakṛti, Besant "the inferior"; "lower, inferior" is a dictionary sense of apara and "other; later" misleads here. Shared id: here meaning.
+7:8:7	yes	gloss	kha = ether, space	Same id as 7:4:2; śabdaḥ khe "sound in ether": "ākāśa" is not an English meaning.
+7:9:0	yes	gloss	puṇya = pure, pleasant	puṇyo gandhaḥ is a pure/pleasant fragrance (Besant "pure fragrance"); DCS def itself gives "fair; pleasant", and "virtuous; meritorious" misleads for a smell. Shared id: here meaning.
+7:11:0	yes	gloss	bala = strength, power	balaṃ balavatām "the strength of the strong"; "army" is wrong here and DCS's own def leads with power, strength. Shared id: here meaning.
+7:12:3	yes	gloss	bhāva = state, nature	sāttvikā bhāvāḥ are states/natures of the three guṇas (Besant "natures"), not "being"; state, condition, nature are standard senses of bhāva. Shared id: here meaning.
+7:13:0	yes	gloss	bhāva = state, nature	guṇamayair bhāvaiḥ "by these natures made of the qualities"; "being" misleads. Shared id: here meaning.
+7:15:8	yes	gloss	bhāva = nature, disposition	āsuraṃ bhāvam āśritāḥ "who have embraced the nature of demons"; nature/disposition, not "being". Shared id: here meaning.
+7:17:3	yes	gloss	bhakti = devotion	The gloss "Bhakti" repeats the word; ekabhaktiḥ is devotion to the One, and devotion is the dictionary's sense (attachment, devotion, worship). Applies to every place of this new id.
+7:20:4	yes	gloss	niyama = observance, rule	The gloss repeats the word and "penance" is too narrow; taṃ taṃ niyamam āsthāya "resorting to various observances" (Besant); MW gives "any fixed rule or law; a religious observance".
+7:21:4	yes	gloss	tanu = body; form	tanu is used for a deity's form/aspect here (Besant "aspect") and for the human body at 9:11 (mānuṣīṃ tanum); "body; form" are both dictionary senses (DCS def: body, person, form) and serve both places.
+7:22:3	yes	gloss	rādhana = propitiation, worship	The lemma stays (the earlier ruling reads tasyā rādhanam, "worship of that deity", a valid split of the sandhi); "placation" is an odd word for it: the sense is propitiating/worshipping (Besant "worship"), as in DCS's "propitiating".
+7:24:0	yes	gloss	avyakta = unmanifest	Here avyaktam is said of Krishna himself ("Me, the unmanifest"); "Prakṛti" is a Sāṅkhya reading that is wrong at this place; "unmanifest, not evident" is the plain dictionary sense and also fits 8:18.
+7:24:5	yes	gloss	bhāva = nature, state of being	paraṃ bhāvam "My supreme nature" (Besant); "being" alone misleads. Shared id: here meaning.
+7:25:3	yes	gloss	yoga = union; supernatural power	In yogamāyā the sense is power/magic (yoga as means, supernatural power), not "concentration of thought"; MW gives yoga also as a means, magic. Shared id: here meaning, neutral wording.
+7:26:2	yes	gloss	vṛt = exist, be present	vartamānāni "those that are present" (Besant "present"); MW vṛt "to exist, be found, be present". Shared id: here meaning.
+7:30:0	yes	gloss	adhibhūta = relating to beings, the elements|adhidaiva = presiding deity	8:4 defines adhibhūta as kṣaro bhāvaḥ, perishable existence: "supreme spirit" contradicts the text; MW gives "relating to created beings / elements". adhidaiva "īśvara" is not English; MW "presiding or tutelary deity".
+7:30:2	yes	gloss	adhiyajña = chief sacrifice; lord of sacrifice	The short meaning repeats the word; DCS def gives "the chief or principal sacrifice", and 8:4 "I am the adhiyajña" asks the lord/presiding sense.
+8:1:8	yes	gloss	adhibhūta = relating to beings, the elements	Same id as 7:30:0; Arjuna's question about adhibhūta is answered at 8:4 as perishable existence, not "supreme spirit".
+8:1:11	yes	gloss	adhidaiva = presiding deity	"īśvara" is a Sanskrit word, not a meaning; DCS/MW's first sense is "a presiding or tutelary deity", which fits the question.
+8:2:0	yes	gloss	adhiyajña = chief sacrifice; lord of sacrifice	Same id as 7:30:2; the gloss repeats the word.
+8:3:5	yes	lemma	bhūta|bhāva|udbhava|kara	In bhūtabhāvodbhavakaraḥ "causing the birth of beings" (Besant) bhūta is the noun "beings", which has its own DCS entry (VA-SAN0240) used for the noun in 31 places; the verb bhū "exist; become" misleads here.
+8:4:0	yes	gloss	adhibhūta = relating to beings, the elements	adhibhūtaṃ kṣaro bhāvaḥ: here adhibhūta is the perishable existence, the opposite of "supreme spirit".
+8:4:3	yes	gloss	puruṣa = spirit; the primal Person	puruṣaś cādhidaivatam: the Puruṣa as presiding deity is the cosmic Person/Spirit, not "man"; MW gives "the Supreme Being or Soul of the universe". Shared id: here meaning.
+8:4:4	yes	gloss	adhiyajña = chief sacrifice; lord of sacrifice	Same id as 7:30:2; "I am the adhiyajña here" needs a meaning, not the word repeated.
+8:4:6	yes	gloss	dehabhṛt = embodied being, living creature	dehabhṛtāṃ vara "best of the embodied": "name of Śiva" is wrong here; "body-bearer, embodied being" is the plain sense and DCS's first item.
+8:5:3	yes	gloss	muc = let go, leave, cast off	muktvā kalevaram "leaving the body"; MW muc "to let go, quit, abandon"; "liberate" misleads at this place. Shared id: here meaning.
+8:6:10	yes	gloss	bhāvay = imbue, transform into	tadbhāvabhāvitaḥ "made to be of that nature, absorbed in it"; MW bhāvita "imbued with, transformed into"; "foster; cherish" misleads. Shared id: here meaning.
+8:8:2	yes	gloss	gāmin = going (to)	nānyagāminā "not going to another": the gloss "going anywhere" reads as the opposite of the sense; gāmin (ifc.) is "going to".
+8:8:4	yes	gloss	puruṣa = spirit; the primal Person	paramaṃ puruṣaṃ divyam "the supreme divine Spirit/Person"; "man" is wrong here. Shared id: here meaning.
+8:9:3	yes	gloss	varṇa = colour	ādityavarṇam "sun-coloured"; varṇa is colour, a primary dictionary sense, and "caste" is wrong here. Shared id: here meaning.
+8:10:2	yes	gloss	bhakti = devotion	Same id as 7:17:3; "Bhakti" is not a meaning.
+8:10:4	yes	gloss	bala = strength, power	yogabalena "by the power of yoga"; "army" is wrong here. Shared id: here meaning.
+8:10:7	yes	gloss	āveśay = cause to enter, fix	prāṇam āveśya "having made the breath enter / fixed it" between the brows; MW ā-viś caus. "to cause to enter, fix in"; "rest" is vague, and the same sense serves 12:2 and 12:7 (mind fixed on Me).
+8:10:12	yes	gloss	puruṣa = spirit; the primal Person	paraṃ puruṣam upaiti divyam: the supreme divine Person, not "man". Shared id: here meaning.
+8:11:11	yes	gloss	saṃgraha = summary, brief account	saṃgraheṇa pravakṣye "I will declare briefly"; MW saṃgraha "summary, compendium"; "holding together; maintenance" (the lokasaṃgraha sense) misleads here. Shared id: here meaning.
+8:13:0	yes	gloss	akṣara = syllable	ekākṣaraṃ brahma "Om, the one-syllabled"; this id's DCS def is the noun "syllable om; a vowel; a sound" (imperishable is the separate id VA-SAN1268). Shared id: here meaning.
+8:14:0	no	none		an (VA-SAN0022) has its own DCS entry ("negation before vowels") and lemmaKey counts "an" as "a"; the instruction says a spelling of the same lemma with its own DCS entry stays. Nothing changes for the reader.
+8:16:0	yes	gloss	brahman = Brahmā (the creator)|bhuvana = world, abode	ābrahmabhuvanāt "up to the world of Brahmā": this id is DCS's masculine brahman (def "one who prays..."), so "Brahman, the Absolute" is wrong here; bhuvana is "world, abode" (MW), not "a being".
+8:17:0	yes	gloss	brahman = Brahmā (the creator)	ahar yad brahmaṇaḥ "the day of Brahmā" (1000 yugas): the creator, not the Absolute. Shared id: here meaning.
+8:17:4	yes	gloss	rātra = night	"= rātri" is a cross-reference, not a meaning; rātra in ahorātra is night.
+8:18:0	yes	gloss	avyakta = unmanifest	Same id as 7:24:0; "the unmanifest" is the word's sense, "Prakṛti" an interpretation; the plain meaning also covers this place.
+8:18:5	yes	gloss	saṃjñaka = called, named|avyakta = unmanifest	saṃjñaka's gloss is German ("benannt nach"); avyaktasaṃjñake "in that called the unmanifest". avyakta as in 7:24:0.
+8:22:0	yes	gloss	puruṣa = spirit; the primal Person	puruṣaḥ sa paraḥ "that supreme Spirit"; "man" misleads. Shared id: here meaning.
+8:22:4	yes	gloss	bhakti = devotion	Same id as 7:17:3; "Bhakti" is not a meaning.
+8:22:5	no	none		Same as 8:14:0: an is the DCS spelling of the negative prefix before vowels with its own entry; lemmaKey already counts it as a.
+8:23:2	yes	gloss	āvṛtti = return, coming back	yatra tv anāvṛttim āvṛttiṃ caiva "non-return and return" (of yogis after death); DCS def includes "turning back; reversion"; "turning towards; entering" misleads.
+8:24:2	yes	gloss	ṣaṣ = six	The grammarian's note ("tech. name for numerals ending in ṣ and n") is noise for a reader; ṣaṇmāsāḥ is "six months".
+8:25:2	yes	gloss	kṛṣṇa = dark; the dark fortnight	kṛṣṇaḥ ṣaṇmāsāḥ dakṣiṇāyanam: the dark fortnight, as DCS's own def begins; "Krishna" is wrong here. Shared id: here meaning.
+8:25:3	yes	gloss	ṣaṣ = six	Same id as 8:24:2; drop the grammarian's note.
+8:28:13	yes	gloss	ādya = first, primal	sthānam upaiti cādyam "reaches the primal abode"; MW ādya "first, primary, earliest"; "immediately preceding (e.g. ekādaśādya)" is a grammatical use that misleads.
+9:7:5	yes	gloss	kalpa = world-age, aeon	kalpakṣaye "at the end of a world-age" (Besant); MW kalpa "a fabulous period of time, a day of Brahmā"; "law; rule" is wrong here.
+9:7:7	yes	gloss	kalpa = world-age, aeon	kalpādau "at the beginning of a world-age"; same id as 9:7:5.
+9:9:7	yes	gloss	udāsīna = indifferent, sitting apart	udāsīnavad āsīnam "seated as one indifferent"; DCS def leads with "sitting apart; indifferent"; "unprejudiced" misleads.
+9:10:2	yes	gloss	sū = bring forth, beget	prakṛtiḥ sūyate sacarācaram "Nature brings forth the moving and unmoving": this is sū "beget, bring forth"; "set in motion; urge" is the other root sū (the id's DCS entry is that homograph; noted for the lemma's def).
+9:10:3	no	none		sacarācaram stands as a noun "all that moves and does not move", which MW renders "n. the universe"; DCS's gloss is a real sense and fits this place, so it is not misleading.
+9:12:3	yes	gloss	vicetas = senseless, foolish	moghāśā ... vicetasaḥ "empty of wisdom, senseless" (Besant); MW vicetas (2) "senseless, foolish"; "visible; clearly seen" is the Vedic homograph and the opposite sense here.
+9:12:8	yes	gloss	śri = resort to, rest on	prakṛtiṃ mohinīṃ śritāḥ "having resorted to the deluding nature"; MW śri "to resort to, have recourse to"; "cause to lean; lay on" misleads.
+9:13:5	no	none		an vs a: an (VA-SAN0022) is DCS's own entry for the prefix before vowels and lemmaKey counts it as a; no change by instruction.
+9:13:7	yes	gloss	bhūtādi = origin of beings	bhūtādim avyayam "the imperishable source of beings" (Besant); MW bhūtādi "the origin or first of all beings"; the Sāṃkhya ahaṃkāra and "Mahāpuruṣa" names are technical and misleading here.
+9:14:7	yes	gloss	bhakti = devotion	Same id as 7:17:3; namasyantaś ca māṃ bhaktyā "with devotion".
+9:16:1	yes	gloss	kratu = sacrificial rite	In the list of ritual items (yajña, svadhā, mantra, ājya, agni, huta) kratu is the Vedic rite; MW kratu "sacrificial rite or ceremony"; "plan; design" is wrong here.
+9:16:3	yes	gloss	svadhā = offering to the ancestors	Besant "the ancestral offering"; MW svadhā "oblation to the Manes"; "self-position; self-power" is wrong here.
+9:17:2	yes	gloss	mātṛ = mother	The parenthetical "any mother (applicable to animals)" is noise that misleads in "I am the Mother of this universe"; "mother" alone is right.
+9:17:4	yes	gloss	pitāmaha = grandfather, grandsire	"Bhīṣma" belongs to chapter 1; here pitāmahaḥ is the grandsire of the universe (Besant "the Grandsire"). Shared id: here meaning.
+9:17:9	yes	gloss	yajus = Yajur Veda; sacrificial formula	ṛk sāma yajur eva ca names the three Vedas; MW yajus "a sacrificial formula; the Yajur-veda"; "religious reverence" is wrong here.
+9:18:2	yes	gloss	sākṣin = witness	sākṣī "the Witness" (Besant); "witness" is in the DCS def; the Ego/"name of a man" items mislead.
+9:18:9	yes	gloss	nidhāna = treasure-house, receptacle	In a list of places/refuges (nivāsa, śaraṇa, sthāna) nidhānam is the storehouse/receptacle (Besant "house"); MW nidhāna "receptacle; treasure"; the act of laying down misleads.
+9:19:4	yes	gloss	amṛta = immortality	amṛtaṃ caiva mṛtyuś ca "immortality and death" (Besant); MW amṛta n. "immortality"; "nectar" misleads here. Shared id: here meaning.
+9:20:5	yes	gloss	svar = heaven	svargatim "the way to heaven"; MW svar "heaven, the sky"; "the sun; sunshine" misleads.
+9:20:8	yes	gloss	āsāday = reach, attain	puṇyam āsādya surendralokam "having reached the holy world of Indra"; MW ā-sad caus. "to reach, attain, meet with"; "cause to sit down" is wrong here.
+9:21:10	yes	gloss	trayī = the three Vedas	trayīdharmam "the dharma of the three (Vedas)"; MW trayī "the three Vedas"; "the Buddhist triad; summit" is wrong here.
+9:22:0	no	none		an vs a, as 8:14:0: an is the DCS entry for the prefix before vowels; no change.
+9:22:6	yes	gloss	abhiyuj = apply oneself, be devoted	nityābhiyuktānām "of those ever steadfast/devoted"; MW abhiyukta "intent upon, diligent, applying oneself"; "harness horses; attack" is wrong here.
+9:23:2	yes	gloss	anvi = follow; be endowed with	śraddhayānvitāḥ "full of faith"; MW anvita "accompanied by, endowed with, full of"; "follow" alone misleads at this place.
+9:23:6	yes	gloss	avidhi = absence of rule|pūrvaka = preceded or accompanied by	avidhi's gloss is a garbled cross-reference; MW avidhi "non-observance of rule" (avidhipūrvakam "not according to rule"). pūrvaka (ifc.) is "preceded/accompanied by" in MW; "earlier; previous" misleads here and at 10:10.
+9:24:10	yes	gloss	cyu = fall	ataś cyavanti te "hence they fall" (Besant); MW cyu "to fall, fall away"; "move to and fro; shake about" misleads.
+9:26:3	yes	gloss	toya = water	The gloss carries stray DCS markup "[min.] !!"; "water" alone.
+9:26:6	yes	gloss	bhakti = devotion	Same id as 7:17:3.
+9:26:9	yes	gloss	bhakti = devotion	Same id as 7:17:3; bhaktyupahṛtam "offered with devotion".
+9:26:10	yes	gloss	prayam = offer; restrain	The same id is used for prayacchati "offers" (9:26:7), where "hold out" fits, and for prayatātmanaḥ "of the self-restrained/pure", where it misleads; MW pra-yam gives both "offer, hold out" and (prayata) "restrained, self-subdued".
+9:29:11	yes	gloss	bhakti = devotion	Same id as 7:17:3.
+9:30:3	no	none		an vs a, as 8:14:0: an has its own DCS entry and lemmaKey counts it as a; no change.
+9:31:4	yes	gloss	nigam = go to, attain	śaśvac chāntiṃ nigacchati "goes to eternal peace"; MW ni-gam "to enter, resort to, attain"; the current gloss's "inire feminam" is wrong and unfit here.
+10:2:3	yes	gloss	gaṇa = troop, multitude; set	suragaṇāḥ "the hosts of gods" (Besant "multitude"); DCS def leads with flock, troop, multitude; "set" alone misleads here but fits 7:7 (maṇigaṇāḥ), so both.
+10:4:0	yes	gloss	asaṃmoha = freedom from delusion	Besant "non-illusion": a-saṃmoha is absence of delusion (MW gives that sense first); "calmness; composure" misleads beside śama (calmness) in the same list.
+10:4:7	yes	gloss	bhava = coming into existence, birth	Typo in the DCS gloss ("info"); the sense is right, the word must be "into".
+10:5:1	yes	gloss	tā = -ness (abstract noun suffix)	Lemma stays sama|tā: the earlier ruling follows DCS, which splits the abstract suffix (METHOD-CHANGES 2: split where DCS splits). But tā's gloss "name of Lakṣmī" is wrong here; samatā is "equality, equanimity", so tā should read as the abstract suffix.
+10:5:4	yes	gloss	yaśas = fame, glory	yaśo 'yaśaḥ "fame and ill-fame" (both members); MW yaśas "honour, glory, fame"; "beautiful appearance; beauty" misleads here and at 11:33 (yaśo labhasva).
+10:5:6	yes	gloss	bhāva = state, quality	bhavanti bhāvā bhūtānām: the states/qualities of beings listed in 10:4-5; "being" misleads. Shared id: here meaning.
+10:6:5	yes	gloss	bhāva = nature	madbhāvāḥ "of my nature" (born of my mind); nature/state is the sense, not "being". Shared id: here meaning.
+10:7:1	yes	gloss	vibhūti = manifestation of power, glory	etāṃ vibhūtiṃ yogaṃ ca mama "this glory/sovereign power of mine"; MW vibhūti "manifestation of might, great power; splendour, glory"; "development; multiplication" misleads in every chapter-10 place.
+10:8:11	yes	gloss	bhāva = feeling, love|samanvi = be endowed with	budhā bhāvasamanvitāḥ "the wise, filled with feeling/devotion" (Besant "rapt emotion"); MW bhāva "feeling, love, affection", samanvita "endowed with, full of"; "being" and "go after" mislead. bhāva shared id: here meaning.
+10:9:2	yes	gloss	bodhay = instruct, enlighten	bodhayantaḥ parasparam "instructing one another"; MW bodhaya "to cause to know, inform, instruct"; "wake up; arouse" misleads.
+10:10:3	yes	gloss	pūrvaka = preceded or accompanied by	prītipūrvakam "with love"; same id and fix as 9:23:6; the lemma list stays prīti|pūrvaka.
+10:12:9	yes	gloss	puruṣa = spirit; the primal Person	puruṣaṃ śāśvataṃ divyam "the eternal divine Person"; "man" misleads. Shared id: here meaning.
+10:12:11	yes	gloss	ādideva = first god, primal deity	ādidevam ajam "the first God, unborn"; MW ādideva "the first god"; "name of Brahman; Viṣṇu" names other gods.
+10:13:3	yes	gloss	asita = Asita (a sage)	Asita Devala the sage; DCS lists "name of a descendant of Kaśyapa"; "a poisonous animal ... lord of darkness" is wrong here.
+10:13:4	yes	gloss	devala = Devala (a sage)	The sage Devala (DCS also lists "name of a descendant of Kaśyapa"); "an attendant upon an idol" is wrong here.
+10:13:5	yes	gloss	vyāsa = Vyāsa (a sage)	Here the sage Vyāsa; "severing; separation" is the common noun and wrong for this name.
+10:14:0	yes	gloss	ṛta = true, right	sarvam etad ṛtaṃ manye "I hold all this true"; MW ṛta "proper, right; true"; "oath; vow" is wrong here.
+10:15:4	yes	gloss	bhūtabhāvana = creator of beings	Vocative to Krishna; MW bhūtabhāvana "creating or cherishing living beings"; the gloss lists names of other gods instead of a meaning.
+10:15:5	yes	gloss	bhūteśa = lord of beings	MW "lord of beings"; "name of Brahmā; the sun" misleads as an address to Krishna.
+10:15:6	yes	gloss	devadeva = god of gods	MW "the god of gods"; "name of Brahmā; Rudra-Śiva" misleads as an address to Krishna.
+10:16:2	yes	gloss	vibhūti = manifestation of power, glory	Same id as 10:7:1; divyā hy ātmavibhūtayaḥ "divine glories of the self".
+10:16:3	yes	gloss	vibhūti = manifestation of power, glory	Same id as 10:7:1.
+10:18:2	yes	gloss	vibhūti = manifestation of power, glory	Same id as 10:7:1.
+10:18:7	yes	gloss	tṛpti = satisfaction, satiety	"I have no satiety in hearing": "disgust" misleads; satisfaction/satiety is the sense (MW gives both).
+10:19:5	yes	gloss	vibhūti = manifestation of power, glory	Same id as 10:7:1.
+10:20:2	yes	gloss	āśaya = abode, seat; heart	sarvabhūtāśayasthitaḥ "seated in the heart of all beings"; MW āśaya "seat, abode; the heart"; "bed" misleads.
+10:21:0	yes	gloss	āditya = Āditya (a class of gods)	ādityānām ahaṃ viṣṇuḥ "of the Ādityas I am Viṣṇu"; DCS's own first item is "seven deities of the heavenly sphere"; "sun" misleads. Shared id: here meaning.
+10:21:2	yes	gloss	aṃśumant = radiant	ravir aṃśumān "the radiant sun": aṃśumant is the adjective here (MW "luminous, radiant"); "sun; moon" misleads.
+10:22:7	yes	gloss	cetanā = consciousness, intelligence	bhūtānām asmi cetanā; DCS def leads with "consciousness; understanding; intelligence"; "mind" blurs it with manas in the same verse.
+10:24:2	yes	gloss	mukhya = chief, principal	The gloss is a long literal etymology; purodhasāṃ ca mukhyam "the chief of priests"; DCS def has "first; principal".
+10:24:8	yes	gloss	skanda = Skanda (god of war)	senānīnām ahaṃ skandaḥ "of generals I am Skanda"; the common-noun sense "anything which jumps" is wrong here.
+10:25:1	yes	gloss	bhṛgu = Bhṛgu (a sage)	maharṣīṇāṃ bhṛguḥ "of great sages Bhṛgu"; a race or family name misleads.
+10:25:2	yes	gloss	gir = speech, word|akṣara = syllable	girām asmy ekam akṣaram "of words I am the one syllable" (Besant "of speech"); MW gir "speech, word"; akṣara (shared VA-SAN0763) is the syllable here, not "the imperishable" (here meaning).
+10:25:5	yes	gloss	sthāvara = immovable; mountain	sthāvarāṇāṃ himālayaḥ "of immovable things the Himālaya" (Besant); MW sthāvara "fixed, immovable; m. a mountain": giving both keeps the dictionary sense the verse uses.
+10:26:0	yes	gloss	aśvattha = holy fig tree	"name of a people" does not belong; aśvatthaḥ sarvavṛkṣāṇām "of all trees the aśvattha".
+10:26:6	yes	gloss	citraratha = Citraratha (a Gandharva chief)	gandharvāṇāṃ citrarathaḥ; DCS def includes "the king of the Gandharvas"; "the sun; the polar star" is wrong here.
+10:26:8	yes	gloss	kapila = Kapila (a sage)	siddhānāṃ kapilo muniḥ "of perfected ones the sage Kapila"; colour and mouse senses are wrong here.
+10:27:0	yes	gloss	aśva = horse	"(in the game of chess)" is wrong for uccaiḥśravasam aśvānām "of horses Uccaiḥśravas"; lemma list unchanged.
+10:27:3	yes	gloss	airāvata = Airāvata (Indra's elephant)	airāvataṃ gajendrāṇām; DCS lists "Indra's elephant"; "a Nāga or mythical serpent" is wrong here.
+10:27:4	yes	gloss	indra = Indra; chief, lord	In gajendrāṇām "of lords of elephants", indra (ifc.) is "chief, lord" (MW); the long god-of-the-sky gloss misleads here; "Indra" still serves surendra at 9:20.
+10:27:7	yes	gloss	narādhipa = king	narāṇāṃ ca narādhipam "of men the king"; DCS def includes "a king"; "a kind of plant" is wrong here.
+10:29:3	yes	gloss	yādas = water creature, sea monster	varuṇo yādasām "of water-beings Varuṇa"; DCS def has "any large aquatic animal; sea monster"; "voluptuousness" does not belong.
+10:30:0	yes	gloss	prahlāda = Prahlāda (a Daitya prince)	prahlādaś cāsmi daityānām: the name of the Daitya prince; "joyful excitement" is the common noun.
+10:30:3	yes	gloss	kalay = count, reckon	kālaḥ kalayatām aham "of reckoners I am time"; MW kalaya "to count, calculate"; "impel; incite" is wrong here.
+10:31:2	yes	gloss	rāma = Rāma	rāmaḥ śastrabhṛtām "of warriors Rāma": naming Paraśurāma (misspelled) picks one disputed identification; the plain name is right and DCS's def (horse, lover) does not support the gloss at all.
+10:32:5	yes	gloss	vāda = discussion, argument	vādaḥ pravadatām "the reasoning of debaters"; MW vāda "discussion, argument"; "words" misleads here. Shared id: here meaning.
+10:33:0	yes	gloss	akṣara = letter	akṣarāṇām akāro 'smi "of letters I am the letter a"; this id's def is the noun (syllable, vowel, sound), so "the imperishable" is wrong here. Shared id: here meaning.
+10:34:1	yes	gloss	hara = taking away, seizing	mṛtyuḥ sarvaharaḥ "all-seizing death"; DCS def includes "taking; removing"; "bearing; wearing" misleads. Lemma list unchanged.
+10:34:4	yes	gloss	śrī = prosperity, fortune	kīrtiḥ śrīr vāk "fame, prosperity, speech" (feminine qualities); MW śrī "prosperity, good fortune"; "holy (honorific prefix)" is wrong here. Shared id: here meaning.
+10:35:4	yes	gloss	chandas = metre	gāyatrī chandasām "of metres the Gāyatrī"; MW chandas "metre"; "desire" is wrong here.
+10:35:6	yes	gloss	mārgaśīrṣa = Mārgaśīrṣa (November-December month)	"Aghan" is an unexplained Hindi name; DCS def gives the month = November-December.
+10:36:6	yes	gloss	sattvavat = good, full of goodness	sattvaṃ sattvavatām aham "the goodness of the good"; MW sattvavat also "full of goodness"; "endowed with life; living" misleads here.
+10:37:0	yes	gloss	vṛṣṇi = Vṛṣṇi (Krishna's clan)	vṛṣṇīnāṃ vāsudevo 'smi "of the Vṛṣṇis Vāsudeva"; "a ram; a bull" is wrong here.
+10:37:5	yes	gloss	vyāsa = Vyāsa (a sage)	munīnām apy ahaṃ vyāsaḥ; same id and fix as 10:13:5.
+10:38:0	yes	gloss	daṇḍa = rod; punishment	daṇḍo damayatām "the sceptre/rod of rulers"; MW daṇḍa "rod as symbol of power; punishment"; "a stick; staff" misleads here.
+10:38:2	yes	gloss	nīti = guidance; policy	nītir asmi jigīṣatām "the policy/statecraft of those seeking victory"; MW nīti "conduct; policy, political science"; keep "guidance" as the general sense.
+10:38:4	yes	gloss	mauna = silence	maunaṃ caivāsmi guhyānām "of secrets, silence"; "the office of a Muni" misleads; silence is in DCS's def.
+10:39:8	yes	lemma	bhūta	na tad asti vinā yat syān mayā bhūtaṃ carācaram "no being, moving or unmoving": bhūtam is the noun "being", which has its own DCS entry (VA-SAN0240), not the verb bhū.
+10:39:9	yes	gloss	carācara = moving and unmoving; world	bhūtaṃ carācaram: carācara qualifies the being here; MW "movable and immovable; n. the world"; the long gloss gives only the noun.
+10:40:3	yes	gloss	vibhūti = manifestation of power, glory	Same id as 10:7:1.
+10:40:6	yes	gloss	uddeśa = brief statement, illustration	eṣa tūddeśataḥ proktaḥ "this has been told by way of brief illustration"; DCS def includes "brief statement"; "pointing; direction" misleads.
+10:40:8	yes	gloss	vibhūti = manifestation of power, glory	Same id as 10:7:1; vistara is right as it is.
+10:41:0	yes	gloss	sattva = being, thing	yad yad vibhūtimat sattvam "whatever being is glorious"; DCS def leads with "being; existence"; "goodness (the guṇa)" is wrong here. Shared id: here meaning. Lemma list unchanged.
+10:41:3	yes	gloss	avagam = understand, know	tat tad evāvagaccha "know that"; MW ava-gam "to understand, learn, know"; "go down" is wrong here.
+10:42:5	yes	gloss	viṣṭambh = support, uphold	viṣṭabhyāham idaṃ kṛtsnam "supporting this whole universe"; MW vi-ṣṭambh "to support, uphold, prop"; "fix asunder" misleads.
+11:2:0	yes	gloss	bhava = coming into existence; origin|apyaya = dissolution; passing away	bhava's gloss has the typo "info"; apyaya "joint; juncture" is the wrong sense: bhavāpyayau pairs origin and dissolution of beings (Besant "the production and destruction"); MW gives apyaya "dissolution".
+11:2:8	yes	gloss	māhātmya = greatness; majesty	Arjuna speaks of Krishna's imperishable greatness; "magnanimity; highmindedness" is a moral trait and misleads; DCS's own list has "majesty".
+11:4:10	yes	gloss	darśay = to show	Causative of dṛś used literally: "show me thy imperishable self"; "prove; demonstrate" is an argumentative sense that misleads; "to show" is in the def.
+11:5:9	yes	gloss	varṇa = colour; ākṛti = shape; form	nānāvarṇākṛtīni = of many colours and shapes; varṇa (shared id) here is colour, not caste (here meaning); ākṛti "a constituent part" is irrelevant, def gives form/figure/shape.
+11:6:0	yes	gloss	āditya = an Āditya (a class of gods)|aśvin = the two Aśvins (twin gods)	Listed with Vasus and Rudras: the Āditya gods and the Aśvin twins (dual aśvinau); "sun" and "cavalier; horse-tamer" mislead. āditya is shared, so it becomes the here meaning.
+11:6:2	yes	gloss	pūrva = before	In adṛṣṭapūrva "never seen before" pūrva has its compound-final sense "before, previously" (MW); "former; ancient" misleads. Shared id: here meaning.
+11:7:3	yes	gloss	sacarācara = with the moving and unmoving	Here an adjective qualifying jagat kṛtsnam ("the whole universe, moving and unmoving"); "the universe" duplicates jagat and hides the sense. Shared id: here meaning.
+11:9:6	yes	gloss	hari = Hari (Vishnu, Krishna)	The speaker is Hari, the god; colour/horse senses are wrong here.
+11:9:7	yes	gloss	darśay = to show	darśayāmāsa = he showed (his form); "to prove" misleads, same id as 11:4:10.
+11:10:0	yes	gloss	nayana = eye	anekavaktranayana = with many mouths and eyes; "leading; directing" is the verbal-noun sense and wrong here; MW nayana n. "the eye".
+11:11:0	yes	gloss	ambara = garment; sky	divyamālyāmbaradhara = wearing divine garlands and garments; "circumference; compass" is wrong; MW ambara "clothes, apparel" and "sky" (both real senses).
+11:13:2	yes	gloss	anekadhā = in many ways; in many parts	The gloss carries the garbled DCS item "name often"; pravibhaktam anekadhā = divided in many ways.
+11:13:3	yes	gloss	devadeva = god of gods	devadevasya refers to Krishna (God of gods); the names Brahmā/Śiva mislead. The literal compound sense fits every use.
+11:14:3	yes	gloss	hṛṣ = to bristle; rejoice	hṛṣṭaromā = with hair standing on end; MW gives hṛṣ "to bristle (of the hair)"; "rejoice" alone misleads. Both senses kept for other places.
+11:15:8	yes	gloss	brahman = Brahmā (the creator god)	brahmāṇam īśam kamalāsanastham = the lord Brahmā on his lotus seat (masculine); "Brahman, the Absolute" is wrong here. Shared id: here meaning.
+11:15:9	yes	gloss	kamalāsanastha = seated on a lotus seat	The word is an epithet "seated on the lotus seat" (said of Brahmā, named separately as brahmāṇam); a bare "Brahma" hides the meaning.
+11:16:10	yes	gloss	viśveśvara = lord of the universe	Vocative to Krishna's cosmic form (Besant "Lord of the universe"); a form of Śiva at Benares / authors' names are wrong.
+11:16:11	yes	gloss	viśvarūpa = of universal form	Vocative "O universal Form"; "name of Śiva" misleads; MW viśvarūpa "omnipresent, wearing all forms".
+11:17:1	yes	gloss	gadin = armed with a mace	gadinam = bearing a mace (Krishna's attribute); "name of Kṛṣṇa; name of Śiva" gives no sense.
+11:17:2	yes	gloss	cakrin = bearing a discus	cakriṇam = holding the discus; "a potter; an oil-grinder" is wrong here.
+11:17:11	yes	gloss	arka = the sun; ray	dīptānalārkadyuti = radiant as blazing fire and sun; "the sun" is in DCS's list and must lead.
+11:18:6	yes	gloss	nidhāna = receptacle; treasure-house	viśvasya paraṃ nidhānam = the supreme resting place of the universe; the act "depositing" misleads; MW nidhāna "a place for depositing, receptacle".
+11:18:8	yes	gloss	goptṛ = protector; guardian	śāśvatadharmagoptā = guardian of eternal law; first item "one who conceals" misleads and the gloss is over-long.
+11:18:10	yes	gloss	puruṣa = the supreme Person; spirit	puruṣaḥ sanātanaḥ = the ancient (eternal) Person; plain "man" misleads. Shared id: here meaning.
+11:19:2	yes	gloss	netra = eye	śaśisūryanetra = whose eyes are moon and sun; "leading; guiding" wrong; def has "the eye".
+11:20:9	yes	gloss	lokatraya = the three worlds	Typo "world" for plural.
+11:21:0	yes	gloss	adas = that; yonder	Gloss carries German "jener"; amī = those (hosts); English "that; yonder" is the DCS sense.
+11:21:5	yes	gloss	kaścit = some	kecid bhītāḥ = some, afraid; "any" misleads in an affirmative clause. Shared id: here meaning.
+11:22:0	yes	gloss	āditya = an Āditya (a class of gods)	rudrādityāḥ = Rudras and Ādityas, classes of gods; "sun" wrong. Shared id: here meaning.
+11:22:5	yes	gloss	viśva = all; the Viśvedevas|aśvin = the two Aśvins (twin gods)	viśve = the Viśvedevas (a class of gods) here; viśva serves other places as "all", so both senses; aśvin as at 11:6:0.
+11:22:7	yes	gloss	asura = Asura; demon	In the list of beings the asuras are the anti-gods; "a spirit; good spirit" is the Vedic sense and misleads.
+11:23:2	yes	gloss	netra = eye	bahuvaktranetram = with many mouths and eyes; same fix as 11:19:2.
+11:23:6	yes	gloss	karāla = gaping; dreadful	bahudaṃṣṭrākarālam = terrible with many tusks; "cleaving asunder" misleads; MW karāla "gaping, formidable, terrible".
+11:24:2	yes	gloss	varṇa = colour	anekavarṇam = many-coloured; "caste" wrong. Shared id: here meaning.
+11:24:4	yes	gloss	netra = eye	dīptaviśālanetram = with large blazing eyes; same fix as 11:19:2.
+11:25:0	yes	gloss	karāla = gaping; dreadful	daṃṣṭrākarālāni mukhāni = mouths terrible with tusks; same fix as 11:23:6.
+11:25:13	yes	gloss	prasad = be gracious	prasīda deveśa = be gracious, Lord of gods; "be clear; be serene" misleads. Shared id: here meaning.
+11:25:14	yes	gloss	deveśa = lord of the gods	Vocative to Krishna; "name of Brahmā; a king" misleads; the literal compound sense fits.
+11:26:0	yes	gloss	adas = that; yonder	German "jener" in the gloss; same fix as 11:21:0.
+11:26:9	yes	gloss	sūtaputra = son of a charioteer (Karṇa)|adas = that; yonder	sūta is a charioteer; "son of a chief" is wrong; Karṇa is meant. adas as 11:21:0.
+11:26:11	yes	gloss	mukhya = chief; foremost	yodhamukhyaiḥ = with our chief warriors; "belonging to the mouth" is the etymological sense and misleads.
+11:27:4	yes	gloss	karāla = gaping; dreadful	Same verse context as 11:25:0.
+11:27:6	yes	gloss	kaścit = some	kecid vilagnāḥ = some, caught between the teeth; "any" misleads. Shared id: here meaning.
+11:28:2	yes	gloss	ambu = water	ambuvegāḥ = water-currents of rivers; "a kind of Andropogon" is irrelevant and misleading.
+11:28:6	yes	gloss	adas = that; yonder	German "jener"; same fix as 11:21:0.
+11:29:2	yes	gloss	jvalana = fire; flame	pradīptaṃ jvalanam = blazing fire; "the number 3" is a technical symbol sense and misleads.
+11:29:5	yes	gloss	nāśa = destruction	nāśāya = to destruction (moths into fire); "being lost; loss" misleads. Shared id: here meaning.
+11:29:6	yes	gloss	samṛdh = to increase greatly; prosper	samṛddhavegāḥ = with ever-increasing speed; "succeed; prosper" alone misleads; DCS's def has "to increase or grow greatly".
+11:29:8	yes	gloss	nāśa = destruction	nāśāya again, worlds rushing to destruction. Shared id: here meaning.
+11:29:13	yes	gloss	samṛdh = to increase greatly; prosper	Same word as 11:29:6.
+11:30:3	yes	gloss	vadana = mouth; speaking	vadanair jvaladbhiḥ = with flaming mouths; "the act of speaking" wrong here; def has "the mouth"; speaking kept for other uses.
+11:31:0	yes	gloss	ākhyā = to tell; declare	ākhyāhi me = tell me; "to behold" first is wrong for ākhyā (MW: tell, communicate).
+11:31:6	yes	gloss	vara = best; excellent	devavara = best of gods; "election; wish" (the noun "boon") is wrong here; MW vara adj. "best, most excellent".
+11:31:7	yes	gloss	prasad = be gracious	prasīda = be gracious; same as 11:25:13. Shared id: here meaning.
+11:31:9	yes	gloss	ādya = first; primal	bhavantam ādyam = Thee, the Primal One; "immediately preceding (e.g. ekādaśādya)" is a grammatical usage and misleads; MW ādya "first, primary".
+11:31:14	yes	gloss	pravṛtti = activity; working	na hi prajānāmi tava pravṛttim = I know not thy working; "moving onwards; advance" misleads; MW pravṛtti "active life, activity".
+11:32:2	yes	gloss	pravṛdh = to grow; grow mighty	pravṛddhaḥ = grown mighty (Time); "to exalt; to magnify" is the transitive sense and misleads; def has "to grow".
+11:32:3	yes	gloss	samāhṛ = to collect; withdraw; destroy	lokān samāhartum = to destroy (withdraw) the worlds; MW samāhṛ "to withdraw, destroy" as well as "collect".
+11:32:5	yes	gloss	ṛte = without; except	ṛte 'pi tvām = even without thee; "under pain of" is wrong; MW ṛte "without, except".
+11:33:1	yes	gloss	yaśas = fame; glory	yaśo labhasva = win glory; "beautiful appearance; beauty" misleads; MW yaśas "fame, glory".
+11:33:10	yes	gloss	nimitta = cause; instrument|mātra = merely; only	nimittamātram = merely the instrument; "omen" and "elementary matter" mislead; mātra ifc. "only, merely" (MW). nimitta shared: here meaning.
+11:36:2	yes	gloss	sthāna = (sthāne) rightly; fittingly	sthāne is the locative used adverbially "rightly, fitly" (MW sthāne ind.); "place; abode" misleads. Shared id: here meaning.
+11:36:6	yes	gloss	anurañj = to be devoted; delight in	jagat anurajyate = the world delights in/is attached to thee; "to become red in imitation of" is a literal sense that misleads.
+11:37:5	yes	gloss	brahman = Brahmā (the creator god)	brahmaṇo 'py ādikartre = first creator even of Brahmā (masc.); "Brahman, the Absolute" wrong here. Shared id: here meaning.
+11:37:6	yes	gloss	ananta = the Infinite One; Viṣṇu	Vocative to Krishna, "O Infinite"; "Śeṣa" first misleads; MW ananta as name of Viṣṇu/Kṛṣṇa.
+11:37:7	yes	gloss	deveśa = lord of the gods	Same as 11:25:14.
+11:38:0	yes	gloss	ādideva = the first god	tvam ādidevaḥ = thou the primal God; "name of Brahman; Viṣṇu" gives no sense.
+11:38:1	yes	gloss	puruṣa = the supreme Person; spirit	puruṣaḥ purāṇaḥ = the ancient Person; same as 11:18:10. Shared id: here meaning.
+11:38:5	yes	gloss	nidhāna = receptacle; treasure-house	viśvasya paraṃ nidhānam; same as 11:18:6.
+11:38:6	yes	gloss	vettṛ = knower	vettāsi vedyaṃ ca = thou art the knower and the known; "one who obtains in marriage" is from the other root vid and is wrong; MW vettṛ "knower".
+11:40:7	yes	gloss	sarva = the All; all	Vocative "O All" (sarva), echoed by sarvaḥ "thou art All" at 11:40:12; "name of Śiva; name of Kṛṣṇa" misleads.
+11:40:10	yes	gloss	samāp = to reach fully; encompass	sarvaṃ samāpnoṣi = thou encompassest all; "to gain" misleads; the sense is to reach or fill completely (MW "obtain completely, complete").
+11:41:4	yes	gloss	he = O! (calling)	"hossa!!" is German; "a kind of bīja" irrelevant; he is the vocative particle "O" before kṛṣṇa.
+11:41:6	yes	gloss	he = O! (calling)	Same as 11:41:4 (he yādava).
+11:41:8	yes	gloss	he = O! (calling)	Same as 11:41:4 (he sakhe).
+11:41:14	yes	gloss	pramāda = carelessness; negligence|praṇaya = affection; fondness	pramādāt praṇayena vāpi = through carelessness or through love; "intoxication; madness" and "desire; longing" mislead; both meanings are in MW.
+11:42:1	yes	gloss	bhojana = eating; a meal	In a list with play, bed, seat: meals; "the act of enjoying; using" misleads; def has "the act of eating; a meal".
+11:43:9	yes	gloss	lokatraya = the three worlds	Same typo as 11:20:9 (same id).
+11:44:1	yes	gloss	praṇidhā = to lay down; prostrate	praṇidhāya kāyam = laying down (bowing) the body; "to place in front; cause to precede" misleads; def has "to put down".
+11:44:4	yes	gloss	īḍ = to praise; implore	īśam īḍyam = the adorable Lord; īḍya is "to be praised"; "implore" first misleads; both are MW senses.
+11:45:0	yes	gloss	pūrva = before	adṛṣṭapūrvam = never seen before; as 11:6:2. Shared id: here meaning.
+11:45:10	yes	gloss	darśay = to show	darśaya = show me; as 11:4:10.
+11:45:13	yes	gloss	prasad = be gracious	As 11:25:13. Shared id: here meaning.
+11:45:14	yes	gloss	deveśa = lord of the gods	As 11:25:14.
+11:46:1	yes	gloss	gadin = armed with a mace	gadinam = mace-bearing; "sick" (the other gadin) is wrong here and must not lead.
+11:46:9	yes	gloss	sahasrabāhu = thousand-armed	Vocative to Krishna's cosmic form; "name of Śiva; name of Arjuna" misleads (Arjuna is the speaker).
+11:46:11	yes	gloss	viśvamūrti = of universal form	Vocative "O universal Form"; "a kind of mixture" is wrong.
+11:47:2	yes	gloss	prasad = be pleased; be gracious	prasannena = graciously, being pleased; "be clear; be serene" misleads. Shared id: here meaning.
+11:47:6	yes	gloss	darśay = to show	darśitam = shown; as 11:4:10.
+11:47:8	yes	gloss	ādya = first; primal	ādyam = primal (form); as 11:31:9.
+11:47:12	yes	gloss	pūrva = before	dṛṣṭapūrvam = seen before; as 11:6:2. Shared id: here meaning.
+11:50:6	yes	gloss	darśay = to show	darśayāmāsa = showed; as 11:4:10.
+11:52:1	yes	gloss	durdarśa = hard to see	sudurdarśam = very hard to see; "unobservable" overstates (Krishna says it has just been seen); def has "difficult to be seen".
+11:54:0	yes	gloss	bhakti = devotion	"Bhakti" is a transliteration, not a meaning; the def's first items (distribution, partition) are wrong here; MW bhakti "devotion".
+12:1:8	yes	gloss	avyakta = unmanifest	avyaktam = the Unmanifest (as object of worship); "Prakṛti" is a Sāṅkhya reading that misleads here.
+12:2:1	yes	gloss	āveśay = to cause to enter; fix	mayy āveśya manaḥ = fixing the mind on me; "rest" is not a sense of āveśay; MW "to cause to enter, fix".
+12:2:8	no	none		upe's gloss (shared id) already lists "be endowed with", the sense used here (śraddhayā parayopetāḥ); not misleading; the per-place sense belongs to the later here-meaning round.
+12:3:1	yes	gloss	avyakta = unmanifest	As 12:1:8.
+12:3:6	yes	gloss	dhruva = fixed; eternal	kūṭastham acalaṃ dhruvam = unchanging, immovable, eternal; "certain" misleads; def has "fixed; firm". Shared id: here meaning.
+12:5:0	yes	gloss	avyakta = unmanifest	avyaktāsaktacetasām = minds set on the Unmanifest; as 12:1:8.
+12:6:7	no	none		an (VA-SAN0022) is its own DCS entry for the negative before vowels and is the shared id chapters 1-6 use; lemmaKey counts "an" as "a", so a|anya is the same lemma spelled differently. FORMAT/METHOD-CHANGES: no change for spelling alone.
+12:7:1	yes	gloss	samuddhartṛ = deliverer; one who lifts out	samuddhartā = the one who lifts them out (a noun); "redemptive" is an adjective with a theological load; def gives "one who lifts up or extricates".
+12:7:2	yes	gloss	saṃsāra = transmigration; worldly existence	"Saṃsāra" is a transliteration, not a meaning; MW saṃsāra "passing through a succession of states, transmigration; worldly existence".
+12:7:6	yes	gloss	āveśay = to cause to enter; fix	āveśitacetasām = whose minds are fixed on me; as 12:2:1.
+12:16:0	yes	gloss	anapekṣa = regardless; independent; expecting nothing	anapekṣaḥ heads a list of the devotee's traits (Besant "He who wants nothing"); "impartial" alone misleads; MW anapekṣa "regardless, indifferent; independent".
+12:19:3	yes	gloss	aniketa = homeless	aniketaḥ = having no fixed home; "dispossessed" implies being deprived and misleads; DCS def is "houseless".

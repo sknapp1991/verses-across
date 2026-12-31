@@ -1,0 +1,196 @@
+{
+ "text": "Bhagavad Gita chapters 7, 8, 9, 10, 11, 12, our Devanagari (data/texts/gita/sanskrit/gita/<ch>.json)",
+ "date": "2026-12-31",
+ "passed": true,
+ "readyToShip": true,
+ "coverage": {
+  "words": 2105,
+  "withIds": 2105,
+  "skipped": 0,
+  "bar": "100%, skips at most 3%",
+  "pass": true
+ },
+ "agreement": {
+  "componentsCompared": 3322,
+  "agreeing": 2969,
+  "rate": 0.8937,
+  "bar": 0.85,
+  "pass": true,
+  "wholeWordSame": 1773,
+  "wholeWordCompared": 2096,
+  "wholeWordRate": 0.8459,
+  "wordsLeftOutForStep0": 9,
+  "perChapter": {
+   "7": 0.9055,
+   "8": 0.9014,
+   "9": 0.908,
+   "10": 0.8997,
+   "11": 0.8785,
+   "12": 0.8796
+  }
+ },
+ "rulings": {
+  "disagreements": 330,
+  "A": 309,
+  "B": 17,
+  "C": 4
+ },
+ "plants": {
+  "caught": 18,
+  "of": 20,
+  "bar": 18,
+  "pass": true,
+  "missed": [
+   "6 11:16:0 drop",
+   "16 7:2:1 drop"
+  ],
+  "note": "passed at the bar itself. Drop plants: 4 in the key, 3 realised as drops (8:20:8 fell back to a lemma plant: one-member word), only 1 of the 3 caught (12:16:4; missed 7:2:1, 11:16:0): the full check is weak on missing members",
+  "drops": {
+   "inKey": 4,
+   "realised": 3,
+   "caught": 1
+  }
+ },
+ "fullCheck": {
+  "findings": 280,
+  "plantsAmongThem": 22,
+  "realFindings": 258,
+  "ruledYes": 250,
+  "ruledNo": 8,
+  "memberFixes": 2,
+  "glossRulings": 248,
+  "glossFixedIds": 144,
+  "glossConflictsNotApplied": 10,
+  "sharedKeptForRoundL": 59
+ },
+ "roundH": {
+  "entriesRead": 1038,
+  "proposed": {
+   "keep": 893,
+   "gloss": 131,
+   "drop": 14
+  },
+  "ruled": {
+   "yes": 138,
+   "fix": 7,
+   "no": 0,
+   "add": 4
+  },
+  "glossesRewritten": 111,
+  "defItemsDropped": 16,
+  "sharedKeptForRoundL": 24
+ },
+ "roundJ": {
+  "checked": 252,
+  "readers": 6,
+  "readerResults": {
+   "ok": 203,
+   "fix": 47,
+   "noEntry": 2
+  },
+  "seen": {
+   "scanImage": 252,
+   "scanOcrText": 0
+  },
+  "ruled": {
+   "yes": 42,
+   "fix": 7,
+   "no": 1
+  },
+  "glossesChanged": 49
+ },
+ "roundL": {
+  "folder": "rounds/l-here-senses",
+  "entriesRead": 543,
+  "placesRead": 2066,
+  "proposers": 5,
+  "rulers": 5,
+  "ruled": {
+   "agree": 166,
+   "several": 18,
+   "yes": 1665,
+   "fix": 22,
+   "add": 36
+  },
+  "oneSense": 166,
+  "hereMeanings": 1713,
+  "ruledNone": 14,
+  "gaps": 0,
+  "hereByChapter": {
+   "7": 251,
+   "8": 235,
+   "9": 290,
+   "10": 304,
+   "11": 473,
+   "12": 160
+  },
+  "source": {
+   "ownShortMeaningPart": 948,
+   "ownLongerMeaning": 71,
+   "pronounForm": 527,
+   "newWording": 162,
+   "reviewRoundP": 5
+  },
+  "newWordingDistinct": 74,
+  "newWordingScan": {
+   "ok": 67,
+   "fix": 7,
+   "no": 0,
+   "seen": "page images",
+   "coordinatorNarrowed": "dharma at 9:3: the reader's 'law; religion' narrowed to 'law' (one MW sense from the reader's quote)"
+  }
+ },
+ "dictionarySample": {
+  "folder": "rounds/g-mw-sample",
+  "seed": "gita-ch7-12-mw-words-2026-12-31",
+  "items": 30,
+  "ok": 30,
+  "wrong": 0,
+  "notFound": 0,
+  "bar": "at most 2 wrong; STRICT per place (the meaning the card shows there, every part; general meaning an MW sense; pronoun case/number); page images only",
+  "pass": true,
+  "seen": "all 30 on the scan images",
+  "closeCalls": [
+   "prādhānya 'predominance; prevalence' at 10:19 prādhānyataḥ ('chiefly'), no here meaning; accepted on MW's -tas under the noun"
+  ]
+ },
+ "aiGlossSample": {
+  "folder": "rounds/k-mw-sample-ai",
+  "seed": "gita-ch7-12-mw-ai-glosses-2026-12-31",
+  "pool": 252,
+  "items": 30,
+  "ok": 29,
+  "wrong": 0,
+  "notFound": 1,
+  "bar": "at most 2 wrong (not found counts as wrong); strict, against the item's places, here meanings included; page images only",
+  "pass": true,
+  "seen": "all 30 on the scan images",
+  "wrongItems": [
+   "tā (VA-SAN1423) '-ness (abstract noun suffix)': not found, MW has no headword tā for the suffix (DCS cuts samatā as sama + tā)"
+  ]
+ },
+ "ids": {
+  "inUse": 1037,
+  "sharedWithChapters1to6": 465,
+  "new": 573,
+  "newRange": "VA-SAN1195..VA-SAN1767",
+  "sharedChanged": 0,
+  "srcNew": {
+   "DCS": 321,
+   "DCSVA": 251,
+   "VA": 1
+  },
+  "given": 573,
+  "newInUse": 572,
+  "note": "VA-SAN1597 (gadin, DCS 129399) is given but used nowhere after round p's retag; ids are never reused",
+  "sharedChangedCheckedAgainst": "freeze/site-lexicon-at-freeze.json (SHA-256 as SOURCES.md)"
+ },
+ "checkedByAFluentReader": false,
+ "wired": "yes: data/strongs/sanskrit/gita.json chapters 7-12, data/lexicon/sanskrit-va.json (573 new entries, 572 in use), data/strongs/sanskrit/gita.here.json (this record's here.tsv)",
+ "passB": {
+  "helpers": 3,
+  "unsure": 32
+ },
+ "afterResults": "METHOD-CHANGES 1-3: avyakta's noun entry reworded 'the unmanifest' (a real noun/adjective homograph pair); gadin: 11:17:1 retagged to VA-SAN1716 (one word, one sense), VA-SAN1597 unused; review round p: adhibhūta MW wording, 9:3:1 'men', māyā 'illusion' at 4 places; shared-entries test against a frozen snapshot. None of these ids or places was drawn in a sample; draw.json's lexicon and here hashes predate them.",
+ "review": "Fable: GO after fixes (gadin, plants disclosure, shared-entries test, adhibhūta, licence line); fixed, not re-reviewed"
+}

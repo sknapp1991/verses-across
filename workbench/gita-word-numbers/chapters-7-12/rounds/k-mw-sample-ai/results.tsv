@@ -1,0 +1,32 @@
+n	id	lemma	result	mw_headword	page_col	seen	mw_sense_supporting	why
+1	VA-SAN1209	prave	ok	pra-√ve (and prota under it)	694,2; 713,2	scan	pra-√ve: 'to weave on, attach to'; prota (fr. pra+uta, √ve): 'strung on, fixed on'	7:7 protaṃ = strung on (gems on a thread)
+2	VA-SAN1453	tṛpti	ok	Tṛpti	454,1	scan	f. satisfaction, contentment	10:18 no satiety in hearing
+3	VA-SAN1441	devala	ok	1. Devala	496,1	scan	N. of a descendant of Kaśyapa, author of RV ix; of Asita or a son of Asita, MBh.	10:13 asito devalo: the sage
+4	VA-SAN1400	prayam	ok	pra-√yam; Pra-yata	687,3	scan	to offer, present, give; prayata: piously disposed, intent on devotion, self-subdued	9:26 prayacchati offer; prayatātmanaḥ piously disposed: both here meanings MW senses and used
+5	VA-SAN1546	mauna	ok	mauna (n.)	836,3 - 837,1	scan	n. silence, taciturnity	10:38 maunaṃ silence
+6	VA-SAN1637	jagannivāsa	ok	jagat: -nivāsa	408,2	scan	m. 'world-abode', Vishṇu or Kṛishṇa, Bhag. xi, 25 & 37	vocative to Krishna in 11:25/37/45
+7	VA-SAN1377	svar	ok	3. svar	1281,1-2	scan	ind. bright space or sky, heaven ('heaven' as a paradise)	9:20 svargatiṃ: way to heaven
+8	VA-SAN1504	vāsuki	ok	vāsuki	948,3	scan	N. of a serpent-king (one of the three chief kings of the Nāgas)	10:28 of serpents
+9	VA-SAN1284	dhātṛ	ok	Dhātṛ	514,1	scan	m. establisher, founder, creator, bearer, supporter, orderer, arranger	all places have here 'supporter', an MW sense, used at 8:9, 9:17, 10:33
+10	VA-SAN1491	siddha	ok	2. Siddha	1215,1	scan	m. a Siddha or semi-divine being of great purity and perfection	10:26, 11:21/22/36 the Siddhas
+11	VA-SAN1567	aśvin	ok	Aśvin	116,1	scan	m. du. 'the two charioteers', N. of two divinities	11:6, 11:22 aśvinau
+12	VA-SAN1541	uśanas	ok	Uśanas	219,3	scan	m. N. of an ancient sage with the patronymic Kāvya	10:37 kavīnām uśanā
+13	VA-SAN1507	varuṇa	ok	Varuṇa	921,2	scan	the god connected with the waters; in later mythology best known as god of the ocean	10:29 varuṇo yādasām; 11:39
+14	VA-SAN1500	dhenu	ok	Dhenu	520,1	scan	f. a milch cow or any cow	10:28 dhenūnām
+15	VA-SAN1397	yājin	ok	Yājin	850,3	scan	mfn. worshipping, sacrificing, a sacrificer	here 'worshipper' at 9:25 madyājinaḥ and 9:34 madyājī
+16	VA-SAN1650	ambu	ok	ambu	83,3	scan	n. water	11:28 ambuvegāḥ water currents
+17	VA-SAN1511	prahlāda	ok	Pra-hlāda	701,3	scan	N. of a pious Daitya, son of Hiraṇya-kaśipu, made king of the Daityas by Vishṇu	10:30 prahlādaś cāsmi daityānām
+18	VA-SAN1661	vadana	ok	Vadana	916,2	scan	n. the mouth, face, countenance	11:30 vadanair jvaladbhiḥ: flaming mouths
+19	VA-SAN1423	tā	not found		431,2 (TA entries); 441,2 (alphabetical place)	scan	no headword tā as an abstract-noun suffix: 1./2./3. ta at 431,2 and between tasyāśitīya and tākshaka at 441,2 there is no tā entry (abstract -tā appears only inside compounds, e.g. 441,2 '-tā, f. thievishness')	lemma not an MW headword as seen
+20	VA-SAN1479	skanda	ok	Skanda	1255,3 - 1256,1	scan	'Attacker', N. of Kārttikeya; he is called god of war as leader of Śiva's hosts	10:24 senānīnām ahaṃ skandaḥ
+21	VA-SAN1508	yādas	ok	Yādas	851,2	scan	n. any large aquatic animal, sea monster	10:29 yādasām
+22	VA-SAN1265	adhiyajña	ok	adhi-yajña	21,3	scan	m. the chief or principal sacrifice, Bhag.	7:30, 8:2, 8:4
+23	VA-SAN1636	deveśa	ok	Deveśa (under deva)	495,2	scan	m. 'chief of the gods', N. of Brahmā or Vishṇu or Śiva or Indra	vocative 11:25/37/45
+24	VA-SAN1737	nirdiś	ok	nir-√diś	555,2	scan	to indicate, state, name, define, specify	here 'to define' at 12:3 anirdeśyam (indefinable)
+25	VA-SAN1448	jagatpati	ok	jagat: -pati	408,1	scan	m. the lord of the world; Vishṇu or Kṛishṇa, Bhag. x, 15	10:15 jagatpate
+26	VA-SAN1266	prayāṇa	ok	Pra-yāṇa	688,1	scan	n. departure, death; -kāla time of departure, death, Bhag.	here 'departure' at 7:30, 8:2, 8:10 prayāṇakāle
+27	VA-SAN1456	kuruśreṣṭha	ok	kuru: -śreshṭha	294,1	scan	m., N. of Arjuna, Bhag.	10:19 vocative to Arjuna
+28	VA-SAN1622	sādhya	ok	Sādhya	1202,1	scan	m. pl. N. of a class of celestial beings	11:22 sādhyāḥ
+29	VA-SAN1639	sūtaputra	ok	sūta: -putra	1241,3	scan	m. the son of a charioteer; N. of Karṇa	11:26 sūtaputras
+30	VA-SAN1630	karāla	ok	karāla	255,2	scan	mfn. having a gaping mouth and projecting teeth; formidable, dreadful, terrible	daṃṣṭrākarāla 11:23/25/27: terrible with tusks
+#DONE ok=29 wrong=0 not_found=1

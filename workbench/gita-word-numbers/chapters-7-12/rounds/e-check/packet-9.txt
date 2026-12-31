@@ -1,0 +1,498 @@
+## 9:1
+Devanagari: श्रीभगवानुवाच । इदं तु ते गुह्यतमं प्रवक्ष्याम्यनसूयवे । ज्ञानं विज्ञानसहितं यज्ज्ञात्वा मोक्ष्यसेऽशुभात् ॥
+IAST: śrībhagavānuvāca । idaṃ tu te guhyatamaṃ pravakṣyāmyanasūyave । jñānaṃ vijñānasahitaṃ yajjñātvā mokṣyase'śubhāt ॥
+Besant (English, for sense only): The Blessed Lord said: To thee, the uncarping, verily shall I declare this profoundest Secret, wisdom with knowledge combined, which, having known, thou shalt be freed from evil.
+9:1:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+9:1:1	इदं	idaṃ	idam = this
+9:1:2	तु	tu	tu = now; but
+9:1:3	ते	te	tvad = you
+9:1:4	गुह्यतमं	guhyatamaṃ	guhyatama = most secret
+9:1:5	प्रवक्ष्याम्यनसूयवे	pravakṣyāmyanasūyave	pravac = tell | anasūyu = not spiteful or envious
+9:1:6	ज्ञानं	jñānaṃ	jñāna = knowledge
+9:1:7	विज्ञानसहितं	vijñānasahitaṃ	vijñāna = knowledge; understanding | sahita = accompanied by; possessed of
+9:1:8	यज्ज्ञात्वा	yajjñātvā	yad = who; which | jñā = know
+9:1:9	मोक्ष्यसेऽशुभात्	mokṣyase'śubhāt	muc = liberate | aśubha = bad; unpleasant
+
+## 9:2
+Devanagari: राजविद्या राजगुह्यं पवित्रमिदमुत्तमम् । प्रत्यक्षावगमं धर्म्यं सुसुखं कर्तुमव्ययम् ॥
+IAST: rājavidyā rājaguhyaṃ pavitramidamuttamam । pratyakṣāvagamaṃ dharmyaṃ susukhaṃ kartumavyayam ॥
+Besant (English, for sense only): Kingly Science, kingly Secret, supreme Purifier, this; intuitional, according to righteousness, very easy to perform, imperishable.
+9:2:0	राजविद्या	rājavidyā	rājan = king | vidyā = knowledge; learning
+9:2:1	राजगुह्यं	rājaguhyaṃ	rājan = king | guhya = a secret; mystery
+9:2:2	पवित्रमिदमुत्तमम्	pavitramidamuttamam	pavitra = purifier; purifying | idam = this | uttama = best
+9:2:3	प्रत्यक्षावगमं	pratyakṣāvagamaṃ	pratyakṣa = present before the eyes; visible | avagama = understanding; comprehension
+9:2:4	धर्म्यं	dharmyaṃ	dharmya = righteous; lawful
+9:2:5	सुसुखं	susukhaṃ	su = good-; very | sukha = happiness; happy
+9:2:6	कर्तुमव्ययम्	kartumavyayam	kṛ = do; make | avyaya = imperishable
+
+## 9:3
+Devanagari: अश्रद्दधानाः पुरुषा धर्मस्यास्य परन्तप । अप्राप्य मां निवर्तन्ते मृत्युसंसारवर्त्मनि ॥
+IAST: aśraddadhānāḥ puruṣā dharmasyāsya parantapa । aprāpya māṃ nivartante mṛtyusaṃsāravartmani ॥
+Besant (English, for sense only): Men without faith in this knowledge, O Parantapa, not reaching Me, return to the paths of this world of death.
+9:3:0	अश्रद्दधानाः	aśraddadhānāḥ	a = not | śraddhā = to have faith or faithfulness; to have belief or confidence
+9:3:1	पुरुषा	puruṣā	puruṣa = man
+9:3:2	धर्मस्यास्य	dharmasyāsya	dharma = duty; law | idam = this
+9:3:3	परन्तप	parantapa	paraṃtapa = destroying foes (said of heroes)
+9:3:4	अप्राप्य	aprāpya	a = not | prāp = to attain to; to reach
+9:3:5	मां	māṃ	mad = I
+9:3:6	निवर्तन्ते	nivartante	nivṛt = turn back; cease
+9:3:7	मृत्युसंसारवर्त्मनि	mṛtyusaṃsāravartmani	mṛtyu = death; dying | saṃsāra = Saṃsāra | vartman = path; way
+
+## 9:4
+Devanagari: मया ततमिदं सर्वं जगदव्यक्तमूर्तिना । मत्स्थानि सर्वभूतानि न चाहं तेष्ववस्थितः ॥
+IAST: mayā tatamidaṃ sarvaṃ jagadavyaktamūrtinā । matsthāni sarvabhūtāni na cāhaṃ teṣvavasthitaḥ ॥
+Besant (English, for sense only): By Me all this world is pervaded in My unmanifested aspect; all beings have root in Me, I am not rooted in them.
+9:4:0	मया	mayā	mad = I
+9:4:1	ततमिदं	tatamidaṃ	tan = spread; pervade | idam = this
+9:4:2	सर्वं	sarvaṃ	sarva = all; each
+9:4:3	जगदव्यक्तमूर्तिना	jagadavyaktamūrtinā	jagant = universe | avyakta = unmanifest | mūrti = any solid body or material form; embodiment
+9:4:4	मत्स्थानि	matsthāni	mad = I | stha = abiding in; established in
+9:4:5	सर्वभूतानि	sarvabhūtāni	sarva = all; each | bhūta = being
+9:4:6	न	na	na = not
+9:4:7	चाहं	cāhaṃ	ca = and | mad = I
+9:4:8	तेष्ववस्थितः	teṣvavasthitaḥ	tad = that; he, she, it | avasthā = stand
+
+## 9:5
+Devanagari: न च मत्स्थानि भूतानि पश्य मे योगमैश्वरम् । भूतभृन्न च भूतस्थो ममात्मा भूतभावनः ॥
+IAST: na ca matsthāni bhūtāni paśya me yogamaiśvaram । bhūtabhṛnna ca bhūtastho mamātmā bhūtabhāvanaḥ ॥
+Besant (English, for sense only): Nor have beings root in Me; behold My sovereign Yoga! The support of beings, yet not rooted in beings, My Self their efficient cause.
+9:5:0	न	na	ca = and
+9:5:1	च	ca	na = not
+9:5:2	मत्स्थानि	matsthāni	mad = I | stha = abiding in; established in
+9:5:3	भूतानि	bhūtāni	bhūta = being
+9:5:4	पश्य	paśya	paś = see; watch
+9:5:5	मे	me	mad = I
+9:5:6	योगमैश्वरम्	yogamaiśvaram	yoga = yoga; concentration of thought | aiśvara = relating to or coming from a mighty lord or king; mighty
+9:5:7	भूतभृन्न	bhūtabhṛnna	bhūta = being | bhṛt = bearing; carrying | na = not
+9:5:8	च	ca	ca = and
+9:5:9	भूतस्थो	bhūtastho	bhūta = being | stha = abiding in; established in
+9:5:10	ममात्मा	mamātmā	mad = I | ātman = self; soul
+9:5:11	भूतभावनः	bhūtabhāvanaḥ	bhūta = being | bhāvana = causing to be; effecting
+
+## 9:6
+Devanagari: यथाऽऽकाशस्थितो नित्यं वायुः सर्वत्रगो महान् । तथा सर्वाणि भूतानि मत्स्थानीत्युपधारय ॥
+IAST: yathā''kāśasthito nityaṃ vāyuḥ sarvatrago mahān । tathā sarvāṇi bhūtāni matsthānītyupadhāraya ॥
+Besant (English, for sense only): As the mighty air everywhere moving is rooted in the Ether, so all beings rest rooted in Me—thus know thou.
+9:6:0	यथाऽऽकाशस्थितो	yathā''kāśasthito	yathā = as | ākāśa = a free or open space; vacuity | sthā = stand; be firm
+9:6:1	नित्यं	nityaṃ	nityam = always
+9:6:2	वायुः	vāyuḥ	vāyu = wind
+9:6:3	सर्वत्रगो	sarvatrago	sarvatraga = all-pervading; omnipresent
+9:6:4	महान्	mahān	mahat = great; large
+9:6:5	तथा	tathā	tathā = so; thus
+9:6:6	सर्वाणि	sarvāṇi	sarva = all; each
+9:6:7	भूतानि	bhūtāni	bhūta = being
+9:6:8	मत्स्थानीत्युपधारय	matsthānītyupadhāraya	mad = I | stha = abiding in; established in | iti = so | upadhāray = learn
+
+## 9:7
+Devanagari: सर्वभूतानि कौन्तेय प्रकृतिं यान्ति मामिकाम् । कल्पक्षये पुनस्तानि कल्पादौ विसृजाम्यहम् ॥
+IAST: sarvabhūtāni kaunteya prakṛtiṃ yānti māmikām । kalpakṣaye punastāni kalpādau visṛjāmyaham ॥
+Besant (English, for sense only): All beings, O Kaunteya, enter my lower nature at the end of a world-age; at the beginning of a world-age again I emanate them.
+9:7:0	सर्वभूतानि	sarvabhūtāni	sarva = all; each | bhūta = being
+9:7:1	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+9:7:2	प्रकृतिं	prakṛtiṃ	prakṛti = nature; primal matter
+9:7:3	यान्ति	yānti	yā = to go; to move
+9:7:4	मामिकाम्	māmikām	māmaka = mine
+9:7:5	कल्पक्षये	kalpakṣaye	kalpa = law; rule | kṣaya = destruction
+9:7:6	पुनस्तानि	punastāni	punar = again | tad = that; he, she, it
+9:7:7	कल्पादौ	kalpādau	kalpa = law; rule | ādi = beginning; and the rest
+9:7:8	विसृजाम्यहम्	visṛjāmyaham	visṛj = cast aside; let go | mad = I
+
+## 9:8
+Devanagari: प्रकृतिं स्वामवष्टभ्य विसृजामि पुनः पुनः । भूतग्राममिमं कृत्स्नमवशं प्रकृतेर्वशात् ॥
+IAST: prakṛtiṃ svāmavaṣṭabhya visṛjāmi punaḥ punaḥ । bhūtagrāmamimaṃ kṛtsnamavaśaṃ prakṛtervaśāt ॥
+Besant (English, for sense only): Hidden in Nature, which is mine own, I emanate again and again all this multitude of beings, helpless, by the force of Nature.
+9:8:0	प्रकृतिं	prakṛtiṃ	prakṛti = nature; primal matter
+9:8:1	स्वामवष्टभ्य	svāmavaṣṭabhya	sva = own | avaṣṭambh = to lean or rest upon; to bar
+9:8:2	विसृजामि	visṛjāmi	visṛj = cast aside; let go
+9:8:3	पुनः	punaḥ	punar = again
+9:8:4	पुनः	punaḥ	punar = again
+9:8:5	भूतग्राममिमं	bhūtagrāmamimaṃ	bhūta = being | grāma = multitude; collection | idam = this
+9:8:6	कृत्स्नमवशं	kṛtsnamavaśaṃ	kṛtsna = whole | avaśa = helpless; against one's will
+9:8:7	प्रकृतेर्वशात्	prakṛtervaśāt	prakṛti = nature; primal matter | vaśa = control; power
+
+## 9:9
+Devanagari: न च मां तानि कर्माणि निबध्नन्ति धनञ्जय । उदासीनवदासीनमसक्तं तेषु कर्मसु ॥
+IAST: na ca māṃ tāni karmāṇi nibadhnanti dhanañjaya । udāsīnavadāsīnamasaktaṃ teṣu karmasu ॥
+Besant (English, for sense only): Nor do these works bind me, O Dhananjaya, enthroned on high unattached to actions.
+9:9:0	न	na	na = not
+9:9:1	च	ca	ca = and
+9:9:2	मां	māṃ	mad = I
+9:9:3	तानि	tāni	tad = that; he, she, it
+9:9:4	कर्माणि	karmāṇi	karman = act; action
+9:9:5	निबध्नन्ति	nibadhnanti	nibandh = bind
+9:9:6	धनञ्जय	dhanañjaya	dhanaṃjaya = Dhanaṃjaya (name of Arjuna)
+9:9:7	उदासीनवदासीनमसक्तं	udāsīnavadāsīnamasaktaṃ	udāsīna = unprejudiced | vat = like | ās = to sit; to sit down | a = not | sañj = be attached; cling
+9:9:8	तेषु	teṣu	tad = that; he, she, it
+9:9:9	कर्मसु	karmasu	karman = act; action
+
+## 9:10
+Devanagari: मयाऽध्यक्षेण प्रकृतिः सूयते सचराचरम् । हेतुनाऽनेन कौन्तेय जगद्विपरिवर्तते ॥
+IAST: mayā'dhyakṣeṇa prakṛtiḥ sūyate sacarācaram । hetunā'nena kaunteya jagadviparivartate ॥
+Besant (English, for sense only): Under Me as supervisor, Nature sends forth the moving and unmoving: because of this, O Kaunteya, the universe revolves.
+9:10:0	मयाऽध्यक्षेण	mayā'dhyakṣeṇa	mad = I | adhyakṣa = an eye-witness; an inspector
+9:10:1	प्रकृतिः	prakṛtiḥ	sū = to set in motion; to urge
+9:10:2	सूयते	sūyate	sū = to set in motion; to urge
+9:10:3	सचराचरम्	sacarācaram	sacarācara = the universe
+9:10:4	हेतुनाऽनेन	hetunā'nena	hetu = motive; cause | idam = this
+9:10:5	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+9:10:6	जगद्विपरिवर्तते	jagadviparivartate	jagant = universe | viparivṛt = to turn round; to revolve
+
+## 9:11
+Devanagari: अवजानन्ति मां मूढा मानुषीं तनुमाश्रितम् । परं भावमजानन्तो मम भूतमहेश्वरम् ॥
+IAST: avajānanti māṃ mūḍhā mānuṣīṃ tanumāśritam । paraṃ bhāvamajānanto mama bhūtamaheśvaram ॥
+Besant (English, for sense only): The foolish disregard Me, when clad in human semblance, ignorant of My supreme nature, the great Lord of beings;
+9:11:0	अवजानन्ति	avajānanti	avajñā = to disesteem; to have a low opinion of
+9:11:1	मां	māṃ	mad = I
+9:11:2	मूढा	mūḍhā	muh = be deluded; be bewildered
+9:11:3	मानुषीं	mānuṣīṃ	mānuṣa = belonging to mankind; human
+9:11:4	तनुमाश्रितम्	tanumāśritam	tanu = body | āśri = attach to; rest on
+9:11:5	परं	paraṃ	para = higher, supreme; other
+9:11:6	भावमजानन्तो	bhāvamajānanto	bhāva = being | a = not | jñā = know
+9:11:7	मम	mama	mad = I
+9:11:8	भूतमहेश्वरम्	bhūtamaheśvaram	bhūta = being | maheśvara = a great lord; sovereign
+
+## 9:12
+Devanagari: मोघाशा मोघकर्माणो मोघज्ञाना विचेतसः । राक्षसीमासुरीं चैव प्रकृतिं मोहिनीं श्रिताः ॥
+IAST: moghāśā moghakarmāṇo moghajñānā vicetasaḥ । rākṣasīmāsurīṃ caiva prakṛtiṃ mohinīṃ śritāḥ ॥
+Besant (English, for sense only): Empty of hope, empty of deeds, empty of wisdom, senseless, partaking of the deceitful, brutal and demoniacal nature.
+9:12:0	मोघाशा	moghāśā	mogha = vain; fruitless | āśā = wish; desire
+9:12:1	मोघकर्माणो	moghakarmāṇo	mogha = vain; fruitless | karman = act; action
+9:12:2	मोघज्ञाना	moghajñānā	mogha = vain; fruitless | jñāna = knowledge
+9:12:3	विचेतसः	vicetasaḥ	vicetas = visible; clearly seen
+9:12:4	राक्षसीमासुरीं	rākṣasīmāsurīṃ	rākṣasa = belonging to or like a Rakṣas; demoniacal | āsura = āsura; demoniac
+9:12:5	चैव	caiva	ca = and | eva = indeed; surely
+9:12:6	प्रकृतिं	prakṛtiṃ	prakṛti = nature; primal matter
+9:12:7	मोहिनीं	mohinīṃ	mohin = deluding; confusing
+9:12:8	श्रिताः	śritāḥ	śri = to cause to lean; to lay on
+
+## 9:13
+Devanagari: महात्मानस्तु मां पार्थ दैवीं प्रकृतिमाश्रिताः । भजन्त्यनन्यमनसो ज्ञात्वा भूतादिमव्ययम् ॥
+IAST: mahātmānastu māṃ pārtha daivīṃ prakṛtimāśritāḥ । bhajantyananyamanaso jñātvā bhūtādimavyayam ॥
+Besant (English, for sense only): Verily the Mahâtmâs, O Partha, partaking of My divine nature, worship with unwavering mind, having known Me, the imperishable source of beings.
+9:13:0	महात्मानस्तु	mahātmānastu	mahātman = noble | tu = now; but
+9:13:1	मां	māṃ	mad = I
+9:13:2	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+9:13:3	दैवीं	daivīṃ	daiva = divine; sacred to the gods
+9:13:4	प्रकृतिमाश्रिताः	prakṛtimāśritāḥ	prakṛti = nature; primal matter | āśri = attach to; rest on
+9:13:5	भजन्त्यनन्यमनसो	bhajantyananyamanaso	bhaj = honour; revere | an = not | anya = other | manas = mind
+9:13:6	ज्ञात्वा	jñātvā	jñā = know
+9:13:7	भूतादिमव्ययम्	bhūtādimavyayam	bhūtādi = name of Mahāpuruṣa or the Supreme spirit; [Sāṃkhya] name of Ahaṃkāra (as the principle from which the elements are evolved) | avyaya = imperishable
+
+## 9:14
+Devanagari: सततं कीर्तयन्तो मां यतन्तश्च दृढव्रताः । नमस्यन्तश्च मां भक्त्या नित्ययुक्ता उपासते ॥
+IAST: satataṃ kīrtayanto māṃ yatantaśca dṛḍhavratāḥ । namasyantaśca māṃ bhaktyā nityayuktā upāsate ॥
+Besant (English, for sense only): Always magnifying Me, strenuous, firm in vows, prostrating themselves before Me, they worship Me with devotion ever harmonised.
+9:14:0	सततं	satataṃ	satatam = always
+9:14:1	कीर्तयन्तो	kīrtayanto	kīrtay = to mention; to make mention of
+9:14:2	मां	māṃ	mad = I
+9:14:3	यतन्तश्च	yatantaśca	yat = strive; endeavour | ca = and
+9:14:4	दृढव्रताः	dṛḍhavratāḥ	dṛḍha = fixed; firm | vrata = vow
+9:14:5	नमस्यन्तश्च	namasyantaśca	namasy = to worship; to honour | ca = and
+9:14:6	मां	māṃ	mad = I
+9:14:7	भक्त्या	bhaktyā	bhakti = Bhakti
+9:14:8	नित्ययुक्ता	nityayuktā	nitya = everlasting; continuous | yuj = join; make ready
+9:14:9	उपासते	upāsate	upās = worship
+
+## 9:15
+Devanagari: ज्ञानयज्ञेन चाप्यन्ये यजन्तो मामुपासते । एकत्वेन पृथक्त्वेन बहुधा विश्वतोमुखम् ॥
+IAST: jñānayajñena cāpyanye yajanto māmupāsate । ekatvena pṛthaktvena bahudhā viśvatomukham ॥
+Besant (English, for sense only): Others also, sacrificing with the sacrifice of wisdom, worship Me as the One and the Manifold everywhere present.
+9:15:0	ज्ञानयज्ञेन	jñānayajñena	jñāna = knowledge | yajña = sacrifice; worship
+9:15:1	चाप्यन्ये	cāpyanye	ca = and | api = even; also | anya = other
+9:15:2	यजन्तो	yajanto	yaj = to worship; to adore
+9:15:3	मामुपासते	māmupāsate	mad = I | upās = worship
+9:15:4	एकत्वेन	ekatvena	eka = one; alone | tva = state
+9:15:5	पृथक्त्वेन	pṛthaktvena	pṛthak = separately; differently | tva = state
+9:15:6	बहुधा	bahudhā	bahudhā = in many ways or parts or forms or directions; variously
+9:15:7	विश्वतोमुखम्	viśvatomukham	viśvatomukha = facing all sides; one whose face is turned everywhere
+
+## 9:16
+Devanagari: अहं क्रतुरहं यज्ञः स्वधाऽहमहमौषधम् । मन्त्रोऽहमहमेवाज्यमहमग्निरहं हुतम् ॥
+IAST: ahaṃ kraturahaṃ yajñaḥ svadhā'hamahamauṣadham । mantro'hamahamevājyamahamagnirahaṃ hutam ॥
+Besant (English, for sense only): I the ablation; I the sacrifice; I the ancestral offering; I the fire-giving herb; the mantram I; I also the butter; I the fire; the burnt-offering I;
+9:16:0	अहं	ahaṃ	mad = I
+9:16:1	क्रतुरहं	kraturahaṃ	kratu = plan; design | mad = I
+9:16:2	यज्ञः	yajñaḥ	yajña = sacrifice; worship
+9:16:3	स्वधाऽहमहमौषधम्	svadhā'hamahamauṣadham	svadhā = self-position; self-power | mad = I | mad = I | auṣadha = herbs collectively; herb
+9:16:4	मन्त्रोऽहमहमेवाज्यमहमग्निरहं	mantro'hamahamevājyamahamagnirahaṃ	mantra = speech; sacred text | mad = I | mad = I | eva = indeed; surely | ājya = melted or clarified butter; (in a wider sense) oil and milk used instead of clarified butter at a sacrifice | mad = I | agni = fire; sacrificial fire | mad = I
+9:16:5	हुतम्	hutam	huta = an oblation; offering
+
+## 9:17
+Devanagari: पिताऽहमस्य जगतो माता धाता पितामहः । वेद्यं पवित्रमोङ्कार ऋक् साम यजुरेव च ॥
+IAST: pitā'hamasya jagato mātā dhātā pitāmahaḥ । vedyaṃ pavitramoṅkāra ṛk sāma yajureva ca ॥
+Besant (English, for sense only): I the Father of this universe, the Mother, the Supporter, the Grandsire, the Holy one to be known, the Word of Power, and also the Rik, Sâma, and Yajur,
+9:17:0	पिताऽहमस्य	pitā'hamasya	pitṛ = father; forefathers | mad = I | idam = this
+9:17:1	जगतो	jagato	jagant = universe
+9:17:2	माता	mātā	mātṛ = a mother; any mother (applicable to animals)
+9:17:3	धाता	dhātā	dhātṛ = establisher; founder
+9:17:4	पितामहः	pitāmahaḥ	pitāmaha = paternal grandfather; Bhīṣma
+9:17:5	वेद्यं	vedyaṃ	vid = know
+9:17:6	पवित्रमोङ्कार	pavitramoṅkāra	pavitra = purifier; purifying | oṃkāra = the sound om
+9:17:7	ऋक्	ṛk	ṛc = praise; verse
+9:17:8	साम	sāma	sāman = a metrical hymn or song of praise; a particular kind of sacred text or verse called a Sāman
+9:17:9	यजुरेव	yajureva	yajus = religious reverence; veneration | eva = indeed; surely
+9:17:10	च	ca	ca = and
+
+## 9:18
+Devanagari: गतिर्भर्ता प्रभुः साक्षी निवासः शरणं सुहृत् । प्रभवः प्रलयः स्थानं निधानं बीजमव्ययम् ॥
+IAST: gatirbhartā prabhuḥ sākṣī nivāsaḥ śaraṇaṃ suhṛt । prabhavaḥ pralayaḥ sthānaṃ nidhānaṃ bījamavyayam ॥
+Besant (English, for sense only): The Path, Husband, Lord, Witness, Abode, Shelter, Lover, Origin, Dissolution, Foundation, house, Seed imperishable.
+9:18:0	गतिर्भर्ता	gatirbhartā	gati = going; way, course | bhartṛ = a bearer; one who bears or carries or maintains
+9:18:1	प्रभुः	prabhuḥ	prabhu = master, lord
+9:18:2	साक्षी	sākṣī	sākṣin = the Ego or subject (as opp. to the object or to that which is external to the mind); name of a man
+9:18:3	निवासः	nivāsaḥ	nivāsa = living; dwelling
+9:18:4	शरणं	śaraṇaṃ	śaraṇa = refuge
+9:18:5	सुहृत्	suhṛt	suhṛd = friend
+9:18:6	प्रभवः	prabhavaḥ	prabhava = production; source
+9:18:7	प्रलयः	pralayaḥ	pralaya = annihilation
+9:18:8	स्थानं	sthānaṃ	sthāna = place; abode
+9:18:9	निधानं	nidhānaṃ	nidhāna = putting or laying down; depositing
+9:18:10	बीजमव्ययम्	bījamavyayam	bīja = seed | avyaya = imperishable
+
+## 9:19
+Devanagari: तपाम्यहमहं वर्षं निगृह्णाम्युत्सृजामि च । अमृतं चैव मृत्युश्च सदसच्चाहमर्जुन ॥
+IAST: tapāmyahamahaṃ varṣaṃ nigṛhṇāmyutsṛjāmi ca । amṛtaṃ caiva mṛtyuśca sadasaccāhamarjuna ॥
+Besant (English, for sense only): I give heat; I hold back and send forth the rain; immortality and also death, being and non-being am I, Arjuna.
+9:19:0	तपाम्यहमहं	tapāmyahamahaṃ	tap = to give out heat; to be hot | mad = I | mad = I
+9:19:1	वर्षं	varṣaṃ	varṣa = rain; raining
+9:19:2	निगृह्णाम्युत्सृजामि	nigṛhṇāmyutsṛjāmi	nigrah = restrain; hold back | utsṛj = to let loose; to let off or go
+9:19:3	च	ca	ca = and
+9:19:4	अमृतं	amṛtaṃ	amṛta = nectar of immortality
+9:19:5	चैव	caiva	ca = and | eva = indeed; surely
+9:19:6	मृत्युश्च	mṛtyuśca	mṛtyu = death; dying | ca = and
+9:19:7	सदसच्चाहमर्जुन	sadasaccāhamarjuna	as = exist; be | asat = nonexistent | ca = and | mad = I | arjuna = Arjuna
+
+## 9:20
+Devanagari: त्रैविद्या मां सोमपाः पूतपापाः यज्ञैरिष्ट्वा स्वर्गतिं प्रार्थयन्ते । ते पुण्यमासाद्य सुरेन्द्रलोकमश्नन्ति दिव्यान्दिवि देवभोगान् ॥
+IAST: traividyā māṃ somapāḥ pūtapāpāḥ yajñairiṣṭvā svargatiṃ prārthayante । te puṇyamāsādya surendralokamaśnanti divyāndivi devabhogān ॥
+Besant (English, for sense only): The knowers of the three, the Soma-drinkers, the purified from sin, worshipping Me with sacrifice, pray of Me the way to heaven; they, ascending to the holy world of the Ruler of the Shining Ones, eat in heaven the divine feasts of the Shining Ones.
+9:20:0	त्रैविद्या	traividyā	traividya = familiar with tri-vidyā
+9:20:1	मां	māṃ	mad = I
+9:20:2	सोमपाः	somapāḥ	somapa = a Soma sacrificer; any sacrificer
+9:20:3	पूतपापाः	pūtapāpāḥ	pū = to purify; cleanse | pāpa = sin; evil
+9:20:4	यज्ञैरिष्ट्वा	yajñairiṣṭvā	yajña = sacrifice; worship | yaj = to worship; to adore
+9:20:5	स्वर्गतिं	svargatiṃ	svar = the sun; sunshine | gati = going; way, course
+9:20:6	प्रार्थयन्ते	prārthayante	prārthay = to wish or long for; to desire (acc.)
+9:20:7	ते	te	tad = that; he, she, it
+9:20:8	पुण्यमासाद्य	puṇyamāsādya	puṇya = virtuous; meritorious | āsāday = to cause to sit down; to set down
+9:20:9	सुरेन्द्रलोकमश्नन्ति	surendralokamaśnanti	sura = god | indra = the god of the atmosphere and sky; the Indian Jupiter Pluvius or lord of rain (who in Vedic mythology reigns over the deities of the intermediate region or atmosphere) | loka = world | aś = eat
+9:20:10	दिव्यान्दिवि	divyāndivi	divya = divine | div = the sky; heaven
+9:20:11	देवभोगान्	devabhogān	deva = god; deity | bhoga = enjoyment
+
+## 9:21
+Devanagari: ते तं भुक्त्वा स्वर्गलोकं विशालम् क्षीणे पुण्ये मर्त्यलोकं विशन्ति । एवं त्रयीधर्ममनुप्रपन्नाः गतागतं कामकामा लभन्ते ॥
+IAST: te taṃ bhuktvā svargalokaṃ viśālam kṣīṇe puṇye martyalokaṃ viśanti । evaṃ trayīdharmamanuprapannāḥ gatāgataṃ kāmakāmā labhante ॥
+Besant (English, for sense only): They, having enjoyed the spacious heaven-world, their holiness withered, come back to this world of death. Following the virtues enjoined by the three, desiring desires, they obtain the transitory.
+9:21:0	ते	te	tad = that; he, she, it
+9:21:1	तं	taṃ	tad = that; he, she, it
+9:21:2	भुक्त्वा	bhuktvā	bhuj = eat; enjoy
+9:21:3	स्वर्गलोकं	svargalokaṃ	svarga = heaven | loka = world
+9:21:4	विशालम्	viśālam	viśāla = spacious; broad
+9:21:5	क्षीणे	kṣīṇe	kṣi = to destroy; waste away
+9:21:6	पुण्ये	puṇye	puṇya = the good or right; virtue
+9:21:7	मर्त्यलोकं	martyalokaṃ	martya = a mortal; man | loka = world
+9:21:8	विशन्ति	viśanti	viś = to enter; to enter in or settle down on
+9:21:9	एवं	evaṃ	evam = so
+9:21:10	त्रयीधर्ममनुप्रपन्नाः	trayīdharmamanuprapannāḥ	trayī = the Buddhist triad; summit | dharma = duty; law | anuprapad = to enter or approach or arrive after; to follow
+9:21:11	गतागतं	gatāgataṃ	gam = enter (a state); go | āgam = to come; to make one's appearance
+9:21:12	कामकामा	kāmakāmā	kāma = desire | kāma = desire
+9:21:13	लभन्ते	labhante	labh = obtain; gain
+
+## 9:22
+Devanagari: अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते । तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥
+IAST: ananyāścintayanto māṃ ye janāḥ paryupāsate । teṣāṃ nityābhiyuktānāṃ yogakṣemaṃ vahāmyaham ॥
+Besant (English, for sense only): To those men who worship Me alone thinking of no other, to those ever harmonious, I bring full security.
+9:22:0	अनन्याश्चिन्तयन्तो	ananyāścintayanto	an = not | anya = other | cintay = to think; to have a thought or idea
+9:22:1	मां	māṃ	mad = I
+9:22:2	ये	ye	yad = who; which
+9:22:3	जनाः	janāḥ	jana = person; people
+9:22:4	पर्युपासते	paryupāsate	paryupās = attend upon; worship
+9:22:5	तेषां	teṣāṃ	tad = that; he, she, it
+9:22:6	नित्याभियुक्तानां	nityābhiyuktānāṃ	nitya = everlasting; continuous | abhiyuj = to put to (as horses to a carriage) for a special purpose (acc.); to attack
+9:22:7	योगक्षेमं	yogakṣemaṃ	yogakṣema = the security or secure possession of what has been acquired; the keeping safe of property
+9:22:8	वहाम्यहम्	vahāmyaham	vah = to carry; to transport | mad = I
+
+## 9:23
+Devanagari: येऽप्यन्यदेवताभक्ता यजन्ते श्रद्धयाऽन्विताः । तेऽपि मामेव कौन्तेय यजन्त्यविधिपूर्वकम् ॥
+IAST: ye'pyanyadevatābhaktā yajante śraddhayā'nvitāḥ । te'pi māmeva kaunteya yajantyavidhipūrvakam ॥
+Besant (English, for sense only): Even the devotees of other Shining Ones, who worship full of faith, they also worship Me, O son of Kuntî, though contrary to the ancient rule.
+9:23:0	येऽप्यन्यदेवताभक्ता	ye'pyanyadevatābhaktā	yad = who; which | api = even; also | anya = other | devatā = deity; divinity | bhakta = devotee; worshipper
+9:23:1	यजन्ते	yajante	yaj = to worship; to adore
+9:23:2	श्रद्धयाऽन्विताः	śraddhayā'nvitāḥ	śraddhā = faith; confidence | anvi = to go after or alongside; to follow
+9:23:3	तेऽपि	te'pi	tad = that; he, she, it | api = even; also
+9:23:4	मामेव	māmeva	mad = I | eva = indeed; surely
+9:23:5	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+9:23:6	यजन्त्यविधिपूर्वकम्	yajantyavidhipūrvakam	yaj = to worship; to adore | avidhi = = "a-vidhana" | pūrvaka = earlier; previous
+
+## 9:24
+Devanagari: अहं हि सर्वयज्ञानां भोक्ता च प्रभुरेव च । न तु मामभिजानन्ति तत्त्वेनातश्च्यवन्ति ते ॥
+IAST: ahaṃ hi sarvayajñānāṃ bhoktā ca prabhureva ca । na tu māmabhijānanti tattvenātaścyavanti te ॥
+Besant (English, for sense only): I am indeed the enjoyer of all sacrifices and also the Lord, but they know Me not in Essence, and hence they fall.
+9:24:0	अहं	ahaṃ	mad = I
+9:24:1	हि	hi	hi = for; indeed
+9:24:2	सर्वयज्ञानां	sarvayajñānāṃ	sarva = all; each | yajña = sacrifice; worship
+9:24:3	भोक्ता	bhoktā	bhoktṛ = enjoying; eating
+9:24:4	च	ca	ca = and
+9:24:5	प्रभुरेव	prabhureva	prabhu = a master; lord | eva = indeed; surely
+9:24:6	च	ca	ca = and
+9:24:7	न	na	na = not
+9:24:8	तु	tu	tu = now; but
+9:24:9	मामभिजानन्ति	māmabhijānanti	mad = I | abhijñā = to recognize; to perceive
+9:24:10	तत्त्वेनातश्च्यवन्ति	tattvenātaścyavanti	tattva = truth | atas = from this; hence | cyu = to move to and fro; to shake about
+9:24:11	ते	te	tad = that; he, she, it
+
+## 9:25
+Devanagari: यान्ति देवव्रता देवान् पितॄन्यान्ति पितृव्रताः । भूतानि यान्ति भूतेज्या यान्ति मद्याजिनोऽपि माम् ॥
+IAST: yānti devavratā devān pitṝnyānti pitṛvratāḥ । bhūtāni yānti bhūtejyā yānti madyājino'pi mām ॥
+Besant (English, for sense only): They who worship the Shining Ones go to the Shining Ones; to the Ancestors go the Ancestor-worshippers; to the Elements go those who sacrifice to Elementals; but My worshippers come unto Me.
+9:25:0	यान्ति	yānti	yā = to go; to move
+9:25:1	देवव्रता	devavratā	deva = god; deity | vrata = vow
+9:25:2	देवान्	devān	deva = god; deity
+9:25:3	पितॄन्यान्ति	pitṝnyānti	pitṛ = father; forefathers | yā = to go; to move
+9:25:4	पितृव्रताः	pitṛvratāḥ	pitṛ = father; forefathers | vrata = vow
+9:25:5	भूतानि	bhūtāni	bhūta = being
+9:25:6	यान्ति	yānti	yā = to go; to move
+9:25:7	भूतेज्या	bhūtejyā	bhūta = being | ijyā = a sacrifice; making offerings to the gods or manes
+9:25:8	यान्ति	yānti	yā = to go; to move
+9:25:9	मद्याजिनोऽपि	madyājino'pi	mad = I | yājin = (mostly ifc.) worshipping; sacrificing | api = even; also
+9:25:10	माम्	mām	mad = I
+
+## 9:26
+Devanagari: पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति । तदहं भक्त्युपहृतमश्नामि प्रयतात्मनः ॥
+IAST: patraṃ puṣpaṃ phalaṃ toyaṃ yo me bhaktyā prayacchati । tadahaṃ bhaktyupahṛtamaśnāmi prayatātmanaḥ ॥
+Besant (English, for sense only): He who offereth to Me with devotion a leaf, a flower, a fruit, water, that I accept from the striving self, offered as it is with devotion.
+9:26:0	पत्रं	patraṃ	pattra = leaf
+9:26:1	पुष्पं	puṣpaṃ	puṣpa = a flower; blossom
+9:26:2	फलं	phalaṃ	phala = fruit; result
+9:26:3	तोयं	toyaṃ	toya = water; [min.] !!
+9:26:4	यो	yo	yad = who; which
+9:26:5	मे	me	mad = I
+9:26:6	भक्त्या	bhaktyā	bhakti = Bhakti
+9:26:7	प्रयच्छति	prayacchati	prayam = to hold out towards; to stretch forth
+9:26:8	तदहं	tadahaṃ	tad = that; he, she, it | mad = I
+9:26:9	भक्त्युपहृतमश्नामि	bhaktyupahṛtamaśnāmi	bhakti = Bhakti | upahṛ = to bring near; to reach forth | aś = eat
+9:26:10	प्रयतात्मनः	prayatātmanaḥ	prayam = to hold out towards; to stretch forth | ātman = self; soul
+
+## 9:27
+Devanagari: यत्करोषि यदश्नासि यज्जुहोषि ददासि यत् । यत्तपस्यसि कौन्तेय तत्कुरुष्व मदर्पणम् ॥
+IAST: yatkaroṣi yadaśnāsi yajjuhoṣi dadāsi yat । yattapasyasi kaunteya tatkuruṣva madarpaṇam ॥
+Besant (English, for sense only): Whatsoever thou doest, whatsoever thou eatest, whatsoever thou offerest, whatsoever thou givest, whatsoever thou doest of austerity, O Kaunteya, do thou that as an offering unto Me.
+9:27:0	यत्करोषि	yatkaroṣi	yad = who; which | kṛ = do; make
+9:27:1	यदश्नासि	yadaśnāsi	yad = who; which | aś = eat
+9:27:2	यज्जुहोषि	yajjuhoṣi	yad = who; which | hu = sacrifice
+9:27:3	ददासि	dadāsi	dā = give
+9:27:4	यत्	yat	yad = who; which
+9:27:5	यत्तपस्यसि	yattapasyasi	yad = who; which | tapasy = to practice austerities
+9:27:6	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+9:27:7	तत्कुरुष्व	tatkuruṣva	tad = that; he, she, it | kṛ = do; make
+9:27:8	मदर्पणम्	madarpaṇam	mad = I | arpaṇa = offering
+
+## 9:28
+Devanagari: शुभाशुभफलैरेवं मोक्ष्यसे कर्मबन्धनैः । संन्यासयोगयुक्तात्मा विमुक्तो मामुपैष्यसि ॥
+IAST: śubhāśubhaphalairevaṃ mokṣyase karmabandhanaiḥ । saṃnyāsayogayuktātmā vimukto māmupaiṣyasi ॥
+Besant (English, for sense only): Thus shalt thou be liberated from the bonds of action, yielding good and evil fruits; thyself harmonised by the yoga of renunciation, thou shalt come unto Me when set free.
+9:28:0	शुभाशुभफलैरेवं	śubhāśubhaphalairevaṃ	śubha = good; pleasant | aśubha = bad; unpleasant | phala = fruit; result | evam = so
+9:28:1	मोक्ष्यसे	mokṣyase	muc = liberate
+9:28:2	कर्मबन्धनैः	karmabandhanaiḥ	karman = act; action | bandhana = binding; bond
+9:28:3	संन्यासयोगयुक्तात्मा	saṃnyāsayogayuktātmā	saṃnyāsa = renunciation | yoga = yoga; concentration of thought | yuj = join; make ready | ātman = self; soul
+9:28:4	विमुक्तो	vimukto	vimuc = to set free; release
+9:28:5	मामुपैष्यसि	māmupaiṣyasi	mad = I | upe = approach; reach
+
+## 9:29
+Devanagari: समोऽहं सर्वभूतेषु न मे द्वेष्योऽस्ति न प्रियः । ये भजन्ति तु मां भक्त्या मयि ते तेषु चाप्यहम् ॥
+IAST: samo'haṃ sarvabhūteṣu na me dveṣyo'sti na priyaḥ । ye bhajanti tu māṃ bhaktyā mayi te teṣu cāpyaham ॥
+Besant (English, for sense only): The same am I to all beings; there is none hateful to Me nor dear. They verily who worship Me with devotion, they are in Me, and I also in them.
+9:29:0	समोऽहं	samo'haṃ	sama = equal | mad = I
+9:29:1	सर्वभूतेषु	sarvabhūteṣu	sarva = all; each | bhūta = being
+9:29:2	न	na	na = not
+9:29:3	मे	me	mad = I
+9:29:4	द्वेष्योऽस्ति	dveṣyo'sti	na = not | as = exist; be
+9:29:5	न	na	na = not
+9:29:6	प्रियः	priyaḥ	priya = dear; pleasant
+9:29:7	ये	ye	yad = who; which
+9:29:8	भजन्ति	bhajanti	bhaj = honour; revere
+9:29:9	तु	tu	tu = now; but
+9:29:10	मां	māṃ	mad = I
+9:29:11	भक्त्या	bhaktyā	bhakti = Bhakti
+9:29:12	मयि	mayi	mad = I
+9:29:13	ते	te	tad = that; he, she, it
+9:29:14	तेषु	teṣu	tad = that; he, she, it
+9:29:15	चाप्यहम्	cāpyaham	ca = and | api = even; also | mad = I
+
+## 9:30
+Devanagari: अपि चेत्सुदुराचारो भजते मामनन्यभाक् । साधुरेव स मन्तव्यः सम्यग्व्यवसितो हि सः ॥
+IAST: api cetsudurācāro bhajate māmananyabhāk । sādhureva sa mantavyaḥ samyagvyavasito hi saḥ ॥
+Besant (English, for sense only): Even if the most sinful worship Me, with un divided heart, he too must be accounted righteous, for he hath rightly resolved;
+9:30:0	अपि	api	api = even; also
+9:30:1	चेत्सुदुराचारो	cetsudurācāro	ced = if | su = good-; very | durācāra = ill-conducted; wicked
+9:30:2	भजते	bhajate	bhaj = honour; revere
+9:30:3	मामनन्यभाक्	māmananyabhāk	mad = I | an = not | anya = other | bhāj = sharing or participating in; entitled to
+9:30:4	साधुरेव	sādhureva	sādhu = good; virtuous | eva = indeed; surely
+9:30:5	स	sa	tad = that; he, she, it
+9:30:6	मन्तव्यः	mantavyaḥ	man = think; regard
+9:30:7	सम्यग्व्यवसितो	samyagvyavasito	samyak = correctly | vyavasā = decide
+9:30:8	हि	hi	hi = for; indeed
+9:30:9	सः	saḥ	tad = that; he, she, it
+
+## 9:31
+Devanagari: क्षिप्रं भवति धर्मात्मा शश्वच्छान्तिं निगच्छति । कौन्तेय प्रतिजानीहि न मे भक्तः प्रणश्यति ॥
+IAST: kṣipraṃ bhavati dharmātmā śaśvacchāntiṃ nigacchati । kaunteya pratijānīhi na me bhaktaḥ praṇaśyati ॥
+Besant (English, for sense only): Speedily he becometh dutiful and goeth to eternal peace; O Kaunteya, know thou for certain that My devotee perisheth never.
+9:31:0	क्षिप्रं	kṣipraṃ	kṣipram = quickly
+9:31:1	भवति	bhavati	bhū = exist; become
+9:31:2	धर्मात्मा	dharmātmā	dharma = duty; law | ātman = self; soul
+9:31:3	शश्वच्छान्तिं	śaśvacchāntiṃ	śaśvat = perpetually; continually | śānti = tranquillity; peace
+9:31:4	निगच्छति	nigacchati	nigam = to settle down upon or near (acc. or loc.); inire feminam
+9:31:5	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+9:31:6	प्रतिजानीहि	pratijānīhi	pratijñā = to admit; to acknowledge
+9:31:7	न	na	na = not
+9:31:8	मे	me	mad = I
+9:31:9	भक्तः	bhaktaḥ	bhakta = devotee; worshipper
+9:31:10	प्रणश्यति	praṇaśyati	praṇaś = perish; be lost
+
+## 9:32
+Devanagari: मां हि पार्थ व्यपाश्रित्य येऽपि स्युः पापयोनयः । स्त्रियो वैश्यास्तथा शूद्रास्तेऽपि यान्ति परां गतिम् ॥
+IAST: māṃ hi pārtha vyapāśritya ye'pi syuḥ pāpayonayaḥ । striyo vaiśyāstathā śūdrāste'pi yānti parāṃ gatim ॥
+Besant (English, for sense only): They who take refuge with Me, O Partha, though of the womb of sin, women, Vaishyas, even Shûdras, they also tread the highest path.
+9:32:0	मां	māṃ	mad = I
+9:32:1	हि	hi	hi = for; indeed
+9:32:2	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+9:32:3	व्यपाश्रित्य	vyapāśritya	vyapāśri = to go to for refuge; to have recourse to (acc.)
+9:32:4	येऽपि	ye'pi	yad = who; which | api = even; also
+9:32:5	स्युः	syuḥ	as = exist; be
+9:32:6	पापयोनयः	pāpayonayaḥ	pāpa = bad; wicked | yoni = source; womb
+9:32:7	स्त्रियो	striyo	strī = woman
+9:32:8	वैश्यास्तथा	vaiśyāstathā	vaiśya = a peasant; agriculturist | tathā = so; thus
+9:32:9	शूद्रास्तेऽपि	śūdrāste'pi	śūdra = a Śūdra; a man of the fourth or lowest of the four original classes or castes | tad = that; he, she, it | api = even; also
+9:32:10	यान्ति	yānti	yā = to go; to move
+9:32:11	परां	parāṃ	para = higher, supreme; other
+9:32:12	गतिम्	gatim	gati = going; way, course
+
+## 9:33
+Devanagari: किं पुनर्ब्राह्मणाः पुण्या भक्ता राजर्षयस्तथा । अनित्यमसुखं लोकमिमं प्राप्य भजस्व माम् ॥
+IAST: kiṃ punarbrāhmaṇāḥ puṇyā bhaktā rājarṣayastathā । anityamasukhaṃ lokamimaṃ prāpya bhajasva mām ॥
+Besant (English, for sense only): How much rather then holy Brâhmanas and devoted royal saints; having obtained this transient joyless world, worship thou Me.
+9:33:0	किं	kiṃ	kim = what; how
+9:33:1	पुनर्ब्राह्मणाः	punarbrāhmaṇāḥ	punar = again | brāhmaṇa = brahmin; knower of Brahman
+9:33:2	पुण्या	puṇyā	puṇya = virtuous; meritorious
+9:33:3	भक्ता	bhaktā	bhakta = devotee; worshipper
+9:33:4	राजर्षयस्तथा	rājarṣayastathā	rājarṣi = royal sage | tathā = so; thus
+9:33:5	अनित्यमसुखं	anityamasukhaṃ	anitya = not everlasting; transient | asukha = unhappy; sorrowful
+9:33:6	लोकमिमं	lokamimaṃ	loka = world | idam = this
+9:33:7	प्राप्य	prāpya	prāp = to attain to; to reach
+9:33:8	भजस्व	bhajasva	bhaj = honour; revere
+9:33:9	माम्	mām	mad = I
+
+## 9:34
+Devanagari: मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु । मामेवैष्यसि युक्त्वैवमात्मानं मत्परायणः ॥
+IAST: manmanā bhava madbhakto madyājī māṃ namaskuru । māmevaiṣyasi yuktvaivamātmānaṃ matparāyaṇaḥ ॥
+Besant (English, for sense only): On Me fix thy mind, be devoted to Me; sacrifice to Me; prostrate thyself before Me; harmonised thus in the Self, thou shalt come unto Me, having Me as thy supreme goal.
+9:34:0	मन्मना	manmanā	mad = I | manas = mind
+9:34:1	भव	bhava	bhū = exist; become
+9:34:2	मद्भक्तो	madbhakto	mad = I | bhakta = devotee; worshipper
+9:34:3	मद्याजी	madyājī	mad = I | yājin = (mostly ifc.) worshipping; sacrificing
+9:34:4	मां	māṃ	mad = I
+9:34:5	नमस्कुरु	namaskuru	namaskṛ = to worship; to salute
+9:34:6	मामेवैष्यसि	māmevaiṣyasi	mad = now; but | eva = indeed; surely | i = go; come
+9:34:7	युक्त्वैवमात्मानं	yuktvaivamātmānaṃ	yuj = join; make ready | evam = so | ātman = self; soul
+9:34:8	मत्परायणः	matparāyaṇaḥ	mad = I | parāyaṇa = final aim; intent on

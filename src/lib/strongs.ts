@@ -96,9 +96,10 @@ export function tagFolder(version: string, book: string): string | null {
  * version whose own words carry numbers → its books. Beta: AI-built (and AI-checked against a printed dictionary
  * sample), not checked by a fluent reader, so they show only behind the numbers switch, with BETA_NOTE on the card and
  * the tip. Each entry is added only after its text passed its frozen bar (workbench/<text>-word-numbers/passbar.json).
- * Bhagavad Gita chapters 1-6 (chapter 2 Dec 30; chapters 1 and 3-6 Dec 31, their own record in
- * workbench/gita-word-numbers/chapters-1-3-6/, wired per batch by its own RESULTS.json; per-place "here" meanings in
- * gita.here.json, round l): ids VA-SAN, lemmas and meanings from the Digital Corpus of Sanskrit (CC BY 4.0);
+ * Bhagavad Gita chapters 1-12 (chapter 2 Dec 30; chapters 1 and 3-6 Dec 31, their own record in
+ * workbench/gita-word-numbers/chapters-1-3-6/; chapters 7-12 Dec 31, workbench/gita-word-numbers/chapters-7-12/; each
+ * batch wired by its own RESULTS.json; per-place "here" meanings in gita.here.json, each record's round l): ids VA-SAN,
+ * lemmas and meanings from the Digital Corpus of Sanskrit (CC BY 4.0);
  * record: workbench/gita-word-numbers/. The tags file holds only the chapters done (data/strongs/sanskrit/gita.json).
  * Tao Te Ching (Dec 31): one number per Chinese character, its Kangxi Dictionary place (KX1262.060 = page 1262, 6th
  * character), with readings and meanings from Unicode's Unihan (Unicode License V3); nothing AI-written; record:
@@ -171,6 +172,8 @@ export type LexEntry = {
   src?: "AS" | "ML" | "STEP" | "VA" | "DCS" | "DCSVA" | "UNIHAN";
   /** Beta numbers (BETA_LINKED): the Digital Corpus of Sanskrit's lemma id, when the entry comes from it. */
   dcs?: number;
+  /** Beta numbers on the Quran's Arabic (VA-ARA): the lemma's root letters, space-separated ("ر ح م"). */
+  root?: string;
 };
 
 /** A Kangxi Dictionary place as a word number (the Tao Te Ching's characters): "KX" + Unihan's kKangXi, "KX1262.060". */
@@ -187,8 +190,8 @@ export function lexiconShard(num: string): string | null {
 }
 /** Not one of Strong's own numbers: STEPBible's extended Greek (above G5624), ours (VA-), or a Kangxi place (KX). */
 export const extendedNum = (num: string) => num.startsWith("VA-") || KX.test(num) || (num[0] === "G" && Number(num.slice(1)) > 5624);
-/** The language of a number's original word (its lang attribute): Hebrew, Sanskrit, Chinese (traditional) or Greek. */
-export const numLang = (num: string) => (num[0] === "H" ? "he" : num.startsWith("VA-SAN") ? "sa" : KX.test(num) ? "zh-Hant" : "el");
+/** The language of a number's original word (its lang attribute): Hebrew, Sanskrit, Arabic, Chinese (traditional) or Greek. */
+export const numLang = (num: string) => (num[0] === "H" ? "he" : num.startsWith("VA-SAN") ? "sa" : num.startsWith("VA-ARA") ? "ar" : KX.test(num) ? "zh-Hant" : "el");
 
 const tagCache = new Map<string, Promise<BookTags | null>>();
 export function loadTags(version: string, book: string): Promise<BookTags | null> {

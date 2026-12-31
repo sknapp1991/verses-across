@@ -1,0 +1,62 @@
+{
+ "words": 2105,
+ "wordsCompared": 2096,
+ "stepZeroWordsLeftOut": 9,
+ "missingInB": 0,
+ "componentsA": 3322,
+ "componentsAgreeing": 2969,
+ "agreement": 0.8937,
+ "wholeWordSame": 1773,
+ "wholeWordAgreement": 0.8459,
+ "disagreements": 330,
+ "perChapter": {
+  "7": {
+   "comps": 455,
+   "agree": 412,
+   "words": 290,
+   "whole": 250,
+   "agreement": 0.9055,
+   "wholeWord": 0.8621
+  },
+  "8": {
+   "comps": 426,
+   "agree": 384,
+   "words": 269,
+   "whole": 229,
+   "agreement": 0.9014,
+   "wholeWord": 0.8513
+  },
+  "9": {
+   "comps": 522,
+   "agree": 474,
+   "words": 329,
+   "whole": 287,
+   "agreement": 0.908,
+   "wholeWord": 0.8723
+  },
+  "10": {
+   "comps": 608,
+   "agree": 547,
+   "words": 393,
+   "whole": 337,
+   "agreement": 0.8997,
+   "wholeWord": 0.8575
+  },
+  "11": {
+   "comps": 1012,
+   "agree": 889,
+   "words": 632,
+   "whole": 521,
+   "agreement": 0.8785,
+   "wholeWord": 0.8244
+  },
+  "12": {
+   "comps": 299,
+   "agree": 263,
+   "words": 183,
+   "whole": 149,
+   "agreement": 0.8796,
+   "wholeWord": 0.8142
+  }
+ }
+}

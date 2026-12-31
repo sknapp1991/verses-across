@@ -1,0 +1,152 @@
+at	decision	components	reason
+11:1:4	A	guhya|adhyātma|saṃjñita	saṃjñita ('called') is DCS's headword; pass B's saṃjñā is the noun it is derived from, not the word itself
+11:2:4	A	vistaraśaḥ	same lemma spelled two ways; spelled as DCS does
+11:2:7	A	kamala|pattra|akṣa	same lemma spelled two ways; spelled as DCS does
+11:2:9	A	ca|avyaya	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:3:2	A	parameśvara	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:3:6	A	puruṣottama	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:4:2	B	tad|śak	śakya is the gerundive of śak; FORMAT.md puts every gerundive under its root, so śak (pass A's śakya is the same word as an adjective headword)
+11:4:10	A	darśay|ātman|avyaya	darśaya is the causative stem darśay as DCS lists it (FORMAT.md silent on causatives); avyaya kept whole as DCS (METHOD-CHANGES 2)
+11:5:1	A	paś	paśyati is filed by DCS under paś; same verb, FORMAT.md silent, keep DCS's lemma
+11:5:7	A	nānāvidha	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:6:0	A	paś|āditya|vasu|rudra|aśvin	paśyati is filed by DCS under paś; same verb, FORMAT.md silent, keep DCS's lemma
+11:6:2	A	bahu|adṛṣṭa|pūrva	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:6:3	A	paś|āścarya	paśyati is filed by DCS under paś; same verb, FORMAT.md silent, keep DCS's lemma
+11:7:0	A	iha|ekastha	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:7:1	A	jagant|kṛtsna	same lemma spelled two ways; spelled as DCS does
+11:7:2	A	paś|adya	paśyati is filed by DCS under paś; same verb, FORMAT.md silent, keep DCS's lemma
+11:7:3	A	sacarācara	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:8:10	A	paś	paśyati is filed by DCS under paś; same verb, FORMAT.md silent, keep DCS's lemma
+11:9:7	A	darśay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:10:0	A	aneka|vaktra|nayana|aneka|adbhuta|darśana	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:10:1	A	aneka|divya|ābharaṇa	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:10:2	A	divya|aneka|udyam|āyudha	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:11:3	A	deva|ananta	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:11:4	A	viśvatomukha	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:12:8	A	mahātman	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:13:0	A	tatra|ekastha	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:13:1	A	jagant|kṛtsna	same lemma spelled two ways; spelled as DCS does
+11:13:2	A	pravibhaj|anekadhā	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:13:3	A	paś|devadeva	paś as DCS files paśyati; devadeva a DCS compound headword kept whole
+11:15:9	A	kamalāsanastha|ṛṣi|ca	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:16:0	A	aneka|bāhu|udara|vaktra|netra	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:16:3	A	sarvatas|ananta|rūpa	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:16:10	A	viśveśvara	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:16:11	A	viśvarūpa	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:17:9	A	durnirīkṣya	durnirīkṣya is a DCS headword; FORMAT.md is silent on dus- derivatives, so kept whole
+11:18:0	A	tvad|akṣara	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:18:7	A	tvad|avyaya	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:19:0	A	anādi|madhya|anta|ananta|vīrya	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:19:1	A	ananta|bāhu	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:20:7	B	rūpa|ugra	step-0 word order: our word is rūpam ugraṃ, so rūpa|ugra; pass A's idam belongs to DCS's order
+11:20:8	B	tvad|idam	step-0 word order: our word is tava idam, so tvad|idam; pass A's ugra belongs to DCS's order
+11:20:9	A	lokatraya	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:20:11	A	mahātman	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:21:5	A	kaścit|bhī	kaścit kept whole as DCS; FORMAT.md silent (pass B cut ka|cit)
+11:22:6	A	marut|ca|ūṣmapa|ca	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:23:6	A	bahu|daṃṣṭra|karāla	same lemma spelled two ways; spelled as DCS does
+11:24:2	A	dīp|aneka|varṇa	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:24:3	B	vyādā|ānana	vyātta is the past participle of vi-ā-dā (opened); FORMAT.md puts past participles used as adjectives under the root with preverbs: vyādā
+11:24:8	A	pravyath|antarātman	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:25:0	A	daṃṣṭra|karāla	same lemma spelled two ways; spelled as DCS does
+11:25:14	A	deveśa	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:25:15	A	jagannivāsa	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:26:6	A	saha|eva|avanipāla|saṃgha	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:26:9	A	sūtaputra|tathā|adas	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:27:4	A	daṃṣṭra|karāla	same lemma spelled two ways; spelled as DCS does
+11:27:6	A	kaścit|vilag	kaścit kept whole as DCS; FORMAT.md silent (pass B cut ka|cit)
+11:27:9	A	cūrṇay|uttamāṅga	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:30:0	A	lelih	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:30:4	A	tejas|āpūray	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:30:5	A	jagant|samagra	same lemma spelled two ways; spelled as DCS does
+11:31:2	A	ka	ko under DCS's stem ka; FORMAT.md names both ka and kim, so keep DCS
+11:31:3	A	bhavat|ugra|rūpa	same lemma spelled two ways; spelled as DCS does
+11:31:9	A	bhavat|ādya	same lemma spelled two ways; spelled as DCS does
+11:32:2	A	loka|kṣaya|kṛt|pravṛdh	-kṛt is the agent noun 'maker' at the end of the compound; FORMAT.md keeps kṛt and kṛ apart
+11:33:0	B	tad|tvad|utthā	FORMAT.md lists tasmāt under the pronoun stem tad; pass A's tasmāt is the same word as its own lemma
+11:33:9	A	pūrvam|eva	used here as an adverb, which DCS lists as its own lemma; FORMAT.md silent
+11:35:5	A	kṛtāñjali|vip	kṛtāñjali is a DCS headword (bahuvrīhi, kept whole); vepamāna is filed by DCS under vip, same verb as pass B's vep
+11:36:6	A	jagant|prahṛṣ|anurañj	same lemma spelled two ways; spelled as DCS does
+11:37:0	C	ka|ca	kasmāt (why) is the ablative of the interrogative; by FORMAT.md's pronoun rule (tasmāt under tad) it goes under the stem, ka as DCS gives for ko; pass B's kim is the other stem name
+11:37:3	A	nam|mahātman	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:37:5	A	brahman|api|ādikartṛ	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:37:6	A	ananta	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:37:7	A	deveśa	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:37:8	A	jagannivāsa	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:37:9	A	tvad|akṣara	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:37:10	C	as|asat|tad|para	sad asat tat paraṃ: 'being, non-being, that which is supreme': tat and paraṃ are two words (tad + para), not DCS's compound tatpara ('devoted to that'); sat under as and asat kept whole as DCS (METHOD-CHANGES 2)
+11:38:0	A	tvad|ādideva	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:38:6	B	vettṛ|as	vettā asi = 'thou art the knower' (with vedyam): agent noun vettṛ + as; pass A gives only vid and leaves out asi, which the print marks with the avagraha
+11:38:14	A	viśva|ananta|rūpa	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:40:8	A	ananta|vīrya|amita|vikrama|tvad	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:41:2	A	prasabham	used here as an adverb, which DCS lists as its own lemma; FORMAT.md silent
+11:42:0	A	yat|ca|avahāsa|artha|asatkṛ|as	yat as the conjunction DCS lists separately; asatkṛ kept whole as DCS lists it (METHOD-CHANGES 2); pass B's yad and a|satkṛ are the other way of writing the same analysis
+11:42:2	A	eka|atha|vā|api|acyuta	athavā analysed by DCS as atha + vā; same words, FORMAT.md silent, keep DCS
+11:42:4	A	tad|kṣāmay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:43:2	A	carācara	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:43:4	A	pūjay|ca	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:43:9	A	lokatraya|api|apratima|prabhāva	lokatraya is a DCS compound headword; apratima a negated DCS headword (METHOD-CHANGES 2)
+11:44:0	B	tad|praṇam	FORMAT.md lists tasmāt under the pronoun stem tad; pass A's tasmāt is the same word as its own lemma
+11:44:3	A	prasāday	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:45:0	C	adṛṣṭa|pūrva	adṛṣṭapūrvam is one compound 'never seen before': adṛṣṭa kept whole as DCS (METHOD-CHANGES 2), the final member is pūrva as at 11:6:2, not the adverb pūrvam
+11:45:10	A	darśay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:45:14	A	deveśa	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:45:15	A	jagannivāsa	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:46:9	A	sahasrabāhu	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:46:11	A	viśvamūrti	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:47:6	A	darśay|ātman|yoga	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:47:8	A	viśva|ananta|ādya	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+11:48:6	A	evaṃrūpa	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:48:7	B	śak	śakya is the gerundive of śak; FORMAT.md puts every gerundive under its root, so śak (pass A's śakya is the same word as an adjective headword)
+11:49:15	A	prapaś	paśyati is filed by DCS under paś; same verb, FORMAT.md silent, keep DCS's lemma
+11:50:6	A	darśay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:50:8	A	āśvāsay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:50:13	A	saumya|vapus|mahātman	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:52:1	A	su|durdarśa|idam	durdarśa ('hard to see') is a DCS headword kept whole; FORMAT.md silent
+11:52:8	A	nityam	used here as an adverb, which DCS lists as its own lemma; FORMAT.md silent
+11:53:7	B	śak	śakya is the gerundive of śak; FORMAT.md puts every gerundive under its root, so śak (pass A's śakya is the same word as an adjective headword)
+11:53:8	A	evaṃvidha	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:54:2	B	śak	śakya is the gerundive of śak; FORMAT.md puts every gerundive under its root, so śak (pass A's śakya is the same word as an adjective headword)
+11:54:3	A	mad|evaṃvidha|arjuna	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+11:55:0	A	mad|karman|kṛt|mad|parama	-kṛt is the agent noun 'maker' at the end of the compound; FORMAT.md keeps kṛt and kṛ apart
+11:55:1	A	mad|bhakta	bhakta here is the noun 'devotee', its own DCS headword; pass B's root bhaj is the same word's verb
+11:55:2	A	saṅga|varjay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+11:55:3	A	nirvaira	compound kept whole by DCS as its own headword; FORMAT.md silent, so pass A (pass B cut it into members)
+12:1:5	A	bhakta|tvad	bhakta here is the noun 'devotee', its own DCS headword; pass B's root bhaj is the same word's verb
+12:1:8	A	ca|api|akṣara|avyakta	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:2:1	A	mad|āveśay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+12:2:10	A	yuktatama	yuktatama is a superlative adjective, DCS headword; pass B's yuj drops the superlative; FORMAT.md silent
+12:3:1	A	tu|akṣara|a|nirdiś|avyakta	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:3:3	A	sarvatraga|a|cintay	sarvatraga is a DCS headword; acintya split a + cintay by DCS itself, cintay as DCS spells the verb
+12:3:5	A	kūṭastha|acala	kūṭastha and acala are DCS headwords kept whole (acala per METHOD-CHANGES 2)
+12:5:0	A	kleśa|adhikatara|tad|avyakta|āsañj|cetas	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:5:1	A	avyakta	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:5:3	A	gati|duḥkham	used here as an adverb, which DCS lists as its own lemma; FORMAT.md silent
+12:5:4	A	dehavat|avāp	same lemma spelled two ways; spelled as DCS does
+12:6:10	A	dhyā	same lemma spelled two ways; spelled as DCS does
+12:7:4	B	na	step-0 spacing: our print has na as its own word; DCS has no token here; lemma na
+12:7:5	B	cira|pārtha	step-0 spacing: our word is cirāt pārtha without na, so cira|pārtha; DCS's nacirāt spans our two words
+12:7:6	A	mad|āveśay|cetas	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+12:8:5	A	niveśay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+12:8:9	A	ūrdhvam	used here as an adverb, which DCS lists as its own lemma; FORMAT.md silent
+12:9:10	A	dhanaṃjaya	same lemma spelled two ways; spelled as DCS does
+12:10:0	A	abhyāsa|api|asamartha|as	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:11:0	A	atha|etad|api|aśakta|as	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:11:6	A	yam|ātmavat	same lemma spelled two ways; spelled as DCS does
+12:12:4	A	dhyāna|karman|phala|tyāga|tyāga|śānti|anantaram	anantaram is the adverb 'immediately', its own DCS lemma; pass B's a|antara cuts it as a negated noun, which is not the sense here
+12:13:7	A	nirahaṃkāra	same lemma spelled two ways; spelled as DCS does
+12:14:1	A	satatam	used here as an adverb, which DCS lists as its own lemma; FORMAT.md silent
+12:14:5	A	mad|arpay|manas|buddhi|yad	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+12:14:7	A	bhakta	bhakta here is the noun 'devotee', its own DCS headword; pass B's root bhaj is the same word's verb
+12:16:0	A	anapekṣa	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:16:2	B	udās	udāsīna is the present participle of ud-ās (sitting apart, indifferent); FORMAT.md puts participles used as adjectives under the root: udās
+12:16:6	A	mad|bhakta	bhakta here is the noun 'devotee', its own DCS headword; pass B's root bhaj is the same word's verb
+12:17:9	A	śubha|aśubha|parityāgin	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:17:10	A	bhaktimat|yad	same lemma spelled two ways; spelled as DCS does
+12:18:6	B	māna|apamāna	step-0 slip + reading: intended mānāpamānayoḥ = māna + apamāna as our text reads (apamāna, not DCS's avamāna)
+12:18:9	A	saṅga|vivarjay	causative/derived verb stem as DCS lists it; FORMAT.md is silent on causative stems, so pass A (pass B gave the bare root)
+12:19:2	A	yad|kaścit	kaścit kept whole as DCS; FORMAT.md silent (pass B cut ka|cit)
+12:19:3	A	aniketa	DCS keeps the negated word whole as its own headword; kept per METHOD-CHANGES 2 (pass B split off a)
+12:19:4	A	sthira|mati|bhaktimat|mad	same lemma spelled two ways; spelled as DCS does
+12:20:7	A	bhakta|tad|atīva	bhakta here is the noun 'devotee', its own DCS headword; pass B's root bhaj is the same word's verb
+#DONE 150

@@ -1,0 +1,31 @@
+n	id	lemma_iast	lemma_devanagari	short_meaning	src	places
+1	VA-SAN1209	prave	प्रवे	string on	DCSVA	7:7:6 प्रोतं
+2	VA-SAN1453	tṛpti	तृप्ति	satisfaction	DCSVA	10:18:7 तृप्तिर्हि
+3	VA-SAN1441	devala	देवल	Devala (a sage)	DCSVA	10:13:4 देवलो
+4	VA-SAN1400	prayam	प्रयम्	offer; (prayata) piously disposed	DCSVA	9:26:7 प्रयच्छति [here: offer] ; 9:26:10 प्रयतात्मनः [here: (prayata) piously disposed]
+5	VA-SAN1546	mauna	मौन	silence	DCSVA	10:38:4 मौनं
+6	VA-SAN1637	jagannivāsa	जगन्निवास	abode of the world	DCSVA	11:25:15 जगन्निवास ; 11:37:8 जगन्निवास ; 11:45:15 जगन्निवास
+7	VA-SAN1377	svar	स्वर्	heaven	DCSVA	9:20:5 स्वर्गतिं
+8	VA-SAN1504	vāsuki	वासुकि	Vāsuki (serpent king)	DCSVA	10:28:7 वासुकिः
+9	VA-SAN1284	dhātṛ	धातृ	supporter; orderer	DCSVA	8:9:3 धातारमचिन्त्यरूपमादित्यवर्णं [here: supporter] ; 9:17:3 धाता [here: supporter] ; 10:33:6 धाताऽहं [here: supporter]
+10	VA-SAN1491	siddha	सिद्ध	a Siddha (perfected being)	DCSVA	10:26:7 सिद्धानां ; 11:21:9 महर्षिसिद्धसङ्घाः ; 11:22:7 गन्धर्वयक्षासुरसिद्धसङ्घाः ; 11:36:15 सिद्धसङ्घाः
+11	VA-SAN1567	aśvin	अश्विन्	the two Aśvins (twin gods)	DCSVA	11:6:0 पश्यादित्यान्वसून्रुद्रानश्विनौ ; 11:22:5 विश्वेऽश्विनौ
+12	VA-SAN1541	uśanas	उशनस्	Uśanas (the sage Kāvya)	DCSVA	10:37:6 कवीनामुशना
+13	VA-SAN1507	varuṇa	वरुण	Varuṇa (god of waters)	DCSVA	10:29:2 वरुणो ; 11:39:0 वायुर्यमोऽग्निर्वरुणः
+14	VA-SAN1500	dhenu	धेनु	a cow; milch cow	DCSVA	10:28:2 धेनूनामस्मि
+15	VA-SAN1397	yājin	याजिन्	worshipping; worshipper	DCSVA	9:25:9 मद्याजिनोऽपि [here: worshipper] ; 9:34:3 मद्याजी [here: worshipper]
+16	VA-SAN1650	ambu	अम्बु	water	DCSVA	11:28:2 बहवोऽम्बुवेगाः
+17	VA-SAN1511	prahlāda	प्रह्लाद	Prahlāda (a Daitya prince)	DCSVA	10:30:0 प्रह्लादश्चास्मि
+18	VA-SAN1661	vadana	वदन	mouth	DCSVA	11:30:3 ल्लोकान्समग्रान्वदनैर्ज्वलद्भिः
+19	VA-SAN1423	tā	ता	-ness (abstract noun suffix)	DCSVA	10:5:1 समता
+20	VA-SAN1479	skanda	स्कन्द	Skanda (god of war)	DCSVA	10:24:8 स्कन्दः
+21	VA-SAN1508	yādas	यादस्	water creature, sea monster	DCSVA	10:29:3 यादसामहम्
+22	VA-SAN1265	adhiyajña	अधियज्ञ	chief or principal sacrifice	DCSVA	7:30:2 साधियज्ञं ; 8:2:0 अधियज्ञः ; 8:4:4 अधियज्ञोऽहमेवात्र
+23	VA-SAN1636	deveśa	देवेश	lord of the gods	DCSVA	11:25:14 देवेश ; 11:37:7 देवेश ; 11:45:14 देवेश
+24	VA-SAN1737	nirdiś	निर्दिश्	to define; specify	DCSVA	12:3:1 त्वक्षरमनिर्देश्यमव्यक्तं [here: to define]
+25	VA-SAN1448	jagatpati	जगत्पति	lord of the world	DCSVA	10:15:7 जगत्पते
+26	VA-SAN1266	prayāṇa	प्रयाण	departure; death	DCSVA	7:30:6 प्रयाणकालेऽपि [here: departure] ; 8:2:4 प्रयाणकाले [here: departure] ; 8:10:0 प्रयाणकाले [here: departure]
+27	VA-SAN1456	kuruśreṣṭha	कुरुश्रेष्ठ	name of Arjuna	DCSVA	10:19:7 कुरुश्रेष्ठ
+28	VA-SAN1622	sādhya	साध्य	the Sādhyas (class of celestials)	DCSVA	11:22:4 साध्याः
+29	VA-SAN1639	sūtaputra	सूतपुत्र	son of a charioteer (Karṇa)	DCSVA	11:26:9 सूतपुत्रस्तथाऽसौ
+30	VA-SAN1630	karāla	कराल	dreadful, terrible	DCSVA	11:23:6 बहुदंष्ट्राकरालम् ; 11:25:0 दंष्ट्राकरालानि ; 11:27:4 दंष्ट्राकरालानि

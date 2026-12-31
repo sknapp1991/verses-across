@@ -1,0 +1,11 @@
+verse	our_words	ours_iast	dcs	kind	detail
+12:7	12:7:4	na		no-dcs-token	no DCS token mapped onto this word
+12:5	12:5:0	kleśo'dhikatarasteṣāmavyaktāsaktacetasām	kleśo 'dhikatarasteṣāmavyaktāsaktacetasām	spacing	same letters, cut into words differently
+12:7	12:7:5	cirātpārtha	bhavāmi nacirātpārtha mayyāveśitacetasām	spelling	DCS "na" / ours "-"
+12:10	12:10:0 12:10:1 12:10:2	abhyāse'pyasamartho'si matkarmaparamo bhava	abhyāse 'pyasamartho 'si matkarmaparamo bhava	spacing	same letters, cut into words differently
+12:11	12:11:0 12:11:1 12:11:2	athaitadapyaśakto'si kartuṃ madyogamāśritaḥ	athaitadapyaśakto 'si kartuṃ madyogamāśritaḥ	spacing	same letters, cut into words differently
+12:12	12:12:4	dhyānātkarmaphalatyāgastyāgācchāntiranantaram	dhyānātkarmaphalatyāgas tyāgācchāntiranantaram	spacing	same letters, cut into words differently
+12:14	12:14:6	me	mayyarpitamanobuddhiryo madbhaktaḥ sa me priyaḥ	spelling	DCS "ad" / ours "e"
+12:18	12:18:6	mānapamānayoḥ	samaḥ śatrau ca mitre ca tathā mānāvamānayoḥ	spelling	DCS "āv" / ours "ap"
+12:19	12:19:0 12:19:1 12:19:2	tulyanindāstutirmaunī santuṣṭo yenakenacit	tulyanindāstutirmaunī saṃtuṣṭo yena kenacit	spacing	same letters, cut into words differently
+12:20	12:20:5 12:20:6 12:20:7 12:20:8 12:20:9	śraddadhānā matparamā bhaktāste'tīva me priyāḥ	śraddadhānā matparamā bhaktāste 'tīva me priyāḥ	spacing	same letters, cut into words differently

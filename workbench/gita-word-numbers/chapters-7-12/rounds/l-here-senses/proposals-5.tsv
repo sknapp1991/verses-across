@@ -1,0 +1,398 @@
+id	at	kind	here	source	note
+VA-SAN0004	7:6:7	here	likewise	new	
+VA-SAN0004	8:25:1	here	likewise	new	
+VA-SAN0004	9:6:5	here	so	part	
+VA-SAN0004	9:32:8	here	likewise	new	
+VA-SAN0004	9:33:4	here	likewise	new	
+VA-SAN0004	10:6:4	here	likewise	new	
+VA-SAN0004	10:13:2	here	likewise	new	
+VA-SAN0004	10:35:1	here	likewise	new	
+VA-SAN0004	11:6:1	here	likewise	new	
+VA-SAN0004	11:15:6	here	likewise	new	
+VA-SAN0004	11:23:9	here	so	part	
+VA-SAN0004	11:26:9	here	likewise	new	
+VA-SAN0004	11:28:5	here	so	part	
+VA-SAN0004	11:29:7	here	so	part	
+VA-SAN0004	11:34:7	here	likewise	new	
+VA-SAN0004	11:46:5	here	in that manner	def	
+VA-SAN0004	11:50:3	here	thus	part	
+VA-SAN0004	12:18:5	here	likewise	new	
+VA-SAN0017	11:43:8	here	how	part	
+VA-SAN0062	9:21:2	here	enjoy	part	
+VA-SAN0062	11:33:4	here	enjoy	part	
+VA-SAN0069	7:5:0	here	but	part	
+VA-SAN0069	7:12:10	here	but	part	
+VA-SAN0069	7:18:4	here	but	part	
+VA-SAN0069	7:23:0	here	but	part	
+VA-SAN0069	7:26:8	here	but	part	
+VA-SAN0069	7:28:1	here	but	part	
+VA-SAN0069	8:16:3	here	but	part	
+VA-SAN0069	8:20:0	here	but	part	
+VA-SAN0069	8:22:5	here	but	part	
+VA-SAN0069	8:23:2	here	now	part	
+VA-SAN0069	9:1:2	here	now	part	
+VA-SAN0069	9:13:0	here	but	part	
+VA-SAN0069	9:24:8	here	but	part	
+VA-SAN0069	9:29:9	here	but	part	
+VA-SAN0069	10:40:6	here	but	part	
+VA-SAN0069	11:8:1	here	but	part	
+VA-SAN0069	11:54:1	here	but	part	
+VA-SAN0069	12:3:1	here	but	part	
+VA-SAN0069	12:6:1	here	but	part	
+VA-SAN0069	12:20:1	here	but	part	
+VA-SAN0070	7:4:4	here	indeed	part	
+VA-SAN0070	7:12:1	here	indeed	part	
+VA-SAN0070	7:12:7	here	only	new	
+VA-SAN0070	7:14:6	here	only	new	
+VA-SAN0070	7:18:2	here	indeed	part	
+VA-SAN0070	7:18:4	here	very	new	
+VA-SAN0070	7:18:11	here	only	new	
+VA-SAN0070	7:21:10	here	very	new	
+VA-SAN0070	7:22:7	here	indeed	part	
+VA-SAN0070	8:4:4	here	indeed	part	
+VA-SAN0070	8:5:2	here	only	new	
+VA-SAN0070	8:6:7	here	very	new	
+VA-SAN0070	8:7:5	here	surely	part	
+VA-SAN0070	8:10:5	here	indeed	part	
+VA-SAN0070	8:18:5	here	very	new	
+VA-SAN0070	8:19:2	here	very	new	
+VA-SAN0070	8:23:3	here	indeed	part	
+VA-SAN0070	8:28:3	here	indeed	part	
+VA-SAN0070	9:12:5	here	indeed	part	
+VA-SAN0070	9:16:4	here	indeed	part	
+VA-SAN0070	9:17:9	here	indeed	part	
+VA-SAN0070	9:19:5	here	indeed	part	
+VA-SAN0070	9:23:4	here	indeed	part	
+VA-SAN0070	9:24:5	here	indeed	part	
+VA-SAN0070	9:30:4	here	indeed	part	
+VA-SAN0070	9:34:6	here	surely	part	
+VA-SAN0070	10:1:2	here	indeed	part	
+VA-SAN0070	10:4:9	here	indeed	part	
+VA-SAN0070	10:5:9	here	only	new	
+VA-SAN0070	10:11:0	here	indeed	part	
+VA-SAN0070	10:13:7	here	indeed	part	
+VA-SAN0070	10:15:0	here	indeed	part	
+VA-SAN0070	10:20:7	here	indeed	part	
+VA-SAN0070	10:32:2	here	indeed	part	
+VA-SAN0070	10:33:4	here	indeed	part	
+VA-SAN0070	10:38:5	here	indeed	part	
+VA-SAN0070	10:41:1	here	indeed	part	
+VA-SAN0070	10:41:3	here	indeed	part	
+VA-SAN0070	11:8:4	here	very	new	
+VA-SAN0070	11:22:10	here	indeed	part	
+VA-SAN0070	11:25:4	here	indeed	part	
+VA-SAN0070	11:26:6	here	indeed	part	
+VA-SAN0070	11:28:3	here	indeed	part	
+VA-SAN0070	11:29:7	here	just so	def	
+VA-SAN0070	11:33:7	here	indeed	part	
+VA-SAN0070	11:33:9	here	indeed	part	
+VA-SAN0070	11:35:9	here	indeed	part	
+VA-SAN0070	11:40:6	here	indeed	part	
+VA-SAN0070	11:45:8	here	very	new	
+VA-SAN0070	11:46:5	here	just so	def	
+VA-SAN0070	11:46:6	here	very	new	
+VA-SAN0070	11:49:12	here	very	new	
+VA-SAN0070	12:4:5	here	indeed	part	
+VA-SAN0070	12:6:7	here	indeed	part	
+VA-SAN0070	12:8:0	here	only	new	
+VA-SAN0070	12:8:7	here	indeed	part	
+VA-SAN0070	12:13:4	here	indeed	part	
+VA-SAN0078	11:42:0	here	in that, because	part	
+VA-SAN0095	7:7:2	here	exist	part	
+VA-SAN0095	7:8:2	here	be	part	
+VA-SAN0095	7:9:4	here	be	part	
+VA-SAN0095	7:9:8	here	be	part	
+VA-SAN0095	7:10:6	here	be	part	
+VA-SAN0095	7:11:1	here	be	part	
+VA-SAN0095	7:11:5	here	be	part	
+VA-SAN0095	8:2:7	here	be	part	
+VA-SAN0095	8:5:10	here	exist	part	
+VA-SAN0095	9:19:7	here	exist	part	
+VA-SAN0095	9:29:4	here	be	part	
+VA-SAN0095	9:32:5	here	be	part	
+VA-SAN0095	10:17:9	here	be	part	
+VA-SAN0095	10:18:9	here	exist	part	
+VA-SAN0095	10:19:8	here	exist	part	
+VA-SAN0095	10:21:3	here	be	part	
+VA-SAN0095	10:22:1	here	be	part	
+VA-SAN0095	10:22:2	here	be	part	
+VA-SAN0095	10:22:5	here	be	part	
+VA-SAN0095	10:22:6	here	be	part	
+VA-SAN0095	10:23:1	here	be	part	
+VA-SAN0095	10:23:5	here	be	part	
+VA-SAN0095	10:24:9	here	be	part	
+VA-SAN0095	10:25:2	here	be	part	
+VA-SAN0095	10:25:4	here	be	part	
+VA-SAN0095	10:28:2	here	be	part	
+VA-SAN0095	10:28:4	here	be	part	
+VA-SAN0095	10:28:6	here	be	part	
+VA-SAN0095	10:29:0	here	be	part	
+VA-SAN0095	10:29:5	here	be	part	
+VA-SAN0095	10:30:0	here	be	part	
+VA-SAN0095	10:31:1	here	be	part	
+VA-SAN0095	10:31:5	here	be	part	
+VA-SAN0095	10:31:6	here	be	part	
+VA-SAN0095	10:33:0	here	be	part	
+VA-SAN0095	10:36:1	here	be	part	
+VA-SAN0095	10:36:3	here	be	part	
+VA-SAN0095	10:36:4	here	be	part	
+VA-SAN0095	10:37:1	here	be	part	
+VA-SAN0095	10:38:1	here	be	part	
+VA-SAN0095	10:38:2	here	be	part	
+VA-SAN0095	10:38:5	here	be	part	
+VA-SAN0095	10:39:5	here	exist	part	
+VA-SAN0095	10:39:7	here	exist	part	
+VA-SAN0095	10:40:0	here	exist	part	
+VA-SAN0095	11:12:7	here	be	part	
+VA-SAN0095	11:31:4	here	be	part	
+VA-SAN0095	11:32:1	here	be	part	
+VA-SAN0095	11:37:10	here	exist	part	
+VA-SAN0095	11:38:6	here	be	part	
+VA-SAN0095	11:39:5	here	be	part	
+VA-SAN0095	11:40:3	here	be	part	
+VA-SAN0095	11:40:11	here	be	part	
+VA-SAN0095	11:42:0	here	be	part	
+VA-SAN0095	11:43:0	here	be	part	
+VA-SAN0095	11:43:7	here	exist	part	
+VA-SAN0095	11:45:1	here	be	part	
+VA-SAN0095	11:51:8	here	be	part	
+VA-SAN0095	11:52:3	here	be	part	
+VA-SAN0095	11:53:10	here	be	part	
+VA-SAN0095	12:10:0	here	be	part	
+VA-SAN0095	12:11:0	here	be	part	
+VA-SAN0100	7:14:8	here	take refuge in	part	
+VA-SAN0100	7:15:4	here	take refuge in	part	
+VA-SAN0100	7:19:3	here	take refuge in	part	
+VA-SAN0100	7:20:1	here	resort to	part	
+VA-SAN0123	7:7:9	here	like	part	
+VA-SAN0123	11:44:5	here	like	part	
+VA-SAN0123	11:44:7	here	like	part	
+VA-SAN0173	7:12:3	here	state	new	
+VA-SAN0173	7:13:0	here	state	new	
+VA-SAN0173	7:15:8	here	nature	new	
+VA-SAN0173	7:24:5	here	nature	new	
+VA-SAN0173	8:3:5	here	existing	def	
+VA-SAN0173	8:4:2	here	nature	new	
+VA-SAN0173	8:5:8	here	nature	new	
+VA-SAN0173	8:6:3	here	state	new	
+VA-SAN0173	8:6:10	here	state	new	
+VA-SAN0173	8:20:1	here	a being	new	
+VA-SAN0173	9:11:6	here	nature	new	
+VA-SAN0173	10:5:6	here	state	new	
+VA-SAN0173	10:6:5	here	nature	new	
+VA-SAN0173	10:8:11	here	feeling	new	
+VA-SAN0173	10:11:2	here	nature	new	
+VA-SAN0173	10:17:8	here	thing	new	
+VA-SAN0173	11:49:5	here	state	new	
+VA-SAN0185	10:16:0	here	should	part	
+VA-SAN0185	11:44:10	here	should	part	
+VA-SAN0192	11:50:10	here	him	form	
+VA-SAN0206	8:1:2	here	what	form	
+VA-SAN0206	8:1:4	here	what	form	
+VA-SAN0206	8:1:5	here	what	form	
+VA-SAN0206	8:1:10	here	what	form	
+VA-SAN0206	8:1:12	here	what	form	
+VA-SAN0206	8:2:2	here	who	form	
+VA-SAN0206	10:17:5	here	in which	form	
+VA-SAN0206	10:17:6	here	in which	form	
+VA-SAN0206	10:42:2	here	what	form	
+VA-SAN0206	11:31:2	here	who	form	
+VA-SAN0206	11:37:0	here	why	form	
+VA-SAN0206	12:1:10	here	which	form	
+VA-SAN0265	7:22:6	here	from there	part	
+VA-SAN0265	11:4:7	here	then	part	
+VA-SAN0265	11:9:3	here	then	part	
+VA-SAN0265	11:14:0	here	then	part	
+VA-SAN0265	11:40:11	here	consequently	def	
+VA-SAN0265	12:9:8	here	then	part	
+VA-SAN0265	12:11:4	here	then	part	
+VA-SAN0267	7:28:2	here	sin	part	
+VA-SAN0267	9:20:3	here	sin	part	
+VA-SAN0267	10:3:8	here	sin	part	
+VA-SAN0274	*	one-sense	-		"battle" and "fight" name the same sense; 11:34 raṇe = in battle
+VA-SAN0277	7:19:0	here	many	part	
+VA-SAN0277	10:42:1	here	much	part	
+VA-SAN0277	11:6:2	here	many	part	
+VA-SAN0277	11:23:2	here	many	part	
+VA-SAN0277	11:23:4	here	many	part	
+VA-SAN0277	11:23:5	here	many	part	
+VA-SAN0277	11:23:6	here	many	part	
+VA-SAN0277	11:28:2	here	many	part	
+VA-SAN0278	7:23:5	here	to go	part	
+VA-SAN0278	7:23:7	here	to go	part	
+VA-SAN0278	7:27:6	here	to go	part	
+VA-SAN0278	8:5:9	here	to go	part	
+VA-SAN0278	8:8:6	here	to go	part	
+VA-SAN0278	8:13:7	here	to go	part	
+VA-SAN0278	8:23:6	here	to go	part	
+VA-SAN0278	8:26:7	here	to go	part	
+VA-SAN0278	9:7:3	here	to go	part	
+VA-SAN0278	9:25:0	here	to go	part	
+VA-SAN0278	9:25:3	here	to go	part	
+VA-SAN0278	9:25:6	here	to go	part	
+VA-SAN0278	9:25:8	here	to go	part	
+VA-SAN0278	9:32:10	here	to go	part	
+VA-SAN0286	*	one-sense	-		"attain to" and "reach" say one sense; every place = reaching a state or Me
+VA-SAN0304	7:19:8	here	very	part	
+VA-SAN0304	9:2:5	here	very	part	
+VA-SAN0304	9:30:1	here	very	part	
+VA-SAN0304	11:52:1	here	very	part	
+VA-SAN0316	10:34:4	here	speech	part	
+VA-SAN0320	10:9:9	here	rejoice	part	
+VA-SAN0320	12:4:7	here	delight in	part	
+VA-SAN0324	7:23:1	here	result	part	
+VA-SAN0324	8:28:5	here	result	part	
+VA-SAN0324	9:26:2	here	fruit	part	
+VA-SAN0324	9:28:0	here	result	part	
+VA-SAN0324	12:11:3	here	result	part	
+VA-SAN0324	12:12:4	here	result	part	
+VA-SAN0350	9:33:1	here	brahmin	part	
+VA-SAN0386	9:33:0	here	how	form	
+VA-SAN0398	12:4:1	here	everywhere	part	
+VA-SAN0400	9:28:0	here	good	part	
+VA-SAN0400	12:17:9	here	good	part	
+VA-SAN0413	8:21:7	here	turn back	part	
+VA-SAN0413	8:25:9	here	turn back	part	
+VA-SAN0413	9:3:6	here	turn back	part	
+VA-SAN0419	9:8:7	here	power	part	
+VA-SAN0432	8:11:8	here	practise, do	part	
+VA-SAN0463	12:13:7	here	free from egotism	part	
+VA-SAN0493	8:2:2	here	here	part	
+VA-SAN0493	8:4:4	here	here	part	
+VA-SAN0493	8:5:10	here	in this matter	part	
+VA-SAN0493	10:7:11	here	in this matter	part	
+VA-SAN0532	7:11:0	here	strength	def	
+VA-SAN0532	8:10:4	here	power	def	
+VA-SAN0540	9:17:4	here	grandfather	new	
+VA-SAN0703	7:13:3	here	to bewilder	part	
+VA-SAN0722	7:4:10	here	nature	part	
+VA-SAN0722	7:5:1	here	nature	part	
+VA-SAN0722	7:20:5	here	nature	part	
+VA-SAN0722	9:7:2	here	nature	part	
+VA-SAN0722	9:8:0	here	nature	part	
+VA-SAN0722	9:8:7	here	nature	part	
+VA-SAN0722	9:10:1	here	nature	part	
+VA-SAN0722	9:12:6	here	nature	part	
+VA-SAN0722	9:13:4	here	nature	part	
+VA-SAN0722	11:51:11	here	nature	part	
+VA-SAN0723	7:13:0	none	-		single general sense fits
+VA-SAN0723	7:14:2	none	-		single general sense fits
+VA-SAN0725	8:5:3	here	remember	part	
+VA-SAN0725	8:6:3	here	to think of	def	
+VA-SAN0725	8:14:4	here	to think of	def	
+VA-SAN0745	8:6:10	here	imbue	new	
+VA-SAN0784	8:11:11	here	summary	new	
+VA-SAN0821	9:21:11	here	to come	part	
+VA-SAN0844	7:11:6	here	descendants of Bharata	new	
+VA-SAN0844	7:16:9	here	descendants of Bharata	new	
+VA-SAN0844	8:23:10	here	descendants of Bharata	new	
+VA-SAN0846	7:2:2	here	understanding	part	
+VA-SAN0846	9:1:7	here	understanding	part	
+VA-SAN0879	7:9:8	here	austerity	part	
+VA-SAN0879	8:28:2	here	austerity	part	
+VA-SAN0879	10:5:2	here	austerity	part	
+VA-SAN0879	11:48:5	here	austerity	part	
+VA-SAN0879	11:53:2	here	austerity	part	
+VA-SAN0881	7:16:1	here	adore	part	
+VA-SAN0881	7:28:7	here	adore	part	
+VA-SAN0881	9:13:5	here	adore	part	
+VA-SAN0881	9:29:8	here	adore	part	
+VA-SAN0881	9:30:2	here	adore	part	
+VA-SAN0881	9:33:8	here	adore	part	
+VA-SAN0881	10:8:8	here	adore	part	
+VA-SAN0881	10:10:2	here	adore	part	
+VA-SAN0892	10:6:2	here	ancient	part	
+VA-SAN0892	11:6:2	here	before	new	
+VA-SAN0892	11:45:0	here	before	new	
+VA-SAN0892	11:47:12	here	before	new	
+VA-SAN0908	10:9:0	here	mind	part	
+VA-SAN0908	12:9:1	here	mind	part	
+VA-SAN0916	*	one-sense	-		"entire" and "whole" say one sense at every place
+VA-SAN0935	9:34:8	here	final aim	part	
+VA-SAN0975	9:28:3	none	-		single general sense fits
+VA-SAN1024	7:27:5	here	creation	part	
+VA-SAN1024	10:32:0	here	creation	part	
+VA-SAN1056	7:29:0	here	release from	def	
+VA-SAN1066	10:4:4	here	tranquillity	part	
+VA-SAN1066	11:24:12	here	tranquillity	part	
+VA-SAN1099	11:14:6	here	the head	part	
+VA-SAN1104	*	one-sense	-		"direction" and "quarter" are one sense (the quarters of the sky) at every place
+VA-SAN1123	8:12:4	here	to hold back	part	
+VA-SAN1182	10:42:0	here	rather	part	
+VA-SAN1203	7:5:0	here	from hence	part	
+VA-SAN1206	*	one-sense	-		"know" and "understand" say one sense (take as known) at both places
+VA-SAN1247	7:21:4	here	form	part	
+VA-SAN1247	9:11:4	here	body	part	
+VA-SAN1270	8:4:1	here	perishable	part	
+VA-SAN1275	*	one-sense	-		"go forth" and "set out" say one sense (departing at death) at every place
+VA-SAN1276	*	one-sense	-		"remember" and "recollect" are one sense
+VA-SAN1282	*	one-sense	-		"fine" and "minute" are one sense (subtle, small)
+VA-SAN1293	8:13:2	here	to utter or pronounce a sound	part	
+VA-SAN1298	8:16:0	here	(prep.) up to	part	
+VA-SAN1309	8:23:2	here	non-return to a body	part	
+VA-SAN1309	8:26:7	here	non-return to a body	part	
+VA-SAN1316	*	one-sense	-		"lunar" and "relating to the moon" are one sense
+VA-SAN1322	8:28:6	here	to ordain	def	
+VA-SAN1333	9:5:7	here	bearing	part	
+VA-SAN1344	*	one-sense	-		"disesteem" and "have a low opinion of" are one sense
+VA-SAN1352	*	one-sense	-		"glorify" and "praise" are one sense
+VA-SAN1370	9:18:3	here	dwelling	part	
+VA-SAN1381	9:20:10	here	heaven	part	
+VA-SAN1381	11:12:0	here	the sky	part	
+VA-SAN1383	9:21:6	here	merit	part	
+VA-SAN1397	9:25:9	here	worshipper	part	
+VA-SAN1397	9:34:3	here	worshipper	part	
+VA-SAN1398	*	one-sense	-		"a flower" and "blossom" are one sense
+VA-SAN1408	9:32:3	here	to go to for refuge	part	
+VA-SAN1417	*	one-sense	-		"patience" and "forbearance" are one sense at both places
+VA-SAN1421	10:4:9	here	absence or removal of fear	part	
+VA-SAN1431	10:7:8	here	unshakable	part	
+VA-SAN1449	*	one-sense	-		"wholly" and "totally" are one sense
+VA-SAN1452	10:18:0	here	full detail	part	
+VA-SAN1452	10:19:9	here	extent	part	
+VA-SAN1452	10:40:8	here	extent	part	
+VA-SAN1474	10:23:7	here	a peaked mountain	part	
+VA-SAN1503	*	one-sense	-		"a snake" and "serpent" are one sense
+VA-SAN1521	*	one-sense	-		"a large fish" and "a fish" are one sense (fishes generally)
+VA-SAN1542	10:38:0	here	rod	part	
+VA-SAN1555	*	one-sense	-		"favour" and "kindness" are one sense
+VA-SAN1565	*	one-sense	-		"of various sorts" and "multiform" are one sense
+VA-SAN1568	11:6:2	here	unseen	part	
+VA-SAN1568	11:45:0	here	unseen	part	
+VA-SAN1571	11:10:0	here	the mouth	part	
+VA-SAN1571	11:16:0	here	the mouth	part	
+VA-SAN1571	11:19:5	here	the mouth	part	
+VA-SAN1571	11:23:2	here	the mouth	part	
+VA-SAN1571	11:27:0	here	the mouth	part	
+VA-SAN1571	11:28:9	here	the mouth	part	
+VA-SAN1571	11:29:12	here	the mouth	part	
+VA-SAN1578	11:11:1	here	unguent so used	part	
+VA-SAN1600	*	one-sense	-		"bright" and "splendid" are one sense
+VA-SAN1606	11:18:4	here	universe	part	
+VA-SAN1606	11:19:7	here	universe	part	
+VA-SAN1606	11:22:5	here	the Viśvedevas	part	
+VA-SAN1606	11:38:3	here	universe	part	
+VA-SAN1606	11:38:14	here	universe	part	
+VA-SAN1606	11:47:8	here	universe	part	
+VA-SAN1608	11:19:0	here	power	def	
+VA-SAN1608	11:40:8	here	power	def	
+VA-SAN1611	11:20:7	here	terrible	part	
+VA-SAN1611	11:30:6	here	fierce, mighty	part	
+VA-SAN1611	11:31:3	here	terrible	part	
+VA-SAN1611	11:48:5	here	fierce, mighty	part	
+VA-SAN1619	*	one-sense	-		"to praise" and "to celebrate" are one sense
+VA-SAN1627	11:23:4	here	the thigh	part	
+VA-SAN1629	*	one-sense	-		"a large tooth" and "tusk" are one sense (fangs) at every place
+VA-SAN1635	11:25:12	here	shelter	part	
+VA-SAN1647	*	one-sense	-		"reduce to powder" and "pulverise" are one sense
+VA-SAN1662	*	one-sense	-		"burn brightly" and "blaze" are one sense
+VA-SAN1669	11:31:14	here	activity	part	
+VA-SAN1674	*	one-sense	-		"before" and "formerly" are one sense
+VA-SAN1684	11:36:5	here	celebration	part	
+VA-SAN1695	*	one-sense	-		"unmeasured" and "boundless" are one sense
+VA-SAN1703	*	one-sense	-		"jest" and "joke" are one sense
+VA-SAN1710	11:43:7	here	surpassing	part	
+VA-SAN1715	11:44:4	here	to praise	part	
+VA-SAN1725	11:49:9	here	to cease	part	
+VA-SAN1737	12:3:1	here	to define	part	
+#DONE entries=111 one_sense=26 here_lines=367 none=3

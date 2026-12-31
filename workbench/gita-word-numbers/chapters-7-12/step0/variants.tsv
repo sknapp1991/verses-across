@@ -1,0 +1,8 @@
+at	ours	dcs	kind	what we think
+7:11:1	बलवतामस्मि (balavatām asmi)	balavatāṃ cāhaṃ	reading	our print reads "balaṃ balavatām asmi" (I am the strength of the strong), DCS's edition "balaṃ balavatāṃ cāhaṃ" (and I [am]); pass A's ca and mad do not fit our word; ruled like the rest
+8:7:5	मामेवैष्यस्यसंशयम् (... asaṃśayam)	... asaṃśayaḥ	reading	accusative/adverb asaṃśayam (ours) against nominative asaṃśayaḥ (DCS); the same lemma either way
+11:20:7-11:20:8	रूपमुग्रं तवेदम् (rūpam ugraṃ tavedam)	rūpam idaṃ tavograṃ	word order	the same words (rūpa, ugra, tvad, idam) in another order, so per-word lemmas differ; ruled like the rest
+11:34:14	युद्ध्यस्व (yuddhyasva)	yudhyasva	likely typing slip	our print elsewhere has युध्यस्व (2:18, 3:30) and युध्य (8:7); the doubled द्ध looks like a slip for युध्यस्व; lemma yudh either way; logged in docs/errata/gita-sanskrit-besant.md, text not changed
+12:7:4-12:7:5	न चिरात्पार्थ (na cirāt pārtha)	nacirāt pārtha	spacing	as 5:6: our print writes na cirāt as two words, DCS one lemma nacirāt; DCS's token lands on our second word only
+12:14:6	मे (me)	mad (in madbhaktaḥ)	reading	ours "yo me bhaktaḥ" (who, my devotee), DCS "yo madbhaktaḥ" (one compound); the same lemma mad either way
+12:18:6	मानपमानयोः (mānapamānayoḥ)	mānāvamānayoḥ	likely typing slip + reading	ours lacks the long ā of the sandhi māna + apamāna (मानापमानयोः); apamāna (ours) against avamāna (DCS) is the same reading difference as 6:7; logged in docs/errata/gita-sanskrit-besant.md, text not changed

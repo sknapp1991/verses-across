@@ -1,0 +1,348 @@
+id	translit	action	new_gloss	drop_def	reason
+VA-SAN1422	ahiṃsā	gloss	harmlessness; non-injury		gloss too long
+VA-SAN1423	tā	drop		1	grammar note
+VA-SAN1424	tuṣṭi	keep			
+VA-SAN1425	yaśas	keep			
+VA-SAN1426	pṛthagvidha	keep			
+VA-SAN1427	saptan	keep			
+VA-SAN1428	catur	keep			
+VA-SAN1429	mānasa	gloss	mental; mind-born		10:6 mind-born; 'belonging to the spirit' misleading
+VA-SAN1430	vibhūti	keep			
+VA-SAN1431	avikampa	keep			
+VA-SAN1432	samanvi	keep			
+VA-SAN1433	bodhay	keep			
+VA-SAN1434	satata	keep			
+VA-SAN1435	upayā	keep			
+VA-SAN1436	anukampā	keep			
+VA-SAN1437	bhāsvat	keep			
+VA-SAN1438	ādideva	keep			
+VA-SAN1439	nārada	gloss	Nārada (a divine sage)		name of the devarṣi, not Viśvāmitra's son
+VA-SAN1440	asita	keep			
+VA-SAN1441	devala	keep			
+VA-SAN1442	vyāsa	keep			
+VA-SAN1443	ṛta	keep			
+VA-SAN1444	dānava	gloss	a Dānava (class of demons)		gloss too long
+VA-SAN1445	bhūtabhāvana	keep			
+VA-SAN1446	bhūteśa	keep			
+VA-SAN1447	devadeva	keep			
+VA-SAN1448	jagatpati	gloss	lord of the world		Brahmā not meant
+VA-SAN1449	aśeṣeṇa	keep			
+VA-SAN1450	vyāp	keep			
+VA-SAN1451	paricintay	keep			
+VA-SAN1452	vistara	gloss	extent; full detail		places: in detail, extent
+VA-SAN1453	tṛpti	keep			
+VA-SAN1454	hanta	gloss	well!; come now		gloss too long
+VA-SAN1455	prādhānya	keep			
+VA-SAN1456	kuruśreṣṭha	gloss	name of Arjuna		Yudhiṣṭhira not meant
+VA-SAN1457	āśaya	keep			
+VA-SAN1458	viṣṇu	keep			
+VA-SAN1459	ravi	gloss	the sun		gloss too long
+VA-SAN1460	aṃśumant	keep			
+VA-SAN1461	marīci	gloss	Marīci (chief of the Maruts)		Prajāpati/star not meant
+VA-SAN1462	marut	gloss	the Maruts (storm-gods)		gloss too long
+VA-SAN1463	nakṣatra	gloss	star; lunar asterism		'the sun' misleading
+VA-SAN1464	sāmaveda	keep			
+VA-SAN1465	vāsava	gloss	name of Indra		son of Vasu not meant
+VA-SAN1466	cetanā	keep			
+VA-SAN1467	rudra	keep			
+VA-SAN1468	śaṃkara	keep			
+VA-SAN1469	vitteśa	keep			
+VA-SAN1470	yakṣa	keep			
+VA-SAN1471	rakṣas	gloss	an evil being or demon		Rākṣasa is a derivative
+VA-SAN1472	vasu	gloss	the Vasus (class of gods)		'dwelling' not meant
+VA-SAN1473	meru	gloss	Meru (the mythic mountain)		temple not meant
+VA-SAN1474	śikharin	keep			
+VA-SAN1475	purodhas	keep			
+VA-SAN1476	mukhya	keep			
+VA-SAN1477	bṛhaspati	gloss	Bṛhaspati (priest of the gods)		planet not meant
+VA-SAN1478	nī	gloss	leader		senānī = army leader
+VA-SAN1479	skanda	keep			
+VA-SAN1480	saras	keep			
+VA-SAN1481	sāgara	keep			
+VA-SAN1482	bhṛgu	keep			
+VA-SAN1483	gir	keep			
+VA-SAN1484	japa	gloss	muttered prayer; muttering prayers		gloss too long
+VA-SAN1485	sthāvara	keep			
+VA-SAN1486	himālaya	keep			
+VA-SAN1487	aśvattha	keep			
+VA-SAN1488	vṛkṣa	gloss	a tree		gloss too long
+VA-SAN1489	gandharva	gloss	a Gandharva (celestial musician)		clearer
+VA-SAN1490	citraratha	keep			
+VA-SAN1491	siddha	gloss	a Siddha (perfected being)		gloss too long
+VA-SAN1492	kapila	keep			
+VA-SAN1493	uccaiḥśravas	keep			
+VA-SAN1494	aśva	keep			
+VA-SAN1495	airāvata	keep			
+VA-SAN1496	gaja	gloss	an elephant		gloss too long
+VA-SAN1497	narādhipa	keep			
+VA-SAN1498	āyudha	keep			
+VA-SAN1499	vajra	gloss	thunderbolt (of Indra)		diamond not meant
+VA-SAN1500	dhenu	gloss	a cow; milch cow		offering not meant
+VA-SAN1501	prajana	keep			
+VA-SAN1502	kandarpa	gloss	Kandarpa (Kāma, god of love)		name, clearer
+VA-SAN1503	sarpa	keep			
+VA-SAN1504	vāsuki	gloss	Vāsuki (serpent king)		'divine being' vague
+VA-SAN1505	ananta	gloss	Ananta (serpent Śeṣa); the Infinite		10:29 is Śeṣa; 11:37 address
+VA-SAN1506	nāga	keep			
+VA-SAN1507	varuṇa	gloss	Varuṇa (god of waters)		the ocean not meant
+VA-SAN1508	yādas	keep			
+VA-SAN1509	aryaman	keep			
+VA-SAN1510	yama	keep			
+VA-SAN1511	prahlāda	keep			
+VA-SAN1512	daitya	keep			
+VA-SAN1513	kalay	keep			
+VA-SAN1514	mṛga	keep			
+VA-SAN1515	mṛgendra	gloss	a lion		Leo not meant
+VA-SAN1516	vainateya	gloss	name of Garuḍa		metron. note not a gloss
+VA-SAN1517	pakṣin	keep			
+VA-SAN1518	pavana	keep			
+VA-SAN1519	rāma	keep			
+VA-SAN1520	śastrabhṛt	drop		1	cross-reference, not a meaning
+VA-SAN1521	jhaṣa	keep			
+VA-SAN1522	makara	gloss	a sea-monster (crocodile)		insect not meant
+VA-SAN1523	srotas	keep			
+VA-SAN1524	jāhnavī	keep			
+VA-SAN1525	akāra	keep			
+VA-SAN1526	dvaṃdva	gloss	copulative compound		'Dvaṃdva' not English
+VA-SAN1527	sāmāsika	gloss	relating to compounds		'Sanskrit compound' imprecise
+VA-SAN1528	hara	keep			
+VA-SAN1529	nārī	keep			
+VA-SAN1530	medhā	keep			
+VA-SAN1531	bṛhatsāman	keep			
+VA-SAN1532	gāyatrī	gloss	the Gāyatrī metre		gloss too long
+VA-SAN1533	chandas	keep			
+VA-SAN1534	mārgaśīrṣa	keep			
+VA-SAN1535	ṛtu	keep			
+VA-SAN1536	kusumākara	keep			
+VA-SAN1537	dyūta	keep			
+VA-SAN1538	chalay	keep			
+VA-SAN1539	sattvavat	keep			
+VA-SAN1540	vṛṣṇi	keep			
+VA-SAN1541	uśanas	gloss	Uśanas (the sage Kāvya)		planet not meant
+VA-SAN1542	daṇḍa	keep			
+VA-SAN1543	damay	keep			
+VA-SAN1544	nīti	keep			
+VA-SAN1545	jigīṣ	keep			
+VA-SAN1546	mauna	keep			
+VA-SAN1547	vinā	keep			
+VA-SAN1548	carācara	keep			
+VA-SAN1549	uddeśa	keep			
+VA-SAN1550	vibhūtimat	keep			
+VA-SAN1551	ūrjay	keep			
+VA-SAN1552	avagam	keep			
+VA-SAN1553	aṃśa	keep			
+VA-SAN1554	viṣṭambh	keep			
+VA-SAN1555	anugraha	keep			
+VA-SAN1556	apyaya	keep			
+VA-SAN1557	vistaraśaḥ	keep			
+VA-SAN1558	kamala	keep			
+VA-SAN1559	akṣa	keep			
+VA-SAN1560	māhātmya	keep			
+VA-SAN1561	parameśvara	keep			
+VA-SAN1562	darśay	keep			
+VA-SAN1563	śataśas	keep			
+VA-SAN1564	sahasraśas	keep			
+VA-SAN1565	nānāvidha	keep			
+VA-SAN1566	ākṛti	gloss	form; shape		'constituent part' not meant
+VA-SAN1567	aśvin	keep			
+VA-SAN1568	adṛṣṭa	keep			
+VA-SAN1569	ekastha	keep			
+VA-SAN1570	hari	keep			
+VA-SAN1571	vaktra	keep			
+VA-SAN1572	nayana	keep			
+VA-SAN1573	adbhuta	keep			
+VA-SAN1574	ābharaṇa	gloss	ornament		'decorating' not meant
+VA-SAN1575	mālya	keep			
+VA-SAN1576	ambara	gloss	garment; clothes		sky not meant at 11:11
+VA-SAN1577	dhara	keep			
+VA-SAN1578	anulepana	keep			
+VA-SAN1579	yugapad	keep			
+VA-SAN1580	bhās	keep			
+VA-SAN1581	pravibhaj	keep			
+VA-SAN1582	anekadhā	drop		2	garbled
+VA-SAN1583	vismaya	keep			
+VA-SAN1584	hṛṣ	keep			
+VA-SAN1585	roman	gloss	hair of the body		gloss too long
+VA-SAN1586	praṇam	keep			
+VA-SAN1587	añjali	gloss	joined hands in reverence		gloss too long
+VA-SAN1588	saṃgha	gloss	host; multitude		'heap' not meant
+VA-SAN1589	īśa	keep			
+VA-SAN1590	kamalāsanastha	keep			
+VA-SAN1591	uraga	keep			
+VA-SAN1592	udara	keep			
+VA-SAN1593	netra	keep			
+VA-SAN1594	viśveśvara	keep			
+VA-SAN1595	viśvarūpa	keep			
+VA-SAN1596	kirīṭin	keep			
+VA-SAN1597	gadin	keep			
+VA-SAN1598	cakrin	keep			
+VA-SAN1599	rāśi	keep			
+VA-SAN1600	dīptimat	keep			
+VA-SAN1601	durnirīkṣya	keep			
+VA-SAN1602	samantāt	keep			
+VA-SAN1603	dīp	keep			
+VA-SAN1604	arka	keep			
+VA-SAN1605	dyuti	gloss	brightness; splendour		'as a goddess' not meant
+VA-SAN1606	viśva	gloss	all; universe; the Viśvedevas		places mostly 'universe'
+VA-SAN1607	goptṛ	keep			
+VA-SAN1608	vīrya	keep			
+VA-SAN1609	hutāśa	keep			
+VA-SAN1610	dyāvāpṛthivī	keep			
+VA-SAN1611	ugra	gloss	fierce; terrible; severe		places: terrible form, severe austerities
+VA-SAN1612	lokatraya	keep			
+VA-SAN1613	pravyath	keep			
+VA-SAN1614	adas	drop		1	German
+VA-SAN1615	bhī	keep			
+VA-SAN1616	prāñjali	gloss	with joined palms (in reverence)		gloss too long
+VA-SAN1617	gṛ	gloss	to praise; to invoke		gṛṇanti = praise
+VA-SAN1618	svasti	keep			
+VA-SAN1619	stu	keep			
+VA-SAN1620	stuti	keep			
+VA-SAN1621	puṣkala	keep			
+VA-SAN1622	sādhya	gloss	the Sādhyas (class of celestials)		god of love not meant
+VA-SAN1623	ūṣmapa	gloss	Ūṣmapas (a class of manes)		fire not meant
+VA-SAN1624	asura	keep			
+VA-SAN1625	vīkṣ	keep			
+VA-SAN1626	vismi	keep			
+VA-SAN1627	ūru	keep			
+VA-SAN1628	pāda	gloss	the foot		gloss too long
+VA-SAN1629	daṃṣṭra	keep			
+VA-SAN1630	karāla	keep			
+VA-SAN1631	spṛś	keep			
+VA-SAN1632	vyādā	drop		3	German
+VA-SAN1633	ānana	keep			
+VA-SAN1634	saṃnibha	keep			
+VA-SAN1635	śarman	keep			
+VA-SAN1636	deveśa	keep			
+VA-SAN1637	jagannivāsa	gloss	abode of the world		name list not a gloss
+VA-SAN1638	avanipāla	keep			
+VA-SAN1639	sūtaputra	keep			
+VA-SAN1640	asmadīya	keep			
+VA-SAN1641	yodha	keep			
+VA-SAN1642	tvar	keep			
+VA-SAN1643	bhayānaka	keep			
+VA-SAN1644	vilag	keep			
+VA-SAN1645	daśana	keep			
+VA-SAN1646	saṃdṛś	gloss	to behold; (pass.) to be seen		places: are seen
+VA-SAN1647	cūrṇay	keep			
+VA-SAN1648	uttamāṅga	keep			
+VA-SAN1649	nadī	gloss	a river		gloss too long
+VA-SAN1650	ambu	keep			
+VA-SAN1651	abhimukha	keep			
+VA-SAN1652	dru	keep			
+VA-SAN1653	vīra	gloss	hero; warrior		'man' not meant
+VA-SAN1654	abhivijval	keep			
+VA-SAN1655	pradīp	keep			
+VA-SAN1656	jvalana	keep			
+VA-SAN1657	pataṃga	gloss	flying insect; moth		places: moths to flame
+VA-SAN1658	samṛdh	keep			
+VA-SAN1659	lelih	keep			
+VA-SAN1660	gras	keep			
+VA-SAN1661	vadana	gloss	mouth		'speaking' not meant
+VA-SAN1662	jval	keep			
+VA-SAN1663	āpūray	gloss	to fill		inhale not meant
+VA-SAN1664	pratap	keep			
+VA-SAN1665	ākhyā	keep			
+VA-SAN1666	namas	keep			
+VA-SAN1667	vara	keep			
+VA-SAN1668	prajñā	keep			
+VA-SAN1669	pravṛtti	keep			
+VA-SAN1670	pravṛdh	keep			
+VA-SAN1671	samāhṛ	keep			
+VA-SAN1672	ṛte	keep			
+VA-SAN1673	pratyanīka	keep			
+VA-SAN1674	pūrvam	keep			
+VA-SAN1675	mātra	keep			
+VA-SAN1676	savyasācin	gloss	name of Arjuna		Kṛṣṇa not meant
+VA-SAN1677	jayadratha	gloss	Jayadratha (Sindhu king)		gloss too long
+VA-SAN1678	vyath	gloss	to be distressed; to waver		mā vyathiṣṭhāḥ = do not be distressed
+VA-SAN1679	sapatna	keep			
+VA-SAN1680	kṛtāñjali	gloss	with joined palms in reverence		gloss too long
+VA-SAN1681	vip	keep			
+VA-SAN1682	kirīṭin	keep			
+VA-SAN1683	gadgada	keep			
+VA-SAN1684	prakīrti	keep			
+VA-SAN1685	anurañj	keep			
+VA-SAN1686	nam	gloss	to bow down		'subject' not meant
+VA-SAN1687	ādikartṛ	keep			
+VA-SAN1688	vettṛ	keep			
+VA-SAN1689	śaśāṅka	gloss	the moon		camphor not meant
+VA-SAN1690	prapitāmaha	keep			
+VA-SAN1691	kṛtvas	gloss	times (after numerals)		'-fold' less fit for 'a thousand times'
+VA-SAN1692	purastāt	keep			
+VA-SAN1693	pṛṣṭhatas	keep			
+VA-SAN1694	sarva	keep			
+VA-SAN1695	amita	keep			
+VA-SAN1696	vikrama	gloss	valour; prowess		'step' not meant
+VA-SAN1697	samāp	keep			
+VA-SAN1698	he	drop		1	German
+VA-SAN1699	yādava	keep			
+VA-SAN1700	mahiman	keep			
+VA-SAN1701	pramāda	keep			
+VA-SAN1702	praṇaya	keep			
+VA-SAN1703	avahāsa	keep			
+VA-SAN1704	asatkṛ	keep			
+VA-SAN1705	śayyā	keep			
+VA-SAN1706	bhojana	keep			
+VA-SAN1707	samakṣa	gloss	in sight of; in presence		gloss too long
+VA-SAN1708	kṣāmay	keep			
+VA-SAN1709	pūjay	keep			
+VA-SAN1710	abhyadhika	keep			
+VA-SAN1711	apratima	keep			
+VA-SAN1712	prabhāva	keep			
+VA-SAN1713	praṇidhā	keep			
+VA-SAN1714	prasāday	gloss	to propitiate; to seek grace		prasādaye = I seek your grace
+VA-SAN1715	īḍ	keep			
+VA-SAN1716	gadin	keep			
+VA-SAN1717	bhuja	keep			
+VA-SAN1718	sahasrabāhu	keep			
+VA-SAN1719	viśvamūrti	keep			
+VA-SAN1720	adhyayana	keep			
+VA-SAN1721	evaṃrūpa	keep			
+VA-SAN1722	pravīra	keep			
+VA-SAN1723	vyathā	keep			
+VA-SAN1724	īdṛś	keep			
+VA-SAN1725	vyape	gloss	to depart; to cease		vyapetabhīḥ = fear gone
+VA-SAN1726	svaka	keep			
+VA-SAN1727	āśvāsay	keep			
+VA-SAN1728	saumya	keep			
+VA-SAN1729	vapus	keep			
+VA-SAN1730	idānīm	keep			
+VA-SAN1731	saṃvṛt	keep			
+VA-SAN1732	durdarśa	keep			
+VA-SAN1733	kāṅkṣin	keep			
+VA-SAN1734	evaṃvidha	keep			
+VA-SAN1735	nirvaira	keep			
+VA-SAN1736	vittama	keep			
+VA-SAN1737	nirdiś	gloss	to point out; to define		anirdeśya = indefinable
+VA-SAN1738	saṃniyam	keep			
+VA-SAN1739	kleśa	keep			
+VA-SAN1740	adhikatara	keep			
+VA-SAN1741	dehavat	keep			
+VA-SAN1742	samuddhartṛ	keep			
+VA-SAN1743	niveśay	keep			
+VA-SAN1744	nivas	keep			
+VA-SAN1745	ūrdhvam	keep			
+VA-SAN1746	asamartha	keep			
+VA-SAN1747	aśakta	keep			
+VA-SAN1748	tyāga	keep			
+VA-SAN1749	dhyāna	keep			
+VA-SAN1750	anantaram	gloss	immediately after		trailing '...'
+VA-SAN1751	dveṣṭṛ	keep			
+VA-SAN1752	maitra	keep			
+VA-SAN1753	karuṇa	keep			
+VA-SAN1754	kṣamin	keep			
+VA-SAN1755	amarṣa	keep			
+VA-SAN1756	udvega	keep			
+VA-SAN1757	anapekṣa	keep			
+VA-SAN1758	dakṣa	keep			
+VA-SAN1759	udās	gloss	to sit apart; be indifferent		udāsīna = unconcerned
+VA-SAN1760	ārambha	keep			
+VA-SAN1761	parityāgin	keep			
+VA-SAN1762	bhaktimat	keep			
+VA-SAN1763	tulya	keep			
+VA-SAN1764	nindā	keep			
+VA-SAN1765	maunin	keep			
+VA-SAN1766	aniketa	keep			
+VA-SAN1767	atīva	keep			
+#DONE 346 keep=269 gloss=71 drop=6

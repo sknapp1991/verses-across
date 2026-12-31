@@ -1,11 +1,14 @@
 /**
- * Bhagavad Gita word numbers, second batch: chapters 1, 3, 4, 5, 6 (workbench/gita-word-numbers/chapters-1-3-6/).
+ * Bhagavad Gita word numbers, the batch records after chapter 2: chapters 1, 3, 4, 5, 6 (workbench/gita-word-numbers/
+ * chapters-1-3-6/) and chapters 7-12 (chapters-7-12/), chosen with GITA_BATCH (below).
  * The same method as chapter 2 (scripts/gita-words/run.mts, which this file does not import: run.mts runs its own
  * steps on import). Places are "ch:v:i". Nothing here writes into data/ except `ship`, which refuses unless this
  * batch's RESULTS.json says readyToShip.
  *   npx tsx scripts/gita-words/batch.mts <step>
  * Steps, in order: freeze | step0 | pass-a | packet-b | compare | merge | plant | score | apply-check | merge |
- *   gloss-packet | apply-gloss-pass | merge | j-packets | apply-j | merge | sample-words | sample-ai | ship
+ *   gloss-packet | apply-gloss-pass | merge | j-packets | apply-j | merge | [7-12: here-packets | apply-here |
+ *   apply-here-scan] | sample-words | sample-ai | ship (then here.mts build)
+ * Batch 7-12: GITA_BATCH=7-12 npx tsx scripts/gita-words/batch.mts <step>
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -13,9 +16,25 @@ import os from "node:os";
 import { deva, draw, iast, lemmaKey, rel, rng, sha256, verses, WB as WB2, words } from "./lib.mjs";
 import { dictionary, mapChapter, readChapter, RAW, sandhiedSurface, senses, sounds, type DSent, type Mapped } from "./dcs.mjs";
 
-export const CHAPTERS = [1, 3, 4, 5, 6];
-export const WB = path.join(WB2, "chapters-1-3-6");
-const KEY_DIR = path.join(os.homedir(), ".gita-word-plants", "ch1-3-6");
+/**
+ * Which batch record (env GITA_BATCH): "1-3-6" (the second batch, default) or "7-12" (the third,
+ * workbench/gita-word-numbers/chapters-7-12/). Each has its own folder, bar, plants key and readyToShip.
+ * In "7-12" a shared entry's general short meaning is never changed (its FORMAT.md, "Shared entries"): a fix to one is
+ * logged in shared-kept.tsv and its places get here meanings instead (round l of that record).
+ */
+export const BATCH = process.env.GITA_BATCH ?? "1-3-6";
+type Conf = { chapters: number[]; dir: string; key: string; earlier: number[]; sharedFrozen: boolean; lastIdAtFreeze: number };
+const CONFS: Record<string, Conf> = {
+  "1-3-6": { chapters: [1, 3, 4, 5, 6], dir: "chapters-1-3-6", key: "ch1-3-6", earlier: [2], sharedFrozen: false, lastIdAtFreeze: 471 },
+  "7-12": { chapters: [7, 8, 9, 10, 11, 12], dir: "chapters-7-12", key: "ch7-12", earlier: [1, 2, 3, 4, 5, 6], sharedFrozen: true, lastIdAtFreeze: 1194 },
+};
+if (!CONFS[BATCH]) throw new Error(`unknown GITA_BATCH ${BATCH}`);
+const CONF: Conf = CONFS[BATCH];
+export const CHAPTERS = CONF.chapters;
+/** An entry the site had before this batch (ids up to the last one given at its freeze): a "shared" entry. */
+const sharedAtFreeze = (id: string) => Number(id.slice(6)) <= CONF.lastIdAtFreeze;
+export const WB = path.join(WB2, CONF.dir);
+const KEY_DIR = path.join(os.homedir(), ".gita-word-plants", CONF.key);
 const LEX = rel("data", "lexicon", "sanskrit-va.json");
 const LEXB = path.join(WB, "lexicon.json");
 const TAGS = rel("data", "strongs", "sanskrit", "gita.json");
@@ -48,7 +67,7 @@ function freeze() {
     const keys = draw(allKeys(), kinds.length, bar.plants.seed);
     const order = draw(kinds, kinds.length, `${bar.plants.seed}/kinds`);
     const body = {
-      about: "Gita ch 1, 3-6 word numbers: where the planted errors go (ch:verse:word index from 0) and their kind. Realised on the final tags by scripts/gita-words/batch.mts plant, by the rules in ../passbar.json plants.rules, within the word's chapter.",
+      about: `Gita ch ${CHAPTERS.join(", ")} word numbers: where the planted errors go (ch:verse:word index from 0) and their kind. Realised on the final tags by scripts/gita-words/batch.mts plant, by the rules in ../passbar.json plants.rules, within the word's chapter.`,
       seed: bar.plants.seed,
       drawnAt: new Date().toISOString(),
       plants: keys.map((k, i) => ({ n: i + 1, at: k, kind: order[i] })),
@@ -300,8 +319,11 @@ const GLOSS_FIX_FILES = [
   "f-check-rulings/gloss-fixes.tsv",
   "h-gloss-pass/gloss-fixes.tsv",
   "j-ai-gloss-recheck/gloss-fixes.tsv",
-  // round n (chapter 2's record, ../rounds/n-fixes: dharma's general meaning in MW wording; METHOD-CHANGES 14)
-  "../../rounds/n-fixes/gloss-fixes.tsv",
+  // round n (chapter 2's record, ../rounds/n-fixes: dharma's general meaning in MW wording; METHOD-CHANGES 14);
+  // batch 7-12 starts from the site's dictionary, which already has it
+  ...(BATCH === "1-3-6" ? ["../../rounds/n-fixes/gloss-fixes.tsv"] : []),
+  // batch 7-12, after its results: homographs kept apart (its METHOD-CHANGES 1)
+  ...(BATCH === "7-12" ? ["o-homograph-fixes/gloss-fixes.tsv", "p-review-fixes/gloss-fixes.tsv"] : []),
 ];
 
 export function baseLex(): Record<string, Entry> {
@@ -319,6 +341,10 @@ function merge() {
   }
   void rulings;
   const fixes = listFile(path.join(WB, "rounds", "f-check-rulings", "applied.tsv"));
+  const retags = new Map(lines(path.join(WB, "rounds", "p-review-fixes", "retag.tsv")).map((l) => {
+    const [at, from, to] = l.split("\t").map((x) => x.trim());
+    return [at, { from, to }];
+  }));
   const used = new Map<string, number>();
   const semByDcs = new Map<number, Map<number, number>>();
   for (const c of chs)
@@ -373,7 +399,7 @@ function merge() {
           idOf.set(key, id);
         }
         if (!lex[id]) {
-          if (base[id]) lex[id] = { ...base[id] };
+          if (base[id] && sharedAtFreeze(id)) lex[id] = { ...base[id] };
           else {
             const d = x.dcs ? dict.get(x.dcs) : undefined;
             const translit = d?.word ?? x.lemma;
@@ -389,7 +415,19 @@ function merge() {
         }
         o.push({ lemma: lex[id].translit, dcs: x.dcs, id });
       }
-      finals.push({ at: w.at, word: w.w, comps: o, note: !o.length ? "skip: no lemma" : r ? (fixes.has(w.at) ? "check ruling" : "ruling") : "" });
+      // batch 7-12, review round p: a member moved to another id of the same lemma (retag.tsv: at, from, to, reason)
+      const rt = retags.get(w.at);
+      if (rt)
+        for (const c of o)
+          if (c.id === rt.from) {
+            const to = base[rt.to] ?? prev[rt.to] ?? lex[rt.to];
+            if (!to || lemmaKey(to.translit) !== lemmaKey(c.lemma)) throw new Error(`retag ${w.at}: ${rt.to} is not the same lemma`);
+            c.id = rt.to;
+            c.dcs = to.dcs ?? 0;
+            if (!lex[rt.to]) lex[rt.to] = { ...to };
+          }
+      if (rt && !o.some((c) => c.id === rt.to)) throw new Error(`retag ${w.at}: ${rt.from} is not a member there`);
+      finals.push({ at: w.at, word: w.w, comps: o, note: !o.length ? "skip: no lemma" : r ? (fixes.has(w.at) ? "check ruling" : "ruling") : rt ? "review retag" : "" });
     }
   // gloss fixes by id (never by spelling)
   for (const f of GLOSS_FIX_FILES)
@@ -398,6 +436,7 @@ function merge() {
       if (!id || !g) continue;
       const e = lex[id];
       if (!e) throw new Error(`gloss fix ${f}: ${id} is not in use in this batch`);
+      if (CONF.sharedFrozen && sharedAtFreeze(id)) throw new Error(`gloss fix ${f}: ${id} is shared (its general meaning is kept in this batch; log it in shared-kept.tsv)`);
       e.gloss = g;
       e.src = e.src === "VA" ? "VA" : "DCSVA";
     }
@@ -405,6 +444,7 @@ function merge() {
     const [id, item] = l.split("\t");
     const e = lex[id];
     if (!e?.def) continue;
+    if (CONF.sharedFrozen && sharedAtFreeze(id)) throw new Error(`def drop: ${id} is shared (kept in this batch)`);
     const left = e.def.split(";").map((x) => x.trim()).filter((x) => x && x !== item);
     if (left.length) e.def = left.join("; ");
     else delete e.def;
@@ -417,11 +457,11 @@ function merge() {
     out(`current/gita-${ch}.tsv`, rows.join("\n") + "\n");
   }
   const ids = Object.keys(lex);
-  const newIds = ids.filter((i) => !base[i]);
-  const changed = ids.filter((i) => base[i] && JSON.stringify(base[i]) !== JSON.stringify(lex[i]));
+  const newIds = ids.filter((i) => !sharedAtFreeze(i));
+  const changed = ids.filter((i) => sharedAtFreeze(i) && base[i] && JSON.stringify(base[i]) !== JSON.stringify(lex[i]));
   const noGloss = Object.entries(lex).filter(([, e]) => !e.gloss).map(([k, e]) => `${k} ${e.translit}`);
   console.log(
-    `merge: ${finals.length} words, ${finals.filter((f) => !f.comps.length).length} skipped; ${ids.length} entries (${ids.length - newIds.length} shared with ch 2, ${newIds.length} new: ${newIds[0]}..${newIds[newIds.length - 1]}; ${changed.length} shared changed); src`,
+    `merge: ${finals.length} words, ${finals.filter((f) => !f.comps.length).length} skipped; ${ids.length} entries (${ids.length - newIds.length} shared with earlier chapters, ${newIds.length} new: ${newIds[0]}..${newIds[newIds.length - 1]}; ${changed.length} shared changed); src`,
     Object.values(lex).reduce((m, e) => ((m[e.src] = (m[e.src] ?? 0) + 1), m), {} as Record<string, number>),
     `no gloss: ${noGloss.join(", ") || "none"}`,
   );
@@ -447,18 +487,28 @@ const placesOf = (rows: Final[]) => {
   for (const r of rows) for (const c of r.comps) (p.get(c.id) ?? p.set(c.id, []).get(c.id)!).push(`${r.at} ${r.word}`);
   return p;
 };
-/** Chapter 2's places of an id (from ../current/gita-2.tsv), for shared entries. */
+/** The places of an id in the chapters numbered before this batch (chapter 2; for batch 7-12 also 1, 3-6), for shared entries. */
 function ch2Places(): Map<string, string[]> {
   const p = new Map<string, string[]>();
-  for (const l of lines(path.join(WB2, "current", "gita-2.tsv"))) {
-    const [at, word, comps] = l.split("\t");
+  const add = (at: string, word: string, comps: string) => {
     for (const c of comps.split("|")) {
       const id = c.split("=")[1];
-      (p.get(id) ?? p.set(id, []).get(id)!).push(`2:${at} ${word}`);
+      (p.get(id) ?? p.set(id, []).get(id)!).push(`${at} ${word}`);
     }
+  };
+  for (const l of lines(path.join(WB2, "current", "gita-2.tsv"))) {
+    const [at, word, comps] = l.split("\t");
+    add(`2:${at}`, word, comps);
   }
+  for (const ch of CONF.earlier.filter((c) => c !== 2))
+    for (const l of lines(path.join(WB2, "chapters-1-3-6", "current", `gita-${ch}.tsv`))) {
+      const [at, word, comps] = l.split("\t");
+      add(at, word, comps);
+    }
   return p;
 }
+/** Batch 7-12: a ruled fix to a shared entry's general meaning is not applied; it is kept here for round l (here meanings). */
+const isShared = (id: string) => CONF.sharedFrozen && sharedAtFreeze(id);
 
 /* ---------------------------------------------------------------- the full check */
 
@@ -540,6 +590,7 @@ function applyCheck() {
   const byAt = new Map(rows.map((r) => [r.at, r]));
   const lem = ["at\tcomponents\treason"], gl = ["id\tgloss\tat\treason"];
   const conflicts = ["id\tlemma\tapplied\tapplied_from\tnot_applied\tnot_applied_from"];
+  const kept = ["id\tlemma\truled_gloss\tat\treason"];
   for (const l of lines(path.join(dir, "rulings.tsv"))) {
     const [at, decision, kind, fix, reason] = l.split("\t").map((x) => (x ?? "").trim());
     if (decision.toLowerCase() !== "yes") continue;
@@ -551,6 +602,10 @@ function applyCheck() {
         if (!m) throw new Error(`gloss fix not "lemma = gloss": ${l}`);
         const ids = [...new Set((byAt.get(at)?.comps ?? []).filter((c) => c.lemma === m[1]).map((c) => c.id))];
         if (ids.length !== 1) throw new Error(`gloss fix for ${m[1]} at ${at}: ${ids.length} matching members`);
+        if (isShared(ids[0])) {
+          kept.push([ids[0], m[1], m[2].trim(), at, reason].join("\t"));
+          continue;
+        }
         const had = gl.find((x) => x.startsWith(`${ids[0]}\t`));
         // the first ruling for an id wins (as chapter 2); a different gloss from a later ruling is logged, not applied
         if (!had) gl.push([ids[0], m[2].trim(), at, reason].join("\t"));
@@ -561,7 +616,8 @@ function applyCheck() {
   writeFileSync(path.join(dir, "applied.tsv"), lem.join("\n") + "\n");
   writeFileSync(path.join(dir, "gloss-fixes.tsv"), gl.join("\n") + "\n");
   writeFileSync(path.join(dir, "gloss-conflicts.tsv"), conflicts.join("\n") + "\n");
-  console.log(`apply-check: ${lem.length - 1} member fixes, ${gl.length - 1} gloss fixes, ${conflicts.length - 1} later different glosses for an id not applied`);
+  if (CONF.sharedFrozen) writeFileSync(path.join(dir, "shared-kept.tsv"), kept.join("\n") + "\n");
+  console.log(`apply-check: ${lem.length - 1} member fixes, ${gl.length - 1} gloss fixes, ${conflicts.length - 1} later different glosses for an id not applied, ${kept.length - 1} shared kept`);
 }
 
 /* ---------------------------------------------------------------- round h: short-meaning pass */
@@ -579,36 +635,51 @@ function glossPacket(parts = 3) {
       const e = lex[id];
       const def = (e.def ?? "").split(";").map((x) => x.trim()).filter(Boolean);
       o.push(
-        `## ${id}  ${e.translit}  ${e.lemma}  (src ${e.src}${base[id] ? "; SHARED with chapter 2" : "; new in this batch"})`,
+        `## ${id}  ${e.translit}  ${e.lemma}  (src ${e.src}${sharedAtFreeze(id) ? (CONF.sharedFrozen ? "; SHARED with chapters 1-6" : "; SHARED with chapter 2") : "; new in this batch"})`,
         `gloss: ${e.gloss}`,
         ...def.map((d, i) => `def ${i + 1}: ${d}`),
-        `places: ${[...new Set(places.get(id))].join(" ; ")}`,
-        ...(base[id] ? [`chapter 2 places (a new gloss must fit these too): ${[...new Set(two.get(id) ?? [])].join(" ; ")}`] : []),
+        `places: ${(() => {
+          const ps = [...new Set(places.get(id))];
+          return ps.length > 40 ? `${ps.slice(0, 40).join(" ; ")} ; ... (+${ps.length - 40} more, ${ps.length} in all)` : ps.join(" ; ");
+        })()}`,
+        ...(sharedAtFreeze(id)
+          ? [
+              CONF.sharedFrozen
+                ? `earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): ${[...new Set(two.get(id) ?? [])].slice(0, 12).join(" ; ")}${(two.get(id)?.length ?? 0) > 12 ? " ; ..." : ""}`
+                : `chapter 2 places (a new gloss must fit these too): ${[...new Set(two.get(id) ?? [])].join(" ; ")}`,
+            ]
+          : []),
         "",
       );
     }
     out(`rounds/h-gloss-pass/packet-${b + 1}.txt`, o.join("\n"));
   }
-  console.log(`gloss packets: ${ids.length} entries in ${parts} parts (${ids.filter((i) => base[i]).length} shared with ch 2)`);
+  console.log(`gloss packets: ${ids.length} entries in ${parts} parts (${ids.filter((i) => sharedAtFreeze(i)).length} shared)`);
 }
 
 function applyGlossPass() {
   const dir = path.join(WB, "rounds", "h-gloss-pass");
   const { lex } = readFinal();
   const gl = ["id\tgloss\treason"], dr = ["id\titem\treason"];
+  const kept = ["id\tlemma\truled_gloss\truled_drop\treason"];
   for (const f of ["rulings-1.tsv", "rulings-2.tsv", "rulings-3.tsv", "rulings.tsv"])
     for (const l of lines(path.join(dir, f))) {
       const [id, decision, gloss, drop, reason] = l.split("\t").map((x) => (x ?? "").trim());
       if (!["yes", "fix", "add"].includes(decision)) continue;
       const e = lex[id];
       if (!e) throw new Error(`round h ruling for unknown id ${id}`);
+      if (isShared(id)) {
+        if (gloss || drop) kept.push([id, e.translit, gloss, drop, reason].join("\t"));
+        continue;
+      }
       if (gloss) gl.push([id, gloss, reason].join("\t"));
       const defs = (e.def ?? "").split(";").map((x) => x.trim()).filter(Boolean);
       for (const n of drop.split(",").map((x) => Number(x.trim())).filter(Boolean)) if (defs[n - 1]) dr.push([id, defs[n - 1], reason].join("\t"));
     }
   writeFileSync(path.join(dir, "gloss-fixes.tsv"), gl.join("\n") + "\n");
   writeFileSync(path.join(dir, "def-drops.tsv"), dr.join("\n") + "\n");
-  console.log(`apply-gloss-pass: ${gl.length - 1} gloss fixes, ${dr.length - 1} dropped def items`);
+  if (CONF.sharedFrozen) writeFileSync(path.join(dir, "shared-kept.tsv"), kept.join("\n") + "\n");
+  console.log(`apply-gloss-pass: ${gl.length - 1} gloss fixes, ${dr.length - 1} dropped def items, ${kept.length - 1} shared kept (here meanings instead)`);
 }
 
 /* ---------------------------------------------------------------- round j: AI-written meanings on the scan */
@@ -619,7 +690,7 @@ function aiPool(): string[] {
   const base = baseLex();
   const inUse = placesOf(rows);
   return [...inUse.keys()]
-    .filter((id) => (lex[id].src === "DCSVA" || lex[id].src === "VA") && (!base[id] || base[id].gloss !== lex[id].gloss))
+    .filter((id) => (lex[id].src === "DCSVA" || lex[id].src === "VA") && (!sharedAtFreeze(id) || base[id].gloss !== lex[id].gloss))
     .sort();
 }
 
@@ -663,15 +734,16 @@ function sampleWords() {
   const { rows, lex } = readFinal();
   const r = rng(bar.dictionarySample.seed);
   const pool = rows.filter((x) => x.comps.length);
-  const items = ["n\tat\tword\tcomponent\tid\tlemma_iast\tlemma_devanagari\tshort_meaning\tsrc"];
+  const H = CONF.sharedFrozen ? hereFinal() : null;
+  const items = [H ? "n\tat\tword\tcomponent\tid\tlemma_iast\tlemma_devanagari\there_meaning\tshort_meaning\tsrc" : "n\tat\tword\tcomponent\tid\tlemma_iast\tlemma_devanagari\tshort_meaning\tsrc"];
   for (let n = 1; n <= bar.dictionarySample.size && pool.length; n++) {
     const w = pool.splice(Math.floor(r() * pool.length), 1)[0];
     const k = Math.floor(r() * w.comps.length);
     const e = lex[w.comps[k].id];
-    items.push([n, w.at, w.word, `${k + 1} of ${w.comps.length}`, w.comps[k].id, e.translit, e.lemma, e.gloss, e.src].join("\t"));
+    items.push([n, w.at, w.word, `${k + 1} of ${w.comps.length}`, w.comps[k].id, e.translit, e.lemma, ...(H ? [H.get(`${w.at} ${w.comps[k].id}`) ?? ""] : []), e.gloss, e.src].join("\t"));
   }
   out("rounds/g-mw-sample/items.tsv", items.join("\n") + "\n");
-  out("rounds/g-mw-sample/draw.json", JSON.stringify({ seed: bar.dictionarySample.seed, drawnAt: new Date().toISOString(), lexiconSha256: sha256(readFileSync(LEXB)), items: items.slice(1).map((l) => l.split("\t").slice(1, 5).join(" ")) }, null, 1) + "\n");
+  out("rounds/g-mw-sample/draw.json", JSON.stringify({ seed: bar.dictionarySample.seed, drawnAt: new Date().toISOString(), lexiconSha256: sha256(readFileSync(LEXB)), ...(H ? { hereSha256: sha256(readFileSync(path.join(LDIR(), "here.tsv"))) } : {}), items: items.slice(1).map((l) => l.split("\t").slice(1, 5).join(" ")) }, null, 1) + "\n");
   console.log(`sample 1: ${items.length - 1} items`);
 }
 
@@ -688,12 +760,182 @@ function sampleAi() {
   for (let n = 1; n <= bar.aiGlossSample.size && left.length; n++) {
     const id = left.splice(Math.floor(r() * left.length), 1)[0];
     const e = lex[id];
-    items.push([n, id, e.translit, e.lemma, e.gloss, e.src, [...new Set(places.get(id))].join(" ; ")].join("\t"));
+    const H = CONF.sharedFrozen ? hereFinal() : null;
+    const ps = [...new Set(places.get(id))].map((p) => {
+      const h = H?.get(`${p.split(" ")[0]} ${id}`);
+      return h ? `${p} [here: ${h}]` : p;
+    });
+    items.push([n, id, e.translit, e.lemma, e.gloss, e.src, ps.join(" ; ")].join("\t"));
   }
   out("rounds/k-mw-sample-ai/items.tsv", items.join("\n") + "\n");
-  out("rounds/k-mw-sample-ai/draw.json", JSON.stringify({ seed: bar.aiGlossSample.seed, pool: pool.length, poolRule: bar.aiGlossSample.pool, drawnAt: new Date().toISOString(), lexiconSha256: sha256(readFileSync(LEXB)), ids: items.slice(1).map((l) => l.split("\t")[1]) }, null, 1) + "\n");
+  out("rounds/k-mw-sample-ai/draw.json", JSON.stringify({ seed: bar.aiGlossSample.seed, pool: pool.length, poolRule: bar.aiGlossSample.pool, drawnAt: new Date().toISOString(), lexiconSha256: sha256(readFileSync(LEXB)), ...(CONF.sharedFrozen ? { hereSha256: sha256(readFileSync(path.join(LDIR(), "here.tsv"))) } : {}), ids: items.slice(1).map((l) => l.split("\t")[1]) }, null, 1) + "\n");
   console.log(`sample 2: ${items.length - 1} of ${pool.length}`);
 }
+
+/* ---------------------------------------------------------------- round l of batch 7-12: here meanings (FORMAT.md, "Round l") */
+
+const PRONOUNS = ["tad", "etad", "idam", "adas", "yad", "kim", "ka", "mad", "tvad", "asmad", "yuṣmad", "enad", "bhavat", "svayam"];
+const LOADED = ["brahman", "dharma", "yoga", "ātman", "bhakti", "karman", "īśvara", "bhaj", "prakṛti", "puruṣa", "guṇa", "yajña", "saṃnyāsa", "mokṣa", "nirvāṇa"].map(lemmaKey);
+const LDIR = () => path.join(WB, "rounds", "l-here-senses");
+const gParts = (g: string) => g.split(";").map((x) => x.trim()).filter(Boolean);
+const tsvRows = (f: string) => lines(f).map((l) => l.split("\t").map((x) => (x ?? "").trim()));
+
+/** What each in-use id needs in round l, and at which places of this batch. */
+function hereNeeds() {
+  const { rows, lex } = readFinal();
+  const pl = new Map<string, { at: string; word: string }[]>();
+  for (const r of rows) for (const id of new Set(r.comps.map((c) => c.id))) (pl.get(id) ?? pl.set(id, []).get(id)!).push({ at: r.at, word: r.word });
+  // round l of chapters 1-6: ids ruled several there (they stay several), and their here meanings (for consistency)
+  const L = path.join(WB2, "rounds", "l-here-senses");
+  const earlierSeveral = new Set(tsvRows(path.join(L, "here-ruled.tsv")).map((f) => f[1]));
+  for (const f of tsvRows(path.join(L, "one-sense.tsv"))) if (f[1] === "several") earlierSeveral.add(f[0]);
+  const earlierHere = new Map<string, string[]>();
+  for (const f of tsvRows(path.join(L, "here.tsv"))) (earlierHere.get(f[1]) ?? earlierHere.set(f[1], []).get(f[1])!).push(`${f[0]} "${f[2]}"`);
+  // shared entries whose general meaning a ruling found not to fit (kept, not applied): by place (check) or every place (round h)
+  const keptAt = new Map<string, Set<string>>();
+  for (const f of tsvRows(path.join(WB, "rounds", "f-check-rulings", "shared-kept.tsv"))) (keptAt.get(f[0]) ?? keptAt.set(f[0], new Set()).get(f[0])!).add(f[3]);
+  for (const f of tsvRows(path.join(WB, "rounds", "h-gloss-pass", "shared-kept.tsv"))) if (f[2]) for (const p of pl.get(f[0]) ?? []) (keptAt.get(f[0]) ?? keptAt.set(f[0], new Set()).get(f[0])!).add(p.at);
+  const keptWhy = new Map<string, string>();
+  for (const f of tsvRows(path.join(WB, "rounds", "f-check-rulings", "shared-kept.tsv"))) keptWhy.set(f[0], `${keptWhy.get(f[0]) ? keptWhy.get(f[0]) + " / " : ""}check ruling at ${f[3]}: "${f[2]}"`);
+  for (const f of tsvRows(path.join(WB, "rounds", "h-gloss-pass", "shared-kept.tsv"))) if (f[2]) keptWhy.set(f[0], `${keptWhy.get(f[0]) ? keptWhy.get(f[0]) + " / " : ""}round h ruling: "${f[2]}"`);
+  const need = new Map<string, { kinds: string[]; places: { at: string; word: string }[] }>();
+  for (const [id, ps] of pl) {
+    const e = lex[id];
+    const k = lemmaKey(e.translit);
+    const kinds: string[] = [];
+    if (gParts(e.gloss).length > 1) kinds.push(earlierSeveral.has(id) ? "several (ruled several for chapters 1-6)" : "parts");
+    if (PRONOUNS.includes(k)) kinds.push("pronoun");
+    if (LOADED.includes(k)) kinds.push("loaded");
+    if (keptAt.has(id)) kinds.push("kept");
+    if (kinds.length) need.set(id, { kinds, places: ps });
+  }
+  return { lex, need, earlierSeveral, earlierHere, keptAt, keptWhy, pl };
+}
+
+function herePackets(n: number) {
+  const { lex, need, earlierHere, keptAt, keptWhy } = hereNeeds();
+  const ids = [...need.keys()].sort();
+  const bins: { ids: string[]; n: number }[] = Array.from({ length: n }, () => ({ ids: [], n: 0 }));
+  for (const id of [...ids].sort((a, b) => need.get(b)!.places.length - need.get(a)!.places.length)) {
+    const b = bins.reduce((x, y) => (y.n < x.n ? y : x));
+    b.ids.push(id), (b.n += need.get(id)!.places.length);
+  }
+  mkdirSync(LDIR(), { recursive: true });
+  bins.forEach((b, k) => {
+    const o: string[] = [];
+    for (const id of b.ids.sort()) {
+      const e = lex[id];
+      const nd = need.get(id)!;
+      o.push(`## ${id}  ${e.translit}  ${e.lemma}  (src ${e.src}; ${sharedAtFreeze(id) ? "SHARED with chapters 1-6: its general meaning is not changed" : "new in this batch"})`);
+      o.push(`needs: ${nd.kinds.join(", ")}`);
+      o.push(`short meaning: ${e.gloss}`, `parts: ${gParts(e.gloss).map((p, i) => `(${i + 1}) ${p}`).join("  ")}`);
+      if (e.def) o.push(`longer meaning: ${e.def}`);
+      if (keptWhy.has(id)) o.push(`ruled not to fit (kept, not applied): ${keptWhy.get(id)}`);
+      const eh = earlierHere.get(id) ?? [];
+      if (eh.length) o.push(`here meanings it has in chapters 1-6 (examples): ${eh.slice(0, 8).join("; ")}${eh.length > 8 ? ` ... (${eh.length})` : ""}`);
+      o.push(`places (${nd.places.length}):`, ...nd.places.map((p) => `  ${p.at} ${p.word} (${iast(p.word)})${keptAt.get(id)?.has(p.at) ? "  [kept: needs a here meaning]" : ""}`), "");
+    }
+    writeFileSync(path.join(LDIR(), `packet-${k + 1}.txt`), o.join("\n"));
+  });
+  console.log(`here packets: ${ids.length} entries, ${ids.reduce((s, id) => s + need.get(id)!.places.length, 0)} places, in ${n} parts (${bins.map((b) => `${b.ids.length}/${b.n}`).join(", ")})`);
+}
+
+/** Rulings (rulings-<k>.tsv: id, at, decision, here, source, reason) -> here-ruled.tsv, one-sense.tsv, scan.tsv, gaps.tsv. */
+function applyHere() {
+  const { lex, need, earlierSeveral, keptAt, pl } = hereNeeds();
+  const D = LDIR();
+  const out = ["at\tid\there\tsource\treason"], one = ["id\tdecision\treason"];
+  const set = new Map<string, string[]>();
+  const none = new Set<string>();
+  const oneSense = new Set<string>(), several = new Set<string>();
+  for (let k = 1; existsSync(path.join(D, `rulings-${k}.tsv`)); k++)
+    for (const [id, at, decision, here, source, reason] of tsvRows(path.join(D, `rulings-${k}.tsv`))) {
+      if (!lex[id]) throw new Error(`rulings-${k}: unknown id ${id}`);
+      if (at === "*") {
+        one.push([id, decision, reason].join("\t"));
+        if (decision === "agree") oneSense.add(id);
+        else if (decision === "several") several.add(id);
+        continue;
+      }
+      if (!(pl.get(id) ?? []).some((p) => p.at === at)) throw new Error(`rulings-${k}: ${id} is not a member at ${at}`);
+      const key = `${at} ${id}`;
+      if (set.has(key) || none.has(key)) throw new Error(`rulings-${k}: ${id} at ${at} twice`);
+      if (!here) throw new Error(`rulings-${k}: empty here meaning for ${id} at ${at} (write - for none)`);
+      if (here === "-") none.add(key);
+      else set.set(key, [at, id, here, source, reason]);
+    }
+  const gaps: string[] = [];
+  for (const [id, nd] of need) {
+    const parts = gParts(lex[id].gloss).length;
+    const sev = (parts > 1 && !oneSense.has(id)) || earlierSeveral.has(id) || several.has(id);
+    if (oneSense.has(id) && earlierSeveral.has(id)) gaps.push(`${id} ${lex[id].translit}: ruled one sense, but chapters 1-6 ruled it several`);
+    for (const p of nd.places) {
+      const key = `${p.at} ${id}`;
+      const has = set.has(key);
+      const k = nd.kinds;
+      if (!has && sev) gaps.push(`${id} ${lex[id].translit} at ${p.at}: several-sense entry without a here meaning`);
+      else if (!has && k.includes("pronoun")) gaps.push(`${id} ${lex[id].translit} at ${p.at}: pronoun without a here meaning`);
+      else if (!has && keptAt.get(id)?.has(p.at)) gaps.push(`${id} ${lex[id].translit} at ${p.at}: shared meaning ruled not to fit, no here meaning`);
+      else if (!has && k.includes("loaded") && !none.has(key)) gaps.push(`${id} ${lex[id].translit} at ${p.at}: tradition term not ruled`);
+      if (none.has(key) && parts > 1) gaps.push(`${id} ${lex[id].translit} at ${p.at}: "none" on a several-part meaning`);
+    }
+  }
+  const rows = [...set.values()];
+  for (const r of rows) out.push(r.join("\t"));
+  writeFileSync(path.join(D, "here-ruled.tsv"), out.join("\n") + "\n");
+  writeFileSync(path.join(D, "one-sense.tsv"), one.join("\n") + "\n");
+  writeFileSync(path.join(D, "gaps.tsv"), ["place", ...gaps].join("\n") + "\n");
+  // here meanings not in the entry's own wording: read on the scan
+  const uniq = new Map<string, string[]>();
+  for (const [at, id, here] of rows) {
+    const own = [...gParts(lex[id].gloss), ...(lex[id].def ?? "").split(";").map((x) => x.trim())].map((x) => x.toLowerCase());
+    if (own.includes(here.toLowerCase()) || PRONOUNS.includes(lemmaKey(lex[id].translit))) continue;
+    const k = `${id}\t${here}`;
+    if (!uniq.has(k)) uniq.set(k, [id, lex[id].translit, here, lex[id].gloss, at]);
+    else uniq.get(k)![4] += ` ; ${at}`;
+  }
+  writeFileSync(path.join(D, "scan.tsv"), ["id\tlemma_iast\there\tshort_meaning\tplaces", ...[...uniq.values()].map((f) => f.join("\t"))].join("\n") + "\n");
+  console.log(`apply-here: ${rows.length} here meanings, ${none.size} ruled none, ${oneSense.size} entries one sense; ${uniq.size} distinct new wordings -> scan.tsv; GAPS ${gaps.length}${gaps.length ? ": " + gaps.slice(0, 6).join("; ") : ""}`);
+}
+
+/** scan-rulings.tsv (id, here, decision ok|fix, new_here, reason) -> here.tsv (final). A `no` must come with a fix. */
+function applyHereScan() {
+  const D = LDIR();
+  const r = new Map<string, string[]>();
+  for (const f of tsvRows(path.join(D, "scan-rulings.tsv"))) r.set(`${f[0]}\t${f[1]}`, f);
+  const scan = tsvRows(path.join(D, "scan.tsv"));
+  const missing = scan.filter((f) => !r.has(`${f[0]}\t${f[2]}`));
+  if (missing.length) throw new Error(`scan: ${missing.length} new wordings not ruled: ${missing.slice(0, 5).map((f) => f[0] + " " + f[2]).join("; ")}`);
+  const o = ["at\tid\there\tsource"];
+  let changed = 0;
+  for (const [at, id, here, source] of tsvRows(path.join(D, "here-ruled.tsv"))) {
+    const s = r.get(`${id}\t${here}`);
+    if (s && s[2] !== "ok" && !s[3]) throw new Error(`scan ruling ${id} "${here}": ${s[2]} without a new here meaning`);
+    const h = s && s[2] !== "ok" ? (changed++, s[3]) : here;
+    o.push([at, id, h, s ? `${source}; scan ${s[2]}` : source].join("\t"));
+  }
+  // review round p (here-fixes.tsv: at, id, here, reason): set or replace a here meaning at a place, later wins
+  const { rows: fr } = readFinal();
+  const members = new Map(fr.map((r) => [r.at, new Set(r.comps.map((c) => c.id))]));
+  const byKey = new Map(o.slice(1).map((l) => [l.split("\t").slice(0, 2).join(" "), l]));
+  let pSet = 0;
+  for (const [at, id, h] of tsvRows(path.join(WB, "rounds", "p-review-fixes", "here-fixes.tsv"))) {
+    if (!members.get(at)?.has(id)) throw new Error(`here fix: ${id} is not a member at ${at}`);
+    byKey.set(`${at} ${id}`, [at, id, h, "review round p"].join("\t"));
+    pSet++;
+  }
+  // a here meaning on an id a retag moved away is dropped (none expected)
+  const order = new Map(fr.map((r, i) => [r.at, i]));
+  const rows = [...byKey.values()].filter((l) => members.get(l.split("\t")[0])?.has(l.split("\t")[1]));
+  rows.sort((a, b) => order.get(a.split("\t")[0])! - order.get(b.split("\t")[0])! || a.localeCompare(b));
+  writeFileSync(path.join(D, "here.tsv"), [o[0], ...rows].join("\n") + "\n");
+  console.log(`apply-here-scan: ${rows.length} here meanings (${changed} reworded after the scan; ${pSet} set by review round p)`);
+}
+const hereFinal = () => {
+  if (!existsSync(path.join(LDIR(), "here.tsv"))) throw new Error("round l is not done (rounds/l-here-senses/here.tsv): no sample before it");
+  return hereFinalMap();
+};
+const hereFinalMap = () => new Map(tsvRows(path.join(LDIR(), "here.tsv")).map((f) => [`${f[0]} ${f[1]}`, f[2]]));
 
 /* ---------------------------------------------------------------- ship: only when this batch's RESULTS.json says so */
 
@@ -737,6 +979,9 @@ else if (cmd === "apply-j") applyJ();
 else if (cmd === "sample-words") sampleWords();
 else if (cmd === "sample-ai") sampleAi();
 else if (cmd === "ship") ship();
+else if (cmd === "here-packets") herePackets(Number(process.argv[3] ?? 5));
+else if (cmd === "apply-here") applyHere();
+else if (cmd === "apply-here-scan") applyHereScan();
 else if (cmd === "debug") {
   for (const at of process.argv.slice(3)) {
     const c = chapters().find((x) => x.ch === chOf(at))!;

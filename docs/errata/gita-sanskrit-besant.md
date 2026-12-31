@@ -20,7 +20,9 @@ changed: the word numbers give each word its intended lemma and say so in the re
 | 4:14, बद्ध्यते | बद्ध्यते | बध्यते | the passive of bandh is badhyate | same | Low (no scan check) |
 | 4:29, रुध्वा | रुध्वा | रुद्ध्वा | the absolutive of rudh has ddh | same | Low (no scan check) |
 | 6:24, सङ्कल्पप्रभावान्कामांस्त्यक्त्वा | प्रभावान् | प्रभवान् | saṃkalpa-prabhava "born of intention" is the usual reading and the sense; prabhāva "power" does not fit | same | Low (no scan check; could be a reading) |
+| 11:34, युद्ध्यस्व | युद्ध्यस्व | युध्यस्व | the imperative of yudh is yudhyasva, as our print has it at 2:18 and 3:30 | chapters 7-12 step 0 (`../../workbench/gita-word-numbers/chapters-7-12/step0/variants.tsv`) | Low (no scan check; doubled consonants are a print habit) |
+| 12:18, मानपमानयोः | मानपमान | मानापमान | māna + apamāna gives mānāpamāna (long ā), as our print has at 6:7 | same | Low (no scan check) |
 
 Not listed (readings or spelling conventions, not slips): 1:28 singular दृष्ट्वेमं स्वजनं … समुपस्थितम्, 1:34 श्याल/स्याल,
 1:37 स्वबान्धवान्/सबान्धवान्, 3:2 व्यामिश्रेणेव/…णैव, 5:8 word order, 6:7 मानापमान/मानावमान, 6:11 चेल/चैल,
-6:31 वर्त्तमान (older prints double t after r), and chapter 2's klaivya/klaibya, bhaikṣya/bhaikṣa, jijīviṣāma.
+6:31 वर्त्तमान (older prints double t after r), 7:11 बलवतामस्मि/बलवतां चाहं, 8:7 असंशयम्/असंशयः, 11:20 word order, 12:7 न चिरात्/नचिरात्, 12:14 यो मे भक्तः/यो मद्भक्तः, 12:18 अपमान/अवमान, and chapter 2's klaivya/klaibya, bhaikṣya/bhaikṣa, jijīviṣāma.

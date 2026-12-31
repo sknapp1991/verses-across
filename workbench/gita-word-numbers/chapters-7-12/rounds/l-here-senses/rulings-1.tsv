@@ -1,0 +1,410 @@
+id	at	decision	here	source	reason
+VA-SAN0042	11:12:2	yes	rise	part	
+VA-SAN0042	11:33:0	yes	stand up	part	
+VA-SAN0046	7:1:1	yes	in me	form	
+VA-SAN0046	7:1:4	yes	in me	form	
+VA-SAN0046	7:1:7	yes	me	form	
+VA-SAN0046	7:2:1	yes	I	form	
+VA-SAN0046	7:3:6	yes	me	form	
+VA-SAN0046	7:4:8	yes	my	form	
+VA-SAN0046	7:5:3	yes	my	form	
+VA-SAN0046	7:6:3	yes	I	form	
+VA-SAN0046	7:7:0	yes	than me	form	
+VA-SAN0046	7:7:4	yes	in me	form	
+VA-SAN0046	7:8:0	yes	I	form	
+VA-SAN0046	7:10:1	yes	me	form	
+VA-SAN0046	7:10:7	yes	I	form	
+VA-SAN0046	7:12:6	yes	from me	form	
+VA-SAN0046	7:12:10	yes	I	form	
+VA-SAN0046	7:12:13	yes	in me	form	
+VA-SAN0046	7:13:5	yes	me	form	
+VA-SAN0046	7:14:3	yes	my	form	
+VA-SAN0046	7:14:6	yes	me	form	
+VA-SAN0046	7:15:1	yes	me	form	
+VA-SAN0046	7:16:2	yes	me	form	
+VA-SAN0046	7:17:6	yes	I	form	
+VA-SAN0046	7:17:9	yes	to me	form	
+VA-SAN0046	7:18:5	fix	my	form	me is gen./dat., not instr.; me matam = in my view
+VA-SAN0046	7:18:11	yes	me	form	
+VA-SAN0046	7:19:2	yes	me	form	
+VA-SAN0046	7:21:11	yes	I	form	
+VA-SAN0046	7:22:7	yes	by me	form	
+VA-SAN0046	7:23:6	yes	my	form	
+VA-SAN0046	7:23:8	yes	me	form	
+VA-SAN0046	7:24:3	yes	me	form	
+VA-SAN0046	7:24:6	yes	my	form	
+VA-SAN0046	7:25:0	yes	I	form	
+VA-SAN0046	7:25:7	yes	me	form	
+VA-SAN0046	7:26:0	yes	I	form	
+VA-SAN0046	7:26:7	yes	me	form	
+VA-SAN0046	7:28:8	yes	me	form	
+VA-SAN0046	7:29:1	yes	me	form	
+VA-SAN0046	7:30:1	yes	me	form	
+VA-SAN0046	7:30:8	yes	me	form	
+VA-SAN0046	8:4:4	yes	I	form	
+VA-SAN0046	8:5:2	yes	me	form	
+VA-SAN0046	8:5:8	yes	my	form	
+VA-SAN0046	8:7:2	yes	me	form	
+VA-SAN0046	8:7:5	yes	to me	form	
+VA-SAN0046	8:13:2	yes	me	form	
+VA-SAN0046	8:14:3	yes	me	form	
+VA-SAN0046	8:14:6	yes	I	form	
+VA-SAN0046	8:15:0	yes	me	form	
+VA-SAN0046	8:16:2	yes	me	form	
+VA-SAN0046	8:21:10	yes	my	form	
+VA-SAN0046	9:3:5	yes	me	form	
+VA-SAN0046	9:4:0	yes	by me	form	
+VA-SAN0046	9:4:4	yes	in me	form	
+VA-SAN0046	9:4:7	yes	I	form	
+VA-SAN0046	9:5:2	yes	in me	form	
+VA-SAN0046	9:5:5	yes	my	form	
+VA-SAN0046	9:5:10	yes	my	form	
+VA-SAN0046	9:6:8	yes	in me	form	
+VA-SAN0046	9:7:8	yes	I	form	
+VA-SAN0046	9:9:2	yes	me	form	
+VA-SAN0046	9:10:0	yes	by me	form	
+VA-SAN0046	9:11:1	yes	me	form	
+VA-SAN0046	9:11:7	yes	my	form	
+VA-SAN0046	9:13:1	yes	me	form	
+VA-SAN0046	9:14:2	yes	me	form	
+VA-SAN0046	9:14:6	yes	me	form	
+VA-SAN0046	9:15:3	yes	me	form	
+VA-SAN0046	9:16:0	yes	I	form	
+VA-SAN0046	9:16:1	yes	I	form	
+VA-SAN0046	9:16:3	yes	I	form	
+VA-SAN0046	9:16:4	yes	I	form	
+VA-SAN0046	9:17:0	yes	I	form	
+VA-SAN0046	9:19:0	yes	I	form	
+VA-SAN0046	9:19:7	yes	I	form	
+VA-SAN0046	9:20:1	yes	me	form	
+VA-SAN0046	9:22:1	yes	me	form	
+VA-SAN0046	9:22:8	yes	I	form	
+VA-SAN0046	9:23:4	yes	me	form	
+VA-SAN0046	9:24:0	yes	I	form	
+VA-SAN0046	9:24:9	yes	me	form	
+VA-SAN0046	9:25:9	yes	to me	form	
+VA-SAN0046	9:25:10	yes	me	form	
+VA-SAN0046	9:26:5	yes	to me	form	
+VA-SAN0046	9:26:8	yes	I	form	
+VA-SAN0046	9:27:8	yes	to me	form	
+VA-SAN0046	9:28:5	yes	me	form	
+VA-SAN0046	9:29:0	yes	I	form	
+VA-SAN0046	9:29:3	yes	to me	form	
+VA-SAN0046	9:29:10	yes	me	form	
+VA-SAN0046	9:29:12	yes	in me	form	
+VA-SAN0046	9:29:15	yes	I	form	
+VA-SAN0046	9:30:3	yes	me	form	
+VA-SAN0046	9:31:8	yes	my	form	
+VA-SAN0046	9:32:0	yes	me	form	
+VA-SAN0046	9:33:9	yes	me	form	
+VA-SAN0046	9:34:0	yes	on me	form	
+VA-SAN0046	9:34:2	yes	to me	form	
+VA-SAN0046	9:34:3	yes	to me	form	
+VA-SAN0046	9:34:4	yes	me	form	
+VA-SAN0046	9:34:6	yes	me	form	
+VA-SAN0046	9:34:8	yes	me	form	
+VA-SAN0046	10:1:5	yes	my	form	
+VA-SAN0046	10:1:8	yes	I	form	
+VA-SAN0046	10:2:1	yes	my	form	
+VA-SAN0046	10:2:7	yes	I	form	
+VA-SAN0046	10:3:1	yes	me	form	
+VA-SAN0046	10:5:8	yes	from me	form	
+VA-SAN0046	10:6:5	yes	my	form	
+VA-SAN0046	10:7:4	yes	my	form	
+VA-SAN0046	10:8:0	yes	I	form	
+VA-SAN0046	10:8:3	yes	from me	form	
+VA-SAN0046	10:8:9	yes	me	form	
+VA-SAN0046	10:9:0	yes	on me	form	
+VA-SAN0046	10:9:1	yes	in me	form	
+VA-SAN0046	10:9:5	yes	me	form	
+VA-SAN0046	10:10:8	yes	me	form	
+VA-SAN0046	10:11:0	yes	I	form	
+VA-SAN0046	10:13:9	yes	to me	form	
+VA-SAN0046	10:14:2	yes	me	form	
+VA-SAN0046	10:17:1	yes	I	form	
+VA-SAN0046	10:17:10	yes	by me	form	
+VA-SAN0046	10:18:10	yes	for me	form	
+VA-SAN0046	10:19:10	yes	my	form	
+VA-SAN0046	10:20:0	yes	I	form	
+VA-SAN0046	10:20:3	yes	I	form	
+VA-SAN0046	10:21:0	yes	I	form	
+VA-SAN0046	10:21:4	yes	I	form	
+VA-SAN0046	10:23:7	yes	I	form	
+VA-SAN0046	10:24:3	yes	me	form	
+VA-SAN0046	10:24:7	yes	I	form	
+VA-SAN0046	10:25:1	yes	I	form	
+VA-SAN0046	10:27:2	yes	me	form	
+VA-SAN0046	10:28:0	yes	I	form	
+VA-SAN0046	10:29:3	yes	I	form	
+VA-SAN0046	10:29:7	yes	I	form	
+VA-SAN0046	10:30:3	yes	I	form	
+VA-SAN0046	10:30:6	yes	I	form	
+VA-SAN0046	10:31:3	yes	I	form	
+VA-SAN0046	10:32:2	yes	I	form	
+VA-SAN0046	10:32:6	yes	I	form	
+VA-SAN0046	10:33:4	yes	I	form	
+VA-SAN0046	10:33:6	yes	I	form	
+VA-SAN0046	10:34:1	yes	I	form	
+VA-SAN0046	10:35:4	yes	I	form	
+VA-SAN0046	10:35:6	yes	I	form	
+VA-SAN0046	10:36:2	yes	I	form	
+VA-SAN0046	10:36:6	yes	I	form	
+VA-SAN0046	10:37:4	yes	I	form	
+VA-SAN0046	10:38:8	yes	I	form	
+VA-SAN0046	10:39:3	yes	I	form	
+VA-SAN0046	10:39:7	yes	me	form	
+VA-SAN0046	10:40:1	yes	my	form	
+VA-SAN0046	10:40:9	yes	by me	form	
+VA-SAN0046	10:41:5	yes	my	form	
+VA-SAN0046	10:42:5	yes	I	form	
+VA-SAN0046	11:1:2	yes	to me	form	
+VA-SAN0046	11:1:9	yes	my	form	
+VA-SAN0046	11:2:5	yes	by me	form	
+VA-SAN0046	11:4:3	yes	by me	form	
+VA-SAN0046	11:4:8	yes	to me	form	
+VA-SAN0046	11:5:2	yes	my	form	
+VA-SAN0046	11:7:4	yes	my	form	
+VA-SAN0046	11:8:2	yes	me	form	
+VA-SAN0046	11:8:11	yes	my	form	
+VA-SAN0046	11:18:12	fix	my	form	me is gen./dat., not instr.; mato me = in my view
+VA-SAN0046	11:23:9	yes	I	form	
+VA-SAN0046	11:31:1	yes	to me	form	
+VA-SAN0046	11:33:7	yes	by me	form	
+VA-SAN0046	11:34:9	yes	by me	form	
+VA-SAN0046	11:41:13	yes	by me	form	
+VA-SAN0046	11:42:5	yes	I	form	
+VA-SAN0046	11:44:4	yes	I	form	
+VA-SAN0046	11:45:7	yes	my	form	
+VA-SAN0046	11:45:9	yes	to me	form	
+VA-SAN0046	11:46:4	yes	I	form	
+VA-SAN0046	11:47:1	yes	by me	form	
+VA-SAN0046	11:47:9	yes	my	form	
+VA-SAN0046	11:48:8	yes	I	form	
+VA-SAN0046	11:49:8	yes	my	form	
+VA-SAN0046	11:49:13	yes	my	form	
+VA-SAN0046	11:52:4	yes	my	form	
+VA-SAN0046	11:53:0	yes	I	form	
+VA-SAN0046	11:53:11	yes	me	form	
+VA-SAN0046	11:54:3	yes	I	form	
+VA-SAN0046	11:55:0	yes	my	form	
+VA-SAN0046	11:55:1	yes	to me	form	
+VA-SAN0046	11:55:7	yes	me	form	
+VA-SAN0046	12:2:1	yes	in me	form	
+VA-SAN0046	12:2:4	yes	me	form	
+VA-SAN0046	12:2:9	fix	my	form	me is gen./dat., not instr.; me matāḥ = in my view
+VA-SAN0046	12:4:5	yes	me	form	
+VA-SAN0046	12:6:4	yes	in me	form	
+VA-SAN0046	12:6:6	yes	me	form	
+VA-SAN0046	12:6:9	yes	me	form	
+VA-SAN0046	12:7:0	yes	I	form	
+VA-SAN0046	12:7:6	yes	in me	form	
+VA-SAN0046	12:8:0	yes	in me	form	
+VA-SAN0046	12:8:3	yes	in me	form	
+VA-SAN0046	12:8:7	yes	in me	form	
+VA-SAN0046	12:9:5	yes	in me	form	
+VA-SAN0046	12:9:9	yes	me	form	
+VA-SAN0046	12:10:1	yes	my	form	
+VA-SAN0046	12:10:3	yes	my	form	
+VA-SAN0046	12:11:2	yes	my	form	
+VA-SAN0046	12:14:5	yes	to me	form	
+VA-SAN0046	12:14:6	yes	my	form	
+VA-SAN0046	12:14:9	yes	to me	form	
+VA-SAN0046	12:15:9	yes	to me	form	
+VA-SAN0046	12:16:6	yes	my	form	
+VA-SAN0046	12:16:8	yes	to me	form	
+VA-SAN0046	12:17:12	yes	to me	form	
+VA-SAN0046	12:19:4	yes	to me	form	
+VA-SAN0046	12:20:6	yes	me	form	
+VA-SAN0046	12:20:8	yes	to me	form	
+VA-SAN0107	7:4:0	yes	earth	part	
+VA-SAN0128	10:1:7	yes	word	part	
+VA-SAN0128	11:1:6	yes	word	part	
+VA-SAN0158	8:15:2	yes	suffering	part	
+VA-SAN0158	10:4:6	yes	pain	part	
+VA-SAN0158	12:13:8	yes	pain	part	
+VA-SAN0158	12:18:7	yes	pain	part	
+VA-SAN0180	8:22:10	yes	pervade	part	
+VA-SAN0180	9:4:1	yes	pervade	part	
+VA-SAN0180	11:38:13	yes	pervade	part	
+VA-SAN0200	7:2:6	yes	further	def	
+VA-SAN0214	7:5:0	yes	lower	new	
+VA-SAN0233	11:5:5	fix	moreover	def	"and" not sure in MW atha; moreover is in the longer meaning and fits
+VA-SAN0233	11:40:1	fix	moreover	def	"and" not sure in MW atha; moreover is in the longer meaning and fits
+VA-SAN0233	11:42:2	yes	or	new	
+VA-SAN0233	12:9:0	yes	if	new	
+VA-SAN0233	12:11:0	yes	if	new	
+VA-SAN0246	8:11:2	yes	to say	part	
+VA-SAN0246	10:14:3	yes	to say	part	
+VA-SAN0288	12:14:4	yes	resolve	part	
+VA-SAN0309	7:17:3	yes	one	part	
+VA-SAN0309	8:13:0	yes	one	part	
+VA-SAN0309	8:26:6	yes	one	part	
+VA-SAN0309	9:15:4	yes	one	part	
+VA-SAN0309	10:25:2	yes	one	part	
+VA-SAN0309	10:42:6	yes	one	part	
+VA-SAN0309	11:20:3	yes	alone	part	
+VA-SAN0309	11:42:2	yes	alone	part	
+VA-SAN0317	10:32:6	yes	to speak out	part	
+VA-SAN0340	10:36:5	yes	goodness	part	
+VA-SAN0340	10:41:0	yes	being	def	
+VA-SAN0346	*	several	-		"from all sides" (motion from) is not the sense at places meaning on all sides
+VA-SAN0346	11:16:3	add	everywhere	def	
+VA-SAN0346	11:17:5	add	everywhere	def	
+VA-SAN0346	11:40:5	add	everywhere	def	
+VA-SAN0353	9:10:4	yes	cause	part	
+VA-SAN0387	9:9:7	yes	to sit	part	
+VA-SAN0408	10:2:11	yes	wholly	part	
+VA-SAN0418	8:12:1	yes	restrain	part	
+VA-SAN0418	10:29:7	yes	restrain	part	
+VA-SAN0420	12:6:10	yes	to meditate on	def	
+VA-SAN0437	11:25:13	yes	be gracious	new	
+VA-SAN0437	11:31:7	yes	be gracious	new	
+VA-SAN0437	11:45:13	yes	be gracious	new	
+VA-SAN0437	11:47:2	yes	be gracious	new	
+VA-SAN0449	9:19:2	yes	hold back	part	
+VA-SAN0466	11:49:5	yes	to be confused	part	
+VA-SAN0580	9:15:5	yes	separately	part	
+VA-SAN0639	8:10:7	yes	vital air	part	
+VA-SAN0639	8:12:7	yes	vital air	part	
+VA-SAN0639	10:9:1	yes	life	part	
+VA-SAN0649	7:15:8	yes	resort to	new	
+VA-SAN0649	7:29:1	yes	take refuge in	new	
+VA-SAN0649	9:11:4	fix	resort to	new	tanum āśritam = having taken a human body, not "rest on"; MW āśri: resort to
+VA-SAN0649	9:13:4	yes	resort to	new	
+VA-SAN0649	12:11:2	yes	take refuge in	new	
+VA-SAN0693	9:7:8	yes	to send or pour forth	def	
+VA-SAN0693	9:8:2	yes	to send or pour forth	def	
+VA-SAN0730	9:9:7	yes	be attached	part	
+VA-SAN0746	*	several	-		at 10:9:3 parasparam is adverbial "one another"; "each other's" (possessive) does not fit
+VA-SAN0746	10:9:3	add	one another	new	
+VA-SAN0761	7:29:5	yes	Brahman	part	
+VA-SAN0761	8:1:3	yes	Brahman	part	
+VA-SAN0761	8:3:2	yes	Brahman	part	
+VA-SAN0761	8:13:1	yes	Brahman	part	
+VA-SAN0761	8:24:7	yes	Brahman	part	
+VA-SAN0761	8:24:8	yes	Brahman	part	
+VA-SAN0761	10:12:3	yes	Brahman	part	
+VA-SAN0774	12:14:0	yes	to feel satisfied	part	
+VA-SAN0774	12:19:1	yes	to feel satisfied	part	
+VA-SAN0782	7:18:7	yes	stand on, remain in	part	
+VA-SAN0782	7:20:4	yes	resort to	part	
+VA-SAN0782	8:12:7	fix	practise	part	āsthito yogadhāraṇām: engaged in yoga concentration, not stand on
+VA-SAN0792	7:26:2	yes	exist	new	
+VA-SAN0859	11:7:2	yes	now	part	
+VA-SAN0876	8:6:7	yes	go	part	
+VA-SAN0876	8:7:5	yes	come	part	
+VA-SAN0876	9:34:6	yes	come	part	
+VA-SAN0876	11:55:7	yes	come	part	
+VA-SAN0883	7:20:1	yes	deity	part	
+VA-SAN0883	9:23:0	yes	deity	part	
+VA-SAN0895	8:9:0	yes	seer	part	
+VA-SAN0895	10:37:6	yes	sage	part	
+VA-SAN0895	10:37:7	yes	seer	part	
+VA-SAN0921	7:14:0	yes	divine	part	
+VA-SAN0921	9:13:3	yes	divine	part	
+VA-SAN0946	9:28:4	yes	to set free	part	
+VA-SAN0996	7:5:8	yes	maintain	part	
+VA-SAN1013	8:9:3	yes	sun	part	
+VA-SAN1013	10:21:0	yes	the Ādityas (gods)	new	
+VA-SAN1013	11:6:0	yes	the Ādityas (gods)	new	
+VA-SAN1013	11:22:0	yes	the Ādityas (gods)	new	
+VA-SAN1017	9:2:0	yes	knowledge	part	
+VA-SAN1017	10:32:3	yes	science	def	
+VA-SAN1017	10:32:4	yes	science	def	
+VA-SAN1030	12:9:6	yes	steady	part	
+VA-SAN1030	12:19:4	yes	firm	part	
+VA-SAN1074	12:9:2	yes	fix (the mind)	part	
+VA-SAN1106	11:49:9	yes	fear	part	
+VA-SAN1133	*	agree	-		
+VA-SAN1137	10:34:7	yes	firmness	part	
+VA-SAN1137	11:24:9	yes	steadiness	part	
+VA-SAN1144	8:10:12	yes	reach	part	
+VA-SAN1144	8:15:0	yes	reach	part	
+VA-SAN1144	8:16:2	yes	reach	part	
+VA-SAN1144	8:28:12	yes	reach	part	
+VA-SAN1144	9:28:5	yes	reach	part	
+VA-SAN1144	12:2:8	yes	be endowed with	part	
+VA-SAN1176	7:9:0	yes	pleasant	def	
+VA-SAN1176	7:28:4	yes	meritorious	part	
+VA-SAN1176	8:28:5	yes	meritorious	part	
+VA-SAN1176	9:20:8	yes	holy	new	
+VA-SAN1176	9:33:2	yes	holy	new	
+VA-SAN1185	7:16:6	yes	desirous of knowing	part	
+VA-SAN1225	7:11:2	yes	free from	new	
+VA-SAN1225	12:18:9	yes	free from	new	
+VA-SAN1228	7:12:4	yes	of the quality rajas	part	
+VA-SAN1239	7:17:3	yes	-	-	single neutral sense fits
+VA-SAN1239	8:10:2	yes	-	-	single neutral sense fits
+VA-SAN1239	8:22:4	yes	-	-	single neutral sense fits
+VA-SAN1239	9:14:7	yes	-	-	single neutral sense fits
+VA-SAN1239	9:26:6	yes	-	-	single neutral sense fits
+VA-SAN1239	9:26:9	yes	-	-	single neutral sense fits
+VA-SAN1239	9:29:11	yes	-	-	single neutral sense fits
+VA-SAN1239	11:54:0	yes	-	-	single neutral sense fits
+VA-SAN1266	7:30:6	yes	departure	part	
+VA-SAN1266	8:2:4	yes	departure	part	
+VA-SAN1266	8:10:0	yes	departure	part	
+VA-SAN1273	8:4:7	yes	best	part	
+VA-SAN1283	8:9:1	yes	finer	part	
+VA-SAN1286	8:9:4	yes	darkness	part	
+VA-SAN1286	10:11:1	yes	darkness	part	
+VA-SAN1294	*	agree	-		
+VA-SAN1300	8:16:1	yes	returning (to mundane existence)	part	
+VA-SAN1317	8:26:0	yes	bright	part	
+VA-SAN1326	9:1:7	yes	accompanied by	part	
+VA-SAN1327	9:2:1	yes	a secret	part	
+VA-SAN1327	10:38:6	yes	a secret	part	
+VA-SAN1327	11:1:4	yes	a secret	part	
+VA-SAN1332	9:5:6	yes	majestic	def	
+VA-SAN1332	11:3:5	yes	majestic	def	
+VA-SAN1332	11:8:12	yes	majestic	def	
+VA-SAN1332	11:9:10	yes	majestic	def	
+VA-SAN1334	9:5:11	yes	causing to be	part	
+VA-SAN1336	*	agree	-		
+VA-SAN1345	9:11:8	yes	a great lord	part	
+VA-SAN1355	9:15:6	yes	variously	part	
+VA-SAN1373	9:19:1	yes	rain	part	
+VA-SAN1384	9:21:7	yes	a mortal	part	
+VA-SAN1384	10:3:7	yes	a mortal	part	
+VA-SAN1386	9:21:10	yes	to follow	part	
+VA-SAN1401	9:26:9	yes	offer	part	
+VA-SAN1411	9:33:5	yes	unhappy	part	
+VA-SAN1412	9:34:5	yes	to salute	part	
+VA-SAN1412	11:35:7	yes	to salute	part	
+VA-SAN1422	10:5:0	yes	harmlessness	part	
+VA-SAN1433	10:9:2	yes	inform	part	
+VA-SAN1451	10:17:4	yes	to meditate on	part	
+VA-SAN1475	10:24:0	yes	domestic chaplain	part	
+VA-SAN1498	10:28:0	yes	a weapon	part	
+VA-SAN1498	11:10:2	yes	a weapon	part	
+VA-SAN1506	10:29:1	yes	Nāga	part	
+VA-SAN1523	10:31:6	yes	a river	part	
+VA-SAN1543	10:38:1	yes	to subdue	part	
+VA-SAN1558	11:2:7	yes	lotus	part	
+VA-SAN1566	11:5:9	yes	shape	part	
+VA-SAN1573	11:10:0	yes	wonderful	def	
+VA-SAN1573	11:20:6	yes	wonderful	def	
+VA-SAN1579	11:12:2	yes	at the same time	part	
+VA-SAN1584	11:14:3	yes	to bristle	part	
+VA-SAN1584	11:45:1	yes	rejoice	part	
+VA-SAN1584	12:17:2	yes	rejoice	part	
+VA-SAN1605	11:17:11	yes	brightness	part	
+VA-SAN1615	*	agree	-		
+VA-SAN1621	11:21:13	yes	copious	def	
+VA-SAN1631	11:24:1	yes	touching	part	
+VA-SAN1640	11:26:10	yes	our	part	
+VA-SAN1651	*	several	-		rivers toward the ocean: "with the face directed towards" is literal, here figurative
+VA-SAN1651	11:28:3	add	turned towards	new	
+VA-SAN1653	11:28:7	yes	hero	part	
+VA-SAN1653	11:34:8	yes	hero	part	
+VA-SAN1664	11:30:7	yes	to burn	part	
+VA-SAN1670	11:32:2	yes	grow mighty	part	
+VA-SAN1675	11:33:10	yes	merely	part	
+VA-SAN1690	11:39:3	yes	a paternal great-grandfather	part	
+VA-SAN1696	11:40:8	yes	valour	part	
+VA-SAN1705	11:42:1	yes	a bed	part	
+VA-SAN1711	*	agree	-		
+VA-SAN1717	11:46:8	yes	the arm	part	
+VA-SAN1727	11:50:8	yes	to comfort	part	
+VA-SAN1757	12:16:0	yes	regardless	part	
+#DONE agree=5 several=3 yes=388 fix=7 add=5

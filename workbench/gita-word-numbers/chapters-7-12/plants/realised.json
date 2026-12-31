@@ -1,0 +1,146 @@
+[
+ {
+  "n": 1,
+  "at": "11:42:0",
+  "kind": "lemma",
+  "before": "yat = in that, because; whether | ca = and | avahāsa = jest; joke | artha = wealth; purpose | asatkṛ = to treat badly | as = exist; be",
+  "after": "vihāra = recreation; walking about | ca = and | avahāsa = jest; joke | artha = wealth; purpose | asatkṛ = to treat badly | as = exist; be"
+ },
+ {
+  "n": 2,
+  "at": "11:37:1",
+  "kind": "meaning",
+  "before": "tvad = you",
+  "after": "tvad = Śeṣa; Vishnu"
+ },
+ {
+  "n": 3,
+  "at": "7:21:2",
+  "kind": "meaning",
+  "before": "yad = who; which",
+  "after": "yad = that; he, she, it"
+ },
+ {
+  "n": 4,
+  "at": "7:19:6",
+  "kind": "swap",
+  "also": "7:19:7",
+  "before": "tad = that; he, she, it",
+  "after": "mahātman = noble"
+ },
+ {
+  "n": 5,
+  "at": "9:34:6",
+  "kind": "meaning",
+  "before": "mad = I | eva = indeed; surely | i = go; come",
+  "after": "mad = now; but | eva = indeed; surely | i = go; come"
+ },
+ {
+  "n": 6,
+  "at": "11:16:0",
+  "kind": "drop",
+  "before": "aneka = not one; many | bāhu = arm | udara = the belly; abdomen | vaktra = the mouth; face | netra = leading; guiding",
+  "after": "aneka = not one; many | bāhu = arm | udara = the belly; abdomen | vaktra = the mouth; face"
+ },
+ {
+  "n": 7,
+  "at": "9:29:4",
+  "kind": "lemma",
+  "before": "dviṣ = to hate; to show hatred against | as = exist; be",
+  "after": "na = not | as = exist; be"
+ },
+ {
+  "n": 8,
+  "at": "12:16:4",
+  "kind": "drop",
+  "before": "sarva = all; each | ārambha = undertaking | parityāgin = renouncing",
+  "after": "sarva = all; each | ārambha = undertaking"
+ },
+ {
+  "n": 9,
+  "at": "11:18:12",
+  "kind": "swap",
+  "also": "11:18:11",
+  "before": "mad = I",
+  "after": "man = think; regard"
+ },
+ {
+  "n": 10,
+  "at": "8:26:7",
+  "kind": "lemma",
+  "before": "yā = to go; to move | anāvṛtti = non-return to a body; final emancipation | anya = other | āvṛt = to turn or draw round or back or near; to turn or go towards",
+  "after": "punar = again | anāvṛtti = non-return to a body; final emancipation | anya = other | āvṛt = to turn or draw round or back or near; to turn or go towards"
+ },
+ {
+  "n": 11,
+  "at": "8:20:8",
+  "kind": "lemma",
+  "before": "vinaś = to be utterly lost; to perish",
+  "after": "na = not"
+ },
+ {
+  "n": 12,
+  "at": "10:34:5",
+  "kind": "swap",
+  "also": "10:34:6",
+  "before": "nārī = a woman; a wife",
+  "after": "smṛti = memory | medhā = mental vigour or power; intelligence"
+ },
+ {
+  "n": 13,
+  "at": "9:10:1",
+  "kind": "lemma",
+  "before": "prakṛti = nature; primal matter",
+  "after": "sū = to set in motion; to urge"
+ },
+ {
+  "n": 14,
+  "at": "8:8:5",
+  "kind": "lemma",
+  "before": "divya = divine",
+  "after": "yā = to go; to move"
+ },
+ {
+  "n": 15,
+  "at": "8:17:1",
+  "kind": "meaning",
+  "before": "vid = know",
+  "after": "vid = Prakṛti"
+ },
+ {
+  "n": 16,
+  "at": "7:2:1",
+  "kind": "drop",
+  "before": "tvad = you | mad = I",
+  "after": "tvad = you"
+ },
+ {
+  "n": 17,
+  "at": "10:26:9",
+  "kind": "lemma",
+  "before": "muni = sage; ascetic",
+  "after": "kapila = brown or tawny or reddish colour; a kind of mouse"
+ },
+ {
+  "n": 18,
+  "at": "8:24:6",
+  "kind": "meaning",
+  "before": "gam = enter (a state); go",
+  "after": "gam = night; the darkness or stillness of night (often personified)"
+ },
+ {
+  "n": 19,
+  "at": "10:1:10",
+  "kind": "lemma",
+  "before": "vac = say; call",
+  "after": "hita = benefit"
+ },
+ {
+  "n": 20,
+  "at": "9:5:0",
+  "kind": "swap",
+  "also": "9:5:1",
+  "before": "na = not",
+  "after": "ca = and"
+ }
+]

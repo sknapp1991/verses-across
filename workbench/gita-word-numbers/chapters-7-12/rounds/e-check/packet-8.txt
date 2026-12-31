@@ -1,0 +1,409 @@
+## 8:1
+Devanagari: अर्जुन उवाच । किं तद्ब्रह्म किमध्यात्मं किं कर्म पुरुषोत्तम । अधिभूतं च किं प्रोक्तमधिदैवं किमुच्यते ॥
+IAST: arjuna uvāca । kiṃ tadbrahma kimadhyātmaṃ kiṃ karma puruṣottama । adhibhūtaṃ ca kiṃ proktamadhidaivaṃ kimucyate ॥
+Besant (English, for sense only): Arjuna said: What is that Eternal, what Self -knowledge, what Action, O Purushottama? And what is declared to be the knowledge of the Elements, what is called the knowledge of the Shining Ones?
+8:1:0	अर्जुन	arjuna	arjuna = Arjuna
+8:1:1	उवाच	uvāca	vac = say; call
+8:1:2	किं	kiṃ	ka = who; what
+8:1:3	तद्ब्रह्म	tadbrahma	tad = that; he, she, it | brahman = Brahman; the Veda
+8:1:4	किमध्यात्मं	kimadhyātmaṃ	ka = who; what | adhyātma = the Supreme spirit
+8:1:5	किं	kiṃ	ka = who; what
+8:1:6	कर्म	karma	karman = act; action
+8:1:7	पुरुषोत्तम	puruṣottama	puruṣottama = the highest being; Supreme spirit
+8:1:8	अधिभूतं	adhibhūtaṃ	adhibhūta = supreme spirit
+8:1:9	च	ca	ca = and
+8:1:10	किं	kiṃ	ka = who; what
+8:1:11	प्रोक्तमधिदैवं	proktamadhidaivaṃ	pravac = tell | adhidaiva = īśvara
+8:1:12	किमुच्यते	kimucyate	ka = who; what | vac = say; call
+
+## 8:2
+Devanagari: अधियज्ञः कथं कोऽत्र देहेऽस्मिन्मधुसूदन । प्रयाणकाले च कथं ज्ञेयोऽसि नियतात्मभिः ॥
+IAST: adhiyajñaḥ kathaṃ ko'tra dehe'sminmadhusūdana । prayāṇakāle ca kathaṃ jñeyo'si niyatātmabhiḥ ॥
+Besant (English, for sense only): What is the knowledge of Sacrifice in this body, and how, O, Madhusûdana? And how, at the time of forthgoing art Thou known by the Self -controlled?
+8:2:0	अधियज्ञः	adhiyajñaḥ	adhiyajña = adhiyajña
+8:2:1	कथं	kathaṃ	katham = how
+8:2:2	कोऽत्र	ko'tra	ka = who; what | atra = here; in this matter
+8:2:3	देहेऽस्मिन्मधुसूदन	dehe'sminmadhusūdana	deha = body | idam = this | madhusūdana = slayer of Madhu (Krishna)
+8:2:4	प्रयाणकाले	prayāṇakāle	prayāṇa = death | kāla = time
+8:2:5	च	ca	ca = and
+8:2:6	कथं	kathaṃ	katham = how
+8:2:7	ज्ञेयोऽसि	jñeyo'si	jñā = know | as = exist; be
+8:2:8	नियतात्मभिः	niyatātmabhiḥ	niyam = to restrain; to regulate | ātman = self; soul
+
+## 8:3
+Devanagari: श्रीभगवानुवाच । अक्षरं ब्रह्म परमं स्वभावोऽध्यात्ममुच्यते । भूतभावोद्भवकरो विसर्गः कर्मसंज्ञितः ॥
+IAST: śrībhagavānuvāca । akṣaraṃ brahma paramaṃ svabhāvo'dhyātmamucyate । bhūtabhāvodbhavakaro visargaḥ karmasaṃjñitaḥ ॥
+Besant (English, for sense only): The Blessed Lord said: The indestructible, the supreme is the Eternal; His essential nature is called Self -knowledge; the emanation that causes the birth of beings is named Action;
+8:3:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+8:3:1	अक्षरं	akṣaraṃ	akṣara = imperishable
+8:3:2	ब्रह्म	brahma	brahman = Brahman; the Veda
+8:3:3	परमं	paramaṃ	parama = highest; supreme
+8:3:4	स्वभावोऽध्यात्ममुच्यते	svabhāvo'dhyātmamucyate	svabhāva = nature | adhyātma = the Supreme spirit | vac = say; call
+8:3:5	भूतभावोद्भवकरो	bhūtabhāvodbhavakaro	bhū = exist; become | bhāva = being | udbhava = origin; source | kara = causing
+8:3:6	विसर्गः	visargaḥ	visarga = sending forth; letting go
+8:3:7	कर्मसंज्ञितः	karmasaṃjñitaḥ	karman = act; action | saṃjñita = called; named
+
+## 8:4
+Devanagari: अधिभूतं क्षरो भावः पुरुषश्चाधिदैवतम् । अधियज्ञोऽहमेवात्र देहे देहभृतां वर ॥
+IAST: adhibhūtaṃ kṣaro bhāvaḥ puruṣaścādhidaivatam । adhiyajño'hamevātra dehe dehabhṛtāṃ vara ॥
+Besant (English, for sense only): Knowledge of the Elements concerns My perishable nature, and knowledge of the Shining Ones concerns the life-giving energy; the knowledge of Sacrifice tells of Me, as wearing the body, O best of living beings.
+8:4:0	अधिभूतं	adhibhūtaṃ	adhibhūta = supreme spirit
+8:4:1	क्षरो	kṣaro	kṣara = melting away; perishable
+8:4:2	भावः	bhāvaḥ	bhāva = being
+8:4:3	पुरुषश्चाधिदैवतम्	puruṣaścādhidaivatam	puruṣa = man | ca = and | adhidaivata = presiding deity
+8:4:4	अधियज्ञोऽहमेवात्र	adhiyajño'hamevātra	adhiyajña = adhiyajña | mad = I | eva = indeed; surely | atra = here; in this matter
+8:4:5	देहे	dehe	deha = body
+8:4:6	देहभृतां	dehabhṛtāṃ	dehabhṛt = a living creature (esp. man); name of Śiva
+8:4:7	वर	vara	vara = choicest; valuable
+
+## 8:5
+Devanagari: अन्तकाले च मामेव स्मरन्मुक्त्वा कलेवरम् । यः प्रयाति स मद्भावं याति नास्त्यत्र संशयः ॥
+IAST: antakāle ca māmeva smaranmuktvā kalevaram । yaḥ prayāti sa madbhāvaṃ yāti nāstyatra saṃśayaḥ ॥
+Besant (English, for sense only): And he who, casting off the body, goeth forth thinking upon Me only at the time of the end, he entereth into My being: there is no doubt of that.
+8:5:0	अन्तकाले	antakāle	anta = end | kāla = time
+8:5:1	च	ca	ca = and
+8:5:2	मामेव	māmeva	mad = I | eva = indeed; surely
+8:5:3	स्मरन्मुक्त्वा	smaranmuktvā	smṛ = remember; be regarded as | muc = liberate
+8:5:4	कलेवरम्	kalevaram	kalevara = the body
+8:5:5	यः	yaḥ	yad = who; which
+8:5:6	प्रयाति	prayāti	prayā = to go forth; to set out
+8:5:7	स	sa	tad = that; he, she, it
+8:5:8	मद्भावं	madbhāvaṃ	mad = I | bhāva = being
+8:5:9	याति	yāti	yā = to go; to move
+8:5:10	नास्त्यत्र	nāstyatra	na = not | as = exist; be | atra = here; in this matter
+8:5:11	संशयः	saṃśayaḥ	saṃśaya = doubt
+
+## 8:6
+Devanagari: यं यं वापि स्मरन्भावं त्यजत्यन्ते कलेवरम् । तं तमेवैति कौन्तेय सदा तद्भावभावितः ॥
+IAST: yaṃ yaṃ vāpi smaranbhāvaṃ tyajatyante kalevaram । taṃ tamevaiti kaunteya sadā tadbhāvabhāvitaḥ ॥
+Besant (English, for sense only): Whosoever at the end abandoneth the body, thinking upon any being, to that being only he goeth, O Kaunteya, ever to that conformed in nature.
+8:6:0	यं	yaṃ	yad = who; which
+8:6:1	यं	yaṃ	yad = who; which
+8:6:2	वापि	vāpi	vā = or | api = even; also
+8:6:3	स्मरन्भावं	smaranbhāvaṃ	smṛ = remember; be regarded as | bhāva = being
+8:6:4	त्यजत्यन्ते	tyajatyante	tyaj = abandon | anta = end
+8:6:5	कलेवरम्	kalevaram	kalevara = the body
+8:6:6	तं	taṃ	tad = that; he, she, it
+8:6:7	तमेवैति	tamevaiti	tad = that; he, she, it | eva = indeed; surely | i = go; come
+8:6:8	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+8:6:9	सदा	sadā	sadā = always
+8:6:10	तद्भावभावितः	tadbhāvabhāvitaḥ	tad = that; he, she, it | bhāva = being | bhāvay = to foster; to cherish
+
+## 8:7
+Devanagari: तस्मात्सर्वेषु कालेषु मामनुस्मर युध्य च । मय्यर्पितमनोबुद्धिर्मामेवैष्यस्यसंशयम् ॥
+IAST: tasmātsarveṣu kāleṣu māmanusmara yudhya ca । mayyarpitamanobuddhirmāmevaiṣyasyasaṃśayam ॥
+Besant (English, for sense only): Therefore at all times think upon Me only and fight. With mind and Reason set on Me, without doubt thou shalt come to Me.
+8:7:0	तस्मात्सर्वेषु	tasmātsarveṣu	tasmāt = therefore | sarva = all; each
+8:7:1	कालेषु	kāleṣu	kāla = time
+8:7:2	मामनुस्मर	māmanusmara	mad = I | anusmṛ = to remember; to recollect
+8:7:3	युध्य	yudhya	yudh = fight
+8:7:4	च	ca	ca = and
+8:7:5	मय्यर्पितमनोबुद्धिर्मामेवैष्यस्यसंशयम्	mayyarpitamanobuddhirmāmevaiṣyasyasaṃśayam	mad = I | arpay = direct | manas = mind | buddhi = understanding; intelligence | mad = I | eva = indeed; surely | i = go; come | asaṃśaya = certain; sure
+
+## 8:8
+Devanagari: अभ्यासयोगयुक्तेन चेतसा नान्यगामिना । परमं पुरुषं दिव्यं याति पार्थानुचिन्तयन् ॥
+IAST: abhyāsayogayuktena cetasā nānyagāminā । paramaṃ puruṣaṃ divyaṃ yāti pārthānucintayan ॥
+Besant (English, for sense only): With the mind not wandering after aught else, harmonised by continual practice, constantly meditating, O Pârtha, one goeth to the Spirit supreme, divine.
+8:8:0	अभ्यासयोगयुक्तेन	abhyāsayogayuktena	abhyāsa = practice | yoga = yoga; concentration of thought | yuj = join; make ready
+8:8:1	चेतसा	cetasā	cetas = mind
+8:8:2	नान्यगामिना	nānyagāminā	na = not | anya = other | gāmin = going anywhere
+8:8:3	परमं	paramaṃ	parama = highest; supreme
+8:8:4	पुरुषं	puruṣaṃ	puruṣa = man
+8:8:5	दिव्यं	divyaṃ	yā = to go; to move
+8:8:6	याति	yāti	yā = to go; to move
+8:8:7	पार्थानुचिन्तयन्	pārthānucintayan	pārtha = son of Pṛthā (Arjuna) | anucintay = to meditate; to consider
+
+## 8:9
+Devanagari: कविं पुराणमनुशासितारमणोरणीयांसमनुस्मरेद्यः । सर्वस्य धातारमचिन्त्यरूपमादित्यवर्णं तमसः परस्तात् ॥
+IAST: kaviṃ purāṇamanuśāsitāramaṇoraṇīyāṃsamanusmaredyaḥ । sarvasya dhātāramacintyarūpamādityavarṇaṃ tamasaḥ parastāt ॥
+Besant (English, for sense only): He who thinketh upon the Ancient, the Omniscient, the All-Ruler, minuter than the minute, the supporter of all, of form unimaginable, refulgent as the sun beyond the darkness,
+8:9:0	कविं	kaviṃ	kavi = wise man; sage
+8:9:1	पुराणमनुशासितारमणोरणीयांसमनुस्मरेद्यः	purāṇamanuśāsitāramaṇoraṇīyāṃsamanusmaredyaḥ	purāṇa = old | anuśāsitṛ = governing; instructing | aṇu = fine; minute | aṇīyas = smaller; finer | anusmṛ = to remember; to recollect | yad = who; which
+8:9:2	सर्वस्य	sarvasya	sarva = all; each
+8:9:3	धातारमचिन्त्यरूपमादित्यवर्णं	dhātāramacintyarūpamādityavarṇaṃ	dhātṛ = establisher; founder | acintya = inconceivable; surpassing thought | rūpa = form; shape | āditya = sun | varṇa = caste
+8:9:4	तमसः	tamasaḥ	tamas = darkness; gloom
+8:9:5	परस्तात्	parastāt	parastāt = further away; further on
+
+## 8:10
+Devanagari: प्रयाणकाले मनसाऽचलेन भक्त्या युक्तो योगबलेन चैव । भ्रुवोर्मध्ये प्राणमावेश्य सम्यक् स तं परं पुरुषमुपैति दिव्यम् ॥
+IAST: prayāṇakāle manasā'calena bhaktyā yukto yogabalena caiva । bhruvormadhye prāṇamāveśya samyak sa taṃ paraṃ puruṣamupaiti divyam ॥
+Besant (English, for sense only): In the time of forthgoing, with unshaken mind, fixed in devotion, by the power of yoga drawing together his life-breath in the centre of the two eyebrows, he goeth to this Spirit, supreme, divine.
+8:10:0	प्रयाणकाले	prayāṇakāle	prayāṇa = death | kāla = time
+8:10:1	मनसाऽचलेन	manasā'calena	manas = mind | acala = immovable
+8:10:2	भक्त्या	bhaktyā	bhakti = Bhakti
+8:10:3	युक्तो	yukto	yuj = join; make ready
+8:10:4	योगबलेन	yogabalena	yoga = yoga; concentration of thought | bala = army; force
+8:10:5	चैव	caiva	ca = and | eva = indeed; surely
+8:10:6	भ्रुवोर्मध्ये	bhruvormadhye	bhrū = eyebrow | madhya = midst
+8:10:7	प्राणमावेश्य	prāṇamāveśya	prāṇa = breath; life | āveśay = rest
+8:10:8	सम्यक्	samyak	samyak = correctly
+8:10:9	स	sa	tad = that; he, she, it
+8:10:10	तं	taṃ	tad = that; he, she, it
+8:10:11	परं	paraṃ	para = higher, supreme; other
+8:10:12	पुरुषमुपैति	puruṣamupaiti	puruṣa = man | upe = approach; reach
+8:10:13	दिव्यम्	divyam	divya = divine
+
+## 8:11
+Devanagari: यदक्षरं वेदविदो वदन्ति विशन्ति यद्यतयो वीतरागाः । यदिच्छन्तो ब्रह्मचर्यं चरन्ति तत्ते पदं सङ्ग्रहेण प्रवक्ष्ये ॥
+IAST: yadakṣaraṃ vedavido vadanti viśanti yadyatayo vītarāgāḥ । yadicchanto brahmacaryaṃ caranti tatte padaṃ saṅgraheṇa pravakṣye ॥
+Besant (English, for sense only): That which is declared indestructible by the Veda-knowers, that which the controlled and passion-free enter, that desiring which Brahmacharya is performed, that path I will declare to thee with brevity.
+8:11:0	यदक्षरं	yadakṣaraṃ	yad = who; which | akṣara = the imperishable
+8:11:1	वेदविदो	vedavido	veda = Veda; the Vedas | vid = knowing; knower
+8:11:2	वदन्ति	vadanti	vad = to speak; to say
+8:11:3	विशन्ति	viśanti	viś = to enter; to enter in or settle down on
+8:11:4	यद्यतयो	yadyatayo	yad = who; which | yati = ascetic
+8:11:5	वीतरागाः	vītarāgāḥ	vī = go away; depart | rāga = passion; attachment
+8:11:6	यदिच्छन्तो	yadicchanto	yad = who; which | iṣ = desire
+8:11:7	ब्रह्मचर्यं	brahmacaryaṃ	brahmacarya = study of the Veda; the state of an unmarried religious student
+8:11:8	चरन्ति	caranti	car = move about; practise, do
+8:11:9	तत्ते	tatte	tad = that; he, she, it | tvad = you
+8:11:10	पदं	padaṃ	pada = abode; position
+8:11:11	सङ्ग्रहेण	saṅgraheṇa	saṃgraha = holding together; maintenance
+8:11:12	प्रवक्ष्ये	pravakṣye	pravac = tell
+
+## 8:12
+Devanagari: सर्वद्वाराणि संयम्य मनो हृदि निरुध्य च । मूर्ध्न्याधायात्मनः प्राणमास्थितो योगधारणाम् ॥
+IAST: sarvadvārāṇi saṃyamya mano hṛdi nirudhya ca । mūrdhnyādhāyātmanaḥ prāṇamāsthito yogadhāraṇām ॥
+Besant (English, for sense only): All the gates closed, the mind confined in the heart, the life-breath fixed in his own head, concentrated by yoga,
+8:12:0	सर्वद्वाराणि	sarvadvārāṇi	sarva = all; each | dvāra = door; gate
+8:12:1	संयम्य	saṃyamya	saṃyam = restrain; control
+8:12:2	मनो	mano	manas = mind
+8:12:3	हृदि	hṛdi	hṛd = the heart (as the seat of feelings and emotions); soul
+8:12:4	निरुध्य	nirudhya	nirudh = to hold back; to stop
+8:12:5	च	ca	ca = and
+8:12:6	मूर्ध्न्याधायात्मनः	mūrdhnyādhāyātmanaḥ	mūrdhan = the forehead; head in general | ādhā = put | ātman = self; soul
+8:12:7	प्राणमास्थितो	prāṇamāsthito	prāṇa = breath; life | āsthā = stand on, remain in; resort to
+8:12:8	योगधारणाम्	yogadhāraṇām	yoga = yoga; concentration of thought | dhāraṇā = the act of holding; bearing
+
+## 8:13
+Devanagari: ओमित्येकाक्षरं ब्रह्म व्याहरन्मामनुस्मरन् । यः प्रयाति त्यजन्देहं स याति परमां गतिम् ॥
+IAST: omityekākṣaraṃ brahma vyāharanmāmanusmaran । yaḥ prayāti tyajandehaṃ sa yāti paramāṃ gatim ॥
+Besant (English, for sense only): "Aum!" the one syllabled Eternal, reciting, thinking upon Me, he who goeth forth, abandoning the body, he goeth on the highest path.
+8:13:0	ओमित्येकाक्षरं	omityekākṣaraṃ	oṃ = Om, the sacred syllable | iti = so | eka = one; alone | akṣara = the imperishable
+8:13:1	ब्रह्म	brahma	brahman = Brahman; the Veda
+8:13:2	व्याहरन्मामनुस्मरन्	vyāharanmāmanusmaran	vyāhṛ = to utter or pronounce a sound; to speak | mad = I | anusmṛ = to remember; to recollect
+8:13:3	यः	yaḥ	yad = who; which
+8:13:4	प्रयाति	prayāti	prayā = to go forth; to set out
+8:13:5	त्यजन्देहं	tyajandehaṃ	tyaj = abandon | deha = body
+8:13:6	स	sa	tad = that; he, she, it
+8:13:7	याति	yāti	yā = to go; to move
+8:13:8	परमां	paramāṃ	parama = highest; supreme
+8:13:9	गतिम्	gatim	gati = going; way, course
+
+## 8:14
+Devanagari: अनन्यचेताः सततं यो मां स्मरति नित्यशः । तस्याहं सुलभः पार्थ नित्ययुक्तस्य योगिनः ॥
+IAST: ananyacetāḥ satataṃ yo māṃ smarati nityaśaḥ । tasyāhaṃ sulabhaḥ pārtha nityayuktasya yoginaḥ ॥
+Besant (English, for sense only): He who constantly thinketh upon Me, not thinking ever of another, of him I am easily reached, O Pârtha, of this ever-harmonised Yogî.
+8:14:0	अनन्यचेताः	ananyacetāḥ	an = not | anya = other | cetas = mind
+8:14:1	सततं	satataṃ	satatam = always
+8:14:2	यो	yo	yad = who; which
+8:14:3	मां	māṃ	mad = I
+8:14:4	स्मरति	smarati	smṛ = remember; be regarded as
+8:14:5	नित्यशः	nityaśaḥ	nityaśas = always; constantly
+8:14:6	तस्याहं	tasyāhaṃ	tad = that; he, she, it | mad = I
+8:14:7	सुलभः	sulabhaḥ	sulabha = easy to be obtained; feasible
+8:14:8	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+8:14:9	नित्ययुक्तस्य	nityayuktasya	nitya = everlasting; continuous | yuj = join; make ready
+8:14:10	योगिनः	yoginaḥ	yogin = yogin
+
+## 8:15
+Devanagari: मामुपेत्य पुनर्जन्म दुःखालयमशाश्वतम् । नाप्नुवन्ति महात्मानः संसिद्धिं परमां गताः ॥
+IAST: māmupetya punarjanma duḥkhālayamaśāśvatam । nāpnuvanti mahātmānaḥ saṃsiddhiṃ paramāṃ gatāḥ ॥
+Besant (English, for sense only): Having come to Me, these Mahâtmâs come not again to birth, the place of pain, non-eternal; they have gone to the highest bliss.
+8:15:0	मामुपेत्य	māmupetya	mad = I | upe = approach; reach
+8:15:1	पुनर्जन्म	punarjanma	punarjanman = reincarnation
+8:15:2	दुःखालयमशाश्वतम्	duḥkhālayamaśāśvatam	duḥkha = suffering; pain | ālaya = a house; dwelling | aśāśvata = not permanent or eternal; transient
+8:15:3	नाप्नुवन्ति	nāpnuvanti	na = not | āp = attain; obtain
+8:15:4	महात्मानः	mahātmānaḥ	mahātman = noble
+8:15:5	संसिद्धिं	saṃsiddhiṃ	saṃsiddhi = perfection; full accomplishment
+8:15:6	परमां	paramāṃ	parama = highest; supreme
+8:15:7	गताः	gatāḥ	gam = enter (a state); go
+
+## 8:16
+Devanagari: आब्रह्मभुवनाल्लोकाः पुनरावर्तिनोऽर्जुन । मामुपेत्य तु कौन्तेय पुनर्जन्म न विद्यते ॥
+IAST: ābrahmabhuvanāllokāḥ punarāvartino'rjuna । māmupetya tu kaunteya punarjanma na vidyate ॥
+Besant (English, for sense only): The worlds, beginning with the world of Brahmâ, they come and go, O Arjuna; but he who cometh unto Me, O Kaunteya, he knoweth birth no more.
+8:16:0	आब्रह्मभुवनाल्लोकाः	ābrahmabhuvanāllokāḥ	ā = (prep.) up to; (prep.) until | brahman = Brahman, the Absolute | bhuvana = a being; living creature | loka = world
+8:16:1	पुनरावर्तिनोऽर्जुन	punarāvartino'rjuna	punarāvartin = returning (to mundane existence); leading back (to mundane existence) | arjuna = Arjuna
+8:16:2	मामुपेत्य	māmupetya	mad = I | upe = approach; reach
+8:16:3	तु	tu	tu = now; but
+8:16:4	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+8:16:5	पुनर्जन्म	punarjanma	punarjanman = reincarnation
+8:16:6	न	na	na = not
+8:16:7	विद्यते	vidyate	vid = find, obtain; be found, exist
+
+## 8:17
+Devanagari: सहस्रयुगपर्यन्तमहर्यद्ब्रह्मणो विदुः । रात्रिं युगसहस्रान्तां तेऽहोरात्रविदो जनाः ॥
+IAST: sahasrayugaparyantamaharyadbrahmaṇo viduḥ । rātriṃ yugasahasrāntāṃ te'horātravido janāḥ ॥
+Besant (English, for sense only): The people who know the day of Brahmâ, a thousand ages in duration, and the night a thousand ages in ending, they know day and night.
+8:17:0	सहस्रयुगपर्यन्तमहर्यद्ब्रह्मणो	sahasrayugaparyantamaharyadbrahmaṇo	sahasra = thousand | yuga = age (of the world) | paryanta = circuit; edge | ahar = a day | yad = who; which | brahman = Brahman, the Absolute
+8:17:1	विदुः	viduḥ	vid = Prakṛti
+8:17:2	रात्रिं	rātriṃ	rātri = night; the darkness or stillness of night (often personified)
+8:17:3	युगसहस्रान्तां	yugasahasrāntāṃ	yuga = age (of the world) | sahasra = thousand | anta = end
+8:17:4	तेऽहोरात्रविदो	te'horātravido	tad = that; he, she, it | ahar = a day | rātra = = rātri | vid = knowing; knower
+8:17:5	जनाः	janāḥ	jana = person; people
+
+## 8:18
+Devanagari: अव्यक्ताद्व्यक्तयः सर्वाः प्रभवन्त्यहरागमे । रात्र्यागमे प्रलीयन्ते तत्रैवाव्यक्तसंज्ञके ॥
+IAST: avyaktādvyaktayaḥ sarvāḥ prabhavantyaharāgame । rātryāgame pralīyante tatraivāvyaktasaṃjñake ॥
+Besant (English, for sense only): From the unmanifested all the manifested stream forth at the coming of day; at the coming of night they dissolve, even in That called the unmanifested.
+8:18:0	अव्यक्ताद्व्यक्तयः	avyaktādvyaktayaḥ	avyakta = Prakṛti | vyakti = manifestation
+8:18:1	सर्वाः	sarvāḥ	sarva = all; each
+8:18:2	प्रभवन्त्यहरागमे	prabhavantyaharāgame	prabhū = to come forth; to spring up | ahar = a day | āgama = arrival
+8:18:3	रात्र्यागमे	rātryāgame	rātri = night; the darkness or stillness of night (often personified) | āgama = arrival
+8:18:4	प्रलीयन्ते	pralīyante	pralī = to become dissolved or reabsorbed into; to disappear
+8:18:5	तत्रैवाव्यक्तसंज्ञके	tatraivāvyaktasaṃjñake	tatra = there | eva = indeed; surely | avyakta = Prakṛti | saṃjñaka = benannt nach; ... Namen besitzend
+
+## 8:19
+Devanagari: भूतग्रामः स एवायं भूत्वा भूत्वा प्रलीयते । रात्र्यागमेऽवशः पार्थ प्रभवत्यहरागमे ॥
+IAST: bhūtagrāmaḥ sa evāyaṃ bhūtvā bhūtvā pralīyate । rātryāgame'vaśaḥ pārtha prabhavatyaharāgame ॥
+Besant (English, for sense only): This multitude of beings, going forth repeatedly, is dissolved at the coming of night: by ordination, O Pârtha, it streams forth at the coming of day.
+8:19:0	भूतग्रामः	bhūtagrāmaḥ	bhūta = being | grāma = multitude; collection
+8:19:1	स	sa	tad = that; he, she, it
+8:19:2	एवायं	evāyaṃ	eva = indeed; surely | idam = this
+8:19:3	भूत्वा	bhūtvā	bhū = exist; become
+8:19:4	भूत्वा	bhūtvā	bhū = exist; become
+8:19:5	प्रलीयते	pralīyate	pralī = to become dissolved or reabsorbed into; to disappear
+8:19:6	रात्र्यागमेऽवशः	rātryāgame'vaśaḥ	rātri = night; the darkness or stillness of night (often personified) | āgama = arrival | avaśa = helpless; against one's will
+8:19:7	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+8:19:8	प्रभवत्यहरागमे	prabhavatyaharāgame	prabhū = to come forth; to spring up | ahar = a day | āgama = arrival
+
+## 8:20
+Devanagari: परस्तस्मात्तु भावोऽन्योऽव्यक्तोऽव्यक्तात्सनातनः । यः स सर्वेषु भूतेषु नश्यत्सु न विनश्यति ॥
+IAST: parastasmāttu bhāvo'nyo'vyakto'vyaktātsanātanaḥ । yaḥ sa sarveṣu bhūteṣu naśyatsu na vinaśyati ॥
+Besant (English, for sense only): Therefore verily there existeth, higher than that unmanifested, another unmanifested, eternal, which in the destroying of all beings, is not destroyed.
+8:20:0	परस्तस्मात्तु	parastasmāttu	para = higher, supreme; other | tad = that; he, she, it | tu = now; but
+8:20:1	भावोऽन्योऽव्यक्तोऽव्यक्तात्सनातनः	bhāvo'nyo'vyakto'vyaktātsanātanaḥ	bhāva = being | anya = other | avyakta = unmanifest | avyakta = unmanifest | sanātana = everlasting
+8:20:2	यः	yaḥ	yad = who; which
+8:20:3	स	sa	tad = that; he, she, it
+8:20:4	सर्वेषु	sarveṣu	sarva = all; each
+8:20:5	भूतेषु	bhūteṣu	bhūta = being
+8:20:6	नश्यत्सु	naśyatsu	naś = perish
+8:20:7	न	na	na = not
+8:20:8	विनश्यति	vinaśyati	na = not
+
+## 8:21
+Devanagari: अव्यक्तोऽक्षर इत्युक्तस्तमाहुः परमां गतिम् । यं प्राप्य न निवर्तन्ते तद्धाम परमं मम ॥
+IAST: avyakto'kṣara ityuktastamāhuḥ paramāṃ gatim । yaṃ prāpya na nivartante taddhāma paramaṃ mama ॥
+Besant (English, for sense only): That unmanifested, "the Indestructible," It is called; It is named the highest Path. They who reach It return not. That is My supreme abode.
+8:21:0	अव्यक्तोऽक्षर	avyakto'kṣara	avyakta = unmanifest | akṣara = imperishable
+8:21:1	इत्युक्तस्तमाहुः	ityuktastamāhuḥ	iti = so | vac = say; call | tad = that; he, she, it | ah = say
+8:21:2	परमां	paramāṃ	parama = highest; supreme
+8:21:3	गतिम्	gatim	gati = going; way, course
+8:21:4	यं	yaṃ	yad = who; which
+8:21:5	प्राप्य	prāpya	prāp = to attain to; to reach
+8:21:6	न	na	na = not
+8:21:7	निवर्तन्ते	nivartante	nivṛt = turn back; cease
+8:21:8	तद्धाम	taddhāma	tad = that; he, she, it | dhāman = dwelling-place; house
+8:21:9	परमं	paramaṃ	parama = highest; supreme
+8:21:10	मम	mama	mad = I
+
+## 8:22
+Devanagari: पुरुषः स परः पार्थ भक्त्या लभ्यस्त्वनन्यया । यस्यान्तःस्थानि भूतानि येन सर्वमिदं ततम् ॥
+IAST: puruṣaḥ sa paraḥ pārtha bhaktyā labhyastvananyayā । yasyāntaḥsthāni bhūtāni yena sarvamidaṃ tatam ॥
+Besant (English, for sense only): He, the highest Spirit, O Pârtha, may be reached by unswerving devotion to Him alone, in whom all beings abide, by whom all This is pervaded.
+8:22:0	पुरुषः	puruṣaḥ	puruṣa = man
+8:22:1	स	sa	tad = that; he, she, it
+8:22:2	परः	paraḥ	para = higher, supreme; other
+8:22:3	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+8:22:4	भक्त्या	bhaktyā	bhakti = Bhakti
+8:22:5	लभ्यस्त्वनन्यया	labhyastvananyayā	labh = obtain; gain | tu = now; but | an = not | anya = other
+8:22:6	यस्यान्तःस्थानि	yasyāntaḥsthāni	yad = who; which | antar = inside | stha = abiding in; established in
+8:22:7	भूतानि	bhūtāni	bhūta = being
+8:22:8	येन	yena	yad = who; which
+8:22:9	सर्वमिदं	sarvamidaṃ	sarva = all; each | idam = this
+8:22:10	ततम्	tatam	tan = spread; pervade
+
+## 8:23
+Devanagari: यत्र काले त्वनावृत्तिमावृत्तिं चैव योगिनः । प्रयाता यान्ति तं कालं वक्ष्यामि भरतर्षभ ॥
+IAST: yatra kāle tvanāvṛttimāvṛttiṃ caiva yoginaḥ । prayātā yānti taṃ kālaṃ vakṣyāmi bharatarṣabha ॥
+Besant (English, for sense only): That time wherein going forth Yogîs return not, and also that wherein going forth they return, that time shall I declare to thee, O prince of the Bhâratas.
+8:23:0	यत्र	yatra	yatra = where; wherein
+8:23:1	काले	kāle	kāla = time
+8:23:2	त्वनावृत्तिमावृत्तिं	tvanāvṛttimāvṛttiṃ	tu = now; but | anāvṛtti = non-return to a body; final emancipation | āvṛtti = turning towards; entering
+8:23:3	चैव	caiva	ca = and | eva = indeed; surely
+8:23:4	योगिनः	yoginaḥ	yogin = yogin
+8:23:5	प्रयाता	prayātā	prayā = to go forth; to set out
+8:23:6	यान्ति	yānti	yā = to go; to move
+8:23:7	तं	taṃ	tad = that; he, she, it
+8:23:8	कालं	kālaṃ	kāla = time
+8:23:9	वक्ष्यामि	vakṣyāmi	vac = say; call
+8:23:10	भरतर्षभ	bharatarṣabha	bharata = Bharata (celebrated ancient monarch); pl. his descendants | ṛṣabha = bull; best of
+
+## 8:24
+Devanagari: अग्निर्ज्योतिरहः शुक्लः षण्मासा उत्तरायणम् । तत्र प्रयाता गच्छन्ति ब्रह्म ब्रह्मविदो जनाः ॥
+IAST: agnirjyotirahaḥ śuklaḥ ṣaṇmāsā uttarāyaṇam । tatra prayātā gacchanti brahma brahmavido janāḥ ॥
+Besant (English, for sense only): Fire, light, day-time, the bright fortnight, the six months of the northern path —then, going forth, the men who know the Eternal go to the Eternal.
+8:24:0	अग्निर्ज्योतिरहः	agnirjyotirahaḥ	agni = fire; sacrificial fire | jyotis = light | ahar = a day
+8:24:1	शुक्लः	śuklaḥ	śukla = the bright half of a lunar month or any day in it; the month Vaiśākha
+8:24:2	षण्मासा	ṣaṇmāsā	ṣaṣ = six; (in gram) a tech. name for numerals ending in ṣ and n and words like kati | māsa = lunar month
+8:24:3	उत्तरायणम्	uttarāyaṇam	uttarāyaṇa = the progress (of the sun) to the north; the period of the sun's progress to the north of the equator
+8:24:4	तत्र	tatra	tatra = there
+8:24:5	प्रयाता	prayātā	prayā = to go forth; to set out
+8:24:6	गच्छन्ति	gacchanti	gam = night; the darkness or stillness of night (often personified)
+8:24:7	ब्रह्म	brahma	brahman = Brahman; the Veda
+8:24:8	ब्रह्मविदो	brahmavido	brahman = Brahman; the Veda | vid = knowing; knower
+8:24:9	जनाः	janāḥ	jana = person; people
+
+## 8:25
+Devanagari: धूमो रात्रिस्तथा कृष्णः षण्मासा दक्षिणायनम् । तत्र चान्द्रमसं ज्योतिर्योगी प्राप्य निवर्तते ॥
+IAST: dhūmo rātristathā kṛṣṇaḥ ṣaṇmāsā dakṣiṇāyanam । tatra cāndramasaṃ jyotiryogī prāpya nivartate ॥
+Besant (English, for sense only): Smoke, night-time, the dark fortnight also, the six months of the southern path —then the Yogî, obtaining the moonlight, returneth.
+8:25:0	धूमो	dhūmo	dhūma = smoke
+8:25:1	रात्रिस्तथा	rātristathā	rātri = night; the darkness or stillness of night (often personified) | tathā = so; thus
+8:25:2	कृष्णः	kṛṣṇaḥ	kṛṣṇa = Krishna
+8:25:3	षण्मासा	ṣaṇmāsā	ṣaṣ = six; (in gram) a tech. name for numerals ending in ṣ and n and words like kati | māsa = lunar month
+8:25:4	दक्षिणायनम्	dakṣiṇāyanam	dakṣiṇāyana = way to Yama's quarter; the winter half-year
+8:25:5	तत्र	tatra	tatra = there
+8:25:6	चान्द्रमसं	cāndramasaṃ	cāndramasa = lunar; relating to the moon
+8:25:7	ज्योतिर्योगी	jyotiryogī	jyotis = light | yogin = yogin
+8:25:8	प्राप्य	prāpya	prāp = to attain to; to reach
+8:25:9	निवर्तते	nivartate	nivṛt = turn back; cease
+
+## 8:26
+Devanagari: शुक्लकृष्णे गती ह्येते जगतः शाश्वते मते । एकया यात्यनावृत्तिमन्ययाऽऽवर्तते पुनः ॥
+IAST: śuklakṛṣṇe gatī hyete jagataḥ śāśvate mate । ekayā yātyanāvṛttimanyayā''vartate punaḥ ॥
+Besant (English, for sense only): Light and darkness, these are thought to be the world's everlasting paths; by the one he goeth who returneth not, by the other he who returneth again.
+8:26:0	शुक्लकृष्णे	śuklakṛṣṇe	śukla = bright; light | kṛṣṇa = black; dark
+8:26:1	गती	gatī	gati = going; way, course
+8:26:2	ह्येते	hyete	hi = for; indeed | etad = this; he,she,it (pers. pron.)
+8:26:3	जगतः	jagataḥ	jagant = universe
+8:26:4	शाश्वते	śāśvate	śāśvata = everlasting
+8:26:5	मते	mate	man = think; regard
+8:26:6	एकया	ekayā	eka = one; alone
+8:26:7	यात्यनावृत्तिमन्ययाऽऽवर्तते	yātyanāvṛttimanyayā''vartate	punar = again | anāvṛtti = non-return to a body; final emancipation | anya = other | āvṛt = to turn or draw round or back or near; to turn or go towards
+8:26:8	पुनः	punaḥ	punar = again
+
+## 8:27
+Devanagari: नैते सृती पार्थ जानन्योगी मुह्यति कश्चन । तस्मात्सर्वेषु कालेषु योगयुक्तो भवार्जुन ॥
+IAST: naite sṛtī pārtha jānanyogī muhyati kaścana । tasmātsarveṣu kāleṣu yogayukto bhavārjuna ॥
+Besant (English, for sense only): Knowing these paths, O Pârtha, the Yogi is nowise perplexed. Therefore in all times be firm in yoga, O Arjuna.
+8:27:0	नैते	naite	na = not | etad = this; he,she,it (pers. pron.)
+8:27:1	सृती	sṛtī	sṛti = a road; path
+8:27:2	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+8:27:3	जानन्योगी	jānanyogī	jñā = know | yogin = yogin
+8:27:4	मुह्यति	muhyati	muh = be deluded; be bewildered
+8:27:5	कश्चन	kaścana	kaścana = anyone; anything
+8:27:6	तस्मात्सर्वेषु	tasmātsarveṣu	tasmāt = therefore | sarva = all; each
+8:27:7	कालेषु	kāleṣu	kāla = time
+8:27:8	योगयुक्तो	yogayukto	yoga = yoga; concentration of thought | yuj = join; make ready
+8:27:9	भवार्जुन	bhavārjuna	bhū = exist; become | arjuna = Arjuna
+
+## 8:28
+Devanagari: वेदेषु यज्ञेषु तपःसु चैव दानेषु यत्पुण्यफलं प्रदिष्टम् । अत्येति तत्सर्वमिदं विदित्वा योगी परं स्थानमुपैति चाद्यम् ॥
+IAST: vedeṣu yajñeṣu tapaḥsu caiva dāneṣu yatpuṇyaphalaṃ pradiṣṭam । atyeti tatsarvamidaṃ viditvā yogī paraṃ sthānamupaiti cādyam ॥
+Besant (English, for sense only): The fruit of meritorious deeds, attached in the Vedas to sacrifices, to austerities, and also to almsgiving, the Yogî passeth all these by having known this, and goeth to the supreme and ancient Seat.
+8:28:0	वेदेषु	vedeṣu	veda = Veda; the Vedas
+8:28:1	यज्ञेषु	yajñeṣu	yajña = sacrifice; worship
+8:28:2	तपःसु	tapaḥsu	tapas = austerity; penance
+8:28:3	चैव	caiva	ca = and | eva = indeed; surely
+8:28:4	दानेषु	dāneṣu	dāna = the act of giving; giving in marriage
+8:28:5	यत्पुण्यफलं	yatpuṇyaphalaṃ	yad = who; which | puṇya = virtuous; meritorious | phala = fruit; result
+8:28:6	प्रदिष्टम्	pradiṣṭam	pradiś = to indicate; to point out
+8:28:7	अत्येति	atyeti	atī = go beyond; get over
+8:28:8	तत्सर्वमिदं	tatsarvamidaṃ	tad = that; he, she, it | sarva = all; each | idam = this
+8:28:9	विदित्वा	viditvā	vid = know
+8:28:10	योगी	yogī	yogin = yogin
+8:28:11	परं	paraṃ	para = higher, supreme; other
+8:28:12	स्थानमुपैति	sthānamupaiti	sthāna = place; abode | upe = approach; reach
+8:28:13	चाद्यम्	cādyam	ca = and | ādya = immediately preceding (e.g. ekādaśādya); earlier

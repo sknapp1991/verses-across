@@ -1,0 +1,182 @@
+at	decision	components	reason
+7:1:5	A	asaṃśayam	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:2:3	A	vac|aśeṣatas	aśeṣatas is a DCS headword (negated, kept whole per METHOD-CHANGES 2); B split off a.
+7:3:2	A	kaścit|yat	kaścit/kaścana kept whole as DCS does; same analysis, FORMAT silent.
+7:3:6	A	kaścit|mad	kaścit/kaścana kept whole as DCS does; same analysis, FORMAT silent.
+7:3:8	A	tattva	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+7:4:6	A	ahaṃkāra	Same lemma spelled differently; spell as DCS.
+7:5:8	A	dhāray	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+7:5:9	A	jagant	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+7:6:2	A	sarva|iti|upadhāray	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+7:6:5	A	jagant	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+7:7:2	A	na|anya|kaścit|as	kaścit/kaścana kept whole as DCS does; same analysis, FORMAT silent.
+7:7:3	A	dhanaṃjaya	Same lemma spelled differently; spell as DCS.
+7:10:6	A	buddhi|buddhimat|as	Same stem; DCS spells the -vat/-mat/jagant stem as listed; keep DCS spelling.
+7:11:1	C	balavat|as	Step-0 reading: our word is balavatām asmi; DCS edition has ca ahaṃ here, so pass A's ca|mad are not in our word; balavat spelled as DCS, not B's balavant.
+7:11:2	A	kāma|rāga|vivarjay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+7:11:3	A	dharma|aviruddha	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:13:2	A	jagant	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+7:13:3	A	mohay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+7:13:6	A	para|avyaya	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:14:10	A	tṛ	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+7:16:0	A	caturvidha	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+7:17:6	A	jñānin|atyartham|mad	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+7:18:11	A	mad|eva|anuttama	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:19:2	A	jñānavat|mad	Same stem; DCS spells the -vat/-mat/jagant stem as listed; keep DCS spelling.
+7:19:7	A	mahātman	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+7:19:8	A	su|durlabha	DCS cuts this word into members (or suffix) where B kept it whole; FORMAT silent, keep DCS.
+7:21:5	A	bhakta	Lexicalized noun (devotee/oblation/perfected one), a DCS headword; B reduced it to the root.
+7:21:8	A	tad|acala	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:22:3	A	yuj|tad|rādhana|īh	tasyārādhanam splits as tasyāḥ rādhanam (DCS) or tasya ārādhanam (B); our Devanagari allows both, so keep DCS's analysis.
+7:23:0	A	antavat|tu	Same stem; DCS spells the -vat/-mat/jagant stem as listed; keep DCS spelling.
+7:23:6	A	mad|bhakta	Lexicalized noun (devotee/oblation/perfected one), a DCS headword; B reduced it to the root.
+7:24:0	A	avyakta	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:24:3	A	mad|abuddhi	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:24:6	A	mad|avyaya|anuttama	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:25:7	A	mad|aja|avyaya	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+7:26:4	A	bhaviṣya	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+7:26:11	A	kaścana	kaścit/kaścana kept whole as DCS does; same analysis, FORMAT silent.
+7:27:0	A	icchā|dveṣa|samuttha	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+7:27:1	A	dvaṃdva|moha	Same lemma spelled differently; spell as DCS.
+7:27:7	A	paraṃtapa	Same lemma spelled differently; spell as DCS.
+7:28:6	A	dvaṃdva|moha|nirmuc	Same lemma spelled differently; spell as DCS.
+8:1:2	A	ka	Same pronoun; FORMAT lists ka and kim, DCS files this form under ka: keep DCS.
+8:1:4	A	ka|adhyātma	Same pronoun; FORMAT lists ka and kim, DCS files this form under ka: keep DCS.
+8:1:5	A	ka	Same pronoun; FORMAT lists ka and kim, DCS files this form under ka: keep DCS.
+8:1:7	A	puruṣottama	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:1:10	A	ka	Same pronoun; FORMAT lists ka and kim, DCS files this form under ka: keep DCS.
+8:1:12	A	ka|vac	Same pronoun; FORMAT lists ka and kim, DCS files this form under ka: keep DCS.
+8:3:5	A	bhū|bhāva|udbhava|kara	bhūta is the past participle of bhū; FORMAT puts participles under the root, as DCS does; B kept bhūta.
+8:4:6	A	dehabhṛt	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:6:10	A	tad|bhāva|bhāvay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+8:7:0	A	tasmāt|sarva	tasmāt is DCS's own lemma for this adverbial form; same analysis, keep DCS.
+8:7:5	A	mad|arpay|manas|buddhi|mad|eva|i|asaṃśaya	Step-0 reading asaṃśayam vs asaṃśayaḥ: same lemmas; DCS list fits our word; causative arpay and whole asaṃśaya per DCS and METHOD-CHANGES 2.
+8:8:7	A	pārtha|anucintay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+8:9:3	A	dhātṛ|acintya|rūpa|āditya|varṇa	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:10:1	A	manas|acala	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:10:7	A	prāṇa|āveśay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+8:11:7	A	brahmacarya	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:11:11	A	saṃgraha	Same lemma spelled differently; spell as DCS.
+8:13:0	A	oṃ|iti|eka|akṣara	Same lemma spelled differently; spell as DCS.
+8:14:1	A	satatam	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+8:15:1	A	punarjanman	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:15:2	A	duḥkha|ālaya|aśāśvata	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:15:4	A	mahātman	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:16:1	A	punarāvartin|arjuna	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:16:5	A	punarjanman	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:17:0	A	sahasra|yuga|paryanta|ahar|yad|brahman	Same word "day"; DCS's lemma is ahar.
+8:17:4	A	tad|ahar|rātra|vid	DCS cuts this word into members (or suffix) where B kept it whole; FORMAT silent, keep DCS.
+8:18:0	A	avyakta|vyakti	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:18:2	A	prabhū|ahar|āgama	Same word "day"; DCS's lemma is ahar.
+8:18:5	A	tatra|eva|avyakta|saṃjñaka	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:19:6	A	rātri|āgama|avaśa	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:19:8	A	prabhū|ahar|āgama	Same word "day"; DCS's lemma is ahar.
+8:20:1	A	bhāva|anya|avyakta|avyakta|sanātana	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:21:0	A	avyakta|akṣara	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:23:2	A	tu|anāvṛtti|āvṛtti	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:24:0	A	agni|jyotis|ahar	Same word "day"; DCS's lemma is ahar.
+8:24:3	A	uttarāyaṇa	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:25:4	A	dakṣiṇāyana	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+8:26:3	A	jagant	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+8:26:7	A	yā|anāvṛtti|anya|āvṛt	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+8:27:5	A	kaścana	kaścit/kaścana kept whole as DCS does; same analysis, FORMAT silent.
+8:27:6	A	tasmāt|sarva	tasmāt is DCS's own lemma for this adverbial form; same analysis, keep DCS.
+9:1:5	A	pravac|anasūyu	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:1:9	A	muc|aśubha	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:2:6	A	kṛ|avyaya	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:3:3	A	paraṃtapa	Same lemma spelled differently; spell as DCS.
+9:4:3	A	jagant|avyakta|mūrti	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:5:4	A	paś	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+9:6:1	A	nityam	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+9:6:3	A	sarvatraga	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+9:6:8	A	mad|stha|iti|upadhāray	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+9:8:6	A	kṛtsna|avaśa	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:9:6	A	dhanaṃjaya	Same lemma spelled differently; spell as DCS.
+9:10:3	A	sacarācara	sacarācara is one DCS headword ("moving and unmoving, with"); B cut it into sa|cara|a|cara; FORMAT silent, keep DCS.
+9:10:6	A	jagant|viparivṛt	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+9:11:8	A	bhūta|maheśvara	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+9:13:0	A	mahātman|tu	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+9:13:7	A	bhūtādi|avyaya	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:14:0	A	satatam	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+9:15:4	A	eka|tva	DCS cuts this word into members (or suffix) where B kept it whole; FORMAT silent, keep DCS.
+9:15:5	A	pṛthak|tva	DCS cuts this word into members (or suffix) where B kept it whole; FORMAT silent, keep DCS.
+9:15:7	A	viśvatomukha	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+9:16:5	A	huta	Lexicalized noun (devotee/oblation/perfected one), a DCS headword; B reduced it to the root.
+9:17:1	A	jagant	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+9:18:10	A	bīja|avyaya	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:19:7	A	as|asat|ca|mad|arjuna	sat is the present participle of as (FORMAT: participles under the root) and asat is a DCS headword (METHOD-CHANGES 2); B gave sat|a|sat.
+9:20:2	A	somapa	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+9:20:6	A	prārthay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+9:20:8	A	puṇya|āsāday	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+9:22:0	A	a|anya|cintay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+9:22:7	A	yogakṣema	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+9:23:0	A	yad|api|anya|devatā|bhakta	Lexicalized noun (devotee/oblation/perfected one), a DCS headword; B reduced it to the root.
+9:23:2	B	śraddhā|anvi	anvita is the past participle of anu-i used as an adjective; FORMAT puts such participles under the root (anvi).
+9:23:6	A	yaj|avidhi|pūrvaka	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:26:0	A	pattra	Same lemma spelled differently; spell as DCS.
+9:28:0	A	śubha|aśubha|phala|evam	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:30:7	A	samyak|vyavasā	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+9:31:0	A	kṣipram	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+9:31:9	A	bhakta	Lexicalized noun (devotee/oblation/perfected one), a DCS headword; B reduced it to the root.
+9:32:8	B	vaiśya|tathā	vaiśyāḥ here is the masculine plural "Vaishyas" (Besant), lemma vaiśya; DCS's feminine vaiśyā does not fit this verse.
+9:33:3	A	bhakta	Lexicalized noun (devotee/oblation/perfected one), a DCS headword; B reduced it to the root.
+9:33:4	A	rājarṣi|tathā	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+9:33:5	A	anitya|asukha	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+9:34:2	A	mad|bhakta	Lexicalized noun (devotee/oblation/perfected one), a DCS headword; B reduced it to the root.
+10:3:1	A	mad|aja|anādi	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:3:5	A	asaṃmūḍha	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:4:0	A	buddhi|jñāna|asaṃmoha	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:4:7	A	bhava|abhāva	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:4:9	A	ca|abhaya|eva	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:5:0	A	ahiṃsā	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:5:1	A	sama|tā	DCS cuts this word into members (or suffix) where B kept it whole; FORMAT silent, keep DCS.
+10:5:10	A	pṛthagvidha	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:7:7	A	tattva	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+10:7:8	A	tad|avikampa	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:8:11	B	bhāva|samanvi	samanvita is the past participle of sam-anu-i used as an adjective; FORMAT puts it under the root (samanvi).
+10:9:2	A	bodhay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+10:9:6	A	nityam	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+10:11:0	A	tad|eva|anukampā|artha|mad|ajñāna|ja	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:11:2	A	nāśay|ātman|bhāva|stha	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+10:11:4	A	bhāsvat	Same stem; DCS spells the -vat/-mat/jagant stem as listed; keep DCS spelling.
+10:12:8	A	bhavat	Same stem; DCS spells the -vat/-mat/jagant stem as listed; keep DCS spelling.
+10:12:11	A	divya|ādideva|aja	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:15:3	A	puruṣottama	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:15:4	A	bhūtabhāvana	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:15:5	A	bhūteśa	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:15:6	A	devadeva	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:15:7	A	jagatpati	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:16:0	A	vac|arh|aśeṣeṇa	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:17:4	A	paricintay	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+10:17:5	A	ka	Same pronoun; FORMAT lists ka and kim, DCS files this form under ka: keep DCS.
+10:17:6	A	ka	Same pronoun; FORMAT lists ka and kim, DCS files this form under ka: keep DCS.
+10:17:9	A	cintay|as	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+10:19:6	A	prādhānya	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+10:19:7	A	kuruśreṣṭha	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:22:1	A	sāmaveda|as	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:23:1	A	śaṃkara|ca|as	Same lemma spelled differently; spell as DCS.
+10:23:2	A	vitteśa	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:24:7	A	senā|nī|mad	DCS cuts this word into members (or suffix) where B kept it whole; FORMAT silent, keep DCS.
+10:26:7	A	siddha	Lexicalized noun (devotee/oblation/perfected one), a DCS headword; B reduced it to the root.
+10:27:7	A	narādhipa	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:28:3	A	kāmaduh	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:30:6	A	mṛgendra|mad	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:31:3	A	śastrabhṛt|mad	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:33:1	A	dvaṃdva	Same lemma spelled differently; spell as DCS.
+10:33:4	A	mad|eva|akṣaya	DCS keeps the negated word whole as its own headword (METHOD-CHANGES 2); B split off a.
+10:33:7	A	viśvatomukha	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:35:0	A	bṛhatsāman	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:35:7	A	kusumākara	DCS keeps this compound/derivative whole as a headword; B cut it; FORMAT silent, keep DCS.
+10:36:6	A	sattvavat|mad	Same stem; DCS spells the -vat/-mat/jagant stem as listed; keep DCS spelling.
+10:37:3	A	dhanaṃjaya	Same lemma spelled differently; spell as DCS.
+10:38:1	A	damay|as	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+10:38:3	A	jigīṣ	DCS lemmatizes the causative/denominative/desiderative stem as its own verb lemma; B gave the bare root; FORMAT silent on secondary stems, keep DCS.
+10:38:8	A	jñānavat|mad	Same stem; DCS spells the -vat/-mat/jagant stem as listed; keep DCS spelling.
+10:39:9	A	carācara	carācara is one DCS headword ("moving and unmoving"); B cut it into cara|a|cara; FORMAT silent, keep DCS.
+10:40:4	A	paraṃtapa	Same lemma spelled differently; spell as DCS.
+10:40:6	A	tu|uddeśa	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+10:41:0	A	yad|yad|vibhūtimat|sattva	Same stem; DCS spells the -vat/-mat/jagant stem as listed; keep DCS spelling.
+10:41:1	A	śrīmat|ūrjay|eva	śrīmat is DCS's spelling of the stem and ūrjita goes under the denominative ūrjay as DCS has it; B gave śrīmant|ūrj.
+10:42:2	A	ka	Same pronoun; FORMAT lists ka and kim, DCS files this form under ka: keep DCS.
+10:42:8	A	jagant	Same word, DCS's lemma form (adverb/stem/root spelling); FORMAT silent, keep DCS.
+#DONE 180

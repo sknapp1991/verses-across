@@ -1,0 +1,46 @@
+{
+  "about": "The pass bar for the Bhagavad Gita word numbers, chapters 7, 8, 9, 10, 11 and 12 (one batch). Frozen 2026-12-31 (UTC) before any tagging, alignment or check of these chapters. Same thresholds as chapters 1-6 (../passbar.json, ../chapters-1-3-6/passbar.json). Never moved after results are seen. If any line fails, this batch is not wired into the site and the failure is reported as it is.",
+  "scope": "Bhagavad Gita chapters 7-12 of our Devanagari text (data/texts/gita/sanskrit/gita/<ch>.json), every surface word (../FORMAT.md).",
+  "chapters": [7, 8, 9, 10, 11, 12],
+  "coverage": {
+    "rule": "Every surface word carries at least one VA-SAN id, or an explicit skip reason from the allowed list.",
+    "allowedSkips": ["variant: our word has no counterpart in the DCS edition and the ruling found no lemma it could be given"],
+    "maxSkippedShare": 0.03
+  },
+  "agreement": {
+    "what": "Pass A (the DCS annotation, mapped onto our words by script) against pass B (Claude, from our Devanagari only, never shown DCS): for each pass-A component, does pass B give the same lemma (lemmaKey) somewhere in the same surface word? Words in a step-0 variant are left out and counted apart. Over the whole batch; each chapter's figure is also reported.",
+    "min": 0.85,
+    "alsoReported": "whole-word agreement; per-chapter agreement; no bar on them"
+  },
+  "plants": {
+    "seed": "gita-ch7-12-plants-2026-12-31",
+    "kinds": { "lemma": 7, "meaning": 5, "drop": 4, "swap": 4 },
+    "rules": "as ../passbar.json plants.rules (lemma, meaning, drop, swap), within a chapter",
+    "where": "in the copies the full checkers read; they are not told how many there are or what kinds",
+    "minCaught": 18,
+    "of": 20,
+    "keyOutsideRepo": "~/.gita-word-plants/ch7-12/key.json until scoring; its SHA-256 is in plants/key.sha256; published as plants/key.json after scoring"
+  },
+  "fullCheck": "Every surface word of the batch is read by a checker that tagged none of it (fresh Claude helpers, one or more chapters each), from our Devanagari, IAST and Besant's English. Every finding that is not a plant is ruled yes or no by a fresh ruler with a reason; yes rulings are applied (or, for a shared entry's general meaning, kept for round l) before the samples are drawn.",
+  "hereMeanings": "Round l (FORMAT.md): every place of a several-sense entry, every pronoun place, every tradition-term place and every place of a shared entry whose general meaning was ruled not to fit carries a ruled here meaning (or, for tradition terms only, a ruled 'none' where the general meaning is one fitting sense); a script check fails if any place of a several-sense entry has none. Done before either sample is drawn.",
+  "dictionarySample": {
+    "seed": "gita-ch7-12-mw-words-2026-12-31",
+    "size": 30,
+    "draw": "after every round (including round l) has been applied: 30 distinct surface words drawn with the seed from the batch's final tags; in a word with several members, the member is drawn with the same seed stream; seed and draw written to rounds/g-mw-sample/draw.json before any item is judged",
+    "dictionary": "Monier-Williams, A Sanskrit-English Dictionary (Oxford, 1899), the public-domain page scan on archive.org, read only; Cologne's digital MW (CC BY-NC-SA) only to find the page",
+    "eachItem": "STRICT, per place: the lemma is the MW headword (or MW lists it under it) AND the meaning the card shows at that place (the here meaning when there is one, else the short meaning; every part) is a sense MW gives AND the sense used at that place; where a here meaning is shown, the general short meaning must also be a sense MW gives for the headword; a pronoun's meaning must match its case and number at that place, and a noun's or adjective's its number (a mismatch is wrong); cite page and column; judged on the page image only (not seen on the image = wrong)",
+    "maxWrong": 2,
+    "notFoundCountsAsWrong": true
+  },
+  "aiGlossSample": {
+    "seed": "gita-ch7-12-mw-ai-glosses-2026-12-31",
+    "size": 30,
+    "pool": "new entries in use in this batch whose short meaning was written by AI (src DCSVA or VA); shared entries are not reworded by this batch",
+    "draw": "after every round has been applied; seed and drawn ids written to rounds/k-mw-sample-ai/draw.json before any item is judged",
+    "eachItem": "the short meaning (every part) is a sense MW gives for the headword AND is the sense used at each of the item's places where the card shows it without a here meaning; where a place has a here meaning, that here meaning must be an MW sense used at that place; judged on the page image only",
+    "maxWrong": 2,
+    "notFoundCountsAsWrong": true
+  },
+  "afterAFail": "A failed line is reported as it is. A repair round may follow only as chapters 1-6's did (fix, re-check, then a NEW sample with a new seed recorded in METHOD-CHANGES.md and its draw.json before judging, of items not drawn before); the failed result stays in RESULTS.",
+  "label": "Wherever shown: 'AI-built, beta: not checked by a fluent reader; report a word'. Never on by default: only behind the existing original-word numbers switch."
+}

@@ -1,0 +1,602 @@
+## 10:1
+Devanagari: श्रीभगवानुवाच । भूय एव महाबाहो शृणु मे परमं वचः । यत्तेऽहं प्रीयमाणाय वक्ष्यामि हितकाम्यया ॥
+IAST: śrībhagavānuvāca । bhūya eva mahābāho śṛṇu me paramaṃ vacaḥ । yatte'haṃ prīyamāṇāya vakṣyāmi hitakāmyayā ॥
+Besant (English, for sense only): The Blessed Lord said: Again, O mighty-armed, hear thou My supreme word, that, desiring thy welfare, I will declare to thee who art beloved.
+10:1:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+10:1:1	भूय	bhūya	bhūyas = again
+10:1:2	एव	eva	eva = indeed; surely
+10:1:3	महाबाहो	mahābāho	mahat = great; large | bāhu = arm
+10:1:4	शृणु	śṛṇu	śru = hear
+10:1:5	मे	me	mad = I
+10:1:6	परमं	paramaṃ	parama = highest; supreme
+10:1:7	वचः	vacaḥ	vacas = word; speech
+10:1:8	यत्तेऽहं	yatte'haṃ	yad = who; which | tvad = you | mad = I
+10:1:9	प्रीयमाणाय	prīyamāṇāya	prī = to like; to love
+10:1:10	वक्ष्यामि	vakṣyāmi	hita = benefit
+10:1:11	हितकाम्यया	hitakāmyayā	hita = benefit | kāmyā = wish; desire
+
+## 10:2
+Devanagari: न मे विदुः सुरगणाः प्रभवं न महर्षयः । अहमादिर्हि देवानां महर्षीणां च सर्वशः ॥
+IAST: na me viduḥ suragaṇāḥ prabhavaṃ na maharṣayaḥ । ahamādirhi devānāṃ maharṣīṇāṃ ca sarvaśaḥ ॥
+Besant (English, for sense only): The multitude of the Shining Ones, or the great Rishis, know not my forthcoming, for I am the beginning of all the Shining Ones and the great Rishis.
+10:2:0	न	na	na = not
+10:2:1	मे	me	mad = I
+10:2:2	विदुः	viduḥ	vid = know
+10:2:3	सुरगणाः	suragaṇāḥ	sura = god | gaṇa = set
+10:2:4	प्रभवं	prabhavaṃ	prabhava = production; source
+10:2:5	न	na	na = not
+10:2:6	महर्षयः	maharṣayaḥ	mahat = great; large | ṛṣi = sage; seer
+10:2:7	अहमादिर्हि	ahamādirhi	mad = I | ādi = beginning; and the rest | hi = for; indeed
+10:2:8	देवानां	devānāṃ	deva = god; deity
+10:2:9	महर्षीणां	maharṣīṇāṃ	mahat = great; large | ṛṣi = sage; seer
+10:2:10	च	ca	ca = and
+10:2:11	सर्वशः	sarvaśaḥ	sarvaśas = wholly; completely
+
+## 10:3
+Devanagari: यो मामजमनादिं च वेत्ति लोकमहेश्वरम् । असम्मूढः स मर्त्येषु सर्वपापैः प्रमुच्यते ॥
+IAST: yo māmajamanādiṃ ca vetti lokamaheśvaram । asammūḍhaḥ sa martyeṣu sarvapāpaiḥ pramucyate ॥
+Besant (English, for sense only): He who knoweth Me, unborn, beginningless, the great Lord of the world, he among mortals without delusion, is liberated from all sin.
+10:3:0	यो	yo	yad = who; which
+10:3:1	मामजमनादिं	māmajamanādiṃ	mad = I | aja = unborn | anādi = having no beginning; existing from eternity
+10:3:2	च	ca	ca = and
+10:3:3	वेत्ति	vetti	vid = know
+10:3:4	लोकमहेश्वरम्	lokamaheśvaram	loka = world | mahat = great; large | īśvara = ruler
+10:3:5	असम्मूढः	asammūḍhaḥ	asaṃmūḍha = not confused
+10:3:6	स	sa	tad = that; he, she, it
+10:3:7	मर्त्येषु	martyeṣu	martya = a mortal; man
+10:3:8	सर्वपापैः	sarvapāpaiḥ	sarva = all; each | pāpa = sin; evil
+10:3:9	प्रमुच्यते	pramucyate	pramuc = free
+
+## 10:4
+Devanagari: बुद्धिर्ज्ञानमसम्मोहः क्षमा सत्यं दमः शमः । सुखं दुःखं भवोऽभावो भयं चाभयमेव च ॥
+IAST: buddhirjñānamasammohaḥ kṣamā satyaṃ damaḥ śamaḥ । sukhaṃ duḥkhaṃ bhavo'bhāvo bhayaṃ cābhayameva ca ॥
+Besant (English, for sense only): Reason, wisdom, non-illusion, forgiveness, truth, self-restraint, calmness, pleasure, pain, existence, non-existence, fear, and also courage
+10:4:0	बुद्धिर्ज्ञानमसम्मोहः	buddhirjñānamasammohaḥ	buddhi = understanding; intelligence | jñāna = knowledge | asaṃmoha = calmness; composure
+10:4:1	क्षमा	kṣamā	kṣamā = patience; forbearance
+10:4:2	सत्यं	satyaṃ	satya = truth; sincerity
+10:4:3	दमः	damaḥ	dama = self-restraint; selfcontrol
+10:4:4	शमः	śamaḥ	śama = tranquillity; rest
+10:4:5	सुखं	sukhaṃ	sukha = joy; pleasure
+10:4:6	दुःखं	duḥkhaṃ	duḥkha = suffering; pain
+10:4:7	भवोऽभावो	bhavo'bhāvo	bhava = coming info existence; birth | abhāva = nonexistence
+10:4:8	भयं	bhayaṃ	bhaya = fear; alarm
+10:4:9	चाभयमेव	cābhayameva	ca = and | abhaya = absence or removal of fear; peace | eva = indeed; surely
+10:4:10	च	ca	ca = and
+
+## 10:5
+Devanagari: अहिंसा समता तुष्टिस्तपो दानं यशोऽयशः । भवन्ति भावा भूतानां मत्त एव पृथग्विधाः ॥
+IAST: ahiṃsā samatā tuṣṭistapo dānaṃ yaśo'yaśaḥ । bhavanti bhāvā bhūtānāṃ matta eva pṛthagvidhāḥ ॥
+Besant (English, for sense only): Harmlessness, equanimity, content, austerity, almsgiving, fame and obloquy are the various characteristics of beings issuing from Me.
+10:5:0	अहिंसा	ahiṃsā	ahiṃsā = not injuring anything; harmlessness (one of the cardinal virtues of most Hindū sects)
+10:5:1	समता	samatā	sama = equal | tā = ifc. abstracta; name of Lakṣmī
+10:5:2	तुष्टिस्तपो	tuṣṭistapo	tuṣṭi = satisfaction; contentment | tapas = austerity; penance
+10:5:3	दानं	dānaṃ	dāna = the act of giving; giving in marriage
+10:5:4	यशोऽयशः	yaśo'yaśaḥ	yaśas = beautiful appearance; beauty | a = not | yaśas = beautiful appearance; beauty
+10:5:5	भवन्ति	bhavanti	bhū = exist; become
+10:5:6	भावा	bhāvā	bhāva = being
+10:5:7	भूतानां	bhūtānāṃ	bhūta = being
+10:5:8	मत्त	matta	mad = I
+10:5:9	एव	eva	eva = indeed; surely
+10:5:10	पृथग्विधाः	pṛthagvidhāḥ	pṛthagvidha = of distinct kinds; manifold
+
+## 10:6
+Devanagari: महर्षयः सप्त पूर्वे चत्वारो मनवस्तथा । मद्भावा मानसा जाता येषां लोक इमाः प्रजाः ॥
+IAST: maharṣayaḥ sapta pūrve catvāro manavastathā । madbhāvā mānasā jātā yeṣāṃ loka imāḥ prajāḥ ॥
+Besant (English, for sense only): The seven great Rishis, the ancient Four, and also the Manus, were born of My nature, and mind; of them this race was generated.
+10:6:0	महर्षयः	maharṣayaḥ	mahat = great; large | ṛṣi = sage; seer
+10:6:1	सप्त	sapta	saptan = seven
+10:6:2	पूर्वे	pūrve	pūrva = former; ancient
+10:6:3	चत्वारो	catvāro	catur = four
+10:6:4	मनवस्तथा	manavastathā	manu = Manu (progenitor of mankind) | tathā = so; thus
+10:6:5	मद्भावा	madbhāvā	mad = I | bhāva = being
+10:6:6	मानसा	mānasā	mānasa = belonging to the spirit; mental
+10:6:7	जाता	jātā	jan = be born
+10:6:8	येषां	yeṣāṃ	yad = who; which
+10:6:9	लोक	loka	loka = world
+10:6:10	इमाः	imāḥ	idam = this
+10:6:11	प्रजाः	prajāḥ	prajā = creatures; offspring
+
+## 10:7
+Devanagari: एतां विभूतिं योगं च मम यो वेत्ति तत्त्वतः । सोऽविकम्पेन योगेन युज्यते नात्र संशयः ॥
+IAST: etāṃ vibhūtiṃ yogaṃ ca mama yo vetti tattvataḥ । so'vikampena yogena yujyate nātra saṃśayaḥ ॥
+Besant (English, for sense only): He who knows in essence that sovereignty and yoga of Mine, he is harmonised by unfaltering yoga; there is no doubt thereof.
+10:7:0	एतां	etāṃ	etad = this; he,she,it (pers. pron.)
+10:7:1	विभूतिं	vibhūtiṃ	vibhūti = development; multiplication
+10:7:2	योगं	yogaṃ	yoga = yoga; concentration of thought
+10:7:3	च	ca	ca = and
+10:7:4	मम	mama	mad = I
+10:7:5	यो	yo	yad = who; which
+10:7:6	वेत्ति	vetti	vid = know
+10:7:7	तत्त्वतः	tattvataḥ	tattva = truth
+10:7:8	सोऽविकम्पेन	so'vikampena	tad = that; he, she, it | avikampa = not trembling; unshakable
+10:7:9	योगेन	yogena	yoga = yoga; concentration of thought
+10:7:10	युज्यते	yujyate	yuj = join; make ready
+10:7:11	नात्र	nātra	na = not | atra = here; in this matter
+10:7:12	संशयः	saṃśayaḥ	saṃśaya = doubt
+
+## 10:8
+Devanagari: अहं सर्वस्य प्रभवो मत्तः सर्वं प्रवर्तते । इति मत्वा भजन्ते मां बुधा भावसमन्विताः ॥
+IAST: ahaṃ sarvasya prabhavo mattaḥ sarvaṃ pravartate । iti matvā bhajante māṃ budhā bhāvasamanvitāḥ ॥
+Besant (English, for sense only): I am the Generator of all; all evolves from Me; understanding thus, the wise adore Me in rapt emotion.
+10:8:0	अहं	ahaṃ	mad = I
+10:8:1	सर्वस्य	sarvasya	sarva = all; each
+10:8:2	प्रभवो	prabhavo	prabhava = production; source
+10:8:3	मत्तः	mattaḥ	mad = I
+10:8:4	सर्वं	sarvaṃ	sarva = all; each
+10:8:5	प्रवर्तते	pravartate	pravṛt = begin; proceed
+10:8:6	इति	iti	iti = so
+10:8:7	मत्वा	matvā	man = think; regard
+10:8:8	भजन्ते	bhajante	bhaj = honour; revere
+10:8:9	मां	māṃ	mad = I
+10:8:10	बुधा	budhā	budha = wise
+10:8:11	भावसमन्विताः	bhāvasamanvitāḥ	bhāva = being | samanvi = to go together after; to follow
+
+## 10:9
+Devanagari: मच्चित्ता मद्गतप्राणा बोधयन्तः परस्परम् । कथयन्तश्च मां नित्यं तुष्यन्ति च रमन्ति च ॥
+IAST: maccittā madgataprāṇā bodhayantaḥ parasparam । kathayantaśca māṃ nityaṃ tuṣyanti ca ramanti ca ॥
+Besant (English, for sense only): Mindful of Me, their life hidden in Me, illumining each other, ever conversing about Me, they are content and joyful.
+10:9:0	मच्चित्ता	maccittā	mad = I | citta = mind; thought
+10:9:1	मद्गतप्राणा	madgataprāṇā	mad = I | gam = enter (a state); go | prāṇa = breath; life
+10:9:2	बोधयन्तः	bodhayantaḥ	bodhay = to wake up; to arouse
+10:9:3	परस्परम्	parasparam	paraspara = mutual; each other's
+10:9:4	कथयन्तश्च	kathayantaśca	kathay = tell; relate | ca = and
+10:9:5	मां	māṃ	mad = I
+10:9:6	नित्यं	nityaṃ	nityam = always
+10:9:7	तुष्यन्ति	tuṣyanti	tuṣ = be content; be satisfied
+10:9:8	च	ca	ca = and
+10:9:9	रमन्ति	ramanti	ram = delight in; rejoice
+10:9:10	च	ca	ca = and
+
+## 10:10
+Devanagari: तेषां सततयुक्तानां भजतां प्रीतिपूर्वकम् । ददामि बुद्धियोगं तं येन मामुपयान्ति ते ॥
+IAST: teṣāṃ satatayuktānāṃ bhajatāṃ prītipūrvakam । dadāmi buddhiyogaṃ taṃ yena māmupayānti te ॥
+Besant (English, for sense only): To these, ever harmonious, worshipping in love, I give the yoga of discrimination by which they come unto Me.
+10:10:0	तेषां	teṣāṃ	tad = that; he, she, it
+10:10:1	सततयुक्तानां	satatayuktānāṃ	satata = continual | yuj = join; make ready
+10:10:2	भजतां	bhajatāṃ	bhaj = honour; revere
+10:10:3	प्रीतिपूर्वकम्	prītipūrvakam	prīti = joy | pūrvaka = earlier; previous
+10:10:4	ददामि	dadāmi	dā = give
+10:10:5	बुद्धियोगं	buddhiyogaṃ	buddhi = understanding; intelligence | yoga = yoga; concentration of thought
+10:10:6	तं	taṃ	tad = that; he, she, it
+10:10:7	येन	yena	yad = who; which
+10:10:8	मामुपयान्ति	māmupayānti	mad = I | upayā = to come up; to come near
+10:10:9	ते	te	tad = that; he, she, it
+
+## 10:11
+Devanagari: तेषामेवानुकम्पार्थमहमज्ञानजं तमः । नाशयाम्यात्मभावस्थो ज्ञानदीपेन भास्वता ॥
+IAST: teṣāmevānukampārthamahamajñānajaṃ tamaḥ । nāśayāmyātmabhāvastho jñānadīpena bhāsvatā ॥
+Besant (English, for sense only): Out of pure compassion for them, dwelling within their Self, I destroy the ignorance-born darkness by the shining lamp of wisdom.
+10:11:0	तेषामेवानुकम्पार्थमहमज्ञानजं	teṣāmevānukampārthamahamajñānajaṃ	tad = that; he, she, it | eva = indeed; surely | anukampā = pity; friendliness | artha = wealth; purpose | mad = I | ajñāna = ignorance | ja = born of; produced by
+10:11:1	तमः	tamaḥ	tamas = darkness; gloom
+10:11:2	नाशयाम्यात्मभावस्थो	nāśayāmyātmabhāvastho	nāśay = destroy | ātman = self; soul | bhāva = being | stha = abiding in; established in
+10:11:3	ज्ञानदीपेन	jñānadīpena	jñāna = knowledge | dīpa = a light; lamp
+10:11:4	भास्वता	bhāsvatā	bhāsvat = luminous; splendid
+
+## 10:12
+Devanagari: अर्जुन उवाच । परं ब्रह्म परं धाम पवित्रं परमं भवान् । पुरुषं शाश्वतं दिव्यमादिदेवमजं विभुम् ॥
+IAST: arjuna uvāca । paraṃ brahma paraṃ dhāma pavitraṃ paramaṃ bhavān । puruṣaṃ śāśvataṃ divyamādidevamajaṃ vibhum ॥
+Besant (English, for sense only): Arjuna said: Thou art the supreme Eternal, the supreme Abode, the supreme Purity, eternal divine man, primeval Deity, unborn, the Lord!
+10:12:0	अर्जुन	arjuna	arjuna = Arjuna
+10:12:1	उवाच	uvāca	vac = say; call
+10:12:2	परं	paraṃ	para = higher, supreme; other
+10:12:3	ब्रह्म	brahma	brahman = Brahman; the Veda
+10:12:4	परं	paraṃ	para = higher, supreme; other
+10:12:5	धाम	dhāma	dhāman = dwelling-place; house
+10:12:6	पवित्रं	pavitraṃ	pavitra = purifier; purifying
+10:12:7	परमं	paramaṃ	parama = highest; supreme
+10:12:8	भवान्	bhavān	bhavat = you (respectful); your honour
+10:12:9	पुरुषं	puruṣaṃ	puruṣa = man
+10:12:10	शाश्वतं	śāśvataṃ	śāśvata = everlasting
+10:12:11	दिव्यमादिदेवमजं	divyamādidevamajaṃ	divya = divine | ādideva = name of Brahman; Viṣṇu | aja = unborn
+10:12:12	विभुम्	vibhum	vibhu = lord; all-pervading
+
+## 10:13
+Devanagari: आहुस्त्वामृषयः सर्वे देवर्षिर्नारदस्तथा । असितो देवलो व्यासः स्वयं चैव ब्रवीषि मे ॥
+IAST: āhustvāmṛṣayaḥ sarve devarṣirnāradastathā । asito devalo vyāsaḥ svayaṃ caiva bravīṣi me ॥
+Besant (English, for sense only): All the Rishis have thus acclaimed Thee, as also the divine Rishi, Nârada; so Asita, Devala, and Vyâsa; and now Thou Thyself tellest it me.
+10:13:0	आहुस्त्वामृषयः	āhustvāmṛṣayaḥ	ah = say | tvad = you | ṛṣi = sage; seer
+10:13:1	सर्वे	sarve	sarva = all; each
+10:13:2	देवर्षिर्नारदस्तथा	devarṣirnāradastathā	deva = god; deity | ṛṣi = sage; seer | nārada = name of a Rishi; name of a son of Viśvāmitra | tathā = so; thus
+10:13:3	असितो	asito	asita = a poisonous animal (said to be a kind of mouse); name of the lord of darkness and magic
+10:13:4	देवलो	devalo	devala = an attendant upon an idol (who subsists on the offerings made to it); a virtuous or pious man
+10:13:5	व्यासः	vyāsaḥ	vyāsa = severing; separation
+10:13:6	स्वयं	svayaṃ	svayam = oneself; by oneself
+10:13:7	चैव	caiva	ca = and | eva = indeed; surely
+10:13:8	ब्रवीषि	bravīṣi	brū = tell
+10:13:9	मे	me	mad = I
+
+## 10:14
+Devanagari: सर्वमेतदृतं मन्ये यन्मां वदसि केशव । न हि ते भगवन्व्यक्तिं विदुर्देवा न दानवाः ॥
+IAST: sarvametadṛtaṃ manye yanmāṃ vadasi keśava । na hi te bhagavanvyaktiṃ vidurdevā na dānavāḥ ॥
+Besant (English, for sense only): All this I believe true that Thou sayest to me, O Keshava. Thy manifestation, O Blessed Lord, neither Shining Ones nor Dânavas comprehend.
+10:14:0	सर्वमेतदृतं	sarvametadṛtaṃ	sarva = all; each | etad = this; he,she,it (pers. pron.) | ṛta = oath; vow
+10:14:1	मन्ये	manye	man = think; regard
+10:14:2	यन्मां	yanmāṃ	yad = who; which | mad = I
+10:14:3	वदसि	vadasi	vad = to speak; to say
+10:14:4	केशव	keśava	keśava = Keśava (Krishna)
+10:14:5	न	na	na = not
+10:14:6	हि	hi	hi = for; indeed
+10:14:7	ते	te	tvad = you
+10:14:8	भगवन्व्यक्तिं	bhagavanvyaktiṃ	bhagavant = the divine one | vyakti = manifestation
+10:14:9	विदुर्देवा	vidurdevā	vid = know | deva = god; deity
+10:14:10	न	na	na = not
+10:14:11	दानवाः	dānavāḥ	dānava = a class of demons often identified with the Daityas or Asuras and held to be implacable enemies of the gods or Devas
+
+## 10:15
+Devanagari: स्वयमेवात्मनाऽऽत्मानं वेत्थ त्वं पुरुषोत्तम । भूतभावन भूतेश देवदेव जगत्पते ॥
+IAST: svayamevātmanā''tmānaṃ vettha tvaṃ puruṣottama । bhūtabhāvana bhūteśa devadeva jagatpate ॥
+Besant (English, for sense only): Thyself indeed knowest Thyself by Thyself, O Purushottama; Source of beings, Lord of beings, Shining One of Shining Ones, Ruler of the world!
+10:15:0	स्वयमेवात्मनाऽऽत्मानं	svayamevātmanā''tmānaṃ	svayam = oneself; by oneself | eva = indeed; surely | ātman = self; soul | ātman = self; soul
+10:15:1	वेत्थ	vettha	vid = know
+10:15:2	त्वं	tvaṃ	tvad = you
+10:15:3	पुरुषोत्तम	puruṣottama	puruṣottama = the highest being; Supreme spirit
+10:15:4	भूतभावन	bhūtabhāvana	bhūtabhāvana = name of Śiva; name of Viṣṇu
+10:15:5	भूतेश	bhūteśa	bhūteśa = name of Brahmā; name of the sun
+10:15:6	देवदेव	devadeva	devadeva = name of Brahmā; name of Rudra-Śiva
+10:15:7	जगत्पते	jagatpate	jagatpati = the lord of the world; Brahmā
+
+## 10:16
+Devanagari: वक्तुमर्हस्यशेषेण दिव्या ह्यात्मविभूतयः । याभिर्विभूतिभिर्लोकानिमांस्त्वं व्याप्य तिष्ठसि ॥
+IAST: vaktumarhasyaśeṣeṇa divyā hyātmavibhūtayaḥ । yābhirvibhūtibhirlokānimāṃstvaṃ vyāpya tiṣṭhasi ॥
+Besant (English, for sense only): Deign to tell without reserve of Thine own divine glories, by which glories Thou remainest, pervading these worlds.
+10:16:0	वक्तुमर्हस्यशेषेण	vaktumarhasyaśeṣeṇa	vac = say; call | arh = should; can | aśeṣeṇa = wholly; totally
+10:16:1	दिव्या	divyā	divya = divine
+10:16:2	ह्यात्मविभूतयः	hyātmavibhūtayaḥ	hi = for; indeed | ātman = self; soul | vibhūti = development; multiplication
+10:16:3	याभिर्विभूतिभिर्लोकानिमांस्त्वं	yābhirvibhūtibhirlokānimāṃstvaṃ	yad = who; which | vibhūti = development; multiplication | loka = world | idam = this | tvad = you
+10:16:4	व्याप्य	vyāpya	vyāp = to reach or spread through; to pervade
+10:16:5	तिष्ठसि	tiṣṭhasi	sthā = stand; be firm
+
+## 10:17
+Devanagari: कथं विद्यामहं योगिंस्त्वां सदा परिचिन्तयन् । केषु केषु च भावेषु चिन्त्योऽसि भगवन्मया ॥
+IAST: kathaṃ vidyāmahaṃ yogiṃstvāṃ sadā paricintayan । keṣu keṣu ca bhāveṣu cintyo'si bhagavanmayā ॥
+Besant (English, for sense only): How may I know thee, O Yogi, by constant meditation? In what, in what aspects art Thou to be thought of by me, O blessed Lord?
+10:17:0	कथं	kathaṃ	katham = how
+10:17:1	विद्यामहं	vidyāmahaṃ	vid = know | mad = I
+10:17:2	योगिंस्त्वां	yogiṃstvāṃ	yogin = yogin | tvad = you
+10:17:3	सदा	sadā	sadā = always
+10:17:4	परिचिन्तयन्	paricintayan	paricintay = to think about; to meditate on
+10:17:5	केषु	keṣu	ka = who; what
+10:17:6	केषु	keṣu	ka = who; what
+10:17:7	च	ca	ca = and
+10:17:8	भावेषु	bhāveṣu	bhāva = being
+10:17:9	चिन्त्योऽसि	cintyo'si	cintay = to think; to have a thought or idea | as = exist; be
+10:17:10	भगवन्मया	bhagavanmayā	bhagavant = the divine one | mad = I
+
+## 10:18
+Devanagari: विस्तरेणात्मनो योगं विभूतिं च जनार्दन । भूयः कथय तृप्तिर्हि शृण्वतो नास्ति मेऽमृतम् ॥
+IAST: vistareṇātmano yogaṃ vibhūtiṃ ca janārdana । bhūyaḥ kathaya tṛptirhi śṛṇvato nāsti me'mṛtam ॥
+Besant (English, for sense only): In detail tell me again of Thy yoga and glory, O Janardana; for me there is never satiety in hearing thy life-giving words.
+10:18:0	विस्तरेणात्मनो	vistareṇātmano	vistara = spreading; extension | ātman = self; soul
+10:18:1	योगं	yogaṃ	yoga = yoga; concentration of thought
+10:18:2	विभूतिं	vibhūtiṃ	vibhūti = development; multiplication
+10:18:3	च	ca	ca = and
+10:18:4	जनार्दन	janārdana	janārdana = Krishna
+10:18:5	भूयः	bhūyaḥ	bhūyas = again
+10:18:6	कथय	kathaya	kathay = tell; relate
+10:18:7	तृप्तिर्हि	tṛptirhi	tṛpti = satisfaction; disgust | hi = for; indeed
+10:18:8	शृण्वतो	śṛṇvato	śru = hear
+10:18:9	नास्ति	nāsti	na = not | as = exist; be
+10:18:10	मेऽमृतम्	me'mṛtam	mad = I | amṛta = nectar of immortality
+
+## 10:19
+Devanagari: श्रीभगवानुवाच । हन्त ते कथयिष्यामि दिव्या ह्यात्मविभूतयः । प्राधान्यतः कुरुश्रेष्ठ नास्त्यन्तो विस्तरस्य मे ॥
+IAST: śrībhagavānuvāca । hanta te kathayiṣyāmi divyā hyātmavibhūtayaḥ । prādhānyataḥ kuruśreṣṭha nāstyanto vistarasya me ॥
+Besant (English, for sense only): The Blessed Lord said: Blessed be thou! I will declare to thee My divine glory by its chief characteristics, O best of the Kurus; there is no end to details of Me.
+10:19:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+10:19:1	हन्त	hanta	hanta = an exclamation or inceptive particle (expressive of an exhortation to do anything or asking attention); come!
+10:19:2	ते	te	tvad = you
+10:19:3	कथयिष्यामि	kathayiṣyāmi	kathay = tell; relate
+10:19:4	दिव्या	divyā	divya = divine
+10:19:5	ह्यात्मविभूतयः	hyātmavibhūtayaḥ	hi = for; indeed | ātman = self; soul | vibhūti = development; multiplication
+10:19:6	प्राधान्यतः	prādhānyataḥ	prādhānya = predominance; prevalence
+10:19:7	कुरुश्रेष्ठ	kuruśreṣṭha	kuruśreṣṭha = name of Arjuna; name of Yudhiṣṭhira
+10:19:8	नास्त्यन्तो	nāstyanto	na = not | as = exist; be | anta = end
+10:19:9	विस्तरस्य	vistarasya	vistara = spreading; extension
+10:19:10	मे	me	mad = I
+
+## 10:20
+Devanagari: अहमात्मा गुडाकेश सर्वभूताशयस्थितः । अहमादिश्च मध्यं च भूतानामन्त एव च ॥
+IAST: ahamātmā guḍākeśa sarvabhūtāśayasthitaḥ । ahamādiśca madhyaṃ ca bhūtānāmanta eva ca ॥
+Besant (English, for sense only): I, O Gudakesha, am the Self, seated in the heart of all beings; I am the beginning, the middle, and also the end of all beings.
+10:20:0	अहमात्मा	ahamātmā	mad = I | ātman = self; soul
+10:20:1	गुडाकेश	guḍākeśa	guḍākeśa = thick-haired one (Arjuna)
+10:20:2	सर्वभूताशयस्थितः	sarvabhūtāśayasthitaḥ	sarva = all; each | bhūta = being | āśaya = resting-place; bed | sthā = stand; be firm
+10:20:3	अहमादिश्च	ahamādiśca	mad = I | ādi = beginning; and the rest | ca = and
+10:20:4	मध्यं	madhyaṃ	madhya = midst
+10:20:5	च	ca	ca = and
+10:20:6	भूतानामन्त	bhūtānāmanta	bhūta = being | anta = end
+10:20:7	एव	eva	eva = indeed; surely
+10:20:8	च	ca	ca = and
+
+## 10:21
+Devanagari: आदित्यानामहं विष्णुर्ज्योतिषां रविरंशुमान् । मरीचिर्मरुतामस्मि नक्षत्राणामहं शशी ॥
+IAST: ādityānāmahaṃ viṣṇurjyotiṣāṃ raviraṃśumān । marīcirmarutāmasmi nakṣatrāṇāmahaṃ śaśī ॥
+Besant (English, for sense only): Of the Adityas I am Vishnu; of radiances the glorious sun; I am Marîchi of the Maruts; of the asterisms the Moon am I.
+10:21:0	आदित्यानामहं	ādityānāmahaṃ	āditya = sun | mad = I
+10:21:1	विष्णुर्ज्योतिषां	viṣṇurjyotiṣāṃ	viṣṇu = Vishnu; Krishna | jyotis = light
+10:21:2	रविरंशुमान्	raviraṃśumān	ravi = a particular form of the sun (sometimes regarded as one of the 12 Ādityas); the sun (in general) or the sun-god | aṃśumant = sun; moon
+10:21:3	मरीचिर्मरुतामस्मि	marīcirmarutāmasmi	marīci = name of a Prajāpati; name of the star in the great Bear | marut = the storm-gods (Indra's companions); the god of the wind (father of Hanumat and regent of the north-west quarter of the sky) | as = exist; be
+10:21:4	नक्षत्राणामहं	nakṣatrāṇāmahaṃ	nakṣatra = a star or any heavenly body; the sun | mad = I
+10:21:5	शशी	śaśī	śaśin = moon
+
+## 10:22
+Devanagari: वेदानां सामवेदोऽस्मि देवानामस्मि वासवः । इन्द्रियाणां मनश्चास्मि भूतानामस्मि चेतना ॥
+IAST: vedānāṃ sāmavedo'smi devānāmasmi vāsavaḥ । indriyāṇāṃ manaścāsmi bhūtānāmasmi cetanā ॥
+Besant (English, for sense only): Of the Vedas I am the Sâma-Veda; I am Vâsava of the Shining Ones; and of the senses I am the mind; I am of living beings the intelligence.
+10:22:0	वेदानां	vedānāṃ	veda = Veda; the Vedas
+10:22:1	सामवेदोऽस्मि	sāmavedo'smi	sāmaveda = name of one of the three principal Vedas | as = exist; be
+10:22:2	देवानामस्मि	devānāmasmi	deva = god; deity | as = exist; be
+10:22:3	वासवः	vāsavaḥ	vāsava = name of Indra (as chief of the Vasus); a son of (king) Vasu
+10:22:4	इन्द्रियाणां	indriyāṇāṃ	indriya = sense
+10:22:5	मनश्चास्मि	manaścāsmi	manas = mind | ca = and | as = exist; be
+10:22:6	भूतानामस्मि	bhūtānāmasmi	bhūta = being | as = exist; be
+10:22:7	चेतना	cetanā	cetanā = mind
+
+## 10:23
+Devanagari: रुद्राणां शङ्करश्चास्मि वित्तेशो यक्षरक्षसाम् । वसूनां पावकश्चास्मि मेरुः शिखरिणामहम् ॥
+IAST: rudrāṇāṃ śaṅkaraścāsmi vitteśo yakṣarakṣasām । vasūnāṃ pāvakaścāsmi meruḥ śikhariṇāmaham ॥
+Besant (English, for sense only): And of the Rudras Shañkara am I; Vittesha of the Yakshas and Râkshasas; and of the Vasus I am Pâvaka; Meru of high mountains am I.
+10:23:0	रुद्राणां	rudrāṇāṃ	rudra = Rudra
+10:23:1	शङ्करश्चास्मि	śaṅkaraścāsmi	śaṃkara = Shiva | ca = and | as = exist; be
+10:23:2	वित्तेशो	vitteśo	vitteśa = Kubera
+10:23:3	यक्षरक्षसाम्	yakṣarakṣasām	yakṣa = Yakṣa | rakṣas = Rākṣasa
+10:23:4	वसूनां	vasūnāṃ	vasu = dwelling or dweller; name of the gods
+10:23:5	पावकश्चास्मि	pāvakaścāsmi	pāvaka = fire | ca = and | as = exist; be
+10:23:6	मेरुः	meruḥ	meru = name of a fabulous mountain; a particular kind of temple
+10:23:7	शिखरिणामहम्	śikhariṇāmaham	śikharin = a peaked mountain; any mountain | mad = I
+
+## 10:24
+Devanagari: पुरोधसां च मुख्यं मां विद्धि पार्थ बृहस्पतिम् । सेनानीनामहं स्कन्दः सरसामस्मि सागरः ॥
+IAST: purodhasāṃ ca mukhyaṃ māṃ viddhi pārtha bṛhaspatim । senānīnāmahaṃ skandaḥ sarasāmasmi sāgaraḥ ॥
+Besant (English, for sense only): And know Me, O Pârtha, of household priests the chief, Brihaspati: of generals I am Skanda; of lakes I am the ocean.
+10:24:0	पुरोधसां	purodhasāṃ	purodhas = chief priest of a king; domestic chaplain
+10:24:1	च	ca	ca = and
+10:24:2	मुख्यं	mukhyaṃ	mukhya = being in or coming from or belonging to the mouth or face; being at the head or at the beginning
+10:24:3	मां	māṃ	mad = I
+10:24:4	विद्धि	viddhi	vid = know
+10:24:5	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+10:24:6	बृहस्पतिम्	bṛhaspatim	bṛhaspati = name of a deity; the planet Jupiter
+10:24:7	सेनानीनामहं	senānīnāmahaṃ	senā = army | nī = leading | mad = I
+10:24:8	स्कन्दः	skandaḥ	skanda = anything which jumps or hops; spurting
+10:24:9	सरसामस्मि	sarasāmasmi	saras = a lake; large sheet of water | as = exist; be
+10:24:10	सागरः	sāgaraḥ	sāgara = ocean
+
+## 10:25
+Devanagari: महर्षीणां भृगुरहं गिरामस्म्येकमक्षरम् । यज्ञानां जपयज्ञोऽस्मि स्थावराणां हिमालयः ॥
+IAST: maharṣīṇāṃ bhṛgurahaṃ girāmasmyekamakṣaram । yajñānāṃ japayajño'smi sthāvarāṇāṃ himālayaḥ ॥
+Besant (English, for sense only): Of the great Rishis Bhṛigu; of speech I am the one syllable; of sacrifices I am the sacrifice of silent repetitions; of immovable things the Himâlaya.
+10:25:0	महर्षीणां	maharṣīṇāṃ	mahat = great; large | ṛṣi = sage; seer
+10:25:1	भृगुरहं	bhṛgurahaṃ	bhṛgu = name of a mythical race of beings (closely connected with fire); name of one of the chief Brāhmanical families (to which the Aitaśāyanas are said to belong) | mad = I
+10:25:2	गिरामस्म्येकमक्षरम्	girāmasmyekamakṣaram	gir = invocation; addressing with praise | as = exist; be | eka = one; alone | akṣara = the imperishable
+10:25:3	यज्ञानां	yajñānāṃ	yajña = sacrifice; worship
+10:25:4	जपयज्ञोऽस्मि	japayajño'smi	japa = muttering prayers; repeating in a murmuring tone passages from scripture or charms or names of a deity | yajña = sacrifice; worship | as = exist; be
+10:25:5	स्थावराणां	sthāvarāṇāṃ	sthāvara = mountain
+10:25:6	हिमालयः	himālayaḥ	himālaya = Himalayas
+
+## 10:26
+Devanagari: अश्वत्थः सर्ववृक्षाणां देवर्षीणां च नारदः । गन्धर्वाणां चित्ररथः सिद्धानां कपिलो मुनिः ॥
+IAST: aśvatthaḥ sarvavṛkṣāṇāṃ devarṣīṇāṃ ca nāradaḥ । gandharvāṇāṃ citrarathaḥ siddhānāṃ kapilo muniḥ ॥
+Besant (English, for sense only): Asvattha of all tree; and of divine Rishis Nârada; of Gandharvas Chitraratha; of the perfected the Muni Kapila.
+10:26:0	अश्वत्थः	aśvatthaḥ	aśvattha = name of a people; the holy fig tree
+10:26:1	सर्ववृक्षाणां	sarvavṛkṣāṇāṃ	sarva = all; each | vṛkṣa = a tree; any tree bearing visible flowers and fruit
+10:26:2	देवर्षीणां	devarṣīṇāṃ	deva = god; deity | ṛṣi = sage; seer
+10:26:3	च	ca	ca = and
+10:26:4	नारदः	nāradaḥ	nārada = name of a Rishi; name of a son of Viśvāmitra
+10:26:5	गन्धर्वाणां	gandharvāṇāṃ	gandharva = a Gandharva; a singer
+10:26:6	चित्ररथः	citrarathaḥ	citraratha = the sun; the polar star (Dhruva)
+10:26:7	सिद्धानां	siddhānāṃ	siddha = any inspired sage or prophet or seer (e.g. Vyāsa); any holy personage or great saint (esp. one who has attained to one of the states of beatitude)
+10:26:8	कपिलो	kapilo	kapila = brown or tawny or reddish colour; a kind of mouse
+10:26:9	मुनिः	muniḥ	kapila = brown or tawny or reddish colour; a kind of mouse
+
+## 10:27
+Devanagari: उच्चैःश्रवसमश्वानां विद्धि माममृतोद्भवम् । ऐरावतं गजेन्द्राणां नराणां च नराधिपम् ॥
+IAST: uccaiḥśravasamaśvānāṃ viddhi māmamṛtodbhavam । airāvataṃ gajendrāṇāṃ narāṇāṃ ca narādhipam ॥
+Besant (English, for sense only): Uchchaishravas of horses know me, nectar-born; Airâvata of lordly elephants, and of men the Monarch.
+10:27:0	उच्चैःश्रवसमश्वानां	uccaiḥśravasamaśvānāṃ	uccaiḥśravas = Uccaiḥśravas | aśva = stallion; horse (in the game of chess)
+10:27:1	विद्धि	viddhi	vid = know
+10:27:2	माममृतोद्भवम्	māmamṛtodbhavam	mad = I | amṛta = nectar of immortality | udbhava = origin; source
+10:27:3	ऐरावतं	airāvataṃ	airāvata = a descendant of Irāvat; name of a Nāga or mythical serpent
+10:27:4	गजेन्द्राणां	gajendrāṇāṃ	gaja = an elephant; one of the 8 elephants of the regions | indra = the god of the atmosphere and sky; the Indian Jupiter Pluvius or lord of rain (who in Vedic mythology reigns over the deities of the intermediate region or atmosphere)
+10:27:5	नराणां	narāṇāṃ	nara = man
+10:27:6	च	ca	ca = and
+10:27:7	नराधिपम्	narādhipam	narādhipa = a kind of plant; = kṛtamālaka
+
+## 10:28
+Devanagari: आयुधानामहं वज्रं धेनूनामस्मि कामधुक् । प्रजनश्चास्मि कन्दर्पः सर्पाणामस्मि वासुकिः ॥
+IAST: āyudhānāmahaṃ vajraṃ dhenūnāmasmi kāmadhuk । prajanaścāsmi kandarpaḥ sarpāṇāmasmi vāsukiḥ ॥
+Besant (English, for sense only): Of weapons I am the thunderbolt; of cows I am Kâmadhuk; I am Kandarpa of the progenitors; of serpents Vâsuki am I.
+10:28:0	आयुधानामहं	āyudhānāmahaṃ	āyudha = a weapon; implement | mad = I
+10:28:1	वज्रं	vajraṃ	vajra = a thunderbolt (esp. that of Indra); a diamond (thought to be as hard as the thunderbolt or of the same substance with it)
+10:28:2	धेनूनामस्मि	dhenūnāmasmi	dhenu = a milch cow or any cow; any offering or present to Brāhmans instead or in the shape of a cow | as = exist; be
+10:28:3	कामधुक्	kāmadhuk	kāmaduh = the cow of plenty
+10:28:4	प्रजनश्चास्मि	prajanaścāsmi	prajana = begetting; impregnation | ca = and | as = exist; be
+10:28:5	कन्दर्पः	kandarpaḥ	kandarpa = name of Kāma; love
+10:28:6	सर्पाणामस्मि	sarpāṇāmasmi	sarpa = a snake; serpent | as = exist; be
+10:28:7	वासुकिः	vāsukiḥ	vāsuki = name of a divine being; name of a serpent-king (one of the three chief kings of the Nāgas)
+
+## 10:29
+Devanagari: अनन्तश्चास्मि नागानां वरुणो यादसामहम् । पितॄणामर्यमा चास्मि यमः संयमतामहम् ॥
+IAST: anantaścāsmi nāgānāṃ varuṇo yādasāmaham । pitṝṇāmaryamā cāsmi yamaḥ saṃyamatāmaham ॥
+Besant (English, for sense only): And I am Ananta of Nâgas, Varuna of sea-dwellers I; and of ancestors Aryaman; Yama of governors am I.
+10:29:0	अनन्तश्चास्मि	anantaścāsmi	ananta = Śeṣa; Vishnu | ca = and | as = exist; be
+10:29:1	नागानां	nāgānāṃ	nāga = Nāga; snake
+10:29:2	वरुणो	varuṇo	varuṇa = name of an Āditya; the ocean
+10:29:3	यादसामहम्	yādasāmaham	yādas = voluptuousness; any large aquatic animal | mad = I
+10:29:4	पितॄणामर्यमा	pitṝṇāmaryamā	pitṛ = father; forefathers | aryaman = Aryaman
+10:29:5	चास्मि	cāsmi	ca = and | as = exist; be
+10:29:6	यमः	yamaḥ	yama = Yama
+10:29:7	संयमतामहम्	saṃyamatāmaham	saṃyam = restrain; control | mad = I
+
+## 10:30
+Devanagari: प्रह्लादश्चास्मि दैत्यानां कालः कलयतामहम् । मृगाणां च मृगेन्द्रोऽहं वैनतेयश्च पक्षिणाम् ॥
+IAST: prahlādaścāsmi daityānāṃ kālaḥ kalayatāmaham । mṛgāṇāṃ ca mṛgendro'haṃ vainateyaśca pakṣiṇām ॥
+Besant (English, for sense only): And I am Prahlâda of Daityas; of calculators Time am I; and of wild beasts I the imperial beast; and Vainateya of birds.
+10:30:0	प्रह्लादश्चास्मि	prahlādaścāsmi	prahlāda = joyful excitement; delight | ca = and | as = exist; be
+10:30:1	दैत्यानां	daityānāṃ	daitya = a son of Diti; a demon
+10:30:2	कालः	kālaḥ	kāla = time
+10:30:3	कलयतामहम्	kalayatāmaham	kalay = to impel; to incite | mad = I
+10:30:4	मृगाणां	mṛgāṇāṃ	mṛga = a forest animal or wild beast; game of any kind
+10:30:5	च	ca	ca = and
+10:30:6	मृगेन्द्रोऽहं	mṛgendro'haṃ	mṛgendra = a lion; the sign Leo | mad = I
+10:30:7	वैनतेयश्च	vainateyaśca	vainateya = metron. from Vinatā; name of Garuḍa | ca = and
+10:30:8	पक्षिणाम्	pakṣiṇām	pakṣin = bird
+
+## 10:31
+Devanagari: पवनः पवतामस्मि रामः शस्त्रभृतामहम् । झषाणां मकरश्चास्मि स्रोतसामस्मि जाह्नवी ॥
+IAST: pavanaḥ pavatāmasmi rāmaḥ śastrabhṛtāmaham । jhaṣāṇāṃ makaraścāsmi srotasāmasmi jāhnavī ॥
+Besant (English, for sense only): Of purifiers I am the wind; Rama of warriors I; and I am Makara of fishes; of streams the Gangâ am I.
+10:31:0	पवनः	pavanaḥ	pavana = wind or the god of wind; breeze
+10:31:1	पवतामस्मि	pavatāmasmi	pū = to purify; cleanse | as = exist; be
+10:31:2	रामः	rāmaḥ	rāma = Paraśurama
+10:31:3	शस्त्रभृतामहम्	śastrabhṛtāmaham	śastrabhṛt = warrior | mad = I
+10:31:4	झषाणां	jhaṣāṇāṃ	jhaṣa = a large fish; a fish
+10:31:5	मकरश्चास्मि	makaraścāsmi	makara = a kind of sea-monster; a particular species of insect or other small animal | ca = and | as = exist; be
+10:31:6	स्रोतसामस्मि	srotasāmasmi	srotas = the current or bed of a river; a river | as = exist; be
+10:31:7	जाह्नवी	jāhnavī	jāhnavī = the Gaṅgā
+
+## 10:32
+Devanagari: सर्गाणामादिरन्तश्च मध्यं चैवाहमर्जुन । अध्यात्मविद्या विद्यानां वादः प्रवदतामहम् ॥
+IAST: sargāṇāmādirantaśca madhyaṃ caivāhamarjuna । adhyātmavidyā vidyānāṃ vādaḥ pravadatāmaham ॥
+Besant (English, for sense only): Of creations the beginning and the ending, and also the middle am I, O Arjuna. Of sciences the science concerning the Self; the speech of orators I.
+10:32:0	सर्गाणामादिरन्तश्च	sargāṇāmādirantaśca	sarga = creation; the created world | ādi = beginning; and the rest | anta = end | ca = and
+10:32:1	मध्यं	madhyaṃ	madhya = midst
+10:32:2	चैवाहमर्जुन	caivāhamarjuna	ca = and | eva = indeed; surely | mad = I | arjuna = Arjuna
+10:32:3	अध्यात्मविद्या	adhyātmavidyā	adhyātma = the Supreme spirit | vidyā = knowledge; learning
+10:32:4	विद्यानां	vidyānāṃ	vidyā = knowledge; learning
+10:32:5	वादः	vādaḥ	vāda = words
+10:32:6	प्रवदतामहम्	pravadatāmaham	pravad = to speak out; to pronounce | mad = I
+
+## 10:33
+Devanagari: अक्षराणामकारोऽस्मि द्वन्द्वः सामासिकस्य च । अहमेवाक्षयः कालो धाताऽहं विश्वतोमुखः ॥
+IAST: akṣarāṇāmakāro'smi dvandvaḥ sāmāsikasya ca । ahamevākṣayaḥ kālo dhātā'haṃ viśvatomukhaḥ ॥
+Besant (English, for sense only): Of letters the letter A I am, and the duality of a compound; I also everlasting Time; I the Supporter, whose face turns everywhere.
+10:33:0	अक्षराणामकारोऽस्मि	akṣarāṇāmakāro'smi	akṣara = the imperishable | akāra = the letter or sound a | as = exist; be
+10:33:1	द्वन्द्वः	dvandvaḥ	dvaṃdva = Dvaṃdva
+10:33:2	सामासिकस्य	sāmāsikasya	sāmāsika = Sanskrit compound
+10:33:3	च	ca	ca = and
+10:33:4	अहमेवाक्षयः	ahamevākṣayaḥ	mad = I | eva = indeed; surely | akṣaya = undecaying
+10:33:5	कालो	kālo	kāla = time
+10:33:6	धाताऽहं	dhātā'haṃ	dhātṛ = establisher; founder | mad = I
+10:33:7	विश्वतोमुखः	viśvatomukhaḥ	viśvatomukha = facing all sides; one whose face is turned everywhere
+
+## 10:34
+Devanagari: मृत्युः सर्वहरश्चाहमुद्भवश्च भविष्यताम् । कीर्तिः श्रीर्वाक्च नारीणां स्मृतिर्मेधा धृतिः क्षमा ॥
+IAST: mṛtyuḥ sarvaharaścāhamudbhavaśca bhaviṣyatām । kīrtiḥ śrīrvākca nārīṇāṃ smṛtirmedhā dhṛtiḥ kṣamā ॥
+Besant (English, for sense only): And all-devouring Death am I, and the origin of all to come; and of feminine qualities, fame, prosperity, speech, memory, intelligence, constancy, forgiveness.
+10:34:0	मृत्युः	mṛtyuḥ	mṛtyu = death; dying
+10:34:1	सर्वहरश्चाहमुद्भवश्च	sarvaharaścāhamudbhavaśca	sarva = all; each | hara = bearing; wearing | ca = and | mad = I | udbhava = origin; source | ca = and
+10:34:2	भविष्यताम्	bhaviṣyatām	bhū = exist; become
+10:34:3	कीर्तिः	kīrtiḥ	kīrti = fame
+10:34:4	श्रीर्वाक्च	śrīrvākca	śrī = holy (honorific prefix) | vāc = speech; voice | ca = and
+10:34:5	नारीणां	nārīṇāṃ	smṛti = memory | medhā = mental vigour or power; intelligence
+10:34:6	स्मृतिर्मेधा	smṛtirmedhā	nārī = a woman; a wife
+10:34:7	धृतिः	dhṛtiḥ	dhṛti = firmness; steadiness
+10:34:8	क्षमा	kṣamā	kṣamā = patience; forbearance
+
+## 10:35
+Devanagari: बृहत्साम तथा साम्नां गायत्री छन्दसामहम् । मासानां मार्गशीर्षोऽहमृतूनां कुसुमाकरः ॥
+IAST: bṛhatsāma tathā sāmnāṃ gāyatrī chandasāmaham । māsānāṃ mārgaśīrṣo'hamṛtūnāṃ kusumākaraḥ ॥
+Besant (English, for sense only): Of hymns also Brihatsâman; Gâyatrî of metres am I; of months I am Mârgasîrsha; of seasons the flowery.
+10:35:0	बृहत्साम	bṛhatsāma	bṛhatsāman = name of a Sāman
+10:35:1	तथा	tathā	tathā = so; thus
+10:35:2	साम्नां	sāmnāṃ	sāman = a metrical hymn or song of praise; a particular kind of sacred text or verse called a Sāman
+10:35:3	गायत्री	gāyatrī	gāyatrī = an ancient metre of twentyfour syllables; any hymn composed in the Gāyatrī metre
+10:35:4	छन्दसामहम्	chandasāmaham	chandas = desire; longing for | mad = I
+10:35:5	मासानां	māsānāṃ	māsa = lunar month
+10:35:6	मार्गशीर्षोऽहमृतूनां	mārgaśīrṣo'hamṛtūnāṃ	mārgaśīrṣa = Aghan | mad = I | ṛtu = season
+10:35:7	कुसुमाकरः	kusumākaraḥ	kusumākara = spring
+
+## 10:36
+Devanagari: द्यूतं छलयतामस्मि तेजस्तेजस्विनामहम् । जयोऽस्मि व्यवसायोऽस्मि सत्त्वं सत्त्ववतामहम् ॥
+IAST: dyūtaṃ chalayatāmasmi tejastejasvināmaham । jayo'smi vyavasāyo'smi sattvaṃ sattvavatāmaham ॥
+Besant (English, for sense only): I am the gambling of the cheat, and the splendour of splendid things I; I am victory, I am determination, and the truth of the truthful I.
+10:36:0	द्यूतं	dyūtaṃ	dyūta = gambling
+10:36:1	छलयतामस्मि	chalayatāmasmi	chalay = to deceive; to cheat | as = exist; be
+10:36:2	तेजस्तेजस्विनामहम्	tejastejasvināmaham	tejas = luminosity; brilliance | tejasvin = brilliant | mad = I
+10:36:3	जयोऽस्मि	jayo'smi	jaya = conquest; victory | as = exist; be
+10:36:4	व्यवसायोऽस्मि	vyavasāyo'smi	vyavasāya = resolve; determination | as = exist; be
+10:36:5	सत्त्वं	sattvaṃ	sattva = goodness; purity (the guṇa)
+10:36:6	सत्त्ववतामहम्	sattvavatāmaham	sattvavat = endowed with life; living | mad = I
+
+## 10:37
+Devanagari: वृष्णीनां वासुदेवोऽस्मि पाण्डवानां धनञ्जयः । मुनीनामप्यहं व्यासः कवीनामुशना कविः ॥
+IAST: vṛṣṇīnāṃ vāsudevo'smi pāṇḍavānāṃ dhanañjayaḥ । munīnāmapyahaṃ vyāsaḥ kavīnāmuśanā kaviḥ ॥
+Besant (English, for sense only): Of the Vṛishnis Vâsudeva am I; of the Pândavas Dhananjaya; of the Sages also I am Vyâsa; of poets Ushanâ the Bard.
+10:37:0	वृष्णीनां	vṛṣṇīnāṃ	vṛṣṇi = a ram; a bull
+10:37:1	वासुदेवोऽस्मि	vāsudevo'smi	vāsudeva = Krishna | as = exist; be
+10:37:2	पाण्डवानां	pāṇḍavānāṃ	pāṇḍava = Pāṇḍava
+10:37:3	धनञ्जयः	dhanañjayaḥ	dhanaṃjaya = Dhanaṃjaya (name of Arjuna)
+10:37:4	मुनीनामप्यहं	munīnāmapyahaṃ	muni = sage; ascetic | api = even; also | mad = I
+10:37:5	व्यासः	vyāsaḥ	vyāsa = severing; separation
+10:37:6	कवीनामुशना	kavīnāmuśanā	kavi = wise man; sage | uśanas = name of an ancient sage with the patronymic Kāvya; name of the planet Venus
+10:37:7	कविः	kaviḥ	kavi = wise man; sage
+
+## 10:38
+Devanagari: दण्डो दमयतामस्मि नीतिरस्मि जिगीषताम् । मौनं चैवास्मि गुह्यानां ज्ञानं ज्ञानवतामहम् ॥
+IAST: daṇḍo damayatāmasmi nītirasmi jigīṣatām । maunaṃ caivāsmi guhyānāṃ jñānaṃ jñānavatāmaham ॥
+Besant (English, for sense only): Of rulers I am the sceptre; of those that seek victory I am statesmanship; and of secrets I am also silence; the knowledge of knowers am I.
+10:38:0	दण्डो	daṇḍo	daṇḍa = a stick; staff
+10:38:1	दमयतामस्मि	damayatāmasmi	damay = to subdue; to overpower | as = exist; be
+10:38:2	नीतिरस्मि	nītirasmi	nīti = leading or bringing; guidance | as = exist; be
+10:38:3	जिगीषताम्	jigīṣatām	jigīṣ = to want to overcome; to want to win
+10:38:4	मौनं	maunaṃ	mauna = the office or position of a Muni or holy sage; silence
+10:38:5	चैवास्मि	caivāsmi	ca = and | eva = indeed; surely | as = exist; be
+10:38:6	गुह्यानां	guhyānāṃ	guhya = a secret; mystery
+10:38:7	ज्ञानं	jñānaṃ	jñāna = knowledge
+10:38:8	ज्ञानवतामहम्	jñānavatāmaham	jñānavat = knowing; endowed with knowledge or science | mad = I
+
+## 10:39
+Devanagari: यच्चापि सर्वभूतानां बीजं तदहमर्जुन । न तदस्ति विना यत्स्यान्मया भूतं चराचरम् ॥
+IAST: yaccāpi sarvabhūtānāṃ bījaṃ tadahamarjuna । na tadasti vinā yatsyānmayā bhūtaṃ carācaram ॥
+Besant (English, for sense only): And whatsoever is the seed of all beings, that am I, O Arjuna; nor is there aught, moving or unmoving, that may exist bereft of Me.
+10:39:0	यच्चापि	yaccāpi	yad = who; which | ca = and | api = even; also
+10:39:1	सर्वभूतानां	sarvabhūtānāṃ	sarva = all; each | bhūta = being
+10:39:2	बीजं	bījaṃ	bīja = seed
+10:39:3	तदहमर्जुन	tadahamarjuna	tad = that; he, she, it | mad = I | arjuna = Arjuna
+10:39:4	न	na	na = not
+10:39:5	तदस्ति	tadasti	tad = that; he, she, it | as = exist; be
+10:39:6	विना	vinā	vinā = without; except
+10:39:7	यत्स्यान्मया	yatsyānmayā	yad = who; which | as = exist; be | mad = I
+10:39:8	भूतं	bhūtaṃ	bhū = exist; become
+10:39:9	चराचरम्	carācaram	carācara = the aggregate of all created things whether animate or inanimate; world
+
+## 10:40
+Devanagari: नान्तोऽस्ति मम दिव्यानां विभूतीनां परन्तप । एष तूद्देशतः प्रोक्तो विभूतेर्विस्तरो मया ॥
+IAST: nānto'sti mama divyānāṃ vibhūtīnāṃ parantapa । eṣa tūddeśataḥ prokto vibhūtervistaro mayā ॥
+Besant (English, for sense only): There is no end of My divine powers, O Parantapa. What has been declared is illustrative of My infinite glory.
+10:40:0	नान्तोऽस्ति	nānto'sti	na = not | anta = end | as = exist; be
+10:40:1	मम	mama	mad = I
+10:40:2	दिव्यानां	divyānāṃ	divya = divine
+10:40:3	विभूतीनां	vibhūtīnāṃ	vibhūti = development; multiplication
+10:40:4	परन्तप	parantapa	paraṃtapa = destroying foes (said of heroes)
+10:40:5	एष	eṣa	etad = this; he,she,it (pers. pron.)
+10:40:6	तूद्देशतः	tūddeśataḥ	tu = now; but | uddeśa = the act of pointing to or at; direction
+10:40:7	प्रोक्तो	prokto	pravac = tell
+10:40:8	विभूतेर्विस्तरो	vibhūtervistaro	vibhūti = development; multiplication | vistara = spreading; extension
+10:40:9	मया	mayā	mad = I
+
+## 10:41
+Devanagari: यद्यद्विभूतिमत्सत्त्वं श्रीमदूर्जितमेव वा । तत्तदेवावगच्छ त्वं मम तेजोंऽशसम्भवम् ॥
+IAST: yadyadvibhūtimatsattvaṃ śrīmadūrjitameva vā । tattadevāvagaccha tvaṃ mama tejoṃ'śasambhavam ॥
+Besant (English, for sense only): Whatsoever is glorious, good, beautiful, and mighty, understand thou that to go forth from a fragment of My splendour.
+10:41:0	यद्यद्विभूतिमत्सत्त्वं	yadyadvibhūtimatsattvaṃ	yad = who; which | yad = who; which | vibhūtimat = glorious; powerful | sattva = goodness; purity (the guṇa)
+10:41:1	श्रीमदूर्जितमेव	śrīmadūrjitameva	śrīmat = prosperous; fortunate | ūrjay = to strengthen | eva = indeed; surely
+10:41:2	वा	vā	vā = or
+10:41:3	तत्तदेवावगच्छ	tattadevāvagaccha	tad = that; he, she, it | tad = that; he, she, it | eva = indeed; surely | avagam = to go down; to descend to (acc. or loc.)
+10:41:4	त्वं	tvaṃ	tvad = you
+10:41:5	मम	mama	mad = I
+10:41:6	तेजोंऽशसम्भवम्	tejoṃ'śasambhavam	tejas = luminosity; brilliance | aṃśa = share; portion | sambhava = origin; production
+
+## 10:42
+Devanagari: अथवा बहुनैतेन किं ज्ञातेन तवार्जुन । विष्टभ्याहमिदं कृत्स्नमेकांशेन स्थितो जगत् ॥
+IAST: athavā bahunaitena kiṃ jñātena tavārjuna । viṣṭabhyāhamidaṃ kṛtsnamekāṃśena sthito jagat ॥
+Besant (English, for sense only): But what is the knowledge of all these details to thee, O Arjuna? Having pervaded this whole universe with one fragment of Myself, I remain.
+10:42:0	अथवा	athavā	athavā = or; rather
+10:42:1	बहुनैतेन	bahunaitena	bahu = much; many | etad = this; he,she,it (pers. pron.)
+10:42:2	किं	kiṃ	ka = who; what
+10:42:3	ज्ञातेन	jñātena	jñā = know
+10:42:4	तवार्जुन	tavārjuna	tvad = you | arjuna = Arjuna
+10:42:5	विष्टभ्याहमिदं	viṣṭabhyāhamidaṃ	viṣṭambh = to fix asunder; to hold or keep apart | mad = I | idam = this
+10:42:6	कृत्स्नमेकांशेन	kṛtsnamekāṃśena	kṛtsna = whole | eka = one; alone | aṃśa = share; portion
+10:42:7	स्थितो	sthito	sthā = stand; be firm
+10:42:8	जगत्	jagat	jagant = universe

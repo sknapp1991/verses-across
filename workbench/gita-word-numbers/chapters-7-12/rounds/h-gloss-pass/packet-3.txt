@@ -1,0 +1,2534 @@
+## VA-SAN1422  ahiṃsā  अहिंसा  (src DCS; new in this batch)
+gloss: not injuring anything; harmlessness (one of the cardinal virtues of most Hindū sects)
+def 1: not injuring anything
+def 2: harmlessness (one of the cardinal virtues of most Hindū sects)
+def 3: security
+def 4: safeness
+places: 10:5:0 अहिंसा
+
+## VA-SAN1423  tā  ता  (src DCSVA; new in this batch)
+gloss: -ness (abstract noun suffix)
+def 1: ifc. abstracta
+def 2: name of Lakṣmī
+places: 10:5:1 समता
+
+## VA-SAN1424  tuṣṭi  तुष्टि  (src DCS; new in this batch)
+gloss: satisfaction; contentment
+def 1: satisfaction
+def 2: contentment
+def 3: name of a Kalā of the moon
+def 4: the plant vṛddhi
+places: 10:5:2 तुष्टिस्तपो
+
+## VA-SAN1425  yaśas  यशस्  (src DCSVA; new in this batch)
+gloss: fame, glory
+def 1: beautiful appearance
+def 2: beauty
+def 3: splendour
+def 4: worth
+places: 10:5:4 यशोऽयशः ; 11:33:1 यशो
+
+## VA-SAN1426  pṛthagvidha  पृथग्विध  (src DCS; new in this batch)
+gloss: of distinct kinds; manifold
+def 1: of distinct kinds
+def 2: manifold
+def 3: various
+def 4: distinct from (abl.)
+places: 10:5:10 पृथग्विधाः
+
+## VA-SAN1427  saptan  सप्तन्  (src DCS; new in this batch)
+gloss: seven
+def 1: seven
+places: 10:6:1 सप्त
+
+## VA-SAN1428  catur  चतुर्  (src DCS; new in this batch)
+gloss: four
+def 1: four
+places: 10:6:3 चत्वारो ; 11:46:8 चतुर्भुजेन
+
+## VA-SAN1429  mānasa  मानस  (src DCS; new in this batch)
+gloss: belonging to the spirit; mental
+def 1: belonging to the spirit
+def 2: mental
+def 3: performed in thought
+def 4: silent
+places: 10:6:6 मानसा
+
+## VA-SAN1430  vibhūti  विभूति  (src DCSVA; new in this batch)
+gloss: manifestation of power, glory
+def 1: development
+def 2: multiplication
+def 3: expansion
+def 4: plenty
+places: 10:7:1 विभूतिं ; 10:16:2 ह्यात्मविभूतयः ; 10:16:3 याभिर्विभूतिभिर्लोकानिमांस्त्वं ; 10:18:2 विभूतिं ; 10:19:5 ह्यात्मविभूतयः ; 10:40:3 विभूतीनां ; 10:40:8 विभूतेर्विस्तरो
+
+## VA-SAN1431  avikampa  अविकम्प  (src DCS; new in this batch)
+gloss: not trembling; unshakable
+def 1: not trembling
+def 2: unshakable
+places: 10:7:8 सोऽविकम्पेन
+
+## VA-SAN1432  samanvi  समन्वि  (src DCSVA; new in this batch)
+gloss: be endowed with
+def 1: to go together after
+def 2: to follow
+def 3: to infer or ensue as a consequence
+places: 10:8:11 भावसमन्विताः
+
+## VA-SAN1433  bodhay  बोधय्  (src DCSVA; new in this batch)
+gloss: instruct, enlighten
+def 1: to wake up
+def 2: to arouse
+def 3: to restore to life or consciousness
+def 4: to revive the scent (of a perfume)
+places: 10:9:2 बोधयन्तः
+
+## VA-SAN1434  satata  सतत  (src DCS; new in this batch)
+gloss: continual
+def 1: constant
+def 2: perpetual
+def 3: continual
+places: 10:10:1 सततयुक्तानां ; 12:1:3 सततयुक्ता
+
+## VA-SAN1435  upayā  उपया  (src DCS; new in this batch)
+gloss: to come up; to come near
+def 1: to come up
+def 2: to come near
+def 3: to go near or towards
+def 4: to approach
+places: 10:10:8 मामुपयान्ति
+
+## VA-SAN1436  anukampā  अनुकम्पा  (src DCS; new in this batch)
+gloss: pity; friendliness
+def 1: pity
+def 2: friendliness
+places: 10:11:0 तेषामेवानुकम्पार्थमहमज्ञानजं
+
+## VA-SAN1437  bhāsvat  भास्वत्  (src DCS; new in this batch)
+gloss: luminous; splendid
+def 1: luminous
+def 2: splendid
+def 3: shining
+places: 10:11:4 भास्वता
+
+## VA-SAN1438  ādideva  आदिदेव  (src DCSVA; new in this batch)
+gloss: first god, primal deity
+def 1: name of Brahman
+def 2: Viṣṇu
+def 3: Śiva
+def 4: Gaṇeśa
+places: 10:12:11 दिव्यमादिदेवमजं ; 11:38:0 त्वमादिदेवः
+
+## VA-SAN1439  nārada  नारद  (src DCS; new in this batch)
+gloss: name of a Rishi; name of a son of Viśvāmitra
+def 1: name of a Rishi
+def 2: name of a son of Viśvāmitra
+def 3: name of one of the 24 mythic. Buddhas
+def 4: name of several men
+places: 10:13:2 देवर्षिर्नारदस्तथा ; 10:26:4 नारदः
+
+## VA-SAN1440  asita  असित  (src DCSVA; new in this batch)
+gloss: Asita (a sage)
+def 1: a poisonous animal (said to be a kind of mouse)
+def 2: name of the lord of darkness and magic
+def 3: name of a descendant of Kaśyapa
+def 4: name of a man
+places: 10:13:3 असितो
+
+## VA-SAN1441  devala  देवल  (src DCSVA; new in this batch)
+gloss: Devala (a sage)
+def 1: an attendant upon an idol (who subsists on the offerings made to it)
+def 2: a virtuous or pious man
+def 3: name of a descendant of Kaśyapa
+def 4: name of Asita or a son of āsita
+places: 10:13:4 देवलो
+
+## VA-SAN1442  vyāsa  व्यास  (src DCSVA; new in this batch)
+gloss: Vyāsa (a sage)
+def 1: severing
+def 2: separation
+def 3: division
+def 4: a kind of drawl (as a fault in pronunciation)
+places: 10:13:5 व्यासः ; 10:37:5 व्यासः
+
+## VA-SAN1443  ṛta  ऋत  (src DCSVA; new in this batch)
+gloss: true, right
+def 1: oath
+def 2: vow
+def 3: truth personified (as an object of worship)
+def 4: water
+places: 10:14:0 सर्वमेतदृतं
+
+## VA-SAN1444  dānava  दानव  (src DCS; new in this batch)
+gloss: a class of demons often identified with the Daityas or Asuras and held to be implacable enemies of the gods or Devas
+def 1: a class of demons often identified with the Daityas or Asuras and held to be implacable enemies of the gods or Devas
+places: 10:14:11 दानवाः
+
+## VA-SAN1445  bhūtabhāvana  भूतभावन  (src DCSVA; new in this batch)
+gloss: creator of beings
+def 1: name of Śiva
+def 2: name of Viṣṇu
+def 3: name of Brahmā
+places: 10:15:4 भूतभावन
+
+## VA-SAN1446  bhūteśa  भूतेश  (src DCSVA; new in this batch)
+gloss: lord of beings
+def 1: name of Brahmā
+def 2: name of the sun
+def 3: name of Śiva
+def 4: name of Kṛṣṇa
+places: 10:15:5 भूतेश
+
+## VA-SAN1447  devadeva  देवदेव  (src DCSVA; new in this batch)
+gloss: god of gods
+def 1: name of Brahmā
+def 2: name of Rudra-Śiva
+def 3: name of Viṣṇu-Kṛṣṇa
+def 4: name of Gaṇeśa
+places: 10:15:6 देवदेव ; 11:13:3 अपश्यद्देवदेवस्य
+
+## VA-SAN1448  jagatpati  जगत्पति  (src DCS; new in this batch)
+gloss: the lord of the world; Brahmā
+def 1: the lord of the world
+def 2: Brahmā
+def 3: Śiva
+def 4: Viṣṇu or Kṛṣṇa
+places: 10:15:7 जगत्पते
+
+## VA-SAN1449  aśeṣeṇa  अशेषेण  (src DCS; new in this batch)
+gloss: wholly; totally
+def 1: wholly
+def 2: totally
+places: 10:16:0 वक्तुमर्हस्यशेषेण
+
+## VA-SAN1450  vyāp  व्याप्  (src DCS; new in this batch)
+gloss: to reach or spread through; to pervade
+def 1: to reach or spread through
+def 2: to pervade
+def 3: to permeate
+def 4: to cover
+places: 10:16:4 व्याप्य ; 11:20:2 व्याप्तं
+
+## VA-SAN1451  paricintay  परिचिन्तय्  (src DCS; new in this batch)
+gloss: to think about; to meditate on
+def 1: to think about
+def 2: to meditate on
+def 3: to reflect
+def 4: to consider
+places: 10:17:4 परिचिन्तयन्
+
+## VA-SAN1452  vistara  विस्तर  (src DCS; new in this batch)
+gloss: spreading; extension
+def 1: spreading
+def 2: extension
+def 3: expansion
+def 4: prolixity
+places: 10:18:0 विस्तरेणात्मनो ; 10:19:9 विस्तरस्य ; 10:40:8 विभूतेर्विस्तरो
+
+## VA-SAN1453  tṛpti  तृप्ति  (src DCSVA; new in this batch)
+gloss: satisfaction, satiety
+def 1: satisfaction
+def 2: disgust
+places: 10:18:7 तृप्तिर्हि
+
+## VA-SAN1454  hanta  हन्त  (src DCS; new in this batch)
+gloss: an exclamation or inceptive particle (expressive of an exhortation to do anything or asking attention); come!
+def 1: an exclamation or inceptive particle (expressive of an exhortation to do anything or asking attention)
+def 2: come!
+def 3: well
+places: 10:19:1 हन्त
+
+## VA-SAN1455  prādhānya  प्राधान्य  (src DCS; new in this batch)
+gloss: predominance; prevalence
+def 1: predominance
+def 2: prevalence
+def 3: ascendency
+def 4: supremacy
+places: 10:19:6 प्राधान्यतः
+
+## VA-SAN1456  kuruśreṣṭha  कुरुश्रेष्ठ  (src DCS; new in this batch)
+gloss: name of Arjuna; name of Yudhiṣṭhira
+def 1: name of Arjuna
+def 2: name of Yudhiṣṭhira
+places: 10:19:7 कुरुश्रेष्ठ
+
+## VA-SAN1457  āśaya  आशय  (src DCSVA; new in this batch)
+gloss: abode, seat; heart
+def 1: resting-place
+def 2: bed
+def 3: seat
+def 4: place
+places: 10:20:2 सर्वभूताशयस्थितः
+
+## VA-SAN1458  viṣṇu  विष्णु  (src DCS; new in this batch)
+gloss: Vishnu; Krishna
+def 1: name of one of the principal Hindū deities
+def 2: name of the month Caitra
+def 3: name of an author
+def 4: name of a son of Manu Sāvarṇa and Bhautya
+places: 10:21:1 विष्णुर्ज्योतिषां ; 11:24:14 विष्णो ; 11:30:8 विष्णो
+
+## VA-SAN1459  ravi  रवि  (src DCS; new in this batch)
+gloss: a particular form of the sun (sometimes regarded as one of the 12 Ādityas); the sun (in general) or the sun-god
+def 1: a particular form of the sun (sometimes regarded as one of the 12 Ādityas)
+def 2: the sun (in general) or the sun-god
+def 3: Sunday
+def 4: Calotropis Gigantea
+places: 10:21:2 रविरंशुमान्
+
+## VA-SAN1460  aṃśumant  अंशुमन्त्  (src DCSVA; new in this batch)
+gloss: radiant
+def 1: sun
+def 2: moon
+def 3: name of a son of Asamañjas
+def 4: one of the horses of the moon
+places: 10:21:2 रविरंशुमान्
+
+## VA-SAN1461  marīci  मरीचि  (src DCS; new in this batch)
+gloss: name of a Prajāpati; name of the star in the great Bear
+def 1: name of a Prajāpati
+def 2: name of the star in the great Bear
+def 3: name of Kṛṣṇa (as a Marut)
+def 4: name of a Daitya
+places: 10:21:3 मरीचिर्मरुतामस्मि
+
+## VA-SAN1462  marut  मरुत्  (src DCS; new in this batch)
+gloss: the storm-gods (Indra's companions); the god of the wind (father of Hanumat and regent of the north-west quarter of the sky)
+def 1: the storm-gods (Indra's companions)
+def 2: the god of the wind (father of Hanumat and regent of the north-west quarter of the sky)
+def 3: wind
+def 4: air
+places: 10:21:3 मरीचिर्मरुतामस्मि ; 11:6:1 मरुतस्तथा ; 11:22:6 मरुतश्चोष्मपाश्च
+
+## VA-SAN1463  nakṣatra  नक्षत्र  (src DCS; new in this batch)
+gloss: a star or any heavenly body; the sun
+def 1: a star or any heavenly body
+def 2: the sun
+def 3: sometimes collectively "the stars"
+def 4: an asterism or constellation through which the moon passes
+places: 10:21:4 नक्षत्राणामहं
+
+## VA-SAN1464  sāmaveda  सामवेद  (src DCS; new in this batch)
+gloss: name of one of the three principal Vedas
+def 1: name of one of the three principal Vedas
+places: 10:22:1 सामवेदोऽस्मि
+
+## VA-SAN1465  vāsava  वासव  (src DCS; new in this batch)
+gloss: name of Indra (as chief of the Vasus); a son of (king) Vasu
+def 1: name of Indra (as chief of the Vasus)
+def 2: a son of (king) Vasu
+def 3: name of a Sāman
+def 4: name of Śiva
+places: 10:22:3 वासवः
+
+## VA-SAN1466  cetanā  चेतना  (src DCSVA; new in this batch)
+gloss: consciousness, intelligence
+def 1: consciousness
+def 2: understanding
+def 3: sense
+def 4: intelligence
+places: 10:22:7 चेतना
+
+## VA-SAN1467  rudra  रुद्र  (src DCS; new in this batch)
+gloss: Rudra
+def 1: name of the god of tempests and father and ruler of the Rudras and Maruts
+def 2: the eleventh
+def 3: (in astrol.) name of the first Muhūrta
+def 4: (in music) of a kind of stringed instrument
+places: 10:23:0 रुद्राणां ; 11:6:0 पश्यादित्यान्वसून्रुद्रानश्विनौ ; 11:22:0 रुद्रादित्या
+
+## VA-SAN1468  śaṃkara  शंकर  (src DCS; new in this batch)
+gloss: Shiva
+def 1: name of Rudra or Śiva
+def 2: name of a son of Kaśyapa and Danu
+def 3: name of Skanda
+def 4: name of a serpentdemon
+places: 10:23:1 शङ्करश्चास्मि
+
+## VA-SAN1469  vitteśa  वित्तेश  (src DCS; new in this batch)
+gloss: Kubera
+def 1: Kubera
+places: 10:23:2 वित्तेशो
+
+## VA-SAN1470  yakṣa  यक्ष  (src DCS; new in this batch)
+gloss: Yakṣa
+def 1: name of a class of semi-divine beings (attendants of Kubera)
+def 2: a kind of plant
+def 3: = yakṣataru
+def 4: thirteen
+places: 10:23:3 यक्षरक्षसाम् ; 11:22:7 गन्धर्वयक्षासुरसिद्धसङ्घाः
+
+## VA-SAN1471  rakṣas  रक्षस्  (src DCS; new in this batch)
+gloss: Rākṣasa
+def 1: harm
+def 2: injury
+def 3: damage
+def 4: an evil being or demon
+places: 10:23:3 यक्षरक्षसाम् ; 11:36:8 रक्षांसि
+
+## VA-SAN1472  vasu  वसु  (src DCS; new in this batch)
+gloss: dwelling or dweller; name of the gods
+def 1: dwelling or dweller
+def 2: name of the gods
+def 3: name of a particular class of gods
+def 4: a symbolical name of the number eight
+places: 10:23:4 वसूनां ; 11:6:0 पश्यादित्यान्वसून्रुद्रानश्विनौ ; 11:22:1 वसवो
+
+## VA-SAN1473  meru  मेरु  (src DCS; new in this batch)
+gloss: name of a fabulous mountain; a particular kind of temple
+def 1: name of a fabulous mountain
+def 2: a particular kind of temple
+def 3: the central or most prominent bead in a rosary
+def 4: the most prominent finger-joint in particular positions of the fingers
+places: 10:23:6 मेरुः
+
+## VA-SAN1474  śikharin  शिखरिन्  (src DCS; new in this batch)
+gloss: a peaked mountain; any mountain
+def 1: a peaked mountain
+def 2: any mountain
+def 3: name of a mountain
+def 4: a hill-post
+places: 10:23:7 शिखरिणामहम्
+
+## VA-SAN1475  purodhas  पुरोधस्  (src DCS; new in this batch)
+gloss: chief priest of a king; domestic chaplain
+def 1: chief priest of a king
+def 2: domestic chaplain
+def 3: name of a man
+places: 10:24:0 पुरोधसां
+
+## VA-SAN1476  mukhya  मुख्य  (src DCSVA; new in this batch)
+gloss: chief, principal
+def 1: being in or coming from or belonging to the mouth or face
+def 2: being at the head or at the beginning
+def 3: first
+def 4: principal
+places: 10:24:2 मुख्यं ; 11:26:11 योधमुख्यैः
+
+## VA-SAN1477  bṛhaspati  बृहस्पति  (src DCS; new in this batch)
+gloss: name of a deity; the planet Jupiter
+def 1: name of a deity
+def 2: the planet Jupiter
+def 3: name of the author of a Dharma text
+places: 10:24:6 बृहस्पतिम्
+
+## VA-SAN1478  nī  नी  (src DCS; new in this batch)
+gloss: leading
+def 1: leading
+places: 10:24:7 सेनानीनामहं
+
+## VA-SAN1479  skanda  स्कन्द  (src DCSVA; new in this batch)
+gloss: Skanda (god of war)
+def 1: anything which jumps or hops
+def 2: spurting
+def 3: effusing
+def 4: effusion
+places: 10:24:8 स्कन्दः
+
+## VA-SAN1480  saras  सरस्  (src DCS; new in this batch)
+gloss: a lake; large sheet of water
+def 1: a lake
+def 2: large sheet of water
+def 3: pond
+def 4: pool
+places: 10:24:9 सरसामस्मि
+
+## VA-SAN1481  sāgara  सागर  (src DCS; new in this batch)
+gloss: ocean
+def 1: the ocean
+def 2: an ocean (as expressing any vast body or inexhaustible mass)
+def 3: a symbolical expression for the number four
+def 4: a particular high number (= 10 Padmas)
+places: 10:24:10 सागरः ; 12:7:2 मृत्युसंसारसागरात्
+
+## VA-SAN1482  bhṛgu  भृगु  (src DCSVA; new in this batch)
+gloss: Bhṛgu (a sage)
+def 1: name of a mythical race of beings (closely connected with fire)
+def 2: name of one of the chief Brāhmanical families (to which the Aitaśāyanas are said to belong)
+def 3: name of a Ṛṣi regarded as the ancestor of the Bhṛgus
+def 4: name of a son of Kavi
+places: 10:25:1 भृगुरहं
+
+## VA-SAN1483  gir  गिर्  (src DCSVA; new in this batch)
+gloss: speech, word
+def 1: invocation
+def 2: addressing with praise
+def 3: praise
+def 4: verse
+places: 10:25:2 गिरामस्म्येकमक्षरम्
+
+## VA-SAN1484  japa  जप  (src DCS; new in this batch)
+gloss: muttering prayers; repeating in a murmuring tone passages from scripture or charms or names of a deity
+def 1: muttering prayers
+def 2: repeating in a murmuring tone passages from scripture or charms or names of a deity
+def 3: muttered prayer or spell
+places: 10:25:4 जपयज्ञोऽस्मि
+
+## VA-SAN1485  sthāvara  स्थावर  (src DCSVA; new in this batch)
+gloss: immovable; mountain
+def 1: a mountain
+def 2: a tree
+places: 10:25:5 स्थावराणां
+
+## VA-SAN1486  himālaya  हिमालय  (src DCS; new in this batch)
+gloss: Himalayas
+def 1: the Himālaya range of mountains
+def 2: the white Khadira tree
+places: 10:25:6 हिमालयः
+
+## VA-SAN1487  aśvattha  अश्वत्थ  (src DCSVA; new in this batch)
+gloss: holy fig tree
+def 1: name of a people
+def 2: the holy fig tree
+def 3: Ficus Religiosa Linn.
+def 4: the plant Thespesia Populneoides
+places: 10:26:0 अश्वत्थः
+
+## VA-SAN1488  vṛkṣa  वृक्ष  (src DCS; new in this batch)
+gloss: a tree; any tree bearing visible flowers and fruit
+def 1: a tree
+def 2: any tree bearing visible flowers and fruit
+def 3: the trunk of a tree
+def 4: a coffin
+places: 10:26:1 सर्ववृक्षाणां
+
+## VA-SAN1489  gandharva  गन्धर्व  (src DCS; new in this batch)
+gloss: a Gandharva; a singer
+def 1: a Gandharva
+def 2: a singer
+def 3: the Koel or black cuckoo
+def 4: a sage
+places: 10:26:5 गन्धर्वाणां ; 11:22:7 गन्धर्वयक्षासुरसिद्धसङ्घाः
+
+## VA-SAN1490  citraratha  चित्ररथ  (src DCSVA; new in this batch)
+gloss: Citraratha (a Gandharva chief)
+def 1: the sun
+def 2: the polar star (Dhruva)
+def 3: name of a man
+def 4: the king of the Gandharvas
+places: 10:26:6 चित्ररथः
+
+## VA-SAN1491  siddha  सिद्ध  (src DCS; new in this batch)
+gloss: any inspired sage or prophet or seer (e.g. Vyāsa); any holy personage or great saint (esp. one who has attained to one of the states of beatitude)
+def 1: any inspired sage or prophet or seer (e.g. Vyāsa)
+def 2: any holy personage or great saint (esp. one who has attained to one of the states of beatitude)
+def 3: any great adept in magic or one who has acquired supernatural powers
+def 4: a variety of thorn-apple
+places: 10:26:7 सिद्धानां ; 11:21:9 महर्षिसिद्धसङ्घाः ; 11:22:7 गन्धर्वयक्षासुरसिद्धसङ्घाः ; 11:36:15 सिद्धसङ्घाः
+
+## VA-SAN1492  kapila  कपिल  (src DCSVA; new in this batch)
+gloss: Kapila (a sage)
+def 1: brown or tawny or reddish colour
+def 2: a kind of mouse
+def 3: a kind of ape
+def 4: (brown) dog
+places: 10:26:8 कपिलो
+
+## VA-SAN1493  uccaiḥśravas  उच्चैःश्रवस्  (src DCS; new in this batch)
+gloss: Uccaiḥśravas
+def 1: name of the horse (of Indra ) produced at the churning of the ocean (regarded as the prototype and king of horses)
+places: 10:27:0 उच्चैःश्रवसमश्वानां
+
+## VA-SAN1494  aśva  अश्व  (src DCSVA; new in this batch)
+gloss: horse
+def 1: stallion
+def 2: horse (in the game of chess)
+def 3: the number "seven" (that being the number of the horses of the sun)
+def 4: the archer (in the zodiac)
+places: 10:27:0 उच्चैःश्रवसमश्वानां
+
+## VA-SAN1495  airāvata  ऐरावत  (src DCSVA; new in this batch)
+gloss: Airāvata (Indra's elephant)
+def 1: a descendant of Irāvat
+def 2: name of a Nāga or mythical serpent
+def 3: name of Indra's elephant (considered as the prototype of the elephant race and the supporter of the east quarter)
+def 4: a species of elephant
+places: 10:27:3 ऐरावतं
+
+## VA-SAN1496  gaja  गज  (src DCS; new in this batch)
+gloss: an elephant; one of the 8 elephants of the regions
+def 1: an elephant
+def 2: one of the 8 elephants of the regions
+def 3: the number "eight"
+def 4: a measure of length (commonly Gaś)
+places: 10:27:4 गजेन्द्राणां
+
+## VA-SAN1497  narādhipa  नराधिप  (src DCSVA; new in this batch)
+gloss: king
+def 1: a kind of plant
+def 2: = kṛtamālaka
+def 3: a king
+places: 10:27:7 नराधिपम्
+
+## VA-SAN1498  āyudha  आयुध  (src DCS; new in this batch)
+gloss: a weapon; implement
+def 1: a weapon
+def 2: implement
+def 3: gold used for ornaments
+def 4: name of Śiva
+places: 10:28:0 आयुधानामहं ; 11:10:2 दिव्यानेकोद्यतायुधम्
+
+## VA-SAN1499  vajra  वज्र  (src DCS; new in this batch)
+gloss: a thunderbolt (esp. that of Indra); a diamond (thought to be as hard as the thunderbolt or of the same substance with it)
+def 1: a thunderbolt (esp. that of Indra)
+def 2: a diamond (thought to be as hard as the thunderbolt or of the same substance with it)
+def 3: [min.] a kind of talc
+def 4: a kind of penance (feeding for a month on only barley prepared with cow's urine)
+places: 10:28:1 वज्रं
+
+## VA-SAN1500  dhenu  धेनु  (src DCS; new in this batch)
+gloss: a milch cow or any cow; any offering or present to Brāhmans instead or in the shape of a cow
+def 1: a milch cow or any cow
+def 2: any offering or present to Brāhmans instead or in the shape of a cow
+def 3: metaph. = the earth
+def 4: any beverage made of milk
+places: 10:28:2 धेनूनामस्मि
+
+## VA-SAN1501  prajana  प्रजन  (src DCS; new in this batch)
+gloss: begetting; impregnation
+def 1: begetting
+def 2: impregnation
+def 3: generation
+def 4: bearing
+places: 10:28:4 प्रजनश्चास्मि
+
+## VA-SAN1502  kandarpa  कन्दर्प  (src DCS; new in this batch)
+gloss: name of Kāma; love
+def 1: name of Kāma
+def 2: love
+def 3: lust
+def 4: (in mus.) a particular Rāga
+places: 10:28:5 कन्दर्पः
+
+## VA-SAN1503  sarpa  सर्प  (src DCS; new in this batch)
+gloss: a snake; serpent
+def 1: a snake
+def 2: serpent
+def 3: serpent-demon
+def 4: tortuous motion
+places: 10:28:6 सर्पाणामस्मि
+
+## VA-SAN1504  vāsuki  वासुकि  (src DCS; new in this batch)
+gloss: name of a divine being; name of a serpent-king (one of the three chief kings of the Nāgas)
+def 1: name of a divine being
+def 2: name of a serpent-king (one of the three chief kings of the Nāgas)
+def 3: name of an author
+def 4: name of another man
+places: 10:28:7 वासुकिः
+
+## VA-SAN1505  ananta  अनन्त  (src DCSVA; new in this batch)
+gloss: the Infinite One; Viṣṇu
+def 1: name of Viṣṇu
+def 2: name of Śeṣa (the snake-god)
+def 3: name of Śesha's brother
+def 4: name of Kṛṣṇa
+places: 10:29:0 अनन्तश्चास्मि ; 11:37:6 अनन्त
+
+## VA-SAN1506  nāga  नाग  (src DCS; new in this batch)
+gloss: Nāga; snake
+def 1: a snake
+def 2: Coluber Naga
+def 3: a Nāga or serpent-demon (the race of Kadru or Surasā inhabiting the waters or the city Bhogavatī under the earth)
+def 4: name of the numbers 7 or 8
+places: 10:29:1 नागानां
+
+## VA-SAN1507  varuṇa  वरुण  (src DCS; new in this batch)
+gloss: name of an Āditya; the ocean
+def 1: name of an Āditya
+def 2: the ocean
+def 3: water
+def 4: the sun
+places: 10:29:2 वरुणो ; 11:39:0 वायुर्यमोऽग्निर्वरुणः
+
+## VA-SAN1508  yādas  यादस्  (src DCSVA; new in this batch)
+gloss: water creature, sea monster
+def 1: voluptuousness
+def 2: any large aquatic animal
+def 3: sea monster
+def 4: water
+places: 10:29:3 यादसामहम्
+
+## VA-SAN1509  aryaman  अर्यमन्  (src DCS; new in this batch)
+gloss: Aryaman
+def 1: a bosom friend
+def 2: play-fellow
+def 3: companion
+def 4: (especially) a friend who asks a woman in marriage for another
+places: 10:29:4 पितॄणामर्यमा
+
+## VA-SAN1510  yama  यम  (src DCS; new in this batch)
+gloss: Yama
+def 1: a rein
+def 2: curb
+def 3: bridle
+def 4: a driver
+places: 10:29:6 यमः ; 11:39:0 वायुर्यमोऽग्निर्वरुणः
+
+## VA-SAN1511  prahlāda  प्रह्लाद  (src DCSVA; new in this batch)
+gloss: Prahlāda (a Daitya prince)
+def 1: joyful excitement
+def 2: delight
+def 3: joy
+def 4: sound
+places: 10:30:0 प्रह्लादश्चास्मि
+
+## VA-SAN1512  daitya  दैत्य  (src DCS; new in this batch)
+gloss: a son of Diti; a demon
+def 1: a son of Diti
+def 2: a demon
+places: 10:30:1 दैत्यानां
+
+## VA-SAN1513  kalay  कलय्  (src DCSVA; new in this batch)
+gloss: count, reckon
+def 1: to impel
+def 2: to incite
+def 3: to urge on
+def 4: to bear
+places: 10:30:3 कलयतामहम्
+
+## VA-SAN1514  mṛga  मृग  (src DCS; new in this batch)
+gloss: a forest animal or wild beast; game of any kind
+def 1: a forest animal or wild beast
+def 2: game of any kind
+def 3: a deer
+def 4: fawn
+places: 10:30:4 मृगाणां
+
+## VA-SAN1515  mṛgendra  मृगेन्द्र  (src DCS; new in this batch)
+gloss: a lion; the sign Leo
+def 1: a lion
+def 2: the sign Leo
+def 3: a tiger
+def 4: a particular metre
+places: 10:30:6 मृगेन्द्रोऽहं
+
+## VA-SAN1516  vainateya  वैनतेय  (src DCS; new in this batch)
+gloss: metron. from Vinatā; name of Garuḍa
+def 1: metron. from Vinatā
+def 2: name of Garuḍa
+def 3: name of a son of Garuḍa
+def 4: name of a poet
+places: 10:30:7 वैनतेयश्च
+
+## VA-SAN1517  pakṣin  पक्षिन्  (src DCS; new in this batch)
+gloss: bird
+def 1: a bird or any winged animal
+def 2: the bird Garuḍa as one of the 18 attendants of the sun
+def 3: name of Śiva
+def 4: a day with the 2 nights enclosing it
+places: 10:30:8 पक्षिणाम्
+
+## VA-SAN1518  pavana  पवन  (src DCS; new in this batch)
+gloss: wind or the god of wind; breeze
+def 1: wind or the god of wind
+def 2: breeze
+def 3: air
+def 4: vital air
+places: 10:31:0 पवनः
+
+## VA-SAN1519  rāma  राम  (src DCSVA; new in this batch)
+gloss: Rāma
+def 1: a horse
+def 2: a lover
+def 3: pleasure
+def 4: joy
+places: 10:31:2 रामः
+
+## VA-SAN1520  śastrabhṛt  शस्त्रभृत्  (src DCS; new in this batch)
+gloss: warrior
+def 1: = -dhara
+places: 10:31:3 शस्त्रभृतामहम्
+
+## VA-SAN1521  jhaṣa  झष  (src DCS; new in this batch)
+gloss: a large fish; a fish
+def 1: a large fish
+def 2: a fish
+def 3: the sign Pisces
+def 4: a forest
+places: 10:31:4 झषाणां
+
+## VA-SAN1522  makara  मकर  (src DCS; new in this batch)
+gloss: a kind of sea-monster; a particular species of insect or other small animal
+def 1: a kind of sea-monster
+def 2: a particular species of insect or other small animal
+def 3: name of the 10th sign of the zodiac (Capricornus)
+def 4: the 10th arc of 30 degrees in any circle
+places: 10:31:5 मकरश्चास्मि
+
+## VA-SAN1523  srotas  स्रोतस्  (src DCS; new in this batch)
+gloss: the current or bed of a river; a river
+def 1: the current or bed of a river
+def 2: a river
+def 3: stream
+def 4: torrent
+places: 10:31:6 स्रोतसामस्मि
+
+## VA-SAN1524  jāhnavī  जाह्नवी  (src DCS; new in this batch)
+gloss: the Gaṅgā
+def 1: the Gaṅgā
+places: 10:31:7 जाह्नवी
+
+## VA-SAN1525  akāra  अकार  (src DCS; new in this batch)
+gloss: the letter or sound a
+def 1: the letter or sound a
+places: 10:33:0 अक्षराणामकारोऽस्मि
+
+## VA-SAN1526  dvaṃdva  द्वंद्व  (src DCS; new in this batch)
+gloss: Dvaṃdva
+def 1: a copulative compound (or any compound in which the members if uncompounded would be in the same case and connected by the conjunction "and")
+def 2: name of several Ekāhas
+def 3: the sign of the zodiac Gemini
+def 4: (in music) a kind of measure
+places: 10:33:1 द्वन्द्वः
+
+## VA-SAN1527  sāmāsika  सामासिक  (src DCS; new in this batch)
+gloss: Sanskrit compound
+def 1: a compound word
+places: 10:33:2 सामासिकस्य
+
+## VA-SAN1528  hara  हर  (src DCSVA; new in this batch)
+gloss: taking away, seizing
+def 1: bearing
+def 2: wearing
+def 3: taking
+def 4: removing
+places: 10:34:1 सर्वहरश्चाहमुद्भवश्च
+
+## VA-SAN1529  nārī  नारी  (src DCS; new in this batch)
+gloss: a woman; a wife
+def 1: a woman
+def 2: a wife
+def 3: a female or any object regarded as feminine
+def 4: sacrifice
+places: 10:34:5 नारीणां
+
+## VA-SAN1530  medhā  मेधा  (src DCS; new in this batch)
+gloss: mental vigour or power; intelligence
+def 1: mental vigour or power
+def 2: intelligence
+def 3: prudence
+def 4: wisdom
+places: 10:34:6 स्मृतिर्मेधा
+
+## VA-SAN1531  bṛhatsāman  बृहत्सामन्  (src DCS; new in this batch)
+gloss: name of a Sāman
+def 1: name of a Sāman
+places: 10:35:0 बृहत्साम
+
+## VA-SAN1532  gāyatrī  गायत्री  (src DCS; new in this batch)
+gloss: an ancient metre of twentyfour syllables; any hymn composed in the Gāyatrī metre
+def 1: an ancient metre of twentyfour syllables
+def 2: any hymn composed in the Gāyatrī metre
+def 3: the Gāyatrī
+def 4: name of Durgā
+places: 10:35:3 गायत्री
+
+## VA-SAN1533  chandas  छन्दस्  (src DCSVA; new in this batch)
+gloss: metre
+def 1: desire
+def 2: longing for
+def 3: will
+def 4: intention
+places: 10:35:4 छन्दसामहम्
+
+## VA-SAN1534  mārgaśīrṣa  मार्गशीर्ष  (src DCSVA; new in this batch)
+gloss: Mārgaśīrṣa (November-December month)
+def 1: name of the month in which the full moon enters the constellation Mṛgaśiras
+def 2: the 10th or (in later times) the 1st month in the year = November-ḍecember
+places: 10:35:6 मार्गशीर्षोऽहमृतूनां
+
+## VA-SAN1535  ṛtu  ऋतु  (src DCS; new in this batch)
+gloss: season
+def 1: any settled point of time
+def 2: fixed time
+def 3: time appointed for any action (esp. for sacrifices and other regular worship)
+def 4: right or fit time
+places: 10:35:6 मार्गशीर्षोऽहमृतूनां
+
+## VA-SAN1536  kusumākara  कुसुमाकर  (src DCS; new in this batch)
+gloss: spring
+def 1: nosegay
+def 2: spring
+places: 10:35:7 कुसुमाकरः
+
+## VA-SAN1537  dyūta  द्यूत  (src DCS; new in this batch)
+gloss: gambling
+def 1: play
+def 2: gaming
+def 3: gambling (esp. with dice)
+def 4: battle or fight (fig.)
+places: 10:36:0 द्यूतं
+
+## VA-SAN1538  chalay  छलय्  (src DCS; new in this batch)
+gloss: to deceive; to cheat
+def 1: to deceive
+def 2: to cheat
+def 3: to delude
+def 4: to outwit
+places: 10:36:1 छलयतामस्मि
+
+## VA-SAN1539  sattvavat  सत्त्ववत्  (src DCSVA; new in this batch)
+gloss: good, full of goodness
+def 1: endowed with life
+def 2: living
+def 3: existent
+def 4: a living being
+places: 10:36:6 सत्त्ववतामहम्
+
+## VA-SAN1540  vṛṣṇi  वृष्णि  (src DCSVA; new in this batch)
+gloss: Vṛṣṇi (Krishna's clan)
+def 1: a ram
+def 2: a bull
+def 3: a ray of light
+def 4: air
+places: 10:37:0 वृष्णीनां
+
+## VA-SAN1541  uśanas  उशनस्  (src DCS; new in this batch)
+gloss: name of an ancient sage with the patronymic Kāvya; name of the planet Venus
+def 1: name of an ancient sage with the patronymic Kāvya
+def 2: name of the planet Venus
+def 3: name of the author of a Dharmaśāstra
+def 4: name of a son of Suyajña
+places: 10:37:6 कवीनामुशना
+
+## VA-SAN1542  daṇḍa  दण्ड  (src DCSVA; new in this batch)
+gloss: rod; punishment
+def 1: a stick
+def 2: staff
+def 3: rod
+def 4: pole
+places: 10:38:0 दण्डो
+
+## VA-SAN1543  damay  दमय्  (src DCS; new in this batch)
+gloss: to subdue; to overpower
+def 1: to subdue
+def 2: to overpower
+places: 10:38:1 दमयतामस्मि
+
+## VA-SAN1544  nīti  नीति  (src DCSVA; new in this batch)
+gloss: guidance; policy
+def 1: leading or bringing
+def 2: guidance
+def 3: management
+def 4: conduct
+places: 10:38:2 नीतिरस्मि
+
+## VA-SAN1545  jigīṣ  जिगीष्  (src DCS; new in this batch)
+gloss: to want to overcome; to want to win
+def 1: to want to overcome
+def 2: to want to win
+def 3: to strive to gain
+def 4: to wish to defeat
+places: 10:38:3 जिगीषताम्
+
+## VA-SAN1546  mauna  मौन  (src DCSVA; new in this batch)
+gloss: silence
+def 1: the office or position of a Muni or holy sage
+def 2: silence
+def 3: taciturnity
+places: 10:38:4 मौनं
+
+## VA-SAN1547  vinā  विना  (src DCS; new in this batch)
+gloss: without; except
+def 1: without
+def 2: except
+def 3: short or exclusive of
+places: 10:39:6 विना
+
+## VA-SAN1548  carācara  चराचर  (src DCSVA; new in this batch)
+gloss: moving and unmoving; world
+def 1: the aggregate of all created things whether animate or inanimate
+def 2: world
+places: 10:39:9 चराचरम् ; 11:43:2 चराचरस्य
+
+## VA-SAN1549  uddeśa  उद्देश  (src DCSVA; new in this batch)
+gloss: brief statement, illustration
+def 1: the act of pointing to or at
+def 2: direction
+def 3: ascertainment
+def 4: brief statement
+places: 10:40:6 तूद्देशतः
+
+## VA-SAN1550  vibhūtimat  विभूतिमत्  (src DCS; new in this batch)
+gloss: glorious; powerful
+def 1: glorious
+def 2: powerful
+places: 10:41:0 यद्यद्विभूतिमत्सत्त्वं
+
+## VA-SAN1551  ūrjay  ऊर्जय्  (src DCS; new in this batch)
+gloss: to strengthen
+def 1: to strengthen
+places: 10:41:1 श्रीमदूर्जितमेव
+
+## VA-SAN1552  avagam  अवगम्  (src DCSVA; new in this batch)
+gloss: understand, know
+def 1: to go down
+def 2: to descend to (acc. or loc.)
+def 3: to come to
+def 4: to visit
+places: 10:41:3 तत्तदेवावगच्छ
+
+## VA-SAN1553  aṃśa  अंश  (src DCS; new in this batch)
+gloss: share; portion
+def 1: share
+def 2: portion
+def 3: part
+def 4: party
+places: 10:41:6 तेजोंऽशसम्भवम् ; 10:42:6 कृत्स्नमेकांशेन
+
+## VA-SAN1554  viṣṭambh  विष्टम्भ्  (src DCSVA; new in this batch)
+gloss: support, uphold
+def 1: to fix asunder
+def 2: to hold or keep apart
+def 3: to prop
+def 4: to fix
+places: 10:42:5 विष्टभ्याहमिदं
+
+## VA-SAN1555  anugraha  अनुग्रह  (src DCS; new in this batch)
+gloss: favour; kindness
+def 1: favour
+def 2: kindness
+def 3: showing favour
+def 4: conferring benefits
+places: 11:1:2 मदनुग्रहाय
+
+## VA-SAN1556  apyaya  अप्यय  (src DCSVA; new in this batch)
+gloss: dissolution; passing away
+def 1: joint
+def 2: juncture
+def 3: pouring out (of a river)
+def 4: destruction (?)
+places: 11:2:0 भवाप्ययौ
+
+## VA-SAN1557  vistaraśaḥ  विस्तरशः  (src DCS; new in this batch)
+gloss: extensively
+def 1: extensively
+places: 11:2:4 विस्तरशो
+
+## VA-SAN1558  kamala  कमल  (src DCS; new in this batch)
+gloss: lotus; lotusflower
+def 1: lotus
+def 2: lotusflower
+def 3: Nelumbium speciosum Willd.
+def 4: Nymphaea lotus Linn.
+places: 11:2:7 कमलपत्राक्ष
+
+## VA-SAN1559  akṣa  अक्ष  (src DCS; new in this batch)
+gloss: the eye
+def 1: the eye
+places: 11:2:7 कमलपत्राक्ष
+
+## VA-SAN1560  māhātmya  माहात्म्य  (src DCSVA; new in this batch)
+gloss: greatness; majesty
+def 1: magnanimity
+def 2: highmindedness
+def 3: exalted state or position
+def 4: majesty
+places: 11:2:8 माहात्म्यमपि
+
+## VA-SAN1561  parameśvara  परमेश्वर  (src DCS; new in this batch)
+gloss: the supreme lord; Supreme Being
+def 1: the supreme lord
+def 2: Supreme Being
+def 3: God
+def 4: name of Śiva
+places: 11:3:2 परमेश्वर
+
+## VA-SAN1562  darśay  दर्शय्  (src DCSVA; new in this batch)
+gloss: to show
+def 1: to prove
+def 2: to demonstrate
+def 3: to produce
+def 4: to show
+places: 11:4:10 दर्शयात्मानमव्ययम् ; 11:9:7 दर्शयामास ; 11:45:10 दर्शय ; 11:47:6 दर्शितमात्मयोगात् ; 11:50:6 दर्शयामास
+
+## VA-SAN1563  śataśas  शतशस्  (src DCS; new in this batch)
+gloss: by or in hundred; a hundred times
+def 1: by or in hundred
+def 2: a hundred times
+places: 11:5:5 शतशोऽथ
+
+## VA-SAN1564  sahasraśas  सहस्रशस्  (src DCS; new in this batch)
+gloss: by thousands
+def 1: by thousands
+places: 11:5:6 सहस्रशः
+
+## VA-SAN1565  nānāvidha  नानाविध  (src DCS; new in this batch)
+gloss: of various sorts; multiform
+def 1: of various sorts
+def 2: multiform
+def 3: manifold
+places: 11:5:7 नानाविधानि
+
+## VA-SAN1566  ākṛti  आकृति  (src DCS; new in this batch)
+gloss: a constituent part; form
+def 1: a constituent part
+def 2: form
+def 3: figure
+def 4: shape
+places: 11:5:9 नानावर्णाकृतीनि
+
+## VA-SAN1567  aśvin  अश्विन्  (src DCSVA; new in this batch)
+gloss: the two Aśvins (twin gods)
+def 1: a cavalier
+def 2: horse-tamer
+def 3: name of two divinities (who appear in the sky before the dawn in a golden carriage drawn by horses or birds)
+def 4: a name of the Nakṣatra presided over by the Aśvins
+places: 11:6:0 पश्यादित्यान्वसून्रुद्रानश्विनौ ; 11:22:5 विश्वेऽश्विनौ
+
+## VA-SAN1568  adṛṣṭa  अदृष्ट  (src DCS; new in this batch)
+gloss: unseen; unforeseen
+def 1: unseen
+def 2: unforeseen
+def 3: invisible
+def 4: not experienced
+places: 11:6:2 बहून्यदृष्टपूर्वाणि ; 11:45:0 अदृष्टपूर्वं
+
+## VA-SAN1569  ekastha  एकस्थ  (src DCS; new in this batch)
+gloss: standing together; remaining in the same place
+def 1: standing together
+def 2: remaining in the same place
+def 3: conjoined
+def 4: combined
+places: 11:7:0 इहैकस्थं ; 11:13:0 तत्रैकस्थं
+
+## VA-SAN1570  hari  हरि  (src DCSVA; new in this batch)
+gloss: Hari (Vishnu, Krishna)
+def 1: yellow or reddish brown or green (the colour)
+def 2: a horse
+def 3: steed (esp. of Indra)
+def 4: a lion
+places: 11:9:6 हरिः
+
+## VA-SAN1571  vaktra  वक्त्र  (src DCS; new in this batch)
+gloss: the mouth; face
+def 1: the mouth
+def 2: face
+def 3: muzzle
+def 4: snout
+places: 11:10:0 अनेकवक्त्रनयनमनेकाद्भुतदर्शनम् ; 11:16:0 अनेकबाहूदरवक्त्रनेत्रम् ; 11:19:5 दीप्तहुताशवक्त्रम् ; 11:23:2 बहुवक्त्रनेत्रम् ; 11:27:0 वक्त्राणि ; 11:28:9 वक्त्राण्यभिविज्वलन्ति ; 11:29:12 वक्त्राणि
+
+## VA-SAN1572  nayana  नयन  (src DCSVA; new in this batch)
+gloss: eye
+def 1: leading
+def 2: directing
+def 3: managing
+def 4: conducting
+places: 11:10:0 अनेकवक्त्रनयनमनेकाद्भुतदर्शनम्
+
+## VA-SAN1573  adbhuta  अद्भुत  (src DCS; new in this batch)
+gloss: extraordinary; supernatural
+def 1: extraordinary
+def 2: supernatural
+def 3: wonderful
+places: 11:10:0 अनेकवक्त्रनयनमनेकाद्भुतदर्शनम् ; 11:20:6 दृष्ट्वाऽद्भुतं
+
+## VA-SAN1574  ābharaṇa  आभरण  (src DCS; new in this batch)
+gloss: decorating; ornament
+def 1: decorating
+def 2: ornament
+def 3: decoration (as jewels etc.)
+def 4: name of several works (especially ifc.)
+places: 11:10:1 अनेकदिव्याभरणं
+
+## VA-SAN1575  mālya  माल्य  (src DCS; new in this batch)
+gloss: a wreath; garland
+def 1: a wreath
+def 2: garland
+def 3: chaplet
+def 4: a flower
+places: 11:11:0 दिव्यमाल्याम्बरधरं
+
+## VA-SAN1576  ambara  अम्बर  (src DCSVA; new in this batch)
+gloss: garment; sky
+def 1: circumference
+def 2: compass
+def 3: neighbourhood
+def 4: clothes
+places: 11:11:0 दिव्यमाल्याम्बरधरं
+
+## VA-SAN1577  dhara  धर  (src DCS; new in this batch)
+gloss: bearing; supporting
+def 1: bearing
+def 2: supporting
+def 3: ifc. holding
+def 4: bearing
+places: 11:11:0 दिव्यमाल्याम्बरधरं
+
+## VA-SAN1578  anulepana  अनुलेपन  (src DCS; new in this batch)
+gloss: anointing the body; unguent so used
+def 1: anointing the body
+def 2: unguent so used
+def 3: oily or emollient application
+places: 11:11:1 दिव्यगन्धानुलेपनम्
+
+## VA-SAN1579  yugapad  युगपद्  (src DCS; new in this batch)
+gloss: together; at the same time
+def 1: together
+def 2: at the same time
+def 3: simultaneously
+places: 11:12:2 भवेद्युगपदुत्थिता
+
+## VA-SAN1580  bhās  भास्  (src DCS; new in this batch)
+gloss: light or ray of light; lustre
+def 1: light or ray of light
+def 2: lustre
+def 3: brightness
+def 4: an image
+places: 11:12:4 भाः ; 11:12:7 स्याद्भासस्तस्य ; 11:30:6 भासस्तवोग्राः
+
+## VA-SAN1581  pravibhaj  प्रविभज्  (src DCS; new in this batch)
+gloss: to separate; to divide
+def 1: to separate
+def 2: to divide
+def 3: to distribute
+def 4: to apportion
+places: 11:13:2 प्रविभक्तमनेकधा
+
+## VA-SAN1582  anekadhā  अनेकधा  (src DCSVA; new in this batch)
+gloss: in many ways; in many parts
+def 1: in various ways
+def 2: name often
+places: 11:13:2 प्रविभक्तमनेकधा
+
+## VA-SAN1583  vismaya  विस्मय  (src DCS; new in this batch)
+gloss: wonder; surprise
+def 1: wonder
+def 2: surprise
+def 3: bewilderment
+def 4: perplexity (in rhet. one of the sthāyibhāvas)
+places: 11:14:2 विस्मयाविष्टो
+
+## VA-SAN1584  hṛṣ  हृष्  (src DCSVA; new in this batch)
+gloss: to bristle; rejoice
+def 1: to thrill with rapture
+def 2: to rejoice
+def 3: to exult
+def 4: to be glad or pleased
+places: 11:14:3 हृष्टरोमा ; 11:45:1 हृषितोऽस्मि ; 12:17:2 हृष्यति
+
+## VA-SAN1585  roman  रोमन्  (src DCS; new in this batch)
+gloss: the hair on the body of men and animals; (esp.) short hair
+def 1: the hair on the body of men and animals
+def 2: (esp.) short hair
+def 3: bristles
+def 4: wool
+places: 11:14:3 हृष्टरोमा
+
+## VA-SAN1586  praṇam  प्रणम्  (src DCS; new in this batch)
+gloss: to bend or bow down before; to make obeisance to
+def 1: to bend or bow down before
+def 2: to make obeisance to
+places: 11:14:5 प्रणम्य ; 11:35:13 प्रणम्य ; 11:44:0 तस्मात्प्रणम्य
+
+## VA-SAN1587  añjali  अञ्जलि  (src DCS; new in this batch)
+gloss: the open hands placed side by side and slightly hollowed (as if by a beggar to receive food); reverence
+def 1: the open hands placed side by side and slightly hollowed (as if by a beggar to receive food)
+def 2: reverence
+def 3: salutation
+def 4: benediction
+places: 11:14:8 कृताञ्जलिरभाषत
+
+## VA-SAN1588  saṃgha  संघ  (src DCS; new in this batch)
+gloss: any collection or assemblage; heap
+def 1: any collection or assemblage
+def 2: heap
+def 3: multitude
+def 4: quantity
+places: 11:15:7 भूतविशेषसङ्घान् ; 11:21:3 सुरसङ्घा ; 11:21:9 महर्षिसिद्धसङ्घाः ; 11:22:7 गन्धर्वयक्षासुरसिद्धसङ्घाः ; 11:26:6 सहैवावनिपालसङ्घैः ; 11:36:15 सिद्धसङ्घाः
+
+## VA-SAN1589  īśa  ईश  (src DCS; new in this batch)
+gloss: master; lord
+def 1: master
+def 2: lord
+def 3: the supreme spirit
+def 4: name of Śiva
+places: 11:15:8 ब्रह्माणमीशं ; 11:44:4 त्वामहमीशमीड्यम्
+
+## VA-SAN1590  kamalāsanastha  कमलासनस्थ  (src DCSVA; new in this batch)
+gloss: seated on a lotus seat
+def 1: name of Brahma
+places: 11:15:9 कमलासनस्थमृषींश्च
+
+## VA-SAN1591  uraga  उरग  (src DCS; new in this batch)
+gloss: Nāga
+def 1: a serpent
+def 2: snake
+def 3: a Nāga (semi-divine serpent usually represented with a human face)
+def 4: name of the Nakṣatra Āślesha (presided over by the Nāgas)
+places: 11:15:10 सर्वानुरगांश्च
+
+## VA-SAN1592  udara  उदर  (src DCS; new in this batch)
+gloss: the belly; abdomen
+def 1: the belly
+def 2: abdomen
+def 3: stomach
+def 4: bowels
+places: 11:16:0 अनेकबाहूदरवक्त्रनेत्रम् ; 11:23:5 बहूदरं
+
+## VA-SAN1593  netra  नेत्र  (src DCSVA; new in this batch)
+gloss: eye
+def 1: leading
+def 2: guiding
+def 3: conducting
+def 4: the eye (as the guiding organ)
+places: 11:16:0 अनेकबाहूदरवक्त्रनेत्रम् ; 11:19:2 शशिसूर्यनेत्रम् ; 11:23:2 बहुवक्त्रनेत्रम् ; 11:24:4 दीप्तविशालनेत्रम्
+
+## VA-SAN1594  viśveśvara  विश्वेश्वर  (src DCSVA; new in this batch)
+gloss: lord of the universe
+def 1: name of a form of Śiva (esp. worshipped in Benares)
+def 2: name of various authors and other persons
+def 3: name of Viṣṇu
+def 4: [rel.] name of Śiva
+places: 11:16:10 विश्वेश्वर
+
+## VA-SAN1595  viśvarūpa  विश्वरूप  (src DCSVA; new in this batch)
+gloss: of universal form
+def 1: name of Śiva
+def 2: name of Viṣṇu-Kṛṣṇa
+def 3: name of a son of Tvaṣṭṛ (whose three heads were struck off by Indra)
+def 4: name of an Asura
+places: 11:16:11 विश्वरूप
+
+## VA-SAN1596  kirīṭin  किरीटिन्  (src DCS; new in this batch)
+gloss: decorated with a diadem
+def 1: decorated with a diadem
+places: 11:17:0 किरीटिनं ; 11:46:0 किरीटिनं
+
+## VA-SAN1597  gadin  गदिन्  (src DCSVA; new in this batch)
+gloss: armed with a mace
+def 1: name of Kṛṣṇa
+def 2: name of Śiva
+places: 11:17:1 गदिनं
+
+## VA-SAN1598  cakrin  चक्रिन्  (src DCSVA; new in this batch)
+gloss: bearing a discus
+def 1: a potter
+def 2: an oil-grinder
+def 3: name of Śiva
+def 4: a sovereign of the world
+places: 11:17:2 चक्रिणं
+
+## VA-SAN1599  rāśi  राशि  (src DCS; new in this batch)
+gloss: a heap; mass
+def 1: a heap
+def 2: mass
+def 3: pile
+def 4: group
+places: 11:17:4 तेजोराशिं
+
+## VA-SAN1600  dīptimat  दीप्तिमत्  (src DCS; new in this batch)
+gloss: bright; splendid
+def 1: bright
+def 2: splendid
+def 3: brilliant
+places: 11:17:6 दीप्तिमन्तम्
+
+## VA-SAN1601  durnirīkṣya  दुर्निरीक्ष्य  (src DCS; new in this batch)
+gloss: difficult to look at
+def 1: difficult to look at
+places: 11:17:9 दुर्निरीक्ष्यं
+
+## VA-SAN1602  samantāt  समन्तात्  (src DCS; new in this batch)
+gloss: all around
+def 1: all around
+places: 11:17:10 समन्ताद् ; 11:30:2 समन्ता
+
+## VA-SAN1603  dīp  दीप्  (src DCS; new in this batch)
+gloss: to blaze; to flare
+def 1: to blaze
+def 2: to flare
+def 3: to shine
+def 4: to be luminous or illustrious
+places: 11:17:11 दीप्तानलार्कद्युतिमप्रमेयम् ; 11:19:5 दीप्तहुताशवक्त्रम् ; 11:24:2 दीप्तमनेकवर्णम् ; 11:24:4 दीप्तविशालनेत्रम्
+
+## VA-SAN1604  arka  अर्क  (src DCSVA; new in this batch)
+gloss: the sun; ray
+def 1: a ray
+def 2: flash of lightning
+def 3: the sun
+def 4: the number twelve
+places: 11:17:11 दीप्तानलार्कद्युतिमप्रमेयम्
+
+## VA-SAN1605  dyuti  द्युति  (src DCS; new in this batch)
+gloss: splendour (as a goddess); brightness
+def 1: splendour (as a goddess)
+def 2: brightness
+def 3: lustre
+def 4: majesty
+places: 11:17:11 दीप्तानलार्कद्युतिमप्रमेयम्
+
+## VA-SAN1606  viśva  विश्व  (src DCSVA; new in this batch)
+gloss: all; the Viśvedevas
+def 1: all
+def 2: every
+def 3: every one
+def 4: whole
+places: 11:18:4 विश्वस्य ; 11:19:7 विश्वमिदं ; 11:22:5 विश्वेऽश्विनौ ; 11:38:3 विश्वस्य ; 11:38:14 विश्वमनन्तरूप ; 11:47:8 विश्वमनन्तमाद्यम्
+
+## VA-SAN1607  goptṛ  गोप्तृ  (src DCSVA; new in this batch)
+gloss: protector; guardian
+def 1: one who conceals anything (in comp.)
+def 2: one who preserves or protects or defends or cherishes
+places: 11:18:8 शाश्वतधर्मगोप्ता
+
+## VA-SAN1608  vīrya  वीर्य  (src DCS; new in this batch)
+gloss: manliness; valour
+def 1: manliness
+def 2: valour
+def 3: strength
+def 4: power
+places: 11:19:0 अनादिमध्यान्तमनन्तवीर्य ; 11:40:8 अनन्तवीर्यामितविक्रमस्त्वम्
+
+## VA-SAN1609  hutāśa  हुताश  (src DCS; new in this batch)
+gloss: oblation-eater; fire
+def 1: oblation-eater
+def 2: fire
+def 3: name of the number "three"
+def 4: Plumbago Ceylanica
+places: 11:19:5 दीप्तहुताशवक्त्रम्
+
+## VA-SAN1610  dyāvāpṛthivī  द्यावापृथिवी  (src DCS; new in this batch)
+gloss: heaven and earth
+def 1: heaven and earth
+places: 11:20:0 द्यावापृथिव्योरिदमन्तरं
+
+## VA-SAN1611  ugra  उग्र  (src DCS; new in this batch)
+gloss: powerful; violent
+def 1: powerful
+def 2: violent
+def 3: mighty
+def 4: impetuous
+places: 11:20:7 रूपमुग्रं ; 11:30:6 भासस्तवोग्राः ; 11:31:3 भवानुग्ररूपो ; 11:48:5 तपोभिरुग्रैः
+
+## VA-SAN1612  lokatraya  लोकत्रय  (src DCSVA; new in this batch)
+gloss: the three worlds
+def 1: the three world
+places: 11:20:9 लोकत्रयं ; 11:43:9 लोकत्रयेऽप्यप्रतिमप्रभावः
+
+## VA-SAN1613  pravyath  प्रव्यथ्  (src DCS; new in this batch)
+gloss: to tremble; to be afraid of (gen.)
+def 1: to tremble
+def 2: to be afraid of (gen.)
+def 3: to be disquieted or distressed
+places: 11:20:10 प्रव्यथितं ; 11:23:9 प्रव्यथितास्तथाऽहम् ; 11:24:8 प्रव्यथितान्तरात्मा ; 11:45:5 प्रव्यथितं
+
+## VA-SAN1614  adas  अदस्  (src DCSVA; new in this batch)
+gloss: that; yonder
+def 1: jener
+def 2: yonder
+places: 11:21:0 अमी ; 11:26:0 अमी ; 11:26:9 सूतपुत्रस्तथाऽसौ ; 11:28:6 तवामी
+
+## VA-SAN1615  bhī  भी  (src DCS; new in this batch)
+gloss: to fear; to be afraid of
+def 1: to fear
+def 2: to be afraid of
+places: 11:21:5 केचिद्भीताः ; 11:35:12 भीतभीतः ; 11:36:9 भीतानि ; 11:50:10 भीतमेनम्
+
+## VA-SAN1616  prāñjali  प्राञ्जलि  (src DCS; new in this batch)
+gloss: joining and holding out the hollowed open hands (as a mark of respect and humility or to receive alms)
+def 1: joining and holding out the hollowed open hands (as a mark of respect and humility or to receive alms)
+places: 11:21:6 प्राञ्जलयो
+
+## VA-SAN1617  gṛ  गृ  (src DCS; new in this batch)
+gloss: to call; to invoke
+def 1: to call
+def 2: to invoke
+def 3: to announce
+def 4: to proclaim
+places: 11:21:7 गृणन्ति
+
+## VA-SAN1618  svasti  स्वस्ति  (src DCS; new in this batch)
+gloss: well-being; fortune
+def 1: well-being
+def 2: fortune
+def 3: luck
+def 4: success
+places: 11:21:8 स्वस्तीत्युक्त्वा
+
+## VA-SAN1619  stu  स्तु  (src DCS; new in this batch)
+gloss: to praise; to celebrate
+def 1: to praise
+def 2: to celebrate
+def 3: to extol
+places: 11:21:10 स्तुवन्ति
+
+## VA-SAN1620  stuti  स्तुति  (src DCS; new in this batch)
+gloss: praise
+def 1: praise
+def 2: eulogy
+def 3: panegyric
+def 4: commendation
+places: 11:21:12 स्तुतिभिः ; 12:19:0 तुल्यनिन्दास्तुतिर्मौनी
+
+## VA-SAN1621  puṣkala  पुष्कल  (src DCS; new in this batch)
+gloss: much; many
+def 1: much
+def 2: many
+def 3: numerous
+def 4: copious
+places: 11:21:13 पुष्कलाभिः
+
+## VA-SAN1622  sādhya  साध्य  (src DCS; new in this batch)
+gloss: name of a class of celestial beings (belonging to the gaṇadevatā); the god of love
+def 1: name of a class of celestial beings (belonging to the gaṇadevatā)
+def 2: the god of love
+def 3: name of a Vedic Ṛṣi
+def 4: name of the 21st astronomical Yoga
+places: 11:22:4 साध्याः
+
+## VA-SAN1623  ūṣmapa  ऊष्मप  (src DCS; new in this batch)
+gloss: fire; name of a class of manes
+def 1: fire
+def 2: name of a class of manes
+def 3: a kind of Ganeśa
+places: 11:22:6 मरुतश्चोष्मपाश्च
+
+## VA-SAN1624  asura  असुर  (src DCSVA; new in this batch)
+gloss: Asura; demon
+def 1: a spirit
+def 2: good spirit
+def 3: supreme spirit (said of Varuṇa)
+def 4: the chief of the evil spirits
+places: 11:22:7 गन्धर्वयक्षासुरसिद्धसङ्घाः
+
+## VA-SAN1625  vīkṣ  वीक्ष्  (src DCS; new in this batch)
+gloss: to look at; to see
+def 1: to look at
+def 2: to see
+def 3: to behold
+def 4: to look upon
+places: 11:22:8 वीक्षन्ते
+
+## VA-SAN1626  vismi  विस्मि  (src DCS; new in this batch)
+gloss: to wonder; to be surprised or astonished at (instr)
+def 1: to wonder
+def 2: to be surprised or astonished at (instr)
+def 3: to be proud of (instr.)
+def 4: to astonish
+places: 11:22:10 विस्मिताश्चैव
+
+## VA-SAN1627  ūru  ऊरु  (src DCS; new in this batch)
+gloss: the thigh; shank
+def 1: the thigh
+def 2: shank
+def 3: name of an Āṅgirasa and author of a Vedic hymn
+def 4: name of a son of Manu Cākṣuṣa
+places: 11:23:4 बहुबाहूरुपादम्
+
+## VA-SAN1628  pāda  पाद  (src DCS; new in this batch)
+gloss: the foot (of men and animals); the foot or leg of an inanimate object
+def 1: the foot (of men and animals)
+def 2: the foot or leg of an inanimate object
+def 3: column
+def 4: pillar
+places: 11:23:4 बहुबाहूरुपादम्
+
+## VA-SAN1629  daṃṣṭra  दंष्ट्र  (src DCS; new in this batch)
+gloss: a large tooth; tusk
+def 1: a large tooth
+def 2: tusk
+def 3: fang
+places: 11:23:6 बहुदंष्ट्राकरालम् ; 11:25:0 दंष्ट्राकरालानि ; 11:27:4 दंष्ट्राकरालानि
+
+## VA-SAN1630  karāla  कराल  (src DCSVA; new in this batch)
+gloss: gaping; dreadful
+def 1: opening wide
+def 2: cleaving asunder
+def 3: gaping
+def 4: having a gaping mouth and projecting teeth
+places: 11:23:6 बहुदंष्ट्राकरालम् ; 11:25:0 दंष्ट्राकरालानि ; 11:27:4 दंष्ट्राकरालानि
+
+## VA-SAN1631  spṛś  स्पृश्  (src DCS; new in this batch)
+gloss: touching; coming into contact with
+def 1: touching
+def 2: coming into contact with
+def 3: reaching to
+def 4: experiencing
+places: 11:24:1 स्पृशं
+
+## VA-SAN1632  vyādā  व्यादा  (src DCS; new in this batch)
+gloss: to open wide; to open (esp. the mouth)
+def 1: to open wide
+def 2: to open (esp. the mouth)
+def 3: legen
+places: 11:24:3 व्यात्ताननं
+
+## VA-SAN1633  ānana  आनन  (src DCS; new in this batch)
+gloss: the mouth; the face
+def 1: the mouth
+def 2: the face
+def 3: entrance
+def 4: door
+places: 11:24:3 व्यात्ताननं
+
+## VA-SAN1634  saṃnibha  संनिभ  (src DCS; new in this batch)
+gloss: like; similar
+def 1: like
+def 2: similar
+def 3: resembling
+places: 11:25:5 कालानलसन्निभानि
+
+## VA-SAN1635  śarman  शर्मन्  (src DCS; new in this batch)
+gloss: shelter; protection
+def 1: shelter
+def 2: protection
+def 3: refuge
+def 4: safety
+places: 11:25:12 शर्म
+
+## VA-SAN1636  deveśa  देवेश  (src DCSVA; new in this batch)
+gloss: lord of the gods
+def 1: name of Brahmā
+def 2: a king
+def 3: prince
+def 4: name of Viṣṇu
+places: 11:25:14 देवेश ; 11:37:7 देवेश ; 11:45:14 देवेश
+
+## VA-SAN1637  jagannivāsa  जगन्निवास  (src DCS; new in this batch)
+gloss: Viṣṇu or Kṛṣṇa; Śiva
+def 1: Viṣṇu or Kṛṣṇa
+def 2: Śiva
+places: 11:25:15 जगन्निवास ; 11:37:8 जगन्निवास ; 11:45:15 जगन्निवास
+
+## VA-SAN1638  avanipāla  अवनिपाल  (src DCS; new in this batch)
+gloss: a king
+def 1: a king
+places: 11:26:6 सहैवावनिपालसङ्घैः
+
+## VA-SAN1639  sūtaputra  सूतपुत्र  (src DCSVA; new in this batch)
+gloss: son of a charioteer (Karṇa)
+def 1: the son of a chief
+def 2: name of Karṇa
+def 3: name of Kīcaka
+def 4: the tribe called Kīcaka
+places: 11:26:9 सूतपुत्रस्तथाऽसौ
+
+## VA-SAN1640  asmadīya  अस्मदीय  (src DCS; new in this batch)
+gloss: our; ours
+def 1: our
+def 2: ours
+places: 11:26:10 सहास्मदीयैरपि
+
+## VA-SAN1641  yodha  योध  (src DCS; new in this batch)
+gloss: a fighter; warrior
+def 1: a fighter
+def 2: warrior
+def 3: soldier
+def 4: battle
+places: 11:26:11 योधमुख्यैः ; 11:32:12 योधाः ; 11:34:8 योधवीरान्
+
+## VA-SAN1642  tvar  त्वर्  (src DCS; new in this batch)
+gloss: to hurry; to make haste
+def 1: to hurry
+def 2: to make haste
+def 3: to move with speed
+places: 11:27:2 त्वरमाणा
+
+## VA-SAN1643  bhayānaka  भयानक  (src DCS; new in this batch)
+gloss: fearful; terrible
+def 1: fearful
+def 2: terrible
+def 3: dreadful
+def 4: formidable
+places: 11:27:5 भयानकानि
+
+## VA-SAN1644  vilag  विलग्  (src DCS; new in this batch)
+gloss: to hang to; to cling to
+def 1: to hang to
+def 2: to cling to
+def 3: to hold on to
+places: 11:27:6 केचिद्विलग्ना
+
+## VA-SAN1645  daśana  दशन  (src DCS; new in this batch)
+gloss: tooth
+def 1: a tooth
+def 2: a bite
+places: 11:27:7 दशनान्तरेषु
+
+## VA-SAN1646  saṃdṛś  संदृश्  (src DCS; new in this batch)
+gloss: to see together or at the same time; to see well or completely
+def 1: to see together or at the same time
+def 2: to see well or completely
+def 3: to behold
+def 4: to view
+places: 11:27:8 संदृश्यन्ते
+
+## VA-SAN1647  cūrṇay  चूर्णय्  (src DCS; new in this batch)
+gloss: to reduce to powder or flour; to pulverise
+def 1: to reduce to powder or flour
+def 2: to pulverise
+def 3: to grind
+def 4: to pound
+places: 11:27:9 चूर्णितैरुत्तमाङ्गैः
+
+## VA-SAN1648  uttamāṅga  उत्तमाङ्ग  (src DCS; new in this batch)
+gloss: head
+def 1: the highest or chief part of the body
+def 2: the head
+places: 11:27:9 चूर्णितैरुत्तमाङ्गैः
+
+## VA-SAN1649  nadī  नदी  (src DCS; new in this batch)
+gloss: flowing water; a river (commonly personified as a female)
+def 1: flowing water
+def 2: a river (commonly personified as a female)
+def 3: name of 2 kinds of metre
+def 4: name of particular fem. stems ending in ī or ū
+places: 11:28:1 नदीनां
+
+## VA-SAN1650  ambu  अम्बु  (src DCSVA; new in this batch)
+gloss: water
+def 1: water
+def 2: a kind of Andropogon
+def 3: name of a metre (consisting of ninety syllables)
+def 4: the number four
+places: 11:28:2 बहवोऽम्बुवेगाः
+
+## VA-SAN1651  abhimukha  अभिमुख  (src DCS; new in this batch)
+gloss: with the face directed towards; facing
+def 1: with the face directed towards
+def 2: facing
+places: 11:28:3 समुद्रमेवाभिमुखा
+
+## VA-SAN1652  dru  द्रु  (src DCS; new in this batch)
+gloss: to run; to hasten
+def 1: to run
+def 2: to hasten
+def 3: to flee
+def 4: to attack
+places: 11:28:4 द्रवन्ति ; 11:36:11 द्रवन्ति
+
+## VA-SAN1653  vīra  वीर  (src DCS; new in this batch)
+gloss: man; hero
+def 1: man
+def 2: hero
+def 3: chief
+def 4: mankind
+places: 11:28:7 नरलोकवीराः ; 11:34:8 योधवीरान्
+
+## VA-SAN1654  abhivijval  अभिविज्वल्  (src DCS; new in this batch)
+gloss: to flame or blaze against or opposite to
+def 1: to flame or blaze against or opposite to
+places: 11:28:9 वक्त्राण्यभिविज्वलन्ति
+
+## VA-SAN1655  pradīp  प्रदीप्  (src DCS; new in this batch)
+gloss: to flame forth; to burst into flames
+def 1: to flame forth
+def 2: to burst into flames
+places: 11:29:1 प्रदीप्तं
+
+## VA-SAN1656  jvalana  ज्वलन  (src DCSVA; new in this batch)
+gloss: fire; flame
+def 1: fire
+def 2: the number 3
+def 3: corrosive alkali
+def 4: Plumbago zeylanica
+places: 11:29:2 ज्वलनं
+
+## VA-SAN1657  pataṃga  पतंग  (src DCS; new in this batch)
+gloss: flying; any flying insect
+def 1: flying
+def 2: any flying insect
+def 3: a grasshopper
+def 4: a bee
+places: 11:29:3 पतङ्गाः
+
+## VA-SAN1658  samṛdh  समृध्  (src DCSVA; new in this batch)
+gloss: to increase greatly; prosper
+def 1: to succeed well
+def 2: to prosper
+def 3: to flourish
+def 4: to increase or grow greatly
+places: 11:29:6 समृद्धवेगाः ; 11:29:13 समृद्धवेगाः ; 11:33:6 समृद्धम्
+
+## VA-SAN1659  lelih  लेलिह्  (src DCS; new in this batch)
+gloss: to lick frequently
+def 1: to lick frequently
+places: 11:30:0 लेलिह्यसे
+
+## VA-SAN1660  gras  ग्रस्  (src DCS; new in this batch)
+gloss: to seize with the mouth; to swallow
+def 1: to seize with the mouth
+def 2: to swallow
+def 3: to eat
+def 4: to cause to disappear
+places: 11:30:1 ग्रसमानः
+
+## VA-SAN1661  vadana  वदन  (src DCSVA; new in this batch)
+gloss: mouth; speaking
+def 1: the act of speaking
+def 2: talking
+def 3: sounding
+def 4: the mouth
+places: 11:30:3 ल्लोकान्समग्रान्वदनैर्ज्वलद्भिः
+
+## VA-SAN1662  jval  ज्वल्  (src DCS; new in this batch)
+gloss: to burn brightly; to blaze
+def 1: to burn brightly
+def 2: to blaze
+def 3: to glow
+def 4: to shine
+places: 11:30:3 ल्लोकान्समग्रान्वदनैर्ज्वलद्भिः
+
+## VA-SAN1663  āpūray  आपूरय्  (src DCS; new in this batch)
+gloss: to fill; to inhale
+def 1: to fill
+def 2: to inhale
+places: 11:30:4 तेजोभिरापूर्य
+
+## VA-SAN1664  pratap  प्रतप्  (src DCS; new in this batch)
+gloss: to give forth heat; to burn
+def 1: to give forth heat
+def 2: to burn
+def 3: to glow
+def 4: to shine (lit. and fig.)
+places: 11:30:7 प्रतपन्ति
+
+## VA-SAN1665  ākhyā  आख्या  (src DCSVA; new in this batch)
+gloss: to tell; declare
+def 1: to behold
+def 2: to tell
+def 3: to communicate
+def 4: to inform
+places: 11:31:0 आख्याहि
+
+## VA-SAN1666  namas  नमस्  (src DCS; new in this batch)
+gloss: bow; obeisance
+def 1: bow
+def 2: obeisance
+def 3: reverential salutation
+def 4: adoration (by gesture or word)
+places: 11:31:4 नमोऽस्तु ; 11:39:4 नमो ; 11:39:5 नमस्तेऽस्तु ; 11:39:9 नमो ; 11:39:10 नमस्ते ; 11:40:0 नमः ; 11:40:3 नमोऽस्तु
+
+## VA-SAN1667  vara  वर  (src DCSVA; new in this batch)
+gloss: best; excellent
+def 1: election
+def 2: wish
+def 3: request
+def 4: boon
+places: 11:31:6 देववर
+
+## VA-SAN1668  prajñā  प्रज्ञा  (src DCS; new in this batch)
+gloss: to know; to understand (esp. a way or mode of action)
+def 1: to know
+def 2: to understand (esp. a way or mode of action)
+def 3: to discern
+def 4: to distinguish
+places: 11:31:12 प्रजानामि
+
+## VA-SAN1669  pravṛtti  प्रवृत्ति  (src DCSVA; new in this batch)
+gloss: activity; working
+def 1: moving onwards
+def 2: advance
+def 3: progress
+def 4: coming forth
+places: 11:31:14 प्रवृत्तिम्
+
+## VA-SAN1670  pravṛdh  प्रवृध्  (src DCSVA; new in this batch)
+gloss: to grow; grow mighty
+def 1: to exalt
+def 2: to magnify
+def 3: to grow up
+def 4: to grow
+places: 11:32:2 लोकक्षयकृत्प्रवृद्धो
+
+## VA-SAN1671  samāhṛ  समाहृ  (src DCSVA; new in this batch)
+gloss: to collect; withdraw; destroy
+def 1: to bring together
+def 2: to collect
+def 3: to assemble
+def 4: to contract
+places: 11:32:3 लोकान्समाहर्तुमिह
+
+## VA-SAN1672  ṛte  ऋते  (src DCSVA; new in this batch)
+gloss: without; except
+def 1: under pain of
+def 2: with the exclusion of
+def 3: excepting
+def 4: besides
+places: 11:32:5 ऋतेऽपि
+
+## VA-SAN1673  pratyanīka  प्रत्यनीक  (src DCS; new in this batch)
+gloss: a hostile army; hostility
+def 1: a hostile army
+def 2: hostility
+def 3: enmity
+def 4: a hostile relation
+places: 11:32:11 प्रत्यनीकेषु
+
+## VA-SAN1674  pūrvam  पूर्वम्  (src DCS; new in this batch)
+gloss: before; formerly
+def 1: before
+def 2: formerly
+def 3: hitherto
+def 4: previously (sometimes with pres.)
+places: 11:33:9 पूर्वमेव
+
+## VA-SAN1675  mātra  मात्र  (src DCSVA; new in this batch)
+gloss: merely; only
+def 1: an element
+def 2: elementary matter
+def 3: measure
+def 4: quantity
+places: 11:33:10 निमित्तमात्रं
+
+## VA-SAN1676  savyasācin  सव्यसाचिन्  (src DCS; new in this batch)
+gloss: name of Arjuna; name of Kṛṣṇa
+def 1: name of Arjuna
+def 2: name of Kṛṣṇa
+def 3: Terminalia Arjuna
+places: 11:33:12 सव्यसाचिन्
+
+## VA-SAN1677  jayadratha  जयद्रथ  (src DCS; new in this batch)
+gloss: name of a Sindhuṣauvira king fighting on the Kaurava's side; son of Vṛddhakṣatra
+def 1: name of a Sindhuṣauvira king fighting on the Kaurava's side
+def 2: son of Vṛddhakṣatra
+places: 11:34:4 जयद्रथं
+
+## VA-SAN1678  vyath  व्यथ्  (src DCS; new in this batch)
+gloss: to tremble; to waver
+def 1: to tremble
+def 2: to waver
+def 3: to go astray
+def 4: to come to naught
+places: 11:34:13 व्यथिष्ठाः
+
+## VA-SAN1679  sapatna  सपत्न  (src DCS; new in this batch)
+gloss: a rival; adversary
+def 1: a rival
+def 2: adversary
+def 3: enemy
+places: 11:34:17 सपत्नान्
+
+## VA-SAN1680  kṛtāñjali  कृताञ्जलि  (src DCS; new in this batch)
+gloss: one who joins the hollowed palms in reverence or to solicit a favour; standing in a reverent or respectful posture
+def 1: one who joins the hollowed palms in reverence or to solicit a favour
+def 2: standing in a reverent or respectful posture
+places: 11:35:5 कृताञ्जलिर्वेपमानः
+
+## VA-SAN1681  vip  विप्  (src DCS; new in this batch)
+gloss: tremble
+def 1: to tremble
+def 2: to shake
+def 3: to vibrate
+places: 11:35:5 कृताञ्जलिर्वेपमानः
+
+## VA-SAN1682  kirīṭin  किरीटिन्  (src DCS; new in this batch)
+gloss: Arjuna
+def 1: name of Indra
+def 2: name of Arjuna
+def 3: name of Nara
+def 4: name of an attendant of Skanda
+places: 11:35:6 किरीटी
+
+## VA-SAN1683  gadgada  गद्गद  (src DCS; new in this batch)
+gloss: stammering; stuttering (said of persons and of utterances)
+def 1: stammering
+def 2: stuttering (said of persons and of utterances)
+places: 11:35:11 सगद्गदं
+
+## VA-SAN1684  prakīrti  प्रकीर्ति  (src DCS; new in this batch)
+gloss: celebration; declaration
+def 1: celebration
+def 2: declaration
+places: 11:36:5 प्रकीर्त्या
+
+## VA-SAN1685  anurañj  अनुरञ्ज्  (src DCSVA; new in this batch)
+gloss: to be devoted; delight in
+def 1: to become red in imitation of
+def 2: to be attached or devoted
+def 3: to find delight in
+places: 11:36:6 जगत्प्रहृष्यत्यनुरज्यते
+
+## VA-SAN1686  nam  नम्  (src DCS; new in this batch)
+gloss: to bend or bow; to subject or submit
+def 1: to bend or bow
+def 2: to subject or submit
+def 3: to turn away
+def 4: to keep aside
+places: 11:37:3 नमेरन्महात्मन्
+
+## VA-SAN1687  ādikartṛ  आदिकर्तृ  (src DCS; new in this batch)
+gloss: the creator
+def 1: the creator
+places: 11:37:5 ब्रह्मणोऽप्यादिकर्त्रे
+
+## VA-SAN1688  vettṛ  वेत्तृ  (src DCSVA; new in this batch)
+gloss: knower
+def 1: one who obtains in marriage
+def 2: an espouser
+def 3: husband
+places: 11:38:6 वेत्ताऽसि
+
+## VA-SAN1689  śaśāṅka  शशाङ्क  (src DCS; new in this batch)
+gloss: the moon; camphor
+def 1: the moon
+def 2: camphor
+def 3: name of a king
+places: 11:39:1 शशाङ्कः
+
+## VA-SAN1690  prapitāmaha  प्रपितामह  (src DCS; new in this batch)
+gloss: a paternal great-grandfather; great-grandfathers
+def 1: a paternal great-grandfather
+def 2: great-grandfathers
+def 3: ancestors
+def 4: name of Kṛṣṇa
+places: 11:39:3 प्रपितामहश्च
+
+## VA-SAN1691  kṛtvas  कृत्वस्  (src DCS; new in this batch)
+gloss: at the end of a numeral or numeral adjective: -fold
+def 1: at the end of a numeral or numeral adjective: -fold
+places: 11:39:6 सहस्रकृत्वः
+
+## VA-SAN1692  purastāt  पुरस्तात्  (src DCS; new in this batch)
+gloss: before; forward
+def 1: before
+def 2: forward
+def 3: in or from the front
+def 4: in the first place
+places: 11:40:1 पुरस्तादथ
+
+## VA-SAN1693  pṛṣṭhatas  पृष्ठतस्  (src DCS; new in this batch)
+gloss: from or on or behind the back; behind (with gen. or ifc.)
+def 1: from or on or behind the back
+def 2: behind (with gen. or ifc.)
+def 3: to the back
+def 4: backwards
+places: 11:40:2 पृष्ठतस्ते
+
+## VA-SAN1694  sarva  सर्व  (src DCSVA; new in this batch)
+gloss: the All; all
+def 1: name of Śiva
+def 2: name of Kṛṣṇa
+def 3: name of a Muni [<- Dhanuṣa <- Satyadhṛti <- Puṇyavant]
+def 4: name of a people
+places: 11:40:7 सर्व
+
+## VA-SAN1695  amita  अमित  (src DCS; new in this batch)
+gloss: unmeasured; boundless
+def 1: unmeasured
+def 2: boundless
+def 3: infinite
+def 4: without a certain measure
+places: 11:40:8 अनन्तवीर्यामितविक्रमस्त्वम्
+
+## VA-SAN1696  vikrama  विक्रम  (src DCS; new in this batch)
+gloss: a step; stride
+def 1: a step
+def 2: stride
+def 3: pace
+def 4: going
+places: 11:40:8 अनन्तवीर्यामितविक्रमस्त्वम्
+
+## VA-SAN1697  samāp  समाप्  (src DCSVA; new in this batch)
+gloss: to reach fully; encompass
+def 1: to acquire or obtain completely
+def 2: to gain
+def 3: to accomplish
+def 4: to fulfil
+places: 11:40:10 समाप्नोषि
+
+## VA-SAN1698  he  हे  (src DCSVA; new in this batch)
+gloss: O! (calling)
+def 1: hossa!!
+def 2: a kind of bīja
+places: 11:41:4 हे ; 11:41:6 हे ; 11:41:8 हे
+
+## VA-SAN1699  yādava  यादव  (src DCS; new in this batch)
+gloss: Krishna
+def 1: a descendant of Yadu
+def 2: name of Kṛṣṇa
+def 3: name of various authors
+def 4: [rel.] name of Viṣṇu
+places: 11:41:7 यादव
+
+## VA-SAN1700  mahiman  महिमन्  (src DCS; new in this batch)
+gloss: greatness; might
+def 1: greatness
+def 2: might
+def 3: power
+def 4: majesty
+places: 11:41:11 महिमानं
+
+## VA-SAN1701  pramāda  प्रमाद  (src DCSVA; new in this batch)
+gloss: carelessness; negligence
+def 1: intoxication
+def 2: madness
+def 3: insanity
+def 4: negligence
+places: 11:41:14 प्रमादात्प्रणयेन
+
+## VA-SAN1702  praṇaya  प्रणय  (src DCSVA; new in this batch)
+gloss: affection; fondness
+def 1: desire
+def 2: longing for
+def 3: an entreaty
+def 4: request
+places: 11:41:14 प्रमादात्प्रणयेन
+
+## VA-SAN1703  avahāsa  अवहास  (src DCS; new in this batch)
+gloss: jest; joke
+def 1: jest
+def 2: joke
+def 3: derision
+places: 11:42:0 यच्चावहासार्थमसत्कृतोऽसि
+
+## VA-SAN1704  asatkṛ  असत्कृ  (src DCS; new in this batch)
+gloss: to treat badly
+def 1: to treat badly
+places: 11:42:0 यच्चावहासार्थमसत्कृतोऽसि
+
+## VA-SAN1705  śayyā  शय्या  (src DCS; new in this batch)
+gloss: a bed; couch
+def 1: a bed
+def 2: couch
+def 3: sofa
+def 4: lying
+places: 11:42:1 विहारशय्यासनभोजनेषु
+
+## VA-SAN1706  bhojana  भोजन  (src DCSVA; new in this batch)
+gloss: eating; a meal
+def 1: the act of enjoying
+def 2: using
+def 3: the act of eating (exceptionally with acc. of object)
+def 4: a meal
+places: 11:42:1 विहारशय्यासनभोजनेषु
+
+## VA-SAN1707  samakṣa  समक्ष  (src DCS; new in this batch)
+gloss: being within sight or before the eyes; present
+def 1: being within sight or before the eyes
+def 2: present
+def 3: visible
+places: 11:42:3 तत्समक्षम्
+
+## VA-SAN1708  kṣāmay  क्षामय्  (src DCS; new in this batch)
+gloss: to ask forbearance
+def 1: to ask forbearance
+places: 11:42:4 तत्क्षामये
+
+## VA-SAN1709  pūjay  पूजय्  (src DCS; new in this batch)
+gloss: to honour; to worship
+def 1: to honour
+def 2: to worship
+def 3: to revere
+def 4: to respect
+places: 11:43:4 पूज्यश्च
+
+## VA-SAN1710  abhyadhika  अभ्यधिक  (src DCS; new in this batch)
+gloss: surpassing; exceeding the common measure
+def 1: surpassing
+def 2: exceeding the common measure
+def 3: pre-eminent
+def 4: extraordinary
+places: 11:43:7 त्वत्समोऽस्त्यभ्यधिकः
+
+## VA-SAN1711  apratima  अप्रतिम  (src DCS; new in this batch)
+gloss: unequalled; without a match
+def 1: unequalled
+def 2: without a match
+def 3: incomparable
+places: 11:43:9 लोकत्रयेऽप्यप्रतिमप्रभावः
+
+## VA-SAN1712  prabhāva  प्रभाव  (src DCS; new in this batch)
+gloss: might; power
+def 1: might
+def 2: power
+def 3: majesty
+def 4: dignity
+places: 11:43:9 लोकत्रयेऽप्यप्रतिमप्रभावः
+
+## VA-SAN1713  praṇidhā  प्रणिधा  (src DCSVA; new in this batch)
+gloss: to lay down; prostrate
+def 1: to place in front
+def 2: to cause to precede
+def 3: to put down
+def 4: to deposit
+places: 11:44:1 प्रणिधाय
+
+## VA-SAN1714  prasāday  प्रसादय्  (src DCS; new in this batch)
+gloss: to make serene; to gladden (the heart)
+def 1: to make serene
+def 2: to gladden (the heart)
+def 3: to render calm
+def 4: to soothe
+places: 11:44:3 प्रसादये
+
+## VA-SAN1715  īḍ  ईड्  (src DCSVA; new in this batch)
+gloss: to praise; implore
+def 1: to implore
+def 2: to request
+def 3: to ask for (with two acc.)
+def 4: to praise
+places: 11:44:4 त्वामहमीशमीड्यम्
+
+## VA-SAN1716  gadin  गदिन्  (src DCSVA; new in this batch)
+gloss: armed with a mace
+def 1: sick
+def 2: armed with a club (said of Kṛṣṇa)
+places: 11:46:1 गदिनं
+
+## VA-SAN1717  bhuja  भुज  (src DCS; new in this batch)
+gloss: the arm; the hand
+def 1: the arm
+def 2: the hand
+def 3: the trunk of an elephant
+def 4: a branch
+places: 11:46:8 चतुर्भुजेन
+
+## VA-SAN1718  sahasrabāhu  सहस्रबाहु  (src DCSVA; new in this batch)
+gloss: thousand-armed
+def 1: name of Śiva
+def 2: name of Arjuna
+def 3: name of one of Skanda's attendants
+def 4: name of the Asura Bāṇa
+places: 11:46:9 सहस्रबाहो
+
+## VA-SAN1719  viśvamūrti  विश्वमूर्ति  (src DCSVA; new in this batch)
+gloss: of universal form
+def 1: a kind of mixture
+def 2: name of Viṣṇu
+def 3: name of Śiva
+places: 11:46:11 विश्वमूर्ते
+
+## VA-SAN1720  adhyayana  अध्ययन  (src DCS; new in this batch)
+gloss: reading; studying
+def 1: reading
+def 2: studying
+places: 11:48:1 वेदयज्ञाध्ययनैर्न
+
+## VA-SAN1721  evaṃrūpa  एवंरूप  (src DCS; new in this batch)
+gloss: of such a form or kind
+def 1: of such a form or kind
+places: 11:48:6 एवंरूपः
+
+## VA-SAN1722  pravīra  प्रवीर  (src DCS; new in this batch)
+gloss: a hero; prince
+def 1: a hero
+def 2: prince
+def 3: chief among (gen. or comp.)
+def 4: a person excellent or distinguished by (comp.)
+places: 11:48:12 कुरुप्रवीर
+
+## VA-SAN1723  vyathā  व्यथा  (src DCS; new in this batch)
+gloss: agitation
+def 1: agitation
+def 2: perturbation
+def 3: alarm
+def 4: uneasiness
+places: 11:49:2 व्यथा ; 12:16:3 गतव्यथः
+
+## VA-SAN1724  īdṛś  ईदृश्  (src DCS; new in this batch)
+gloss: endowed with such qualities; such
+def 1: endowed with such qualities
+def 2: such
+places: 11:49:8 घोरमीदृङ्ममेदम्
+
+## VA-SAN1725  vyape  व्यपे  (src DCS; new in this batch)
+gloss: to go apart or asunder; to separate
+def 1: to go apart or asunder
+def 2: to separate
+def 3: to cease
+def 4: to disappear
+places: 11:49:9 व्यपेतभीः
+
+## VA-SAN1726  svaka  स्वक  (src DCS; new in this batch)
+gloss: one's own
+def 1: one's own
+places: 11:50:4 स्वकं
+
+## VA-SAN1727  āśvāsay  आश्वासय्  (src DCS; new in this batch)
+gloss: to encourage; to comfort
+def 1: to encourage
+def 2: to comfort
+def 3: to calm
+def 4: to console
+places: 11:50:8 आश्वासयामास
+
+## VA-SAN1728  saumya  सौम्य  (src DCS; new in this batch)
+gloss: mild
+def 1: relating to Soma
+def 2: cool and moist
+def 3: northern
+def 4: placid
+places: 11:50:13 सौम्यवपुर्महात्मा ; 11:51:6 सौम्यं
+
+## VA-SAN1729  vapus  वपुस्  (src DCS; new in this batch)
+gloss: form; figure
+def 1: form
+def 2: figure
+def 3: a beautiful form or figure
+def 4: wonderful appearance
+places: 11:50:13 सौम्यवपुर्महात्मा
+
+## VA-SAN1730  idānīm  इदानीम्  (src DCS; new in this batch)
+gloss: now
+def 1: now
+def 2: at this moment
+def 3: in this case
+def 4: just
+places: 11:51:8 इदानीमस्मि
+
+## VA-SAN1731  saṃvṛt  संवृत्  (src DCS; new in this batch)
+gloss: become
+def 1: to turn or go towards
+def 2: to approach near to
+def 3: to arrive at
+def 4: to go against
+places: 11:51:9 संवृत्तः
+
+## VA-SAN1732  durdarśa  दुर्दर्श  (src DCSVA; new in this batch)
+gloss: hard to see
+def 1: difficult to be seen or met with
+def 2: disagreeable or painful to the sight
+places: 11:52:1 सुदुर्दर्शमिदं
+
+## VA-SAN1733  kāṅkṣin  काङ्क्षिन्  (src DCS; new in this batch)
+gloss: desiring; longing for
+def 1: desiring
+def 2: longing for
+def 3: expecting
+def 4: waiting for (acc. or in comp.)
+places: 11:52:9 दर्शनकाङ्क्षिणः
+
+## VA-SAN1734  evaṃvidha  एवंविध  (src DCS; new in this batch)
+gloss: of such a kind; in such a form or manner
+def 1: of such a kind
+def 2: in such a form or manner
+def 3: such
+places: 11:53:8 एवंविधो ; 11:54:3 अहमेवंविधोऽर्जुन
+
+## VA-SAN1735  nirvaira  निर्वैर  (src DCS; new in this batch)
+gloss: free from enmity; peaceable
+def 1: free from enmity
+def 2: peaceable
+def 3: amicable
+places: 11:55:3 निर्वैरः
+
+## VA-SAN1736  vittama  वित्तम  (src DCS; new in this batch)
+gloss: knowing most
+def 1: most conversant with
+def 2: finding most
+places: 12:1:11 योगवित्तमाः
+
+## VA-SAN1737  nirdiś  निर्दिश्  (src DCS; new in this batch)
+gloss: to point to (acc.); to show
+def 1: to point to (acc.)
+def 2: to show
+def 3: to assign anything to
+def 4: to destine for (dat. or gen.)
+places: 12:3:1 त्वक्षरमनिर्देश्यमव्यक्तं
+
+## VA-SAN1738  saṃniyam  संनियम्  (src DCS; new in this batch)
+gloss: restrain
+def 1: to hold together
+def 2: to keep back
+def 3: to restrain
+def 4: to subdue
+places: 12:4:0 संनियम्येन्द्रियग्रामं
+
+## VA-SAN1739  kleśa  क्लेश  (src DCS; new in this batch)
+gloss: trouble
+def 1: pain
+def 2: affliction
+def 3: distress
+def 4: pain from disease
+places: 12:5:0 क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम्
+
+## VA-SAN1740  adhikatara  अधिकतर  (src DCS; new in this batch)
+gloss: more
+def 1: even more
+places: 12:5:0 क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम्
+
+## VA-SAN1741  dehavat  देहवत्  (src DCS; new in this batch)
+gloss: bodied
+def 1: furnished with a body
+def 2: embodied
+places: 12:5:4 देहवद्भिरवाप्यते
+
+## VA-SAN1742  samuddhartṛ  समुद्धर्तृ  (src DCSVA; new in this batch)
+gloss: deliverer; one who lifts out
+def 1: one who lifts up or raises or extricates from (abl.)
+def 2: saving
+places: 12:7:1 समुद्धर्ता
+
+## VA-SAN1743  niveśay  निवेशय्  (src DCS; new in this batch)
+gloss: fix
+def 1: to introduce
+def 2: to cause to sit or lie or settle down on
+def 3: to cause (a man) to marry
+def 4: to draw up or encamp (an army)
+places: 12:8:5 निवेशय
+
+## VA-SAN1744  nivas  निवस्  (src DCS; new in this batch)
+gloss: dwell
+def 1: to sojourn
+def 2: to pass or spend time
+def 3: to dwell or live or be in
+def 4: to keep one's ground
+places: 12:8:6 निवसिष्यसि
+
+## VA-SAN1745  ūrdhvam  ऊर्ध्वम्  (src DCS; new in this batch)
+gloss: subsequently
+def 1: furthermore
+def 2: after
+def 3: upward
+places: 12:8:9 ऊर्ध्वं
+
+## VA-SAN1746  asamartha  असमर्थ  (src DCS; new in this batch)
+gloss: unable
+def 1: unable to
+def 2: not having the intended meaning
+places: 12:10:0 अभ्यासेऽप्यसमर्थोऽसि
+
+## VA-SAN1747  aśakta  अशक्त  (src DCS; new in this batch)
+gloss: unable
+def 1: unable
+def 2: incompetent (with Inf. or loc. or dat.)
+def 3: impotent
+places: 12:11:0 अथैतदप्यशक्तोऽसि
+
+## VA-SAN1748  tyāga  त्याग  (src DCS; new in this batch)
+gloss: abandonment; renunciation
+def 1: leaving
+def 2: abandoning
+def 3: forsaking
+def 4: quitting (a place)
+places: 12:11:3 सर्वकर्मफलत्यागं ; 12:12:4 ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्
+
+## VA-SAN1749  dhyāna  ध्यान  (src DCS; new in this batch)
+gloss: contemplation
+def 1: meditation
+def 2: thought
+def 3: reflection
+def 4: profound and abstract religious meditation
+places: 12:12:2 ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं ; 12:12:4 ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्
+
+## VA-SAN1750  anantaram  अनन्तरम्  (src DCS; new in this batch)
+gloss: right after ...
+def 1: right after ...
+places: 12:12:4 ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्
+
+## VA-SAN1751  dveṣṭṛ  द्वेष्टृ  (src DCS; new in this batch)
+gloss: hating
+def 1: one who hates or dislikes (comp.)
+def 2: enemy
+def 3: foe
+places: 12:13:0 अद्वेष्टा
+
+## VA-SAN1752  maitra  मैत्र  (src DCS; new in this batch)
+gloss: friendly
+def 1: coming from or given by or belonging to a friend
+def 2: friendly
+def 3: amicable
+def 4: benevolent
+places: 12:13:2 मैत्रः
+
+## VA-SAN1753  karuṇa  करुण  (src DCS; new in this batch)
+gloss: compassionate
+def 1: mournful
+def 2: miserable
+def 3: lamenting
+def 4: compassionate
+places: 12:13:3 करुण
+
+## VA-SAN1754  kṣamin  क्षमिन्  (src DCS; new in this batch)
+gloss: patient
+def 1: patient
+places: 12:13:9 क्षमी
+
+## VA-SAN1755  amarṣa  अमर्ष  (src DCS; new in this batch)
+gloss: anger
+def 1: non-endurance
+def 2: impatience
+def 3: indignation
+def 4: anger
+places: 12:15:5 हर्षामर्षभयोद्वेगैर्मुक्तो
+
+## VA-SAN1756  udvega  उद्वेग  (src DCS; new in this batch)
+gloss: agitation
+def 1: trembling
+def 2: waving
+def 3: shaking
+def 4: agitation
+places: 12:15:5 हर्षामर्षभयोद्वेगैर्मुक्तो
+
+## VA-SAN1757  anapekṣa  अनपेक्ष  (src DCSVA; new in this batch)
+gloss: regardless; independent; expecting nothing
+def 1: regardless
+def 2: careless
+def 3: indifferent
+def 4: impartial
+places: 12:16:0 अनपेक्षः
+
+## VA-SAN1758  dakṣa  दक्ष  (src DCS; new in this batch)
+gloss: deft
+def 1: able
+def 2: fit
+def 3: adroit
+def 4: expert
+places: 12:16:1 शुचिर्दक्ष
+
+## VA-SAN1759  udās  उदास्  (src DCS; new in this batch)
+gloss: to sit separate or away from; to sit on one side or apart
+def 1: to sit separate or away from
+def 2: to sit on one side or apart
+def 3: to abstain from participating in
+def 4: to take no interest in
+places: 12:16:2 उदासीनो
+
+## VA-SAN1760  ārambha  आरम्भ  (src DCS; new in this batch)
+gloss: undertaking
+def 1: undertaking
+def 2: beginning
+def 3: a thing begun
+def 4: beginning
+places: 12:16:4 सर्वारम्भपरित्यागी
+
+## VA-SAN1761  parityāgin  परित्यागिन्  (src DCS; new in this batch)
+gloss: renouncing
+def 1: leaving
+def 2: quitting
+def 3: forsaking
+def 4: renouncing (mostly ifc.)
+places: 12:16:4 सर्वारम्भपरित्यागी ; 12:17:9 शुभाशुभपरित्यागी
+
+## VA-SAN1762  bhaktimat  भक्तिमत्  (src DCS; new in this batch)
+gloss: devoted
+def 1: devoted to
+places: 12:17:10 भक्तिमान्यः ; 12:19:4 स्थिरमतिर्भक्तिमान्मे
+
+## VA-SAN1763  tulya  तुल्य  (src DCS; new in this batch)
+gloss: equal
+def 1: equal to
+def 2: of the same kind or class or number or value
+def 3: similar
+def 4: comparable
+places: 12:19:0 तुल्यनिन्दास्तुतिर्मौनी
+
+## VA-SAN1764  nindā  निन्दा  (src DCS; new in this batch)
+gloss: blame
+def 1: blame
+def 2: censure
+def 3: reproach
+def 4: reviling
+places: 12:19:0 तुल्यनिन्दास्तुतिर्मौनी
+
+## VA-SAN1765  maunin  मौनिन्  (src DCS; new in this batch)
+gloss: taciturn
+def 1: observing silence
+def 2: silent
+def 3: taciturn
+places: 12:19:0 तुल्यनिन्दास्तुतिर्मौनी
+
+## VA-SAN1766  aniketa  अनिकेत  (src DCSVA; new in this batch)
+gloss: homeless
+def 1: houseless
+places: 12:19:3 अनिकेतः
+
+## VA-SAN1767  atīva  अतीव  (src DCS; new in this batch)
+gloss: very
+def 1: exceedingly
+def 2: very
+def 3: excessively
+def 4: too
+places: 12:20:7 भक्तास्तेऽतीव
