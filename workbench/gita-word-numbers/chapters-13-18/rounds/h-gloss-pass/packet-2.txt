@@ -1,0 +1,2700 @@
+## VA-SAN0760  samudbhava  समुद्भव  (src DCSVA; SHARED with chapters 1-12)
+gloss: origin; arising from
+def 1: existence
+def 2: production
+def 3: origin
+def 4: coming to life again
+places: 14:7:3 तृष्णासङ्गसमुद्भवम् ; 14:20:2 देहसमुद्भवान्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:14:6 कर्मसमुद्भवः ; 3:15:3 ब्रह्माऽक्षरसमुद्भवम् ; 3:37:5 रजोगुणसमुद्भवः
+
+## VA-SAN0761  brahman  ब्रह्मन्  (src DCSVA; SHARED with chapters 1-12)
+gloss: Brahman; the Veda
+def 1: pious effusion or utterance
+def 2: outpouring of the heart in worshipping the gods
+def 3: prayer
+def 4: the sacred word (as opp. to vāc)
+places: 13:13:4 ब्रह्म ; 13:31:6 ब्रह्म ; 14:3:1 योनिर्महद्ब्रह्म ; 14:4:6 ब्रह्म ; 14:26:7 ब्रह्मभूयाय ; 14:27:0 ब्रह्मणो ; 17:23:3 ब्रह्मणस्त्रिविधः ; 17:24:5 ब्रह्मवादिनाम् ; 18:42:7 ब्रह्मकर्म ; 18:50:3 ब्रह्म ; 18:53:9 ब्रह्मभूयाय ; 18:54:0 ब्रह्मभूतः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:15:1 ब्रह्मोद्भवं ; 3:15:3 ब्रह्माऽक्षरसमुद्भवम् ; 3:15:5 ब्रह्म ; 4:24:0 ब्रह्मार्पणं ; 4:24:1 ब्रह्म ; 4:24:2 हविर्ब्रह्माग्नौ ; 4:24:5 ब्रह्मैव ; 4:24:8 ब्रह्मकर्मसमाधिना ; 4:25:4 ब्रह्माग्नावपरे ; 4:31:2 ब्रह्म ; 5:6:4 मुनिर्ब्रह्म ; 5:10:0 ब्रह्मण्याधाय ; ...
+
+## VA-SAN0773  mānava  मानव  (src DCSVA; SHARED with chapters 1-12)
+gloss: man
+def 1: man
+def 2: patr. from manu (name of Nābhānediṣṭha)
+def 3: name of a cosmic period
+def 4: the children of men
+places: 18:46:9 मानवः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:17:2 मानवः ; 3:31:4 मानवाः
+
+## VA-SAN0777  vyapāśraya  व्यपाश्रय  (src DCSVA; SHARED with chapters 1-12)
+gloss: dependence; reliance
+def 1: going away
+def 2: secession
+def 3: seat
+def 4: place
+places: 18:56:3 मद्व्यपाश्रयः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:18:8 कश्चिदर्थव्यपाश्रयः
+
+## VA-SAN0778  satatam  सततम्  (src DCS; SHARED with chapters 1-12)
+gloss: always
+def 1: always
+places: 17:24:4 सततं ; 18:57:7 सततं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:19:1 सततं ; 6:10:2 सततमात्मानं ; 8:14:1 सततं ; 9:14:0 सततं ; 12:14:1 सततं
+
+## VA-SAN0779  ācar  आचर्  (src DCSVA; SHARED with chapters 1-12)
+gloss: to perform; to do
+def 1: to come near to (acc.)
+def 2: to approach
+def 3: to lead hither (as a path)
+def 4: to address
+places: 16:22:3 आचरत्यात्मनः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:19:6 ह्याचरन्कर्म ; 3:21:0 यद्यदाचरति ; 4:23:3 यज्ञायाचरतः
+
+## VA-SAN0781  saṃsiddhi  संसिद्धि  (src DCSVA; SHARED with chapters 1-12)
+gloss: perfection; full accomplishment
+def 1: complete accomplishment or fulfilment
+def 2: perfection
+def 3: success
+def 4: perfect state
+places: 18:45:3 संसिद्धिं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:20:2 संसिद्धिमास्थिता ; 6:37:6 योगसंसिद्धिं ; 6:43:9 संसिद्धौ ; 8:15:5 संसिद्धिं
+
+## VA-SAN0784  saṃgraha  संग्रह  (src DCSVA; SHARED with chapters 1-12)
+gloss: holding together; maintenance
+def 1: holding together
+def 2: seizing
+def 3: grasping
+def 4: taking
+places: 18:18:9 कर्मसङ्ग्रहः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:20:4 लोकसङ्ग्रहमेवापि ; 3:25:5 कुर्याद्विद्वांस्तथाऽसक्तश्चिकीर्षुर्लोकसङ्ग्रहम् ; 8:11:11 सङ्ग्रहेण
+
+## VA-SAN0786  śreṣṭha  श्रेष्ठ  (src DCSVA; SHARED with chapters 1-12)
+gloss: best; most excellent
+def 1: most splendid or beautiful
+def 2: most beautiful of or among
+places: 17:12:7 भरतश्रेष्ठ
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:21:1 श्रेष्ठस्तत्तदेवेतरो
+
+## VA-SAN0788  pramāṇa  प्रमाण  (src DCSVA; SHARED with chapters 1-12)
+gloss: standard; authority
+def 1: measure
+def 2: scale
+def 3: standard
+def 4: measure of any kind (as size)
+places: 16:24:1 प्रमाणं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:21:4 यत्प्रमाणं
+
+## VA-SAN0790  tri  त्रि  (src DCS; SHARED with chapters 1-12)
+gloss: three
+def 1: three
+places: 14:20:1 त्रीन्देही ; 14:21:2 कैर्लिङ्गैस्त्रीन्गुणानेतानतीतो ; 14:21:7 चैतांस्त्रीन्गुणानतिवर्तते ; 16:22:2 तमोद्वारैस्त्रिभिर्नरः ; 18:40:11 स्यात्त्रिभिर्गुणैः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:22:4 त्रिषु ; 7:13:0 त्रिभिर्गुणमयैर्भावैरेभिः
+
+## VA-SAN0792  vṛt  वृत्  (src DCSVA; SHARED with chapters 1-12)
+gloss: be engaged; move; abide
+def 1: to turn
+def 2: to turn round
+def 3: to revolve
+def 4: to roll
+places: 13:24:9 वर्तमानोऽपि ; 14:23:5 वर्तन्त ; 16:23:2 वर्तते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:22:8 वर्त ; 3:23:3 वर्तेयं ; 3:28:5 वर्तन्त ; 5:9:2 वर्तन्त ; 5:26:5 वर्तते ; 6:6:5 वर्तेतात्मैव ; 6:31:5 वर्त्तमानोऽपि ; 6:31:9 वर्तते ; 7:26:2 वर्तमानानि
+
+## VA-SAN0795  kartṛ  कर्तृ  (src DCSVA; SHARED with chapters 1-12)
+gloss: doer; maker
+def 1: the creator of the world
+def 2: name of Viṣṇu
+def 3: name of Brahman
+def 4: name of Śiva
+places: 13:21:0 कार्यकारणकर्तृत्वे ; 18:14:2 कर्ता ; 18:16:2 कर्तारमात्मानं ; 18:18:7 कर्तेति ; 18:19:3 कर्ता ; 18:26:3 कर्त्ता ; 18:27:4 कर्ता ; 18:28:8 कर्ता
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:24:8 कर्ता ; 3:27:6 कर्ताऽहमिति ; 4:13:5 कर्तारमपि ; 5:14:1 कर्तृत्वं
+
+## VA-SAN0796  bheda  भेद  (src DCSVA; SHARED with chapters 1-12)
+gloss: splitting; disturbance
+def 1: breaking
+def 2: splitting
+def 3: cleaving
+def 4: rending
+places: 17:7:8 भेदमिमं ; 18:19:6 गुणभेदतः ; 18:29:0 बुद्धेर्भेदं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:26:1 बुद्धिभेदं
+
+## VA-SAN0799  saṅgin  सङ्गिन्  (src DCSVA; SHARED with chapters 1-12)
+gloss: attached to
+def 1: hanging on
+def 2: sticking in
+def 3: clinging or adhering to (comp.)
+def 4: coming into contact with
+places: 14:15:3 कर्मसङ्गिषु
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:26:3 कर्मसङ्गिनाम्
+
+## VA-SAN0801  ahaṃkāra  अहंकार  (src DCSVA; SHARED with chapters 1-12)
+gloss: egoism; sense of I
+def 1: conception of one's individuality
+def 2: self-consciousness
+def 3: the making of self
+def 4: thinking of self
+places: 13:6:0 महाभूतान्यहङ्कारो ; 16:18:0 अहङ्कारं ; 17:5:6 दम्भाहङ्कारसंयुक्ताः ; 18:24:3 साहङ्कारेण ; 18:53:0 अहङ्कारं ; 18:58:4 चेत्त्वमहङ्कारान्न ; 18:59:0 यदहङ्कारमाश्रित्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:27:5 अहङ्कारविमूढात्मा ; 7:4:6 अहङ्कार
+
+## VA-SAN0802  vid  विद्  (src DCSVA; SHARED with chapters 1-12)
+gloss: knowing; knower
+def 1: knowing
+def 2: understanding
+def 3: a knower
+places: 13:2:11 तद्विदः ; 14:14:7 तदोत्तमविदां ; 15:1:9 वेदवित् ; 15:15:10 वेदान्तकृद्वेदविदेव ; 15:19:5 सर्वविद्भजति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:28:0 तत्त्ववित्तु ; 3:29:3 तानकृत्स्नविदो ; 3:29:4 मन्दान्कृत्स्नविन्न ; 4:30:5 यज्ञविदो ; 5:8:4 तत्त्ववित् ; 5:20:6 ब्रह्मविद्ब्रह्मणि ; 8:11:1 वेदविदो ; 8:17:4 तेऽहोरात्रविदो ; 8:24:8 ब्रह्मविदो
+
+## VA-SAN0806  vicālay  विचालय्  (src DCSVA; SHARED with chapters 1-12)
+gloss: unsettle; shake
+def 1: to agitate
+def 2: to excite
+def 3: to stir up
+def 4: to trouble
+places: 14:23:3 विचाल्यते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:29:5 विचालयेत् ; 6:22:11 विचाल्यते
+
+## VA-SAN0807  saṃnyas  संन्यस्  (src DCS; SHARED with chapters 1-12)
+gloss: renounce
+def 1: to throw down together
+def 2: to place or put or lay together
+def 3: to impose
+def 4: to put or lay upon
+places: 18:57:3 संन्यस्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:30:3 संन्यस्याऽध्यात्मचेतसा ; 4:41:0 योगसंन्यस्तकर्माणं ; 5:13:2 संन्यस्यास्ते ; 12:6:5 संन्यस्य
+
+## VA-SAN0808  adhyātma  अध्यात्म  (src DCS; SHARED with chapters 1-12)
+gloss: the Supreme spirit
+def 1: the Supreme spirit
+places: 13:12:0 अध्यात्मज्ञाननित्यत्वं ; 15:5:2 अध्यात्मनित्या
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:30:3 संन्यस्याऽध्यात्मचेतसा ; 7:29:7 कृत्स्नमध्यात्मं ; 8:1:4 किमध्यात्मं ; 8:3:4 स्वभावोऽध्यात्ममुच्यते ; 10:32:3 अध्यात्मविद्या ; 11:1:4 गुह्यमध्यात्मसंज्ञितम्
+
+## VA-SAN0811  mata  मत  (src DCSVA; SHARED with chapters 1-12)
+gloss: opinion; doctrine
+def 1: a thought
+def 2: idea
+def 3: opinion
+def 4: sentiment
+places: 18:6:11 मतमुत्तमम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:31:2 मतमिदं ; 3:32:4 मतम्
+
+## VA-SAN0812  anuṣṭhā  अनुष्ठा  (src DCSVA; SHARED with chapters 1-12)
+gloss: carry out; practise
+def 1: to stand near or by
+def 2: to follow out
+def 3: to carry out
+def 4: to attend to
+places: 18:47:3 परधर्मात्स्वनुष्ठितात्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:31:3 नित्यमनुतिष्ठन्ति ; 3:32:2 नानुतिष्ठन्ति ; 3:35:2 परधर्मात्स्वनुष्ठितात्
+
+## VA-SAN0813  śraddhāvat  श्रद्धावत्  (src DCSVA; SHARED with chapters 1-12)
+gloss: full of faith; trusting
+def 1: consenting
+def 2: assenting
+def 3: faithful
+def 4: trusting
+places: 18:71:0 श्रद्धावाननसूयश्च
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:31:5 श्रद्धावन्तोऽनसूयन्तो ; 4:39:0 श्रद्धावाँल्लभते ; 6:47:3 श्रद्धावान्भजते
+
+## VA-SAN0815  abhyasūy  अभ्यसूय्  (src DCS; SHARED with chapters 1-12)
+gloss: to show indignation; to be indignant at
+def 1: to show indignation
+def 2: to be indignant at
+places: 18:67:11 योऽभ्यसूयति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:32:1 त्वेतदभ्यसूयन्तो
+
+## VA-SAN0816  acetas  अचेतस्  (src DCS; SHARED with chapters 1-12)
+gloss: imprudent; unconscious
+def 1: imprudent
+def 2: unconscious
+def 3: insensible
+places: 15:11:5 पश्यन्त्यचेतसः ; 17:6:2 भूतग्राममचेतसः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:32:6 नष्टानचेतसः
+
+## VA-SAN0817  sadṛśa  सदृश  (src DCS; SHARED with chapters 1-12)
+gloss: like; resembling
+def 1: like
+def 2: resembling
+places: 16:15:2 सदृशो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:33:0 सदृशं ; 4:38:3 सदृशं ; 11:12:5 सदृशी
+
+## VA-SAN0821  āgam  आगम्  (src DCS; SHARED with chapters 1-12)
+gloss: to come; to make one's appearance
+def 1: to come
+def 2: to make one's appearance
+def 3: to come near from (abl.) or to (acc. or loc.)
+def 4: to arrive at
+places: 14:2:3 साधर्म्यमागताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:34:4 वशमागच्छेत्तौ ; 4:10:6 मद्भावमागताः ; 9:21:11 गतागतं
+
+## VA-SAN0823  viguṇa  विगुण  (src DCSVA; SHARED with chapters 1-12)
+gloss: deficient; imperfect
+def 1: without a string
+def 2: deficient
+def 3: imperfect
+def 4: destitute of (comp.)
+places: 18:47:2 विगुणः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:35:1 विगुणः
+
+## VA-SAN0825  prayuj  प्रयुज्  (src DCSVA; SHARED with chapters 1-12)
+gloss: to impel; to urge
+def 1: to yoke or join or harness to
+def 2: to unite with (instr.)
+def 3: to turn (the mind) to
+def 4: to prepare for (dat.)
+places: 17:26:3 सदित्येतत्प्रयुज्यते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:36:4 प्रयुक्तोऽयं
+
+## VA-SAN0826  rajas  रजस्  (src DCSVA; SHARED with chapters 1-12)
+gloss: passion (the active quality)
+def 1: the sphere of vapour or mist
+def 2: region of clouds
+def 3: atmosphere
+def 4: air
+places: 14:5:1 रजस्तम ; 14:7:0 रजो ; 14:9:3 रजः ; 14:10:0 रजस्तमश्चाभिभूय ; 14:10:4 रजः ; 14:10:9 रजस्तथा ; 14:12:4 रजस्येतानि ; 14:15:0 रजसि ; 14:16:5 रजसस्तु ; 14:17:2 रजसो ; 17:1:12 रजस्तमः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:37:5 रजोगुणसमुद्भवः ; 6:27:5 शान्तरजसं
+
+## VA-SAN0830  dhūma  धूम  (src DCS; SHARED with chapters 1-12)
+gloss: smoke
+def 1: smoke
+def 2: vapour
+def 3: mist
+def 4: smoke as a sternutatory (in 5 forms)
+places: 18:48:9 धूमेनाग्निरिवावृताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:38:0 धूमेनाऽव्रियते ; 8:25:0 धूमो
+
+## VA-SAN0831  āvṛ  आवृ  (src DCS; SHARED with chapters 1-12)
+gloss: envelop
+def 1: to cover
+def 2: to hide
+def 3: to conceal
+def 4: to surround
+places: 13:14:5 सर्वमावृत्य ; 14:9:6 ज्ञानमावृत्य ; 18:48:9 धूमेनाग्निरिवावृताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:38:0 धूमेनाऽव्रियते ; 3:38:4 यथोल्बेनावृतो ; 3:38:6 तेनेदमावृतम् ; 3:39:0 आवृतं ; 3:40:4 ज्ञानमावृत्य ; 5:15:6 अज्ञानेनावृतं
+
+## VA-SAN0836  garbha  गर्भ  (src DCS; SHARED with chapters 1-12)
+gloss: fetus
+def 1: the womb
+def 2: the inside
+def 3: middle
+def 4: interior of anything
+places: 14:3:3 गर्भं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:38:5 गर्भस्तथा
+
+## VA-SAN0838  rūpa  रूप  (src DCSVA; SHARED with chapters 1-12)
+gloss: form; shape
+def 1: any outward appearance or phenomenon or colour (often pl.)
+def 2: form
+def 3: shape
+def 4: phantom shapes
+places: 15:3:1 रूपमस्येह ; 18:77:3 रूपमत्यद्भुतं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:39:4 कामरूपेण ; 3:43:8 कामरूपं ; 8:9:3 धातारमचिन्त्यरूपमादित्यवर्णं ; 11:3:5 रूपमैश्वरं ; 11:5:4 रूपाणि ; 11:9:10 रूपमैश्वरम् ; 11:16:3 सर्वतोऽनन्तरूपम् ; 11:20:7 रूपमुग्रं ; 11:23:0 रूपं ; 11:31:3 भवानुग्ररूपो ; 11:38:14 विश्वमनन्तरूप ; 11:45:12 रूपम् ; ...
+
+## VA-SAN0839  duṣpūra  दुष्पूर  (src DCS; SHARED with chapters 1-12)
+gloss: difficult to be filled or satisfied
+def 1: difficult to be filled or satisfied
+places: 16:10:1 दुष्पूरं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:39:6 दुष्पूरेणानलेन
+
+## VA-SAN0841  adhiṣṭhāna  अधिष्ठान  (src DCSVA; SHARED with chapters 1-12)
+gloss: seat; abode
+def 1: standing by
+def 2: being at hand
+def 3: approach
+def 4: standing or resting upon
+places: 18:14:0 अधिष्ठानं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:40:2 बुद्धिरस्याधिष्ठानमुच्यते
+
+## VA-SAN0842  vimohay  विमोहय्  (src DCSVA; SHARED with chapters 1-12)
+gloss: bewilder; confound
+def 1: to confound
+def 2: to efface
+def 3: to confuse
+places: 16:15:7 इत्यज्ञानविमोहिताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:40:3 एतैर्विमोहयत्येष
+
+## VA-SAN0844  bharata  भरत  (src DCSVA; SHARED with chapters 1-12)
+gloss: Bharata (celebrated ancient monarch); pl. his descendants
+def 1: name of Agni (kept alive by the care of men)
+def 2: name of a particular Agni (father of Bharata and Bharatī)
+def 3: a priest
+def 4: an actor
+places: 13:27:4 भरतर्षभ ; 14:12:7 भरतर्षभ ; 17:12:7 भरतश्रेष्ठ ; 18:4:5 भरतसत्तम ; 18:36:5 भरतर्षभ
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:41:2 भरतर्षभ ; 7:11:6 भरतर्षभ ; 7:16:9 भरतर्षभ ; 8:23:10 भरतर्षभ
+
+## VA-SAN0846  vijñāna  विज्ञान  (src DCSVA; SHARED with chapters 1-12)
+gloss: knowledge; understanding
+def 1: the act of distinguishing or discerning
+def 2: understanding
+def 3: comprehending
+def 4: recognizing
+places: 18:42:6 विज्ञानमास्तिक्यं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:41:6 ज्ञानविज्ञाननाशनम् ; 6:8:0 ज्ञानविज्ञानतृप्तात्मा ; 7:2:2 सविज्ञानमिदं ; 9:1:7 विज्ञानसहितं
+
+## VA-SAN0847  nāśana  नाशन  (src DCS; SHARED with chapters 1-12)
+gloss: destroying; destructive
+def 1: destroying
+def 2: destructive
+places: 16:21:3 नाशनमात्मनः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:41:6 ज्ञानविज्ञाननाशनम्
+
+## VA-SAN0849  budh  बुध्  (src DCSVA; SHARED with chapters 1-12)
+gloss: know; understand
+def 1: to wake
+def 2: to wake up
+def 3: to be awake
+def 4: to recover consciousness (after a swoon)
+places: 15:20:4 एतद्‌बुध्वा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:43:3 बुध्वा ; 4:17:2 बोद्धव्यं ; 4:17:3 बोद्धव्यं ; 4:17:7 बोद्धव्यं
+
+## VA-SAN0851  śatru  शत्रु  (src DCS; SHARED with chapters 1-12)
+gloss: enemy
+def 1: an enemy
+def 2: foe
+def 3: rival
+def 4: a hostile king (esp. a neighbouring king as a natural enemy)
+places: 16:14:3 शत्रुर्हनिष्ये
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 3:43:6 शत्रुं ; 6:6:4 शत्रुत्वे ; 6:6:6 शत्रुवत् ; 11:33:4 शत्रून्भुङ्क्ष्व ; 12:18:1 शत्रौ
+
+## VA-SAN0855  prāh  प्राह्  (src DCS; SHARED with chapters 1-12)
+gloss: to announce; to declare
+def 1: to announce
+def 2: to declare
+def 3: to utter
+def 4: to express
+places: 13:2:8 प्राहुः ; 15:1:2 प्राहुरव्ययम् ; 18:2:8 प्राहुस्त्यागं ; 18:3:3 प्राहुर्मनीषिणः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:1:6 प्राह ; 6:2:2 प्राहुर्योगं
+
+## VA-SAN0859  adya  अद्य  (src DCSVA; SHARED with chapters 1-12)
+gloss: today; now
+def 1: to-day
+def 2: now-a-days
+def 3: now
+places: 16:13:0 इदमद्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:3:3 तेऽद्य ; 11:7:2 पश्याद्य
+
+## VA-SAN0861  bhakta  भक्त  (src DCSVA; SHARED with chapters 1-12)
+gloss: devotee; worshipper
+def 1: a worshipper
+def 2: votary (esp. as name of a division of the Śāktas)
+places: 13:19:7 मद्भक्त ; 18:65:2 मद्भक्तो ; 18:68:4 मद्भक्तेष्वभिधास्यति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:3:7 भक्तोऽसि ; 7:21:5 भक्तः ; 7:23:6 मद्भक्ता ; 9:23:0 येऽप्यन्यदेवताभक्ता ; 9:31:9 भक्तः ; 9:33:3 भक्ता ; 9:34:2 मद्भक्तो ; 11:55:1 मद्भक्तः ; 12:1:5 भक्तास्त्वां ; 12:14:7 भक्तः ; 12:16:6 मद्भक्तः ; 12:20:7 भक्तास्तेऽतीव
+
+## VA-SAN0864  īśvara  ईश्वर  (src DCS; SHARED with chapters 1-12)
+gloss: ruler
+def 1: a husband
+def 2: God
+def 3: the Supreme Being
+def 4: king
+places: 13:29:3 समवस्थितमीश्वरम् ; 15:8:2 यच्चाप्युत्क्रामतीश्वरः ; 15:17:6 ईश्वरः ; 16:14:5 ईश्वरोऽहमहं ; 18:43:5 दानमीश्वरभावश्च ; 18:61:0 ईश्वरः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:6:2 भूतानामीश्वरोऽपि ; 5:29:2 सर्वलोकमहेश्वरम् ; 10:3:4 लोकमहेश्वरम् ; 11:4:6 योगेश्वर ; 11:9:5 महायोगेश्वरो
+
+## VA-SAN0865  adhiṣṭhā  अधिष्ठा  (src DCSVA; SHARED with chapters 1-12)
+gloss: govern; preside over
+def 1: to stand upon
+def 2: to depend upon
+def 3: to superintend
+def 4: to govern
+places: 13:18:8 धिष्ठितम् ; 15:9:7 अधिष्ठाय
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:6:5 स्वामधिष्टाय
+
+## VA-SAN0866  sambhū  सम्भू  (src DCSVA; SHARED with chapters 1-12)
+gloss: come into being; be born
+def 1: to be or come together
+def 2: to assemble
+def 3: to meet
+def 4: to be joined or united with (instr. with or without saha)
+places: 14:4:3 संभवन्ति ; 16:8:3 अपरस्परसंभूतं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:6:6 सम्भवाम्यात्ममायया ; 4:8:6 सम्भवामि ; 4:42:0 तस्मादज्ञानसम्भूतं
+
+## VA-SAN0867  māyā  माया  (src DCSVA; SHARED with chapters 1-12)
+gloss: supernatural power
+def 1: art
+def 2: wisdom
+def 3: extraordinary or supernatural power (only in the earlier language)
+def 4: illusion
+places: 18:61:6 मायया
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:6:6 सम्भवाम्यात्ममायया ; 7:14:4 माया ; 7:14:9 मायामेतां ; 7:15:6 माययाऽपहृतज्ञाना ; 7:25:3 योगमायासमावृतः
+
+## VA-SAN0871  sādhu  साधु  (src DCSVA; SHARED with chapters 1-12)
+gloss: good; virtuous
+def 1: straight
+def 2: right
+def 3: leading to a goal
+def 4: unerring
+places: 17:26:1 साधुभावे
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:8:1 साधूनां ; 6:9:1 साधुष्वपि ; 9:30:4 साधुरेव
+
+## VA-SAN0876  i  इ  (src DCSVA; SHARED with chapters 1-12)
+gloss: go; come
+def 1: to go
+def 2: to walk
+def 3: to flow
+def 4: to blow
+places: 18:65:6 मामेवैष्यसि ; 18:68:9 मामेवैष्यत्यसंशयम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:9:11 नैति ; 4:9:12 मामेति ; 8:6:7 तमेवैति ; 8:7:5 मय्यर्पितमनोबुद्धिर्मामेवैष्यस्यसंशयम् ; 9:34:6 मामेवैष्यसि ; 11:55:7 मामेति
+
+## VA-SAN0877  maya  मय  (src DCS; SHARED with chapters 1-12)
+gloss: consisting or made of
+def 1: consisting or made of
+places: 17:3:5 श्रद्धामयोऽयं ; 17:15:8 वाङ्मयं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:10:1 मन्मया ; 4:33:0 श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः ; 7:13:0 त्रिभिर्गुणमयैर्भावैरेभिः ; 7:14:2 गुणमयी ; 11:11:2 सर्वाश्चर्यमयं ; 11:47:7 तेजोमयं
+
+## VA-SAN0878  upāśri  उपाश्रि  (src DCSVA; SHARED with chapters 1-12)
+gloss: take refuge in
+def 1: to lean against
+def 2: to rest on
+def 3: to go or betake one's self towards
+def 4: to take refuge or have recourse to
+places: 14:2:1 ज्ञानमुपाश्रित्य ; 16:11:2 प्रलयान्तामुपाश्रिताः ; 18:57:5 बुद्धियोगमुपाश्रित्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:10:2 मामुपाश्रिताः
+
+## VA-SAN0879  tapas  तपस्  (src DCSVA; SHARED with chapters 1-12)
+gloss: austerity; penance
+def 1: warmth
+def 2: heat
+def 3: pain
+def 4: suffering
+places: 16:1:6 स्वाध्यायस्तप ; 17:5:4 तपो ; 17:7:5 यज्ञस्तपस्तथा ; 17:14:5 तप ; 17:15:9 तप ; 17:16:3 भावसंशुद्धिरित्येतत्तपो ; 17:17:3 तपस्तत्त्रिविधं ; 17:18:1 तपो ; 17:19:3 तपः ; 17:24:1 यज्ञदानतपःक्रियाः ; 17:25:2 यज्ञतपःक्रियाः ; 17:27:1 तपसि ; 17:28:3 तपस्तप्तं ; 18:3:4 यज्ञदानतपः ; 18:5:0 यज्ञदानतपः ; 18:5:8 तपश्चैव ; 18:42:1 दमस्तपः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:10:4 ज्ञानतपसा ; 4:28:0 द्रव्ययज्ञास्तपोयज्ञा ; 5:29:1 यज्ञतपसां ; 7:9:8 तपश्चास्मि ; 8:28:2 तपःसु ; 10:5:2 तुष्टिस्तपो ; 11:48:5 तपोभिरुग्रैः ; 11:53:2 तपसा
+
+## VA-SAN0881  bhaj  भज्  (src DCSVA; SHARED with chapters 1-12)
+gloss: honour; revere; adore
+def 1: to divide
+def 2: to distribute
+def 3: to allot or apportion to (dat. or gen.)
+def 4: to share with (instr.)
+places: 15:19:5 सर्वविद्भजति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:11:5 भजाम्यहम् ; 6:31:3 भजत्येकत्वमास्थितः ; 6:47:3 श्रद्धावान्भजते ; 7:16:1 भजन्ते ; 7:28:7 भजन्ते ; 9:13:5 भजन्त्यनन्यमनसो ; 9:29:8 भजन्ति ; 9:30:2 भजते ; 9:33:8 भजस्व ; 10:8:8 भजन्ते ; 10:10:2 भजतां
+
+## VA-SAN0882  yaj  यज्  (src DCS; SHARED with chapters 1-12)
+gloss: to worship; to adore
+def 1: to worship
+def 2: to adore
+def 3: to honour (esp. with sacrifice or oblations)
+def 4: to consecrate
+places: 16:15:4 यक्ष्ये ; 16:17:3 यजन्ते ; 17:1:4 यजन्ते ; 17:4:0 यजन्ते ; 17:4:5 यजन्ते ; 17:11:2 इज्यते ; 17:11:3 यष्टव्यमेवेति ; 17:12:6 इज्यते ; 18:70:7 तेनाहमिष्टः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:12:3 यजन्त ; 9:15:2 यजन्तो ; 9:20:4 यज्ञैरिष्ट्वा ; 9:23:1 यजन्ते ; 9:23:6 यजन्त्यविधिपूर्वकम्
+
+## VA-SAN0888  akartṛ  अकर्तृ  (src DCS; SHARED with chapters 1-12)
+gloss: not an agent; not active
+def 1: not an agent
+def 2: not active
+places: 13:30:7 तथाऽऽत्मानमकर्तारं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:13:7 विद्ध्यकर्तारमव्ययम्
+
+## VA-SAN0889  lip  लिप्  (src DCSVA; SHARED with chapters 1-12)
+gloss: to stain; smear
+def 1: to smear
+def 2: to besmear
+def 3: to anoint with (instr.)
+def 4: to stain
+places: 13:32:6 लिप्यते ; 18:17:5 लिप्यते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:14:3 लिम्पन्ति ; 5:7:7 लिप्यते ; 5:10:6 लिप्यते
+
+## VA-SAN0890  abhijñā  अभिज्ञा  (src DCS; SHARED with chapters 1-12)
+gloss: to recognize; to perceive
+def 1: to recognize
+def 2: to perceive
+def 3: to know
+def 4: to be or become aware of
+places: 18:55:1 मामभिजानाति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:14:10 योऽभिजानाति ; 7:13:4 नाभिजानाति ; 7:25:5 नाभिजानाति ; 9:24:9 मामभिजानन्ति
+
+## VA-SAN0891  bandh  बन्ध्  (src DCS; SHARED with chapters 1-12)
+gloss: to bind; to tie
+def 1: to bind
+def 2: to tie
+def 3: to fix
+def 4: to chain
+places: 14:6:4 बध्नाति ; 16:12:0 आशापाशशतैर्बद्धाः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:14:13 बद्ध्यते
+
+## VA-SAN0895  kavi  कवि  (src DCSVA; SHARED with chapters 1-12)
+gloss: wise man; sage; seer
+def 1: a thinker
+def 2: intelligent man
+def 3: man of understanding
+def 4: leader
+places: 18:2:5 कवयो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:16:3 कवयोऽप्यत्र ; 8:9:0 कविं ; 10:37:6 कवीनामुशना ; 10:37:7 कविः
+
+## VA-SAN0898  buddhimat  बुद्धिमत्  (src DCS; SHARED with chapters 1-12)
+gloss: endowed with understanding; intelligent
+def 1: endowed with understanding
+def 2: intelligent
+def 3: learned
+def 4: wise
+places: 15:20:5 बुद्धिमान्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:18:7 बुद्धिमान्मनुष्येषु ; 7:10:6 बुद्धिर्बुद्धिमतामस्मि
+
+## VA-SAN0902  agni  अग्नि  (src DCS; SHARED with chapters 1-12)
+gloss: fire; sacrificial fire
+def 1: fire
+def 2: sacrificial fire (of three kinds)
+def 3: the number three
+def 4: the god of fire
+places: 15:12:4 यच्चाग्नौ ; 18:48:9 धूमेनाग्निरिवावृताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:19:4 ज्ञानाग्निदग्धकर्माणं ; 4:24:2 हविर्ब्रह्माग्नौ ; 4:25:4 ब्रह्माग्नावपरे ; 4:26:1 संयमाग्निषु ; 4:26:4 इन्द्रियाग्निषु ; 4:27:3 आत्मसंयमयोगाग्नौ ; 4:37:1 समिद्धोऽग्निर्भस्मसात्कुरुतेऽर्जुन ; 4:37:2 ज्ञानाग्निः ; 8:24:0 अग्निर्ज्योतिरहः ; 9:16:4 मन्त्रोऽहमहमेवाज्यमहमग्निरहं ; 11:39:0 वायुर्यमोऽग्निर्वरुणः
+
+## VA-SAN0907  yam  यम्  (src DCSVA; SHARED with chapters 1-12)
+gloss: restrain; control
+def 1: to sustain
+def 2: to hold
+def 3: to support
+def 4: to raise
+places: 18:52:2 यतवाक्कायमानसः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:21:0 निराशीर्यतचित्तात्मा ; 5:25:4 यतात्मानः ; 5:26:2 यतचेतसाम् ; 5:28:0 यतेन्द्रियमनोबुद्धिर्मुनिर्मोक्षपरायणः ; 6:10:6 यतचित्तात्मा ; 6:12:3 यतचित्तेन्द्रियक्रियः ; 6:19:7 यतचित्तस्य ; 12:11:6 यतात्मवान् ; 12:14:3 यतात्मा
+
+## VA-SAN0908  citta  चित्त  (src DCSVA; SHARED with chapters 1-12)
+gloss: mind; thought
+def 1: attending
+def 2: observing
+def 3: thinking
+def 4: reflecting
+places: 13:10:4 समचित्तत्वमिष्टानिष्टोपपत्तिषु ; 16:16:0 अनेकचित्तविभ्रान्ता ; 18:57:6 मच्चित्तः ; 18:58:0 मच्चित्तः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:21:0 निराशीर्यतचित्तात्मा ; 6:10:6 यतचित्तात्मा ; 6:12:3 यतचित्तेन्द्रियक्रियः ; 6:14:5 मच्चित्तो ; 6:18:2 चित्तमात्मन्येवावतिष्ठते ; 6:19:7 यतचित्तस्य ; 6:20:1 चित्तं ; 10:9:0 मच्चित्ता ; 12:9:1 चित्तं
+
+## VA-SAN0909  parigraha  परिग्रह  (src DCSVA; SHARED with chapters 1-12)
+gloss: possessions; grasping
+def 1: laying hold of on all sides
+def 2: surrounding
+def 3: enclosing
+def 4: fencing round (esp. the Vedi or sacrificial altar by means of three lines or furrows)
+places: 18:53:5 परिग्रहम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:21:1 त्यक्तसर्वपरिग्रहः
+
+## VA-SAN0910  śārīra  शारीर  (src DCS; SHARED with chapters 1-12)
+gloss: bodily; corporeal
+def 1: bodily
+def 2: corporeal
+def 3: made of bone
+places: 17:14:4 शारीरं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:21:2 शारीरं
+
+## VA-SAN0911  kevala  केवल  (src DCSVA; SHARED with chapters 1-12)
+gloss: only; mere
+def 1: alone
+def 2: only
+def 3: mere
+def 4: sole
+places: 18:16:3 केवलं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:21:3 केवलं ; 5:11:3 केवलैरिन्द्रियैरपि
+
+## VA-SAN0912  dvaṃdva  द्वंद्व  (src DCSVA; SHARED with chapters 1-12)
+gloss: pair of opposites; pair
+def 1: pair
+def 2: couple
+def 3: male and female
+def 4: a pair of opposites (e.g. heat and cold)
+places: 15:5:4 द्वन्द्वैर्विमुक्ताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:22:1 द्वन्द्वातीतो ; 7:27:1 द्वन्द्वमोहेन ; 7:28:6 द्वन्द्वमोहनिर्मुक्ता
+
+## VA-SAN0913  atī  अती  (src DCSVA; SHARED with chapters 1-12)
+gloss: go beyond; get over
+def 1: to pass by
+def 2: to elapse
+def 3: to pass over
+def 4: to overflow
+places: 14:20:0 गुणानेतानतीत्य ; 14:21:2 कैर्लिङ्गैस्त्रीन्गुणानेतानतीतो ; 14:25:3 गुणातीतः ; 15:18:0 यस्मात्क्षरमतीतोऽहमक्षरादपि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:22:1 द्वन्द्वातीतो ; 8:28:7 अत्येति
+
+## VA-SAN0915  nibandh  निबन्ध्  (src DCS; SHARED with chapters 1-12)
+gloss: bind
+def 1: to bind on
+def 2: to tie
+def 3: to fasten to
+def 4: to enchain
+places: 14:5:5 निबध्नन्ति ; 14:7:4 तन्निबध्नाति ; 14:8:4 प्रमादालस्यनिद्राभिस्तन्निबध्नाति ; 18:17:11 निबध्यते ; 18:60:2 निबद्धः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:22:8 निबध्यते ; 4:41:5 निबध्नन्ति ; 5:12:9 निबध्यते ; 9:9:5 निबध्नन्ति
+
+## VA-SAN0920  hu  हु  (src DCS; SHARED with chapters 1-12)
+gloss: sacrifice
+def 1: to sacrifice (esp. pour butter into the fire)
+def 2: to offer or present an oblation (acc. or gen.) to (dat.) or in
+def 3: to sacrifice to
+def 4: to worship or honour (acc.) with (instr.)
+places: 17:28:1 हुतं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:24:4 हुतम् ; 4:26:2 जुह्वति ; 4:26:5 जुह्वति ; 4:27:4 जुह्वति ; 4:29:1 जुह्वति ; 4:30:3 जुह्वति ; 9:27:2 यज्जुहोषि
+
+## VA-SAN0921  daiva  दैव  (src DCS; SHARED with chapters 1-12)
+gloss: divine; sacred to the gods
+def 1: divine
+def 2: sacred to the gods
+def 3: royal
+def 4: depending on fate
+places: 16:3:7 दैवीमभिजातस्य ; 16:5:0 दैवी ; 16:5:7 दैवीमभिजातोऽसि ; 16:6:2 लोकेऽस्मिन्दैव ; 16:6:6 दैवो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:25:0 दैवमेवापरे ; 7:14:0 दैवी ; 9:13:3 दैवीं
+
+## VA-SAN0924  śrotra  श्रोत्र  (src DCS; SHARED with chapters 1-12)
+gloss: the organ of hearing; ear
+def 1: the organ of hearing
+def 2: ear
+def 3: auricle
+def 4: the act of hearing or listening to
+places: 15:9:0 श्रोत्रं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:26:0 श्रोत्रादीनीन्द्रियाण्यन्ये
+
+## VA-SAN0928  svādhyāya  स्वाध्याय  (src DCSVA; SHARED with chapters 1-12)
+gloss: study of scripture; recitation
+def 1: reciting or repeating or rehearsing to one's self
+def 2: repetition or recitation of the Veda in a low voice to one's self
+def 3: repeating the Veda aloud
+def 4: recitation or perusal of any sacred texts
+places: 16:1:6 स्वाध्यायस्तप ; 17:15:6 स्वाध्यायाभ्यसनं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:28:2 स्वाध्यायज्ञानयज्ञाश्च
+
+## VA-SAN0931  vrata  व्रत  (src DCSVA; SHARED with chapters 1-12)
+gloss: vow
+def 1: will
+def 2: command
+def 3: law
+def 4: ordinance
+places: 16:10:3 मोहाद्‌गृहीत्वाऽसद्ग्राहान्प्रवर्तन्तेऽशुचिव्रताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:28:4 संशितव्रताः ; 6:14:1 विगतभीर्ब्रह्मचारिव्रते ; 7:28:9 दृढव्रताः ; 9:14:4 दृढव्रताः ; 9:25:1 देवव्रता ; 9:25:4 पितृव्रताः
+
+## VA-SAN0932  apāna  अपान  (src DCSVA; SHARED with chapters 1-12)
+gloss: downward breath (vital air)
+def 1: that of the five vital airs which goes downwards and out at the anus
+def 2: the anus
+def 3: name of a Sāman
+places: 15:14:5 प्राणापानसमायुक्तः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:29:0 अपाने ; 4:29:3 प्राणेऽपानं ; 4:29:5 प्राणापानगती ; 5:27:3 प्राणापानौ
+
+## VA-SAN0935  parāyaṇa  परायण  (src DCSVA; SHARED with chapters 1-12)
+gloss: final aim; intent on
+def 1: final end or aim
+def 2: last resort or refuge
+def 3: principal object
+def 4: chief matter
+places: 13:26:7 श्रुतिपरायणाः ; 16:12:1 कामक्रोधपरायणाः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:29:7 प्राणायामपरायणाः ; 5:17:0 तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः ; 5:28:0 यतेन्द्रियमनोबुद्धिर्मुनिर्मोक्षपरायणः ; 9:34:8 मत्परायणः
+
+## VA-SAN0936  āhāra  आहार  (src DCSVA; SHARED with chapters 1-12)
+gloss: food
+def 1: taking
+def 2: fetching
+def 3: bringing near
+def 4: employing
+places: 17:7:0 आहारस्त्वपि ; 17:8:5 आहाराः ; 17:9:1 आहारा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:30:1 नियताहाराः ; 6:17:0 युक्ताहारविहारस्य
+
+## VA-SAN0940  amṛta  अमृत  (src DCSVA; SHARED with chapters 1-12)
+gloss: nectar of immortality
+def 1: collective body of immortals
+def 2: world of immortality
+def 3: heaven
+def 4: eternity
+places: 13:13:2 यज्ज्ञात्वाऽमृतमश्नुते ; 14:20:3 जन्ममृत्युजरादुःखैर्विमुक्तोऽमृतमश्नुते ; 18:37:2 परिणामेऽमृतोपमम् ; 18:38:0 विषयेन्द्रियसंयोगाद्यत्तदग्रेऽमृतोपमम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:31:0 यज्ञशिष्टामृतभुजो ; 9:19:4 अमृतं ; 10:18:10 मेऽमृतम् ; 10:27:2 माममृतोद्भवम् ; 12:20:2 धर्म्यामृतमिदं
+
+## VA-SAN0946  vimuc  विमुच्  (src DCSVA; SHARED with chapters 1-12)
+gloss: to set free; release
+def 1: to unloose
+def 2: to unharness
+def 3: to unyoke
+def 4: to take off (clothes)
+places: 14:20:3 जन्ममृत्युजरादुःखैर्विमुक्तोऽमृतमश्नुते ; 15:5:4 द्वन्द्वैर्विमुक्ताः ; 16:22:0 एतैर्विमुक्तः ; 18:35:8 विमुञ्चति ; 18:53:6 विमुच्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:32:9 विमोक्ष्यसे ; 9:28:4 विमुक्तो
+
+## VA-SAN0947  akhila  अखिल  (src DCS; SHARED with chapters 1-12)
+gloss: without a gap; complete
+def 1: without a gap
+def 2: complete
+def 3: whole
+places: 15:12:2 जगद्भासयतेऽखिलम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:33:3 कर्माखिलं ; 7:29:9 चाखिलम्
+
+## VA-SAN0953  punar  पुनर्  (src DCS; SHARED with chapters 1-12)
+gloss: again
+def 1: back
+def 2: home
+def 3: in an opposite direction
+def 4: again and again
+places: 16:13:8 पुनर्धनम् ; 17:21:4 पुनः ; 18:24:5 पुनः ; 18:40:7 पुनः ; 18:77:11 पुनः ; 18:77:12 पुनः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:35:2 पुनर्मोहमेवं ; 5:1:5 पुनर्योगं ; 8:26:8 पुनः ; 9:7:6 पुनस्तानि ; 9:8:3 पुनः ; 9:8:4 पुनः ; 9:33:1 पुनर्ब्राह्मणाः ; 11:16:8 पुनस्तवादिम् ; 11:39:7 पुनश्च ; 11:49:11 पुनस्त्वम् ; 11:50:12 पुनः
+
+## VA-SAN0956  kṛttama  कृत्तम  (src DCS; SHARED with chapters 1-12)
+gloss: (ifc.) doing most of ...
+def 1: (ifc.) doing most of ...
+places: 18:69:4 प्रियकृत्तमः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:36:4 पापकृत्तमः
+
+## VA-SAN0964  svayam  स्वयम्  (src DCSVA; SHARED with chapters 1-12)
+gloss: oneself; by oneself
+def 1: self
+def 2: one's self (applicable to all persons)
+def 3: of or by one's self spontaneously
+def 4: voluntarily
+places: 18:75:5 स्वयम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:38:6 तत्स्वयं ; 10:13:6 स्वयं ; 10:15:0 स्वयमेवात्मनाऽऽत्मानं
+
+## VA-SAN0969  saṃśaya  संशय  (src DCSVA; SHARED with chapters 1-12)
+gloss: doubt
+def 1: lying down to rest or sleep
+def 2: uncertainty
+def 3: irresolution
+def 4: hesitation
+places: 18:10:8 छिन्नसंशयः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:40:1 संशयात्मा ; 4:40:9 संशयात्मनः ; 4:41:1 ज्ञानसञ्छिन्नसंशयम् ; 4:42:4 संशयं ; 6:39:2 संशयं ; 6:39:6 संशयस्यास्य ; 8:5:11 संशयः ; 10:7:12 संशयः ; 12:8:11 संशयः
+
+## VA-SAN0970  vinaś  विनश्  (src DCS; SHARED with chapters 1-12)
+gloss: to be utterly lost; to perish
+def 1: to be utterly lost
+def 2: to perish
+def 3: to disappear
+def 4: to vanish
+places: 13:28:5 विनश्यत्स्वविनश्यन्तं ; 18:58:6 विनङ्क्ष्यसि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:40:2 विनश्यति ; 8:20:8 विनश्यति
+
+## VA-SAN0972  ajñāna  अज्ञान  (src DCS; SHARED with chapters 1-12)
+gloss: ignorance
+def 1: non-cognizance
+def 2: ignorance
+def 3: (in philosophy) spiritual ignorance
+def 4: Prakṛti
+places: 13:12:3 प्रोक्तमज्ञानं ; 14:8:0 तमस्त्वज्ञानजं ; 14:16:7 दुःखमज्ञानं ; 14:17:8 भवतोऽज्ञानमेव ; 16:4:5 अज्ञानं ; 16:15:7 इत्यज्ञानविमोहिताः ; 18:72:4 कच्चिदज्ञानसम्मोहः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:42:0 तस्मादज्ञानसम्भूतं ; 5:15:6 अज्ञानेनावृतं ; 5:16:2 तदज्ञानं ; 10:11:0 तेषामेवानुकम्पार्थमहमज्ञानजं
+
+## VA-SAN0973  hṛd  हृद्  (src DCS; SHARED with chapters 1-12)
+gloss: the heart (as the seat of feelings and emotions); soul
+def 1: the heart (as the seat of feelings and emotions)
+def 2: soul
+def 3: mind (as seat of thought and intellectual operations)
+def 4: breast
+places: 13:18:6 हृदि ; 15:15:2 हृदि ; 18:61:2 हृद्देशेऽर्जुन
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 4:42:1 हृत्स्थं ; 8:12:3 हृदि
+
+## VA-SAN0975  saṃnyāsa  संन्यास  (src DCS; SHARED with chapters 1-12)
+gloss: renunciation
+def 1: putting or throwing down
+def 2: laying aside
+def 3: resignation
+def 4: abandonment of (gen. or comp.)
+places: 18:1:2 संन्यासस्य ; 18:2:4 संन्यासं ; 18:7:2 संन्यासः ; 18:49:6 संन्यासेनाधिगच्छति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:1:2 संन्यासं ; 5:2:1 संन्यासः ; 5:2:5 कर्मसंन्यासात्कर्मयोगो ; 5:6:0 संन्यासस्तु ; 6:2:1 संन्यासमिति ; 9:28:3 संन्यासयोगयुक्तात्मा
+
+## VA-SAN0978  saṃnyāsin  संन्यासिन्  (src DCS; SHARED with chapters 1-12)
+gloss: renouncing
+def 1: laying aside
+def 2: giving up
+def 3: abandoning
+def 4: renouncing
+places: 18:12:10 संन्यासिनां
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:3:2 नित्यसंन्यासी ; 6:1:8 संन्यासी ; 6:4:5 सर्वसङ्कल्पसंन्यासी
+
+## VA-SAN0983  sthāna  स्थान  (src DCSVA; SHARED with chapters 1-12)
+gloss: place; abode
+def 1: the act of standing
+def 2: standing firmly
+def 3: being fixed or stationary
+def 4: position or posture of the body (in shooting etc.)
+places: 18:62:7 स्थानं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:5:2 स्थानं ; 8:28:12 स्थानमुपैति ; 9:18:8 स्थानं ; 11:36:2 स्थाने
+
+## VA-SAN0986  viśudh  विशुध्  (src DCS; SHARED with chapters 1-12)
+gloss: become pure
+def 1: to become perfectly pure (esp. in ritual sense)
+def 2: to become clear (said of the senses)
+def 3: (in alg.) to remain naught
+places: 18:51:1 विशुद्धया
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:7:1 विशुद्धात्मा
+
+## VA-SAN0996  dhāray  धारय्  (src DCSVA; SHARED with chapters 1-12)
+gloss: hold; keep; maintain
+def 1: to hold
+def 2: to keep
+def 3: to possess
+def 4: to maintain
+places: 15:13:3 धारयाम्यहमोजसा ; 18:33:2 धारयते ; 18:34:4 धारयतेऽर्जुन
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:9:4 धारयन् ; 6:13:2 धारयन्नचलं ; 7:5:8 धार्यते
+
+## VA-SAN1000  kāya  काय  (src DCS; SHARED with chapters 1-12)
+gloss: body
+def 1: the body
+def 2: the trunk of a tree
+def 3: the body of a lute (the whole except the wires)
+def 4: assemblage
+places: 18:8:2 कायक्लेशभयात्त्यजेत् ; 18:52:2 यतवाक्कायमानसः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:11:0 कायेन ; 6:13:1 कायशिरोग्रीवं ; 11:44:2 कायम्
+
+## VA-SAN1003  kāmakāra  कामकार  (src DCSVA; SHARED with chapters 1-12)
+gloss: acting on desire
+def 1: the act of following one's own inclinations
+def 2: spontaneous deed
+def 3: voluntary action
+def 4: acting of one's own free will
+places: 16:23:3 कामकारतः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:12:6 कामकारेण
+
+## VA-SAN1008  saṃyoga  संयोग  (src DCSVA; SHARED with chapters 1-12)
+gloss: union; contact
+def 1: conjunction
+def 2: combination
+def 3: union
+def 4: absorption
+places: 13:27:3 क्षेत्रक्षेत्रज्ञसंयोगात्तद्विद्धि ; 18:38:0 विषयेन्द्रियसंयोगाद्यत्तदग्रेऽमृतोपमम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:14:8 कर्मफलसंयोगं ; 6:23:2 दुःखसंयोगवियोगं ; 6:43:2 बुद्धिसंयोगं
+
+## VA-SAN1013  āditya  आदित्य  (src DCS; SHARED with chapters 1-12)
+gloss: sun
+def 1: name of seven deities of the heavenly sphere
+def 2: name of a god in general
+def 3: name of Sūrya (the sun)
+def 4: name of Viṣṇu
+places: 15:12:0 यदादित्यगतं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:16:5 तेषामादित्यवज्ज्ञानं ; 8:9:3 धातारमचिन्त्यरूपमादित्यवर्णं ; 10:21:0 आदित्यानामहं ; 11:6:0 पश्यादित्यान्वसून्रुद्रानश्विनौ ; 11:22:0 रुद्रादित्या
+
+## VA-SAN1014  prakāśay  प्रकाशय्  (src DCSVA; SHARED with chapters 1-12)
+gloss: to illuminate; make visible
+def 1: to make visible
+def 2: to cause to appear or shine
+def 3: to illumine
+def 4: to irradiate
+places: 13:34:1 प्रकाशयत्येकः ; 13:34:9 प्रकाशयति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:16:6 प्रकाशयति
+
+## VA-SAN1019  sampad  सम्पद्  (src DCSVA; SHARED with chapters 1-12)
+gloss: be endowed with
+def 1: to turn out well
+def 2: to accrue to
+def 3: to amount to
+def 4: to meet with
+places: 13:31:7 संपद्यते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:18:0 विद्याविनयसम्पन्ने
+
+## VA-SAN1020  go  गो  (src DCS; SHARED with chapters 1-12)
+gloss: cow
+def 1: an ox
+def 2: cattle
+def 3: a herd of cattle
+def 4: milk
+places: 15:13:0 गामाविश्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:18:2 गवि
+
+## VA-SAN1024  sarga  सर्ग  (src DCSVA; SHARED with chapters 1-12)
+gloss: creation; the created world
+def 1: letting go
+def 2: discharging
+def 3: voiding (as excrement)
+def 4: starting (a race-horse)
+places: 14:2:4 सर्गेऽपि ; 16:6:1 भूतसर्गौ
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:19:2 सर्गो ; 7:27:5 सर्गे ; 10:32:0 सर्गाणामादिरन्तश्च
+
+## VA-SAN1029  apriya  अप्रिय  (src DCS; SHARED with chapters 1-12)
+gloss: disagreeable
+def 1: disagreeable
+def 2: disliked
+def 3: unkind
+def 4: unfriendly
+places: 14:24:3 तुल्यप्रियाप्रियो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:20:4 चाप्रियम्
+
+## VA-SAN1030  sthira  स्थिर  (src DCSVA; SHARED with chapters 1-12)
+gloss: firm; steady
+def 1: firm
+def 2: hard
+def 3: solid
+def 4: compact
+places: 17:8:3 स्थिरा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:20:5 स्थिरबुद्धिरसंमूढो ; 6:11:3 स्थिरमासनमात्मनः ; 6:13:3 स्थिरः ; 6:33:11 स्थिराम् ; 12:9:6 स्थिरम् ; 12:19:4 स्थिरमतिर्भक्तिमान्मे
+
+## VA-SAN1031  asaṃmūḍha  असंमूढ  (src DCSVA; SHARED with chapters 1-12)
+gloss: not confused
+def 1: not confused
+def 2: deliberate
+places: 15:19:1 मामेवमसंमूढो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:20:5 स्थिरबुद्धिरसंमूढो ; 10:3:5 असम्मूढः
+
+## VA-SAN1035  yoni  योनि  (src DCSVA; SHARED with chapters 1-12)
+gloss: source; womb
+def 1: the womb
+def 2: uterus
+def 3: vulva
+def 4: vagina
+places: 13:22:7 सदसद्योनिजन्मसु ; 14:3:1 योनिर्महद्ब्रह्म ; 14:4:0 सर्वयोनिषु ; 14:4:7 महद्योनिरहं ; 14:15:7 मूढयोनिषु ; 16:19:5 योनिषु ; 16:20:1 योनिमापन्ना
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:22:4 दुःखयोनय ; 7:6:0 एतद्योनीनि ; 9:32:6 पापयोनयः
+
+## VA-SAN1041  antar  अन्तर्  (src DCS; SHARED with chapters 1-12)
+gloss: inside
+def 1: within
+def 2: between
+def 3: amongst
+def 4: in the middle
+places: 13:16:0 बहिरन्तश्च ; 17:6:4 चैवान्तःशरीरस्थं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:24:0 योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव ; 8:22:6 यस्यान्तःस्थानि
+
+## VA-SAN1043  jyotis  ज्योतिस्  (src DCS; SHARED with chapters 1-12)
+gloss: light
+def 1: light
+def 2: brightness (of the sky)
+def 3: fire
+def 4: flash of lightning
+places: 13:18:0 ज्योतिषामपि ; 13:18:1 तज्ज्योतिस्तमसः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:24:0 योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव ; 8:24:0 अग्निर्ज्योतिरहः ; 8:25:7 ज्योतिर्योगी ; 10:21:1 विष्णुर्ज्योतिषां
+
+## VA-SAN1044  ṛṣi  ऋषि  (src DCSVA; SHARED with chapters 1-12)
+gloss: sage; seer
+def 1: a singer of sacred hymns
+def 2: an inspired poet or sage
+def 3: any person who alone or with others invokes the deities in rhythmical speech or song of a sacred character
+def 4: a saint or sanctified sage in general
+places: 13:5:0 ऋषिभिर्बहुधा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:25:1 ब्रह्मनिर्वाणमृषयः ; 10:2:6 महर्षयः ; 10:2:9 महर्षीणां ; 10:6:0 महर्षयः ; 10:13:0 आहुस्त्वामृषयः ; 10:13:2 देवर्षिर्नारदस्तथा ; 10:25:0 महर्षीणां ; 10:26:2 देवर्षीणां ; 11:15:9 कमलासनस्थमृषींश्च ; 11:21:9 महर्षिसिद्धसङ्घाः
+
+## VA-SAN1049  bahis  बहिस्  (src DCSVA; SHARED with chapters 1-12)
+gloss: outside; outwards
+def 1: forth
+def 2: outwards
+def 3: outside (a house)
+def 4: apart from
+places: 13:16:0 बहिरन्तश्च
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:27:1 बहिर्बाह्यांश्चक्षुश्चैवान्तरे
+
+## VA-SAN1050  cakṣus  चक्षुस्  (src DCS; SHARED with chapters 1-12)
+gloss: eye
+def 1: faculty of seeing
+def 2: sight
+def 3: a look
+def 4: the eye
+places: 13:35:1 ज्ञानचक्षुषा ; 15:9:1 चक्षुः ; 15:10:9 ज्ञानचक्षुषः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:27:1 बहिर्बाह्यांश्चक्षुश्चैवान्तरे ; 11:8:5 स्वचक्षुषा ; 11:8:9 चक्षुः
+
+## VA-SAN1051  antara  अन्तर  (src DCSVA; SHARED with chapters 1-12)
+gloss: interval; space between
+def 1: the interior
+def 2: a hole
+def 3: opening
+def 4: the interior part of a thing
+places: 13:35:0 क्षेत्रक्षेत्रज्ञयोरेवमन्तरं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:27:1 बहिर्बाह्यांश्चक्षुश्चैवान्तरे ; 11:20:0 द्यावापृथिव्योरिदमन्तरं ; 11:27:7 दशनान्तरेषु
+
+## VA-SAN1056  mokṣa  मोक्ष  (src DCS; SHARED with chapters 1-12)
+gloss: final emancipation
+def 1: emancipation
+def 2: liberation
+def 3: release from
+def 4: release from worldly existence or transmigration
+places: 13:35:2 भूतप्रकृतिमोक्षं ; 17:25:6 मोक्षकाङ्क्षिभिः ; 18:30:7 मोक्षं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:28:0 यतेन्द्रियमनोबुद्धिर्मुनिर्मोक्षपरायणः ; 7:29:0 जरामरणमोक्षाय
+
+## VA-SAN1057  icchā  इच्छा  (src DCS; SHARED with chapters 1-12)
+gloss: desire
+def 1: wish
+def 2: desire
+def 3: inclination
+def 4: (in math.) a question or problem
+places: 13:7:0 इच्छा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:28:1 विगतेच्छाभयक्रोधो ; 7:27:0 इच्छाद्वेषसमुत्थेन
+
+## VA-SAN1058  sadā  सदा  (src DCS; SHARED with chapters 1-12)
+gloss: always
+def 1: always
+def 2: ever
+def 3: every time
+def 4: continually
+places: 18:56:1 सदा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 5:28:3 सदा ; 6:15:1 सदाऽऽत्मानं ; 6:28:1 सदाऽऽत्मानं ; 8:6:9 सदा ; 10:17:3 सदा
+
+## VA-SAN1065  āruh  आरुह्  (src DCS; SHARED with chapters 1-12)
+gloss: to ascend; to mount
+def 1: to ascend
+def 2: to mount
+def 3: to bestride
+def 4: to rise up
+places: 18:61:5 यन्त्रारूढानि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:3:3 योगारूढस्य ; 6:4:6 योगारूढस्तदोच्यते
+
+## VA-SAN1066  śama  शम  (src DCS; SHARED with chapters 1-12)
+gloss: tranquillity; rest
+def 1: tranquillity
+def 2: rest
+def 3: equanimity
+def 4: quietism
+places: 18:42:0 शमो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:3:5 शमः ; 10:4:4 शमः ; 11:24:12 शमं
+
+## VA-SAN1067  anuṣañj  अनुषञ्ज्  (src DCS; SHARED with chapters 1-12)
+gloss: to cling to; to adhere
+def 1: to cling to
+def 2: to adhere
+def 3: to be attached to
+def 4: to be added (as some words to a statement)
+places: 18:10:4 नानुषज्जते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:4:4 कर्मस्वनुषज्जते
+
+## VA-SAN1073  paramātman  परमात्मन्  (src DCSVA; SHARED with chapters 1-12)
+gloss: the supreme Self
+def 1: all the heart
+def 2: the Supreme spirit
+places: 13:23:5 परमात्मेति ; 13:32:0 अनादित्वान्निर्गुणत्वात्परमात्माऽयमव्ययः ; 15:17:2 परमात्मेत्युदाहृतः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:7:2 परमात्मा
+
+## VA-SAN1074  samādhā  समाधा  (src DCSVA; SHARED with chapters 1-12)
+gloss: to compose; fix (the mind)
+def 1: to place or put or hold or fix together
+def 2: to compose
+def 3: to set right
+def 4: to repair
+places: 17:11:5 समाधाय
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:7:3 समाहितः ; 12:9:2 समाधातुं
+
+## VA-SAN1075  māna  मान  (src DCSVA; SHARED with chapters 1-12)
+gloss: honour
+def 1: opinion
+def 2: notion
+def 3: conception
+def 4: idea
+places: 14:25:0 मानापमानयोस्तुल्यस्तुल्यो ; 16:10:2 दम्भमानमदान्विताः ; 16:17:2 धनमानमदान्विताः ; 17:18:0 सत्कारमानपूजार्थं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:7:6 मानापमानयोः ; 12:18:6 मानपमानयोः
+
+## VA-SAN1076  apamāna  अपमान  (src DCS; SHARED with chapters 1-12)
+gloss: disrespect; contempt
+def 1: disrespect
+def 2: contempt
+def 3: disgrace
+places: 14:25:0 मानापमानयोस्तुल्यस्तुल्यो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:7:6 मानापमानयोः ; 12:18:6 मानपमानयोः
+
+## VA-SAN1077  kūṭastha  कूटस्थ  (src DCSVA; SHARED with chapters 1-12)
+gloss: unchanging; immovable
+def 1: standing at the top
+def 2: keeping the highest position
+def 3: standing in a multitude of or in the midst of
+def 4: immovable
+places: 15:16:9 कूटस्थोऽक्षर
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:8:1 कूटस्थो ; 12:3:5 कूटस्थमचलं
+
+## VA-SAN1078  loṣṭa  लोष्ट  (src DCS; SHARED with chapters 1-12)
+gloss: a lump of earth or clay; clod
+def 1: a lump of earth or clay
+def 2: clod
+def 3: a particular object serving as a mark
+places: 14:24:2 समलोष्टाश्मकाञ्चनः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:8:6 समलोष्टाश्मकाञ्चनः
+
+## VA-SAN1079  aśman  अश्मन्  (src DCS; SHARED with chapters 1-12)
+gloss: a stone; rock
+def 1: a stone
+def 2: rock
+def 3: a precious stone
+def 4: any instrument made of stone (as a hammer etc.)
+places: 14:24:2 समलोष्टाश्मकाञ्चनः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:8:6 समलोष्टाश्मकाञ्चनः
+
+## VA-SAN1080  kāñcana  काञ्चन  (src DCS; SHARED with chapters 1-12)
+gloss: gold; money
+def 1: gold
+def 2: money
+def 3: wealth
+def 4: property
+places: 14:24:2 समलोष्टाश्मकाञ्चनः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:8:6 समलोष्टाश्मकाञ्चनः
+
+## VA-SAN1081  udāsīna  उदासीन  (src DCSVA; SHARED with chapters 1-12)
+gloss: neutral; indifferent
+def 1: a stranger
+def 2: neutral
+def 3: one who is neither friend nor foe
+def 4: a stoic
+places: 14:23:0 उदासीनवदासीनो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:9:0 सुहृन्मित्रार्युदासीनमध्यस्थद्वेष्यबन्धुषु
+
+## VA-SAN1087  deśa  देश  (src DCSVA; SHARED with chapters 1-12)
+gloss: place; region
+def 1: point
+def 2: region
+def 3: spot
+def 4: place
+places: 13:11:3 विविक्तदेशसेवित्वमरतिर्जनसंसदि ; 17:20:3 देशे ; 17:22:0 अदेशकाले ; 18:61:2 हृद्देशेऽर्जुन
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:11:1 देशे
+
+## VA-SAN1090  ati  अति  (src DCS; SHARED with chapters 1-12)
+gloss: very; extremely
+def 1: very
+def 2: extremely
+places: 17:9:0 कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः ; 18:77:3 रूपमत्यद्भुतं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:11:4 नात्युच्छ्रितं ; 6:11:5 नातिनीचं ; 6:16:5 चातिस्वप्नशीलस्य
+
+## VA-SAN1097  ekāgra  एकाग्र  (src DCS; SHARED with chapters 1-12)
+gloss: one-pointed; having one point
+def 1: one-pointed
+def 2: having one point
+def 3: fixing one's attention upon one point or object
+def 4: closely attentive
+places: 18:72:2 त्वयैकाग्रेण
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:12:0 तत्रैकाग्रं
+
+## VA-SAN1099  śiras  शिरस्  (src DCS; SHARED with chapters 1-12)
+gloss: the head; skull
+def 1: the head
+def 2: skull
+def 3: the upper end or highest part of anything
+def 4: top
+places: 13:14:2 तत्सर्वतोऽक्षिशिरोमुखम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:13:1 कायशिरोग्रीवं ; 11:14:6 शिरसा
+
+## VA-SAN1103  agra  अग्र  (src DCS; SHARED with chapters 1-12)
+gloss: foremost point or part; tip
+def 1: foremost point or part
+def 2: tip
+def 3: front
+def 4: uppermost part
+places: 18:37:0 यत्तदग्रे ; 18:38:0 विषयेन्द्रियसंयोगाद्यत्तदग्रेऽमृतोपमम् ; 18:39:0 यदग्रे
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:13:5 नासिकाग्रं
+
+## VA-SAN1111  svapna  स्वप्न  (src DCS; SHARED with chapters 1-12)
+gloss: sleep; sleeping
+def 1: sleep
+def 2: sleeping
+def 3: sleepiness
+def 4: drowsiness
+places: 18:35:1 स्वप्नं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:16:5 चातिस्वप्नशीलस्य ; 6:17:3 युक्तस्वप्नावबोधस्य
+
+## VA-SAN1114  ceṣṭā  चेष्टा  (src DCSVA; SHARED with chapters 1-12)
+gloss: activity; effort
+def 1: moving any limb
+def 2: gesture
+def 3: action
+def 4: activity
+places: 18:14:7 पृथक्चेष्टा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:17:1 युक्तचेष्टस्य
+
+## VA-SAN1120  iṅg  इङ्ग्  (src DCSVA; SHARED with chapters 1-12)
+gloss: move; stir; flicker
+def 1: to go
+def 2: to go to or towards
+def 3: to move or agitate
+def 4: (in Gr.) to divide or separate the members of a compound word
+places: 14:23:8 नेङ्गते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:19:3 नेङ्गते
+
+## VA-SAN1122  yatra  यत्र  (src DCS; SHARED with chapters 1-12)
+gloss: where; wherein
+def 1: where
+def 2: wherein
+def 3: wherever
+def 4: whither
+places: 18:36:7 यत्र ; 18:78:0 यत्र ; 18:78:3 यत्र
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:20:0 यत्रोपरमते ; 6:20:4 यत्र ; 6:21:4 यत्र ; 8:23:0 यत्र
+
+## VA-SAN1132  prabhava  प्रभव  (src DCS; SHARED with chapters 1-12)
+gloss: production; source
+def 1: production
+def 2: source
+def 3: origin
+def 4: cause of existence (as father or mother)
+places: 18:41:6 स्वभावप्रभवैर्गुणैः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:24:0 सङ्कल्पप्रभावान्कामांस्त्यक्त्वा ; 7:6:6 प्रभवः ; 9:18:6 प्रभवः ; 10:2:4 प्रभवं ; 10:8:2 प्रभवो
+
+## VA-SAN1133  aśeṣatas  अशेषतस्  (src DCS; SHARED with chapters 1-12)
+gloss: totally; without remainder
+def 1: totally
+def 2: without remainder
+places: 18:11:5 कर्माण्यशेषतः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:24:1 सर्वानशेषतः ; 6:39:4 छेत्तुमर्हस्यशेषतः ; 7:2:3 वक्ष्याम्यशेषतः
+
+## VA-SAN1134  grāma  ग्राम  (src DCSVA; SHARED with chapters 1-12)
+gloss: multitude; collection
+def 1: an inhabited place
+def 2: village
+def 3: hamlet
+def 4: the collective inhabitants of a place
+places: 17:6:2 भूतग्राममचेतसः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:24:2 मनसैवेन्द्रियग्रामं ; 8:19:0 भूतग्रामः ; 9:8:5 भूतग्राममिमं ; 12:4:0 संनियम्येन्द्रियग्रामं
+
+## VA-SAN1137  dhṛti  धृति  (src DCSVA; SHARED with chapters 1-12)
+gloss: firmness; steadiness
+def 1: holding
+def 2: seizing
+def 3: keeping
+def 4: supporting
+places: 13:7:5 धृतिः ; 16:3:2 धृतिः ; 18:26:1 धृत्युत्साहसमन्वितः ; 18:29:1 धृतेश्चैव ; 18:33:0 धृत्या ; 18:33:5 धृतिः ; 18:34:3 धृत्या ; 18:35:10 धृतिः ; 18:43:2 धृतिर्दाक्ष्यं ; 18:51:3 धृत्याऽऽत्मानं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:25:2 धृतिगृहीतया ; 10:34:7 धृतिः ; 11:24:9 धृतिं
+
+## VA-SAN1139  yatas  यतस्  (src DCS; SHARED with chapters 1-12)
+gloss: from which or what; whence
+def 1: from which or what
+def 2: whence
+def 3: whereof
+def 4: wherefrom
+places: 13:4:5 यतश्च ; 15:4:11 यतः ; 18:46:0 यतः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:26:0 यतो ; 6:26:1 यतो
+
+## VA-SAN1148  īkṣ  ईक्ष्  (src DCS; SHARED with chapters 1-12)
+gloss: to see; to look
+def 1: to see
+def 2: to look
+def 3: to view
+def 4: to behold
+places: 18:20:2 भावमव्ययमीक्षते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:29:3 ईक्षते
+
+## VA-SAN1149  darśana  दर्शन  (src DCS; SHARED with chapters 1-12)
+gloss: seeing; observing
+def 1: seeing
+def 2: observing
+def 3: looking
+def 4: noticing
+places: 13:12:1 तत्त्वज्ञानार्थदर्शनम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:29:6 समदर्शनः ; 11:10:0 अनेकवक्त्रनयनमनेकाद्भुतदर्शनम् ; 11:52:9 दर्शनकाङ्क्षिणः
+
+## VA-SAN1150  sarvathā  सर्वथा  (src DCS; SHARED with chapters 1-12)
+gloss: in everyway; in every respect
+def 1: in everyway
+def 2: in every respect
+def 3: by all means (often joined with sarvatra and sarvadā)
+def 4: in whatever way
+places: 13:24:8 सर्वथा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:31:4 सर्वथा
+
+## VA-SAN1152  balavat  बलवत्  (src DCS; SHARED with chapters 1-12)
+gloss: possessing power; powerful
+def 1: possessing power
+def 2: powerful
+def 3: mighty
+def 4: strong
+places: 16:14:8 बलवान्सुखी
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:34:5 बलवद्‌ ; 7:11:1 बलवतामस्मि
+
+## VA-SAN1153  dṛḍha  दृढ  (src DCS; SHARED with chapters 1-12)
+gloss: fixed; firm
+def 1: fixed
+def 2: firm
+def 3: hard
+def 4: strong
+places: 15:3:10 दृढेन
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:34:6 दृढम् ; 7:28:9 दृढव्रताः ; 9:14:4 दृढव्रताः ; 12:14:4 दृढनिश्चयः
+
+## VA-SAN1157  cala  चल  (src DCS; SHARED with chapters 1-12)
+gloss: moving; trembling
+def 1: moving
+def 2: trembling
+def 3: shaking
+def 4: loose
+places: 17:18:9 चलमध्रुवम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:35:5 चलम्
+
+## VA-SAN1158  abhyāsa  अभ्यास  (src DCSVA; SHARED with chapters 1-12)
+gloss: practice
+def 1: the act of adding anything
+def 2: (in Gr.) "what is prefixed"
+def 3: the first syllable of a reduplicated radical
+def 4: reduplication
+places: 18:36:6 अभ्यासाद्रमते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:35:6 अभ्यासेन ; 6:44:0 पूर्वाभ्यासेन ; 8:8:0 अभ्यासयोगयुक्तेन ; 12:9:7 अभ्यासयोगेन ; 12:10:0 अभ्यासेऽप्यसमर्थोऽसि ; 12:12:2 ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं
+
+## VA-SAN1159  vairāgya  वैराग्य  (src DCSVA; SHARED with chapters 1-12)
+gloss: dispassion
+def 1: change or loss of colour
+def 2: growing pale
+def 3: disgust
+def 4: aversion
+places: 13:9:1 वैराग्यमनहङ्कार ; 18:52:5 वैराग्यं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:35:9 वैराग्येण
+
+## VA-SAN1162  mati  मति  (src DCSVA; SHARED with chapters 1-12)
+gloss: opinion; thought
+def 1: devotion
+def 2: prayer
+def 3: worship
+def 4: hymn
+places: 18:70:10 मतिः ; 18:78:9 नीतिर्मतिर्मम
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:36:5 मतिः ; 12:19:4 स्थिरमतिर्भक्तिमान्मे
+
+## VA-SAN1165  śraddhā  श्रद्धा  (src DCS; SHARED with chapters 1-12)
+gloss: faith; confidence
+def 1: faith
+def 2: confidence
+def 3: trustfulness
+def 4: faithfulness
+places: 17:1:5 श्रद्धयाऽन्विताः ; 17:2:3 श्रद्धा ; 17:3:2 श्रद्धा ; 17:3:5 श्रद्धामयोऽयं ; 17:3:8 यच्छ्रद्धः ; 17:13:2 श्रद्धाविरहितं ; 17:17:0 श्रद्धया
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:37:3 श्रद्धयोपेतो ; 7:21:6 श्रद्धयाऽर्चितुमिच्छति ; 7:21:9 श्रद्धां ; 7:22:2 श्रद्धया ; 9:23:2 श्रद्धयाऽन्विताः ; 12:2:7 श्रद्धया
+
+## VA-SAN1166  kaccit  कच्चित्  (src DCS; SHARED with chapters 1-12)
+gloss: (interrogative particle)
+def 1: (interrogative particle)
+places: 18:72:0 कच्चिदेतच्छ्रुतं ; 18:72:4 कच्चिदज्ञानसम्मोहः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:38:0 कच्चिन्नोभयविभ्रष्टश्छिन्नाभ्रमिव
+
+## VA-SAN1169  apratiṣṭha  अप्रतिष्ठ  (src DCSVA; SHARED with chapters 1-12)
+gloss: without firm ground; unstable
+def 1: having no solid ground
+def 2: no value
+def 3: fluctuating
+def 4: unsafe
+places: 16:8:0 असत्यमप्रतिष्ठं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:38:2 अप्रतिष्ठो
+
+## VA-SAN1176  puṇya  पुण्य  (src DCSVA; SHARED with chapters 1-12)
+gloss: virtuous; meritorious
+def 1: auspicious
+def 2: propitious
+def 3: fair
+def 4: pleasant
+places: 18:71:6 शुभांल्लोकान्प्राप्नुयात्पुण्यकर्मणाम् ; 18:76:4 पुण्यं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:41:1 पुण्यकृतां ; 7:9:0 पुण्यो ; 7:28:4 पुण्यकर्मणाम् ; 8:28:5 यत्पुण्यफलं ; 9:20:8 पुण्यमासाद्य ; 9:33:2 पुण्या
+
+## VA-SAN1187  ativṛt  अतिवृत्  (src DCS; SHARED with chapters 1-12)
+gloss: to pass beyond; to surpass
+def 1: to pass beyond
+def 2: to surpass
+def 3: to cross
+def 4: to get over
+places: 14:21:7 चैतांस्त्रीन्गुणानतिवर्तते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:44:7 शब्दब्रह्मातिवर्तते
+
+## VA-SAN1190  aneka  अनेक  (src DCS; SHARED with chapters 1-12)
+gloss: not one; many
+def 1: not one
+def 2: many
+def 3: much
+def 4: separated
+places: 16:16:0 अनेकचित्तविभ्रान्ता
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 6:45:3 अनेकजन्मसंसिद्धस्ततो ; 11:10:0 अनेकवक्त्रनयनमनेकाद्भुतदर्शनम् ; 11:10:1 अनेकदिव्याभरणं ; 11:10:2 दिव्यानेकोद्यतायुधम् ; 11:16:0 अनेकबाहूदरवक्त्रनेत्रम् ; 11:24:2 दीप्तमनेकवर्णम्
+
+## VA-SAN1199  sidh  सिध्  (src DCSVA; SHARED with chapters 1-12)
+gloss: succeed; become perfect
+def 1: to be accomplished or fulfilled or effected or settled
+def 2: to be successful
+def 3: to succeed
+def 4: to hit a mark
+places: 16:14:7 सिद्धोऽहं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:3:5 सिद्धानां
+
+## VA-SAN1203  itas  इतस्  (src DCS; SHARED with chapters 1-12)
+gloss: from hence; hence
+def 1: from hence
+def 2: hence
+def 3: here
+places: 14:1:10 सिद्धिमितो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:5:0 अपरेयमितस्त्वन्यां
+
+## VA-SAN1204  jīva  जीव  (src DCS; SHARED with chapters 1-12)
+gloss: life
+def 1: anything living
+def 2: life
+def 3: existence
+def 4: any living being
+places: 15:7:1 जीवलोके ; 15:7:2 जीवभूतः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:5:5 जीवभूतां
+
+## VA-SAN1205  jagant  जगन्त्  (src DCS; SHARED with chapters 1-12)
+gloss: universe
+def 1: that which is alive
+def 2: men and animals
+def 3: the world
+def 4: people
+places: 15:12:2 जगद्भासयतेऽखिलम् ; 16:8:2 जगदाहुरनीश्वरम् ; 16:9:5 जगतोऽहिताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:5:9 जगत् ; 7:6:5 जगतः ; 7:13:2 जगत् ; 8:26:3 जगतः ; 9:4:3 जगदव्यक्तमूर्तिना ; 9:10:6 जगद्विपरिवर्तते ; 9:17:1 जगतो ; 10:42:8 जगत् ; 11:7:1 जगत्कृत्स्नं ; 11:13:1 जगत्कृत्स्नं ; 11:30:5 जगत्समग्रम् ; 11:36:6 जगत्प्रहृष्यत्यनुरज्यते
+
+## VA-SAN1207  pralaya  प्रलय  (src DCS; SHARED with chapters 1-12)
+gloss: annihilation
+def 1: dissolution
+def 2: reabsorption
+def 3: destruction
+def 4: annihilation
+places: 14:2:6 प्रलये ; 14:14:4 प्रलयं ; 14:15:1 प्रलयं ; 16:11:2 प्रलयान्तामुपाश्रिताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:6:7 प्रलयस्तथा ; 9:18:7 प्रलयः
+
+## VA-SAN1212  gaṇa  गण  (src DCSVA; SHARED with chapters 1-12)
+gloss: multitude; series
+def 1: a flock
+def 2: troop
+def 3: multitude
+def 4: number
+places: 17:4:4 प्रेतान्भूतगणांश्चान्ये
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:7:8 मणिगणा ; 10:2:3 सुरगणाः
+
+## VA-SAN1215  sūrya  सूर्य  (src DCS; SHARED with chapters 1-12)
+gloss: sun
+def 1: the sun or its deity
+def 2: a symbolical expression for the number "twelve" (in allusion to the sun in the 12 signs of the zodiac)
+def 3: the swallow-wort
+places: 15:6:2 सूर्यो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:8:3 शशिसूर्ययोः ; 11:12:1 सूर्यसहस्रस्य ; 11:19:2 शशिसूर्यनेत्रम्
+
+## VA-SAN1217  pauruṣa  पौरुष  (src DCS; SHARED with chapters 1-12)
+gloss: manhood
+def 1: manhood
+def 2: virility (opp. to strītva)
+def 3: manliness
+def 4: manly strength or courage or deed
+places: 18:25:4 पौरुषम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:8:8 पौरुषं
+
+## VA-SAN1219  gandha  गन्ध  (src DCS; SHARED with chapters 1-12)
+gloss: smell
+def 1: smell
+def 2: odour
+def 3: a fragrant substance
+def 4: fragrance
+places: 15:8:5 वायुर्गन्धानिवाशयात्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:9:1 गन्धः ; 11:11:1 दिव्यगन्धानुलेपनम्
+
+## VA-SAN1220  tejas  तेजस्  (src DCS; SHARED with chapters 1-12)
+gloss: luminosity; brilliance
+def 1: the sharp edge (of a knife etc.)
+def 2: point or top of a flame or ray
+def 3: glow
+def 4: glare
+places: 15:12:1 तेजो ; 15:12:5 तत्तेजो ; 16:3:0 तेजः ; 18:43:1 तेजो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:9:4 तेजश्चास्मि ; 7:10:7 तेजस्तेजस्विनामहम् ; 10:36:2 तेजस्तेजस्विनामहम् ; 10:41:6 तेजोंऽशसम्भवम् ; 11:17:4 तेजोराशिं ; 11:19:6 स्वतेजसा ; 11:30:4 तेजोभिरापूर्य ; 11:47:7 तेजोमयं
+
+## VA-SAN1223  bīja  बीज  (src DCS; SHARED with chapters 1-12)
+gloss: seed
+def 1: seed (of plants)
+def 2: semen (of men and animals)
+def 3: seed-corn
+def 4: grain
+places: 14:4:8 बीजप्रदः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:10:0 बीजं ; 9:18:10 बीजमव्ययम् ; 10:39:2 बीजं
+
+## VA-SAN1225  vivarjay  विवर्जय्  (src DCS; SHARED with chapters 1-12)
+gloss: get rid of; refrain from
+def 1: to exclude
+def 2: to avoid
+def 3: to shun
+def 4: to abandon
+places: 13:15:1 सर्वेन्द्रियविवर्जितम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:11:2 कामरागविवर्जितम् ; 12:18:9 सङ्गविवर्जितः
+
+## VA-SAN1227  sāttvika  सात्त्विक  (src DCSVA; SHARED with chapters 1-12)
+gloss: of the quality sattva
+def 1: spirited
+def 2: vigorous
+def 3: energetic
+def 4: relating to or endowed with the quality Sattva
+places: 14:16:2 सात्त्विकं ; 17:2:7 सात्त्विकी ; 17:4:1 सात्त्विका ; 17:8:6 सात्त्विकप्रियाः ; 17:11:7 सात्त्विकः ; 17:17:6 सात्त्विकं ; 17:20:9 सात्त्विकं ; 18:9:10 सात्त्विको ; 18:20:7 सात्त्विकम् ; 18:23:5 यत्तत्सात्त्विकमुच्यते ; 18:26:4 सात्त्विक ; 18:30:14 सात्त्विकी ; 18:33:8 सात्त्विकी ; 18:37:4 सात्त्विकं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:12:2 सात्त्विका
+
+## VA-SAN1228  rājasa  राजस  (src DCSVA; SHARED with chapters 1-12)
+gloss: of the quality rajas; passionate
+def 1: belonging or relating to the quality rajas
+def 2: endowed with or influenced by the quality of passion
+places: 14:18:5 राजसाः ; 17:2:8 राजसी ; 17:4:3 राजसाः ; 17:9:2 राजसस्येष्टा ; 17:12:11 राजसम् ; 17:18:8 राजसं ; 17:21:9 राजसं ; 18:8:5 राजसं ; 18:21:9 राजसम् ; 18:24:8 तद्राजसमुदाहृतम् ; 18:27:5 राजसः ; 18:31:10 राजसी ; 18:34:10 राजसी ; 18:38:4 राजसं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:12:4 राजसास्तामसाश्च
+
+## VA-SAN1229  tāmasa  तामस  (src DCSVA; SHARED with chapters 1-12)
+gloss: of the quality tamas
+def 1: dark
+def 2: appertaining to or affected by the quality tamas
+def 3: ignorant
+def 4: various
+places: 14:18:9 तामसाः ; 17:2:10 तामसी ; 17:4:6 तामसा ; 17:10:9 तामसप्रियम् ; 17:13:4 तामसं ; 17:19:6 तत्तामसमुदाहृतम् ; 17:22:4 तत्तामसमुदाहृतम् ; 18:7:6 परित्यागस्तामसः ; 18:22:6 तत्तामसमुदाहृतम् ; 18:25:7 यत्तत्तामसमुच्यते ; 18:28:9 तामस ; 18:32:11 तामसी ; 18:35:13 तामसी ; 18:39:6 तत्तामसमुदाहृतम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:12:4 राजसास्तामसाश्च
+
+## VA-SAN1231  tṛ  तृ  (src DCS; SHARED with chapters 1-12)
+gloss: overcome
+def 1: to pass across or over
+def 2: to cross over (a river)
+def 3: to sail across
+def 4: to float
+places: 18:58:2 मत्प्रसादात्तरिष्यसि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:14:10 तरन्ति
+
+## VA-SAN1233  adhama  अधम  (src DCS; SHARED with chapters 1-12)
+gloss: worst
+def 1: lowest
+def 2: vilest
+def 3: worst
+def 4: very low or vile or bad (often ifc)
+places: 16:19:3 नराधमान् ; 16:20:8 यान्त्यधमां
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:15:5 नराधमाः
+
+## VA-SAN1234  āsura  आसुर  (src DCSVA; SHARED with chapters 1-12)
+gloss: demoniac; of the Asuras
+def 1: spiritual
+def 2: divine
+def 3: belonging or devoted to evil spirits
+def 4: belonging or relating to the Asuras
+places: 16:4:8 सम्पदमासुरीम् ; 16:5:2 निबन्धायासुरी ; 16:6:3 आसुर ; 16:6:9 आसुरं ; 16:7:6 विदुरासुराः ; 16:19:4 क्षिपाम्यजस्रमशुभानासुरीष्वेव ; 16:20:0 आसुरीं ; 17:6:5 तान्विद्ध्यासुरनिश्चयान्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:15:7 आसुरं ; 9:12:4 राक्षसीमासुरीं
+
+## VA-SAN1235  caturvidha  चतुर्विध  (src DCS; SHARED with chapters 1-12)
+gloss: quadruple
+def 1: fourfold
+def 2: of 4 sorts or kinds
+places: 15:14:7 चतुर्विधम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:16:0 चतुर्विधा
+
+## VA-SAN1239  bhakti  भक्ति  (src DCSVA; SHARED with chapters 1-12)
+gloss: devotion
+def 1: distribution
+def 2: partition
+def 3: separation
+def 4: a division
+places: 13:11:2 भक्तिरव्यभिचारिणी ; 14:26:3 भक्तियोगेन ; 18:54:9 मद्भक्तिं ; 18:55:0 भक्त्या ; 18:68:5 भक्तिं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:17:3 एकभक्तिर्विशिष्यते ; 8:10:2 भक्त्या ; 8:22:4 भक्त्या ; 9:14:7 भक्त्या ; 9:26:6 भक्त्या ; 9:26:9 भक्त्युपहृतमश्नामि ; 9:29:11 भक्त्या ; 11:54:0 भक्त्या
+
+## VA-SAN1243  vāsudeva  वासुदेव  (src DCSVA; SHARED with chapters 1-12)
+gloss: name of Kṛṣṇa (son of Vasudeva)
+def 1: patr. of Kṛṣṇa
+def 2: name of a king of the Puṇḍras
+def 3: name of a class of beings peculiar to the Jainas
+def 4: a horse
+places: 18:74:3 वासुदेवस्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:19:4 वासुदेवः ; 10:37:1 वासुदेवोऽस्मि ; 11:50:3 वासुदेवस्तथोक्त्वा
+
+## VA-SAN1244  mahātman  महात्मन्  (src DCS; SHARED with chapters 1-12)
+gloss: noble
+def 1: magnanimous
+def 2: having a great or noble nature
+def 3: high-minded
+def 4: noble
+places: 18:74:6 महात्मनः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:19:7 महात्मा ; 8:15:4 महात्मानः ; 9:13:0 महात्मानस्तु ; 11:12:8 महात्मनः ; 11:20:11 महात्मन् ; 11:37:3 नमेरन्महात्मन् ; 11:50:13 सौम्यवपुर्महात्मा
+
+## VA-SAN1250  īh  ईह्  (src DCS; SHARED with chapters 1-12)
+gloss: aim; desire
+def 1: to endeavour to obtain
+def 2: to aim at
+def 3: to attempt
+def 4: to long for
+places: 16:12:2 ईहन्ते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:22:3 युक्तस्तस्याराधनमीहते
+
+## VA-SAN1253  avyakta  अव्यक्त  (src DCSVA; SHARED with chapters 1-12)
+gloss: the unmanifest
+def 1: (in Sāṅkhya phil.) "the unevolved (Evolver of all things)"
+def 2: the primary germ of nature
+def 3: primordial element or productive principle whence all the phenomena of the material world are developed
+places: 13:6:1 बुद्धिरव्यक्तमेव
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:24:0 अव्यक्तं ; 8:18:0 अव्यक्ताद्व्यक्तयः ; 8:18:5 तत्रैवाव्यक्तसंज्ञके ; 12:1:8 चाप्यक्षरमव्यक्तं ; 12:3:1 त्वक्षरमनिर्देश्यमव्यक्तं ; 12:5:0 क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम्
+
+## VA-SAN1255  āpad  आपद्  (src DCS; SHARED with chapters 1-12)
+gloss: enter (a state)
+def 1: to come
+def 2: to walk near
+def 3: to approach
+def 4: to enter
+places: 16:20:1 योनिमापन्ना
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:24:1 व्यक्तिमापन्नं
+
+## VA-SAN1258  samāvṛ  समावृ  (src DCS; SHARED with chapters 1-12)
+gloss: cover
+def 1: to cover all over
+def 2: to conceal
+def 3: to veil
+def 4: to envelop
+places: 16:16:1 मोहजालसमावृताः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:25:3 योगमायासमावृतः
+
+## VA-SAN1259  samatī  समती  (src DCS; SHARED with chapters 1-12)
+gloss: elapse
+def 1: to go or pass by entirely
+def 2: to go through or beyond
+def 3: to cross over
+def 4: to surpass
+places: 14:26:6 गुणान्समतीत्यैतान्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 7:26:1 समतीतानि
+
+## VA-SAN1267  puruṣottama  पुरुषोत्तम  (src DCS; SHARED with chapters 1-12)
+gloss: the highest being; Supreme spirit
+def 1: the highest being
+def 2: Supreme spirit
+def 3: name of Vishnu
+def 4: name of Kṛṣṇa
+places: 15:18:7 पुरुषोत्तमः ; 15:19:3 पुरुषोत्तमम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:1:7 पुरुषोत्तम ; 10:15:3 पुरुषोत्तम ; 11:3:6 पुरुषोत्तम
+
+## VA-SAN1268  akṣara  अक्षर  (src DCS; SHARED with chapters 1-12)
+gloss: imperishable
+def 1: imperishable
+def 2: unalterable
+places: 15:16:3 क्षरश्चाक्षर ; 15:16:9 कूटस्थोऽक्षर ; 15:18:0 यस्मात्क्षरमतीतोऽहमक्षरादपि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:3:1 अक्षरं ; 8:21:0 अव्यक्तोऽक्षर ; 11:37:9 त्वमक्षरं ; 12:1:8 चाप्यक्षरमव्यक्तं ; 12:3:1 त्वक्षरमनिर्देश्यमव्यक्तं
+
+## VA-SAN1270  kṣara  क्षर  (src DCS; SHARED with chapters 1-12)
+gloss: melting away; perishable
+def 1: melting away
+def 2: perishable
+def 3: liquid
+places: 15:16:3 क्षरश्चाक्षर ; 15:16:6 क्षरः ; 15:18:0 यस्मात्क्षरमतीतोऽहमक्षरादपि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:4:1 क्षरो
+
+## VA-SAN1272  dehabhṛt  देहभृत्  (src DCSVA; SHARED with chapters 1-12)
+gloss: embodied being, living creature
+def 1: a living creature (esp. man)
+def 2: name of Śiva
+def 3: life
+def 4: vitality
+places: 14:14:6 देहभृत् ; 18:11:2 देहभृता
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:4:6 देहभृतां
+
+## VA-SAN1278  asaṃśaya  असंशय  (src DCS; SHARED with chapters 1-12)
+gloss: certain; sure
+def 1: certain
+def 2: sure
+places: 18:68:9 मामेवैष्यत्यसंशयम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:7:5 मय्यर्पितमनोबुद्धिर्मामेवैष्यस्यसंशयम्
+
+## VA-SAN1286  tamas  तमस्  (src DCS; SHARED with chapters 1-12)
+gloss: darkness; gloom
+def 1: darkness
+def 2: gloom
+def 3: the darkness of hell
+def 4: hell or a particular division of hell
+places: 13:18:1 तज्ज्योतिस्तमसः ; 14:5:1 रजस्तम ; 14:8:0 तमस्त्वज्ञानजं ; 14:9:8 तमः ; 14:10:0 रजस्तमश्चाभिभूय ; 14:10:6 तमश्चैव ; 14:10:7 तमः ; 14:13:5 तमस्येतानि ; 14:15:6 प्रलीनस्तमसि ; 14:16:8 तमसः ; 14:17:7 तमसो ; 16:22:2 तमोद्वारैस्त्रिभिर्नरः ; 17:1:12 रजस्तमः ; 18:32:4 तमसा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:9:4 तमसः ; 10:11:1 तमः
+
+## VA-SAN1289  viś  विश्  (src DCS; SHARED with chapters 1-12)
+gloss: to enter; to enter in or settle down on
+def 1: to enter
+def 2: to enter in or settle down on
+def 3: to go into
+def 4: to pervade
+places: 18:55:8 विशते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:11:3 विशन्ति ; 9:21:8 विशन्ति ; 11:21:4 विशन्ति ; 11:27:3 विशन्ति ; 11:28:8 विशन्ति ; 11:29:4 विशन्ति ; 11:29:9 विशन्ति
+
+## VA-SAN1290  brahmacarya  ब्रह्मचर्य  (src DCS; SHARED with chapters 1-12)
+gloss: study of the Veda; the state of an unmarried religious student
+def 1: study of the Veda
+def 2: the state of an unmarried religious student
+def 3: a state of continence and chastity
+def 4: Vedic studentship
+places: 17:14:2 ब्रह्मचर्यमहिंसा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:11:7 ब्रह्मचर्यं
+
+## VA-SAN1305  prabhū  प्रभू  (src DCS; SHARED with chapters 1-12)
+gloss: to come forth; to spring up
+def 1: to come forth
+def 2: to spring up
+def 3: to arise or originate from (abl.)
+def 4: to appear
+places: 16:9:3 प्रभवन्त्युग्रकर्माणः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:18:2 प्रभवन्त्यहरागमे ; 8:19:8 प्रभवत्यहरागमे
+
+## VA-SAN1306  pralī  प्रली  (src DCS; SHARED with chapters 1-12)
+gloss: to become dissolved or reabsorbed into; to disappear
+def 1: to become dissolved or reabsorbed into
+def 2: to disappear
+def 3: to perish
+def 4: to die
+places: 14:15:6 प्रलीनस्तमसि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:18:4 प्रलीयन्ते ; 8:19:5 प्रलीयते
+
+## VA-SAN1308  dhāman  धामन्  (src DCS; SHARED with chapters 1-12)
+gloss: dwelling-place; house
+def 1: dwelling-place
+def 2: house
+def 3: abode
+def 4: domain (esp. seat of the gods)
+places: 15:6:10 तद्धाम
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:21:8 तद्धाम ; 10:12:5 धाम ; 11:38:11 धाम
+
+## VA-SAN1321  dāna  दान  (src DCSVA; SHARED with chapters 1-12)
+gloss: giving; gift; charity
+def 1: the act of giving
+def 2: giving in marriage
+def 3: giving up
+def 4: communicating
+places: 16:1:3 दानं ; 17:7:6 दानं ; 17:20:1 यद्दानं ; 17:20:8 तद्दानं ; 17:21:8 तद्दानं ; 17:22:1 यद्दानमपात्रेभ्यश्च ; 17:24:1 यज्ञदानतपःक्रियाः ; 17:25:3 दानक्रियाश्च ; 17:27:2 दाने ; 18:3:4 यज्ञदानतपः ; 18:5:0 यज्ञदानतपः ; 18:5:7 दानं ; 18:43:5 दानमीश्वरभावश्च
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:28:4 दानेषु ; 10:5:3 दानं ; 11:48:2 दानैर्न ; 11:53:4 दानेन
+
+## VA-SAN1323  ādya  आद्य  (src DCSVA; SHARED with chapters 1-12)
+gloss: first, primal
+def 1: immediately preceding (e.g. ekādaśādya)
+def 2: earlier
+def 3: older
+def 4: being at the head
+places: 15:4:8 चाद्यं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 8:28:13 चाद्यम् ; 11:31:9 भवन्तमाद्यम् ; 11:47:8 विश्वमनन्तमाद्यम्
+
+## VA-SAN1324  guhyatama  गुह्यतम  (src DCS; SHARED with chapters 1-12)
+gloss: most secret
+def 1: most secret
+places: 15:20:1 गुह्यतमं ; 18:64:0 सर्वगुह्यतमं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:1:4 गुह्यतमं
+
+## VA-SAN1327  guhya  गुह्य  (src DCS; SHARED with chapters 1-12)
+gloss: a secret; mystery
+def 1: a secret
+def 2: mystery
+def 3: the pudenda
+def 4: the anus
+places: 18:68:3 गुह्यं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:2:1 राजगुह्यं ; 10:38:6 गुह्यानां ; 11:1:4 गुह्यमध्यात्मसंज्ञितम्
+
+## VA-SAN1330  saṃsāra  संसार  (src DCSVA; SHARED with chapters 1-12)
+gloss: transmigration; worldly existence
+def 1: going or wandering through
+def 2: undergoing transmigration
+def 3: course
+def 4: passage
+places: 16:19:2 क्रूरान्संसारेषु
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:3:7 मृत्युसंसारवर्त्मनि ; 12:7:2 मृत्युसंसारसागरात्
+
+## VA-SAN1331  mūrti  मूर्ति  (src DCS; SHARED with chapters 1-12)
+gloss: any solid body or material form; embodiment
+def 1: any solid body or material form
+def 2: embodiment
+def 3: manifestation
+def 4: incarnation
+places: 14:4:2 मूर्तयः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:4:3 जगदव्यक्तमूर्तिना
+
+## VA-SAN1333  bhṛt  भृत्  (src DCS; SHARED with chapters 1-12)
+gloss: bearing; carrying
+def 1: bearing
+def 2: carrying
+def 3: bringing
+def 4: procuring
+places: 13:15:3 सर्वभृच्चैव
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:5:7 भूतभृन्न
+
+## VA-SAN1335  ākāśa  आकाश  (src DCS; SHARED with chapters 1-12)
+gloss: a free or open space; vacuity
+def 1: a free or open space
+def 2: vacuity
+def 3: the ether
+def 4: sky or atmosphere
+places: 13:33:2 सौक्ष्म्यादाकाशं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:6:0 यथाऽऽकाशस्थितो
+
+## VA-SAN1338  avaṣṭambh  अवष्टम्भ्  (src DCSVA; SHARED with chapters 1-12)
+gloss: take hold of
+def 1: to lean or rest upon
+def 2: to bar
+def 3: to barricade
+def 4: to seize
+places: 16:9:1 दृष्टिमवष्टभ्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:8:1 स्वामवष्टभ्य
+
+## VA-SAN1344  avajñā  अवज्ञा  (src DCS; SHARED with chapters 1-12)
+gloss: to disesteem; to have a low opinion of
+def 1: to disesteem
+def 2: to have a low opinion of
+def 3: to despise
+def 4: to treat with contempt
+places: 17:22:3 असत्कृतमवज्ञातं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:11:0 अवजानन्ति
+
+## VA-SAN1345  maheśvara  महेश्वर  (src DCS; SHARED with chapters 1-12)
+gloss: a great lord; sovereign
+def 1: a great lord
+def 2: sovereign
+def 3: chief
+def 4: name of various gods (esp. of Śiva and of Kṛṣṇa)
+places: 13:23:4 महेश्वरः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:11:8 भूतमहेश्वरम्
+
+## VA-SAN1346  āśā  आशा  (src DCSVA; SHARED with chapters 1-12)
+gloss: hope; expectation
+def 1: wish
+def 2: desire
+def 3: hope
+def 4: expectation
+places: 16:12:0 आशापाशशतैर्बद्धाः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:12:0 मोघाशा
+
+## VA-SAN1354  upās  उपास्  (src DCS; SHARED with chapters 1-12)
+gloss: worship
+def 1: to employ
+def 2: to use
+def 3: to make subservient
+def 4: to sit by the side of
+places: 13:26:3 उपासते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:14:9 उपासते ; 9:15:3 मामुपासते ; 12:2:6 उपासते ; 12:6:11 उपासते
+
+## VA-SAN1355  bahudhā  बहुधा  (src DCS; SHARED with chapters 1-12)
+gloss: in many ways or parts or forms or directions; variously
+def 1: in many ways or parts or forms or directions
+def 2: variously
+def 3: manifoldly
+def 4: much
+places: 13:5:0 ऋषिभिर्बहुधा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:15:6 बहुधा
+
+## VA-SAN1360  mantra  मन्त्र  (src DCSVA; SHARED with chapters 1-12)
+gloss: sacrificial formula
+def 1: speech
+def 2: sacred text
+def 3: a prayer
+def 4: a Vedic hymn
+places: 17:13:1 मन्त्रहीनमदक्षिणम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:16:4 मन्त्रोऽहमहमेवाज्यमहमग्निरहं
+
+## VA-SAN1368  bhartṛ  भर्तृ  (src DCS; SHARED with chapters 1-12)
+gloss: a bearer; one who bears or carries or maintains
+def 1: a bearer
+def 2: one who bears or carries or maintains
+def 3: a husband
+places: 13:23:2 भर्ता
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:18:0 गतिर्भर्ता
+
+## VA-SAN1372  tap  तप्  (src DCS; SHARED with chapters 1-12)
+gloss: to give out heat; to be hot
+def 1: to give out heat
+def 2: to be hot
+def 3: to shine (as the sun)
+def 4: to make hot or warm
+places: 17:5:2 तप्यन्ते ; 17:17:2 तप्तं ; 17:28:3 तपस्तप्तं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:19:0 तपाम्यहमहं ; 11:19:8 तपन्तम्
+
+## VA-SAN1374  utsṛj  उत्सृज्  (src DCS; SHARED with chapters 1-12)
+gloss: to let loose; to let off or go
+def 1: to let loose
+def 2: to let off or go
+def 3: to set free
+def 4: to open
+places: 16:23:1 शास्त्रविधिमुत्सृज्य ; 17:1:3 शास्त्रविधिमुत्सृज्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:19:2 निगृह्णाम्युत्सृजामि
+
+## VA-SAN1381  div  दिव्  (src DCS; SHARED with chapters 1-12)
+gloss: the sky; heaven
+def 1: the sky
+def 2: heaven
+places: 18:40:4 दिवि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:20:10 दिव्यान्दिवि ; 11:12:0 दिवि
+
+## VA-SAN1390  anvi  अन्वि  (src DCSVA; SHARED with chapters 1-12)
+gloss: endowed with
+def 1: to go after or alongside
+def 2: to follow
+def 3: to seek
+def 4: to be guided by
+places: 15:10:5 गुणान्वितम् ; 16:10:2 दम्भमानमदान्विताः ; 16:17:2 धनमानमदान्विताः ; 17:1:5 श्रद्धयाऽन्विताः ; 17:5:7 कामरागबलान्विताः ; 18:27:3 हर्षशोकान्वितः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:23:2 श्रद्धयाऽन्विताः
+
+## VA-SAN1392  pūrvaka  पूर्वक  (src DCSVA; SHARED with chapters 1-12)
+gloss: preceded or accompanied by
+def 1: earlier
+def 2: previous
+def 3: first
+places: 16:17:5 दम्भेनाविधिपूर्वकम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:23:6 यजन्त्यविधिपूर्वकम् ; 10:10:3 प्रीतिपूर्वकम्
+
+## VA-SAN1393  bhoktṛ  भोक्तृ  (src DCS; SHARED with chapters 1-12)
+gloss: enjoying; eating
+def 1: enjoying
+def 2: eating
+places: 13:15:5 गुणभोक्तृ ; 13:21:5 भोक्तृत्वे ; 13:23:3 भोक्ता
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:24:3 भोक्ता
+
+## VA-SAN1394  prabhu  प्रभु  (src DCS; SHARED with chapters 1-12)
+gloss: a master; lord
+def 1: a master
+def 2: lord
+def 3: king
+def 4: the chief or leader of a sect
+places: 14:21:4 प्रभो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:24:5 प्रभुरेव ; 11:4:5 प्रभो
+
+## VA-SAN1397  yājin  याजिन्  (src DCSVA; SHARED with chapters 1-12)
+gloss: worshipping; worshipper
+def 1: (mostly ifc.) worshipping
+def 2: sacrificing
+def 3: a sacrificer
+places: 18:65:3 मद्याजी
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:25:9 मद्याजिनोऽपि ; 9:34:3 मद्याजी
+
+## VA-SAN1406  nigam  निगम्  (src DCSVA; SHARED with chapters 1-12)
+gloss: enter (into)
+def 1: to settle down upon or near (acc. or loc.)
+def 2: to enter
+def 3: to resort to
+places: 18:36:10 निगच्छति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:31:4 निगच्छति
+
+## VA-SAN1407  pratijñā  प्रतिज्ञा  (src DCSVA; SHARED with chapters 1-12)
+gloss: declare; affirm
+def 1: to admit
+def 2: to acknowledge
+def 3: to consent to
+def 4: to promise
+places: 18:65:9 प्रतिजाने
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:31:6 प्रतिजानीहि
+
+## VA-SAN1409  vaiśya  वैश्य  (src DCSVA; SHARED with chapters 1-12)
+gloss: a Vaiśya (third class)
+def 1: a peasant
+def 2: agriculturist
+def 3: man of the third class or caste (whose business was trade as well as agriculture)
+def 4: name of a people
+places: 18:44:1 वैश्यकर्म
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:32:8 वैश्यास्तथा
+
+## VA-SAN1410  śūdra  शूद्र  (src DCSVA; SHARED with chapters 1-12)
+gloss: a Śūdra (fourth class)
+def 1: a Śūdra
+def 2: a man of the fourth or lowest of the four original classes or castes
+def 3: a man of mixed origin
+def 4: name of a Brāhman
+places: 18:41:1 शूद्राणां ; 18:44:5 शूद्रस्यापि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:32:9 शूद्रास्तेऽपि
+
+## VA-SAN1412  namaskṛ  नमस्कृ  (src DCS; SHARED with chapters 1-12)
+gloss: to worship; to salute
+def 1: to worship
+def 2: to salute
+places: 18:65:5 नमस्कुरु
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 9:34:5 नमस्कुरु ; 11:35:7 नमस्कृत्वा
+
+## VA-SAN1415  anādi  अनादि  (src DCS; SHARED with chapters 1-12)
+gloss: having no beginning; existing from eternity
+def 1: having no beginning
+def 2: existing from eternity
+places: 13:20:3 विद्ध्यनादी ; 13:32:0 अनादित्वान्निर्गुणत्वात्परमात्माऽयमव्ययः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:3:1 मामजमनादिं ; 11:19:0 अनादिमध्यान्तमनन्तवीर्य
+
+## VA-SAN1417  kṣamā  क्षमा  (src DCS; SHARED with chapters 1-12)
+gloss: patience; forbearance
+def 1: patience
+def 2: forbearance
+def 3: indulgence (one of the sāmānyadharmās i.e. an obligation to all castes)
+def 4: patience personified
+places: 16:3:1 क्षमा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:4:1 क्षमा ; 10:34:8 क्षमा
+
+## VA-SAN1418  satya  सत्य  (src DCS; SHARED with chapters 1-12)
+gloss: truth; sincerity
+def 1: truth
+def 2: sincerity
+def 3: vow
+def 4: dogma
+places: 16:2:1 सत्यमक्रोधस्त्यागः ; 16:7:12 सत्यं ; 18:65:7 सत्यं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:4:2 सत्यं
+
+## VA-SAN1419  dama  दम  (src DCS; SHARED with chapters 1-12)
+gloss: self-restraint; selfcontrol
+def 1: self-restraint
+def 2: selfcontrol
+def 3: self-command
+def 4: taming
+places: 16:1:4 दमश्च ; 18:42:1 दमस्तपः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:4:3 दमः
+
+## VA-SAN1421  abhaya  अभय  (src DCS; SHARED with chapters 1-12)
+gloss: absence or removal of fear; peace
+def 1: absence or removal of fear
+def 2: peace
+def 3: safety
+def 4: security
+places: 16:1:1 अभयं ; 18:30:5 भयाभये
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:4:9 चाभयमेव
+
+## VA-SAN1422  ahiṃsā  अहिंसा  (src DCSVA; SHARED with chapters 1-12)
+gloss: harmlessness; non-injury
+def 1: not injuring anything
+def 2: harmlessness (one of the cardinal virtues of most Hindū sects)
+def 3: security
+def 4: safeness
+places: 13:8:0 अमानित्वमदम्भित्वमहिंसा ; 16:2:0 अहिंसा ; 17:14:2 ब्रह्मचर्यमहिंसा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:5:0 अहिंसा
+
+## VA-SAN1423  tā  ता  (src DCSVA; SHARED with chapters 1-12)
+gloss: -ness (abstract noun suffix)
+def 1: name of Lakṣmī
+places: 16:3:4 नातिमानिता
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:5:1 समता
+
+## VA-SAN1426  pṛthagvidha  पृथग्विध  (src DCS; SHARED with chapters 1-12)
+gloss: of distinct kinds; manifold
+def 1: of distinct kinds
+def 2: manifold
+def 3: various
+def 4: distinct from (abl.)
+places: 18:14:5 पृथग्विधम् ; 18:21:3 नानाभावान्पृथग्विधान्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:5:10 पृथग्विधाः
+
+## VA-SAN1429  mānasa  मानस  (src DCSVA; SHARED with chapters 1-12)
+gloss: mental; of the mind
+def 1: belonging to the spirit
+def 2: mental
+def 3: performed in thought
+def 4: silent
+places: 17:16:4 मानसमुच्यते
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:6:6 मानसा
+
+## VA-SAN1432  samanvi  समन्वि  (src DCSVA; SHARED with chapters 1-12)
+gloss: be endowed with
+def 1: to go together after
+def 2: to follow
+def 3: to infer or ensue as a consequence
+places: 18:26:1 धृत्युत्साहसमन्वितः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:8:11 भावसमन्विताः
+
+## VA-SAN1442  vyāsa  व्यास  (src DCSVA; SHARED with chapters 1-12)
+gloss: Vyāsa (a sage)
+def 1: severing
+def 2: separation
+def 3: division
+def 4: a kind of drawl (as a fault in pronunciation)
+places: 18:75:0 व्यासप्रसादाच्छ्रुतवानेतद्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:13:5 व्यासः ; 10:37:5 व्यासः
+
+## VA-SAN1449  aśeṣeṇa  अशेषेण  (src DCS; SHARED with chapters 1-12)
+gloss: wholly; totally
+def 1: wholly
+def 2: totally
+places: 18:29:4 प्रोच्यमानमशेषेण ; 18:63:5 विमृश्यैतदशेषेण
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:16:0 वक्तुमर्हस्यशेषेण
+
+## VA-SAN1457  āśaya  आशय  (src DCSVA; SHARED with chapters 1-12)
+gloss: heart; seat of feelings
+def 1: resting-place
+def 2: bed
+def 3: seat
+def 4: place
+places: 15:8:5 वायुर्गन्धानिवाशयात्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:20:2 सर्वभूताशयस्थितः
+
+## VA-SAN1459  ravi  रवि  (src DCSVA; SHARED with chapters 1-12)
+gloss: the sun
+def 1: a particular form of the sun (sometimes regarded as one of the 12 Ādityas)
+def 2: the sun (in general) or the sun-god
+def 3: Sunday
+def 4: Calotropis Gigantea
+places: 13:34:4 रविः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:21:2 रविरंशुमान्
+
+## VA-SAN1466  cetanā  चेतना  (src DCSVA; SHARED with chapters 1-12)
+gloss: consciousness, intelligence
+def 1: consciousness
+def 2: understanding
+def 3: sense
+def 4: intelligence
+places: 13:7:4 सङ्घातश्चेतना
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:22:7 चेतना
+
+## VA-SAN1470  yakṣa  यक्ष  (src DCS; SHARED with chapters 1-12)
+gloss: Yakṣa
+def 1: name of a class of semi-divine beings (attendants of Kubera)
+def 2: a kind of plant
+def 3: = yakṣataru
+def 4: thirteen
+places: 17:4:2 देवान्यक्षरक्षांसि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:23:3 यक्षरक्षसाम् ; 11:22:7 गन्धर्वयक्षासुरसिद्धसङ्घाः
+
+## VA-SAN1471  rakṣas  रक्षस्  (src DCSVA; SHARED with chapters 1-12)
+gloss: an evil being or demon
+def 1: harm
+def 2: injury
+def 3: damage
+def 4: an evil being or demon
+places: 17:4:2 देवान्यक्षरक्षांसि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:23:3 यक्षरक्षसाम् ; 11:36:8 रक्षांसि
+
+## VA-SAN1487  aśvattha  अश्वत्थ  (src DCSVA; SHARED with chapters 1-12)
+gloss: holy fig tree
+def 1: name of a people
+def 2: the holy fig tree
+def 3: Ficus Religiosa Linn.
+def 4: the plant Thespesia Populneoides
+places: 15:1:1 ऊर्ध्वमूलमधःशाखमश्वत्थं ; 15:3:8 अश्वत्थमेनं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:26:0 अश्वत्थः
+
+## VA-SAN1533  chandas  छन्दस्  (src DCSVA; SHARED with chapters 1-12)
+gloss: metre
+def 1: desire
+def 2: longing for
+def 3: will
+def 4: intention
+places: 13:5:2 छन्दोभिर्विविधैः ; 15:1:3 छन्दांसि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:35:4 छन्दसामहम्
+
+## VA-SAN1544  nīti  नीति  (src DCSVA; SHARED with chapters 1-12)
+gloss: policy, political wisdom
+def 1: leading or bringing
+def 2: guidance
+def 3: management
+def 4: conduct
+places: 18:78:9 नीतिर्मतिर्मम
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:38:2 नीतिरस्मि
+
+## VA-SAN1546  mauna  मौन  (src DCSVA; SHARED with chapters 1-12)
+gloss: silence
+def 1: the office or position of a Muni or holy sage
+def 2: silence
+def 3: taciturnity
+places: 17:16:2 मौनमात्मविनिग्रहः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:38:4 मौनं
+
+## VA-SAN1553  aṃśa  अंश  (src DCS; SHARED with chapters 1-12)
+gloss: share; portion
+def 1: share
+def 2: portion
+def 3: part
+def 4: party
+places: 15:7:0 ममैवांशो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 10:41:6 तेजोंऽशसम्भवम् ; 10:42:6 कृत्स्नमेकांशेन
+
+## VA-SAN1557  vistaraśaḥ  विस्तरशः  (src DCS; SHARED with chapters 1-12)
+gloss: extensively
+def 1: extensively
+places: 16:6:7 विस्तरशः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:2:4 विस्तरशो
+
+## VA-SAN1561  parameśvara  परमेश्वर  (src DCS; SHARED with chapters 1-12)
+gloss: the supreme lord; Supreme Being
+def 1: the supreme lord
+def 2: Supreme Being
+def 3: God
+def 4: name of Śiva
+places: 13:28:4 परमेश्वरम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:3:2 परमेश्वर
+
+## VA-SAN1569  ekastha  एकस्थ  (src DCS; SHARED with chapters 1-12)
+gloss: standing together; remaining in the same place
+def 1: standing together
+def 2: remaining in the same place
+def 3: conjoined
+def 4: combined
+places: 13:31:1 भूतपृथग्भावमेकस्थमनुपश्यति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:7:0 इहैकस्थं ; 11:13:0 तत्रैकस्थं
+
+## VA-SAN1570  hari  हरि  (src DCSVA; SHARED with chapters 1-12)
+gloss: Hari (Vishnu, Krishna)
+def 1: yellow or reddish brown or green (the colour)
+def 2: a horse
+def 3: steed (esp. of Indra)
+def 4: a lion
+places: 18:77:4 हरेः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:9:6 हरिः
+
+## VA-SAN1573  adbhuta  अद्भुत  (src DCS; SHARED with chapters 1-12)
+gloss: extraordinary; supernatural
+def 1: extraordinary
+def 2: supernatural
+def 3: wonderful
+places: 18:74:7 संवादमिममश्रौषमद्भुतं ; 18:76:2 संवादमिममद्भुतम् ; 18:77:3 रूपमत्यद्भुतं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:10:0 अनेकवक्त्रनयनमनेकाद्भुतदर्शनम् ; 11:20:6 दृष्ट्वाऽद्भुतं
+
+## VA-SAN1577  dhara  धर  (src DCS; SHARED with chapters 1-12)
+gloss: bearing; supporting
+def 1: bearing
+def 2: supporting
+def 3: ifc. holding
+def 4: bearing
+places: 18:78:5 धनुर्धरः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:11:0 दिव्यमाल्याम्बरधरं
+
+## VA-SAN1581  pravibhaj  प्रविभज्  (src DCS; SHARED with chapters 1-12)
+gloss: to separate; to divide
+def 1: to separate
+def 2: to divide
+def 3: to distribute
+def 4: to apportion
+places: 18:41:5 प्रविभक्तानि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:13:2 प्रविभक्तमनेकधा
+
+## VA-SAN1583  vismaya  विस्मय  (src DCS; SHARED with chapters 1-12)
+gloss: wonder; surprise
+def 1: wonder
+def 2: surprise
+def 3: bewilderment
+def 4: perplexity (in rhet. one of the sthāyibhāvas)
+places: 18:77:5 विस्मयो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:14:2 विस्मयाविष्टो
+
+## VA-SAN1584  hṛṣ  हृष्  (src DCSVA; SHARED with chapters 1-12)
+gloss: to bristle; rejoice
+def 1: to thrill with rapture
+def 2: to rejoice
+def 3: to exult
+def 4: to be glad or pleased
+places: 18:76:5 हृष्यामि ; 18:77:9 हृष्यामि
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:14:3 हृष्टरोमा ; 11:45:1 हृषितोऽस्मि ; 12:17:2 हृष्यति
+
+## VA-SAN1585  roman  रोमन्  (src DCSVA; SHARED with chapters 1-12)
+gloss: hair of the body
+def 1: the hair on the body of men and animals
+def 2: (esp.) short hair
+def 3: bristles
+def 4: wool
+places: 18:74:8 रोमहर्षणम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:14:3 हृष्टरोमा
+
+## VA-SAN1611  ugra  उग्र  (src DCSVA; SHARED with chapters 1-12)
+gloss: terrible; fierce, mighty
+def 1: powerful
+def 2: violent
+def 3: mighty
+def 4: impetuous
+places: 16:9:3 प्रभवन्त्युग्रकर्माणः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:20:7 रूपमुग्रं ; 11:30:6 भासस्तवोग्राः ; 11:31:3 भवानुग्ररूपो ; 11:48:5 तपोभिरुग्रैः
+
+## VA-SAN1612  lokatraya  लोकत्रय  (src DCSVA; SHARED with chapters 1-12)
+gloss: the three worlds
+def 1: the three world
+places: 15:17:4 लोकत्रयमाविश्य
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:20:9 लोकत्रयं ; 11:43:9 लोकत्रयेऽप्यप्रतिमप्रभावः
+
+## VA-SAN1614  adas  अदस्  (src DCSVA; SHARED with chapters 1-12)
+gloss: that (pl. those)
+def 1: yonder
+places: 16:14:0 असौ
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:21:0 अमी ; 11:26:0 अमी ; 11:26:9 सूतपुत्रस्तथाऽसौ ; 11:28:6 तवामी
+
+## VA-SAN1628  pāda  पाद  (src DCSVA; SHARED with chapters 1-12)
+gloss: the foot
+def 1: the foot (of men and animals)
+def 2: the foot or leg of an inanimate object
+def 3: column
+def 4: pillar
+places: 13:14:1 पाणिपादं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:23:4 बहुबाहूरुपादम्
+
+## VA-SAN1665  ākhyā  आख्या  (src DCSVA; SHARED with chapters 1-12)
+gloss: to tell; declare
+def 1: to behold
+def 2: to tell
+def 3: to communicate
+def 4: to inform
+places: 18:63:2 ज्ञानमाख्यातं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:31:0 आख्याहि
+
+## VA-SAN1668  prajñā  प्रज्ञा  (src DCS; SHARED with chapters 1-12)
+gloss: to know; to understand (esp. a way or mode of action)
+def 1: to know
+def 2: to understand (esp. a way or mode of action)
+def 3: to discern
+def 4: to distinguish
+places: 18:31:6 अयथावत्प्रजानाति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:31:12 प्रजानामि
+
+## VA-SAN1669  pravṛtti  प्रवृत्ति  (src DCSVA; SHARED with chapters 1-12)
+gloss: activity; working
+def 1: moving onwards
+def 2: advance
+def 3: progress
+def 4: coming forth
+places: 14:12:1 प्रवृत्तिरारंभः ; 14:22:3 प्रवृत्तिं ; 15:4:12 प्रवृत्तिः ; 16:7:0 प्रवृत्तिं ; 18:30:0 प्रवृत्तिं ; 18:46:1 प्रवृत्तिर्भूतानां
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:31:14 प्रवृत्तिम्
+
+## VA-SAN1670  pravṛdh  प्रवृध्  (src DCSVA; SHARED with chapters 1-12)
+gloss: to grow; grow mighty
+def 1: to exalt
+def 2: to magnify
+def 3: to grow up
+def 4: to grow
+places: 14:14:2 प्रवृद्धे ; 15:2:3 गुणप्रवृद्धा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:32:2 लोकक्षयकृत्प्रवृद्धो
+
+## VA-SAN1678  vyath  व्यथ्  (src DCSVA; SHARED with chapters 1-12)
+gloss: to be distressed; to waver
+def 1: to tremble
+def 2: to waver
+def 3: to go astray
+def 4: to come to naught
+places: 14:2:8 व्यथन्ति
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:34:13 व्यथिष्ठाः
+
+## VA-SAN1689  śaśāṅka  शशाङ्क  (src DCSVA; SHARED with chapters 1-12)
+gloss: the moon
+def 1: the moon
+def 2: camphor
+def 3: name of a king
+places: 15:6:4 शशाङ्को
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:39:1 शशाङ्कः
+
+## VA-SAN1701  pramāda  प्रमाद  (src DCSVA; SHARED with chapters 1-12)
+gloss: carelessness; negligence
+def 1: intoxication
+def 2: madness
+def 3: insanity
+def 4: negligence
+places: 14:8:4 प्रमादालस्यनिद्राभिस्तन्निबध्नाति ; 14:9:9 प्रमादे ; 14:13:1 प्रमादो ; 14:17:6 प्रमादमोहौ ; 18:39:5 निद्रालस्यप्रमादोत्थं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:41:14 प्रमादात्प्रणयेन
+
+## VA-SAN1704  asatkṛ  असत्कृ  (src DCS; SHARED with chapters 1-12)
+gloss: to treat badly
+def 1: to treat badly
+places: 17:22:3 असत्कृतमवज्ञातं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:42:0 यच्चावहासार्थमसत्कृतोऽसि
+
+## VA-SAN1706  bhojana  भोजन  (src DCSVA; SHARED with chapters 1-12)
+gloss: eating; a meal
+def 1: the act of enjoying
+def 2: using
+def 3: the act of eating (exceptionally with acc. of object)
+def 4: a meal
+places: 17:10:8 भोजनं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:42:1 विहारशय्यासनभोजनेषु
+
+## VA-SAN1712  prabhāva  प्रभाव  (src DCS; SHARED with chapters 1-12)
+gloss: might; power
+def 1: might
+def 2: power
+def 3: majesty
+def 4: dignity
+places: 13:4:10 यत्प्रभावश्च
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:43:9 लोकत्रयेऽप्यप्रतिमप्रभावः
+
+## VA-SAN1728  saumya  सौम्य  (src DCS; SHARED with chapters 1-12)
+gloss: mild
+def 1: relating to Soma
+def 2: cool and moist
+def 3: northern
+def 4: placid
+places: 17:16:1 सौम्यत्वं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:50:13 सौम्यवपुर्महात्मा ; 11:51:6 सौम्यं
+
+## VA-SAN1730  idānīm  इदानीम्  (src DCS; SHARED with chapters 1-12)
+gloss: now
+def 1: now
+def 2: at this moment
+def 3: in this case
+def 4: just
+places: 18:36:1 त्विदानीं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:51:8 इदानीमस्मि
+
+## VA-SAN1733  kāṅkṣin  काङ्क्षिन्  (src DCS; SHARED with chapters 1-12)
+gloss: desiring; longing for
+def 1: desiring
+def 2: longing for
+def 3: expecting
+def 4: waiting for (acc. or in comp.)
+places: 17:25:6 मोक्षकाङ्क्षिभिः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 11:52:9 दर्शनकाङ्क्षिणः
+
+## VA-SAN1739  kleśa  क्लेश  (src DCS; SHARED with chapters 1-12)
+gloss: trouble
+def 1: pain
+def 2: affliction
+def 3: distress
+def 4: pain from disease
+places: 18:8:2 कायक्लेशभयात्त्यजेत्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:5:0 क्लेशोऽधिकतरस्तेषामव्यक्तासक्तचेतसाम्
+
+## VA-SAN1745  ūrdhvam  ऊर्ध्वम्  (src DCS; SHARED with chapters 1-12)
+gloss: subsequently
+def 1: furthermore
+def 2: after
+def 3: upward
+places: 14:18:0 ऊर्ध्वं ; 15:2:0 अधश्चोर्ध्वं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:8:9 ऊर्ध्वं
+
+## VA-SAN1748  tyāga  त्याग  (src DCS; SHARED with chapters 1-12)
+gloss: abandonment; renunciation
+def 1: leaving
+def 2: abandoning
+def 3: forsaking
+def 4: quitting (a place)
+places: 16:2:1 सत्यमक्रोधस्त्यागः ; 18:1:6 त्यागस्य ; 18:2:7 सर्वकर्मफलत्यागं ; 18:2:8 प्राहुस्त्यागं ; 18:4:4 त्यागे ; 18:4:6 त्यागो ; 18:8:6 त्यागं ; 18:8:8 त्यागफलं ; 18:9:9 त्यागः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:11:3 सर्वकर्मफलत्यागं ; 12:12:4 ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्
+
+## VA-SAN1749  dhyāna  ध्यान  (src DCS; SHARED with chapters 1-12)
+gloss: contemplation
+def 1: meditation
+def 2: thought
+def 3: reflection
+def 4: profound and abstract religious meditation
+places: 13:25:0 ध्यानेनात्मनि ; 18:52:3 ध्यानयोगपरो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:12:2 ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं ; 12:12:4 ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्
+
+## VA-SAN1750  anantaram  अनन्तरम्  (src DCSVA; SHARED with chapters 1-12)
+gloss: immediately after
+def 1: right after ...
+places: 18:55:9 तदनन्तरम्
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:12:4 ध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्
+
+## VA-SAN1756  udvega  उद्वेग  (src DCS; SHARED with chapters 1-12)
+gloss: agitation
+def 1: trembling
+def 2: waving
+def 3: shaking
+def 4: agitation
+places: 17:15:0 अनुद्वेगकरं
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:15:5 हर्षामर्षभयोद्वेगैर्मुक्तो
+
+## VA-SAN1760  ārambha  आरम्भ  (src DCS; SHARED with chapters 1-12)
+gloss: undertaking
+def 1: undertaking
+def 2: beginning
+def 3: a thing begun
+def 4: beginning
+places: 14:12:1 प्रवृत्तिरारंभः ; 14:25:2 सर्वारंभपरित्यागी ; 18:48:6 सर्वारम्भा
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:16:4 सर्वारम्भपरित्यागी
+
+## VA-SAN1761  parityāgin  परित्यागिन्  (src DCS; SHARED with chapters 1-12)
+gloss: renouncing
+def 1: leaving
+def 2: quitting
+def 3: forsaking
+def 4: renouncing (mostly ifc.)
+places: 14:25:2 सर्वारंभपरित्यागी
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:16:4 सर्वारम्भपरित्यागी ; 12:17:9 शुभाशुभपरित्यागी
+
+## VA-SAN1763  tulya  तुल्य  (src DCS; SHARED with chapters 1-12)
+gloss: equal
+def 1: equal to
+def 2: of the same kind or class or number or value
+def 3: similar
+def 4: comparable
+places: 14:24:3 तुल्यप्रियाप्रियो ; 14:24:4 धीरस्तुल्यनिन्दात्मसंस्तुतिः ; 14:25:0 मानापमानयोस्तुल्यस्तुल्यो
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:19:0 तुल्यनिन्दास्तुतिर्मौनी
+
+## VA-SAN1764  nindā  निन्दा  (src DCS; SHARED with chapters 1-12)
+gloss: blame
+def 1: blame
+def 2: censure
+def 3: reproach
+def 4: reviling
+places: 14:24:4 धीरस्तुल्यनिन्दात्मसंस्तुतिः
+earlier chapters' places (SHARED: its short meaning is kept as it is; if it does not fit a place of this batch, propose the fitting meaning and it becomes a here meaning there): 12:19:0 तुल्यनिन्दास्तुतिर्मौनी
+
+## VA-SAN1768  kṣetrajña  क्षेत्रज्ञ  (src DCSVA; new in this batch)
+gloss: knower of the field; soul
+def 1: the individual soul
+places: 13:1:6 क्षेत्रज्ञमेव ; 13:2:9 क्षेत्रज्ञ ; 13:3:0 क्षेत्रज्ञं ; 13:3:6 क्षेत्रक्षेत्रज्ञयोर्ज्ञानं ; 13:27:3 क्षेत्रक्षेत्रज्ञसंयोगात्तद्विद्धि ; 13:35:0 क्षेत्रक्षेत्रज्ञयोरेवमन्तरं
+
+## VA-SAN1769  yādṛś  यादृश्  (src DCSVA; new in this batch)
+gloss: of what kind; such as
+def 1: which like
+def 2: as like
+def 3: of whatever kind or nature
+places: 13:4:2 यादृक्
+
+## VA-SAN1770  vikārin  विकारिन्  (src DCS; new in this batch)
+gloss: changeable
+def 1: liable to change
+def 2: changeable
+def 3: variable
+def 4: undergoing a change
+places: 13:4:4 यद्विकारि
+
+## VA-SAN1771  samāsena  समासेन  (src DCS; new in this batch)
+gloss: concisely
+def 1: collectively
+def 2: in short
+def 3: briefly
+places: 13:4:11 तत्समासेन ; 13:7:7 समासेन ; 18:50:7 समासेनैव
+
+## VA-SAN1772  gā  गा  (src DCS; new in this batch)
+gloss: sing
+def 1: to sing
+def 2: to speak or recite in a singing manner
+def 3: to sing to (dat.)
+def 4: to praise in song
+places: 13:5:1 गीतं
+
+## VA-SAN1773  vividha  विविध  (src DCS; new in this batch)
+gloss: manifold
+def 1: of various sorts
+def 2: manifold
+def 3: divers
+def 4: eventful
+places: 13:5:2 छन्दोभिर्विविधैः ; 17:25:4 विविधाः ; 18:14:6 विविधाश्च
+
+## VA-SAN1774  brahmasūtra  ब्रह्मसूत्र  (src DCSVA; new in this batch)
+gloss: aphorisms on Brahman
+def 1: the sacred thread worn over the shoulder
+def 2: a Sūtra work treating of the knowledge of Brahma (esp. the aphorisms of the Vedānta philosophy ascribed to Bādarāyaṇa or Vyāsa)
+places: 13:5:4 ब्रह्मसूत्रपदैश्चैव
+
+## VA-SAN1775  hetumat  हेतुमत्  (src DCS; new in this batch)
+gloss: reasonable
+def 1: having a reason or cause
+def 2: proceeding from a cause
+def 3: accompanied with arguments
+def 4: provided with reasons or proofs
+places: 13:5:5 हेतुमद्भिर्विनिश्चितैः
+
+## VA-SAN1776  viniści  विनिश्चि  (src DCS; new in this batch)
+gloss: conclude
+def 1: to debate about
+def 2: to deliberate
+def 3: to consider
+def 4: to determine
+places: 13:5:5 हेतुमद्भिर्विनिश्चितैः
+
+## VA-SAN1777  mahābhūta  महाभूत  (src DCSVA; new in this batch)
+gloss: great element
+def 1: a great element
+def 2: gross element (of which 5 are reckoned)
+places: 13:6:0 महाभूतान्यहङ्कारो
+
+## VA-SAN1778  daśan  दशन्  (src DCS; new in this batch)
+gloss: ten
+def 1: ten
+places: 13:6:4 दशैकं
+
+## VA-SAN1779  pañcan  पञ्चन्  (src DCS; new in this batch)
+gloss: five
+def 1: five
+places: 13:6:6 पञ्च ; 18:13:0 पञ्चैतानि ; 18:15:7 पञ्चैते
+
+## VA-SAN1780  gocara  गोचर  (src DCSVA; new in this batch)
+gloss: range; object (of senses)
+def 1: being within the range of
+def 2: attainable for
+def 3: perceptible
+def 4: having the meaning of
+places: 13:6:7 चेन्द्रियगोचराः
+
+## VA-SAN1781  saṃghāta  संघात  (src DCSVA; new in this batch)
+gloss: aggregate; body
+def 1: striking or dashing together
+def 2: killing
+def 3: crushing
+def 4: closing (of a door etc.)
+places: 13:7:4 सङ्घातश्चेतना
+
+## VA-SAN1782  vikāra  विकार  (src DCS; new in this batch)
+gloss: change of form or nature; alteration or deviation from any natural state
+def 1: change of form or nature
+def 2: alteration or deviation from any natural state
+def 3: transformation
+def 4: modification
+places: 13:7:8 सविकारमुदाहृतम् ; 13:20:5 विकारांश्च
+
+## VA-SAN1783  udāhṛ  उदाहृ  (src DCSVA; new in this batch)
+gloss: declare; describe; call
+def 1: to set up
+def 2: to put up
+def 3: to relate
+def 4: to declare
+places: 13:7:8 सविकारमुदाहृतम् ; 15:17:2 परमात्मेत्युदाहृतः ; 17:19:6 तत्तामसमुदाहृतम् ; 17:22:4 तत्तामसमुदाहृतम् ; 17:24:0 तस्मादोमित्युदाहृत्य ; 18:22:6 तत्तामसमुदाहृतम् ; 18:24:8 तद्राजसमुदाहृतम् ; 18:39:6 तत्तामसमुदाहृतम्
+
+## VA-SAN1784  mānin  मानिन्  (src DCSVA; new in this batch)
+gloss: proud; haughty
+def 1: thinking
+def 2: being of opinion
+def 3: high-minded
+def 4: haughty
+places: 13:8:0 अमानित्वमदम्भित्वमहिंसा
+
+## VA-SAN1785  dambhin  दम्भिन्  (src DCS; new in this batch)
+gloss: acting deceitfully
+def 1: acting deceitfully
+places: 13:8:0 अमानित्वमदम्भित्वमहिंसा
+
+## VA-SAN1786  kṣānti  क्षान्ति  (src DCS; new in this batch)
+gloss: patient waiting for anything; patience
+def 1: patient waiting for anything
+def 2: patience
+def 3: forbearance
+def 4: endurance
+places: 13:8:1 क्षान्तिरार्जवम् ; 18:42:3 क्षान्तिरार्जवमेव
+
+## VA-SAN1787  ārjava  आर्जव  (src DCSVA; new in this batch)
+gloss: rectitude; honesty
+def 1: straightness
+def 2: straight direction
+def 3: rectitude
+def 4: propriety of act or observance
+places: 13:8:1 क्षान्तिरार्जवम् ; 16:1:7 आर्जवम् ; 17:14:1 शौचमार्जवम् ; 18:42:3 क्षान्तिरार्जवमेव
+
+## VA-SAN1788  upāsana  उपासन  (src DCS; new in this batch)
+gloss: the act of sitting or being near or at hand; serving
+def 1: the act of sitting or being near or at hand
+def 2: serving
+def 3: waiting upon
+def 4: service
+places: 13:8:2 आचार्योपासनं
+
+## VA-SAN1789  śauca  शौच  (src DCS; new in this batch)
+gloss: cleanness; purity
+def 1: cleanness
+def 2: purity
+def 3: purification (esp. from defilement caused by the death of a relation)
+def 4: purity of mind
+places: 13:8:3 शौचं ; 16:3:3 शौचमद्रोहो ; 16:7:8 शौचं ; 17:14:1 शौचमार्जवम् ; 18:42:2 शौचं
+
+## VA-SAN1790  sthairya  स्थैर्य  (src DCS; new in this batch)
+gloss: firmness; hardness
+def 1: firmness
+def 2: hardness
+def 3: solidity
+def 4: fixedness
+places: 13:8:4 स्थैर्यमात्मविनिग्रहः
+
+## VA-SAN1791  vinigraha  विनिग्रह  (src DCSVA; new in this batch)
+gloss: restraint; control
+def 1: separation
+def 2: division
+def 3: restraining
+def 4: checking
+places: 13:8:4 स्थैर्यमात्मविनिग्रहः ; 17:16:2 मौनमात्मविनिग्रहः
+
+## VA-SAN1792  anahaṃkāra  अनहंकार  (src DCS; new in this batch)
+gloss: non-egotism; absence of self-conceit or of the tendency to regard self as something distinct from the Supreme spirit
+def 1: non-egotism
+def 2: absence of self-conceit or of the tendency to regard self as something distinct from the Supreme spirit
+def 3: freedom from pride
+places: 13:9:1 वैराग्यमनहङ्कार
+
+## VA-SAN1793  vyādhi  व्याधि  (src DCS; new in this batch)
+gloss: disorder; disease
+def 1: disorder
+def 2: disease
+def 3: ailment
+def 4: sickness
+places: 13:9:4 जन्ममृत्युजराव्याधिदुःखदोषानुदर्शनम्
+
+## VA-SAN1794  anudarśana  अनुदर्शन  (src DCS; new in this batch)
+gloss: consideration; regard
+def 1: consideration
+def 2: regard
+places: 13:9:4 जन्ममृत्युजराव्याधिदुःखदोषानुदर्शनम्
+
+## VA-SAN1795  asakti  असक्ति  (src DCS; new in this batch)
+gloss: the being detached from worldly feelings or passions
+def 1: the being detached from worldly feelings or passions
+places: 13:10:0 असक्तिरनभिष्वङ्गः
+
+## VA-SAN1796  anabhiṣvaṅga  अनभिष्वङ्ग  (src DCSVA; new in this batch)
+gloss: absence of attachment
+def 1: non-conformity (to a rule etc.)
+places: 13:10:0 असक्तिरनभिष्वङ्गः
+
+## VA-SAN1797  dāra  दार  (src DCS; new in this batch)
+gloss: a wife
+def 1: a wife
+places: 13:10:1 पुत्रदारगृहादिषु
+
+## VA-SAN1798  gṛha  गृह  (src DCSVA; new in this batch)
+gloss: house; home
+def 1: an assistant
+def 2: servant
+def 3: a house
+def 4: habitation
+places: 13:10:1 पुत्रदारगृहादिषु
+
+## VA-SAN1799  aniṣṭa  अनिष्ट  (src DCS; new in this batch)
+gloss: unwished; undesirable
+def 1: unwished
+def 2: undesirable
+def 3: disadvantageous
+def 4: unfavourable
+places: 13:10:4 समचित्तत्वमिष्टानिष्टोपपत्तिषु ; 18:12:0 अनिष्टमिष्टं
+
+## VA-SAN1800  upapatti  उपपत्ति  (src DCS; new in this batch)
+gloss: happening; occurring
+def 1: happening
+def 2: occurring
+def 3: becoming visible
+def 4: appearing
+places: 13:10:4 समचित्तत्वमिष्टानिष्टोपपत्तिषु
+
+## VA-SAN1801  vyabhicārin  व्यभिचारिन्  (src DCS; new in this batch)
+gloss: going astray; straying or deviating or diverging from (abl.)
+def 1: going astray
+def 2: straying or deviating or diverging from (abl.)
+def 3: following bad courses
+def 4: doing what is improper
+places: 13:11:2 भक्तिरव्यभिचारिणी ; 18:33:4 योगेनाव्यभिचारिण्या
+
+## VA-SAN1802  vivic  विविच्  (src DCSVA; new in this batch)
+gloss: separate; (vivikta) secluded
+def 1: to sift (esp. grain by tossing or blowing)
+def 2: to divide asunder
+def 3: to separate from (instr. or abl.)
+def 4: to cause to lose
+places: 13:11:3 विविक्तदेशसेवित्वमरतिर्जनसंसदि
+
+## VA-SAN1803  sevin  सेविन्  (src DCS; new in this batch)
+gloss: (only ifc.) going or resorting to; frequenting
+def 1: (only ifc.) going or resorting to
+def 2: frequenting
+def 3: inhabiting
+def 4: attending on
+places: 13:11:3 विविक्तदेशसेवित्वमरतिर्जनसंसदि ; 18:52:0 विविक्तसेवी
+
+## VA-SAN1804  arati  अरति  (src DCS; new in this batch)
+gloss: dissatisfaction; discontent
+def 1: dissatisfaction
+def 2: discontent
+def 3: dulness
+def 4: languor
+places: 13:11:3 विविक्तदेशसेवित्वमरतिर्जनसंसदि

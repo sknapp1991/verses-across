@@ -1,0 +1,106 @@
+at	decision	kind	fix	reason
+17:8:2	yes	gloss	snih = be sticky; be oily	snigdha (food) is oily, unctuous; "be attached to" is the emotional sense, not used here
+17:8:4	yes	gloss	hṛdya = pleasing; dear to the heart	hṛdya foods are agreeable, pleasing; "internal" misleads
+17:10:3	yes	gloss	parivas = abide; stay overnight	paryuṣita is from vas "dwell" (stale, kept overnight); the gloss belongs to vas "wear"
+17:12:0	yes	gloss	abhisaṃdhā = aim at; have in view	abhisaṃdhāya phalam = having the fruit in view; "snap at for devouring" misleads (also serves 17:25:0)
+17:13:0	yes	gloss	sṛj = let go; give out	asṛṣṭānna = food not given out/distributed; shared id, so a here meaning
+17:13:1	yes	gloss	adakṣiṇa = without fee to priests	adakṣiṇa sacrifice = without the dakṣiṇā; "not dexterous" is the wrong sense
+17:13:5	yes	gloss	paricakṣ = call; name	paricakṣate = they call (it); "overlook" is a different sense
+17:14:1	yes	gloss	ārjava = uprightness; honesty	moral rectitude is meant; "straight direction" misleads; shared id, here meaning
+17:14:2	yes	gloss	brahmacarya = continence; chastity	in a list of bodily austerities, continence is the sense; shared id, here meaning
+17:15:3	yes	gloss	hita = beneficial; benefit	priyahita = pleasant and beneficial; "put; laid upon" is the bare participle sense (also 18:64:12)
+17:16:2	yes	gloss	vinigraha = restraint; control	ātmavinigraha = self-restraint; "separation" wrong here; shared id, here meaning
+17:17:2	yes	gloss	tap = practise austerity	taptaṃ tapas = austerity practised; shared id, here meaning (also 17:28:3)
+17:17:5	yes	gloss	yuj = be concentrated; be steadfast	yukta here = steadfast, disciplined; "make ready" misleads; shared id, here meaning
+17:17:7	yes	gloss	paricakṣ = call; name	same as 17:13:5
+17:19:4	yes	gloss	utsādana = destroying; ruin	parasyotsādanārtham = to destroy another; "suspending" misleads
+17:20:2	yes	gloss	anupakārin = one making no return	the gift goes to one who cannot return the favour; "disobliging" misleads
+17:20:6	yes	gloss	pātra = worthy recipient; vessel	pātre = to a worthy person; "goblet" is wrong here
+17:21:7	yes	gloss	parikliś = trouble; (ppp.) reluctantly	parikliṣṭam = given grudgingly, with reluctance; "torment" misleads
+17:22:1	yes	gloss	apātra = unworthy recipient	apātrebhyaḥ = to unworthy persons; "utensil" first misleads
+17:23:1	yes	lemma	tad|sat|iti	sat is the sacred name, the same word ruled sat at 17:26-27; the verb "be" misleads
+17:23:5	yes	gloss	brāhmaṇa = Brahmin; Brāhmaṇa text	brāhmaṇāḥ here are Brahmins (or Brāhmaṇa texts), a noun; the adjective sense misleads (entry VA-SAN2007)
+17:25:0	yes	gloss	abhisaṃdhā = aim at; have in view	same as 17:12:0
+17:26:3	yes	gloss	prayuj = use; employ	prayujyate = is used, applied; shared id, here meaning
+17:26:4	yes	gloss	praśaṃs = praise; laud	praśasta karman = a praiseworthy act; "proclaim" misleads
+17:26:7	yes	gloss	śabda = word; sound	sacchabda = the word sat; shared id, here meaning
+17:26:9	yes	gloss	yuj = be applied; be fitting	yujyate = is applied/fitting; shared id, here meaning
+17:28:3	yes	gloss	tap = practise austerity	same as 17:17:2
+17:28:11	yes	gloss	pre = depart; die	pretya = after death, hereafter (pra + i); "come forth; appear" wrong (also 18:12:7)
+17:28:12	yes	gloss	no = and not; nor	"= na + u" is not a meaning
+18:2:1	yes	gloss	kāmya = desirable; done from desire	kāmya karman = acts done from desire of a result
+18:3:1	yes	gloss	eka = one; (pl.) some	eke = some (people); shared id, here meaning
+18:4:0	yes	gloss	niścaya = conclusion; certainty	niścayaṃ śṛṇu = hear my conclusion; "resolve" suggests willpower; shared id, here meaning
+18:10:1	yes	gloss	akuśala = bad; evil	akuśala karman = disagreeable or bad action; "inauspicious" suggests omens
+18:10:6	yes	gloss	samāviś = enter fully; possess	sattvasamāviṣṭa = pervaded by sattva; "endow" misleads
+18:12:7	yes	gloss	pre = depart; die	same as 17:28:11
+18:13:6	yes	gloss	kṛtānta = settled doctrine; fate	sāṃkhye kṛtānte = in the Sāṃkhya doctrine; "destiny" wrong here
+18:14:3	yes	gloss	karaṇa = instrument; organ	karaṇam pṛthagvidham = the various instruments/organs
+18:14:8	yes	gloss	daiva = divine power; fate	the fifth factor is the divine/providence; "offering or rite" first misleads
+18:15:1	yes	gloss	prārabh = begin; undertake	prārabhate = undertakes; "seize" misleads
+18:15:3	yes	gloss	nyāyya = right; proper	nyāyyam vā viparītam vā = right or the reverse
+18:15:5	yes	gloss	viparīta = reverse; contrary	the opposite of right; "inauspicious" wrong; shared id, here meaning (also 18:32:7)
+18:17:2	yes	gloss	bhāva = disposition; state of mind	nāhaṃkṛto bhāvaḥ = a frame of mind free of egoism; shared id, here meaning
+18:18:4	yes	gloss	codanā = impulse; incitement	karmacodanā = the impulse to action; "reproof (as in Pāli)" wrong
+18:18:9	yes	gloss	saṃgraha = totality; aggregate	karmasaṃgraha = the sum of the factors of action; shared id, here meaning
+18:19:6	yes	gloss	bheda = division; difference	guṇabhedataḥ = by the difference of guṇas; shared id, here meaning
+18:19:8	yes	gloss	saṃkhyāna = enumeration; reckoning	guṇasaṃkhyāna = the enumeration of the guṇas; "appearance" wrong here
+18:20:3	yes	gloss	avibhakta = undivided	the co-heirs note is irrelevant and distracting; shared id, here meaning
+18:22:2	yes	gloss	kārya = effect; result	ekasmin kārye = in one single effect/thing as if the whole; shared id, here meaning
+18:22:4	yes	gloss	arthavat = meaningful; having a purpose	arthavat has its own DCS entry (a possessive -vat stem is not split per FORMAT), so the members stay; but "wealthy" is wrong here, so the gloss changes
+18:25:2	yes	gloss	apekṣ = have regard to; consider	anapekṣya = without regard to; "look away" misleads
+18:25:4	yes	gloss	pauruṣa = human effort; strength	one's own capacity is meant, not manhood; shared id, here meaning
+18:26:1	yes	gloss	utsāha = energy; perseverance	utsāha = zeal, energy of will; "power" alone misleads
+18:27:0	yes	gloss	rāgin = passionate; full of desire	the Amaurosis gloss is a medical sense, wrong here
+18:27:1	yes	gloss	lubh = covet; be greedy	lubdha = greedy; "perplexed" wrong here
+18:28:1	yes	gloss	prākṛta = vulgar; unrefined	prākṛta = uncultured, common; "humble" misleads
+18:28:2	yes	gloss	stambh = stiffen; be obstinate	stabdha = stubborn, obstinate; "support" misleads
+18:29:0	yes	gloss	bheda = division; difference	same as 18:19:6
+18:30:2	yes	gloss	nivṛtti = cessation; abstention	paired with pravṛtti: refraining from action; "returning" wrong here
+18:30:4	yes	gloss	akārya = what should not be done	kāryākārya = what to do and not do; "criminal action" misleads
+18:31:4	yes	gloss	akārya = what should not be done	same as 18:30:4
+18:32:6	yes	gloss	artha = thing; matter	sarvārthān = all things; shared id, here meaning
+18:32:7	yes	gloss	viparīta = reverse; contrary	same as 18:15:5
+18:34:7	yes	gloss	dhṛti = firmness; steadiness	this id (VA-SAN2072) is the name homograph; the word is dhṛti "firmness" (VA-SAN1137 elsewhere); better retagged to VA-SAN1137, else this gloss
+18:35:4	yes	gloss	viṣāda = dejection; despondency	viṣāda = despair, dejection; "languor" misleads
+18:35:5	yes	gloss	mada = intoxication; arrogance	mada beside fear, grief, despair is pride/intoxication; "hilarity" misleads
+18:36:10	yes	gloss	nigam = reach; attain	duḥkhāntaṃ nigacchati = reaches the end of sorrow; shared id, here meaning
+18:37:0	yes	gloss	agra = beginning; tip	agre = at first; shared id, here meaning (also 18:38:0, 18:39:0)
+18:37:2	yes	gloss	pariṇāma = result; end; change	pariṇāme = in the end/outcome; "digestion" wrong (also 18:38:1)
+18:38:0	yes	gloss	agra = beginning; tip	same as 18:37:0
+18:38:1	yes	gloss	pariṇāma = result; end; change	same as 18:37:2
+18:39:0	yes	gloss	agra = beginning; tip	same as 18:37:0
+18:39:5	yes	gloss	uttha = arising from	ifc. -uttha = arising from; "standing up" misleads
+18:40:8	yes	gloss	sattva = being; creature	sattvaṃ prakṛtijair muktam = no being free of the guṇas; shared id, here meaning
+18:41:0	yes	gloss	viś = the people; Vaiśya class	in brāhmaṇa-kṣatriya-viśām it is the Vaiśyas; "homestead" wrong here
+18:42:3	yes	gloss	ārjava = uprightness; honesty	same as 17:14:1
+18:42:7	yes	gloss	brahman = Brahmin; priestly class	brahmakarma = the Brahmin's work; shared id, here meaning
+18:43:4	yes	gloss	apalāyana = not fleeing; standing firm	the literal sense fits the warrior list better than "courage"
+18:44:3	yes	gloss	paricaryā = service; attendance	paricaryātmaka = consisting of service; "circumambulation" wrong
+18:45:2	yes	gloss	abhiram = delight in; be intent on	abhirata = devoted to (one's work); "dwell; repose" misleads
+18:45:6	yes	gloss	niram = delight in; be devoted to	nirata = intent on; "come to rest" misleads
+18:46:1	yes	gloss	pravṛtti = origin; coming forth	yataḥ pravṛttir bhūtānām = from whom beings come forth; shared id, here meaning
+18:46:6	yes	gloss	abhyarc = worship; honour	abhyarcya = worshipping; "celebrate in song" misleads
+18:50:9	yes	gloss	niṣṭhā = culmination; highest state	niṣṭhā jñānasya parā = the culmination of knowledge; shared id, here meaning
+18:51:8	yes	gloss	vyudas = cast off; abandon	rāgadveṣau vyudasya = casting off attraction and aversion
+18:52:3	yes	gloss	para = intent on; devoted to	-para ifc. = intent on; shared id, here meaning
+18:56:4	yes	gloss	prasāda = grace; favour	matprasādāt = by my grace; shared id, here meaning
+18:57:4	yes	gloss	para = intent on; devoted to	same as 18:52:3
+18:58:2	yes	gloss	prasāda = grace; favour	same as 18:56:4
+18:59:0	no	none		yat "in that, because" fits: "in that, relying on egoism, you think 'I will not fight', vain is this resolve"; not misleading
+18:59:5	yes	gloss	mithyā = in vain; falsely	mithyaiṣa vyavasāyaḥ = this resolve is futile; shared id, here meaning
+18:59:8	yes	gloss	niyuj = urge; compel	prakṛtis tvāṃ niyokṣyati = nature will compel you; "tie, fasten" misleads
+18:61:4	yes	gloss	bhrāmay = cause to whirl; turn round	beings whirled round as if on a machine; "confuse" misleads
+18:61:5	yes	gloss	yantra = machine; instrument	yantrārūḍha = mounted on a machine; "prop" misleads
+18:62:5	yes	gloss	prasāda = grace; favour	same as 18:56:4
+18:63:5	yes	gloss	vimṛś = reflect on; consider	vimṛśya = having reflected; "stroke" wrong here
+18:64:8	yes	gloss	dṛḍham = firmly; greatly	iṣṭo 'si me dṛḍham = you are dearly loved; "intensively" misleads
+18:64:12	yes	gloss	hita = beneficial; benefit	same as 17:15:3
+18:67:3	yes	gloss	abhakta = not devoted	"not received as a share" is the wrong sense here
+18:67:6	yes	gloss	aśuśrūṣu = not wishing to listen	one who does not want to hear; "disobedient" misleads
+18:73:5	yes	gloss	prasāda = grace; favour	same as 18:56:4
+18:73:7	yes	gloss	saṃdeha = doubt; uncertainty	gatasaṃdeha = free of doubt; "conglomeration" leads wrongly
+18:75:0	yes	gloss	prasāda = grace; favour	vyāsaprasādāt = by Vyāsa's grace; shared id, here meaning
+18:76:7	yes	gloss	muhur = again and again; suddenly	muhur muhuḥ = again and again; both members are the same lemma, one gloss
+18:78:7	yes	gloss	śrī = fortune; prosperity	śrīr vijayo bhūtiḥ = fortune, victory, wellbeing; shared id, here meaning
+#DONE 103 yes, 1 no

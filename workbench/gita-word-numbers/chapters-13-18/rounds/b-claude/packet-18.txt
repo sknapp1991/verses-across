@@ -1,0 +1,1139 @@
+## 18:1
+Devanagari: अर्जुन उवाच । संन्यासस्य महाबाहो तत्त्वमिच्छामि वेदितुम् । त्यागस्य च हृषीकेश पृथक्केशिनिषूदन ॥
+IAST: arjuna uvāca । saṃnyāsasya mahābāho tattvamicchāmi veditum । tyāgasya ca hṛṣīkeśa pṛthakkeśiniṣūdana ॥
+Besant (English, for sense only): Arjuna said: I desire, O mighty-armed, to know severally the essence of renunciation, O Hrishîkesha, and of relinquishment, O Keshinishûdana.
+18:1:0	अर्जुन	arjuna
+18:1:1	उवाच	uvāca
+18:1:2	संन्यासस्य	saṃnyāsasya
+18:1:3	महाबाहो	mahābāho
+18:1:4	तत्त्वमिच्छामि	tattvamicchāmi
+18:1:5	वेदितुम्	veditum
+18:1:6	त्यागस्य	tyāgasya
+18:1:7	च	ca
+18:1:8	हृषीकेश	hṛṣīkeśa
+18:1:9	पृथक्केशिनिषूदन	pṛthakkeśiniṣūdana
+
+## 18:2
+Devanagari: श्रीभगवानुवाच । काम्यानां कर्मणां न्यासं संन्यासं कवयो विदुः । सर्वकर्मफलत्यागं प्राहुस्त्यागं विचक्षणाः ॥
+IAST: śrībhagavānuvāca । kāmyānāṃ karmaṇāṃ nyāsaṃ saṃnyāsaṃ kavayo viduḥ । sarvakarmaphalatyāgaṃ prāhustyāgaṃ vicakṣaṇāḥ ॥
+Besant (English, for sense only): The Blessed Lord said: Sages have known as renunciation the renouncing of works with desire; the relinquishing of the fruit of all actions is called relinquishment by the wise.
+18:2:0	श्रीभगवानुवाच	śrībhagavānuvāca
+18:2:1	काम्यानां	kāmyānāṃ
+18:2:2	कर्मणां	karmaṇāṃ
+18:2:3	न्यासं	nyāsaṃ
+18:2:4	संन्यासं	saṃnyāsaṃ
+18:2:5	कवयो	kavayo
+18:2:6	विदुः	viduḥ
+18:2:7	सर्वकर्मफलत्यागं	sarvakarmaphalatyāgaṃ
+18:2:8	प्राहुस्त्यागं	prāhustyāgaṃ
+18:2:9	विचक्षणाः	vicakṣaṇāḥ
+
+## 18:3
+Devanagari: त्याज्यं दोषवदित्येके कर्म प्राहुर्मनीषिणः । यज्ञदानतपः कर्म न त्याज्यमिति चापरे ॥
+IAST: tyājyaṃ doṣavadityeke karma prāhurmanīṣiṇaḥ । yajñadānatapaḥ karma na tyājyamiti cāpare ॥
+Besant (English, for sense only): "Action should be relinquished as an evil," declare some thoughtful men; "acts of sacrifice, gift and austerity should not be relinquished," say others.
+18:3:0	त्याज्यं	tyājyaṃ
+18:3:1	दोषवदित्येके	doṣavadityeke
+18:3:2	कर्म	karma
+18:3:3	प्राहुर्मनीषिणः	prāhurmanīṣiṇaḥ
+18:3:4	यज्ञदानतपः	yajñadānatapaḥ
+18:3:5	कर्म	karma
+18:3:6	न	na
+18:3:7	त्याज्यमिति	tyājyamiti
+18:3:8	चापरे	cāpare
+
+## 18:4
+Devanagari: निश्चयं शृणु मे तत्र त्यागे भरतसत्तम । त्यागो हि पुरुषव्याघ्र त्रिविधः सम्प्रकीर्तितः ॥
+IAST: niścayaṃ śṛṇu me tatra tyāge bharatasattama । tyāgo hi puruṣavyāghra trividhaḥ samprakīrtitaḥ ॥
+Besant (English, for sense only): Hear my conclusions as to that relinquishment, O best of the Bhâratas; since relinquishment, O tiger of men, has been explained as threefold.
+18:4:0	निश्चयं	niścayaṃ
+18:4:1	शृणु	śṛṇu
+18:4:2	मे	me
+18:4:3	तत्र	tatra
+18:4:4	त्यागे	tyāge
+18:4:5	भरतसत्तम	bharatasattama
+18:4:6	त्यागो	tyāgo
+18:4:7	हि	hi
+18:4:8	पुरुषव्याघ्र	puruṣavyāghra
+18:4:9	त्रिविधः	trividhaḥ
+18:4:10	सम्प्रकीर्तितः	samprakīrtitaḥ
+
+## 18:5
+Devanagari: यज्ञदानतपः कर्म न त्याज्यं कार्यमेव तत् । यज्ञो दानं तपश्चैव पावनानि मनीषिणाम् ॥
+IAST: yajñadānatapaḥ karma na tyājyaṃ kāryameva tat । yajño dānaṃ tapaścaiva pāvanāni manīṣiṇām ॥
+Besant (English, for sense only): Acts of sacrifice, gift and austerity should not be relinquished, but should be performed; sacrifice, gift and also austerity are the purifiers of the intelligent.
+18:5:0	यज्ञदानतपः	yajñadānatapaḥ
+18:5:1	कर्म	karma
+18:5:2	न	na
+18:5:3	त्याज्यं	tyājyaṃ
+18:5:4	कार्यमेव	kāryameva
+18:5:5	तत्	tat
+18:5:6	यज्ञो	yajño
+18:5:7	दानं	dānaṃ
+18:5:8	तपश्चैव	tapaścaiva
+18:5:9	पावनानि	pāvanāni
+18:5:10	मनीषिणाम्	manīṣiṇām
+
+## 18:6
+Devanagari: एतान्यपि तु कर्माणि सङ्गं त्यक्त्वा फलानि च । कर्तव्यानीति मे पार्थ निश्चितं मतमुत्तमम् ॥
+IAST: etānyapi tu karmāṇi saṅgaṃ tyaktvā phalāni ca । kartavyānīti me pārtha niścitaṃ matamuttamam ॥
+Besant (English, for sense only): But even these actions should be done leaving aside attachment and fruit, O Pârtha; that is my certain and best belief.
+18:6:0	एतान्यपि	etānyapi
+18:6:1	तु	tu
+18:6:2	कर्माणि	karmāṇi
+18:6:3	सङ्गं	saṅgaṃ
+18:6:4	त्यक्त्वा	tyaktvā
+18:6:5	फलानि	phalāni
+18:6:6	च	ca
+18:6:7	कर्तव्यानीति	kartavyānīti
+18:6:8	मे	me
+18:6:9	पार्थ	pārtha
+18:6:10	निश्चितं	niścitaṃ
+18:6:11	मतमुत्तमम्	matamuttamam
+
+## 18:7
+Devanagari: नियतस्य तु संन्यासः कर्मणो नोपपद्यते । मोहात्तस्य परित्यागस्तामसः परिकीर्तितः ॥
+IAST: niyatasya tu saṃnyāsaḥ karmaṇo nopapadyate । mohāttasya parityāgastāmasaḥ parikīrtitaḥ ॥
+Besant (English, for sense only): Verily renunciation of actions that are prescribed is not proper; the relinquishment thereof from delusion is said to be of darkness.
+18:7:0	नियतस्य	niyatasya
+18:7:1	तु	tu
+18:7:2	संन्यासः	saṃnyāsaḥ
+18:7:3	कर्मणो	karmaṇo
+18:7:4	नोपपद्यते	nopapadyate
+18:7:5	मोहात्तस्य	mohāttasya
+18:7:6	परित्यागस्तामसः	parityāgastāmasaḥ
+18:7:7	परिकीर्तितः	parikīrtitaḥ
+
+## 18:8
+Devanagari: दुःखमित्येव यत्कर्म कायक्लेशभयात्त्यजेत् । स कृत्वा राजसं त्यागं नैव त्यागफलं लभेत् ॥
+IAST: duḥkhamityeva yatkarma kāyakleśabhayāttyajet । sa kṛtvā rājasaṃ tyāgaṃ naiva tyāgaphalaṃ labhet ॥
+Besant (English, for sense only): He who relinquisheth an action from fear of physical suffering, saying "Painful," thus performing a passionate relinquishment, obtaineth not the fruit of relinquishment.
+18:8:0	दुःखमित्येव	duḥkhamityeva
+18:8:1	यत्कर्म	yatkarma
+18:8:2	कायक्लेशभयात्त्यजेत्	kāyakleśabhayāttyajet
+18:8:3	स	sa
+18:8:4	कृत्वा	kṛtvā
+18:8:5	राजसं	rājasaṃ
+18:8:6	त्यागं	tyāgaṃ
+18:8:7	नैव	naiva
+18:8:8	त्यागफलं	tyāgaphalaṃ
+18:8:9	लभेत्	labhet
+
+## 18:9
+Devanagari: कार्यमित्येव यत्कर्म नियतं क्रियतेऽर्जुन । सङ्गं त्यक्त्वा फलं चैव स त्यागः सात्त्विको मतः ॥
+IAST: kāryamityeva yatkarma niyataṃ kriyate'rjuna । saṅgaṃ tyaktvā phalaṃ caiva sa tyāgaḥ sāttviko mataḥ ॥
+Besant (English, for sense only): He who performeth a prescribed action, saying, "it ought to be done," O Arjuna, relinquishing attachment and also fruit, that relinquishment is regarded as pure.
+18:9:0	कार्यमित्येव	kāryamityeva
+18:9:1	यत्कर्म	yatkarma
+18:9:2	नियतं	niyataṃ
+18:9:3	क्रियतेऽर्जुन	kriyate'rjuna
+18:9:4	सङ्गं	saṅgaṃ
+18:9:5	त्यक्त्वा	tyaktvā
+18:9:6	फलं	phalaṃ
+18:9:7	चैव	caiva
+18:9:8	स	sa
+18:9:9	त्यागः	tyāgaḥ
+18:9:10	सात्त्विको	sāttviko
+18:9:11	मतः	mataḥ
+
+## 18:10
+Devanagari: न द्वेष्ट्यकुशलं कर्म कुशले नानुषज्जते । त्यागी सत्त्वसमाविष्टो मेधावी छिन्नसंशयः ॥
+IAST: na dveṣṭyakuśalaṃ karma kuśale nānuṣajjate । tyāgī sattvasamāviṣṭo medhāvī chinnasaṃśayaḥ ॥
+Besant (English, for sense only): The relinquisher pervaded by purity, intelligent and with doubts cut away, hateth not unpleasurable action nor is attached to pleasurable.
+18:10:0	न	na
+18:10:1	द्वेष्ट्यकुशलं	dveṣṭyakuśalaṃ
+18:10:2	कर्म	karma
+18:10:3	कुशले	kuśale
+18:10:4	नानुषज्जते	nānuṣajjate
+18:10:5	त्यागी	tyāgī
+18:10:6	सत्त्वसमाविष्टो	sattvasamāviṣṭo
+18:10:7	मेधावी	medhāvī
+18:10:8	छिन्नसंशयः	chinnasaṃśayaḥ
+
+## 18:11
+Devanagari: न हि देहभृता शक्यं त्यक्तुं कर्माण्यशेषतः । यस्तु कर्मफलत्यागी स त्यागीत्यभिधीयते ॥
+IAST: na hi dehabhṛtā śakyaṃ tyaktuṃ karmāṇyaśeṣataḥ । yastu karmaphalatyāgī sa tyāgītyabhidhīyate ॥
+Besant (English, for sense only): Nor indeed can embodied beings completely relinquish action; verily he who relinquisheth the fruit of action, he is said to be a relinquisher.
+18:11:0	न	na
+18:11:1	हि	hi
+18:11:2	देहभृता	dehabhṛtā
+18:11:3	शक्यं	śakyaṃ
+18:11:4	त्यक्तुं	tyaktuṃ
+18:11:5	कर्माण्यशेषतः	karmāṇyaśeṣataḥ
+18:11:6	यस्तु	yastu
+18:11:7	कर्मफलत्यागी	karmaphalatyāgī
+18:11:8	स	sa
+18:11:9	त्यागीत्यभिधीयते	tyāgītyabhidhīyate
+
+## 18:12
+Devanagari: अनिष्टमिष्टं मिश्रं च त्रिविधं कर्मणः फलम् । भवत्यत्यागिनां प्रेत्य न तु संन्यासिनां क्वचित् ॥
+IAST: aniṣṭamiṣṭaṃ miśraṃ ca trividhaṃ karmaṇaḥ phalam । bhavatyatyāgināṃ pretya na tu saṃnyāsināṃ kvacit ॥
+Besant (English, for sense only): Good, evil and mixed—threefold is the fruit of action hereafter for the non-relinquisher; but there is none ever for the renouncer.
+18:12:0	अनिष्टमिष्टं	aniṣṭamiṣṭaṃ
+18:12:1	मिश्रं	miśraṃ
+18:12:2	च	ca
+18:12:3	त्रिविधं	trividhaṃ
+18:12:4	कर्मणः	karmaṇaḥ
+18:12:5	फलम्	phalam
+18:12:6	भवत्यत्यागिनां	bhavatyatyāgināṃ
+18:12:7	प्रेत्य	pretya
+18:12:8	न	na
+18:12:9	तु	tu
+18:12:10	संन्यासिनां	saṃnyāsināṃ
+18:12:11	क्वचित्	kvacit
+
+## 18:13
+Devanagari: पञ्चैतानि महाबाहो कारणानि निबोध मे । साङ्ख्ये कृतान्ते प्रोक्तानि सिद्धये सर्वकर्मणाम् ॥
+IAST: pañcaitāni mahābāho kāraṇāni nibodha me । sāṅkhye kṛtānte proktāni siddhaye sarvakarmaṇām ॥
+Besant (English, for sense only): These five causes, O mighty-armed, learn of Me as declared in the Sâñkhya system for the accomplishment of all actions:
+18:13:0	पञ्चैतानि	pañcaitāni
+18:13:1	महाबाहो	mahābāho
+18:13:2	कारणानि	kāraṇāni
+18:13:3	निबोध	nibodha
+18:13:4	मे	me
+18:13:5	साङ्ख्ये	sāṅkhye
+18:13:6	कृतान्ते	kṛtānte
+18:13:7	प्रोक्तानि	proktāni
+18:13:8	सिद्धये	siddhaye
+18:13:9	सर्वकर्मणाम्	sarvakarmaṇām
+
+## 18:14
+Devanagari: अधिष्ठानं तथा कर्ता करणं च पृथग्विधम् । विविधाश्च पृथक्चेष्टा दैवं चैवात्र पञ्चमम् ॥
+IAST: adhiṣṭhānaṃ tathā kartā karaṇaṃ ca pṛthagvidham । vividhāśca pṛthakceṣṭā daivaṃ caivātra pañcamam ॥
+Besant (English, for sense only): The body, the actor, the various organs, the diverse kinds of energies, and the presiding deities also, the fifth.
+18:14:0	अधिष्ठानं	adhiṣṭhānaṃ
+18:14:1	तथा	tathā
+18:14:2	कर्ता	kartā
+18:14:3	करणं	karaṇaṃ
+18:14:4	च	ca
+18:14:5	पृथग्विधम्	pṛthagvidham
+18:14:6	विविधाश्च	vividhāśca
+18:14:7	पृथक्चेष्टा	pṛthakceṣṭā
+18:14:8	दैवं	daivaṃ
+18:14:9	चैवात्र	caivātra
+18:14:10	पञ्चमम्	pañcamam
+
+## 18:15
+Devanagari: शरीरवाङ्‌मनोभिर्यत्कर्म प्रारभते नरः । न्याय्यं वा विपरीतं वा पञ्चैते तस्य हेतवः ॥
+IAST: śarīravāṅ‌manobhiryatkarma prārabhate naraḥ । nyāyyaṃ vā viparītaṃ vā pañcaite tasya hetavaḥ ॥
+Besant (English, for sense only): Whatever action a man performeth by his body, speech and mind, whether right or the reverse, these five are the cause thereof.
+18:15:0	शरीरवाङ्‌मनोभिर्यत्कर्म	śarīravāṅ‌manobhiryatkarma
+18:15:1	प्रारभते	prārabhate
+18:15:2	नरः	naraḥ
+18:15:3	न्याय्यं	nyāyyaṃ
+18:15:4	वा	vā
+18:15:5	विपरीतं	viparītaṃ
+18:15:6	वा	vā
+18:15:7	पञ्चैते	pañcaite
+18:15:8	तस्य	tasya
+18:15:9	हेतवः	hetavaḥ
+
+## 18:16
+Devanagari: तत्रैवं सति कर्तारमात्मानं केवलं तु यः । पश्यत्यकृतबुद्धित्वान्न स पश्यति दुर्मतिः ॥
+IAST: tatraivaṃ sati kartāramātmānaṃ kevalaṃ tu yaḥ । paśyatyakṛtabuddhitvānna sa paśyati durmatiḥ ॥
+Besant (English, for sense only): That being so, he verily who—owing to untrained Reason —looketh on his Self, which is isolated, as the actor, he of perverted intelligence, seeth not.
+18:16:0	तत्रैवं	tatraivaṃ
+18:16:1	सति	sati
+18:16:2	कर्तारमात्मानं	kartāramātmānaṃ
+18:16:3	केवलं	kevalaṃ
+18:16:4	तु	tu
+18:16:5	यः	yaḥ
+18:16:6	पश्यत्यकृतबुद्धित्वान्न	paśyatyakṛtabuddhitvānna
+18:16:7	स	sa
+18:16:8	पश्यति	paśyati
+18:16:9	दुर्मतिः	durmatiḥ
+
+## 18:17
+Devanagari: यस्य नाहंकृतो भावो बुद्धिर्यस्य न लिप्यते । हत्वाऽपि स इमाँल्लोकान्न हन्ति न निबध्यते ॥
+IAST: yasya nāhaṃkṛto bhāvo buddhiryasya na lipyate । hatvā'pi sa imām̐llokānna hanti na nibadhyate ॥
+Besant (English, for sense only): He who is free from the egoistic notion, whose Reason is not affected, though he slay these peoples, he slayeth not, nor is bound.
+18:17:0	यस्य	yasya
+18:17:1	नाहंकृतो	nāhaṃkṛto
+18:17:2	भावो	bhāvo
+18:17:3	बुद्धिर्यस्य	buddhiryasya
+18:17:4	न	na
+18:17:5	लिप्यते	lipyate
+18:17:6	हत्वाऽपि	hatvā'pi
+18:17:7	स	sa
+18:17:8	इमाँल्लोकान्न	imām̐llokānna
+18:17:9	हन्ति	hanti
+18:17:10	न	na
+18:17:11	निबध्यते	nibadhyate
+
+## 18:18
+Devanagari: ज्ञानं ज्ञेयं परिज्ञाता त्रिविधा कर्मचोदना । करणं कर्म कर्तेति त्रिविधः कर्मसङ्ग्रहः ॥
+IAST: jñānaṃ jñeyaṃ parijñātā trividhā karmacodanā । karaṇaṃ karma karteti trividhaḥ karmasaṅgrahaḥ ॥
+Besant (English, for sense only): Knowledge, the knowable and the knower, the threefold impulse to action; the organ, the action, the actor, the threefold constituents of action.
+18:18:0	ज्ञानं	jñānaṃ
+18:18:1	ज्ञेयं	jñeyaṃ
+18:18:2	परिज्ञाता	parijñātā
+18:18:3	त्रिविधा	trividhā
+18:18:4	कर्मचोदना	karmacodanā
+18:18:5	करणं	karaṇaṃ
+18:18:6	कर्म	karma
+18:18:7	कर्तेति	karteti
+18:18:8	त्रिविधः	trividhaḥ
+18:18:9	कर्मसङ्ग्रहः	karmasaṅgrahaḥ
+
+## 18:19
+Devanagari: ज्ञानं कर्म च कर्ता च त्रिधैव गुणभेदतः । प्रोच्यते गुणसङ्ख्याने यथावच्छृणु तान्यपि ॥
+IAST: jñānaṃ karma ca kartā ca tridhaiva guṇabhedataḥ । procyate guṇasaṅkhyāne yathāvacchṛṇu tānyapi ॥
+Besant (English, for sense only): Knowledge, action and actor in the category of qualities are also said to be severally threefold, from the difference of qualities; hear thou duly these also.
+18:19:0	ज्ञानं	jñānaṃ
+18:19:1	कर्म	karma
+18:19:2	च	ca
+18:19:3	कर्ता	kartā
+18:19:4	च	ca
+18:19:5	त्रिधैव	tridhaiva
+18:19:6	गुणभेदतः	guṇabhedataḥ
+18:19:7	प्रोच्यते	procyate
+18:19:8	गुणसङ्ख्याने	guṇasaṅkhyāne
+18:19:9	यथावच्छृणु	yathāvacchṛṇu
+18:19:10	तान्यपि	tānyapi
+
+## 18:20
+Devanagari: सर्वभूतेषु येनैकं भावमव्ययमीक्षते । अविभक्तं विभक्तेषु तज्ज्ञानं विद्धि सात्त्विकम् ॥
+IAST: sarvabhūteṣu yenaikaṃ bhāvamavyayamīkṣate । avibhaktaṃ vibhakteṣu tajjñānaṃ viddhi sāttvikam ॥
+Besant (English, for sense only): That by which one indestructible Being is seen in all beings, inseparate in the separated, know thou that knowledge as pure.
+18:20:0	सर्वभूतेषु	sarvabhūteṣu
+18:20:1	येनैकं	yenaikaṃ
+18:20:2	भावमव्ययमीक्षते	bhāvamavyayamīkṣate
+18:20:3	अविभक्तं	avibhaktaṃ
+18:20:4	विभक्तेषु	vibhakteṣu
+18:20:5	तज्ज्ञानं	tajjñānaṃ
+18:20:6	विद्धि	viddhi
+18:20:7	सात्त्विकम्	sāttvikam
+
+## 18:21
+Devanagari: पृथक्त्वेन तु यज्ज्ञानं नानाभावान्पृथग्विधान् । वेत्ति सर्वेषु भूतेषु तज्ज्ञानं विद्धि राजसम् ॥
+IAST: pṛthaktvena tu yajjñānaṃ nānābhāvānpṛthagvidhān । vetti sarveṣu bhūteṣu tajjñānaṃ viddhi rājasam ॥
+Besant (English, for sense only): But that knowledge which regardeth the several manifold existences in all beings as separate, that knowledge know thou as of passion;
+18:21:0	पृथक्त्वेन	pṛthaktvena
+18:21:1	तु	tu
+18:21:2	यज्ज्ञानं	yajjñānaṃ
+18:21:3	नानाभावान्पृथग्विधान्	nānābhāvānpṛthagvidhān
+18:21:4	वेत्ति	vetti
+18:21:5	सर्वेषु	sarveṣu
+18:21:6	भूतेषु	bhūteṣu
+18:21:7	तज्ज्ञानं	tajjñānaṃ
+18:21:8	विद्धि	viddhi
+18:21:9	राजसम्	rājasam
+
+## 18:22
+Devanagari: यत्तु कृत्स्नवदेकस्मिन् कार्ये सक्तमहैतुकम् । अतत्त्वार्थवदल्पं च तत्तामसमुदाहृतम् ॥
+IAST: yattu kṛtsnavadekasmin kārye saktamahaitukam । atattvārthavadalpaṃ ca tattāmasamudāhṛtam ॥
+Besant (English, for sense only): While that which clingeth to each one thing as if it were the whole, without reason, without grasping the reality, narrow, that is declared to be dark.
+18:22:0	यत्तु	yattu
+18:22:1	कृत्स्नवदेकस्मिन्	kṛtsnavadekasmin
+18:22:2	कार्ये	kārye
+18:22:3	सक्तमहैतुकम्	saktamahaitukam
+18:22:4	अतत्त्वार्थवदल्पं	atattvārthavadalpaṃ
+18:22:5	च	ca
+18:22:6	तत्तामसमुदाहृतम्	tattāmasamudāhṛtam
+
+## 18:23
+Devanagari: नियतं सङ्गरहितमरागद्वेषतः कृतम् । अफलप्रेप्सुना कर्म यत्तत्सात्त्विकमुच्यते ॥
+IAST: niyataṃ saṅgarahitamarāgadveṣataḥ kṛtam । aphalaprepsunā karma yattatsāttvikamucyate ॥
+Besant (English, for sense only): An action which is ordained, done by one undesirous of fruit, devoid of attachment, without love or hate, that is called pure.
+18:23:0	नियतं	niyataṃ
+18:23:1	सङ्गरहितमरागद्वेषतः	saṅgarahitamarāgadveṣataḥ
+18:23:2	कृतम्	kṛtam
+18:23:3	अफलप्रेप्सुना	aphalaprepsunā
+18:23:4	कर्म	karma
+18:23:5	यत्तत्सात्त्विकमुच्यते	yattatsāttvikamucyate
+
+## 18:24
+Devanagari: यत्तु कामेप्सुना कर्म साहङ्कारेण वा पुनः । क्रियते बहुलायासं तद्राजसमुदाहृतम् ॥
+IAST: yattu kāmepsunā karma sāhaṅkāreṇa vā punaḥ । kriyate bahulāyāsaṃ tadrājasamudāhṛtam ॥
+Besant (English, for sense only): But that action that is done by one longing for desires, or again with egoism, or with much effort, that is declared to be passionate.
+18:24:0	यत्तु	yattu
+18:24:1	कामेप्सुना	kāmepsunā
+18:24:2	कर्म	karma
+18:24:3	साहङ्कारेण	sāhaṅkāreṇa
+18:24:4	वा	vā
+18:24:5	पुनः	punaḥ
+18:24:6	क्रियते	kriyate
+18:24:7	बहुलायासं	bahulāyāsaṃ
+18:24:8	तद्राजसमुदाहृतम्	tadrājasamudāhṛtam
+
+## 18:25
+Devanagari: अनुबन्धं क्षयं हिंसामनपेक्ष्य च पौरुषम् । मोहादारभ्यते कर्म यत्तत्तामसमुच्यते ॥
+IAST: anubandhaṃ kṣayaṃ hiṃsāmanapekṣya ca pauruṣam । mohādārabhyate karma yattattāmasamucyate ॥
+Besant (English, for sense only): The action undertaken from delusion, without regard to capacity and consequences—loss and injury to others—that is declared to be dark.
+18:25:0	अनुबन्धं	anubandhaṃ
+18:25:1	क्षयं	kṣayaṃ
+18:25:2	हिंसामनपेक्ष्य	hiṃsāmanapekṣya
+18:25:3	च	ca
+18:25:4	पौरुषम्	pauruṣam
+18:25:5	मोहादारभ्यते	mohādārabhyate
+18:25:6	कर्म	karma
+18:25:7	यत्तत्तामसमुच्यते	yattattāmasamucyate
+
+## 18:26
+Devanagari: मुक्तसङ्गोऽनहंवादी धृत्युत्साहसमन्वितः । सिद्ध्यसिद्ध्योर्निर्विकारः कर्त्ता सात्त्विक उच्यते ॥
+IAST: muktasaṅgo'nahaṃvādī dhṛtyutsāhasamanvitaḥ । siddhyasiddhyornirvikāraḥ karttā sāttvika ucyate ॥
+Besant (English, for sense only): Liberated from attachment, not egoistic, endued with firmness and confidence, unchanged by success or failure, that actor is called pure.
+18:26:0	मुक्तसङ्गोऽनहंवादी	muktasaṅgo'nahaṃvādī
+18:26:1	धृत्युत्साहसमन्वितः	dhṛtyutsāhasamanvitaḥ
+18:26:2	सिद्ध्यसिद्ध्योर्निर्विकारः	siddhyasiddhyornirvikāraḥ
+18:26:3	कर्त्ता	karttā
+18:26:4	सात्त्विक	sāttvika
+18:26:5	उच्यते	ucyate
+
+## 18:27
+Devanagari: रागी कर्मफलप्रेप्सुर्लुब्धो हिंसात्मकोऽशुचिः । हर्षशोकान्वितः कर्ता राजसः परिकीर्तितः ॥
+IAST: rāgī karmaphalaprepsurlubdho hiṃsātmako'śuciḥ । harṣaśokānvitaḥ kartā rājasaḥ parikīrtitaḥ ॥
+Besant (English, for sense only): Impassioned, desiring to obtain the fruit of actions, greedy, harmful, impure, moved by joy and sorrow, such an actor is pronounced passionate.
+18:27:0	रागी	rāgī
+18:27:1	कर्मफलप्रेप्सुर्लुब्धो	karmaphalaprepsurlubdho
+18:27:2	हिंसात्मकोऽशुचिः	hiṃsātmako'śuciḥ
+18:27:3	हर्षशोकान्वितः	harṣaśokānvitaḥ
+18:27:4	कर्ता	kartā
+18:27:5	राजसः	rājasaḥ
+18:27:6	परिकीर्तितः	parikīrtitaḥ
+
+## 18:28
+Devanagari: अयुक्तः प्राकृतः स्तब्धः शठो नैष्कृतिकोऽलसः । विषादी दीर्घसूत्री च कर्ता तामस उच्यते ॥
+IAST: ayuktaḥ prākṛtaḥ stabdhaḥ śaṭho naiṣkṛtiko'lasaḥ । viṣādī dīrghasūtrī ca kartā tāmasa ucyate ॥
+Besant (English, for sense only): Discordant, vulgar, stubborn, cheating, malicious, indolent, despairful, procrastinating, that actor is called dark.
+18:28:0	अयुक्तः	ayuktaḥ
+18:28:1	प्राकृतः	prākṛtaḥ
+18:28:2	स्तब्धः	stabdhaḥ
+18:28:3	शठो	śaṭho
+18:28:4	नैष्कृतिकोऽलसः	naiṣkṛtiko'lasaḥ
+18:28:5	विषादी	viṣādī
+18:28:6	दीर्घसूत्री	dīrghasūtrī
+18:28:7	च	ca
+18:28:8	कर्ता	kartā
+18:28:9	तामस	tāmasa
+18:28:10	उच्यते	ucyate
+
+## 18:29
+Devanagari: बुद्धेर्भेदं धृतेश्चैव गुणतस्त्रिविधं शृणु । प्रोच्यमानमशेषेण पृथक्त्वेन धनञ्जय ॥
+IAST: buddherbhedaṃ dhṛteścaiva guṇatastrividhaṃ śṛṇu । procyamānamaśeṣeṇa pṛthaktvena dhanañjaya ॥
+Besant (English, for sense only): The division of Reason and of firmness also, threefold according to the qualities, hear thou related, unreservedly and severally, O Dhananjaya.
+18:29:0	बुद्धेर्भेदं	buddherbhedaṃ
+18:29:1	धृतेश्चैव	dhṛteścaiva
+18:29:2	गुणतस्त्रिविधं	guṇatastrividhaṃ
+18:29:3	शृणु	śṛṇu
+18:29:4	प्रोच्यमानमशेषेण	procyamānamaśeṣeṇa
+18:29:5	पृथक्त्वेन	pṛthaktvena
+18:29:6	धनञ्जय	dhanañjaya
+
+## 18:30
+Devanagari: प्रवृत्तिं च निवृत्तिं च कार्याकार्ये भयाभये । बन्धं मोक्षं च या वेत्ति बुद्धिः सा पार्थ सात्त्विकी ॥
+IAST: pravṛttiṃ ca nivṛttiṃ ca kāryākārye bhayābhaye । bandhaṃ mokṣaṃ ca yā vetti buddhiḥ sā pārtha sāttvikī ॥
+Besant (English, for sense only): That which knoweth energy and abstinence, what ought to be done and what ought not to be done, fear and fearlessness, bondage and liberation, that Reason is pure, O Pârtha.
+18:30:0	प्रवृत्तिं	pravṛttiṃ
+18:30:1	च	ca
+18:30:2	निवृत्तिं	nivṛttiṃ
+18:30:3	च	ca
+18:30:4	कार्याकार्ये	kāryākārye
+18:30:5	भयाभये	bhayābhaye
+18:30:6	बन्धं	bandhaṃ
+18:30:7	मोक्षं	mokṣaṃ
+18:30:8	च	ca
+18:30:9	या	yā
+18:30:10	वेत्ति	vetti
+18:30:11	बुद्धिः	buddhiḥ
+18:30:12	सा	sā
+18:30:13	पार्थ	pārtha
+18:30:14	सात्त्विकी	sāttvikī
+
+## 18:31
+Devanagari: यया धर्ममधर्मं च कार्यं चाकार्यमेव च । अयथावत्प्रजानाति बुद्धिः सा पार्थ राजसी ॥
+IAST: yayā dharmamadharmaṃ ca kāryaṃ cākāryameva ca । ayathāvatprajānāti buddhiḥ sā pārtha rājasī ॥
+Besant (English, for sense only): That by which one understandeth away Right and Wrong and also what ought to be done and what ought not to be done, that Reason, O Pârtha, is passionate.
+18:31:0	यया	yayā
+18:31:1	धर्ममधर्मं	dharmamadharmaṃ
+18:31:2	च	ca
+18:31:3	कार्यं	kāryaṃ
+18:31:4	चाकार्यमेव	cākāryameva
+18:31:5	च	ca
+18:31:6	अयथावत्प्रजानाति	ayathāvatprajānāti
+18:31:7	बुद्धिः	buddhiḥ
+18:31:8	सा	sā
+18:31:9	पार्थ	pārtha
+18:31:10	राजसी	rājasī
+
+## 18:32
+Devanagari: अधर्मं धर्ममिति या मन्यते तमसा वृता । सर्वार्थान् विपरीतांश्च बुद्धिः सा पार्थ तामसी ॥
+IAST: adharmaṃ dharmamiti yā manyate tamasā vṛtā । sarvārthān viparītāṃśca buddhiḥ sā pārtha tāmasī ॥
+Besant (English, for sense only): That which, enwrapped in darkness, thinketh wrong to be right and seeth all things subverted, that Reason, O Pârtha, is of darkness. 32)
+18:32:0	अधर्मं	adharmaṃ
+18:32:1	धर्ममिति	dharmamiti
+18:32:2	या	yā
+18:32:3	मन्यते	manyate
+18:32:4	तमसा	tamasā
+18:32:5	वृता	vṛtā
+18:32:6	सर्वार्थान्	sarvārthān
+18:32:7	विपरीतांश्च	viparītāṃśca
+18:32:8	बुद्धिः	buddhiḥ
+18:32:9	सा	sā
+18:32:10	पार्थ	pārtha
+18:32:11	तामसी	tāmasī
+
+## 18:33
+Devanagari: धृत्या यया धारयते मनःप्राणेन्द्रियक्रियाः । योगेनाव्यभिचारिण्या धृतिः सा पार्थ सात्त्विकी ॥
+IAST: dhṛtyā yayā dhārayate manaḥprāṇendriyakriyāḥ । yogenāvyabhicāriṇyā dhṛtiḥ sā pārtha sāttvikī ॥
+Besant (English, for sense only): The unwavering firmness by which, through Yoga, one restraineth the activity of the mind, of the life breaths and of the sense-organs, that firmness, O Pârtha, is pure.
+18:33:0	धृत्या	dhṛtyā
+18:33:1	यया	yayā
+18:33:2	धारयते	dhārayate
+18:33:3	मनःप्राणेन्द्रियक्रियाः	manaḥprāṇendriyakriyāḥ
+18:33:4	योगेनाव्यभिचारिण्या	yogenāvyabhicāriṇyā
+18:33:5	धृतिः	dhṛtiḥ
+18:33:6	सा	sā
+18:33:7	पार्थ	pārtha
+18:33:8	सात्त्विकी	sāttvikī
+
+## 18:34
+Devanagari: यया तु धर्मकामार्थान् धृत्या धारयतेऽर्जुन । प्रसङ्गेन फलाकाङ्क्षी धृतिः सा पार्थ राजसी ॥
+IAST: yayā tu dharmakāmārthān dhṛtyā dhārayate'rjuna । prasaṅgena phalākāṅkṣī dhṛtiḥ sā pārtha rājasī ॥
+Besant (English, for sense only): But the firmness, O Arjuna, by which, from attachment desirous of fruit, one holdeth fast duty, desire and wealth, that firmness, O Pârtha, is passionate.
+18:34:0	यया	yayā
+18:34:1	तु	tu
+18:34:2	धर्मकामार्थान्	dharmakāmārthān
+18:34:3	धृत्या	dhṛtyā
+18:34:4	धारयतेऽर्जुन	dhārayate'rjuna
+18:34:5	प्रसङ्गेन	prasaṅgena
+18:34:6	फलाकाङ्क्षी	phalākāṅkṣī
+18:34:7	धृतिः	dhṛtiḥ
+18:34:8	सा	sā
+18:34:9	पार्थ	pārtha
+18:34:10	राजसी	rājasī
+
+## 18:35
+Devanagari: यया स्वप्नं भयं शोकं विषादं मदमेव च । न विमुञ्चति दुर्मेधा धृतिः सा पार्थ तामसी ॥
+IAST: yayā svapnaṃ bhayaṃ śokaṃ viṣādaṃ madameva ca । na vimuñcati durmedhā dhṛtiḥ sā pārtha tāmasī ॥
+Besant (English, for sense only): That by which one from stupidity doth not abandon sleep, fear, grief, despair, and also vanity, that firmness, O Pârtha, is dark.
+18:35:0	यया	yayā
+18:35:1	स्वप्नं	svapnaṃ
+18:35:2	भयं	bhayaṃ
+18:35:3	शोकं	śokaṃ
+18:35:4	विषादं	viṣādaṃ
+18:35:5	मदमेव	madameva
+18:35:6	च	ca
+18:35:7	न	na
+18:35:8	विमुञ्चति	vimuñcati
+18:35:9	दुर्मेधा	durmedhā
+18:35:10	धृतिः	dhṛtiḥ
+18:35:11	सा	sā
+18:35:12	पार्थ	pārtha
+18:35:13	तामसी	tāmasī
+
+## 18:36
+Devanagari: सुखं त्विदानीं त्रिविधं शृणु मे भरतर्षभ । अभ्यासाद्रमते यत्र दुःखान्तं च निगच्छति ॥
+IAST: sukhaṃ tvidānīṃ trividhaṃ śṛṇu me bharatarṣabha । abhyāsādramate yatra duḥkhāntaṃ ca nigacchati ॥
+Besant (English, for sense only): And now the threefold kinds of pleasure hear thou from Me, O bull of the Bhâratas. That in which one by practice rejoiceth, and which putteth an end to pain;
+18:36:0	सुखं	sukhaṃ
+18:36:1	त्विदानीं	tvidānīṃ
+18:36:2	त्रिविधं	trividhaṃ
+18:36:3	शृणु	śṛṇu
+18:36:4	मे	me
+18:36:5	भरतर्षभ	bharatarṣabha
+18:36:6	अभ्यासाद्रमते	abhyāsādramate
+18:36:7	यत्र	yatra
+18:36:8	दुःखान्तं	duḥkhāntaṃ
+18:36:9	च	ca
+18:36:10	निगच्छति	nigacchati
+
+## 18:37
+Devanagari: यत्तदग्रे विषमिव परिणामेऽमृतोपमम् । तत्सुखं सात्त्विकं प्रोक्तमात्मबुद्धिप्रसादजम् ॥
+IAST: yattadagre viṣamiva pariṇāme'mṛtopamam । tatsukhaṃ sāttvikaṃ proktamātmabuddhiprasādajam ॥
+Besant (English, for sense only): Which at first is as venom but in the end is as nectar; that pleasure is said to be pure, born of the blissful knowledge of the Self.
+18:37:0	यत्तदग्रे	yattadagre
+18:37:1	विषमिव	viṣamiva
+18:37:2	परिणामेऽमृतोपमम्	pariṇāme'mṛtopamam
+18:37:3	तत्सुखं	tatsukhaṃ
+18:37:4	सात्त्विकं	sāttvikaṃ
+18:37:5	प्रोक्तमात्मबुद्धिप्रसादजम्	proktamātmabuddhiprasādajam
+
+## 18:38
+Devanagari: विषयेन्द्रियसंयोगाद्यत्तदग्रेऽमृतोपमम् । परिणामे विषमिव तत्सुखं राजसं स्मृतम् ॥
+IAST: viṣayendriyasaṃyogādyattadagre'mṛtopamam । pariṇāme viṣamiva tatsukhaṃ rājasaṃ smṛtam ॥
+Besant (English, for sense only): That which from the union of the senses with their objects at first is as nectar, but in the end is like venom, that pleasure is accounted passionate.
+18:38:0	विषयेन्द्रियसंयोगाद्यत्तदग्रेऽमृतोपमम्	viṣayendriyasaṃyogādyattadagre'mṛtopamam
+18:38:1	परिणामे	pariṇāme
+18:38:2	विषमिव	viṣamiva
+18:38:3	तत्सुखं	tatsukhaṃ
+18:38:4	राजसं	rājasaṃ
+18:38:5	स्मृतम्	smṛtam
+
+## 18:39
+Devanagari: यदग्रे चानुबन्धे च सुखं मोहनमात्मनः । निद्रालस्यप्रमादोत्थं तत्तामसमुदाहृतम् ॥
+IAST: yadagre cānubandhe ca sukhaṃ mohanamātmanaḥ । nidrālasyapramādotthaṃ tattāmasamudāhṛtam ॥
+Besant (English, for sense only): That pleasure which both at first and afterwards is delusive of the self, arising from sleep, indolence and heedlessness, that is declared dark.
+18:39:0	यदग्रे	yadagre
+18:39:1	चानुबन्धे	cānubandhe
+18:39:2	च	ca
+18:39:3	सुखं	sukhaṃ
+18:39:4	मोहनमात्मनः	mohanamātmanaḥ
+18:39:5	निद्रालस्यप्रमादोत्थं	nidrālasyapramādotthaṃ
+18:39:6	तत्तामसमुदाहृतम्	tattāmasamudāhṛtam
+
+## 18:40
+Devanagari: न तदस्ति पृथिव्यां वा दिवि देवेषु वा पुनः । सत्त्वं प्रकृतिजैर्मुक्तं यदेभिः स्यात्त्रिभिर्गुणैः ॥
+IAST: na tadasti pṛthivyāṃ vā divi deveṣu vā punaḥ । sattvaṃ prakṛtijairmuktaṃ yadebhiḥ syāttribhirguṇaiḥ ॥
+Besant (English, for sense only): There is not an entity, either on the earth or again in heaven among the Shining Ones, that is liberated from these three qualities, born of Matter.
+18:40:0	न	na
+18:40:1	तदस्ति	tadasti
+18:40:2	पृथिव्यां	pṛthivyāṃ
+18:40:3	वा	vā
+18:40:4	दिवि	divi
+18:40:5	देवेषु	deveṣu
+18:40:6	वा	vā
+18:40:7	पुनः	punaḥ
+18:40:8	सत्त्वं	sattvaṃ
+18:40:9	प्रकृतिजैर्मुक्तं	prakṛtijairmuktaṃ
+18:40:10	यदेभिः	yadebhiḥ
+18:40:11	स्यात्त्रिभिर्गुणैः	syāttribhirguṇaiḥ
+
+## 18:41
+Devanagari: ब्राह्मणक्षत्रियविशां शूद्राणां च परन्तप । कर्माणि प्रविभक्तानि स्वभावप्रभवैर्गुणैः ॥
+IAST: brāhmaṇakṣatriyaviśāṃ śūdrāṇāṃ ca parantapa । karmāṇi pravibhaktāni svabhāvaprabhavairguṇaiḥ ॥
+Besant (English, for sense only): Of Brâhmanas, Kshattriyas, Vaishyas and Shûdras, O Parantapa, the duties have been distributed, according to the qualities born of their own natures.
+18:41:0	ब्राह्मणक्षत्रियविशां	brāhmaṇakṣatriyaviśāṃ
+18:41:1	शूद्राणां	śūdrāṇāṃ
+18:41:2	च	ca
+18:41:3	परन्तप	parantapa
+18:41:4	कर्माणि	karmāṇi
+18:41:5	प्रविभक्तानि	pravibhaktāni
+18:41:6	स्वभावप्रभवैर्गुणैः	svabhāvaprabhavairguṇaiḥ
+
+## 18:42
+Devanagari: शमो दमस्तपः शौचं क्षान्तिरार्जवमेव च । ज्ञानं विज्ञानमास्तिक्यं ब्रह्मकर्म स्वभावजम् ॥
+IAST: śamo damastapaḥ śaucaṃ kṣāntirārjavameva ca । jñānaṃ vijñānamāstikyaṃ brahmakarma svabhāvajam ॥
+Besant (English, for sense only): Serenity, self-restraint, austerity, purity, forgiveness and also uprightness, wisdom, knowledge, belief in God, are the Brâhmana duty, born of his own nature.
+18:42:0	शमो	śamo
+18:42:1	दमस्तपः	damastapaḥ
+18:42:2	शौचं	śaucaṃ
+18:42:3	क्षान्तिरार्जवमेव	kṣāntirārjavameva
+18:42:4	च	ca
+18:42:5	ज्ञानं	jñānaṃ
+18:42:6	विज्ञानमास्तिक्यं	vijñānamāstikyaṃ
+18:42:7	ब्रह्मकर्म	brahmakarma
+18:42:8	स्वभावजम्	svabhāvajam
+
+## 18:43
+Devanagari: शौर्यं तेजो धृतिर्दाक्ष्यं युद्धे चाप्यपलायनम् । दानमीश्वरभावश्च क्षात्रं कर्म स्वभावजम् ॥
+IAST: śauryaṃ tejo dhṛtirdākṣyaṃ yuddhe cāpyapalāyanam । dānamīśvarabhāvaśca kṣātraṃ karma svabhāvajam ॥
+Besant (English, for sense only): Prowess, splendour, firmness, dexterity, and also not flying from battle, generosity, the nature of a ruler, are the Kshattriya duty, born of his own nature.
+18:43:0	शौर्यं	śauryaṃ
+18:43:1	तेजो	tejo
+18:43:2	धृतिर्दाक्ष्यं	dhṛtirdākṣyaṃ
+18:43:3	युद्धे	yuddhe
+18:43:4	चाप्यपलायनम्	cāpyapalāyanam
+18:43:5	दानमीश्वरभावश्च	dānamīśvarabhāvaśca
+18:43:6	क्षात्रं	kṣātraṃ
+18:43:7	कर्म	karma
+18:43:8	स्वभावजम्	svabhāvajam
+
+## 18:44
+Devanagari: कृषिगौरक्ष्यवाणिज्यं वैश्यकर्म स्वभावजम् । परिचर्यात्मकं कर्म शूद्रस्यापि स्वभावजम् ॥
+IAST: kṛṣigaurakṣyavāṇijyaṃ vaiśyakarma svabhāvajam । paricaryātmakaṃ karma śūdrasyāpi svabhāvajam ॥
+Besant (English, for sense only): Ploughing, protection of kine, and trade are the Vaishya duty, born of his own nature. Action of the nature of service is the Shûdra duty, born of his own nature.
+18:44:0	कृषिगौरक्ष्यवाणिज्यं	kṛṣigaurakṣyavāṇijyaṃ
+18:44:1	वैश्यकर्म	vaiśyakarma
+18:44:2	स्वभावजम्	svabhāvajam
+18:44:3	परिचर्यात्मकं	paricaryātmakaṃ
+18:44:4	कर्म	karma
+18:44:5	शूद्रस्यापि	śūdrasyāpi
+18:44:6	स्वभावजम्	svabhāvajam
+
+## 18:45
+Devanagari: स्वे स्वे कर्मण्यभिरतः संसिद्धिं लभते नरः । स्वकर्मनिरतः सिद्धिं यथा विन्दति तच्छृणु ॥
+IAST: sve sve karmaṇyabhirataḥ saṃsiddhiṃ labhate naraḥ । svakarmanirataḥ siddhiṃ yathā vindati tacchṛṇu ॥
+Besant (English, for sense only): Man reacheth perfection by each being intent on his own duty. Listen thou how perfection is won by him who is intent on his own duty.
+18:45:0	स्वे	sve
+18:45:1	स्वे	sve
+18:45:2	कर्मण्यभिरतः	karmaṇyabhirataḥ
+18:45:3	संसिद्धिं	saṃsiddhiṃ
+18:45:4	लभते	labhate
+18:45:5	नरः	naraḥ
+18:45:6	स्वकर्मनिरतः	svakarmanirataḥ
+18:45:7	सिद्धिं	siddhiṃ
+18:45:8	यथा	yathā
+18:45:9	विन्दति	vindati
+18:45:10	तच्छृणु	tacchṛṇu
+
+## 18:46
+Devanagari: यतः प्रवृत्तिर्भूतानां येन सर्वमिदं ततम् । स्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः ॥
+IAST: yataḥ pravṛttirbhūtānāṃ yena sarvamidaṃ tatam । svakarmaṇā tamabhyarcya siddhiṃ vindati mānavaḥ ॥
+Besant (English, for sense only): He from whom is the emanation of beings, by Whom all This is pervaded, by worshipping Him in his own duty a man winneth perfection.
+18:46:0	यतः	yataḥ
+18:46:1	प्रवृत्तिर्भूतानां	pravṛttirbhūtānāṃ
+18:46:2	येन	yena
+18:46:3	सर्वमिदं	sarvamidaṃ
+18:46:4	ततम्	tatam
+18:46:5	स्वकर्मणा	svakarmaṇā
+18:46:6	तमभ्यर्च्य	tamabhyarcya
+18:46:7	सिद्धिं	siddhiṃ
+18:46:8	विन्दति	vindati
+18:46:9	मानवः	mānavaḥ
+
+## 18:47
+Devanagari: श्रेयान् स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात् । स्वभावनियतं कर्म कुर्वन्नाप्नोति किल्बिषम् ॥
+IAST: śreyān svadharmo viguṇaḥ paradharmātsvanuṣṭhitāt । svabhāvaniyataṃ karma kurvannāpnoti kilbiṣam ॥
+Besant (English, for sense only): Better is one's own duty though destitute of merits than the well-executed duty of another. He who doeth the duty laid down by his own nature incurreth not sin.
+18:47:0	श्रेयान्	śreyān
+18:47:1	स्वधर्मो	svadharmo
+18:47:2	विगुणः	viguṇaḥ
+18:47:3	परधर्मात्स्वनुष्ठितात्	paradharmātsvanuṣṭhitāt
+18:47:4	स्वभावनियतं	svabhāvaniyataṃ
+18:47:5	कर्म	karma
+18:47:6	कुर्वन्नाप्नोति	kurvannāpnoti
+18:47:7	किल्बिषम्	kilbiṣam
+
+## 18:48
+Devanagari: सहजं कर्म कौन्तेय सदोषमपि न त्यजेत् । सर्वारम्भा हि दोषेण धूमेनाग्निरिवावृताः ॥
+IAST: sahajaṃ karma kaunteya sadoṣamapi na tyajet । sarvārambhā hi doṣeṇa dhūmenāgnirivāvṛtāḥ ॥
+Besant (English, for sense only): Congenital duty, O son of Kunti, though defective, ought not to be abandoned. All undertakings indeed are clouded by defects as fire by smoke.
+18:48:0	सहजं	sahajaṃ
+18:48:1	कर्म	karma
+18:48:2	कौन्तेय	kaunteya
+18:48:3	सदोषमपि	sadoṣamapi
+18:48:4	न	na
+18:48:5	त्यजेत्	tyajet
+18:48:6	सर्वारम्भा	sarvārambhā
+18:48:7	हि	hi
+18:48:8	दोषेण	doṣeṇa
+18:48:9	धूमेनाग्निरिवावृताः	dhūmenāgnirivāvṛtāḥ
+
+## 18:49
+Devanagari: असक्तबुद्धिः सर्वत्र जितात्मा विगतस्पृहः । नैष्कर्म्यसिद्धिं परमां संन्यासेनाधिगच्छति ॥
+IAST: asaktabuddhiḥ sarvatra jitātmā vigataspṛhaḥ । naiṣkarmyasiddhiṃ paramāṃ saṃnyāsenādhigacchati ॥
+Besant (English, for sense only): He whose Reason is everywhere unattached, the self-subdued, dead to desires, he goeth by renunciation to the supreme perfection of freedom from obligation.
+18:49:0	असक्तबुद्धिः	asaktabuddhiḥ
+18:49:1	सर्वत्र	sarvatra
+18:49:2	जितात्मा	jitātmā
+18:49:3	विगतस्पृहः	vigataspṛhaḥ
+18:49:4	नैष्कर्म्यसिद्धिं	naiṣkarmyasiddhiṃ
+18:49:5	परमां	paramāṃ
+18:49:6	संन्यासेनाधिगच्छति	saṃnyāsenādhigacchati
+
+## 18:50
+Devanagari: सिद्धिं प्राप्तो यथा ब्रह्म तथाऽऽप्नोति निबोध मे । समासेनैव कौन्तेय निष्ठा ज्ञानस्य या परा ॥
+IAST: siddhiṃ prāpto yathā brahma tathā''pnoti nibodha me । samāsenaiva kaunteya niṣṭhā jñānasya yā parā ॥
+Besant (English, for sense only): How he who hath attained perfection obtaineth the Eternal, that highest state of wisdom, learn thou from Me only succinctly, O Kaunteya.
+18:50:0	सिद्धिं	siddhiṃ
+18:50:1	प्राप्तो	prāpto
+18:50:2	यथा	yathā
+18:50:3	ब्रह्म	brahma
+18:50:4	तथाऽऽप्नोति	tathā''pnoti
+18:50:5	निबोध	nibodha
+18:50:6	मे	me
+18:50:7	समासेनैव	samāsenaiva
+18:50:8	कौन्तेय	kaunteya
+18:50:9	निष्ठा	niṣṭhā
+18:50:10	ज्ञानस्य	jñānasya
+18:50:11	या	yā
+18:50:12	परा	parā
+
+## 18:51
+Devanagari: बुद्ध्या विशुद्धया युक्तो धृत्याऽऽत्मानं नियस्य च । शब्दादीन्विषयांस्त्यक्त्वा रागद्वेषौ व्युदस्य च ॥
+IAST: buddhyā viśuddhayā yukto dhṛtyā''tmānaṃ niyasya ca । śabdādīnviṣayāṃstyaktvā rāgadveṣau vyudasya ca ॥
+Besant (English, for sense only): United to this Reason, purified, controlling the self by firmness, having abandoned sound and the other objects of the senses, having laid aside passion and malice,
+18:51:0	बुद्ध्या	buddhyā
+18:51:1	विशुद्धया	viśuddhayā
+18:51:2	युक्तो	yukto
+18:51:3	धृत्याऽऽत्मानं	dhṛtyā''tmānaṃ
+18:51:4	नियस्य	niyasya
+18:51:5	च	ca
+18:51:6	शब्दादीन्विषयांस्त्यक्त्वा	śabdādīnviṣayāṃstyaktvā
+18:51:7	रागद्वेषौ	rāgadveṣau
+18:51:8	व्युदस्य	vyudasya
+18:51:9	च	ca
+
+## 18:52
+Devanagari: विविक्तसेवी लघ्वाशी यतवाक्कायमानसः । ध्यानयोगपरो नित्यं वैराग्यं समुपाश्रितः ॥
+IAST: viviktasevī laghvāśī yatavākkāyamānasaḥ । dhyānayogaparo nityaṃ vairāgyaṃ samupāśritaḥ ॥
+Besant (English, for sense only): Dwelling in solitude, abstemious, speech, body and mind subdued, constantly fixed in meditation and yoga, taking refuge in dispassion,
+18:52:0	विविक्तसेवी	viviktasevī
+18:52:1	लघ्वाशी	laghvāśī
+18:52:2	यतवाक्कायमानसः	yatavākkāyamānasaḥ
+18:52:3	ध्यानयोगपरो	dhyānayogaparo
+18:52:4	नित्यं	nityaṃ
+18:52:5	वैराग्यं	vairāgyaṃ
+18:52:6	समुपाश्रितः	samupāśritaḥ
+
+## 18:53
+Devanagari: अहङ्कारं बलं दर्पं कामं क्रोधं परिग्रहम् । विमुच्य निर्ममः शान्तो ब्रह्मभूयाय कल्पते ॥
+IAST: ahaṅkāraṃ balaṃ darpaṃ kāmaṃ krodhaṃ parigraham । vimucya nirmamaḥ śānto brahmabhūyāya kalpate ॥
+Besant (English, for sense only): Having cast aside egoism, violence, arrogance, desire, wrath, covetousness, selfless and peaceful—he is fit to become the Eternal.
+18:53:0	अहङ्कारं	ahaṅkāraṃ
+18:53:1	बलं	balaṃ
+18:53:2	दर्पं	darpaṃ
+18:53:3	कामं	kāmaṃ
+18:53:4	क्रोधं	krodhaṃ
+18:53:5	परिग्रहम्	parigraham
+18:53:6	विमुच्य	vimucya
+18:53:7	निर्ममः	nirmamaḥ
+18:53:8	शान्तो	śānto
+18:53:9	ब्रह्मभूयाय	brahmabhūyāya
+18:53:10	कल्पते	kalpate
+
+## 18:54
+Devanagari: ब्रह्मभूतः प्रसन्नात्मा न शोचति न काङ्क्षति । समः सर्वेषु भूतेषु मद्भक्तिं लभते पराम् ॥
+IAST: brahmabhūtaḥ prasannātmā na śocati na kāṅkṣati । samaḥ sarveṣu bhūteṣu madbhaktiṃ labhate parām ॥
+Besant (English, for sense only): Becoming the Eternal, serene in the Self, he neither grieveth nor desireth; the same to all beings, he obtaineth supreme devotion unto Me.
+18:54:0	ब्रह्मभूतः	brahmabhūtaḥ
+18:54:1	प्रसन्नात्मा	prasannātmā
+18:54:2	न	na
+18:54:3	शोचति	śocati
+18:54:4	न	na
+18:54:5	काङ्क्षति	kāṅkṣati
+18:54:6	समः	samaḥ
+18:54:7	सर्वेषु	sarveṣu
+18:54:8	भूतेषु	bhūteṣu
+18:54:9	मद्भक्तिं	madbhaktiṃ
+18:54:10	लभते	labhate
+18:54:11	पराम्	parām
+
+## 18:55
+Devanagari: भक्त्या मामभिजानाति यावान्यश्चास्मि तत्त्वतः । ततो मां तत्त्वतो ज्ञात्वा विशते तदनन्तरम् ॥
+IAST: bhaktyā māmabhijānāti yāvānyaścāsmi tattvataḥ । tato māṃ tattvato jñātvā viśate tadanantaram ॥
+Besant (English, for sense only): By devotion he knoweth Me in essence, who and what I am; having thus known Me in essence he forthwith entereth into the Supreme.
+18:55:0	भक्त्या	bhaktyā
+18:55:1	मामभिजानाति	māmabhijānāti
+18:55:2	यावान्यश्चास्मि	yāvānyaścāsmi
+18:55:3	तत्त्वतः	tattvataḥ
+18:55:4	ततो	tato
+18:55:5	मां	māṃ
+18:55:6	तत्त्वतो	tattvato
+18:55:7	ज्ञात्वा	jñātvā
+18:55:8	विशते	viśate
+18:55:9	तदनन्तरम्	tadanantaram
+
+## 18:56
+Devanagari: सर्वकर्माण्यपि सदा कुर्वाणो मद्व्यपाश्रयः । मत्प्रसादादवाप्नोति शाश्वतं पदमव्ययम् ॥
+IAST: sarvakarmāṇyapi sadā kurvāṇo madvyapāśrayaḥ । matprasādādavāpnoti śāśvataṃ padamavyayam ॥
+Besant (English, for sense only): Though ever performing all actions, taking refuge in Me, by My grace he obtaineth the eternal indestructible abode.
+18:56:0	सर्वकर्माण्यपि	sarvakarmāṇyapi
+18:56:1	सदा	sadā
+18:56:2	कुर्वाणो	kurvāṇo
+18:56:3	मद्व्यपाश्रयः	madvyapāśrayaḥ
+18:56:4	मत्प्रसादादवाप्नोति	matprasādādavāpnoti
+18:56:5	शाश्वतं	śāśvataṃ
+18:56:6	पदमव्ययम्	padamavyayam
+
+## 18:57
+Devanagari: चेतसा सर्वकर्माणि मयि संन्यस्य मत्परः । बुद्धियोगमुपाश्रित्य मच्चित्तः सततं भव ॥
+IAST: cetasā sarvakarmāṇi mayi saṃnyasya matparaḥ । buddhiyogamupāśritya maccittaḥ satataṃ bhava ॥
+Besant (English, for sense only): Renouncing mentally all works in Me, intent on Me, resorting to the yoga of discrimination, have thy thought ever on Me.
+18:57:0	चेतसा	cetasā
+18:57:1	सर्वकर्माणि	sarvakarmāṇi
+18:57:2	मयि	mayi
+18:57:3	संन्यस्य	saṃnyasya
+18:57:4	मत्परः	matparaḥ
+18:57:5	बुद्धियोगमुपाश्रित्य	buddhiyogamupāśritya
+18:57:6	मच्चित्तः	maccittaḥ
+18:57:7	सततं	satataṃ
+18:57:8	भव	bhava
+
+## 18:58
+Devanagari: मच्चित्तः सर्वदुर्गाणि मत्प्रसादात्तरिष्यसि । अथ चेत्त्वमहङ्कारान्न श्रोष्यसि विनङ्क्ष्यसि ॥
+IAST: maccittaḥ sarvadurgāṇi matprasādāttariṣyasi । atha cettvamahaṅkārānna śroṣyasi vinaṅkṣyasi ॥
+Besant (English, for sense only): Thinking on Me, thou shalt overcome all obstacles by My grace: but if from egoism thou wilt not listen, thou shalt be destroyed utterly.
+18:58:0	मच्चित्तः	maccittaḥ
+18:58:1	सर्वदुर्गाणि	sarvadurgāṇi
+18:58:2	मत्प्रसादात्तरिष्यसि	matprasādāttariṣyasi
+18:58:3	अथ	atha
+18:58:4	चेत्त्वमहङ्कारान्न	cettvamahaṅkārānna
+18:58:5	श्रोष्यसि	śroṣyasi
+18:58:6	विनङ्क्ष्यसि	vinaṅkṣyasi
+
+## 18:59
+Devanagari: यदहङ्कारमाश्रित्य न योत्स्य इति मन्यसे । मिथ्यैष व्यवसायस्ते प्रकृतिस्त्वां नियोक्ष्यति ॥
+IAST: yadahaṅkāramāśritya na yotsya iti manyase । mithyaiṣa vyavasāyaste prakṛtistvāṃ niyokṣyati ॥
+Besant (English, for sense only): Entrenched in egoism, thou thinkest, "I will not fight;" to no purpose thy determination; nature will constrain thee.
+18:59:0	यदहङ्कारमाश्रित्य	yadahaṅkāramāśritya
+18:59:1	न	na
+18:59:2	योत्स्य	yotsya
+18:59:3	इति	iti
+18:59:4	मन्यसे	manyase
+18:59:5	मिथ्यैष	mithyaiṣa
+18:59:6	व्यवसायस्ते	vyavasāyaste
+18:59:7	प्रकृतिस्त्वां	prakṛtistvāṃ
+18:59:8	नियोक्ष्यति	niyokṣyati
+
+## 18:60
+Devanagari: स्वभावजेन कौन्तेय निबद्धः स्वेन कर्मणा । कर्तुं नेच्छसि यन्मोहात्करिष्यस्यवशोऽपि तत् ॥
+IAST: svabhāvajena kaunteya nibaddhaḥ svena karmaṇā । kartuṃ necchasi yanmohātkariṣyasyavaśo'pi tat ॥
+Besant (English, for sense only): O son of Kuntî, bound by thine own duty born of thine own nature, that which from delusion thou desirest not to do, even that helplessly thou shalt perform.
+18:60:0	स्वभावजेन	svabhāvajena
+18:60:1	कौन्तेय	kaunteya
+18:60:2	निबद्धः	nibaddhaḥ
+18:60:3	स्वेन	svena
+18:60:4	कर्मणा	karmaṇā
+18:60:5	कर्तुं	kartuṃ
+18:60:6	नेच्छसि	necchasi
+18:60:7	यन्मोहात्करिष्यस्यवशोऽपि	yanmohātkariṣyasyavaśo'pi
+18:60:8	तत्	tat
+
+## 18:61
+Devanagari: ईश्वरः सर्वभूतानां हृद्देशेऽर्जुन तिष्ठति । भ्रामयन्सर्वभूतानि यन्त्रारूढानि मायया ॥
+IAST: īśvaraḥ sarvabhūtānāṃ hṛddeśe'rjuna tiṣṭhati । bhrāmayansarvabhūtāni yantrārūḍhāni māyayā ॥
+Besant (English, for sense only): The Lord dwelleth in the hearts of all beings, O Arjuna, by His illusive Power causing all beings to revolve, as though mounted on a potter's wheel.
+18:61:0	ईश्वरः	īśvaraḥ
+18:61:1	सर्वभूतानां	sarvabhūtānāṃ
+18:61:2	हृद्देशेऽर्जुन	hṛddeśe'rjuna
+18:61:3	तिष्ठति	tiṣṭhati
+18:61:4	भ्रामयन्सर्वभूतानि	bhrāmayansarvabhūtāni
+18:61:5	यन्त्रारूढानि	yantrārūḍhāni
+18:61:6	मायया	māyayā
+
+## 18:62
+Devanagari: तमेव शरणं गच्छ सर्वभावेन भारत । तत्प्रसादात्परां शान्तिं स्थानं प्राप्स्यसि शाश्वतम् ॥
+IAST: tameva śaraṇaṃ gaccha sarvabhāvena bhārata । tatprasādātparāṃ śāntiṃ sthānaṃ prāpsyasi śāśvatam ॥
+Besant (English, for sense only): Flee unto Him for shelter with all thy being, O Bhârata; by His grace thou shalt obtain supreme peace, the everlasting dwelling-place.
+18:62:0	तमेव	tameva
+18:62:1	शरणं	śaraṇaṃ
+18:62:2	गच्छ	gaccha
+18:62:3	सर्वभावेन	sarvabhāvena
+18:62:4	भारत	bhārata
+18:62:5	तत्प्रसादात्परां	tatprasādātparāṃ
+18:62:6	शान्तिं	śāntiṃ
+18:62:7	स्थानं	sthānaṃ
+18:62:8	प्राप्स्यसि	prāpsyasi
+18:62:9	शाश्वतम्	śāśvatam
+
+## 18:63
+Devanagari: इति ते ज्ञानमाख्यातं गुह्याद्‌गुह्यतरं मया । विमृश्यैतदशेषेण यथेच्छसि तथा कुरु ॥
+IAST: iti te jñānamākhyātaṃ guhyād‌guhyataraṃ mayā । vimṛśyaitadaśeṣeṇa yathecchasi tathā kuru ॥
+Besant (English, for sense only): Thus hath wisdom, more secret than secrecy itself, been declared unto thee by Me; having reflected on it fully, then act thou as thou listest.
+18:63:0	इति	iti
+18:63:1	ते	te
+18:63:2	ज्ञानमाख्यातं	jñānamākhyātaṃ
+18:63:3	गुह्याद्‌गुह्यतरं	guhyād‌guhyataraṃ
+18:63:4	मया	mayā
+18:63:5	विमृश्यैतदशेषेण	vimṛśyaitadaśeṣeṇa
+18:63:6	यथेच्छसि	yathecchasi
+18:63:7	तथा	tathā
+18:63:8	कुरु	kuru
+
+## 18:64
+Devanagari: सर्वगुह्यतमं भूयः शृणु मे परमं वचः । इष्टोऽसि मे दृढमिति ततो वक्ष्यामि ते हितम् ॥
+IAST: sarvaguhyatamaṃ bhūyaḥ śṛṇu me paramaṃ vacaḥ । iṣṭo'si me dṛḍhamiti tato vakṣyāmi te hitam ॥
+Besant (English, for sense only): Listen thou again to My supreme word, most secret of all; beloved art thou of Me, and steadfast of heart, therefore will I speak for thy benefit.
+18:64:0	सर्वगुह्यतमं	sarvaguhyatamaṃ
+18:64:1	भूयः	bhūyaḥ
+18:64:2	शृणु	śṛṇu
+18:64:3	मे	me
+18:64:4	परमं	paramaṃ
+18:64:5	वचः	vacaḥ
+18:64:6	इष्टोऽसि	iṣṭo'si
+18:64:7	मे	me
+18:64:8	दृढमिति	dṛḍhamiti
+18:64:9	ततो	tato
+18:64:10	वक्ष्यामि	vakṣyāmi
+18:64:11	ते	te
+18:64:12	हितम्	hitam
+
+## 18:65
+Devanagari: मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु । मामेवैष्यसि सत्यं ते प्रतिजाने प्रियोऽसि मे ॥
+IAST: manmanā bhava madbhakto madyājī māṃ namaskuru । māmevaiṣyasi satyaṃ te pratijāne priyo'si me ॥
+Besant (English, for sense only): Merge thy mind in Me, be my devotee, sacrifice to Me, prostrate thyself before Me, thou shalt come even to Me. I pledge thee My troth; thou art dear to Me.
+18:65:0	मन्मना	manmanā
+18:65:1	भव	bhava
+18:65:2	मद्भक्तो	madbhakto
+18:65:3	मद्याजी	madyājī
+18:65:4	मां	māṃ
+18:65:5	नमस्कुरु	namaskuru
+18:65:6	मामेवैष्यसि	māmevaiṣyasi
+18:65:7	सत्यं	satyaṃ
+18:65:8	ते	te
+18:65:9	प्रतिजाने	pratijāne
+18:65:10	प्रियोऽसि	priyo'si
+18:65:11	मे	me
+
+## 18:66
+Devanagari: सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज । अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः ॥
+IAST: sarvadharmānparityajya māmekaṃ śaraṇaṃ vraja । ahaṃ tvāṃ sarvapāpebhyo mokṣayiṣyāmi mā śucaḥ ॥
+Besant (English, for sense only): Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all sins.
+18:66:0	सर्वधर्मान्परित्यज्य	sarvadharmānparityajya
+18:66:1	मामेकं	māmekaṃ
+18:66:2	शरणं	śaraṇaṃ
+18:66:3	व्रज	vraja
+18:66:4	अहं	ahaṃ
+18:66:5	त्वां	tvāṃ
+18:66:6	सर्वपापेभ्यो	sarvapāpebhyo
+18:66:7	मोक्षयिष्यामि	mokṣayiṣyāmi
+18:66:8	मा	mā
+18:66:9	शुचः	śucaḥ
+
+## 18:67
+Devanagari: इदं ते नातपस्काय नाभक्ताय कदाचन । न चाशुश्रूषवे वाच्यं न च मां योऽभ्यसूयति ॥
+IAST: idaṃ te nātapaskāya nābhaktāya kadācana । na cāśuśrūṣave vācyaṃ na ca māṃ yo'bhyasūyati ॥
+Besant (English, for sense only): Never is this to be spoken by thee to anyone who is without asceticism, nor without devotion, nor to one who desireth not to listen, nor yet to him who speaketh evil of Me.
+18:67:0	इदं	idaṃ
+18:67:1	ते	te
+18:67:2	नातपस्काय	nātapaskāya
+18:67:3	नाभक्ताय	nābhaktāya
+18:67:4	कदाचन	kadācana
+18:67:5	न	na
+18:67:6	चाशुश्रूषवे	cāśuśrūṣave
+18:67:7	वाच्यं	vācyaṃ
+18:67:8	न	na
+18:67:9	च	ca
+18:67:10	मां	māṃ
+18:67:11	योऽभ्यसूयति	yo'bhyasūyati
+
+## 18:68
+Devanagari: य इदं परमं गुह्यं मद्भक्तेष्वभिधास्यति । भक्तिं मयि परां कृत्वा मामेवैष्यत्यसंशयम् ॥
+IAST: ya idaṃ paramaṃ guhyaṃ madbhakteṣvabhidhāsyati । bhaktiṃ mayi parāṃ kṛtvā māmevaiṣyatyasaṃśayam ॥
+Besant (English, for sense only): He who shall declare this supreme secret among My devotees, having shown the highest devotion for Me, without doubt he shall come to Me.
+18:68:0	य	ya
+18:68:1	इदं	idaṃ
+18:68:2	परमं	paramaṃ
+18:68:3	गुह्यं	guhyaṃ
+18:68:4	मद्भक्तेष्वभिधास्यति	madbhakteṣvabhidhāsyati
+18:68:5	भक्तिं	bhaktiṃ
+18:68:6	मयि	mayi
+18:68:7	परां	parāṃ
+18:68:8	कृत्वा	kṛtvā
+18:68:9	मामेवैष्यत्यसंशयम्	māmevaiṣyatyasaṃśayam
+
+## 18:69
+Devanagari: न च तस्मान्मनुष्येषु कश्चिन्मे प्रियकृत्तमः । भविता न च मे तस्मादन्यः प्रियतरो भुवि ॥
+IAST: na ca tasmānmanuṣyeṣu kaścinme priyakṛttamaḥ । bhavitā na ca me tasmādanyaḥ priyataro bhuvi ॥
+Besant (English, for sense only): Nor is there any among men who performeth dearer service to Me than he, nor any other shall be more beloved by Me on earth than he.
+18:69:0	न	na
+18:69:1	च	ca
+18:69:2	तस्मान्मनुष्येषु	tasmānmanuṣyeṣu
+18:69:3	कश्चिन्मे	kaścinme
+18:69:4	प्रियकृत्तमः	priyakṛttamaḥ
+18:69:5	भविता	bhavitā
+18:69:6	न	na
+18:69:7	च	ca
+18:69:8	मे	me
+18:69:9	तस्मादन्यः	tasmādanyaḥ
+18:69:10	प्रियतरो	priyataro
+18:69:11	भुवि	bhuvi
+
+## 18:70
+Devanagari: अध्येष्यते च य इमं धर्म्यं संवादमावयोः । ज्ञानयज्ञेन तेनाहमिष्टः स्यामिति मे मतिः ॥
+IAST: adhyeṣyate ca ya imaṃ dharmyaṃ saṃvādamāvayoḥ । jñānayajñena tenāhamiṣṭaḥ syāmiti me matiḥ ॥
+Besant (English, for sense only): And he who shall study this sacred dialogue of ours, by him I shall be worshipped with the sacrifice of wisdom. Such is My mind.
+18:70:0	अध्येष्यते	adhyeṣyate
+18:70:1	च	ca
+18:70:2	य	ya
+18:70:3	इमं	imaṃ
+18:70:4	धर्म्यं	dharmyaṃ
+18:70:5	संवादमावयोः	saṃvādamāvayoḥ
+18:70:6	ज्ञानयज्ञेन	jñānayajñena
+18:70:7	तेनाहमिष्टः	tenāhamiṣṭaḥ
+18:70:8	स्यामिति	syāmiti
+18:70:9	मे	me
+18:70:10	मतिः	matiḥ
+
+## 18:71
+Devanagari: श्रद्धावाननसूयश्च शृणुयादपि यो नरः । सोऽपि मुक्तः शुभांल्लोकान्प्राप्नुयात्पुण्यकर्मणाम् ॥
+IAST: śraddhāvānanasūyaśca śṛṇuyādapi yo naraḥ । so'pi muktaḥ śubhāṃllokānprāpnuyātpuṇyakarmaṇām ॥
+Besant (English, for sense only): The man also who, full of faith, merely heareth it unreviling, even he, freed from evil, obtaineth the radiant worlds of the righteous.
+18:71:0	श्रद्धावाननसूयश्च	śraddhāvānanasūyaśca
+18:71:1	शृणुयादपि	śṛṇuyādapi
+18:71:2	यो	yo
+18:71:3	नरः	naraḥ
+18:71:4	सोऽपि	so'pi
+18:71:5	मुक्तः	muktaḥ
+18:71:6	शुभांल्लोकान्प्राप्नुयात्पुण्यकर्मणाम्	śubhāṃllokānprāpnuyātpuṇyakarmaṇām
+
+## 18:72
+Devanagari: कच्चिदेतच्छ्रुतं पार्थ त्वयैकाग्रेण चेतसा । कच्चिदज्ञानसम्मोहः प्रणष्टस्ते धनञ्जय ॥
+IAST: kaccidetacchrutaṃ pārtha tvayaikāgreṇa cetasā । kaccidajñānasammohaḥ praṇaṣṭaste dhanañjaya ॥
+Besant (English, for sense only): Hath this been heard, O son of Prithâ, with one-pointed mind? Has thy delusion, caused by unwisdom, been destroyed, O Dhananjaya?
+18:72:0	कच्चिदेतच्छ्रुतं	kaccidetacchrutaṃ
+18:72:1	पार्थ	pārtha
+18:72:2	त्वयैकाग्रेण	tvayaikāgreṇa
+18:72:3	चेतसा	cetasā
+18:72:4	कच्चिदज्ञानसम्मोहः	kaccidajñānasammohaḥ
+18:72:5	प्रणष्टस्ते	praṇaṣṭaste
+18:72:6	धनञ्जय	dhanañjaya
+
+## 18:73
+Devanagari: अर्जुन उवाच । नष्टो मोहः स्मूतिर्लब्धा त्वत्प्रसादान्मयाऽच्युत । स्थितोऽस्मि गतसन्देहः करिष्ये वचनं तव ॥
+IAST: arjuna uvāca । naṣṭo mohaḥ smūtirlabdhā tvatprasādānmayā'cyuta । sthito'smi gatasandehaḥ kariṣye vacanaṃ tava ॥
+Besant (English, for sense only): Arjuna said: Destroyed is my delusion. I have gained knowledge through Thy grace, O Immutable one. I am firm, my doubts have fled away. I will do according to Thy word.
+18:73:0	अर्जुन	arjuna
+18:73:1	उवाच	uvāca
+18:73:2	नष्टो	naṣṭo
+18:73:3	मोहः	mohaḥ
+18:73:4	स्मूतिर्लब्धा	smūtirlabdhā
+18:73:5	त्वत्प्रसादान्मयाऽच्युत	tvatprasādānmayā'cyuta
+18:73:6	स्थितोऽस्मि	sthito'smi
+18:73:7	गतसन्देहः	gatasandehaḥ
+18:73:8	करिष्ये	kariṣye
+18:73:9	वचनं	vacanaṃ
+18:73:10	तव	tava
+
+## 18:74
+Devanagari: सञ्जय उवाच । इत्यहं वासुदेवस्य पार्थस्य च महात्मनः । संवादमिममश्रौषमद्भुतं रोमहर्षणम् ॥
+IAST: sañjaya uvāca । ityahaṃ vāsudevasya pārthasya ca mahātmanaḥ । saṃvādamimamaśrauṣamadbhutaṃ romaharṣaṇam ॥
+Besant (English, for sense only): Sanjaya said: I heard this marvellous dialogue of Vâsudeva, and of the great-souled Partha, causing my hair to stand on end.
+18:74:0	सञ्जय	sañjaya
+18:74:1	उवाच	uvāca
+18:74:2	इत्यहं	ityahaṃ
+18:74:3	वासुदेवस्य	vāsudevasya
+18:74:4	पार्थस्य	pārthasya
+18:74:5	च	ca
+18:74:6	महात्मनः	mahātmanaḥ
+18:74:7	संवादमिममश्रौषमद्भुतं	saṃvādamimamaśrauṣamadbhutaṃ
+18:74:8	रोमहर्षणम्	romaharṣaṇam
+
+## 18:75
+Devanagari: व्यासप्रसादाच्छ्रुतवानेतद् गुह्यमहं परम् । योगं योगेश्वरात्कृष्णात्साक्षात्कथयतः स्वयम् ॥
+IAST: vyāsaprasādācchrutavānetad guhyamahaṃ param । yogaṃ yogeśvarātkṛṣṇātsākṣātkathayataḥ svayam ॥
+Besant (English, for sense only): By the favour of Vyâsa I listened to this secret and supreme yoga from the Lord of Yoga, Krishna Himself, speaking before mine eyes.
+18:75:0	व्यासप्रसादाच्छ्रुतवानेतद्	vyāsaprasādācchrutavānetad
+18:75:1	गुह्यमहं	guhyamahaṃ
+18:75:2	परम्	param
+18:75:3	योगं	yogaṃ
+18:75:4	योगेश्वरात्कृष्णात्साक्षात्कथयतः	yogeśvarātkṛṣṇātsākṣātkathayataḥ
+18:75:5	स्वयम्	svayam
+
+## 18:76
+Devanagari: राजन्संस्मृत्य संस्मृत्य संवादमिममद्भुतम् । केशवार्जुनयोः पुण्यं हृष्यामि च मुहुर्मुहुः ॥
+IAST: rājansaṃsmṛtya saṃsmṛtya saṃvādamimamadbhutam । keśavārjunayoḥ puṇyaṃ hṛṣyāmi ca muhurmuhuḥ ॥
+Besant (English, for sense only): O King, remembering, remembering this marvellous and holy dialogue between Keshava and Arjuna, I rejoice again and again.
+18:76:0	राजन्संस्मृत्य	rājansaṃsmṛtya
+18:76:1	संस्मृत्य	saṃsmṛtya
+18:76:2	संवादमिममद्भुतम्	saṃvādamimamadbhutam
+18:76:3	केशवार्जुनयोः	keśavārjunayoḥ
+18:76:4	पुण्यं	puṇyaṃ
+18:76:5	हृष्यामि	hṛṣyāmi
+18:76:6	च	ca
+18:76:7	मुहुर्मुहुः	muhurmuhuḥ
+
+## 18:77
+Devanagari: तच्च संस्मृत्य संस्मृत्य रूपमत्यद्भुतं हरेः । विस्मयो मे महान् राजन् हृष्यामि च पुनः पुनः ॥
+IAST: tacca saṃsmṛtya saṃsmṛtya rūpamatyadbhutaṃ hareḥ । vismayo me mahān rājan hṛṣyāmi ca punaḥ punaḥ ॥
+Besant (English, for sense only): Remembering, remembering, also that most marvellous form of Hari, great is my wonder, O King. I rejoice, again and again.
+18:77:0	तच्च	tacca
+18:77:1	संस्मृत्य	saṃsmṛtya
+18:77:2	संस्मृत्य	saṃsmṛtya
+18:77:3	रूपमत्यद्भुतं	rūpamatyadbhutaṃ
+18:77:4	हरेः	hareḥ
+18:77:5	विस्मयो	vismayo
+18:77:6	मे	me
+18:77:7	महान्	mahān
+18:77:8	राजन्	rājan
+18:77:9	हृष्यामि	hṛṣyāmi
+18:77:10	च	ca
+18:77:11	पुनः	punaḥ
+18:77:12	पुनः	punaḥ
+
+## 18:78
+Devanagari: यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः । तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ॥
+IAST: yatra yogeśvaraḥ kṛṣṇo yatra pārtho dhanurdharaḥ । tatra śrīrvijayo bhūtirdhruvā nītirmatirmama ॥
+Besant (English, for sense only): Wherever is Krishna, Yoga's Lord, wherever is Pârtha, the archer, assured are there prosperity, victory and happiness. So I think.
+18:78:0	यत्र	yatra
+18:78:1	योगेश्वरः	yogeśvaraḥ
+18:78:2	कृष्णो	kṛṣṇo
+18:78:3	यत्र	yatra
+18:78:4	पार्थो	pārtho
+18:78:5	धनुर्धरः	dhanurdharaḥ
+18:78:6	तत्र	tatra
+18:78:7	श्रीर्विजयो	śrīrvijayo
+18:78:8	भूतिर्ध्रुवा	bhūtirdhruvā
+18:78:9	नीतिर्मतिर्मम	nītirmatirmama

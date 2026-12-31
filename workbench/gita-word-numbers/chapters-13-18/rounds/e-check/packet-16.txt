@@ -1,0 +1,313 @@
+## 16:1
+Devanagari: श्रीभगवानुवाच । अभयं सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः । दानं दमश्च यज्ञश्च स्वाध्यायस्तप आर्जवम् ॥
+IAST: śrībhagavānuvāca । abhayaṃ sattvasaṃśuddhirjñānayogavyavasthitiḥ । dānaṃ damaśca yajñaśca svādhyāyastapa ārjavam ॥
+Besant (English, for sense only): The Blessed Lord said: Fearlessness, cleanness of life, steadfastness in the Yoga of wisdom, almsgiving, self-restraint and sacrifice and study of the Scriptures, austerity and straightforwardness,
+16:1:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+16:1:1	अभयं	abhayaṃ	abhaya = absence or removal of fear; peace
+16:1:2	सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः	sattvasaṃśuddhirjñānayogavyavasthitiḥ	sattva = goodness; purity (the guṇa) | saṃśuddhi = perfect purification or purity (also in a ritual sense); cleaning (the body) | jñāna = knowledge | yoga = yoga; concentration of thought | vyavasthiti = staying; stay
+16:1:3	दानं	dānaṃ	dāna = giving; gift
+16:1:4	दमश्च	damaśca	dama = self-restraint; selfcontrol | ca = and
+16:1:5	यज्ञश्च	yajñaśca	yajña = sacrifice; worship | ca = and
+16:1:6	स्वाध्यायस्तप	svādhyāyastapa	svādhyāya = study of scripture; recitation | tapas = austerity; penance
+16:1:7	आर्जवम्	ārjavam	ārjava = straightness; straight direction
+
+## 16:2
+Devanagari: अहिंसा सत्यमक्रोधस्त्यागः शान्तिरपैशुनम् । दया भूतेष्वलोलुप्त्वं मार्दवं ह्रीरचापलम् ॥
+IAST: ahiṃsā satyamakrodhastyāgaḥ śāntirapaiśunam । dayā bhūteṣvaloluptvaṃ mārdavaṃ hrīracāpalam ॥
+Besant (English, for sense only): Harmlessness, truth, absence of wrath, renunciation, peacefulness, absence of crookedness, compassion to living beings, uncovetousness, mildness, modesty, absence of fickleness,
+16:2:0	अहिंसा	ahiṃsā	ahiṃsā = harmlessness; non-injury
+16:2:1	सत्यमक्रोधस्त्यागः	satyamakrodhastyāgaḥ	satya = truth; sincerity | akrodha = suppression of anger | tyāga = abandonment; renunciation
+16:2:2	शान्तिरपैशुनम्	śāntirapaiśunam	śānti = tranquillity; peace | a = not | paiśuna = tale-bearing; backbiting
+16:2:3	दया	dayā	dayā = sympathy; compassion
+16:2:4	भूतेष्वलोलुप्त्वं	bhūteṣvaloluptvaṃ	bhūta = being | aloluptva = freedom from any desire
+16:2:5	मार्दवं	mārdavaṃ	mārdava = softness (lit. and fig.); pliancy
+16:2:6	ह्रीरचापलम्	hrīracāpalam	hrī = shame; modesty | acāpala = constancy
+
+## 16:3
+Devanagari: तेजः क्षमा धृतिः शौचमद्रोहो नातिमानिता । भवन्ति सम्पदं दैवीमभिजातस्य भारत ॥
+IAST: tejaḥ kṣamā dhṛtiḥ śaucamadroho nātimānitā । bhavanti sampadaṃ daivīmabhijātasya bhārata ॥
+Besant (English, for sense only): Vigour, forgiveness, fortitude, purity, absence of envy and pride—these are his who is born with the divine properties, O Bhârata.
+16:3:0	तेजः	tejaḥ	tejas = luminosity; brilliance
+16:3:1	क्षमा	kṣamā	kṣamā = patience; forbearance
+16:3:2	धृतिः	dhṛtiḥ	dhṛti = firmness; steadiness
+16:3:3	शौचमद्रोहो	śaucamadroho	śauca = cleanness; purity | adroha = freedom from malice or treachery
+16:3:4	नातिमानिता	nātimānitā	na = not | atimānin = very haughty | tā = -ness (abstract noun suffix)
+16:3:5	भवन्ति	bhavanti	bhū = exist; become
+16:3:6	सम्पदं	sampadaṃ	sampad = success; accomplishment
+16:3:7	दैवीमभिजातस्य	daivīmabhijātasya	daiva = divine; sacred to the gods | abhijan = arise; be born
+16:3:8	भारत	bhārata	bhārata = descendant of Bharata
+
+## 16:4
+Devanagari: दम्भो दर्पोऽभिमानश्च क्रोधः पारुष्यमेव च । अज्ञानं चाभिजातस्य पार्थ सम्पदमासुरीम् ॥
+IAST: dambho darpo'bhimānaśca krodhaḥ pāruṣyameva ca । ajñānaṃ cābhijātasya pārtha sampadamāsurīm ॥
+Besant (English, for sense only): Hypocrisy, arrogance and conceit, wrath and also harshness and unwisdom are his who is born, O Pârtha, with demoniacal properties.
+16:4:0	दम्भो	dambho	dambha = deceit; fraud
+16:4:1	दर्पोऽभिमानश्च	darpo'bhimānaśca	darpa = arrogance | abhimāna = intention to injure; insidiousness | ca = and
+16:4:2	क्रोधः	krodhaḥ	krodha = anger; wrath
+16:4:3	पारुष्यमेव	pāruṣyameva	pāruṣya = roughness; shagginess | eva = indeed; surely
+16:4:4	च	ca	ca = and
+16:4:5	अज्ञानं	ajñānaṃ	ajñāna = ignorance
+16:4:6	चाभिजातस्य	cābhijātasya	ca = and | abhijan = arise; be born
+16:4:7	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+16:4:8	सम्पदमासुरीम्	sampadamāsurīm	sampad = success; accomplishment | āsura = demoniac; of the Asuras
+
+## 16:5
+Devanagari: दैवी सम्पद्विमोक्षाय निबन्धायासुरी मता । मा शुचः सम्पदं दैवीमभिजातोऽसि पाण्डव ॥
+IAST: daivī sampadvimokṣāya nibandhāyāsurī matā । mā śucaḥ sampadaṃ daivīmabhijāto'si pāṇḍava ॥
+Besant (English, for sense only): The divine properties are deemed to be for liberation, the demoniacal for bondage. Grieve not, thou art born with divine properties, O Pândava.
+16:5:0	दैवी	daivī	daiva = divine; sacred to the gods
+16:5:1	सम्पद्विमोक्षाय	sampadvimokṣāya	sampad = success; accomplishment | vimokṣa = the being loosened or undone; release
+16:5:2	निबन्धायासुरी	nibandhāyāsurī	nibandha = binding on; tying | āsura = demoniac; of the Asuras
+16:5:3	मता	matā	man = think; regard
+16:5:4	मा	mā	mā = not
+16:5:5	शुचः	śucaḥ	śuc = grieve; mourn
+16:5:6	सम्पदं	sampadaṃ	sampad = success; accomplishment
+16:5:7	दैवीमभिजातोऽसि	daivīmabhijāto'si	daiva = divine; sacred to the gods | abhijan = arise; be born | as = exist; be
+16:5:8	पाण्डव	pāṇḍava	pāṇḍava = Pāṇḍava
+
+## 16:6
+Devanagari: द्वौ भूतसर्गौ लोकेऽस्मिन्दैव आसुर एव च । दैवो विस्तरशः प्रोक्त आसुरं पार्थ मे शृणु ॥
+IAST: dvau bhūtasargau loke'smindaiva āsura eva ca । daivo vistaraśaḥ prokta āsuraṃ pārtha me śṛṇu ॥
+Besant (English, for sense only): Twofold is the animal creation in this world, the divine and the demoniacal: the divine hath been described at length: hear from Me, O Pârtha, the demoniacal.
+16:6:0	द्वौ	dvau	dvi = two
+16:6:1	भूतसर्गौ	bhūtasargau	bhūta = being | sarga = creation; the created world
+16:6:2	लोकेऽस्मिन्दैव	loke'smindaiva	loka = world | idam = this | daiva = divine; sacred to the gods
+16:6:3	आसुर	āsura	āsura = demoniac; of the Asuras
+16:6:4	एव	eva	eva = indeed; surely
+16:6:5	च	ca	ca = and
+16:6:6	दैवो	daivo	daiva = divine; sacred to the gods
+16:6:7	विस्तरशः	vistaraśaḥ	vistaraśaḥ = extensively
+16:6:8	प्रोक्त	prokta	pravac = tell
+16:6:9	आसुरं	āsuraṃ	āsura = demoniac; of the Asuras
+16:6:10	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+16:6:11	मे	me	mad = I
+16:6:12	शृणु	śṛṇu	śru = hear
+
+## 16:7
+Devanagari: प्रवृत्तिं च निवृत्तिं च जना न विदुरासुराः । न शौचं नापि चाचारो न सत्यं तेषु विद्यते ॥
+IAST: pravṛttiṃ ca nivṛttiṃ ca janā na vidurāsurāḥ । na śaucaṃ nāpi cācāro na satyaṃ teṣu vidyate ॥
+Besant (English, for sense only): Demoniacal men know neither right energy nor right abstinence; nor purity, nor even propriety, nor truth is in them.
+16:7:0	प्रवृत्तिं	pravṛttiṃ	pravṛtti = activity; working
+16:7:1	च	ca	ca = and
+16:7:2	निवृत्तिं	nivṛttiṃ	nivṛtti = returning; return
+16:7:3	च	ca	ca = and
+16:7:4	जना	janā	jana = person; people
+16:7:5	न	na	na = not
+16:7:6	विदुरासुराः	vidurāsurāḥ	vid = know | āsura = demoniac; of the Asuras
+16:7:7	न	na	na = not
+16:7:8	शौचं	śaucaṃ	śauca = cleanness; purity
+16:7:9	नापि	nāpi	na = not | api = even; also
+16:7:10	चाचारो	cācāro	ca = and | ācāra = conduct; manner of action
+16:7:11	न	na	na = not
+16:7:12	सत्यं	satyaṃ	satya = truth; sincerity
+16:7:13	तेषु	teṣu	tad = that; he, she, it
+16:7:14	विद्यते	vidyate	vid = find, obtain; be found, exist
+
+## 16:8
+Devanagari: असत्यमप्रतिष्ठं ते जगदाहुरनीश्वरम् । अपरस्परसंभूतं किमन्यत्कामहैतुकम् ॥
+IAST: asatyamapratiṣṭhaṃ te jagadāhuranīśvaram । aparasparasaṃbhūtaṃ kimanyatkāmahaitukam ॥
+Besant (English, for sense only): "The universe is without truth, without basis," they say, "without a God; brought about by mutual union, and caused by lust and nothing else."
+16:8:0	असत्यमप्रतिष्ठं	asatyamapratiṣṭhaṃ	asatya = untrue; false | apratiṣṭha = without firm ground; unstable
+16:8:1	ते	te	tad = that; he, she, it
+16:8:2	जगदाहुरनीश्वरम्	jagadāhuranīśvaram	jagant = universe | ah = say | anīśvara = without a superior; unchecked
+16:8:3	अपरस्परसंभूतं	aparasparasaṃbhūtaṃ	a = not | paraspara = mutual; each other's | sambhū = come into being; be born
+16:8:4	किमन्यत्कामहैतुकम्	kimanyatkāmahaitukam	ka = who; what | anya = other | kāma = desire | haituka = having a cause or reason; founded on some motive
+
+## 16:9
+Devanagari: एतव दृष्टिमवष्टभ्य नष्टात्मानोऽल्पबुद्धयः । प्रभवन्त्युग्रकर्माणः क्षयाय जगतोऽहिताः ॥
+IAST: etava dṛṣṭimavaṣṭabhya naṣṭātmāno'lpabuddhayaḥ । prabhavantyugrakarmāṇaḥ kṣayāya jagato'hitāḥ ॥
+Besant (English, for sense only): Holding this view, these ruined selves of small understanding, of fierce deeds, come forth as enemies for the destruction of the world.
+16:9:0	एतव	etava	etad = this; he,she,it (pers. pron.)
+16:9:1	दृष्टिमवष्टभ्य	dṛṣṭimavaṣṭabhya	dṛṣṭi = seeing; viewing | avaṣṭambh = take hold of
+16:9:2	नष्टात्मानोऽल्पबुद्धयः	naṣṭātmāno'lpabuddhayaḥ	naś = perish | ātman = self; soul | alpabuddhi = weak-minded; unwise
+16:9:3	प्रभवन्त्युग्रकर्माणः	prabhavantyugrakarmāṇaḥ	prabhū = to come forth; to spring up | ugra = terrible; fierce, mighty | karman = act; action
+16:9:4	क्षयाय	kṣayāya	kṣaya = destruction
+16:9:5	जगतोऽहिताः	jagato'hitāḥ	jagant = universe | ahita = hostile; enemy
+
+## 16:10
+Devanagari: काममाश्रित्य दुष्पूरं दम्भमानमदान्विताः । मोहाद्‌गृहीत्वाऽसद्ग्राहान्प्रवर्तन्तेऽशुचिव्रताः ॥
+IAST: kāmamāśritya duṣpūraṃ dambhamānamadānvitāḥ । mohād‌gṛhītvā'sadgrāhānpravartante'śucivratāḥ ॥
+Besant (English, for sense only): Surrendering themselves to insatiable desires, possessed with vanity, conceit and arrogance, holding evil ideas through delusion, they engage in action with impure resolves.
+16:10:0	काममाश्रित्य	kāmamāśritya	kāma = desire | āśri = attach to; rest on
+16:10:1	दुष्पूरं	duṣpūraṃ	duṣpūra = difficult to be filled or satisfied
+16:10:2	दम्भमानमदान्विताः	dambhamānamadānvitāḥ	dambha = deceit; fraud | māna = honour | mada = hilarity; rapture | anvi = endowed with
+16:10:3	मोहाद्‌गृहीत्वाऽसद्ग्राहान्प्रवर्तन्तेऽशुचिव्रताः	mohād‌gṛhītvā'sadgrāhānpravartante'śucivratāḥ	moha = delusion | grah = take | asat = nonexistent | grāha = notion | pravṛt = begin; proceed | aśuci = impure; foul | vrata = vow
+
+## 16:11
+Devanagari: चिन्तामपरिमेयां च प्रलयान्तामुपाश्रिताः । कामोपभोगपरमा एतावदिति निश्चिताः ॥
+IAST: cintāmaparimeyāṃ ca pralayāntāmupāśritāḥ । kāmopabhogaparamā etāvaditi niścitāḥ ॥
+Besant (English, for sense only): Giving themselves over to unmeasured thought whose end is death, regarding the gratification of desires as the highest, feeling sure that this is all,
+16:11:0	चिन्तामपरिमेयां	cintāmaparimeyāṃ	cintā = thought; care | aparimeya = immeasurable; illimitable
+16:11:1	च	ca	ca = and
+16:11:2	प्रलयान्तामुपाश्रिताः	pralayāntāmupāśritāḥ	pralaya = annihilation | anta = end | upāśri = take refuge in
+16:11:3	कामोपभोगपरमा	kāmopabhogaparamā	kāma = desire | upabhoga = enjoyment; eating | parama = highest; supreme
+16:11:4	एतावदिति	etāvaditi	etāvat = so great; so much | iti = so
+16:11:5	निश्चिताः	niścitāḥ	niści = decide; ascertain
+
+## 16:12
+Devanagari: आशापाशशतैर्बद्धाः कामक्रोधपरायणाः । ईहन्ते कामभोगार्थमन्यायेनार्थसञ्चयान् ॥
+IAST: āśāpāśaśatairbaddhāḥ kāmakrodhaparāyaṇāḥ । īhante kāmabhogārthamanyāyenārthasañcayān ॥
+Besant (English, for sense only): Held in bondage by a hundred ties of expectation, given over to lust and anger, they strive to obtain by unlawful means hoards of wealth for sensual enjoyments.
+16:12:0	आशापाशशतैर्बद्धाः	āśāpāśaśatairbaddhāḥ	āśā = hope; expectation | pāśa = a snare; trap | śata = a hundred; any very large number | bandh = to bind; to tie
+16:12:1	कामक्रोधपरायणाः	kāmakrodhaparāyaṇāḥ	kāma = desire | krodha = anger; wrath | parāyaṇa = final aim; intent on
+16:12:2	ईहन्ते	īhante	īh = aim; desire
+16:12:3	कामभोगार्थमन्यायेनार्थसञ्चयान्	kāmabhogārthamanyāyenārthasañcayān	kāma = desire | bhoga = enjoyment | artha = wealth; purpose | anyāya = unjust or unlawful action; impropriety | artha = wealth; purpose | saṃcaya = collection; gathering
+
+## 16:13
+Devanagari: इदमद्य मया लब्धमिमं प्राप्स्ये मनोरथम् । इदमस्तीदमपि मे भविष्यति पुनर्धनम् ॥
+IAST: idamadya mayā labdhamimaṃ prāpsye manoratham । idamastīdamapi me bhaviṣyati punardhanam ॥
+Besant (English, for sense only): "This to-day by me hath been won, that purpose I shall gain; this wealth is mine already, and also this shall be mine in future.
+16:13:0	इदमद्य	idamadya	idam = this | adya = today; now
+16:13:1	मया	mayā	mad = I
+16:13:2	लब्धमिमं	labdhamimaṃ	labh = obtain; gain | idam = this
+16:13:3	प्राप्स्ये	prāpsye	prāp = to attain to; to reach
+16:13:4	मनोरथम्	manoratham	manoratha = a wish; desire
+16:13:5	इदमस्तीदमपि	idamastīdamapi	idam = this | as = exist; be | idam = this | api = even; also
+16:13:6	मे	me	mad = I
+16:13:7	भविष्यति	bhaviṣyati	bhū = exist; become
+16:13:8	पुनर्धनम्	punardhanam	punar = again | dhana = wealth
+
+## 16:14
+Devanagari: असौ मया हतः शत्रुर्हनिष्ये चापरानपि । ईश्वरोऽहमहं भोगी सिद्धोऽहं बलवान्सुखी ॥
+IAST: asau mayā hataḥ śatrurhaniṣye cāparānapi । īśvaro'hamahaṃ bhogī siddho'haṃ balavānsukhī ॥
+Besant (English, for sense only): "I have slain this enemy, and others also I shall slay. I am the Lord, I am the enjoyer, I am perfect, powerful, happy;
+16:14:0	असौ	asau	adas = that (pl. those)
+16:14:1	मया	mayā	mad = I
+16:14:2	हतः	hataḥ	han = kill; destroy
+16:14:3	शत्रुर्हनिष्ये	śatrurhaniṣye	śatru = enemy | han = kill; destroy
+16:14:4	चापरानपि	cāparānapi	ca = and | apara = other; later | api = even; also
+16:14:5	ईश्वरोऽहमहं	īśvaro'hamahaṃ	īśvara = ruler | mad = I | mad = I
+16:14:6	भोगी	bhogī	bhogin = enjoying; eating
+16:14:7	सिद्धोऽहं	siddho'haṃ	sidh = succeed; become perfect | mad = I
+16:14:8	बलवान्सुखी	balavānsukhī	balavat = possessing power; powerful | sukhin = happy
+
+## 16:15
+Devanagari: आढ्योऽभिजनवानस्मि कोऽन्योऽस्ति सदृशो मया । यक्ष्ये दास्यामि मोदिष्य इत्यज्ञानविमोहिताः ॥
+IAST: āḍhyo'bhijanavānasmi ko'nyo'sti sadṛśo mayā । yakṣye dāsyāmi modiṣya ityajñānavimohitāḥ ॥
+Besant (English, for sense only): "I am wealthy, well-born; what other is there that is like unto me? I will sacrifice, I will give alms, I will rejoice." Thus deluded by unwisdom,
+16:15:0	आढ्योऽभिजनवानस्मि	āḍhyo'bhijanavānasmi	āḍhya = opulent; wealthy | abhijanavat = of noble descent | as = exist; be
+16:15:1	कोऽन्योऽस्ति	ko'nyo'sti	ka = who; what | anya = other | as = exist; be
+16:15:2	सदृशो	sadṛśo	sadṛśa = like; resembling
+16:15:3	मया	mayā	mad = I
+16:15:4	यक्ष्ये	yakṣye	yaj = to worship; to adore
+16:15:5	दास्यामि	dāsyāmi	dā = give
+16:15:6	मोदिष्य	modiṣya	mud = to be merry or glad or happy; to rejoice
+16:15:7	इत्यज्ञानविमोहिताः	ityajñānavimohitāḥ	iti = so | ajñāna = ignorance | vimohay = bewilder; confound
+
+## 16:16
+Devanagari: अनेकचित्तविभ्रान्ता मोहजालसमावृताः । प्रसक्ताः कामभोगेषु पतन्ति नरकेऽशुचौ ॥
+IAST: anekacittavibhrāntā mohajālasamāvṛtāḥ । prasaktāḥ kāmabhogeṣu patanti narake'śucau ॥
+Besant (English, for sense only): Bewildered by numerous thoughts, enmeshed in the web of delusion, addicted to the gratification of desire, they fall downwards into a foul hell.
+16:16:0	अनेकचित्तविभ्रान्ता	anekacittavibhrāntā	aneka = not one; many | citta = mind; thought | vibhram = to wander or roam or fly about; to roll
+16:16:1	मोहजालसमावृताः	mohajālasamāvṛtāḥ	moha = delusion | jāla = a net; a hairnet | samāvṛ = cover
+16:16:2	प्रसक्ताः	prasaktāḥ	prasañj = be attached to; cling to
+16:16:3	कामभोगेषु	kāmabhogeṣu	kāma = desire | bhoga = enjoyment
+16:16:4	पतन्ति	patanti	pat = fall down
+16:16:5	नरकेऽशुचौ	narake'śucau	naraka = hell | aśuci = impure; foul
+
+## 16:17
+Devanagari: आत्मसंभाविताः स्तब्धा धनमानमदान्विताः । यजन्ते नामयज्ञैस्ते दम्भेनाविधिपूर्वकम् ॥
+IAST: ātmasaṃbhāvitāḥ stabdhā dhanamānamadānvitāḥ । yajante nāmayajñaiste dambhenāvidhipūrvakam ॥
+Besant (English, for sense only): Self-glorifying, stubborn, filled with the pride and intoxication of wealth, they perform lip-sacrifices for ostentation, contrary to scriptural ordinance.
+16:17:0	आत्मसंभाविताः	ātmasaṃbhāvitāḥ	ātman = self; soul | sambhāvay = esteem; honour
+16:17:1	स्तब्धा	stabdhā	stambh = to fix firmly; to support
+16:17:2	धनमानमदान्विताः	dhanamānamadānvitāḥ	dhana = wealth | māna = honour | mada = hilarity; rapture | anvi = endowed with
+16:17:3	यजन्ते	yajante	yaj = to worship; to adore
+16:17:4	नामयज्ञैस्ते	nāmayajñaiste	nāman = a characteristic mark or sign; form | yajña = sacrifice; worship | tad = that; he, she, it
+16:17:5	दम्भेनाविधिपूर्वकम्	dambhenāvidhipūrvakam	dambha = deceit; fraud | a = not | vidhi = a rule; formula | pūrvaka = preceded or accompanied by
+
+## 16:18
+Devanagari: अहङ्कारं बलं दर्पं कामं क्रोधं च संश्रिताः । मामात्मपरदेहेषु प्रद्विषन्तोऽभ्यसूयकाः ॥
+IAST: ahaṅkāraṃ balaṃ darpaṃ kāmaṃ krodhaṃ ca saṃśritāḥ । māmātmaparadeheṣu pradviṣanto'bhyasūyakāḥ ॥
+Besant (English, for sense only): Given over to egoism, power, insolence, lust and wrath, these malicious ones hate Me in the bodies of others and in their own.
+16:18:0	अहङ्कारं	ahaṅkāraṃ	ahaṃkāra = egoism; sense of I
+16:18:1	बलं	balaṃ	bala = army; force
+16:18:2	दर्पं	darpaṃ	darpa = arrogance
+16:18:3	कामं	kāmaṃ	kāma = desire
+16:18:4	क्रोधं	krodhaṃ	krodha = anger; wrath
+16:18:5	च	ca	ca = and
+16:18:6	संश्रिताः	saṃśritāḥ	saṃśri = to join together with; to furnish with
+16:18:7	मामात्मपरदेहेषु	māmātmaparadeheṣu	mad = I | ātman = self; soul | para = higher, supreme; other | deha = body
+16:18:8	प्रद्विषन्तोऽभ्यसूयकाः	pradviṣanto'bhyasūyakāḥ	pradviṣ = to feel dislike or repugnance for; to hate | abhyasūyaka = indignant
+
+## 16:19
+Devanagari: तानहं द्विषतः क्रूरान्संसारेषु नराधमान् । क्षिपाम्यजस्रमशुभानासुरीष्वेव योनिषु ॥
+IAST: tānahaṃ dviṣataḥ krūrānsaṃsāreṣu narādhamān । kṣipāmyajasramaśubhānāsurīṣveva yoniṣu ॥
+Besant (English, for sense only): These haters, evil, pitiless, vilest among men in the world, I ever throw down into demoniacal wombs.
+16:19:0	तानहं	tānahaṃ	tad = that; he, she, it | mad = I
+16:19:1	द्विषतः	dviṣataḥ	dviṣ = to hate; to show hatred against
+16:19:2	क्रूरान्संसारेषु	krūrānsaṃsāreṣu	krūra = wounded; sore | saṃsāra = transmigration; worldly existence
+16:19:3	नराधमान्	narādhamān	nara = man | adhama = worst
+16:19:4	क्षिपाम्यजस्रमशुभानासुरीष्वेव	kṣipāmyajasramaśubhānāsurīṣveva	kṣip = to throw; to cast | ajasram = perpetually; for ever | aśubha = bad; unpleasant | āsura = demoniac; of the Asuras | eva = indeed; surely
+16:19:5	योनिषु	yoniṣu	yoni = source; womb
+
+## 16:20
+Devanagari: आसुरीं योनिमापन्ना मूढा जन्मनि जन्मनि । मामप्राप्यैव कौन्तेय ततो यान्त्यधमां गतिम् ॥
+IAST: āsurīṃ yonimāpannā mūḍhā janmani janmani । māmaprāpyaiva kaunteya tato yāntyadhamāṃ gatim ॥
+Besant (English, for sense only): Cast into demoniacal wombs, deluded birth after birth, attaining not to Me, O Kaunteya, they sink into the lowest depths.
+16:20:0	आसुरीं	āsurīṃ	āsura = demoniac; of the Asuras
+16:20:1	योनिमापन्ना	yonimāpannā	yoni = source; womb | āpad = enter (a state)
+16:20:2	मूढा	mūḍhā	muh = be deluded; be bewildered
+16:20:3	जन्मनि	janmani	janman = birth
+16:20:4	जन्मनि	janmani	janman = birth
+16:20:5	मामप्राप्यैव	māmaprāpyaiva	mad = I | a = not | prāp = to attain to; to reach | eva = indeed; surely
+16:20:6	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+16:20:7	ततो	tato	tatas = then; from there
+16:20:8	यान्त्यधमां	yāntyadhamāṃ	yā = to go; to move | adhama = worst
+16:20:9	गतिम्	gatim	gati = going; way, course
+
+## 16:21
+Devanagari: त्रिविधं नरकस्येदं द्वारं नाशनमात्मनः । कामः क्रोधस्तथा लोभस्तस्मादेतत्त्रयं त्यजेत् ॥
+IAST: trividhaṃ narakasyedaṃ dvāraṃ nāśanamātmanaḥ । kāmaḥ krodhastathā lobhastasmādetattrayaṃ tyajet ॥
+Besant (English, for sense only): Triple is the gate of this hell, destructive of the self—lust, wrath, and greed; therefore let man renounce these three.
+16:21:0	त्रिविधं	trividhaṃ	trividha = of 3 kinds; triple
+16:21:1	नरकस्येदं	narakasyedaṃ	naraka = hell | idam = this
+16:21:2	द्वारं	dvāraṃ	dvāra = door; gate
+16:21:3	नाशनमात्मनः	nāśanamātmanaḥ	nāśana = destroying; destructive | ātman = self; soul
+16:21:4	कामः	kāmaḥ	kāma = desire
+16:21:5	क्रोधस्तथा	krodhastathā	krodha = anger; wrath | tathā = so; thus
+16:21:6	लोभस्तस्मादेतत्त्रयं	lobhastasmādetattrayaṃ	lobha = avarice; desire | tad = that; he, she, it | etad = this; he,she,it (pers. pron.) | traya = a triad (chiefly ifc.); [medic.] = saṃnipāta
+16:21:7	त्यजेत्	tyajet	tyaj = well-being
+
+## 16:22
+Devanagari: एतैर्विमुक्तः कौन्तेय तमोद्वारैस्त्रिभिर्नरः । आचरत्यात्मनः श्रेयस्ततो याति परां गतिम् ॥
+IAST: etairvimuktaḥ kaunteya tamodvāraistribhirnaraḥ । ācaratyātmanaḥ śreyastato yāti parāṃ gatim ॥
+Besant (English, for sense only): A man liberated from these three gates of darkness, O son of Kunti, accomplisheth his own welfare, and thus reacheth the highest goal.
+16:22:0	एतैर्विमुक्तः	etairvimuktaḥ	etad = this; he,she,it (pers. pron.) | vimuc = to set free; release
+16:22:1	कौन्तेय	kaunteya	kaunteya = son of Kuntī (Arjuna)
+16:22:2	तमोद्वारैस्त्रिभिर्नरः	tamodvāraistribhirnaraḥ	tamas = darkness; gloom | dvāra = door; gate | tri = three | nara = man
+16:22:3	आचरत्यात्मनः	ācaratyātmanaḥ	ācar = to perform; to do | ātman = self; soul
+16:22:4	श्रेयस्ततो	śreyastato	śreyas = well-being | tatas = then; from there
+16:22:5	याति	yāti	yā = to go; to move
+16:22:6	परां	parāṃ	para = higher, supreme; other
+16:22:7	गतिम्	gatim	gati = going; way, course
+
+## 16:23
+Devanagari: यः शास्त्रविधिमुत्सृज्य वर्तते कामकारतः । न स सिद्धिमवाप्नोति न सुखं न परां गतिम् ॥
+IAST: yaḥ śāstravidhimutsṛjya vartate kāmakārataḥ । na sa siddhimavāpnoti na sukhaṃ na parāṃ gatim ॥
+Besant (English, for sense only): He who, having cast aside the ordinances of the Scriptures, followeth the promptings of desire, attaineth not to perfection, nor happiness, nor the highest goal.
+16:23:0	यः	yaḥ	yad = who; which
+16:23:1	शास्त्रविधिमुत्सृज्य	śāstravidhimutsṛjya	śāstra = Śāstra | vidhi = a rule; formula | utsṛj = to let loose; to let off or go
+16:23:2	वर्तते	vartate	vṛt = be engaged; move
+16:23:3	कामकारतः	kāmakārataḥ	kāmakāra = acting on desire
+16:23:4	न	na	na = not
+16:23:5	स	sa	tad = that; he, she, it
+16:23:6	सिद्धिमवाप्नोति	siddhimavāpnoti	siddhi = success | avāp = get
+16:23:7	न	na	na = not
+16:23:8	सुखं	sukhaṃ	sukha = joy; pleasure
+16:23:9	न	na	na = not
+16:23:10	परां	parāṃ	para = higher, supreme; other
+16:23:11	गतिम्	gatim	gati = going; way, course
+
+## 16:24
+Devanagari: तस्माच्छास्त्रं प्रमाणं ते कार्याकार्यव्यवस्थितौ । ज्ञात्वा शास्त्रविधानोक्तं कर्म कर्तुमिहार्हसि ॥
+IAST: tasmācchāstraṃ pramāṇaṃ te kāryākāryavyavasthitau । jñātvā śāstravidhānoktaṃ karma kartumihārhasi ॥
+Besant (English, for sense only): Therefore let the Scriptures be thy authority, in determining what ought to be done, or what ought not to be done. Knowing what hath been declared by the ordinances of the Scriptures, thou oughtest to work in this world.
+16:24:0	तस्माच्छास्त्रं	tasmācchāstraṃ	tad = that; he, she, it | śāstra = Śāstra
+16:24:1	प्रमाणं	pramāṇaṃ	pramāṇa = standard; authority
+16:24:2	ते	te	tvad = you
+16:24:3	कार्याकार्यव्यवस्थितौ	kāryākāryavyavasthitau	kārya = work or business to be done; duty | akārya = criminal action | vyavasthiti = staying; stay
+16:24:4	ज्ञात्वा	jñātvā	jñā = know
+16:24:5	शास्त्रविधानोक्तं	śāstravidhānoktaṃ	śāstra = Śāstra | vidhāna = order; measure | vac = say; call
+16:24:6	कर्म	karma	karman = act; action
+16:24:7	कर्तुमिहार्हसि	kartumihārhasi	kṛ = do; make | iha = in this world; here | arh = should; can

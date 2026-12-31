@@ -1,0 +1,20 @@
+at	ours	dcs	kind	what we think
+13:1:0-13:1:12	अर्जुन उवाच । प्रकृतिं पुरुषं चैव क्षेत्रं क्षेत्रज्ञमेव च । एतद्वेदितुमिच्छामि ज्ञानं ज्ञेयं च केशव ॥	(no such verse)	extra verse	our print (Besant) has Arjuna's question as 13:1; DCS's edition (the critical text) does not have it, so these 13 words have no DCS analysis; ruled from our text (pass B's lemmas a starting point)
+13:12:3	प्रोक्तमज्ञानं (proktam ajñānaṃ)	proktam ajñānaṃ (no analysis)	no DCS analysis	DCS's sentence has these words in its text but no tokens for them; ruled from our text
+13:18:1	तज्ज्योतिस्तमसः (taj jyotis tamasaḥ)	tajjyotis tamasaḥ (no analysis)	no DCS analysis	DCS's sentence has these words in its text but no tokens for them; ruled from our text
+13:18:8	धिष्ठितम् (dhiṣṭhitam)	viṣṭhitam	reading	ours "hṛdi sarvasya dhiṣṭhitam" ((a)dhiṣṭhita, seated), DCS "viṣṭhitam"; both readings are printed; ruled for our word
+13:33:6	तथाऽऽमा (tathā''mā)	tathātmā	likely typing slip	the त् of आत्मा is missing (तथाऽऽत्मा / तथात्मा); lemmas tathā|ātman, the intended word; logged in docs/errata/gita-sanskrit-besant.md, text not changed
+14:18:6	जघन्यगुणवृत्तिस्था (-vṛtti-)	jaghanyaguṇavṛttasthā (-vṛtta-)	reading	vṛtti (ours) against vṛtta (DCS); both readings are printed; ruled for our word
+14:25:0	मानापमानयोस्तुल्यस्तुल्यो (apamāna)	mānāvamānayos... (avamāna)	reading	apamāna (ours) against avamāna (DCS), as at 6:7
+16:4:1	दर्पोऽभिमानश्च (abhimāna)	darpo 'timānaś ca (atimāna)	reading	abhimāna (ours, the usual reading) against atimāna (DCS); ruled for our word
+16:9:0	एतव (etava)	etāṃ	likely typing slip	"etāṃ dṛṣṭim avaṣṭabhya" (this view); एतव is not a word: the intended word is एतां (lemma etad); logged in docs/errata/gita-sanskrit-besant.md, text not changed
+16:13:2	लब्धमिमं (labdham imaṃ)	labdham idaṃ	reading	imam (ours, masc. with manoratham) against idam (DCS); lemma idam either way
+15:8:3	गृहित्वैतानि (gṛhitvā)	gṛhītvaitāni	likely typing slip	the absolutive of grah is gṛhītvā (long ī); lemma grah either way; logged in docs/errata/gita-sanskrit-besant.md, text not changed
+15:20:4	एतद्‌बुध्वा (budhvā)	etad buddhvā	likely typing slip	the absolutive of budh is buddhvā (ddh), as at 3:43 (already logged); lemma budh either way; logged, text not changed
+18:28:4	नैष्कृतिकोऽलसः (naiṣkṛtika)	naikṛtiko 'lasaḥ (naikṛtika)	reading	naiṣkṛtika (ours) against naikṛtika (DCS); both readings are printed; ruled for our word
+18:43:6	क्षात्रं (kṣātraṃ)	kṣatrakarma	reading	ours "kṣātraṃ karma" (two words, the adjective kṣātra), DCS one compound kṣatra-karma; ruled for our word
+18:44:0	कृषिगौरक्ष्यवाणिज्यं (gaurakṣya)	kṛṣigorakṣyavāṇijyaṃ (gorakṣya)	reading	gaurakṣya (ours) against gorakṣya (DCS); ruled for our word
+18:51:4	नियस्य (niyasya)	niyamya	likely typing slip	"dhṛtyātmānaṃ niyamya ca" (restraining the self); नियस्य is not a form here: the intended word is नियम्य (lemma niyam); logged, text not changed
+18:66:5	त्वां (tvāṃ)	tvā	reading	the full accusative tvām (ours) against the enclitic tvā (DCS); lemma tvad either way
+18:68:9	माम् ... असंशयम् (asaṃśayam)	asaṃśayaḥ	reading	accusative/adverb asaṃśayam (ours) against nominative asaṃśayaḥ (DCS), as at 8:7; the same lemma either way
+18:73:4	स्मूतिर्लब्धा (smūtir)	smṛtir labdhā	likely typing slip	ū for ṛ: the word is smṛti (memory); lemmas smṛti|labh, the intended word; logged, text not changed

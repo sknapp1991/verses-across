@@ -1,0 +1,146 @@
+[
+ {
+  "n": 1,
+  "at": "16:21:7",
+  "kind": "meaning",
+  "before": "tyaj = abandon",
+  "after": "tyaj = well-being"
+ },
+ {
+  "n": 2,
+  "at": "15:15:9",
+  "kind": "meaning",
+  "before": "vid = know",
+  "after": "vid = world"
+ },
+ {
+  "n": 3,
+  "at": "17:21:10",
+  "kind": "swap",
+  "also": "17:21:9",
+  "before": "smṛ = remember; be regarded as",
+  "after": "rājasa = of the quality rajas; passionate"
+ },
+ {
+  "n": 4,
+  "at": "15:3:8",
+  "kind": "lemma",
+  "before": "aśvattha = holy fig tree | enad = him; her",
+  "after": "su = good-; very | enad = him; her"
+ },
+ {
+  "n": 5,
+  "at": "18:19:1",
+  "kind": "lemma",
+  "before": "karman = act; action",
+  "after": "ca = and"
+ },
+ {
+  "n": 6,
+  "at": "15:6:3",
+  "kind": "swap",
+  "also": "15:6:4",
+  "before": "na = not",
+  "after": "śaśāṅka = the moon"
+ },
+ {
+  "n": 7,
+  "at": "18:35:6",
+  "kind": "lemma",
+  "before": "ca = and",
+  "after": "na = not"
+ },
+ {
+  "n": 8,
+  "at": "18:18:1",
+  "kind": "swap",
+  "also": "18:18:2",
+  "before": "jñā = know",
+  "after": "parijñātṛ = one who knows or perceives; an observer"
+ },
+ {
+  "n": 9,
+  "at": "13:3:2",
+  "kind": "meaning",
+  "before": "mad = I",
+  "after": "mad = who; which"
+ },
+ {
+  "n": 10,
+  "at": "18:17:8",
+  "kind": "lemma",
+  "before": "idam = this | loka = world | na = not",
+  "after": "han = kill; destroy | loka = world | na = not"
+ },
+ {
+  "n": 11,
+  "at": "14:14:3",
+  "kind": "lemma",
+  "before": "tu = now; but",
+  "after": "pralaya = annihilation"
+ },
+ {
+  "n": 12,
+  "at": "17:20:7",
+  "kind": "lemma",
+  "before": "ca = and",
+  "after": "tad = that; he, she, it"
+ },
+ {
+  "n": 13,
+  "at": "13:32:2",
+  "kind": "swap",
+  "also": "13:32:3",
+  "before": "kaunteya = son of Kuntī (Arjuna)",
+  "after": "na = not"
+ },
+ {
+  "n": 14,
+  "at": "17:15:8",
+  "kind": "lemma",
+  "before": "vāc = speech; voice | maya = consisting or made of",
+  "after": "tapas = austerity; penance | maya = consisting or made of"
+ },
+ {
+  "n": 15,
+  "at": "17:21:3",
+  "kind": "lemma",
+  "before": "vā = or",
+  "after": "punar = again"
+ },
+ {
+  "n": 16,
+  "at": "17:15:10",
+  "kind": "meaning",
+  "before": "vac = say; call",
+  "after": "vac = mental; of the mind"
+ },
+ {
+  "n": 17,
+  "at": "18:40:9",
+  "kind": "drop",
+  "before": "prakṛti = nature; primal matter | ja = born of; produced by | muc = liberate",
+  "after": "prakṛti = nature; primal matter | ja = born of; produced by"
+ },
+ {
+  "n": 18,
+  "at": "14:9:6",
+  "kind": "lemma",
+  "before": "jñāna = knowledge | āvṛ = envelop",
+  "after": "tu = now; but | āvṛ = envelop"
+ },
+ {
+  "n": 19,
+  "at": "14:19:6",
+  "kind": "lemma",
+  "before": "para = higher, supreme; other",
+  "after": "vid = know"
+ },
+ {
+  "n": 20,
+  "at": "18:20:1",
+  "kind": "meaning",
+  "before": "yad = who; which | eka = one; alone",
+  "after": "yad = know | eka = one; alone"
+ }
+]

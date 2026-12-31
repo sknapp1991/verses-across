@@ -1,0 +1,26 @@
+id	decision	gloss	drop_def	reason
+VA-SAN0796	yes	distinction; division		17:7, 18:19, 18:29 distinction of kinds; "splitting; disturbance" plainly wrong there
+VA-SAN0825	yes	to use; to employ		17:26 sat "is used"; "impel; urge" wrong there
+VA-SAN0836	yes	germ; embryo		14:3 the germ placed in the womb; "fetus" misleading for what is placed
+VA-SAN0940	no			"nectar of immortality" acceptable at all three places (amṛtam aśnute; amṛtopama); here meanings can refine
+VA-SAN1019	yes	to attain; to become		13:31 brahma sampadyate = becomes Brahman; "be endowed with" wrong
+VA-SAN1020	yes	the earth		15:13 gām āviśya = entering the earth; "cow" plainly wrong
+VA-SAN1051	yes	difference		13:35 the difference between field and knower; MW sense
+VA-SAN1075	yes	honour; pride		16:10, 16:17 dambha-māna-mada = pride; honour at 14:25, 17:18
+VA-SAN1103	yes	beginning; at first		18:37-39 agre = at first; "tip" wrong there
+VA-SAN1217	fix	strength; human effort		18:25 one's own power/effort; "manhood" misleading; MW "manly strength", "human effort" (not "ability")
+VA-SAN1259	yes	to go beyond; transcend		14:26 going beyond the gunas; "elapse" wrong
+VA-SAN1372	yes	to practise austerity		17:5, 17:17, 17:28 tapas tapta; MW "practise austerity"
+VA-SAN1457	yes	resting-place; seat		15:8 scents from their seats (flowers); "heart" wrong
+VA-SAN1745	yes	upwards; above		14:18 go upwards; 15:2 above; "subsequently" wrong
+VA-SAN1775	yes	provided with reasons		13:5 reasoned; MW def 4 wording
+VA-SAN1782	yes	change; modification		gloss too long; MW senses
+VA-SAN1786	yes	patience; forbearance		first sense too narrow; both places patience
+VA-SAN1788	yes	service; attending on		13:8 service of the teacher
+VA-SAN1790	yes	steadfastness; firmness		hardness not the sense at 13:8
+VA-SAN1792	yes	absence of egoism		gloss too long; plain
+VA-SAN1795	yes	non-attachment		gloss too long
+VA-SAN1796	no			def 1 is English and a meaning, not a note or garbled; dropping a wrong-lemma sense is outside this rule (flag for a dictionary check)
+VA-SAN1801	yes	deviating; straying		gloss too long; places a-vyabhicārin
+VA-SAN1803	yes	resorting to; frequenting		drop grammar note from gloss
+#DONE yes=21 no=2 fix=1 add=0

@@ -1,0 +1,471 @@
+## 13:1
+Devanagari: अर्जुन उवाच । प्रकृतिं पुरुषं चैव क्षेत्रं क्षेत्रज्ञमेव च । एतद्वेदितुमिच्छामि ज्ञानं ज्ञेयं च केशव ॥
+IAST: arjuna uvāca । prakṛtiṃ puruṣaṃ caiva kṣetraṃ kṣetrajñameva ca । etadveditumicchāmi jñānaṃ jñeyaṃ ca keśava ॥
+Besant (English, for sense only): Arjuna said: Matter and Spirit, even the Field and the Knower of the Field, wisdom and that which ought to be known, these I fain would learn, O Keshava.
+13:1:0	अर्जुन	arjuna
+13:1:1	उवाच	uvāca
+13:1:2	प्रकृतिं	prakṛtiṃ
+13:1:3	पुरुषं	puruṣaṃ
+13:1:4	चैव	caiva
+13:1:5	क्षेत्रं	kṣetraṃ
+13:1:6	क्षेत्रज्ञमेव	kṣetrajñameva
+13:1:7	च	ca
+13:1:8	एतद्वेदितुमिच्छामि	etadveditumicchāmi
+13:1:9	ज्ञानं	jñānaṃ
+13:1:10	ज्ञेयं	jñeyaṃ
+13:1:11	च	ca
+13:1:12	केशव	keśava
+
+## 13:2
+Devanagari: श्रीभगवानुवाच । इदं शरीरं कौन्तेय क्षेत्रमित्यभिधीयते । एतद्यो वेत्ति तं प्राहुः क्षेत्रज्ञ इति तद्विदः ॥
+IAST: śrībhagavānuvāca । idaṃ śarīraṃ kaunteya kṣetramityabhidhīyate । etadyo vetti taṃ prāhuḥ kṣetrajña iti tadvidaḥ ॥
+Besant (English, for sense only): The Blessed Lord said: This body, son of Kuntî, is called the Field; that which knoweth it is called the Knower of the Field by the Sages.
+13:2:0	श्रीभगवानुवाच	śrībhagavānuvāca
+13:2:1	इदं	idaṃ
+13:2:2	शरीरं	śarīraṃ
+13:2:3	कौन्तेय	kaunteya
+13:2:4	क्षेत्रमित्यभिधीयते	kṣetramityabhidhīyate
+13:2:5	एतद्यो	etadyo
+13:2:6	वेत्ति	vetti
+13:2:7	तं	taṃ
+13:2:8	प्राहुः	prāhuḥ
+13:2:9	क्षेत्रज्ञ	kṣetrajña
+13:2:10	इति	iti
+13:2:11	तद्विदः	tadvidaḥ
+
+## 13:3
+Devanagari: क्षेत्रज्ञं चापि मां विद्धि सर्वक्षेत्रेषु भारत । क्षेत्रक्षेत्रज्ञयोर्ज्ञानं यत्तज्ज्ञानं मतं मम ॥
+IAST: kṣetrajñaṃ cāpi māṃ viddhi sarvakṣetreṣu bhārata । kṣetrakṣetrajñayorjñānaṃ yattajjñānaṃ mataṃ mama ॥
+Besant (English, for sense only): Understand Me as the Knower of the Field in all Fields, O Bhârata. Wisdom as to the Field and the Knower of the Field, that in My opinion is the wisdom.
+13:3:0	क्षेत्रज्ञं	kṣetrajñaṃ
+13:3:1	चापि	cāpi
+13:3:2	मां	māṃ
+13:3:3	विद्धि	viddhi
+13:3:4	सर्वक्षेत्रेषु	sarvakṣetreṣu
+13:3:5	भारत	bhārata
+13:3:6	क्षेत्रक्षेत्रज्ञयोर्ज्ञानं	kṣetrakṣetrajñayorjñānaṃ
+13:3:7	यत्तज्ज्ञानं	yattajjñānaṃ
+13:3:8	मतं	mataṃ
+13:3:9	मम	mama
+
+## 13:4
+Devanagari: तत्क्षेत्रं यच्च यादृक् च यद्विकारि यतश्च यत् । स च यो यत्प्रभावश्च तत्समासेन मे शृणु ॥
+IAST: tatkṣetraṃ yacca yādṛk ca yadvikāri yataśca yat । sa ca yo yatprabhāvaśca tatsamāsena me śṛṇu ॥
+Besant (English, for sense only): What that Field is and of what nature, how modified, and whence it is, and what He is and what His powers, hear that now briefly from Me.
+13:4:0	तत्क्षेत्रं	tatkṣetraṃ
+13:4:1	यच्च	yacca
+13:4:2	यादृक्	yādṛk
+13:4:3	च	ca
+13:4:4	यद्विकारि	yadvikāri
+13:4:5	यतश्च	yataśca
+13:4:6	यत्	yat
+13:4:7	स	sa
+13:4:8	च	ca
+13:4:9	यो	yo
+13:4:10	यत्प्रभावश्च	yatprabhāvaśca
+13:4:11	तत्समासेन	tatsamāsena
+13:4:12	मे	me
+13:4:13	शृणु	śṛṇu
+
+## 13:5
+Devanagari: ऋषिभिर्बहुधा गीतं छन्दोभिर्विविधैः पृथक् । ब्रह्मसूत्रपदैश्चैव हेतुमद्भिर्विनिश्चितैः ॥
+IAST: ṛṣibhirbahudhā gītaṃ chandobhirvividhaiḥ pṛthak । brahmasūtrapadaiścaiva hetumadbhirviniścitaiḥ ॥
+Besant (English, for sense only): Rishis have sung in manifold ways, in many various chants, and in decisive Brahma-sûtra verses full of reasonings.
+13:5:0	ऋषिभिर्बहुधा	ṛṣibhirbahudhā
+13:5:1	गीतं	gītaṃ
+13:5:2	छन्दोभिर्विविधैः	chandobhirvividhaiḥ
+13:5:3	पृथक्	pṛthak
+13:5:4	ब्रह्मसूत्रपदैश्चैव	brahmasūtrapadaiścaiva
+13:5:5	हेतुमद्भिर्विनिश्चितैः	hetumadbhirviniścitaiḥ
+
+## 13:6
+Devanagari: महाभूतान्यहङ्कारो बुद्धिरव्यक्तमेव च । इन्द्रियाणि दशैकं च पञ्च चेन्द्रियगोचराः ॥
+IAST: mahābhūtānyahaṅkāro buddhiravyaktameva ca । indriyāṇi daśaikaṃ ca pañca cendriyagocarāḥ ॥
+Besant (English, for sense only): The great Elements, Individuality, Reason, and also the unmanifested, the ten senses and the one, and the five pastures of the senses;
+13:6:0	महाभूतान्यहङ्कारो	mahābhūtānyahaṅkāro
+13:6:1	बुद्धिरव्यक्तमेव	buddhiravyaktameva
+13:6:2	च	ca
+13:6:3	इन्द्रियाणि	indriyāṇi
+13:6:4	दशैकं	daśaikaṃ
+13:6:5	च	ca
+13:6:6	पञ्च	pañca
+13:6:7	चेन्द्रियगोचराः	cendriyagocarāḥ
+
+## 13:7
+Devanagari: इच्छा द्वेषः सुखं दुःखं सङ्घातश्चेतना धृतिः । एतत्क्षेत्रं समासेन सविकारमुदाहृतम् ॥
+IAST: icchā dveṣaḥ sukhaṃ duḥkhaṃ saṅghātaścetanā dhṛtiḥ । etatkṣetraṃ samāsena savikāramudāhṛtam ॥
+Besant (English, for sense only): Desire, aversion, pleasure, pain, combination, intelligence, firmness; these, briefly described, constitute the Field and its modifications.
+13:7:0	इच्छा	icchā
+13:7:1	द्वेषः	dveṣaḥ
+13:7:2	सुखं	sukhaṃ
+13:7:3	दुःखं	duḥkhaṃ
+13:7:4	सङ्घातश्चेतना	saṅghātaścetanā
+13:7:5	धृतिः	dhṛtiḥ
+13:7:6	एतत्क्षेत्रं	etatkṣetraṃ
+13:7:7	समासेन	samāsena
+13:7:8	सविकारमुदाहृतम्	savikāramudāhṛtam
+
+## 13:8
+Devanagari: अमानित्वमदम्भित्वमहिंसा क्षान्तिरार्जवम् । आचार्योपासनं शौचं स्थैर्यमात्मविनिग्रहः ॥
+IAST: amānitvamadambhitvamahiṃsā kṣāntirārjavam । ācāryopāsanaṃ śaucaṃ sthairyamātmavinigrahaḥ ॥
+Besant (English, for sense only): Humility, unpretentiousness, harmlessness, forgiveness, rectitude, service of the teacher, purity, steadfastness, self-control.
+13:8:0	अमानित्वमदम्भित्वमहिंसा	amānitvamadambhitvamahiṃsā
+13:8:1	क्षान्तिरार्जवम्	kṣāntirārjavam
+13:8:2	आचार्योपासनं	ācāryopāsanaṃ
+13:8:3	शौचं	śaucaṃ
+13:8:4	स्थैर्यमात्मविनिग्रहः	sthairyamātmavinigrahaḥ
+
+## 13:9
+Devanagari: इन्द्रियार्थेषु वैराग्यमनहङ्कार एव च । जन्ममृत्युजराव्याधिदुःखदोषानुदर्शनम् ॥
+IAST: indriyārtheṣu vairāgyamanahaṅkāra eva ca । janmamṛtyujarāvyādhiduḥkhadoṣānudarśanam ॥
+Besant (English, for sense only): Dispassion towards the objects of the senses, and also absence of egoism, insight into the pain and evil of birth, death, old age and sickness,
+13:9:0	इन्द्रियार्थेषु	indriyārtheṣu
+13:9:1	वैराग्यमनहङ्कार	vairāgyamanahaṅkāra
+13:9:2	एव	eva
+13:9:3	च	ca
+13:9:4	जन्ममृत्युजराव्याधिदुःखदोषानुदर्शनम्	janmamṛtyujarāvyādhiduḥkhadoṣānudarśanam
+
+## 13:10
+Devanagari: असक्तिरनभिष्वङ्गः पुत्रदारगृहादिषु । नित्यं च समचित्तत्वमिष्टानिष्टोपपत्तिषु ॥
+IAST: asaktiranabhiṣvaṅgaḥ putradāragṛhādiṣu । nityaṃ ca samacittatvamiṣṭāniṣṭopapattiṣu ॥
+Besant (English, for sense only): Unattachment, absence of self-identification with son, wife or home, and constant balance of mind in wished-for and unwished-for events,
+13:10:0	असक्तिरनभिष्वङ्गः	asaktiranabhiṣvaṅgaḥ
+13:10:1	पुत्रदारगृहादिषु	putradāragṛhādiṣu
+13:10:2	नित्यं	nityaṃ
+13:10:3	च	ca
+13:10:4	समचित्तत्वमिष्टानिष्टोपपत्तिषु	samacittatvamiṣṭāniṣṭopapattiṣu
+
+## 13:11
+Devanagari: मयि चानन्ययोगेन भक्तिरव्यभिचारिणी । विविक्तदेशसेवित्वमरतिर्जनसंसदि ॥
+IAST: mayi cānanyayogena bhaktiravyabhicāriṇī । viviktadeśasevitvamaratirjanasaṃsadi ॥
+Besant (English, for sense only): Unflinching devotion to Me by yoga, without other objects, resort to sequestered places, absence of enjoyment in the company of men,
+13:11:0	मयि	mayi
+13:11:1	चानन्ययोगेन	cānanyayogena
+13:11:2	भक्तिरव्यभिचारिणी	bhaktiravyabhicāriṇī
+13:11:3	विविक्तदेशसेवित्वमरतिर्जनसंसदि	viviktadeśasevitvamaratirjanasaṃsadi
+
+## 13:12
+Devanagari: अध्यात्मज्ञाननित्यत्वं तत्त्वज्ञानार्थदर्शनम् । एतज्ज्ञानमिति प्रोक्तमज्ञानं यदतोऽन्यथा ॥
+IAST: adhyātmajñānanityatvaṃ tattvajñānārthadarśanam । etajjñānamiti proktamajñānaṃ yadato'nyathā ॥
+Besant (English, for sense only): Constancy in the wisdom of the Self, understanding of the object of essential wisdom; that is declared to be the Wisdom; all against it is ignorance.
+13:12:0	अध्यात्मज्ञाननित्यत्वं	adhyātmajñānanityatvaṃ
+13:12:1	तत्त्वज्ञानार्थदर्शनम्	tattvajñānārthadarśanam
+13:12:2	एतज्ज्ञानमिति	etajjñānamiti
+13:12:3	प्रोक्तमज्ञानं	proktamajñānaṃ
+13:12:4	यदतोऽन्यथा	yadato'nyathā
+
+## 13:13
+Devanagari: ज्ञेयं यत्तत्प्रवक्ष्यामि यज्ज्ञात्वाऽमृतमश्नुते । अनादिमत्परं ब्रह्म न सत्तन्नासदुच्यते ॥
+IAST: jñeyaṃ yattatpravakṣyāmi yajjñātvā'mṛtamaśnute । anādimatparaṃ brahma na sattannāsaducyate ॥
+Besant (English, for sense only): I will declare that which ought to be known, that which being known immortality is enjoyed—the beginningless supreme Eternal, called neither being nor non-being.
+13:13:0	ज्ञेयं	jñeyaṃ
+13:13:1	यत्तत्प्रवक्ष्यामि	yattatpravakṣyāmi
+13:13:2	यज्ज्ञात्वाऽमृतमश्नुते	yajjñātvā'mṛtamaśnute
+13:13:3	अनादिमत्परं	anādimatparaṃ
+13:13:4	ब्रह्म	brahma
+13:13:5	न	na
+13:13:6	सत्तन्नासदुच्यते	sattannāsaducyate
+
+## 13:14
+Devanagari: सर्वतः पाणिपादं तत्सर्वतोऽक्षिशिरोमुखम् । सर्वतः श्रुतिमल्लोके सर्वमावृत्य तिष्ठति ॥
+IAST: sarvataḥ pāṇipādaṃ tatsarvato'kṣiśiromukham । sarvataḥ śrutimalloke sarvamāvṛtya tiṣṭhati ॥
+Besant (English, for sense only): Everywhere That hath hands and feet, everywhere eyes, heads, and mouths; all-hearing, He dwelleth in the world, enveloping all,
+13:14:0	सर्वतः	sarvataḥ
+13:14:1	पाणिपादं	pāṇipādaṃ
+13:14:2	तत्सर्वतोऽक्षिशिरोमुखम्	tatsarvato'kṣiśiromukham
+13:14:3	सर्वतः	sarvataḥ
+13:14:4	श्रुतिमल्लोके	śrutimalloke
+13:14:5	सर्वमावृत्य	sarvamāvṛtya
+13:14:6	तिष्ठति	tiṣṭhati
+
+## 13:15
+Devanagari: सर्वेन्द्रियगुणाभासं सर्वेन्द्रियविवर्जितम् । असक्तं सर्वभृच्चैव निर्गुणं गुणभोक्तृ च ॥
+IAST: sarvendriyaguṇābhāsaṃ sarvendriyavivarjitam । asaktaṃ sarvabhṛccaiva nirguṇaṃ guṇabhoktṛ ca ॥
+Besant (English, for sense only): Shining with all sense-faculties without any senses; unattached supporting everything and free from qualities enjoying qualities;
+13:15:0	सर्वेन्द्रियगुणाभासं	sarvendriyaguṇābhāsaṃ
+13:15:1	सर्वेन्द्रियविवर्जितम्	sarvendriyavivarjitam
+13:15:2	असक्तं	asaktaṃ
+13:15:3	सर्वभृच्चैव	sarvabhṛccaiva
+13:15:4	निर्गुणं	nirguṇaṃ
+13:15:5	गुणभोक्तृ	guṇabhoktṛ
+13:15:6	च	ca
+
+## 13:16
+Devanagari: बहिरन्तश्च भूतानामचरं चरमेव च । सूक्ष्मत्वात्तदविज्ञेयं दूरस्थं चान्तिके च तत् ॥
+IAST: bahirantaśca bhūtānāmacaraṃ carameva ca । sūkṣmatvāttadavijñeyaṃ dūrasthaṃ cāntike ca tat ॥
+Besant (English, for sense only): Without and within all beings, immovable and also movable; by reason of His subtlety imperceptible; at hand and far away is That.
+13:16:0	बहिरन्तश्च	bahirantaśca
+13:16:1	भूतानामचरं	bhūtānāmacaraṃ
+13:16:2	चरमेव	carameva
+13:16:3	च	ca
+13:16:4	सूक्ष्मत्वात्तदविज्ञेयं	sūkṣmatvāttadavijñeyaṃ
+13:16:5	दूरस्थं	dūrasthaṃ
+13:16:6	चान्तिके	cāntike
+13:16:7	च	ca
+13:16:8	तत्	tat
+
+## 13:17
+Devanagari: अविभक्तं च भूतेषु विभक्तमिव च स्थितम् । भूतभर्तृ च तज्ज्ञेयं ग्रसिष्णु प्रभविष्णु च ॥
+IAST: avibhaktaṃ ca bhūteṣu vibhaktamiva ca sthitam । bhūtabhartṛ ca tajjñeyaṃ grasiṣṇu prabhaviṣṇu ca ॥
+Besant (English, for sense only): Not divided amid beings, and yet seated distributively; that is to be known as the supporter of beings; He devours and He generates.
+13:17:0	अविभक्तं	avibhaktaṃ
+13:17:1	च	ca
+13:17:2	भूतेषु	bhūteṣu
+13:17:3	विभक्तमिव	vibhaktamiva
+13:17:4	च	ca
+13:17:5	स्थितम्	sthitam
+13:17:6	भूतभर्तृ	bhūtabhartṛ
+13:17:7	च	ca
+13:17:8	तज्ज्ञेयं	tajjñeyaṃ
+13:17:9	ग्रसिष्णु	grasiṣṇu
+13:17:10	प्रभविष्णु	prabhaviṣṇu
+13:17:11	च	ca
+
+## 13:18
+Devanagari: ज्योतिषामपि तज्ज्योतिस्तमसः परमुच्यते । ज्ञानं ज्ञेयं ज्ञानगम्यं हृदि सर्वस्य धिष्ठितम् ॥
+IAST: jyotiṣāmapi tajjyotistamasaḥ paramucyate । jñānaṃ jñeyaṃ jñānagamyaṃ hṛdi sarvasya dhiṣṭhitam ॥
+Besant (English, for sense only): That, the Light of all lights, is said to be beyond darkness; Wisdom, the Object of Wisdom, by Wisdom to be reached, seated in the hearts of all.
+13:18:0	ज्योतिषामपि	jyotiṣāmapi
+13:18:1	तज्ज्योतिस्तमसः	tajjyotistamasaḥ
+13:18:2	परमुच्यते	paramucyate
+13:18:3	ज्ञानं	jñānaṃ
+13:18:4	ज्ञेयं	jñeyaṃ
+13:18:5	ज्ञानगम्यं	jñānagamyaṃ
+13:18:6	हृदि	hṛdi
+13:18:7	सर्वस्य	sarvasya
+13:18:8	धिष्ठितम्	dhiṣṭhitam
+
+## 13:19
+Devanagari: इति क्षेत्रं तथा ज्ञानं ज्ञेयं चोक्तं समासतः । मद्भक्त एतद्विज्ञाय मद्भावायोपपद्यते ॥
+IAST: iti kṣetraṃ tathā jñānaṃ jñeyaṃ coktaṃ samāsataḥ । madbhakta etadvijñāya madbhāvāyopapadyate ॥
+Besant (English, for sense only): Thus the Field, Wisdom and the Object of Wisdom, have been briefly told. My devotee, thus knowing, enters into My Being.
+13:19:0	इति	iti
+13:19:1	क्षेत्रं	kṣetraṃ
+13:19:2	तथा	tathā
+13:19:3	ज्ञानं	jñānaṃ
+13:19:4	ज्ञेयं	jñeyaṃ
+13:19:5	चोक्तं	coktaṃ
+13:19:6	समासतः	samāsataḥ
+13:19:7	मद्भक्त	madbhakta
+13:19:8	एतद्विज्ञाय	etadvijñāya
+13:19:9	मद्भावायोपपद्यते	madbhāvāyopapadyate
+
+## 13:20
+Devanagari: प्रकृतिं पुरुषं चैव विद्ध्यनादी उभावपि । विकारांश्च गुणांश्चैव विद्धि प्रकृतिसंभवान् ॥
+IAST: prakṛtiṃ puruṣaṃ caiva viddhyanādī ubhāvapi । vikārāṃśca guṇāṃścaiva viddhi prakṛtisaṃbhavān ॥
+Besant (English, for sense only): Know thou that Matter and Spirit are both without beginning; and know thou also that modifications and qualities are all Matter -born.
+13:20:0	प्रकृतिं	prakṛtiṃ
+13:20:1	पुरुषं	puruṣaṃ
+13:20:2	चैव	caiva
+13:20:3	विद्ध्यनादी	viddhyanādī
+13:20:4	उभावपि	ubhāvapi
+13:20:5	विकारांश्च	vikārāṃśca
+13:20:6	गुणांश्चैव	guṇāṃścaiva
+13:20:7	विद्धि	viddhi
+13:20:8	प्रकृतिसंभवान्	prakṛtisaṃbhavān
+
+## 13:21
+Devanagari: कार्यकारणकर्तृत्वे हेतुः प्रकृतिरुच्यते । पुरुषः सुखदुःखानां भोक्तृत्वे हेतुरुच्यते ॥
+IAST: kāryakāraṇakartṛtve hetuḥ prakṛtirucyate । puruṣaḥ sukhaduḥkhānāṃ bhoktṛtve heturucyate ॥
+Besant (English, for sense only): Matter is called the cause of the generation of causes and effects; Spirit is called the cause of the enjoyment of pleasure and pain.
+13:21:0	कार्यकारणकर्तृत्वे	kāryakāraṇakartṛtve
+13:21:1	हेतुः	hetuḥ
+13:21:2	प्रकृतिरुच्यते	prakṛtirucyate
+13:21:3	पुरुषः	puruṣaḥ
+13:21:4	सुखदुःखानां	sukhaduḥkhānāṃ
+13:21:5	भोक्तृत्वे	bhoktṛtve
+13:21:6	हेतुरुच्यते	heturucyate
+
+## 13:22
+Devanagari: पुरुषः प्रकृतिस्थो हि भुङ्‌क्ते प्रकृतिजान्गुणान् । कारणं गुणसङ्गोऽस्य सदसद्योनिजन्मसु ॥
+IAST: puruṣaḥ prakṛtistho hi bhuṅ‌kte prakṛtijānguṇān । kāraṇaṃ guṇasaṅgo'sya sadasadyonijanmasu ॥
+Besant (English, for sense only): Spirit seated in Matter useth the qualities born of Matter; attachment to the qualities is the cause of his births in good and evil wombs.
+13:22:0	पुरुषः	puruṣaḥ
+13:22:1	प्रकृतिस्थो	prakṛtistho
+13:22:2	हि	hi
+13:22:3	भुङ्‌क्ते	bhuṅ‌kte
+13:22:4	प्रकृतिजान्गुणान्	prakṛtijānguṇān
+13:22:5	कारणं	kāraṇaṃ
+13:22:6	गुणसङ्गोऽस्य	guṇasaṅgo'sya
+13:22:7	सदसद्योनिजन्मसु	sadasadyonijanmasu
+
+## 13:23
+Devanagari: उपद्रष्टाऽनुमन्ता च भर्ता भोक्ता महेश्वरः । परमात्मेति चाप्युक्तो देहेऽस्मिन्पुरुषः परः ॥
+IAST: upadraṣṭā'numantā ca bhartā bhoktā maheśvaraḥ । paramātmeti cāpyukto dehe'sminpuruṣaḥ paraḥ ॥
+Besant (English, for sense only): Supervisor and permitter, supporter, enjoyer, the great Lord, and also the supreme Self; thus is styled in this body the supreme Spirit.
+13:23:0	उपद्रष्टाऽनुमन्ता	upadraṣṭā'numantā
+13:23:1	च	ca
+13:23:2	भर्ता	bhartā
+13:23:3	भोक्ता	bhoktā
+13:23:4	महेश्वरः	maheśvaraḥ
+13:23:5	परमात्मेति	paramātmeti
+13:23:6	चाप्युक्तो	cāpyukto
+13:23:7	देहेऽस्मिन्पुरुषः	dehe'sminpuruṣaḥ
+13:23:8	परः	paraḥ
+
+## 13:24
+Devanagari: य एवं वेत्ति पुरुषं प्रकृतिं च गुणैः सह । सर्वथा वर्तमानोऽपि न स भूयोऽभिजायते ॥
+IAST: ya evaṃ vetti puruṣaṃ prakṛtiṃ ca guṇaiḥ saha । sarvathā vartamāno'pi na sa bhūyo'bhijāyate ॥
+Besant (English, for sense only): He who thus knoweth Spirit and Matter with its qualities, in whatsoever condition he may be, he shall not be born again.
+13:24:0	य	ya
+13:24:1	एवं	evaṃ
+13:24:2	वेत्ति	vetti
+13:24:3	पुरुषं	puruṣaṃ
+13:24:4	प्रकृतिं	prakṛtiṃ
+13:24:5	च	ca
+13:24:6	गुणैः	guṇaiḥ
+13:24:7	सह	saha
+13:24:8	सर्वथा	sarvathā
+13:24:9	वर्तमानोऽपि	vartamāno'pi
+13:24:10	न	na
+13:24:11	स	sa
+13:24:12	भूयोऽभिजायते	bhūyo'bhijāyate
+
+## 13:25
+Devanagari: ध्यानेनात्मनि पश्यन्ति केचिदात्मानमात्मना । अन्ये साङ्ख्येन योगेन कर्मयोगेन चापरे ॥
+IAST: dhyānenātmani paśyanti kecidātmānamātmanā । anye sāṅkhyena yogena karmayogena cāpare ॥
+Besant (English, for sense only): Some by meditation behold the Self in the self by the Self; others by the Sânkhya Yoga, and others by the Yoga of Action;
+13:25:0	ध्यानेनात्मनि	dhyānenātmani
+13:25:1	पश्यन्ति	paśyanti
+13:25:2	केचिदात्मानमात्मना	kecidātmānamātmanā
+13:25:3	अन्ये	anye
+13:25:4	साङ्ख्येन	sāṅkhyena
+13:25:5	योगेन	yogena
+13:25:6	कर्मयोगेन	karmayogena
+13:25:7	चापरे	cāpare
+
+## 13:26
+Devanagari: अन्ये त्वेवमजानन्तः श्रुत्वाऽन्येभ्य उपासते । तेऽपि चातितरन्त्येव मृत्युं श्रुतिपरायणाः ॥
+IAST: anye tvevamajānantaḥ śrutvā'nyebhya upāsate । te'pi cātitarantyeva mṛtyuṃ śrutiparāyaṇāḥ ॥
+Besant (English, for sense only): Others also, ignorant of this, having heard of it from others, worship; and these also cross beyond death, adhering to what they had heard.
+13:26:0	अन्ये	anye
+13:26:1	त्वेवमजानन्तः	tvevamajānantaḥ
+13:26:2	श्रुत्वाऽन्येभ्य	śrutvā'nyebhya
+13:26:3	उपासते	upāsate
+13:26:4	तेऽपि	te'pi
+13:26:5	चातितरन्त्येव	cātitarantyeva
+13:26:6	मृत्युं	mṛtyuṃ
+13:26:7	श्रुतिपरायणाः	śrutiparāyaṇāḥ
+
+## 13:27
+Devanagari: यावत्सञ्जायते किञ्चित्सत्त्वं स्थावरजङ्गमम् । क्षेत्रक्षेत्रज्ञसंयोगात्तद्विद्धि भरतर्षभ ॥
+IAST: yāvatsañjāyate kiñcitsattvaṃ sthāvarajaṅgamam । kṣetrakṣetrajñasaṃyogāttadviddhi bharatarṣabha ॥
+Besant (English, for sense only): Whatsoever creature is born immobile or mobile, know thou, O best of the Bhâratas, that it is from the union between the Field and the Knower of the Field.
+13:27:0	यावत्सञ्जायते	yāvatsañjāyate
+13:27:1	किञ्चित्सत्त्वं	kiñcitsattvaṃ
+13:27:2	स्थावरजङ्गमम्	sthāvarajaṅgamam
+13:27:3	क्षेत्रक्षेत्रज्ञसंयोगात्तद्विद्धि	kṣetrakṣetrajñasaṃyogāttadviddhi
+13:27:4	भरतर्षभ	bharatarṣabha
+
+## 13:28
+Devanagari: समं सर्वेषु भूतेषु तिष्ठन्तं परमेश्वरम् । विनश्यत्स्वविनश्यन्तं यः पश्यति स पश्यति ॥
+IAST: samaṃ sarveṣu bhūteṣu tiṣṭhantaṃ parameśvaram । vinaśyatsvavinaśyantaṃ yaḥ paśyati sa paśyati ॥
+Besant (English, for sense only): Seated equally in all beings, the supreme Lord, unperishing within the perishing—he who thus seeth, he seeth.
+13:28:0	समं	samaṃ
+13:28:1	सर्वेषु	sarveṣu
+13:28:2	भूतेषु	bhūteṣu
+13:28:3	तिष्ठन्तं	tiṣṭhantaṃ
+13:28:4	परमेश्वरम्	parameśvaram
+13:28:5	विनश्यत्स्वविनश्यन्तं	vinaśyatsvavinaśyantaṃ
+13:28:6	यः	yaḥ
+13:28:7	पश्यति	paśyati
+13:28:8	स	sa
+13:28:9	पश्यति	paśyati
+
+## 13:29
+Devanagari: समं पश्यन्हि सर्वत्र समवस्थितमीश्वरम् । न हिनस्त्यात्मनाऽऽत्मानं ततो याति परां गतिम् ॥
+IAST: samaṃ paśyanhi sarvatra samavasthitamīśvaram । na hinastyātmanā''tmānaṃ tato yāti parāṃ gatim ॥
+Besant (English, for sense only): Seeing indeed everywhere the same Lord equally dwelling, he doth not destroy the Self, and thus treads the highest Path.
+13:29:0	समं	samaṃ
+13:29:1	पश्यन्हि	paśyanhi
+13:29:2	सर्वत्र	sarvatra
+13:29:3	समवस्थितमीश्वरम्	samavasthitamīśvaram
+13:29:4	न	na
+13:29:5	हिनस्त्यात्मनाऽऽत्मानं	hinastyātmanā''tmānaṃ
+13:29:6	ततो	tato
+13:29:7	याति	yāti
+13:29:8	परां	parāṃ
+13:29:9	गतिम्	gatim
+
+## 13:30
+Devanagari: प्रकृत्यैव च कर्माणि क्रियमाणानि सर्वशः । यः पश्यति तथाऽऽत्मानमकर्तारं स पश्यति ॥
+IAST: prakṛtyaiva ca karmāṇi kriyamāṇāni sarvaśaḥ । yaḥ paśyati tathā''tmānamakartāraṃ sa paśyati ॥
+Besant (English, for sense only): He who seeth that Matter verily performeth all actions, and that the Self is actionless, he seeth.
+13:30:0	प्रकृत्यैव	prakṛtyaiva
+13:30:1	च	ca
+13:30:2	कर्माणि	karmāṇi
+13:30:3	क्रियमाणानि	kriyamāṇāni
+13:30:4	सर्वशः	sarvaśaḥ
+13:30:5	यः	yaḥ
+13:30:6	पश्यति	paśyati
+13:30:7	तथाऽऽत्मानमकर्तारं	tathā''tmānamakartāraṃ
+13:30:8	स	sa
+13:30:9	पश्यति	paśyati
+
+## 13:31
+Devanagari: यदा भूतपृथग्भावमेकस्थमनुपश्यति । तत एव च विस्तारं ब्रह्म संपद्यते तदा ॥
+IAST: yadā bhūtapṛthagbhāvamekasthamanupaśyati । tata eva ca vistāraṃ brahma saṃpadyate tadā ॥
+Besant (English, for sense only): When he perceiveth the diversified existence of beings as rooted in One, and spreading forth from it, then he reacheth the Eternal
+13:31:0	यदा	yadā
+13:31:1	भूतपृथग्भावमेकस्थमनुपश्यति	bhūtapṛthagbhāvamekasthamanupaśyati
+13:31:2	तत	tata
+13:31:3	एव	eva
+13:31:4	च	ca
+13:31:5	विस्तारं	vistāraṃ
+13:31:6	ब्रह्म	brahma
+13:31:7	संपद्यते	saṃpadyate
+13:31:8	तदा	tadā
+
+## 13:32
+Devanagari: अनादित्वान्निर्गुणत्वात्परमात्माऽयमव्ययः । शरीरस्थोऽपि कौन्तेय न करोति न लिप्यते ॥
+IAST: anāditvānnirguṇatvātparamātmā'yamavyayaḥ । śarīrastho'pi kaunteya na karoti na lipyate ॥
+Besant (English, for sense only): Being beginningless and without qualities, the imperishable supreme Self, though seated in the body, O Kaunteya, worketh not nor is affected.
+13:32:0	अनादित्वान्निर्गुणत्वात्परमात्माऽयमव्ययः	anāditvānnirguṇatvātparamātmā'yamavyayaḥ
+13:32:1	शरीरस्थोऽपि	śarīrastho'pi
+13:32:2	कौन्तेय	kaunteya
+13:32:3	न	na
+13:32:4	करोति	karoti
+13:32:5	न	na
+13:32:6	लिप्यते	lipyate
+
+## 13:33
+Devanagari: यथा सर्वगतं सौक्ष्म्यादाकाशं नोपलिप्यते । सर्वत्रावस्थितो देहे तथाऽऽमा नोपलिप्यते ॥
+IAST: yathā sarvagataṃ saukṣmyādākāśaṃ nopalipyate । sarvatrāvasthito dehe tathā''mā nopalipyate ॥
+Besant (English, for sense only): As the omnipresent ether is not affected, by reason of its subtlety, so seated everywhere in the body the Self is not affected.
+13:33:0	यथा	yathā
+13:33:1	सर्वगतं	sarvagataṃ
+13:33:2	सौक्ष्म्यादाकाशं	saukṣmyādākāśaṃ
+13:33:3	नोपलिप्यते	nopalipyate
+13:33:4	सर्वत्रावस्थितो	sarvatrāvasthito
+13:33:5	देहे	dehe
+13:33:6	तथाऽऽमा	tathā''mā
+13:33:7	नोपलिप्यते	nopalipyate
+
+## 13:34
+Devanagari: यथा प्रकाशयत्येकः कृत्स्नं लोकमिमं रविः । क्षेत्रं क्षेत्री तथा कृत्स्नं प्रकाशयति भारत ॥
+IAST: yathā prakāśayatyekaḥ kṛtsnaṃ lokamimaṃ raviḥ । kṣetraṃ kṣetrī tathā kṛtsnaṃ prakāśayati bhārata ॥
+Besant (English, for sense only): As the one sun illumineth the whole earth, so the Lord of the Field illumineth the whole Field, O Bhârata.
+13:34:0	यथा	yathā
+13:34:1	प्रकाशयत्येकः	prakāśayatyekaḥ
+13:34:2	कृत्स्नं	kṛtsnaṃ
+13:34:3	लोकमिमं	lokamimaṃ
+13:34:4	रविः	raviḥ
+13:34:5	क्षेत्रं	kṣetraṃ
+13:34:6	क्षेत्री	kṣetrī
+13:34:7	तथा	tathā
+13:34:8	कृत्स्नं	kṛtsnaṃ
+13:34:9	प्रकाशयति	prakāśayati
+13:34:10	भारत	bhārata
+
+## 13:35
+Devanagari: क्षेत्रक्षेत्रज्ञयोरेवमन्तरं ज्ञानचक्षुषा । भूतप्रकृतिमोक्षं च ये विदुर्यान्ति ते परम् ॥
+IAST: kṣetrakṣetrajñayorevamantaraṃ jñānacakṣuṣā । bhūtaprakṛtimokṣaṃ ca ye viduryānti te param ॥
+Besant (English, for sense only): They who by the eyes of Wisdom perceive this difference between the Field and the Knower of the Field, and the liberation of beings from Matter they go to the Supreme.
+13:35:0	क्षेत्रक्षेत्रज्ञयोरेवमन्तरं	kṣetrakṣetrajñayorevamantaraṃ
+13:35:1	ज्ञानचक्षुषा	jñānacakṣuṣā
+13:35:2	भूतप्रकृतिमोक्षं	bhūtaprakṛtimokṣaṃ
+13:35:3	च	ca
+13:35:4	ये	ye
+13:35:5	विदुर्यान्ति	viduryānti
+13:35:6	ते	te
+13:35:7	परम्	param

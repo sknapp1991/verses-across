@@ -1,0 +1,130 @@
+at	decision	components	reason
+13:1:0	B	arjuna	Extra verse with no DCS analysis; the vocative name Arjuna under its stem, as pass B has it.
+13:1:1	B	vac	uvāca is the perfect of vac; pass B is right and DCS has no tokens for this verse.
+13:1:2	B	prakṛti	Accusative prakṛtiṃ, stem prakṛti; pass B correct, no DCS analysis exists.
+13:1:3	B	puruṣa	Accusative puruṣaṃ under the stem puruṣa; pass B correct.
+13:1:4	B	ca|eva	caiva is ca + eva by vowel sandhi; both indeclinables, pass B correct.
+13:1:5	B	kṣetra	kṣetraṃ, the field, under its stem; pass B correct.
+13:1:6	C	kṣetrajña|eva	DCS keeps kṣetrajña whole as a headword everywhere else in this chapter (13:2, 13:3), so the same lemma here; pass B cut it into kṣetra|jña.
+13:1:7	B	ca	Plain ca; pass B correct.
+13:1:8	B	etad|vid|iṣ	etad + veditum (infinitive of vid, know) + icchāmi (present of iṣ, wish); pass B's three members are right.
+13:1:9	B	jñāna	jñānaṃ, knowledge, under the noun stem jñāna; pass B correct.
+13:1:10	B	jñā	jñeyaṃ is the gerundive of jñā ("to be known"), which FORMAT puts under the root; pass B correct.
+13:1:11	B	ca	Plain ca; pass B correct.
+13:1:12	B	keśava	Vocative name Keśava under its stem; pass B correct.
+13:2:9	A	kṣetrajña	Knower of the field is one DCS headword; pass B's kṣetra|jña cuts a compound DCS keeps whole (rule 2: keep DCS).
+13:3:0	A	kṣetrajña	Same headword kṣetrajña in the accusative; pass B's split is only a different description, DCS's whole lemma kept.
+13:3:6	A	kṣetra|kṣetrajña|jñāna	Dvandva of kṣetra and kṣetrajña, then jñāna; DCS treats the second member as the single headword kṣetrajña, pass B cut it again.
+13:4:11	A	tad|samāsena	samāsena here is the adverb "briefly", which DCS lists as its own indeclinable headword; pass B put it under the noun samāsa.
+13:5:1	A	gā	gītaṃ, sung, is from the root DCS spells gā; pass B's gai is the same root in the dhātupāṭha spelling, so DCS's spelling kept.
+13:5:4	A	brahmasūtra|pada|ca|eva	DCS has brahmasūtra as one headword; pass B's brahman|sūtra cuts it, otherwise the same list.
+13:5:5	A	hetumat|viniści	hetumadbhiḥ under DCS's stem hetumat (-mat spelling as in dhīmat); pass B's hetumant is the same word differently spelled.
+13:6:0	A	mahābhūta|ahaṃkāra	DCS keeps mahābhūta (great element) whole and spells ahaṃkāra with ṃ; pass B's mahat|bhūta and ahaṅkāra describe the same words differently.
+13:6:1	A	buddhi|avyakta|eva	avyakta (the unmanifest) is a DCS headword kept whole under METHOD-CHANGES 2; pass B split it into a|vyañj.
+13:7:4	A	saṃghāta|cetanā	saṅghātaś cetanā is saṅghātaḥ + cetanā with visarga to ś before c; there is no ca in this verse, so pass B's ca is extra.
+13:7:7	A	samāsena	Adverb "in brief", DCS's indeclinable headword samāsena; pass B gave the noun samāsa.
+13:8:0	A	a|mānin|tva|a|dambhin|tva|ahiṃsā	DCS splits a + mānin + -tva and a + dambhin + -tva and keeps ahiṃsā whole; pass B kept the -tva nouns whole and split ahiṃsā, against METHOD-CHANGES 2.
+13:9:1	A	vairāgya|anahaṃkāra	anahaṃkāra (absence of egoism) is a whole DCS headword, kept under METHOD-CHANGES 2; pass B split it.
+13:10:0	A	asakti|anabhiṣvaṅga	Both negated nouns are whole DCS headwords (METHOD-CHANGES 2); pass B split each into a + noun.
+13:10:2	A	nityam	nityaṃ here is the adverb "constantly", DCS's indeclinable nityam; pass B gave the adjective nitya.
+13:10:4	A	sama|citta|tva|iṣ|aniṣṭa|upapatti	DCS: sama + citta + -tva, iṣṭa under iṣ, and aniṣṭa as a whole negated headword; pass B kept cittatva whole and split aniṣṭa.
+13:11:3	C	vivic|deśa|sevin|tva|arati|jana|saṃsad	vivikta is a past participle used as an adjective, which FORMAT puts under the root vivic (as pūrṇa -> pṛ); the rest follows DCS (sevin + -tva, arati whole), where pass B kept sevitva whole and split arati.
+13:12:0	A	adhyātma|jñāna|nitya|tva	DCS splits nityatva into nitya + -tva, its usual suffix convention; pass B kept nityatva whole.
+13:12:3	C	pravac|ajñāna	proktam is the participle of pra-vac; ajñāna is a whole DCS headword elsewhere (14:8, 14:16), so not split into a|jñāna as pass B did.
+13:13:2	A	yad|jñā|amṛta|aś	amṛta (immortality) is a whole DCS headword; pass B analysed it as a + mṛ.
+13:13:3	A	anādimat|para	DCS reads anādimat param and keeps anādimat whole (negated headword, METHOD-CHANGES 2, -mat spelling); pass B split it and spelled -mant.
+13:13:6	A	as|tad|na|asat|vac	sat under as as both passes agree; asat is a whole DCS headword, while pass B split it into a + as.
+13:14:4	A	śrutimat|loka	śrutimat (having ears) in DCS's -mat spelling; pass B's śrutimant is the same stem spelled differently.
+13:15:1	A	sarva|indriya|vivarjay	vivarjita "devoid of" comes from the causative stem vivarjay, a separate DCS lemma; pass B gave the plain root vivṛj.
+13:15:3	A	sarva|bhṛt|ca|eva	bhṛt (bearer, upholder) is an agent noun with its own DCS headword, not a verb form; pass B put it under the root bhṛ.
+13:16:1	A	bhūta|acara	acara (unmoving) is a whole negated DCS headword; pass B split it.
+13:16:4	A	sūkṣma|tva|tad|a|vijñā	DCS splits sūkṣmatva into sūkṣma + -tva; pass B kept it whole; the rest agrees.
+13:17:0	A	avibhakta	avibhakta (undivided) is a whole DCS headword, kept under METHOD-CHANGES 2; pass B split it into a|vibhaj.
+13:18:1	B	tad|jyotis|tamas	No DCS tokens; taj jyotis tamasaḥ is tat + jyotiḥ + tamasaḥ, and pass B's three lemmas are right.
+13:18:8	B	adhiṣṭhā	Our reading dhiṣṭhitam is adhiṣṭhitam (seated) with the initial a dropped; pass A's viṣṭhā belongs to DCS's other reading viṣṭhitam.
+13:19:7	A	mad|bhakta	bhakta here is the noun "devotee", a DCS headword of its own, not a participle used as an adjective; pass B put it under bhaj.
+13:20:3	A	vid|anādi	anādi (beginningless) is a whole negated DCS headword; pass B split it into a|ādi.
+13:20:4	A	ubh|api	ubhau under DCS's lemma ubh; pass B's ubha is the same pronoun in another spelling.
+13:20:8	A	prakṛti|sambhava	Same word; DCS spells sambhava with m before bh, pass B with ṃ.
+13:21:0	A	kārya|kāraṇa|kartṛ|tva	kārya here is the noun "effect", paired with kāraṇa, a DCS headword; DCS also splits kartṛtva into kartṛ + -tva. Pass B used the gerundive root kṛ and kept kartṛtva whole.
+13:21:5	A	bhoktṛ|tva	DCS splits bhoktṛtva into bhoktṛ + -tva; pass B kept it whole.
+13:22:7	A	as|asat|yoni|janman	asat is a whole DCS headword; pass B split it into a|as.
+13:23:4	A	maheśvara	maheśvara (great lord) is one DCS headword; pass B cut it into mahat|īśvara.
+13:23:5	A	paramātman|iti	paramātman is one DCS headword; pass B cut it into parama|ātman.
+13:25:2	A	kaścit|ātman|ātman	kecit under DCS's lemma kaścit; pass B's kim|cid describes the same indefinite pronoun in pieces (rule 2 example).
+13:25:4	A	sāṃkhya	Same word; DCS spells sāṃkhya with ṃ, pass B with ṅ.
+13:26:5	A	ca|atitṝ|eva	The root of atitaranti is tṝ with long ṝ; pass B wrote short ṛ, which is a different spelling of the root.
+13:27:1	A	kaścit|sattva	kiṃcit under DCS's lemma kaścit; pass B split it into kim|cid.
+13:27:3	A	kṣetra|kṣetrajña|saṃyoga|tad|vid	kṣetrajña kept whole as DCS does; pass B cut it again into kṣetra|jña.
+13:28:4	A	parameśvara	parameśvara (supreme lord) is one DCS headword; pass B cut it.
+13:28:5	A	vinaś|avinaśyat	DCS lists avinaśyat (not perishing) whole; METHOD-CHANGES 2 keeps a negated word whole where DCS does; pass B split it.
+13:30:7	A	tathā|ātman|akartṛ	akartṛ (non-doer) is a whole DCS headword; pass B split it.
+13:31:1	A	bhūta|pṛthagbhāva|ekastha|anupaś	DCS keeps pṛthagbhāva and ekastha whole and gives anupaśyati the lemma anupaś; pass B cut the compounds and used the suppletive root dṛś for the same verb.
+13:31:7	A	sampad	Same verb; DCS spells sampad with m, pass B saṃpad.
+13:32:0	A	anādi|tva|nirguṇa|tva|paramātman|idam|avyaya	DCS: anādi + -tva, nirguṇa + -tva, paramātman whole, avyaya whole (METHOD-CHANGES 2); pass B split the negated words and paramātman and kept the -tva nouns whole.
+13:34:1	A	prakāśay|eka	prakāśayati is the causative "illumines", DCS lemma prakāśay; pass B gave the plain root prakāś.
+13:34:9	A	prakāśay	Causative prakāśayati again, DCS's causative lemma; pass B used the plain root.
+13:35:0	A	kṣetra|kṣetrajña|evam|antara	kṣetrajña kept whole as DCS does; pass B split it.
+14:3:5	A	sambhava	Same noun; DCS spelling sambhava kept over pass B's saṃbhava.
+14:4:3	A	sambhū	Same verb sam-bhū; DCS spells it sambhū.
+14:5:4	A	prakṛti|sambhava	Same members; DCS's spelling sambhava kept.
+14:5:8	A	dehin|avyaya	avyaya (imperishable) is a whole DCS headword (METHOD-CHANGES 2); pass B split it.
+14:6:2	A	nirmala|tva|prakāśaka|anāmaya	DCS splits nirmalatva into nirmala + -tva and keeps anāmaya whole; pass B did the opposite on both.
+14:6:6	A	ca|anagha	anagha (sinless) is a whole DCS headword; pass B split it into a|agha.
+14:8:0	A	tamas|tu|ajñāna|ja	ajñāna is a whole DCS headword; pass B split it.
+14:9:2	A	sañjay	sañjayati (attaches) is the causative of sañj, which DCS lists as sañjay; pass B gave the plain root.
+14:9:10	A	sañjay|uta	Causative sañjayati again under DCS's sañjay; uta agrees.
+14:12:2	A	karman|aśama	aśama (restlessness) is a whole DCS headword; pass B split it.
+14:13:0	A	aprakāśa|apravṛtti|ca	aprakāśa and apravṛtti are whole DCS headwords; pass B split both.
+14:14:6	A	dehabhṛt	dehabhṛt (embodied one) is a single DCS headword and bhṛt an agent noun; pass B cut it and used the root bhṛ.
+14:14:8	A	loka|amala|pratipad	amala (stainless) is a whole DCS headword; pass B split it.
+14:16:7	A	duḥkha|ajñāna	ajñāna kept whole as in DCS; pass B split it.
+14:17:8	A	bhū|ajñāna|eva	ajñāna kept whole as in DCS; pass B split it.
+14:18:0	A	ūrdhvam	ūrdhvaṃ gacchanti: "go upward", the adverb DCS lists as ūrdhvam; pass B gave the adjective ūrdhva.
+14:18:6	B	jaghanya|guṇa|vṛtti|stha	Our text reads vṛtti (DCS's edition vṛtta); ruled for our word, so pass B's vṛtti is right.
+14:19:4	A	draṣṭṛ|anupaś	anupaśyati under DCS's lemma anupaś; pass B's anudṛś is the same verb under the suppletive root.
+14:20:3	A	janman|mṛtyu|jarā|duḥkha|vimuc|amṛta|aś	amṛta is a whole DCS headword; pass B split it into a|mṛ.
+14:21:2	A	ka|liṅga|tri|guṇa|etad|atī	kaiḥ is the interrogative, which DCS gives as ka; pass B's kim is the same pronoun under another stem (rule 2 example).
+14:21:5	A	kimācāra	DCS keeps kimācāra (of what conduct) as one headword; pass B cut it.
+14:22:10	A	sampravṛt	Same verb; DCS spells sampravṛt with m.
+14:23:3	A	vicālay	vicālyate is the passive of the causative "is shaken", DCS lemma vicālay; pass B gave the plain root vical.
+14:24:1	A	svastha	svastha (self-abiding) is one DCS headword; pass B cut it into sva|stha.
+14:24:3	A	tulya|priya|apriya	apriya is a whole DCS headword; pass B split it.
+14:25:0	B	māna|apamāna|tulya|tulya	Our text reads apamāna (DCS avamāna); ruled for our word, so pass B's apamāna is right.
+14:26:2	A	yad|avyabhicāra	avyabhicāra (unswerving) is a whole DCS headword; pass B split it.
+14:27:2	A	pratiṣṭhā|mad|amṛta|avyaya	amṛta and avyaya are whole DCS headwords; pass B split both (a|mṛ, a|vyaya).
+15:2:0	A	adhas|ca|ūrdhvam	ūrdhvaṃ here is the adverb "upward" beside adhas, DCS's ūrdhvam; pass B gave the adjective.
+15:3:7	A	sampratiṣṭhā	Same word; DCS spelling sampratiṣṭhā.
+15:3:8	A	aśvattha|enad	enam is a form of the enclitic pronoun enad, its own DCS lemma; pass B wrongly put it under etad.
+15:5:0	A	nirmāna|moha	DCS keeps nirmāna (free from pride) as one headword; pass B cut it into nis|māna.
+15:5:4	A	dvaṃdva|vimuc	Same word; DCS spells dvaṃdva with ṃ.
+15:6:1	A	tad|bhāsay	bhāsayate (illumines) is the causative, DCS lemma bhāsay; pass B gave the plain root bhās.
+15:10:5	B	guṇa|anvi	anvita is the past participle of anu-i used as an adjective, which FORMAT puts under its root (as pūrṇa -> pṛ); pass B followed the rule, pass A kept the participle.
+15:10:7	A	na|anupaś	anupaśyanti under DCS's anupaś; pass B's anudṛś is the same verb under another root form.
+15:11:1	A	yogin|ca|enad	enam belongs to the pronoun enad, not etad as pass B gave.
+15:11:3	A	yat|api|akṛtātman	DCS keeps the negated bahuvrīhi akṛtātman whole (METHOD-CHANGES 2); pass B split it into a|kṛ|ātman.
+15:11:4	A	na|enad	enam is the pronoun enad; pass B's etad is wrong.
+15:11:5	A	dṛś|acetas	acetas (senseless) is a whole DCS headword; pass B split it.
+15:12:2	A	jagant|bhāsay|akhila	jagat under DCS's stem jagant (as bhagavant), and bhāsayate under the causative bhāsay; pass B differed only in spelling and in using the plain root.
+15:13:3	A	dhāray|mad|ojas	dhārayāmi (I sustain) is the causative, DCS lemma dhāray; pass B gave the plain root dhṛ.
+15:14:7	A	caturvidha	caturvidha (fourfold) is a single DCS headword; pass B cut it.
+15:15:10	A	vedānta|kṛt|veda|vid|eva	kṛt (maker) is an agent noun with its own DCS headword; pass B gave the root kṛ.
+15:16:9	A	kūṭastha|akṣara	kūṭastha is one DCS headword; pass B cut it into kūṭa|stha.
+15:17:2	A	paramātman|iti|udāhṛ	paramātman kept whole as in DCS; pass B split it.
+15:17:4	A	lokatraya|āviś	DCS keeps lokatraya (the three worlds) whole; pass B cut it.
+15:18:0	B	yad|kṣara|atī|mad|akṣara|api	FORMAT puts ablatives like tasmāt under the pronoun stem tad, so yasmāt goes under yad; pass A's separate yasmāt follows DCS where FORMAT is explicit.
+15:18:7	A	puruṣottama	puruṣottama is one DCS headword; pass B cut it.
+15:19:1	A	mad|evam|asaṃmūḍha	asaṃmūḍha (undeluded) is a whole negated DCS headword (METHOD-CHANGES 2); pass B split it.
+15:19:3	A	puruṣottama	puruṣottama kept whole as in DCS.
+15:20:5	A	buddhimat	DCS's -mat spelling of the same stem; pass B wrote buddhimant.
+15:20:6	A	as|kṛtakṛtya|ca	kṛtakṛtya (one who has done what is to be done) is one DCS headword; pass B's kṛ|kṛ lost the word.
+16:2:1	A	satya|akrodha|tyāga	akrodha is a whole DCS headword; pass B split it.
+16:2:4	A	bhūta|aloluptva	DCS keeps aloluptva whole; pass B split off the a.
+16:2:6	A	hrī|acāpala	acāpala (steadiness) is a whole DCS headword; pass B split it.
+16:3:3	A	śauca|adroha	adroha is a whole DCS headword; pass B split it.
+16:3:4	A	na|atimānin|tā	DCS splits atimānitā into atimānin + the suffix -tā, its convention for abstract nouns; pass B kept it whole.
+16:4:1	B	darpa|abhimāna|ca	Our text reads abhimāna (DCS atimāna); ruled for our word, so pass B is right.
+16:6:7	A	vistaraśaḥ	The adverb "in detail" in DCS's spelling vistaraśaḥ; pass B's vistaraśas is the same word.
+16:8:0	A	asatya|apratiṣṭha	asatya and apratiṣṭha are whole DCS headwords; pass B split them and also gave the noun pratiṣṭhā for the adjective pratiṣṭha.
+16:8:2	A	jagant|ah|anīśvara	jagant is DCS's stem for jagat and anīśvara (godless) a whole negated headword; pass B differed in spelling and split it.
+#DONE 128

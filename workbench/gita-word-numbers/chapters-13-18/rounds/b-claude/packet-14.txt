@@ -1,0 +1,374 @@
+## 14:1
+Devanagari: श्रीभगवानुवाच । परं भूयः प्रवक्ष्यामि ज्ञानानां ज्ञानमुत्तमम् । यज्ज्ञात्वा मुनयः सर्वे परां सिद्धिमितो गताः ॥
+IAST: śrībhagavānuvāca । paraṃ bhūyaḥ pravakṣyāmi jñānānāṃ jñānamuttamam । yajjñātvā munayaḥ sarve parāṃ siddhimito gatāḥ ॥
+Besant (English, for sense only): The Blessed Lord said: I will again proclaim that supreme Wisdom, of all wisdom the best, which having known, all the Sages have gone hence to the supreme Perfection.
+14:1:0	श्रीभगवानुवाच	śrībhagavānuvāca
+14:1:1	परं	paraṃ
+14:1:2	भूयः	bhūyaḥ
+14:1:3	प्रवक्ष्यामि	pravakṣyāmi
+14:1:4	ज्ञानानां	jñānānāṃ
+14:1:5	ज्ञानमुत्तमम्	jñānamuttamam
+14:1:6	यज्ज्ञात्वा	yajjñātvā
+14:1:7	मुनयः	munayaḥ
+14:1:8	सर्वे	sarve
+14:1:9	परां	parāṃ
+14:1:10	सिद्धिमितो	siddhimito
+14:1:11	गताः	gatāḥ
+
+## 14:2
+Devanagari: इदं ज्ञानमुपाश्रित्य मम साधर्म्यमागताः । सर्गेऽपि नोपजायन्ते प्रलये न व्यथन्ति च ॥
+IAST: idaṃ jñānamupāśritya mama sādharmyamāgatāḥ । sarge'pi nopajāyante pralaye na vyathanti ca ॥
+Besant (English, for sense only): Having taken refuge in this Wisdom and being assimilated to My own nature, they are not re-born even in the emanation of a universe, nor are disquieted in the dissolution.
+14:2:0	इदं	idaṃ
+14:2:1	ज्ञानमुपाश्रित्य	jñānamupāśritya
+14:2:2	मम	mama
+14:2:3	साधर्म्यमागताः	sādharmyamāgatāḥ
+14:2:4	सर्गेऽपि	sarge'pi
+14:2:5	नोपजायन्ते	nopajāyante
+14:2:6	प्रलये	pralaye
+14:2:7	न	na
+14:2:8	व्यथन्ति	vyathanti
+14:2:9	च	ca
+
+## 14:3
+Devanagari: मम योनिर्महद्ब्रह्म तस्मिन् गर्भं दधाम्यहम् । सम्भवः सर्वभूतानां ततो भवति भारत ॥
+IAST: mama yonirmahadbrahma tasmin garbhaṃ dadhāmyaham । sambhavaḥ sarvabhūtānāṃ tato bhavati bhārata ॥
+Besant (English, for sense only): My womb is the great Eternal; in that I place the germ; thence cometh the birth of all beings, O Bhârata.
+14:3:0	मम	mama
+14:3:1	योनिर्महद्ब्रह्म	yonirmahadbrahma
+14:3:2	तस्मिन्	tasmin
+14:3:3	गर्भं	garbhaṃ
+14:3:4	दधाम्यहम्	dadhāmyaham
+14:3:5	सम्भवः	sambhavaḥ
+14:3:6	सर्वभूतानां	sarvabhūtānāṃ
+14:3:7	ततो	tato
+14:3:8	भवति	bhavati
+14:3:9	भारत	bhārata
+
+## 14:4
+Devanagari: सर्वयोनिषु कौन्तेय मूर्तयः संभवन्ति याः । तासां ब्रह्म महद्योनिरहं बीजप्रदः पिता ॥
+IAST: sarvayoniṣu kaunteya mūrtayaḥ saṃbhavanti yāḥ । tāsāṃ brahma mahadyonirahaṃ bījapradaḥ pitā ॥
+Besant (English, for sense only): In whatsoever wombs mortals are produced, O Kaunteya, the great Eternal is their womb, I their generating father.
+14:4:0	सर्वयोनिषु	sarvayoniṣu
+14:4:1	कौन्तेय	kaunteya
+14:4:2	मूर्तयः	mūrtayaḥ
+14:4:3	संभवन्ति	saṃbhavanti
+14:4:4	याः	yāḥ
+14:4:5	तासां	tāsāṃ
+14:4:6	ब्रह्म	brahma
+14:4:7	महद्योनिरहं	mahadyonirahaṃ
+14:4:8	बीजप्रदः	bījapradaḥ
+14:4:9	पिता	pitā
+
+## 14:5
+Devanagari: सत्त्वं रजस्तम इति गुणाः प्रकृतिसंभवाः । निबध्नन्ति महाबाहो देहे देहिनमव्ययम् ॥
+IAST: sattvaṃ rajastama iti guṇāḥ prakṛtisaṃbhavāḥ । nibadhnanti mahābāho dehe dehinamavyayam ॥
+Besant (English, for sense only): Harmony, Motion, Inertia, such are the qualities, Matter -born; they bind fast in the body, O great-armed one, the indestructible dweller in the body.
+14:5:0	सत्त्वं	sattvaṃ
+14:5:1	रजस्तम	rajastama
+14:5:2	इति	iti
+14:5:3	गुणाः	guṇāḥ
+14:5:4	प्रकृतिसंभवाः	prakṛtisaṃbhavāḥ
+14:5:5	निबध्नन्ति	nibadhnanti
+14:5:6	महाबाहो	mahābāho
+14:5:7	देहे	dehe
+14:5:8	देहिनमव्ययम्	dehinamavyayam
+
+## 14:6
+Devanagari: तत्र सत्त्वं निर्मलत्वात्प्रकाशकमनामयम् । सुखसङ्गेन बध्नाति ज्ञानसङ्गेन चानघ ॥
+IAST: tatra sattvaṃ nirmalatvātprakāśakamanāmayam । sukhasaṅgena badhnāti jñānasaṅgena cānagha ॥
+Besant (English, for sense only): Of these Harmony from its stainlessness, luminous and healthy, bindeth by the attachment to bliss and the attachment to wisdom, O sinless one.
+14:6:0	तत्र	tatra
+14:6:1	सत्त्वं	sattvaṃ
+14:6:2	निर्मलत्वात्प्रकाशकमनामयम्	nirmalatvātprakāśakamanāmayam
+14:6:3	सुखसङ्गेन	sukhasaṅgena
+14:6:4	बध्नाति	badhnāti
+14:6:5	ज्ञानसङ्गेन	jñānasaṅgena
+14:6:6	चानघ	cānagha
+
+## 14:7
+Devanagari: रजो रागात्मकं विद्धि तृष्णासङ्गसमुद्भवम् । तन्निबध्नाति कौन्तेय कर्मसङ्गेन देहिनम् ॥
+IAST: rajo rāgātmakaṃ viddhi tṛṣṇāsaṅgasamudbhavam । tannibadhnāti kaunteya karmasaṅgena dehinam ॥
+Besant (English, for sense only): Motion, the passion nature, know thou, is the source of attachment and thirst for life, O Kaunteya, that bindeth the dweller in the body by the attachment to action.
+14:7:0	रजो	rajo
+14:7:1	रागात्मकं	rāgātmakaṃ
+14:7:2	विद्धि	viddhi
+14:7:3	तृष्णासङ्गसमुद्भवम्	tṛṣṇāsaṅgasamudbhavam
+14:7:4	तन्निबध्नाति	tannibadhnāti
+14:7:5	कौन्तेय	kaunteya
+14:7:6	कर्मसङ्गेन	karmasaṅgena
+14:7:7	देहिनम्	dehinam
+
+## 14:8
+Devanagari: तमस्त्वज्ञानजं विद्धि मोहनं सर्वदेहिनाम् । प्रमादालस्यनिद्राभिस्तन्निबध्नाति भारत ॥
+IAST: tamastvajñānajaṃ viddhi mohanaṃ sarvadehinām । pramādālasyanidrābhistannibadhnāti bhārata ॥
+Besant (English, for sense only): But Inertia, know thou, born of unwisdom, is the deluder of all dwellers in the body; that bindeth by heedlessness, indolence and sloth, O Bharata.
+14:8:0	तमस्त्वज्ञानजं	tamastvajñānajaṃ
+14:8:1	विद्धि	viddhi
+14:8:2	मोहनं	mohanaṃ
+14:8:3	सर्वदेहिनाम्	sarvadehinām
+14:8:4	प्रमादालस्यनिद्राभिस्तन्निबध्नाति	pramādālasyanidrābhistannibadhnāti
+14:8:5	भारत	bhārata
+
+## 14:9
+Devanagari: सत्त्वं सुखे सञ्जयति रजः कर्मणि भारत । ज्ञानमावृत्य तु तमः प्रमादे सञ्जयत्युत ॥
+IAST: sattvaṃ sukhe sañjayati rajaḥ karmaṇi bhārata । jñānamāvṛtya tu tamaḥ pramāde sañjayatyuta ॥
+Besant (English, for sense only): Harmony attacheth to bliss, Motion to action O Bharata. Inertia, verily, having shrouded wisdom, attacheth on the contrary to heedlessness.
+14:9:0	सत्त्वं	sattvaṃ
+14:9:1	सुखे	sukhe
+14:9:2	सञ्जयति	sañjayati
+14:9:3	रजः	rajaḥ
+14:9:4	कर्मणि	karmaṇi
+14:9:5	भारत	bhārata
+14:9:6	ज्ञानमावृत्य	jñānamāvṛtya
+14:9:7	तु	tu
+14:9:8	तमः	tamaḥ
+14:9:9	प्रमादे	pramāde
+14:9:10	सञ्जयत्युत	sañjayatyuta
+
+## 14:10
+Devanagari: रजस्तमश्चाभिभूय सत्त्वं भवति भारत । रजः सत्त्वं तमश्चैव तमः सत्त्वं रजस्तथा ॥
+IAST: rajastamaścābhibhūya sattvaṃ bhavati bhārata । rajaḥ sattvaṃ tamaścaiva tamaḥ sattvaṃ rajastathā ॥
+Besant (English, for sense only): Now Harmony prevaileth, having overpowered Motion and Inertia, O Bhârata; now Motion, having overpowered Harmony and Inertia; and now Inertia, having overpowered Harmony and Motion.
+14:10:0	रजस्तमश्चाभिभूय	rajastamaścābhibhūya
+14:10:1	सत्त्वं	sattvaṃ
+14:10:2	भवति	bhavati
+14:10:3	भारत	bhārata
+14:10:4	रजः	rajaḥ
+14:10:5	सत्त्वं	sattvaṃ
+14:10:6	तमश्चैव	tamaścaiva
+14:10:7	तमः	tamaḥ
+14:10:8	सत्त्वं	sattvaṃ
+14:10:9	रजस्तथा	rajastathā
+
+## 14:11
+Devanagari: सर्वद्वारेषु देहेऽस्मिन्प्रकाश उपजायते । ज्ञानं यदा तदा विद्याद्विवृद्धं सत्त्वमित्युत ॥
+IAST: sarvadvāreṣu dehe'sminprakāśa upajāyate । jñānaṃ yadā tadā vidyādvivṛddhaṃ sattvamityuta ॥
+Besant (English, for sense only): When the wisdom-light streameth forth from all the gates of the body, then it may be known that Harmony is increasing.
+14:11:0	सर्वद्वारेषु	sarvadvāreṣu
+14:11:1	देहेऽस्मिन्प्रकाश	dehe'sminprakāśa
+14:11:2	उपजायते	upajāyate
+14:11:3	ज्ञानं	jñānaṃ
+14:11:4	यदा	yadā
+14:11:5	तदा	tadā
+14:11:6	विद्याद्विवृद्धं	vidyādvivṛddhaṃ
+14:11:7	सत्त्वमित्युत	sattvamityuta
+
+## 14:12
+Devanagari: लोभः प्रवृत्तिरारंभः कर्मणामशमः स्पृहा । रजस्येतानि जायन्ते विवृद्धे भरतर्षभ ॥
+IAST: lobhaḥ pravṛttirāraṃbhaḥ karmaṇāmaśamaḥ spṛhā । rajasyetāni jāyante vivṛddhe bharatarṣabha ॥
+Besant (English, for sense only): Greed, outgoing energy, undertaking of actions, restlessness, desire—these are born of the increase of Motion, O best of the Bhâratas.
+14:12:0	लोभः	lobhaḥ
+14:12:1	प्रवृत्तिरारंभः	pravṛttirāraṃbhaḥ
+14:12:2	कर्मणामशमः	karmaṇāmaśamaḥ
+14:12:3	स्पृहा	spṛhā
+14:12:4	रजस्येतानि	rajasyetāni
+14:12:5	जायन्ते	jāyante
+14:12:6	विवृद्धे	vivṛddhe
+14:12:7	भरतर्षभ	bharatarṣabha
+
+## 14:13
+Devanagari: अप्रकाशोऽप्रवृत्तिश्च प्रमादो मोह एव च । तमस्येतानि जायन्ते विवृद्धे कुरुनन्दन ॥
+IAST: aprakāśo'pravṛttiśca pramādo moha eva ca । tamasyetāni jāyante vivṛddhe kurunandana ॥
+Besant (English, for sense only): Darkness, stagnation and heedlessness and also delusion—these are born of the increase of Inertia, O joy of the Kurus.
+14:13:0	अप्रकाशोऽप्रवृत्तिश्च	aprakāśo'pravṛttiśca
+14:13:1	प्रमादो	pramādo
+14:13:2	मोह	moha
+14:13:3	एव	eva
+14:13:4	च	ca
+14:13:5	तमस्येतानि	tamasyetāni
+14:13:6	जायन्ते	jāyante
+14:13:7	विवृद्धे	vivṛddhe
+14:13:8	कुरुनन्दन	kurunandana
+
+## 14:14
+Devanagari: यदा सत्त्वे प्रवृद्धे तु प्रलयं याति देहभृत् । तदोत्तमविदां लोकानमलान्प्रतिपद्यते ॥
+IAST: yadā sattve pravṛddhe tu pralayaṃ yāti dehabhṛt । tadottamavidāṃ lokānamalānpratipadyate ॥
+Besant (English, for sense only): If Harmony verily prevaileth when the embodied goeth to dissolution, then he goeth forth to the spotless worlds of the great Sages.
+14:14:0	यदा	yadā
+14:14:1	सत्त्वे	sattve
+14:14:2	प्रवृद्धे	pravṛddhe
+14:14:3	तु	tu
+14:14:4	प्रलयं	pralayaṃ
+14:14:5	याति	yāti
+14:14:6	देहभृत्	dehabhṛt
+14:14:7	तदोत्तमविदां	tadottamavidāṃ
+14:14:8	लोकानमलान्प्रतिपद्यते	lokānamalānpratipadyate
+
+## 14:15
+Devanagari: रजसि प्रलयं गत्वा कर्मसङ्गिषु जायते । तथा प्रलीनस्तमसि मूढयोनिषु जायते ॥
+IAST: rajasi pralayaṃ gatvā karmasaṅgiṣu jāyate । tathā pralīnastamasi mūḍhayoniṣu jāyate ॥
+Besant (English, for sense only): Having gone to dissolution in Motion, he is born among those attached to action; if dissolved in Inertia, he is born in the wombs of the senseless.
+14:15:0	रजसि	rajasi
+14:15:1	प्रलयं	pralayaṃ
+14:15:2	गत्वा	gatvā
+14:15:3	कर्मसङ्गिषु	karmasaṅgiṣu
+14:15:4	जायते	jāyate
+14:15:5	तथा	tathā
+14:15:6	प्रलीनस्तमसि	pralīnastamasi
+14:15:7	मूढयोनिषु	mūḍhayoniṣu
+14:15:8	जायते	jāyate
+
+## 14:16
+Devanagari: कर्मणः सुकृतस्याहुः सात्त्विकं निर्मलं फलम् । रजसस्तु फलं दुःखमज्ञानं तमसः फलम् ॥
+IAST: karmaṇaḥ sukṛtasyāhuḥ sāttvikaṃ nirmalaṃ phalam । rajasastu phalaṃ duḥkhamajñānaṃ tamasaḥ phalam ॥
+Besant (English, for sense only): It is said the fruit of a good action is harmonious and spotless; verily the fruit of Motion is pain, and the fruit of Inertia unwisdom
+14:16:0	कर्मणः	karmaṇaḥ
+14:16:1	सुकृतस्याहुः	sukṛtasyāhuḥ
+14:16:2	सात्त्विकं	sāttvikaṃ
+14:16:3	निर्मलं	nirmalaṃ
+14:16:4	फलम्	phalam
+14:16:5	रजसस्तु	rajasastu
+14:16:6	फलं	phalaṃ
+14:16:7	दुःखमज्ञानं	duḥkhamajñānaṃ
+14:16:8	तमसः	tamasaḥ
+14:16:9	फलम्	phalam
+
+## 14:17
+Devanagari: सत्त्वात्सञ्जायते ज्ञानं रजसो लोभ एव च । प्रमादमोहौ तमसो भवतोऽज्ञानमेव च ॥
+IAST: sattvātsañjāyate jñānaṃ rajaso lobha eva ca । pramādamohau tamaso bhavato'jñānameva ca ॥
+Besant (English, for sense only): From Harmony wisdom is born, and also greed from Motion; heedlessness and delusion are of Inertia and also unwisdom.
+14:17:0	सत्त्वात्सञ्जायते	sattvātsañjāyate
+14:17:1	ज्ञानं	jñānaṃ
+14:17:2	रजसो	rajaso
+14:17:3	लोभ	lobha
+14:17:4	एव	eva
+14:17:5	च	ca
+14:17:6	प्रमादमोहौ	pramādamohau
+14:17:7	तमसो	tamaso
+14:17:8	भवतोऽज्ञानमेव	bhavato'jñānameva
+14:17:9	च	ca
+
+## 14:18
+Devanagari: ऊर्ध्वं गच्छन्ति सत्त्वस्था मध्ये तिष्ठन्ति राजसाः । जघन्यगुणवृत्तिस्था अधो गच्छन्ति तामसाः ॥
+IAST: ūrdhvaṃ gacchanti sattvasthā madhye tiṣṭhanti rājasāḥ । jaghanyaguṇavṛttisthā adho gacchanti tāmasāḥ ॥
+Besant (English, for sense only): They rise upwards who are settled in Harmony; the Active dwell in the mid-most place: the Inert go downwards, enveloped in the vilest
+14:18:0	ऊर्ध्वं	ūrdhvaṃ
+14:18:1	गच्छन्ति	gacchanti
+14:18:2	सत्त्वस्था	sattvasthā
+14:18:3	मध्ये	madhye
+14:18:4	तिष्ठन्ति	tiṣṭhanti
+14:18:5	राजसाः	rājasāḥ
+14:18:6	जघन्यगुणवृत्तिस्था	jaghanyaguṇavṛttisthā
+14:18:7	अधो	adho
+14:18:8	गच्छन्ति	gacchanti
+14:18:9	तामसाः	tāmasāḥ
+
+## 14:19
+Devanagari: नान्यं गुणेभ्यः कर्तारं यदा द्रष्टाऽनुपश्यति । गुणेभ्यश्च परं वेत्ति मद्भावं सोऽधिगच्छति ॥
+IAST: nānyaṃ guṇebhyaḥ kartāraṃ yadā draṣṭā'nupaśyati । guṇebhyaśca paraṃ vetti madbhāvaṃ so'dhigacchati ॥
+Besant (English, for sense only): When the Seer perceiveth no agent other than the qualities, and knoweth That which is higher than the qualities, he entereth into My Nature.
+14:19:0	नान्यं	nānyaṃ
+14:19:1	गुणेभ्यः	guṇebhyaḥ
+14:19:2	कर्तारं	kartāraṃ
+14:19:3	यदा	yadā
+14:19:4	द्रष्टाऽनुपश्यति	draṣṭā'nupaśyati
+14:19:5	गुणेभ्यश्च	guṇebhyaśca
+14:19:6	परं	paraṃ
+14:19:7	वेत्ति	vetti
+14:19:8	मद्भावं	madbhāvaṃ
+14:19:9	सोऽधिगच्छति	so'dhigacchati
+
+## 14:20
+Devanagari: गुणानेतानतीत्य त्रीन्देही देहसमुद्भवान् । जन्ममृत्युजरादुःखैर्विमुक्तोऽमृतमश्नुते ॥
+IAST: guṇānetānatītya trīndehī dehasamudbhavān । janmamṛtyujarāduḥkhairvimukto'mṛtamaśnute ॥
+Besant (English, for sense only): When the dweller in the body hath crossed over these three qualities, whence all bodies have been produced, liberated from birth, death, old age and sorrow, he drinketh the nectar of immortality.
+14:20:0	गुणानेतानतीत्य	guṇānetānatītya
+14:20:1	त्रीन्देही	trīndehī
+14:20:2	देहसमुद्भवान्	dehasamudbhavān
+14:20:3	जन्ममृत्युजरादुःखैर्विमुक्तोऽमृतमश्नुते	janmamṛtyujarāduḥkhairvimukto'mṛtamaśnute
+
+## 14:21
+Devanagari: अर्जुन उवाच । कैर्लिङ्गैस्त्रीन्गुणानेतानतीतो भवति प्रभो । किमाचारः कथं चैतांस्त्रीन्गुणानतिवर्तते ॥
+IAST: arjuna uvāca । kairliṅgaistrīnguṇānetānatīto bhavati prabho । kimācāraḥ kathaṃ caitāṃstrīnguṇānativartate ॥
+Besant (English, for sense only): Arjuna said: What are the marks of him who hath crossed over the three qualities, O Lord? How acteth he, and how doth he go beyond these three qualities?
+14:21:0	अर्जुन	arjuna
+14:21:1	उवाच	uvāca
+14:21:2	कैर्लिङ्गैस्त्रीन्गुणानेतानतीतो	kairliṅgaistrīnguṇānetānatīto
+14:21:3	भवति	bhavati
+14:21:4	प्रभो	prabho
+14:21:5	किमाचारः	kimācāraḥ
+14:21:6	कथं	kathaṃ
+14:21:7	चैतांस्त्रीन्गुणानतिवर्तते	caitāṃstrīnguṇānativartate
+
+## 14:22
+Devanagari: श्रीभगवानुवाच । प्रकाशं च प्रवृत्तिं च मोहमेव च पाण्डव । न द्वेष्टि संप्रवृत्तानि न निवृत्तानि काङ्क्षति ॥
+IAST: śrībhagavānuvāca । prakāśaṃ ca pravṛttiṃ ca mohameva ca pāṇḍava । na dveṣṭi saṃpravṛttāni na nivṛttāni kāṅkṣati ॥
+Besant (English, for sense only): The Blessed Lord said: He, O Pândava, who hateth not radiance, nor outgoing energy, nor even delusion, when present, nor longeth after them, absent;
+14:22:0	श्रीभगवानुवाच	śrībhagavānuvāca
+14:22:1	प्रकाशं	prakāśaṃ
+14:22:2	च	ca
+14:22:3	प्रवृत्तिं	pravṛttiṃ
+14:22:4	च	ca
+14:22:5	मोहमेव	mohameva
+14:22:6	च	ca
+14:22:7	पाण्डव	pāṇḍava
+14:22:8	न	na
+14:22:9	द्वेष्टि	dveṣṭi
+14:22:10	संप्रवृत्तानि	saṃpravṛttāni
+14:22:11	न	na
+14:22:12	निवृत्तानि	nivṛttāni
+14:22:13	काङ्क्षति	kāṅkṣati
+
+## 14:23
+Devanagari: उदासीनवदासीनो गुणैर्यो न विचाल्यते । गुणा वर्तन्त इत्येव योऽवतिष्ठति नेङ्गते ॥
+IAST: udāsīnavadāsīno guṇairyo na vicālyate । guṇā vartanta ityeva yo'vatiṣṭhati neṅgate ॥
+Besant (English, for sense only): He who, seated as a neutral, is unshaken by the qualities; who, saying, "The qualities revolve," standeth apart immovable.
+14:23:0	उदासीनवदासीनो	udāsīnavadāsīno
+14:23:1	गुणैर्यो	guṇairyo
+14:23:2	न	na
+14:23:3	विचाल्यते	vicālyate
+14:23:4	गुणा	guṇā
+14:23:5	वर्तन्त	vartanta
+14:23:6	इत्येव	ityeva
+14:23:7	योऽवतिष्ठति	yo'vatiṣṭhati
+14:23:8	नेङ्गते	neṅgate
+
+## 14:24
+Devanagari: समदुःखसुखः स्वस्थः समलोष्टाश्मकाञ्चनः । तुल्यप्रियाप्रियो धीरस्तुल्यनिन्दात्मसंस्तुतिः ॥
+IAST: samaduḥkhasukhaḥ svasthaḥ samaloṣṭāśmakāñcanaḥ । tulyapriyāpriyo dhīrastulyanindātmasaṃstutiḥ ॥
+Besant (English, for sense only): Balanced in pleasure and pain, self-reliant, to whom a lump of earth, a rock and gold are alike, the same to loved and unloved, firm, the same in censure and in praise,
+14:24:0	समदुःखसुखः	samaduḥkhasukhaḥ
+14:24:1	स्वस्थः	svasthaḥ
+14:24:2	समलोष्टाश्मकाञ्चनः	samaloṣṭāśmakāñcanaḥ
+14:24:3	तुल्यप्रियाप्रियो	tulyapriyāpriyo
+14:24:4	धीरस्तुल्यनिन्दात्मसंस्तुतिः	dhīrastulyanindātmasaṃstutiḥ
+
+## 14:25
+Devanagari: मानापमानयोस्तुल्यस्तुल्यो मित्रारिपक्षयोः । सर्वारंभपरित्यागी गुणातीतः स उच्यते ॥
+IAST: mānāpamānayostulyastulyo mitrāripakṣayoḥ । sarvāraṃbhaparityāgī guṇātītaḥ sa ucyate ॥
+Besant (English, for sense only): The same in honour and ignominy, the same to friend and foe, abandoning all undertakings—he is said to have crossed over the qualities.
+14:25:0	मानापमानयोस्तुल्यस्तुल्यो	mānāpamānayostulyastulyo
+14:25:1	मित्रारिपक्षयोः	mitrāripakṣayoḥ
+14:25:2	सर्वारंभपरित्यागी	sarvāraṃbhaparityāgī
+14:25:3	गुणातीतः	guṇātītaḥ
+14:25:4	स	sa
+14:25:5	उच्यते	ucyate
+
+## 14:26
+Devanagari: मां च योऽव्यभिचारेण भक्तियोगेन सेवते । स गुणान्समतीत्यैतान् ब्रह्मभूयाय कल्पते ॥
+IAST: māṃ ca yo'vyabhicāreṇa bhaktiyogena sevate । sa guṇānsamatītyaitān brahmabhūyāya kalpate ॥
+Besant (English, for sense only): And he who serveth Me exclusively by the Yoga of devotion, he, crossing beyond the qualities, he is fit to become the Eternal.
+14:26:0	मां	māṃ
+14:26:1	च	ca
+14:26:2	योऽव्यभिचारेण	yo'vyabhicāreṇa
+14:26:3	भक्तियोगेन	bhaktiyogena
+14:26:4	सेवते	sevate
+14:26:5	स	sa
+14:26:6	गुणान्समतीत्यैतान्	guṇānsamatītyaitān
+14:26:7	ब्रह्मभूयाय	brahmabhūyāya
+14:26:8	कल्पते	kalpate
+
+## 14:27
+Devanagari: ब्रह्मणो हि प्रतिष्ठाऽहममृतस्याव्ययस्य च । शाश्वतस्य च धर्मस्य सुखस्यैकान्तिकस्य च ॥
+IAST: brahmaṇo hi pratiṣṭhā'hamamṛtasyāvyayasya ca । śāśvatasya ca dharmasya sukhasyaikāntikasya ca ॥
+Besant (English, for sense only): For I am the abode of the Eternal, and of the indestructible nectar of immortality, of immemorial righteousness, and of unending bliss.
+14:27:0	ब्रह्मणो	brahmaṇo
+14:27:1	हि	hi
+14:27:2	प्रतिष्ठाऽहममृतस्याव्ययस्य	pratiṣṭhā'hamamṛtasyāvyayasya
+14:27:3	च	ca
+14:27:4	शाश्वतस्य	śāśvatasya
+14:27:5	च	ca
+14:27:6	धर्मस्य	dharmasya
+14:27:7	सुखस्यैकान्तिकस्य	sukhasyaikāntikasya
+14:27:8	च	ca

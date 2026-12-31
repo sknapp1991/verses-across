@@ -19,7 +19,7 @@ const BWB = path.join(WB, "chapters-1-3-6");
 const HERE = rel("data", "strongs", "sanskrit", "gita.here.json");
 const TAGS = rel("data", "strongs", "sanskrit", "gita.json");
 /** Later batch records' here meanings (each written by that record's own round l; only wired chapters are built). */
-export const LATER_HERE = [path.join(WB, "chapters-7-12", "rounds", "l-here-senses", "here.tsv")];
+export const LATER_HERE = [path.join(WB, "chapters-7-12", "rounds", "l-here-senses", "here.tsv"), path.join(WB, "chapters-13-18", "rounds", "l-here-senses", "here.tsv")];
 type Entry = { lemma: string; translit: string; gloss: string; def?: string; src: string; dcs?: number };
 const tsv = (f: string) =>
   existsSync(f) ? readFileSync(f, "utf8").replace(/\r/g, "").split("\n").slice(1).filter((l) => l && !l.startsWith("#")).map((l) => l.split("\t")) : [];

@@ -136,12 +136,13 @@ eq(frozenFiles, 5, "freeze.sha256 lists the five frozen files");
 for (const [id, e] of Object.entries(lex))
   ok(!/[äöüß]|\[(ibc|gramm|alchemy)|\((a|p)\)|\b(und|der|das|sich|seinen|etwas|irgendwann)\b/.test(`${e.gloss} ${e.def ?? ""}`), `${id} ${e.translit}: German or a DCS marker in its meaning`);
 
-/* ---- the batch records (chapters 1, 3-6; chapters 7-12): each its own record, bar and readyToShip; wired per chapter ---- */
+/* ---- the batch records (chapters 1, 3-6; chapters 7-12; chapters 13-18): each its own record, bar and readyToShip; wired per chapter ---- */
 // The Gita is wired per text (BETA_LINKED), but which chapters carry numbers is decided per batch: the reader's tags
 // file holds a batch's chapters only while that batch's RESULTS.json says readyToShip (scripts/gita-words/batch.mts ship).
 const BATCHES = [
   { dir: `${WB}/chapters-1-3-6`, chapters: [1, 3, 4, 5, 6] },
   { dir: `${WB}/chapters-7-12`, chapters: [7, 8, 9, 10, 11, 12] },
+  { dir: `${WB}/chapters-13-18`, chapters: [13, 14, 15, 16, 17, 18] },
 ].filter((b) => existsSync(path.join(root, b.dir, "freeze.sha256")));
 const BWB = BATCHES[0].dir;
 const resOf = (dir: string) => (existsSync(path.join(root, dir, "RESULTS.json")) ? JSON.parse(read(`${dir}/RESULTS.json`)) : { passed: false, readyToShip: false }) as { passed: boolean; readyToShip: boolean };

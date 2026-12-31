@@ -1,0 +1,92 @@
+id	here	decision	new_here	reason
+VA-SAN0015	good fortune	ok		1098,3 (n1139) 18:78 śrīr vijayo: fortune/prosperity beside victory
+VA-SAN0067	purpose; wealth	ok		90,3 (n131) token holds artha twice (-artham 'for the sake/purpose of'; artha-sañcayān 'hoards of wealth'); each part is MW and used here
+VA-SAN0067	thing	ok		90,3 (n131) 18:32 sarvārthān 'all things'
+VA-SAN0157	happiness	ok		1220,3 (n1261) 18:36 the threefold sukha (Besant 'pleasure'); happiness is MW
+VA-SAN0184	perform	ok		301,1 (n342) 18:68 bhaktiṃ ... kṛtvā 'having performed/shown devotion'
+VA-SAN0293	be suitable	ok		853,2 (n894) 17:26 sacchabdaḥ yujyate: the word sat is fitting for a praiseworthy act; MW also has active 'use, employ, apply'
+VA-SAN0294	call	ok		63,2 (n104) 13:2, 17:27, 18:11 ... ity abhidhīyate 'is called'
+VA-SAN0553	word	ok		1052,3 (n1093) 17:26 sac-chabdaḥ 'the word sat'
+VA-SAN0836	embryo	ok		349,2 (n390) 14:3 garbhaṃ dadhāmi 'I place the germ'; figurative, MW embryo sense
+VA-SAN0864	lord	ok		171,1 (n212) 13:29, 15:17, 18:61
+VA-SAN0864	master	ok		171,1 (n212) 15:8 the soul as master of the body
+VA-SAN0946	give up	ok		980,2 (n1021) 18:35 na vimuñcati 'does not give up'; 18:53 vimucya 'having given up'
+VA-SAN0973	the heart	ok		1302,2 (n1343) 13:18, 15:15, 18:61 'in the heart(s) of all'
+VA-SAN1075	pride	ok		809,1 (n850) 16:10 dambha-māna-mada; 16:17 dhana-māna-mada 'pride (of wealth)'
+VA-SAN1374	to abandon	ok		182,3 (n223) 16:23, 17:1 śāstra-vidhim utsṛjya 'casting aside the ordinance'
+VA-SAN1894	Soma	ok		1249,3 (n1290) 15:13 somo bhūtvā rasātmakaḥ nourishing plants: contested (juice vs moon), so the term itself; MW covers both
+VA-SAN1917	endowment	fix	destiny	1172,1 (n1213) 'endowment' not in MW; MW cites Bhag. for 'fate, destiny' at this sense (daivīṃ sampadam abhijātaḥ 'born to the divine destiny'); nearest other: 'possession'
+VA-SAN0335	ordain	ok		967,2 (n1008) 17:5 a-śāstra-vihitam 'not enjoined by scripture'; 17:23 vihitāḥ 'ordained'
+VA-SAN0340	mind	ok		1135,2 (n1176) 16:1 sattva-saṃśuddhi 'purity of mind'
+VA-SAN0340	nature	ok		1135,2 (n1176) 17:3 sattvānurūpā 'according to one's nature'
+VA-SAN0340	energy	ok		1135,2 (n1176) 17:8 āyuḥ-sattva-bala ... (Besant 'energy')
+VA-SAN0649	dwell in	ok		158,2 (n199) 15:14 deham āśritaḥ 'dwelling in the body'; 'dwell in' = MW 'inhabit'
+VA-SAN0649	resort to	ok		158,2 (n199) 16:10 kāmam āśritya; 18:59 ahaṅkāram āśritya
+VA-SAN0728	to prescribe	fix	to establish	552,1 (n593) 'prescribe' not in MW for ni-yam or niyata; 18:7, 18:9, 18:23 niyata karman = 'fixed/established (obligatory) action'
+VA-SAN0728	to fix	ok		552,1 (n593) 18:47 svabhāva-niyatam 'fixed by one's own nature'
+VA-SAN0808	concerning the self	ok		23,2 (n64) 13:12 adhyātma-jñāna, 15:5 adhyātma-nityāḥ: as first member 'concerning the self' fits both
+VA-SAN1157	unsteady	ok		391,1 (n432) 17:18 calam adhruvam 'unstable and fleeting'
+VA-SAN1259	to go beyond	ok		1154,1 (n1195) 14:26 guṇān samatītya 'crossing beyond the guṇas'
+VA-SAN1406	attain	fix	enter	545,3 (n586) 'attain' not in MW for ni-gam; 18:36 duḥkhāntaṃ nigacchati 'comes into the end of pain'; nearest MW wording 'enter'
+VA-SAN1533	sacred hymn	ok		405,1 (n446) 13:5 chandobhir vividhaiḥ (Besant 'chants')
+VA-SAN1533	Vedic hymn	ok		405,1 (n446) 15:1 chandāṃsi yasya parṇāni 'its leaves are the hymns'
+VA-SAN1783	utter	fix	declare	185,3 (n226) 'utter' not in MW for ud-ā-hṛ; 17:24 om ity udāhṛtya 'having declared (pronounced) Om'
+VA-SAN2002	returning a favour	ok		678,1 (n719) 17:21 pratyupakārārtham 'for a return favour'
+VA-SAN2009	real or good	ok		1134,2 (n1175) 17:26 sadbhāve sādhubhāve ca: the verse itself names both; MW prints real and good in one sense group (one semicolon span)
+VA-SAN0004	likewise	ok		433,3 (n474) all 8 places list items or parallel clauses 'likewise/also'
+VA-SAN0064	both	ok		55,1 (n96) 13:20 ubhāv api: api's totality sense with the dual = 'both'; note it repeats ubhau's own meaning
+VA-SAN0092	right	ok		510,3 (n551) 18:31, 18:32 dharma vs adharma 'right and wrong'
+VA-SAN0092	virtue	ok		510,3 (n551) 18:34 dharma-kāma-artha triad
+VA-SAN0092	dharma	ok		510,3 (n551) 18:66 sarva-dharmān: genuinely contested (duties/religions), so the term itself
+VA-SAN0187	constantly engaged in	ok		547,2 (n588) 15:5 adhyātma-nityāḥ (ifc.)
+VA-SAN0323	supreme	ok		586,1 (n627) 13:13, 13:23, 13:35, 14:1, 18:75
+VA-SAN0323	beyond	ok		586,1 (n627) 13:18 tamasaḥ param; 14:19 guṇebhyaś ca param
+VA-SAN0323	highest	ok		586,1 (n627) all 9 places 'highest goal/devotion/peace' etc.
+VA-SAN0596	whatever	fix	whenever	852,1 (n893) 'whatever' not in MW; 13:27 yāvat saṃjāyate kiṃcit sattvam 'whenever any being is born'; alt. 'as many as'
+VA-SAN0633	contrary	ok		974,1 (n1015) 18:15 nyāyyaṃ vā viparītaṃ vā 'right or the reverse'
+VA-SAN0739	give out	ok		1245,1 (page image) 17:13 a-sṛṣṭa-anna, food not given out (Besant 'without distributing food'); 'give out' = let go/emit
+VA-SAN0792	act	ok		1009,1 (page image) 16:23 vartate kāmakārataḥ, acts from desire
+VA-SAN1019	to become	ok		1171,3-1172,1 (page image) 13:31 brahma sampadyate, becomes Brahman
+VA-SAN1051	difference	ok		43,3 (page image) 13:35 the difference between Field and Knower
+VA-SAN1368	supporter	ok		748,1 (page image) 13:23 bhartā in a list of the Lord's roles; supporter = maintainer
+VA-SAN1372	practise austerity	ok		436,3 (page image) 17:5, 17:17, 17:28 tapas tap-, austerity practised
+VA-SAN0070	very	ok		232,2 (page image) 15:4 tam eva, that very (Primal Person)
+VA-SAN0070	alone	ok		232,2 (page image) 15:15 aham eva, I alone; 18:62 tam eva, to Him alone
+VA-SAN0070	only	ok		232,2 (page image) 16:19 only into demonic wombs; 18:8, 18:9 iti eva, merely/only saying
+VA-SAN0095	good	ok		1134,1 (page image) 13:22 sad-asad-yoni, good and evil wombs (sat = pres. part. of as)
+VA-SAN0120	come into being	ok		760,1 (page image) 14:3 thence the birth of beings comes about; 14:17 delusion etc. come into being from tamas
+VA-SAN0120	arise	ok		760,1 (page image) 14:10 sattva arises, having overpowered rajas and tamas
+VA-SAN0183	some	ok		240,3 (page image) 13:25 kecid, some (see by meditation)
+VA-SAN0266	without	ok		1297,1 (page image) 17:13 vidhi-hīna, mantra-hīna, without rule, without mantras
+VA-SAN0761	Brahmin	ok		738,1 (page image) 18:42 brahma-karma, the Brahmin's duty
+VA-SAN0784	totality	ok		1129,2 (page image) 18:18 karma-saṃgraha, the totality/constituents of action
+VA-SAN0796	distinction	ok		766,3 (page image) 17:7 hear the distinction of these
+VA-SAN0796	difference	ok		766,3 (page image) 18:19 guṇa-bhedataḥ, from the difference of the guṇas
+VA-SAN0796	division	ok		766,3 (page image) 18:29 the division of reason and firmness
+VA-SAN0844	descendants of Bharata	ok		747,2 (page image) all five places are bharata-ṛṣabha/-śreṣṭha/-sattama, best of the Bharatas
+VA-SAN1020	the earth	ok		363,3 (page image) 15:13 gām āviśya, entering the earth (Besant 'the soil')
+VA-SAN1103	at first	ok		5,3 (page image) 18:37-39 agre ... pariṇāme, at first ... in the end
+VA-SAN1176	holy	ok		632,1 (page image) 18:76 puṇyaṃ saṃvādam, holy dialogue
+VA-SAN1217	strength	ok		651,2 (page image) 18:25 without regard to one's strength/capacity
+VA-SAN1220	energy	ok		454,3 (page image) 16:3 and 18:43 tejas among virtues, vigour/energy
+VA-SAN0033	reach	ok		348,1 (page image) 13:18 jñāna-gamya, to be reached by knowledge
+VA-SAN0033	be in	ok		347,1 (page image) 13:33 sarva-gata, in everything; 15:12 āditya-gata, in the sun
+VA-SAN0033	go away	ok		347,1 (page image) 17:10 gata-rasa, whose taste has gone; 18:73 gata-saṃdeha, doubts gone
+VA-SAN0165	spirit	ok		637,1 (page image) 13:1-24 puruṣa beside prakṛti; 15:4, 15:16-17 the primal/two/highest puruṣa, all the spirit-person sense
+VA-SAN0173	disposition	ok		754,2 (page image) 18:17 whose disposition is not egoistic
+VA-SAN0298	duty	ok		258,3 (page image) 18:41-48, 18:60 the duties of the four classes / one's own duty
+VA-SAN0309	some	ok		227,3 (page image) 18:3 ity eke, say some
+VA-SAN0357	perfection	ok		1216,2 (page image) 14:1 parāṃ siddhim, the supreme perfection
+VA-SAN0370	word	ok		583,1 (page image) 13:5 brahma-sūtra-padaiḥ, in the words of the Brahma-sūtras
+VA-SAN0411	sap	ok		869,2 (page image) 15:13 Soma rasātmaka, made of sap, nourishing plants
+VA-SAN0434	favour	ok		696,3 (page image) 18:56, 58, 62, 73, 75 mat-/tat-/tvat-/vyāsa-prasādāt, by the favour of
+VA-SAN0459	meet with	ok		142,1 (page image) 18:47 nāpnoti kilbiṣam, does not meet with (incur) sin
+VA-SAN0519	name	ok		1133,3 (page image) 15:5 sukha-duḥkha-saṃjñaiḥ, named pleasure and pain
+VA-SAN0723	quality	ok		357,1 (page image) 13:15 sarvendriya-guṇābhāsam, shining with the qualities of all senses
+VA-SAN0726	in vain	ok		817,1 (page image) 18:59 mithyaiṣa vyavasāyas te, thy resolve is in vain
+VA-SAN0755	digest	ok		575,1 (page image) 15:14 pacāmy annam, I digest food
+VA-SAN0825	employ	ok		688,2 (page image) 17:26 sad ity etat prayujyate, 'sat' is employed
+VA-SAN0865	abide in	ok		22,2 (page image) 13:18 hṛdi sarvasya dhiṣṭhitam, abiding in the heart of all
+VA-SAN0882	to offer	ok		838,3 (page image) 17:11, 17:12 yajño ... ijyate, the sacrifice is offered; yaṣṭavyam, to be offered
+VA-SAN1225	free from	ok		988,3 (page image) 13:15 sarvendriya-vivarjitam, free from all senses
+VA-SAN1290	continence	ok		738,1 (page image) 17:14 brahmacaryam among bodily austerities

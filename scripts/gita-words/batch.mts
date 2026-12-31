@@ -1,6 +1,6 @@
 /**
  * Bhagavad Gita word numbers, the batch records after chapter 2: chapters 1, 3, 4, 5, 6 (workbench/gita-word-numbers/
- * chapters-1-3-6/) and chapters 7-12 (chapters-7-12/), chosen with GITA_BATCH (below).
+ * chapters-1-3-6/), chapters 7-12 (chapters-7-12/) and chapters 13-18 (chapters-13-18/), chosen with GITA_BATCH (below).
  * The same method as chapter 2 (scripts/gita-words/run.mts, which this file does not import: run.mts runs its own
  * steps on import). Places are "ch:v:i". Nothing here writes into data/ except `ship`, which refuses unless this
  * batch's RESULTS.json says readyToShip.
@@ -8,7 +8,8 @@
  * Steps, in order: freeze | step0 | pass-a | packet-b | compare | merge | plant | score | apply-check | merge |
  *   gloss-packet | apply-gloss-pass | merge | j-packets | apply-j | merge | [7-12: here-packets | apply-here |
  *   apply-here-scan] | sample-words | sample-ai | ship (then here.mts build)
- * Batch 7-12: GITA_BATCH=7-12 npx tsx scripts/gita-words/batch.mts <step>
+ * Batch 7-12: GITA_BATCH=7-12 npx tsx scripts/gita-words/batch.mts <step>; batch 13-18: GITA_BATCH=13-18 (also has
+ *   `homographs`, run after merge and before the samples: DCS homograph pairs in use with one wording, to rule by retagging)
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -17,9 +18,9 @@ import { deva, draw, iast, lemmaKey, rel, rng, sha256, verses, WB as WB2, words 
 import { dictionary, mapChapter, readChapter, RAW, sandhiedSurface, senses, sounds, type DSent, type Mapped } from "./dcs.mjs";
 
 /**
- * Which batch record (env GITA_BATCH): "1-3-6" (the second batch, default) or "7-12" (the third,
- * workbench/gita-word-numbers/chapters-7-12/). Each has its own folder, bar, plants key and readyToShip.
- * In "7-12" a shared entry's general short meaning is never changed (its FORMAT.md, "Shared entries"): a fix to one is
+ * Which batch record (env GITA_BATCH): "1-3-6" (the second batch, default), "7-12" (the third,
+ * workbench/gita-word-numbers/chapters-7-12/) or "13-18" (the fourth, chapters-13-18/). Each has its own folder, bar,
+ * plants key and readyToShip. In "7-12" and "13-18" a shared entry's general short meaning is never changed (its FORMAT.md, "Shared entries"): a fix to one is
  * logged in shared-kept.tsv and its places get here meanings instead (round l of that record).
  */
 export const BATCH = process.env.GITA_BATCH ?? "1-3-6";
@@ -27,6 +28,7 @@ type Conf = { chapters: number[]; dir: string; key: string; earlier: number[]; s
 const CONFS: Record<string, Conf> = {
   "1-3-6": { chapters: [1, 3, 4, 5, 6], dir: "chapters-1-3-6", key: "ch1-3-6", earlier: [2], sharedFrozen: false, lastIdAtFreeze: 471 },
   "7-12": { chapters: [7, 8, 9, 10, 11, 12], dir: "chapters-7-12", key: "ch7-12", earlier: [1, 2, 3, 4, 5, 6], sharedFrozen: true, lastIdAtFreeze: 1194 },
+  "13-18": { chapters: [13, 14, 15, 16, 17, 18], dir: "chapters-13-18", key: "ch13-18", earlier: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], sharedFrozen: true, lastIdAtFreeze: 1767 },
 };
 if (!CONFS[BATCH]) throw new Error(`unknown GITA_BATCH ${BATCH}`);
 const CONF: Conf = CONFS[BATCH];
@@ -34,6 +36,10 @@ export const CHAPTERS = CONF.chapters;
 /** An entry the site had before this batch (ids up to the last one given at its freeze): a "shared" entry. */
 const sharedAtFreeze = (id: string) => Number(id.slice(6)) <= CONF.lastIdAtFreeze;
 export const WB = path.join(WB2, CONF.dir);
+/** "1-6" or "1-12": the chapters numbered before this batch (for helpers' packets). */
+const EARLIER = `${Math.min(...CONF.earlier)}-${Math.max(...CONF.earlier)}`;
+/** The record folder (under WB2) of an earlier chapter: chapter 2 is WB2 itself. */
+const recordOf = (ch: number) => (ch === 2 ? "" : [1, 3, 4, 5, 6].includes(ch) ? "chapters-1-3-6" : ch <= 12 ? "chapters-7-12" : "chapters-13-18");
 const KEY_DIR = path.join(os.homedir(), ".gita-word-plants", CONF.key);
 const LEX = rel("data", "lexicon", "sanskrit-va.json");
 const LEXB = path.join(WB, "lexicon.json");
@@ -76,6 +82,8 @@ function freeze() {
     writeFileSync(key, JSON.stringify(body, null, 1) + "\n");
   }
   out("plants/key.sha256", `${sha256(readFileSync(key))}  key.json (kept outside the repo until the full check is scored)\n`);
+  // a frozen copy of the site's dictionary at the freeze (the shared-entries test compares with it; SOURCES.md has its hash)
+  if (CONF.sharedFrozen && !existsSync(path.join(WB, "freeze", "site-lexicon-at-freeze.json"))) out("freeze/site-lexicon-at-freeze.json", readFileSync(LEX, "utf8"));
   const files = ["README.md", "FORMAT.md", "passbar.json", "SOURCES.md", "plants/key.sha256"];
   out("freeze.sha256", files.map((f) => `${sha256(readFileSync(path.join(WB, f)))} *${f}`).join("\n") + `\n# taken ${new Date().toISOString()}, before any tagging\n`);
   console.log(`frozen: ${files.length} files; key ${key}`);
@@ -322,8 +330,9 @@ const GLOSS_FIX_FILES = [
   // round n (chapter 2's record, ../rounds/n-fixes: dharma's general meaning in MW wording; METHOD-CHANGES 14);
   // batch 7-12 starts from the site's dictionary, which already has it
   ...(BATCH === "1-3-6" ? ["../../rounds/n-fixes/gloss-fixes.tsv"] : []),
-  // batch 7-12, after its results: homographs kept apart (its METHOD-CHANGES 1)
-  ...(BATCH === "7-12" ? ["o-homograph-fixes/gloss-fixes.tsv", "p-review-fixes/gloss-fixes.tsv"] : []),
+  // batch 7-12, after its results: homographs kept apart (its METHOD-CHANGES 1); later batches: their review round p
+  // (batch 13-18: round m, homographs before the samples)
+  ...(CONF.sharedFrozen ? ["m-homographs/gloss-fixes.tsv", "o-homograph-fixes/gloss-fixes.tsv", "p-review-fixes/gloss-fixes.tsv"] : []),
 ];
 
 export function baseLex(): Record<string, Entry> {
@@ -341,7 +350,8 @@ function merge() {
   }
   void rulings;
   const fixes = listFile(path.join(WB, "rounds", "f-check-rulings", "applied.tsv"));
-  const retags = new Map(lines(path.join(WB, "rounds", "p-review-fixes", "retag.tsv")).map((l) => {
+  // retags (at, from, to, reason): batch 13-18's homograph round m (before the samples), then any review round p
+  const retags = new Map(["m-homographs", "p-review-fixes"].flatMap((d) => lines(path.join(WB, "rounds", d, "retag.tsv"))).map((l) => {
     const [at, from, to] = l.split("\t").map((x) => x.trim());
     return [at, { from, to }];
   }));
@@ -434,7 +444,8 @@ function merge() {
     for (const l of lines(path.join(WB, "rounds", f))) {
       const [id, g] = l.split("\t").map((x) => x.trim());
       if (!id || !g) continue;
-      const e = lex[id];
+      // (an id this batch gave that a retag left unused keeps its entry; a homograph round may still word it apart)
+      const e = lex[id] ?? (prev[id] && !sharedAtFreeze(id) && f.startsWith("m-") ? (lex[id] = { ...prev[id] }) : undefined);
       if (!e) throw new Error(`gloss fix ${f}: ${id} is not in use in this batch`);
       if (CONF.sharedFrozen && sharedAtFreeze(id)) throw new Error(`gloss fix ${f}: ${id} is shared (its general meaning is kept in this batch; log it in shared-kept.tsv)`);
       e.gloss = g;
@@ -501,7 +512,7 @@ function ch2Places(): Map<string, string[]> {
     add(`2:${at}`, word, comps);
   }
   for (const ch of CONF.earlier.filter((c) => c !== 2))
-    for (const l of lines(path.join(WB2, "chapters-1-3-6", "current", `gita-${ch}.tsv`))) {
+    for (const l of lines(path.join(WB2, recordOf(ch), "current", `gita-${ch}.tsv`))) {
       const [at, word, comps] = l.split("\t");
       add(at, word, comps);
     }
@@ -635,7 +646,7 @@ function glossPacket(parts = 3) {
       const e = lex[id];
       const def = (e.def ?? "").split(";").map((x) => x.trim()).filter(Boolean);
       o.push(
-        `## ${id}  ${e.translit}  ${e.lemma}  (src ${e.src}${sharedAtFreeze(id) ? (CONF.sharedFrozen ? "; SHARED with chapters 1-6" : "; SHARED with chapter 2") : "; new in this batch"})`,
+        `## ${id}  ${e.translit}  ${e.lemma}  (src ${e.src}${sharedAtFreeze(id) ? (CONF.sharedFrozen ? `; SHARED with chapters ${EARLIER}` : "; SHARED with chapter 2") : "; new in this batch"})`,
         `gloss: ${e.gloss}`,
         ...def.map((d, i) => `def ${i + 1}: ${d}`),
         `places: ${(() => {
@@ -735,16 +746,31 @@ function sampleWords() {
   const r = rng(bar.dictionarySample.seed);
   const pool = rows.filter((x) => x.comps.length);
   const H = CONF.sharedFrozen ? hereFinal() : null;
+  // batch 13-18 (its passbar.json dictionarySample.minContent): at least 20 of the 30 drawn members are content words.
+  // A drawn member whose lemma is in functionWords is kept only while fewer than size - minContent are in; otherwise
+  // that word is set aside (not put back) and the seed stream draws again.
+  const fnWords = new Set<string>((bar.dictionarySample.functionWords ?? []).map(lemmaKey));
+  const maxFn = bar.dictionarySample.minContent ? bar.dictionarySample.size - bar.dictionarySample.minContent : Infinity;
+  let nFn = 0;
+  const setAside: string[] = [];
   const items = [H ? "n\tat\tword\tcomponent\tid\tlemma_iast\tlemma_devanagari\there_meaning\tshort_meaning\tsrc" : "n\tat\tword\tcomponent\tid\tlemma_iast\tlemma_devanagari\tshort_meaning\tsrc"];
   for (let n = 1; n <= bar.dictionarySample.size && pool.length; n++) {
     const w = pool.splice(Math.floor(r() * pool.length), 1)[0];
     const k = Math.floor(r() * w.comps.length);
     const e = lex[w.comps[k].id];
+    if (fnWords.has(lemmaKey(e.translit))) {
+      if (nFn >= maxFn) {
+        setAside.push(`${w.at} ${e.translit}`);
+        n--;
+        continue;
+      }
+      nFn++;
+    }
     items.push([n, w.at, w.word, `${k + 1} of ${w.comps.length}`, w.comps[k].id, e.translit, e.lemma, ...(H ? [H.get(`${w.at} ${w.comps[k].id}`) ?? ""] : []), e.gloss, e.src].join("\t"));
   }
   out("rounds/g-mw-sample/items.tsv", items.join("\n") + "\n");
-  out("rounds/g-mw-sample/draw.json", JSON.stringify({ seed: bar.dictionarySample.seed, drawnAt: new Date().toISOString(), lexiconSha256: sha256(readFileSync(LEXB)), ...(H ? { hereSha256: sha256(readFileSync(path.join(LDIR(), "here.tsv"))) } : {}), items: items.slice(1).map((l) => l.split("\t").slice(1, 5).join(" ")) }, null, 1) + "\n");
-  console.log(`sample 1: ${items.length - 1} items`);
+  out("rounds/g-mw-sample/draw.json", JSON.stringify({ seed: bar.dictionarySample.seed, drawnAt: new Date().toISOString(), lexiconSha256: sha256(readFileSync(LEXB)), ...(H ? { hereSha256: sha256(readFileSync(path.join(LDIR(), "here.tsv"))) } : {}), items: items.slice(1).map((l) => l.split("\t").slice(1, 5).join(" ")), ...(bar.dictionarySample.minContent ? { functionWordItems: nFn, contentItems: items.length - 1 - nFn, setAsideFunctionWords: setAside } : {}) }, null, 1) + "\n");
+  console.log(`sample 1: ${items.length - 1} items${bar.dictionarySample.minContent ? ` (${items.length - 1 - nFn} content, ${nFn} function; ${setAside.length} set aside)` : ""}`);
 }
 
 function sampleAi() {
@@ -791,6 +817,16 @@ function hereNeeds() {
   for (const f of tsvRows(path.join(L, "one-sense.tsv"))) if (f[1] === "several") earlierSeveral.add(f[0]);
   const earlierHere = new Map<string, string[]>();
   for (const f of tsvRows(path.join(L, "here.tsv"))) (earlierHere.get(f[1]) ?? earlierHere.set(f[1], []).get(f[1])!).push(`${f[0]} "${f[2]}"`);
+  // batch 13-18: also round l of chapters 7-12 (an entry with a several-part short meaning that its rulers did not
+  // agree was one sense, or that they ruled several, stays several; pronoun and kept places do not make an entry several)
+  if (CONF.earlier.includes(7)) {
+    const L7 = path.join(WB2, "chapters-7-12", "rounds", "l-here-senses");
+    const lex7: Record<string, Entry> = JSON.parse(readFileSync(path.join(WB2, "chapters-7-12", "lexicon.json"), "utf8"));
+    const agreed = new Set(tsvRows(path.join(L7, "one-sense.tsv")).filter((f) => f[1] === "agree").map((f) => f[0]));
+    for (const f of tsvRows(path.join(L7, "one-sense.tsv"))) if (f[1] === "several") earlierSeveral.add(f[0]);
+    for (const [id, e] of Object.entries(lex7)) if (gParts(e.gloss).length > 1 && !agreed.has(id)) earlierSeveral.add(id);
+    for (const f of tsvRows(path.join(L7, "here.tsv"))) (earlierHere.get(f[1]) ?? earlierHere.set(f[1], []).get(f[1])!).push(`${f[0]} "${f[2]}"`);
+  }
   // shared entries whose general meaning a ruling found not to fit (kept, not applied): by place (check) or every place (round h)
   const keptAt = new Map<string, Set<string>>();
   for (const f of tsvRows(path.join(WB, "rounds", "f-check-rulings", "shared-kept.tsv"))) (keptAt.get(f[0]) ?? keptAt.set(f[0], new Set()).get(f[0])!).add(f[3]);
@@ -803,7 +839,7 @@ function hereNeeds() {
     const e = lex[id];
     const k = lemmaKey(e.translit);
     const kinds: string[] = [];
-    if (gParts(e.gloss).length > 1) kinds.push(earlierSeveral.has(id) ? "several (ruled several for chapters 1-6)" : "parts");
+    if (gParts(e.gloss).length > 1) kinds.push(earlierSeveral.has(id) ? `several (ruled several for chapters ${EARLIER})` : "parts");
     if (PRONOUNS.includes(k)) kinds.push("pronoun");
     if (LOADED.includes(k)) kinds.push("loaded");
     if (keptAt.has(id)) kinds.push("kept");
@@ -826,13 +862,13 @@ function herePackets(n: number) {
     for (const id of b.ids.sort()) {
       const e = lex[id];
       const nd = need.get(id)!;
-      o.push(`## ${id}  ${e.translit}  ${e.lemma}  (src ${e.src}; ${sharedAtFreeze(id) ? "SHARED with chapters 1-6: its general meaning is not changed" : "new in this batch"})`);
+      o.push(`## ${id}  ${e.translit}  ${e.lemma}  (src ${e.src}; ${sharedAtFreeze(id) ? `SHARED with chapters ${EARLIER}: its general meaning is not changed` : "new in this batch"})`);
       o.push(`needs: ${nd.kinds.join(", ")}`);
       o.push(`short meaning: ${e.gloss}`, `parts: ${gParts(e.gloss).map((p, i) => `(${i + 1}) ${p}`).join("  ")}`);
       if (e.def) o.push(`longer meaning: ${e.def}`);
       if (keptWhy.has(id)) o.push(`ruled not to fit (kept, not applied): ${keptWhy.get(id)}`);
       const eh = earlierHere.get(id) ?? [];
-      if (eh.length) o.push(`here meanings it has in chapters 1-6 (examples): ${eh.slice(0, 8).join("; ")}${eh.length > 8 ? ` ... (${eh.length})` : ""}`);
+      if (eh.length) o.push(`here meanings it has in chapters ${EARLIER} (examples): ${eh.slice(0, 8).join("; ")}${eh.length > 8 ? ` ... (${eh.length})` : ""}`);
       o.push(`places (${nd.places.length}):`, ...nd.places.map((p) => `  ${p.at} ${p.word} (${iast(p.word)})${keptAt.get(id)?.has(p.at) ? "  [kept: needs a here meaning]" : ""}`), "");
     }
     writeFileSync(path.join(LDIR(), `packet-${k + 1}.txt`), o.join("\n"));
@@ -868,7 +904,7 @@ function applyHere() {
   for (const [id, nd] of need) {
     const parts = gParts(lex[id].gloss).length;
     const sev = (parts > 1 && !oneSense.has(id)) || earlierSeveral.has(id) || several.has(id);
-    if (oneSense.has(id) && earlierSeveral.has(id)) gaps.push(`${id} ${lex[id].translit}: ruled one sense, but chapters 1-6 ruled it several`);
+    if (oneSense.has(id) && earlierSeveral.has(id)) gaps.push(`${id} ${lex[id].translit}: ruled one sense, but chapters ${EARLIER} ruled it several`);
     for (const p of nd.places) {
       const key = `${p.at} ${id}`;
       const has = set.has(key);
@@ -937,6 +973,35 @@ const hereFinal = () => {
 };
 const hereFinalMap = () => new Map(tsvRows(path.join(LDIR(), "here.tsv")).map((f) => [`${f[0]} ${f[1]}`, f[2]]));
 
+/* ---------------------------------------------------------------- batch 13-18, round m: homographs before the samples */
+
+/**
+ * test-gita-words requires homographs (entries with one spelling) to keep their own short meanings. Chapters 7-12 met
+ * that after their results and first reworded an id (cosmetic); the lesson: one word, one id. This lists, over the site's
+ * dictionary plus this batch's, every spelling with two or more entries and one wording, with this batch's places of
+ * each, so the coordinator can rule (retag places to one id in rounds/m-homographs/retag.tsv, or a gloss fix by id for a
+ * real homograph pair) BEFORE either sample is drawn.
+ */
+function homographs() {
+  const { rows, lex } = readFinal();
+  const all: Record<string, Entry> = { ...baseLex(), ...lex };
+  const places = placesOf(rows);
+  const by = new Map<string, string[]>();
+  for (const [id, e] of Object.entries(all)) by.set(e.translit, [...(by.get(e.translit) ?? []), id]);
+  const o = ["translit\tids\tglosses\tdcs\tplaces_in_this_batch"];
+  let clash = 0;
+  for (const [t, ids] of by) {
+    if (ids.length < 2) continue;
+    const gl = ids.map((i) => all[i].gloss);
+    const same = new Set(gl).size < gl.length;
+    if (!same && !ids.some((i) => places.has(i))) continue;
+    if (same) clash++;
+    o.push([t + (same ? " (SAME WORDING)" : ""), ids.join(" "), gl.join(" / "), ids.map((i) => all[i].dcs ?? "-").join(" "), ids.map((i) => `${i}: ${[...new Set(places.get(i) ?? [])].join(", ") || "-"}`).join(" || ")].join("\t"));
+  }
+  out("rounds/m-homographs/homographs.tsv", o.join("\n") + "\n");
+  console.log(`homographs: ${o.length - 1} spellings with two or more entries in use or clashing; ${clash} with one wording (to rule)`);
+}
+
 /* ---------------------------------------------------------------- ship: only when this batch's RESULTS.json says so */
 
 function ship() {
@@ -982,6 +1047,7 @@ else if (cmd === "ship") ship();
 else if (cmd === "here-packets") herePackets(Number(process.argv[3] ?? 5));
 else if (cmd === "apply-here") applyHere();
 else if (cmd === "apply-here-scan") applyHereScan();
+else if (cmd === "homographs") homographs();
 else if (cmd === "debug") {
   for (const at of process.argv.slice(3)) {
     const c = chapters().find((x) => x.ch === chOf(at))!;

@@ -1,0 +1,2344 @@
+## VA-SAN1805  saṃsad  संसद्  (src DCS; new in this batch)
+gloss: an assembly; congress
+def 1: an assembly
+def 2: congress
+def 3: session
+def 4: court of justice or of a king
+places: 13:11:3 विविक्तदेशसेवित्वमरतिर्जनसंसदि
+
+## VA-SAN1806  anyathā  अन्यथा  (src DCS; new in this batch)
+gloss: otherwise; in a different manner
+def 1: otherwise
+def 2: in a different manner
+def 3: inaccurately
+def 4: untruly
+places: 13:12:4 यदतोऽन्यथा
+
+## VA-SAN1807  anādimat  अनादिमत्  (src DCS; new in this batch)
+gloss: having no beginning
+def 1: having no beginning
+places: 13:13:3 अनादिमत्परं
+
+## VA-SAN1808  akṣi  अक्षि  (src DCS; new in this batch)
+gloss: the eye
+def 1: the eye
+places: 13:14:2 तत्सर्वतोऽक्षिशिरोमुखम्
+
+## VA-SAN1809  śrutimat  श्रुतिमत्  (src DCS; new in this batch)
+gloss: having ears; possessed of knowledge
+def 1: having ears
+def 2: possessed of knowledge
+def 3: learned
+def 4: having the Veda as source or authority
+places: 13:14:4 श्रुतिमल्लोके
+
+## VA-SAN1810  ābhāsa  आभास  (src DCS; new in this batch)
+gloss: splendour; light
+def 1: splendour
+def 2: light
+def 3: colour
+def 4: appearance
+places: 13:15:0 सर्वेन्द्रियगुणाभासं
+
+## VA-SAN1811  nirguṇa  निर्गुण  (src DCSVA; new in this batch)
+gloss: without qualities
+def 1: having no qualities
+def 2: having no cord
+def 3: bad
+def 4: vicious
+places: 13:15:4 निर्गुणं ; 13:32:0 अनादित्वान्निर्गुणत्वात्परमात्माऽयमव्ययः
+
+## VA-SAN1812  acara  अचर  (src DCSVA; new in this batch)
+gloss: immovable; unmoving
+def 1: immovable
+def 2: vegetable
+places: 13:16:1 भूतानामचरं
+
+## VA-SAN1813  cara  चर  (src DCS; new in this batch)
+gloss: moving; locomotive (as animals opposed to plants)
+def 1: moving
+def 2: locomotive (as animals opposed to plants)
+def 3: forming the retinue of any one
+def 4: movable
+places: 13:16:2 चरमेव
+
+## VA-SAN1814  sūkṣma  सूक्ष्म  (src DCSVA; new in this batch)
+gloss: subtle; minute
+def 1: minute
+def 2: small
+def 3: fine
+def 4: thin
+places: 13:16:4 सूक्ष्मत्वात्तदविज्ञेयं
+
+## VA-SAN1815  antika  अन्तिक  (src DCS; new in this batch)
+gloss: vicinity; proximity
+def 1: vicinity
+def 2: proximity
+places: 13:16:6 चान्तिके
+
+## VA-SAN1816  avibhakta  अविभक्त  (src DCSVA; new in this batch)
+gloss: undivided
+def 1: undivided
+def 2: joint (as co-heirs who have not divided their inheritance)
+def 3: unaltered
+places: 13:17:0 अविभक्तं ; 18:20:3 अविभक्तं
+
+## VA-SAN1817  vibhaj  विभज्  (src DCS; new in this batch)
+gloss: to divide; to distribute
+def 1: to divide
+def 2: to distribute
+def 3: to apportion
+def 4: to assign
+places: 13:17:3 विभक्तमिव ; 18:20:4 विभक्तेषु
+
+## VA-SAN1818  bhartṛ  भर्तृ  (src DCS; new in this batch)
+gloss: carrying; supporting
+def 1: carrying
+def 2: supporting
+places: 13:17:6 भूतभर्तृ
+
+## VA-SAN1819  grasiṣṇu  ग्रसिष्णु  (src DCS; new in this batch)
+gloss: accustomed to swallow or absorb
+def 1: accustomed to swallow or absorb
+places: 13:17:9 ग्रसिष्णु
+
+## VA-SAN1820  prabhaviṣṇu  प्रभविष्णु  (src DCSVA; new in this batch)
+gloss: powerful; originating
+def 1: = prec
+places: 13:17:10 प्रभविष्णु
+
+## VA-SAN1821  samāsatas  समासतस्  (src DCS; new in this batch)
+gloss: in a summary manner; succinctly
+def 1: in a summary manner
+def 2: succinctly
+def 3: concisely
+places: 13:19:6 समासतः
+
+## VA-SAN1822  kārya  कार्य  (src DCSVA; new in this batch)
+gloss: effect; to be done; duty
+def 1: work or business to be done
+def 2: duty
+def 3: affair
+def 4: a religious action or performance
+places: 13:21:0 कार्यकारणकर्तृत्वे ; 16:24:3 कार्याकार्यव्यवस्थितौ ; 18:22:2 कार्ये ; 18:30:4 कार्याकार्ये ; 18:31:3 कार्यं
+
+## VA-SAN1823  upadraṣṭṛ  उपद्रष्टृ  (src DCS; new in this batch)
+gloss: a looker-on; spectator
+def 1: a looker-on
+def 2: spectator
+def 3: a witness
+def 4: kritischer Zuschauer
+places: 13:23:0 उपद्रष्टाऽनुमन्ता
+
+## VA-SAN1824  anumantṛ  अनुमन्तृ  (src DCS; new in this batch)
+gloss: consenting to; permitting
+def 1: consenting to
+def 2: permitting
+places: 13:23:0 उपद्रष्टाऽनुमन्ता
+
+## VA-SAN1825  atitṝ  अतितॄ  (src DCS; new in this batch)
+gloss: to pass through or by or over; to cross
+def 1: to pass through or by or over
+def 2: to cross
+def 3: to overcome
+def 4: to escape
+places: 13:26:5 चातितरन्त्येव
+
+## VA-SAN1826  sthāvara  स्थावर  (src DCS; new in this batch)
+gloss: standing still; fixed
+def 1: standing still
+def 2: fixed
+def 3: stable
+def 4: firm
+places: 13:27:2 स्थावरजङ्गमम्
+
+## VA-SAN1827  jaṅgama  जङ्गम  (src DCS; new in this batch)
+gloss: moving; locomotive (opposed to stationary)
+def 1: moving
+def 2: locomotive (opposed to stationary)
+def 3: living
+def 4: a living being
+places: 13:27:2 स्थावरजङ्गमम्
+
+## VA-SAN1828  avinaśyat  अविनश्यत्  (src DCS; new in this batch)
+gloss: not perishing
+def 1: not perishing
+places: 13:28:5 विनश्यत्स्वविनश्यन्तं
+
+## VA-SAN1829  samavasthā  समवस्था  (src DCS; new in this batch)
+gloss: to stay; to dwell
+def 1: to stay
+def 2: to dwell
+def 3: to stand
+places: 13:29:3 समवस्थितमीश्वरम्
+
+## VA-SAN1830  hiṃs  हिंस्  (src DCS; new in this batch)
+gloss: to injure; to harm
+def 1: to injure
+def 2: to harm
+def 3: to kill
+places: 13:29:5 हिनस्त्यात्मनाऽऽत्मानं
+
+## VA-SAN1831  pṛthagbhāva  पृथग्भाव  (src DCS; new in this batch)
+gloss: separate state or condition; difference
+def 1: separate state or condition
+def 2: difference
+def 3: distinctness
+def 4: individuality
+places: 13:31:1 भूतपृथग्भावमेकस्थमनुपश्यति
+
+## VA-SAN1832  vistāra  विस्तार  (src DCS; new in this batch)
+gloss: spreading; expansion
+def 1: spreading
+def 2: expansion
+def 3: extent
+def 4: width
+places: 13:31:5 विस्तारं
+
+## VA-SAN1833  saukṣmya  सौक्ष्म्य  (src DCS; new in this batch)
+gloss: minuteness; fineness
+def 1: minuteness
+def 2: fineness
+def 3: subtlety
+places: 13:33:2 सौक्ष्म्यादाकाशं
+
+## VA-SAN1834  upalip  उपलिप्  (src DCS; new in this batch)
+gloss: to defile; to besmear (esp. with cow-dung)
+def 1: to defile
+def 2: to besmear (esp. with cow-dung)
+def 3: to smear
+def 4: to anoint
+places: 13:33:3 नोपलिप्यते ; 13:33:7 नोपलिप्यते
+
+## VA-SAN1835  kṣetrin  क्षेत्रिन्  (src DCSVA; new in this batch)
+gloss: owner of the field
+def 1: the owner of a field
+def 2: an agriculturist
+def 3: husbandman
+def 4: a husband
+places: 13:34:6 क्षेत्री
+
+## VA-SAN1836  sādharmya  साधर्म्य  (src DCS; new in this batch)
+gloss: community or equality of duty or office or properties; sameness or identity of nature
+def 1: community or equality of duty or office or properties
+def 2: sameness or identity of nature
+def 3: likeness or homogeneousness with (gen. or comp.)
+def 4: the being of the same religion
+places: 14:2:3 साधर्म्यमागताः
+
+## VA-SAN1837  dhā  धा  (src DCS; new in this batch)
+gloss: to put; to place
+def 1: to put
+def 2: to place
+def 3: to hold
+def 4: to put on (clothes)
+places: 14:3:4 दधाम्यहम्
+
+## VA-SAN1838  nirmala  निर्मल  (src DCS; new in this batch)
+gloss: spotless; unsullied
+def 1: spotless
+def 2: unsullied
+def 3: clean
+def 4: shining
+places: 14:6:2 निर्मलत्वात्प्रकाशकमनामयम् ; 14:16:3 निर्मलं
+
+## VA-SAN1839  prakāśaka  प्रकाशक  (src DCS; new in this batch)
+gloss: clear; brilliant
+def 1: clear
+def 2: brilliant
+def 3: renowned
+def 4: illuminating
+places: 14:6:2 निर्मलत्वात्प्रकाशकमनामयम्
+
+## VA-SAN1840  ātmaka  आत्मक  (src DCS; new in this batch)
+gloss: consisting of
+def 1: (ifc.) having the nature of
+places: 14:7:1 रागात्मकं ; 15:13:9 रसात्मकः ; 18:27:2 हिंसात्मकोऽशुचिः ; 18:44:3 परिचर्यात्मकं
+
+## VA-SAN1841  tṛṣṇā  तृष्णा  (src DCS; new in this batch)
+gloss: thirst; desire
+def 1: thirst
+def 2: desire
+def 3: avidity (chiefly ifc.)
+def 4: Avidity as mother of Dambha
+places: 14:7:3 तृष्णासङ्गसमुद्भवम्
+
+## VA-SAN1842  mohana  मोहन  (src DCS; new in this batch)
+gloss: confusing
+def 1: depriving of consciousness
+def 2: bewildering
+def 3: confusing
+def 4: perplexing
+places: 14:8:2 मोहनं ; 18:39:4 मोहनमात्मनः
+
+## VA-SAN1843  ālasya  आलस्य  (src DCS; new in this batch)
+gloss: idleness; sloth
+def 1: idleness
+def 2: sloth
+def 3: want of energy
+places: 14:8:4 प्रमादालस्यनिद्राभिस्तन्निबध्नाति ; 18:39:5 निद्रालस्यप्रमादोत्थं
+
+## VA-SAN1844  nidrā  निद्रा  (src DCS; new in this batch)
+gloss: sleep; slumber
+def 1: sleep
+def 2: slumber
+def 3: sleepiness
+def 4: sloth
+places: 14:8:4 प्रमादालस्यनिद्राभिस्तन्निबध्नाति ; 18:39:5 निद्रालस्यप्रमादोत्थं
+
+## VA-SAN1845  sañjay  सञ्जय्  (src DCS; new in this batch)
+gloss: to cause to be attached
+def 1: to cause to be attached
+places: 14:9:2 सञ्जयति ; 14:9:10 सञ्जयत्युत
+
+## VA-SAN1846  prakāśa  प्रकाश  (src DCS; new in this batch)
+gloss: clearness; brightness
+def 1: clearness
+def 2: brightness
+def 3: splendour
+def 4: lustre
+places: 14:11:1 देहेऽस्मिन्प्रकाश ; 14:22:1 प्रकाशं
+
+## VA-SAN1847  vivṛdh  विवृध्  (src DCS; new in this batch)
+gloss: to grow; to increase
+def 1: to grow
+def 2: to increase
+def 3: to swell
+def 4: to become large or powerful
+places: 14:11:6 विद्याद्विवृद्धं ; 14:12:6 विवृद्धे ; 14:13:7 विवृद्धे
+
+## VA-SAN1848  aśama  अशम  (src DCS; new in this batch)
+gloss: disquietude; uneasiness
+def 1: disquietude
+def 2: uneasiness
+places: 14:12:2 कर्मणामशमः
+
+## VA-SAN1849  aprakāśa  अप्रकाश  (src DCS; new in this batch)
+gloss: not shining; dark
+def 1: not shining
+def 2: dark
+def 3: not visible
+def 4: hidden
+places: 14:13:0 अप्रकाशोऽप्रवृत्तिश्च
+
+## VA-SAN1850  apravṛtti  अप्रवृत्ति  (src DCSVA; new in this batch)
+gloss: inactivity; abstaining from action
+def 1: not proceeding
+def 2: no further effect or applicability of a precept
+def 3: abstaining from action
+def 4: inertion
+places: 14:13:0 अप्रकाशोऽप्रवृत्तिश्च
+
+## VA-SAN1851  amala  अमल  (src DCS; new in this batch)
+gloss: spotless; stainless
+def 1: spotless
+def 2: stainless
+def 3: clean
+def 4: pure
+places: 14:14:8 लोकानमलान्प्रतिपद्यते
+
+## VA-SAN1852  pratipad  प्रतिपद्  (src DCS; new in this batch)
+gloss: to set foot upon; to enter
+def 1: to set foot upon
+def 2: to enter
+def 3: to go or resort to
+def 4: to arrive at
+places: 14:14:8 लोकानमलान्प्रतिपद्यते
+
+## VA-SAN1853  jaghanya  जघन्य  (src DCSVA; new in this batch)
+gloss: lowest; worst
+def 1: hindmost
+def 2: last
+def 3: latest
+def 4: worst
+places: 14:18:6 जघन्यगुणवृत्तिस्था
+
+## VA-SAN1854  vṛtti  वृत्ति  (src DCSVA; new in this batch)
+gloss: conduct; mode of life
+def 1: rolling
+def 2: rolling down (of tears)
+def 3: mode of life or conduct
+def 4: course of action
+places: 14:18:6 जघन्यगुणवृत्तिस्था
+
+## VA-SAN1855  adhas  अधस्  (src DCS; new in this batch)
+gloss: down
+def 1: below
+def 2: down
+def 3: in the lower region
+def 4: beneath
+places: 14:18:7 अधो ; 15:1:1 ऊर्ध्वमूलमधःशाखमश्वत्थं ; 15:2:0 अधश्चोर्ध्वं ; 15:2:5 अधश्च
+
+## VA-SAN1856  kartṛ  कर्तृ  (src DCS; new in this batch)
+gloss: one who makes or does or acts or effects; a doer
+def 1: one who makes or does or acts or effects
+def 2: a doer
+def 3: maker
+def 4: agent
+places: 14:19:2 कर्तारं
+
+## VA-SAN1857  draṣṭṛ  द्रष्टृ  (src DCS; new in this batch)
+gloss: seeing; perceiving
+def 1: seeing
+def 2: perceiving
+places: 14:19:4 द्रष्टाऽनुपश्यति
+
+## VA-SAN1858  liṅga  लिङ्ग  (src DCS; new in this batch)
+gloss: a mark; spot
+def 1: a mark
+def 2: spot
+def 3: sign
+def 4: token
+places: 14:21:2 कैर्लिङ्गैस्त्रीन्गुणानेतानतीतो
+
+## VA-SAN1859  kimācāra  किमाचार  (src DCS; new in this batch)
+gloss: being of what conduct or behaviour?
+def 1: being of what conduct or behaviour?
+places: 14:21:5 किमाचारः
+
+## VA-SAN1860  sampravṛt  सम्प्रवृत्  (src DCS; new in this batch)
+gloss: to come forth; to arise
+def 1: to come forth
+def 2: to arise
+def 3: to be produced from (abl.)
+def 4: to turn or think over in the mind
+places: 14:22:10 संप्रवृत्तानि
+
+## VA-SAN1861  svastha  स्वस्थ  (src DCS; new in this batch)
+gloss: self-abiding; being in one's natural state
+def 1: self-abiding
+def 2: being in one's natural state
+def 3: unmolested
+def 4: sound well
+places: 14:24:1 स्वस्थः
+
+## VA-SAN1862  saṃstuti  संस्तुति  (src DCS; new in this batch)
+gloss: praise; eulogy
+def 1: praise
+def 2: eulogy
+def 3: figuritive mode of expression
+places: 14:24:4 धीरस्तुल्यनिन्दात्मसंस्तुतिः
+
+## VA-SAN1863  pakṣa  पक्ष  (src DCSVA; new in this batch)
+gloss: side; party
+def 1: a wing
+def 2: pinion
+def 3: a symbol
+def 4: a feather
+places: 14:25:1 मित्रारिपक्षयोः
+
+## VA-SAN1864  avyabhicāra  अव्यभिचार  (src DCSVA; new in this batch)
+gloss: non-failure; unswerving
+def 1: non-failure
+def 2: absolute necessity
+def 3: conjugal fidelity
+def 4: non-transgression
+places: 14:26:2 योऽव्यभिचारेण
+
+## VA-SAN1865  sev  सेव्  (src DCSVA; new in this batch)
+gloss: serve; honour; worship
+def 1: to dwell or stay near or in
+def 2: to remain or stay at
+def 3: to live in
+def 4: to frequent
+places: 14:26:4 सेवते
+
+## VA-SAN1866  bhūya  भूय  (src DCS; new in this batch)
+gloss: becoming; being
+def 1: becoming
+def 2: being
+def 3: the state of ...
+def 4: Status
+places: 14:26:7 ब्रह्मभूयाय ; 18:53:9 ब्रह्मभूयाय
+
+## VA-SAN1867  aikāntika  ऐकान्तिक  (src DCSVA; new in this batch)
+gloss: absolute; complete
+def 1: absolute
+def 2: necessary
+def 3: complete
+def 4: exclusive
+places: 14:27:7 सुखस्यैकान्तिकस्य
+
+## VA-SAN1868  ūrdhva  ऊर्ध्व  (src DCS; new in this batch)
+gloss: upward
+def 1: rising or tending upwards
+def 2: raised
+def 3: elevated
+def 4: erected
+places: 15:1:1 ऊर्ध्वमूलमधःशाखमश्वत्थं
+
+## VA-SAN1869  mūla  मूल  (src DCS; new in this batch)
+gloss: root
+def 1: a root (of any plant or tree)
+def 2: the foot or lowest part or bottom of anything
+def 3: a radish or the root of various other plants (esp. of Arum Campanulatum)
+def 4: the edge (of the horizon)
+places: 15:1:1 ऊर्ध्वमूलमधःशाखमश्वत्थं ; 15:2:6 मूलान्यनुसन्ततानि ; 15:3:9 सुविरूढमूलमसङ्गशस्त्रेण
+
+## VA-SAN1870  parṇa  पर्ण  (src DCS; new in this batch)
+gloss: leaf
+def 1: a pinion
+def 2: feather
+def 3: wing
+def 4: a leaf (regarded as the plumage of a tree)
+places: 15:1:5 पर्णानि
+
+## VA-SAN1871  prasṛ  प्रसृ  (src DCS; new in this batch)
+gloss: spread; issue
+def 1: to move forwards
+def 2: to advance ("for" or "against")
+def 3: to proceed (lit. and fig.)
+def 4: to spring up
+places: 15:2:1 प्रसृतास्तस्य ; 15:4:13 प्रसृता
+
+## VA-SAN1872  pravāla  प्रवाल  (src DCS; new in this batch)
+gloss: branchlet
+def 1: a young shoot
+def 2: sprout
+def 3: new leaf or branch (to which feet and lips are often compared)
+def 4: coral
+places: 15:2:4 विषयप्रवालाः
+
+## VA-SAN1873  anusaṃtan  अनुसंतन्  (src DCS; new in this batch)
+gloss: extend
+def 1: to overspread
+def 2: to diffuse
+def 3: to extend everywhere
+def 4: to join on
+places: 15:2:6 मूलान्यनुसन्ततानि
+
+## VA-SAN1874  anubandhin  अनुबन्धिन्  (src DCS; new in this batch)
+gloss: connected
+def 1: connected with
+def 2: attached
+def 3: having in its train or as a consequence
+def 4: resulting
+places: 15:2:7 कर्मानुबन्धीनि
+
+## VA-SAN1875  upalabh  उपलभ्  (src DCS; new in this batch)
+gloss: perceive
+def 1: to seize
+def 2: to get possession of
+def 3: to acquire
+def 4: to receive
+places: 15:3:2 तथोपलभ्यते
+
+## VA-SAN1876  sampratiṣṭhā  सम्प्रतिष्ठा  (src DCS; new in this batch)
+gloss: foundation
+def 1: perseverance
+def 2: permanence
+def 3: continuance
+def 4: high rank or position
+places: 15:3:7 संप्रतिष्ठा
+
+## VA-SAN1877  viruh  विरुह्  (src DCS; new in this batch)
+gloss: grow; sprout
+def 1: to shoot forth
+def 2: to sprout
+def 3: to bud
+def 4: to grow (as a plant)
+places: 15:3:9 सुविरूढमूलमसङ्गशस्त्रेण
+
+## VA-SAN1878  asaṅga  असङ्ग  (src DCS; new in this batch)
+gloss: non-attachment
+def 1: non-attachment
+def 2: non-inclination
+def 3: name of a son of Yuyudhāna
+def 4: a name of Vasubandhu
+places: 15:3:9 सुविरूढमूलमसङ्गशस्त्रेण
+
+## VA-SAN1879  parimārg  परिमार्ग्  (src DCS; new in this batch)
+gloss: search
+def 1: to search for
+places: 15:4:2 तत्परिमार्गितव्यम्
+
+## VA-SAN1880  nirmāna  निर्मान  (src DCS; new in this batch)
+gloss: prideless
+def 1: without self-confidence
+def 2: free from pride
+places: 15:5:0 निर्मानमोहा
+
+## VA-SAN1881  bhāsay  भासय्  (src DCS; new in this batch)
+gloss: light
+def 1: to make shine
+def 2: to illuminate
+def 3: to show
+def 4: to make evident
+places: 15:6:1 तद्भासयते ; 15:12:2 जगद्भासयतेऽखिलम्
+
+## VA-SAN1882  ṣaṣṭha  षष्ठ  (src DCS; new in this batch)
+gloss: sixth
+def 1: sixth
+places: 15:7:4 मनःषष्ठानीन्द्रियाणि
+
+## VA-SAN1883  kṛṣ  कृष्  (src DCS; new in this batch)
+gloss: pull
+def 1: to draw
+def 2: to drag
+def 3: to tear
+def 4: to lead (an army)
+places: 15:7:6 कर्षति
+
+## VA-SAN1884  utkram  उत्क्रम्  (src DCS; new in this batch)
+gloss: leave
+def 1: to step up
+def 2: to go up
+def 3: to ascend
+def 4: to step out
+places: 15:8:2 यच्चाप्युत्क्रामतीश्वरः ; 15:10:0 उत्क्रामन्तं
+
+## VA-SAN1885  sparśana  स्पर्शन  (src DCS; new in this batch)
+gloss: touch
+def 1: the act of touching
+def 2: touch
+def 3: contact
+def 4: sensation
+places: 15:9:2 स्पर्शनं
+
+## VA-SAN1886  rasana  रसन  (src DCS; new in this batch)
+gloss: taste
+def 1: tasting
+def 2: taste
+def 3: flavour
+def 4: savour
+places: 15:9:4 रसनं
+
+## VA-SAN1887  ghrāṇa  घ्राण  (src DCS; new in this batch)
+gloss: smell
+def 1: smelling
+def 2: perception of odour
+def 3: smell
+def 4: odour
+places: 15:9:5 घ्राणमेव
+
+## VA-SAN1888  upasev  उपसेव्  (src DCS; new in this batch)
+gloss: partake
+def 1: to frequent
+def 2: to visit
+def 3: to abide or stay at (a place)
+def 4: to stay with a person
+places: 15:9:9 विषयानुपसेवते
+
+## VA-SAN1889  akṛtātman  अकृतात्मन्  (src DCSVA; new in this batch)
+gloss: having an unformed mind
+def 1: having an unformed mind
+def 2: not yet identified with the supreme spirit
+places: 15:11:3 यतन्तोऽप्यकृतात्मानो
+
+## VA-SAN1890  candramas  चन्द्रमस्  (src DCS; new in this batch)
+gloss: moon
+def 1: the moon
+def 2: the deity of the moon
+def 3: name of a hero
+def 4: a kind of Soma
+places: 15:12:3 यच्चन्द्रमसि
+
+## VA-SAN1891  ojas  ओजस्  (src DCS; new in this batch)
+gloss: strength
+def 1: bodily strength
+def 2: vigour
+def 3: energy
+def 4: ability
+places: 15:13:3 धारयाम्यहमोजसा
+
+## VA-SAN1892  puṣ  पुष्  (src DCS; new in this batch)
+gloss: foster
+def 1: to be nourished
+def 2: to thrive
+def 3: to flourish
+def 4: to prosper (rarely in later language)
+places: 15:13:4 पुष्णामि
+
+## VA-SAN1893  oṣadhi  ओषधि  (src DCS; new in this batch)
+gloss: plant
+def 1: a herb
+def 2: plant
+def 3: simple
+def 4: any medicinal herb
+places: 15:13:5 चौषधीः
+
+## VA-SAN1894  soma  सोम  (src DCS; new in this batch)
+gloss: Soma
+def 1: juice
+def 2: extract
+def 3: (esp.) the juice of the Soma plant
+def 4: the Soma plant itself
+places: 15:13:7 सोमो
+
+## VA-SAN1895  vaiśvānara  वैश्वानर  (src DCS; new in this batch)
+gloss: fire
+def 1: name of Agni or Fire
+def 2: a particular Agni
+def 3: the fire of digestion
+def 4: the sun
+places: 15:14:1 वैश्वानरो
+
+## VA-SAN1896  prāṇin  प्राणिन्  (src DCS; new in this batch)
+gloss: being
+def 1: a living or sentient being
+def 2: living creature
+def 3: animal or man
+places: 15:14:3 प्राणिनां
+
+## VA-SAN1897  samāyuj  समायुज्  (src DCS; new in this batch)
+gloss: connect
+def 1: to join or fasten together
+def 2: to join
+def 3: to prepare
+def 4: to make ready
+places: 15:14:5 प्राणापानसमायुक्तः
+
+## VA-SAN1898  saṃniviś  संनिविश्  (src DCS; new in this batch)
+gloss: enter
+def 1: to sit or settle down together with
+def 2: to have intercourse or intimate connection with (instr.)
+def 3: to enter
+places: 15:15:3 सन्निविष्टो
+
+## VA-SAN1899  apohana  अपोहन  (src DCSVA; new in this batch)
+gloss: removal; driving away
+def 1: denying
+def 2: driving away
+def 3: reasoning
+def 4: judgment
+places: 15:15:5 स्मृतिर्ज्ञानमपोहनं
+
+## VA-SAN1900  vedānta  वेदान्त  (src DCS; new in this batch)
+gloss: Vedānta
+def 1: end of the Veda (= "complete knowledge of the Veda")
+def 2: name of the second and most important part of the Mīmāṃsā or third of the three great divisions of Hindū philosophy
+places: 15:15:10 वेदान्तकृद्वेदविदेव
+
+## VA-SAN1901  dvi  द्वि  (src DCS; new in this batch)
+gloss: two
+def 1: two
+places: 15:16:0 द्वाविमौ ; 16:6:0 द्वौ
+
+## VA-SAN1902  bhṛ  भृ  (src DCS; new in this batch)
+gloss: support
+def 1: to bear
+def 2: to carry
+def 3: to convey
+def 4: to hold
+places: 15:17:5 बिभर्त्यव्यय
+
+## VA-SAN1903  prath  प्रथ्  (src DCS; new in this batch)
+gloss: be known
+def 1: to spread
+def 2: to extend
+def 3: to become larger or wider
+def 4: to increase
+places: 15:18:6 प्रथितः
+
+## VA-SAN1904  śāstra  शास्त्र  (src DCS; new in this batch)
+gloss: Śāstra
+def 1: an order
+def 2: command
+def 3: precept
+def 4: rule
+places: 15:20:2 शास्त्रमिदमुक्तं ; 16:23:1 शास्त्रविधिमुत्सृज्य ; 16:24:0 तस्माच्छास्त्रं ; 16:24:5 शास्त्रविधानोक्तं ; 17:1:3 शास्त्रविधिमुत्सृज्य ; 17:5:0 अशास्त्रविहितं
+
+## VA-SAN1905  kṛtakṛtya  कृतकृत्य  (src DCS; new in this batch)
+gloss: one who has done his duty or accomplished a business; one who has attained any object or purpose
+def 1: one who has done his duty or accomplished a business
+def 2: one who has attained any object or purpose
+def 3: contented
+def 4: satisfied with
+places: 15:20:6 स्यात्कृतकृत्यश्च
+
+## VA-SAN1906  saṃśuddhi  संशुद्धि  (src DCS; new in this batch)
+gloss: perfect purification or purity (also in a ritual sense); cleaning (the body)
+def 1: perfect purification or purity (also in a ritual sense)
+def 2: cleaning (the body)
+def 3: acquittal
+def 4: acquittance
+places: 16:1:2 सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः ; 17:16:3 भावसंशुद्धिरित्येतत्तपो
+
+## VA-SAN1907  vyavasthiti  व्यवस्थिति  (src DCSVA; new in this batch)
+gloss: steadfastness; determination
+def 1: staying
+def 2: stay
+def 3: position
+places: 16:1:2 सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः ; 16:24:3 कार्याकार्यव्यवस्थितौ
+
+## VA-SAN1908  akrodha  अक्रोध  (src DCS; new in this batch)
+gloss: suppression of anger
+def 1: suppression of anger
+places: 16:2:1 सत्यमक्रोधस्त्यागः
+
+## VA-SAN1909  paiśuna  पैशुन  (src DCS; new in this batch)
+gloss: tale-bearing; backbiting
+def 1: tale-bearing
+def 2: backbiting
+def 3: calumny
+def 4: malignity
+places: 16:2:2 शान्तिरपैशुनम्
+
+## VA-SAN1910  dayā  दया  (src DCS; new in this batch)
+gloss: sympathy; compassion
+def 1: sympathy
+def 2: compassion
+def 3: pity for
+def 4: Pity (daughter of Dakṣa and mother of Abhaya)
+places: 16:2:3 दया
+
+## VA-SAN1911  aloluptva  अलोलुप्त्व  (src DCS; new in this batch)
+gloss: freedom from any desire
+def 1: freedom from any desire
+places: 16:2:4 भूतेष्वलोलुप्त्वं
+
+## VA-SAN1912  mārdava  मार्दव  (src DCS; new in this batch)
+gloss: softness (lit. and fig.); pliancy
+def 1: softness (lit. and fig.)
+def 2: pliancy
+def 3: weakness
+def 4: gentleness
+places: 16:2:5 मार्दवं
+
+## VA-SAN1913  hrī  ह्री  (src DCS; new in this batch)
+gloss: shame; modesty
+def 1: shame
+def 2: modesty
+def 3: shyness
+def 4: timidity
+places: 16:2:6 ह्रीरचापलम्
+
+## VA-SAN1914  acāpala  अचापल  (src DCS; new in this batch)
+gloss: constancy
+def 1: constancy
+places: 16:2:6 ह्रीरचापलम्
+
+## VA-SAN1915  adroha  अद्रोह  (src DCS; new in this batch)
+gloss: freedom from malice or treachery
+def 1: freedom from malice or treachery
+places: 16:3:3 शौचमद्रोहो
+
+## VA-SAN1916  atimānin  अतिमानिन्  (src DCS; new in this batch)
+gloss: very haughty
+def 1: very haughty
+places: 16:3:4 नातिमानिता
+
+## VA-SAN1917  sampad  सम्पद्  (src DCSVA; new in this batch)
+gloss: endowment; excellence
+def 1: success
+def 2: accomplishment
+def 3: completion
+def 4: fulfilment
+places: 16:3:6 सम्पदं ; 16:4:8 सम्पदमासुरीम् ; 16:5:1 सम्पद्विमोक्षाय ; 16:5:6 सम्पदं
+
+## VA-SAN1918  dambha  दम्भ  (src DCS; new in this batch)
+gloss: deceit; fraud
+def 1: deceit
+def 2: fraud
+def 3: feigning
+def 4: hypocrisy
+places: 16:4:0 दम्भो ; 16:10:2 दम्भमानमदान्विताः ; 16:17:5 दम्भेनाविधिपूर्वकम् ; 17:5:6 दम्भाहङ्कारसंयुक्ताः ; 17:12:3 दम्भार्थमपि ; 17:18:2 दम्भेन
+
+## VA-SAN1919  darpa  दर्प  (src DCS; new in this batch)
+gloss: arrogance
+def 1: pride
+def 2: arrogance
+def 3: haughtiness
+def 4: insolence
+places: 16:4:1 दर्पोऽभिमानश्च ; 16:18:2 दर्पं ; 18:53:2 दर्पं
+
+## VA-SAN1920  abhimāna  अभिमान  (src DCSVA; new in this batch)
+gloss: pride; self-conceit
+def 1: intention to injure
+def 2: insidiousness
+def 3: high opinion of one's self
+def 4: self-conceit
+places: 16:4:1 दर्पोऽभिमानश्च
+
+## VA-SAN1921  pāruṣya  पारुष्य  (src DCSVA; new in this batch)
+gloss: harshness
+def 1: roughness
+def 2: shagginess
+def 3: dishevelled state (of the hair)
+def 4: harshness (esp. of language)
+places: 16:4:3 पारुष्यमेव
+
+## VA-SAN1922  vimokṣa  विमोक्ष  (src DCS; new in this batch)
+gloss: the being loosened or undone; release
+def 1: the being loosened or undone
+def 2: release
+def 3: deliverance from (abl. or comp.)
+def 4: liberation of the soul
+places: 16:5:1 सम्पद्विमोक्षाय
+
+## VA-SAN1923  nibandha  निबन्ध  (src DCS; new in this batch)
+gloss: binding on; tying
+def 1: binding on
+def 2: tying
+def 3: fastening
+def 4: chain
+places: 16:5:2 निबन्धायासुरी
+
+## VA-SAN1924  nivṛtti  निवृत्ति  (src DCSVA; new in this batch)
+gloss: cessation; abstaining
+def 1: returning
+def 2: return
+def 3: ceasing
+def 4: cessation
+places: 16:7:2 निवृत्तिं ; 18:30:2 निवृत्तिं
+
+## VA-SAN1925  asatya  असत्य  (src DCS; new in this batch)
+gloss: untrue; false
+def 1: untrue
+def 2: false
+def 3: lying
+places: 16:8:0 असत्यमप्रतिष्ठं
+
+## VA-SAN1926  anīśvara  अनीश्वर  (src DCSVA; new in this batch)
+gloss: without a lord; godless
+def 1: without a superior
+def 2: unchecked
+def 3: paramount
+def 4: without power
+places: 16:8:2 जगदाहुरनीश्वरम्
+
+## VA-SAN1927  haituka  हैतुक  (src DCS; new in this batch)
+gloss: having a cause or reason; founded on some motive
+def 1: having a cause or reason
+def 2: founded on some motive
+def 3: caused by
+def 4: dependent on
+places: 16:8:4 किमन्यत्कामहैतुकम्
+
+## VA-SAN1928  dṛṣṭi  दृष्टि  (src DCS; new in this batch)
+gloss: seeing; viewing
+def 1: seeing
+def 2: viewing
+def 3: beholding
+def 4: sight
+places: 16:9:1 दृष्टिमवष्टभ्य
+
+## VA-SAN1929  alpabuddhi  अल्पबुद्धि  (src DCS; new in this batch)
+gloss: weak-minded; unwise
+def 1: weak-minded
+def 2: unwise
+def 3: silly
+places: 16:9:2 नष्टात्मानोऽल्पबुद्धयः
+
+## VA-SAN1930  mada  मद  (src DCSVA; new in this batch)
+gloss: arrogance; intoxication
+def 1: hilarity
+def 2: rapture
+def 3: excitement
+def 4: inspiration
+places: 16:10:2 दम्भमानमदान्विताः ; 16:17:2 धनमानमदान्विताः ; 18:35:5 मदमेव
+
+## VA-SAN1931  grāha  ग्राह  (src DCS; new in this batch)
+gloss: notion
+def 1: a rapacious animal living in fresh or sea water
+def 2: any large fish or marine animal
+def 3: Gangetic alligator
+def 4: water elephant
+places: 16:10:3 मोहाद्‌गृहीत्वाऽसद्ग्राहान्प्रवर्तन्तेऽशुचिव्रताः ; 17:19:0 मूढग्राहेणात्मनो
+
+## VA-SAN1932  aśuci  अशुचि  (src DCS; new in this batch)
+gloss: impure; foul
+def 1: impure
+def 2: foul
+places: 16:10:3 मोहाद्‌गृहीत्वाऽसद्ग्राहान्प्रवर्तन्तेऽशुचिव्रताः ; 16:16:5 नरकेऽशुचौ ; 18:27:2 हिंसात्मकोऽशुचिः
+
+## VA-SAN1933  cintā  चिन्ता  (src DCS; new in this batch)
+gloss: thought; care
+def 1: thought
+def 2: care
+def 3: anxiety
+def 4: anxious thought about
+places: 16:11:0 चिन्तामपरिमेयां
+
+## VA-SAN1934  aparimeya  अपरिमेय  (src DCS; new in this batch)
+gloss: immeasurable; illimitable
+def 1: immeasurable
+def 2: illimitable
+places: 16:11:0 चिन्तामपरिमेयां
+
+## VA-SAN1935  upabhoga  उपभोग  (src DCS; new in this batch)
+gloss: enjoyment; eating
+def 1: enjoyment
+def 2: eating
+def 3: consuming
+def 4: using
+places: 16:11:3 कामोपभोगपरमा
+
+## VA-SAN1936  etāvat  एतावत्  (src DCS; new in this batch)
+gloss: so great; so much
+def 1: so great
+def 2: so much
+def 3: so many
+def 4: of such a measure or compass
+places: 16:11:4 एतावदिति
+
+## VA-SAN1937  pāśa  पाश  (src DCS; new in this batch)
+gloss: a snare; trap
+def 1: a snare
+def 2: trap
+def 3: noose
+def 4: tie
+places: 16:12:0 आशापाशशतैर्बद्धाः
+
+## VA-SAN1938  śata  शत  (src DCS; new in this batch)
+gloss: a hundred; any very large number
+def 1: a hundred
+def 2: any very large number
+def 3: name of a measure
+places: 16:12:0 आशापाशशतैर्बद्धाः
+
+## VA-SAN1939  anyāya  अन्याय  (src DCS; new in this batch)
+gloss: unjust or unlawful action; impropriety
+def 1: unjust or unlawful action
+def 2: impropriety
+def 3: indecorum
+def 4: irregularity
+places: 16:12:3 कामभोगार्थमन्यायेनार्थसञ्चयान्
+
+## VA-SAN1940  saṃcaya  संचय  (src DCS; new in this batch)
+gloss: collection; gathering
+def 1: collection
+def 2: gathering
+def 3: accumulation
+def 4: heap
+places: 16:12:3 कामभोगार्थमन्यायेनार्थसञ्चयान्
+
+## VA-SAN1941  manoratha  मनोरथ  (src DCS; new in this batch)
+gloss: a wish; desire
+def 1: a wish
+def 2: desire
+def 3: fancy
+def 4: illusion
+places: 16:13:4 मनोरथम्
+
+## VA-SAN1942  bhogin  भोगिन्  (src DCS; new in this batch)
+gloss: enjoying; eating
+def 1: enjoying
+def 2: eating
+def 3: having or offering enjoyments
+def 4: devoted to enjoyments
+places: 16:14:6 भोगी
+
+## VA-SAN1943  āḍhya  आढ्य  (src DCS; new in this batch)
+gloss: opulent; wealthy
+def 1: opulent
+def 2: wealthy
+def 3: rich
+def 4: rich or abounding in
+places: 16:15:0 आढ्योऽभिजनवानस्मि
+
+## VA-SAN1944  abhijanavat  अभिजनवत्  (src DCS; new in this batch)
+gloss: of noble descent
+def 1: of noble descent
+places: 16:15:0 आढ्योऽभिजनवानस्मि
+
+## VA-SAN1945  mud  मुद्  (src DCS; new in this batch)
+gloss: to be merry or glad or happy; to rejoice
+def 1: to be merry or glad or happy
+def 2: to rejoice
+def 3: to delight in (instr. or loc.)
+places: 16:15:6 मोदिष्य
+
+## VA-SAN1946  vibhram  विभ्रम्  (src DCSVA; new in this batch)
+gloss: be confused; be bewildered
+def 1: to wander or roam or fly about
+def 2: to roll
+def 3: to hover
+def 4: to whirl
+places: 16:16:0 अनेकचित्तविभ्रान्ता
+
+## VA-SAN1947  jāla  जाल  (src DCSVA; new in this batch)
+gloss: net; snare
+def 1: a net
+def 2: a hairnet
+def 3: a net (fig.)
+def 4: snare
+places: 16:16:1 मोहजालसमावृताः
+
+## VA-SAN1948  stambh  स्तम्भ्  (src DCSVA; new in this batch)
+gloss: be stiff; be obstinate
+def 1: to fix firmly
+def 2: to support
+def 3: to sustain
+def 4: to prop (esp. the heavens)
+places: 16:17:1 स्तब्धा ; 18:28:2 स्तब्धः
+
+## VA-SAN1949  nāman  नामन्  (src DCSVA; new in this batch)
+gloss: name
+def 1: a characteristic mark or sign
+def 2: form
+def 3: nature
+def 4: kind
+places: 16:17:4 नामयज्ञैस्ते
+
+## VA-SAN1950  vidhi  विधि  (src DCS; new in this batch)
+gloss: a rule; formula
+def 1: a rule
+def 2: formula
+def 3: injunction
+def 4: ordinance
+places: 16:17:5 दम्भेनाविधिपूर्वकम् ; 16:23:1 शास्त्रविधिमुत्सृज्य ; 17:1:3 शास्त्रविधिमुत्सृज्य ; 17:11:1 विधिदृष्टोय ; 17:13:0 विधिहीनमसृष्टान्नं
+
+## VA-SAN1951  saṃśri  संश्रि  (src DCSVA; new in this batch)
+gloss: resort to; cling to
+def 1: to join together with
+def 2: to furnish with
+def 3: to join or attach one's self to
+def 4: to go for refuge or succour to
+places: 16:18:6 संश्रिताः
+
+## VA-SAN1952  pradviṣ  प्रद्विष्  (src DCS; new in this batch)
+gloss: to feel dislike or repugnance for; to hate
+def 1: to feel dislike or repugnance for
+def 2: to hate
+def 3: to show one's hatred against (acc.)
+places: 16:18:8 प्रद्विषन्तोऽभ्यसूयकाः
+
+## VA-SAN1953  abhyasūyaka  अभ्यसूयक  (src DCSVA; new in this batch)
+gloss: envious; indignant
+def 1: indignant
+places: 16:18:8 प्रद्विषन्तोऽभ्यसूयकाः
+
+## VA-SAN1954  krūra  क्रूर  (src DCSVA; new in this batch)
+gloss: cruel; ferocious
+def 1: wounded
+def 2: sore
+def 3: cruel
+def 4: ferocious
+places: 16:19:2 क्रूरान्संसारेषु
+
+## VA-SAN1955  kṣip  क्षिप्  (src DCS; new in this batch)
+gloss: to throw; to cast
+def 1: to throw
+def 2: to cast
+def 3: to send
+def 4: to despatch
+places: 16:19:4 क्षिपाम्यजस्रमशुभानासुरीष्वेव
+
+## VA-SAN1956  ajasram  अजस्रम्  (src DCS; new in this batch)
+gloss: perpetually; for ever
+def 1: perpetually
+def 2: for ever
+def 3: ever
+places: 16:19:4 क्षिपाम्यजस्रमशुभानासुरीष्वेव
+
+## VA-SAN1957  trividha  त्रिविध  (src DCS; new in this batch)
+gloss: of 3 kinds; triple
+def 1: of 3 kinds
+def 2: triple
+def 3: threefold
+places: 16:21:0 त्रिविधं ; 17:2:1 त्रिविधा ; 17:7:2 त्रिविधो ; 17:17:3 तपस्तत्त्रिविधं ; 17:23:3 ब्रह्मणस्त्रिविधः ; 18:4:9 त्रिविधः ; 18:12:3 त्रिविधं ; 18:18:3 त्रिविधा ; 18:18:8 त्रिविधः ; 18:29:2 गुणतस्त्रिविधं ; 18:36:2 त्रिविधं
+
+## VA-SAN1958  traya  त्रय  (src DCSVA; new in this batch)
+gloss: triad; set of three
+def 1: a triad (chiefly ifc.)
+def 2: [medic.] = saṃnipāta
+places: 16:21:6 लोभस्तस्मादेतत्त्रयं
+
+## VA-SAN1959  akārya  अकार्य  (src DCSVA; new in this batch)
+gloss: not to be done; wrong act
+def 1: criminal action
+places: 16:24:3 कार्याकार्यव्यवस्थितौ ; 18:30:4 कार्याकार्ये ; 18:31:4 चाकार्यमेव
+
+## VA-SAN1960  vidhāna  विधान  (src DCS; new in this batch)
+gloss: order; measure
+def 1: order
+def 2: measure
+def 3: disposition
+def 4: arrangement
+places: 16:24:5 शास्त्रविधानोक्तं ; 17:24:3 विधानोक्ताः
+
+## VA-SAN1961  āho  आहो  (src DCSVA; new in this batch)
+gloss: or (in questions)
+def 1: uve!
+places: 17:1:11 सत्त्वमाहो
+
+## VA-SAN1962  anurūpa  अनुरूप  (src DCS; new in this batch)
+gloss: following the form; conformable
+def 1: following the form
+def 2: conformable
+def 3: corresponding
+def 4: like
+places: 17:3:0 सत्त्वानुरूपा
+
+## VA-SAN1963  preta  प्रेत  (src DCS; new in this batch)
+gloss: the spirit of a dead person (esp. before obsequial rites are performed); a ghost
+def 1: the spirit of a dead person (esp. before obsequial rites are performed)
+def 2: a ghost
+def 3: an evil being
+places: 17:4:4 प्रेतान्भूतगणांश्चान्ये
+
+## VA-SAN1964  saṃyuj  संयुज्  (src DCS; new in this batch)
+gloss: to join or attach together; to conjoin
+def 1: to join or attach together
+def 2: to conjoin
+def 3: to connect
+def 4: to combine
+places: 17:5:6 दम्भाहङ्कारसंयुक्ताः
+
+## VA-SAN1965  karśay  कर्शय्  (src DCSVA; new in this batch)
+gloss: emaciate; torment
+def 1: to emaciate
+def 2: schlecht behandeln
+def 3: vermindern
+places: 17:6:0 कर्शयन्तः
+
+## VA-SAN1966  āyus  आयुस्  (src DCS; new in this batch)
+gloss: life; vital power
+def 1: life
+def 2: vital power
+def 3: vigour
+def 4: health
+places: 17:8:0 आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः
+
+## VA-SAN1967  ārogya  आरोग्य  (src DCS; new in this batch)
+gloss: freedom from disease; health
+def 1: freedom from disease
+def 2: health
+def 3: a particular ceremony
+places: 17:8:0 आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः
+
+## VA-SAN1968  vivardhana  विवर्धन  (src DCS; new in this batch)
+gloss: augmenting; increasing
+def 1: augmenting
+def 2: increasing
+def 3: promoting
+places: 17:8:0 आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः
+
+## VA-SAN1969  rasya  रस्य  (src DCS; new in this batch)
+gloss: juicy; tasty
+def 1: juicy
+def 2: tasty
+def 3: savoury
+def 4: palatable
+places: 17:8:1 रस्याः
+
+## VA-SAN1970  snih  स्निह्  (src DCSVA; new in this batch)
+gloss: be sticky; be oily
+def 1: to be adhesive
+def 2: to be attached to
+places: 17:8:2 स्निग्धाः
+
+## VA-SAN1971  hṛdya  हृद्य  (src DCSVA; new in this batch)
+gloss: pleasing; dear to the heart
+def 1: being in the heart
+def 2: internal
+def 3: inward
+def 4: inmost
+places: 17:8:4 हृद्या
+
+## VA-SAN1972  kaṭu  कटु  (src DCS; new in this batch)
+gloss: pungent; acrid
+def 1: pungent
+def 2: acrid
+def 3: sharp (one of the six kinds of flavour)
+def 4: pungent
+places: 17:9:0 कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः
+
+## VA-SAN1973  amla  अम्ल  (src DCS; new in this batch)
+gloss: sour; acid
+def 1: sour
+def 2: acid
+places: 17:9:0 कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः
+
+## VA-SAN1974  lavaṇa  लवण  (src DCS; new in this batch)
+gloss: saline; salt
+def 1: saline
+def 2: salt
+def 3: briny
+def 4: tasteful
+places: 17:9:0 कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः
+
+## VA-SAN1975  uṣṇa  उष्ण  (src DCS; new in this batch)
+gloss: hot; warm
+def 1: hot
+def 2: warm
+def 3: passionate
+def 4: pungent
+places: 17:9:0 कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः
+
+## VA-SAN1976  tīkṣṇa  तीक्ष्ण  (src DCS; new in this batch)
+gloss: sharp; hot
+def 1: sharp
+def 2: hot
+def 3: fiery
+def 4: acid
+places: 17:9:0 कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः
+
+## VA-SAN1977  rūkṣa  रूक्ष  (src DCS; new in this batch)
+gloss: rough; dry
+def 1: rough
+def 2: dry
+def 3: arid
+def 4: dreary
+places: 17:9:0 कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः
+
+## VA-SAN1978  vidāhin  विदाहिन्  (src DCS; new in this batch)
+gloss: burning; scorching
+def 1: burning
+def 2: scorching
+def 3: pungent
+def 4: acrid
+places: 17:9:0 कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः
+
+## VA-SAN1979  āmaya  आमय  (src DCS; new in this batch)
+gloss: sickness; disease
+def 1: sickness
+def 2: disease
+def 3: indigestion
+places: 17:9:3 दुःखशोकामयप्रदाः
+
+## VA-SAN1980  yātayāma  यातयाम  (src DCS; new in this batch)
+gloss: used; spoiled
+def 1: used
+def 2: spoiled
+def 3: useless
+def 4: rejected
+places: 17:10:0 यातयामं
+
+## VA-SAN1981  pūti  पूति  (src DCS; new in this batch)
+gloss: putrid; foul-smelling
+def 1: putrid
+def 2: foul-smelling
+def 3: stinking
+def 4: fetid
+places: 17:10:2 पूति
+
+## VA-SAN1982  parivas  परिवस्  (src DCSVA; new in this batch)
+gloss: abide; stay overnight
+def 1: to put on
+def 2: to assume
+def 3: to surround
+def 4: to attend
+places: 17:10:3 पर्युषितं
+
+## VA-SAN1983  ucchiṣ  उच्छिष्  (src DCS; new in this batch)
+gloss: to leave as a remainder; to be impure
+def 1: to leave as a remainder
+def 2: to be impure
+def 3: to be impure with the remnants of food
+def 4: to be passed over
+places: 17:10:6 उच्छिष्टमपि
+
+## VA-SAN1984  amedhya  अमेध्य  (src DCS; new in this batch)
+gloss: not able or not allowed to sacrifice; not fit for sacrifice
+def 1: not able or not allowed to sacrifice
+def 2: not fit for sacrifice
+def 3: impure
+def 4: unholy
+places: 17:10:7 चामेध्यं
+
+## VA-SAN1985  ākāṅkṣin  आकाङ्क्षिन्  (src DCS; new in this batch)
+gloss: ifc. wishing; desirous
+def 1: ifc. wishing
+def 2: desirous
+def 3: hoping
+def 4: expecting
+places: 17:11:0 अफलाकाङ्क्षिभिर्यज्ञो ; 17:17:5 अफलाकाङ्क्षिभिर्युक्तैः ; 18:34:6 फलाकाङ्क्षी
+
+## VA-SAN1986  abhisaṃdhā  अभिसंधा  (src DCSVA; new in this batch)
+gloss: aim at; have in view
+def 1: to snap at (acc.) for devouring
+def 2: to take aim at (dat. or acc.)
+def 3: to aim at
+def 4: to have in view
+places: 17:12:0 अभिसन्धाय ; 17:25:0 तदित्यनभिसन्धाय
+
+## VA-SAN1987  adakṣiṇa  अदक्षिण  (src DCSVA; new in this batch)
+gloss: without fee to priests
+def 1: not dexterous
+def 2: not handy
+def 3: not right
+def 4: left
+places: 17:13:1 मन्त्रहीनमदक्षिणम्
+
+## VA-SAN1988  virah  विरह्  (src DCS; new in this batch)
+gloss: to give up; to lack sth.
+def 1: to give up
+def 2: to lack sth.
+places: 17:13:2 श्रद्धाविरहितं
+
+## VA-SAN1989  paricakṣ  परिचक्ष्  (src DCSVA; new in this batch)
+gloss: call; name
+def 1: to overlook
+def 2: to pass over
+def 3: to despise
+def 4: to reject
+places: 17:13:5 परिचक्षते ; 17:17:7 परिचक्षते
+
+## VA-SAN1990  dvija  द्विज  (src DCS; new in this batch)
+gloss: a man of any one of the first 3 classes; any Āryan
+def 1: a man of any one of the first 3 classes
+def 2: any Āryan
+def 3: a Brāhman (re-born through investiture with the sacred thread)
+def 4: a bird or any oviparous animal (appearing first as an egg)
+places: 17:14:0 देवद्विजगुरुप्राज्ञपूजनं
+
+## VA-SAN1991  prājña  प्राज्ञ  (src DCS; new in this batch)
+gloss: intellectual; intelligent
+def 1: intellectual
+def 2: intelligent
+places: 17:14:0 देवद्विजगुरुप्राज्ञपूजनं
+
+## VA-SAN1992  pūjana  पूजन  (src DCS; new in this batch)
+gloss: reverencing; honouring
+def 1: reverencing
+def 2: honouring
+def 3: worship
+def 4: respect
+places: 17:14:0 देवद्विजगुरुप्राज्ञपूजनं
+
+## VA-SAN1993  satya  सत्य  (src DCS; new in this batch)
+gloss: true; real
+def 1: true
+def 2: real
+def 3: actual
+def 4: genuine
+places: 17:15:2 सत्यं
+
+## VA-SAN1994  hita  हित  (src DCSVA; new in this batch)
+gloss: beneficial; benefit
+def 1: put
+def 2: laid upon
+def 3: situated in
+def 4: established
+places: 17:15:3 प्रियहितं ; 18:64:12 हितम्
+
+## VA-SAN1995  abhyasana  अभ्यसन  (src DCS; new in this batch)
+gloss: practice; exercise
+def 1: practice
+def 2: exercise
+places: 17:15:6 स्वाध्यायाभ्यसनं
+
+## VA-SAN1996  satkāra  सत्कार  (src DCS; new in this batch)
+gloss: kind treatment; honour
+def 1: kind treatment
+def 2: honour
+def 3: favour
+def 4: reverence
+places: 17:18:0 सत्कारमानपूजार्थं
+
+## VA-SAN1997  adhruva  अध्रुव  (src DCS; new in this batch)
+gloss: not firm; mobile
+def 1: not firm
+def 2: mobile
+places: 17:18:9 चलमध्रुवम्
+
+## VA-SAN1998  pīḍā  पीडा  (src DCS; new in this batch)
+gloss: pain; suffering
+def 1: pain
+def 2: suffering
+def 3: annoyance
+def 4: harm
+places: 17:19:1 यत्पीडया
+
+## VA-SAN1999  utsādana  उत्सादन  (src DCSVA; new in this batch)
+gloss: destroying; ruin
+def 1: putting away or aside
+def 2: suspending
+def 3: interrupting
+def 4: omitting
+places: 17:19:4 परस्योत्सादनार्थं
+
+## VA-SAN2000  anupakārin  अनुपकारिन्  (src DCSVA; new in this batch)
+gloss: one making no return
+def 1: not assisting
+def 2: disobliging
+def 3: ungrateful
+def 4: not making a return for benefits received
+places: 17:20:2 दीयतेऽनुपकारिणे
+
+## VA-SAN2001  pātra  पात्र  (src DCSVA; new in this batch)
+gloss: worthy recipient; vessel
+def 1: a drinking-vessel
+def 2: goblet
+def 3: bowl
+def 4: cup
+places: 17:20:6 पात्रे
+
+## VA-SAN2002  pratyupakāra  प्रत्युपकार  (src DCS; new in this batch)
+gloss: returning a service or favour; gratitude
+def 1: returning a service or favour
+def 2: gratitude
+places: 17:21:1 प्रत्युपकारार्थं
+
+## VA-SAN2003  uddiś  उद्दिश्  (src DCS; new in this batch)
+gloss: intend
+def 1: to show or direct towards
+def 2: to point out
+def 3: to signify
+def 4: to declare
+places: 17:21:2 फलमुद्दिश्य
+
+## VA-SAN2004  parikliś  परिक्लिश्  (src DCSVA; new in this batch)
+gloss: trouble; (ppp.) reluctantly
+def 1: to pain
+def 2: to torment
+def 3: to vex
+def 4: to harass
+places: 17:21:7 परिक्लिष्टं
+
+## VA-SAN2005  apātra  अपात्र  (src DCSVA; new in this batch)
+gloss: unworthy recipient
+def 1: a worthless or common utensil
+def 2: an undeserving or worthless object
+def 3: unfit recipient
+def 4: unworthy
+places: 17:22:1 यद्दानमपात्रेभ्यश्च
+
+## VA-SAN2006  nirdeśa  निर्देश  (src DCS; new in this batch)
+gloss: pointing out; indicating
+def 1: pointing out
+def 2: indicating
+def 3: directing
+def 4: order
+places: 17:23:2 निर्देशो
+
+## VA-SAN2007  brāhmaṇa  ब्राह्मण  (src DCSVA; new in this batch)
+gloss: Brahmin; Brāhmaṇa text
+def 1: relating to or given by a Brāhman
+def 2: befitting or becoming a Brāhman
+def 3: Brāhmanical
+places: 17:23:5 ब्राह्मणास्तेन
+
+## VA-SAN2008  sadbhāva  सद्भाव  (src DCS; new in this batch)
+gloss: real being; existence
+def 1: real being
+def 2: existence
+def 3: the being true
+def 4: truth
+places: 17:26:0 सद्भावे
+
+## VA-SAN2009  sat  सत्  (src DCS; new in this batch)
+gloss: good; right
+def 1: good
+def 2: right
+def 3: virtuous
+def 4: genuine
+places: 17:23:1 तत्सदिति ; 17:26:3 सदित्येतत्प्रयुज्यते ; 17:26:7 सच्छब्दः ; 17:27:5 सदिति ; 17:27:10 सदित्येवाभिधीयते
+
+## VA-SAN2010  praśaṃs  प्रशंस्  (src DCSVA; new in this batch)
+gloss: praise; laud
+def 1: to proclaim
+def 2: to declare
+def 3: to praise
+def 4: to laud
+places: 17:26:4 प्रशस्ते
+
+## VA-SAN2011  arthīya  अर्थीय  (src DCS; new in this batch)
+gloss: related
+def 1: ifc. destined for
+def 2: relating to
+places: 17:27:9 तदर्थीयं
+
+## VA-SAN2012  aśraddhā  अश्रद्धा  (src DCS; new in this batch)
+gloss: want of trust; unbelief
+def 1: want of trust
+def 2: unbelief
+places: 17:28:0 अश्रद्धया
+
+## VA-SAN2013  pre  प्रे  (src DCSVA; new in this batch)
+gloss: depart; die
+def 1: to come forth
+def 2: to appear
+def 3: to begin
+def 4: to go on
+places: 17:28:11 तत्प्रेत्य ; 18:12:7 प्रेत्य
+
+## VA-SAN2014  no  नो  (src DCSVA; new in this batch)
+gloss: and not; nor
+def 1: = na + u
+places: 17:28:12 नो
+
+## VA-SAN2015  keśiniṣūdana  केशिनिषूदन  (src DCS; new in this batch)
+gloss: Vishnu; Krishna
+def 1: Kṛṣṇa
+def 2: [rel.] name of Viṣṇu
+places: 18:1:9 पृथक्केशिनिषूदन
+
+## VA-SAN2016  kāmya  काम्य  (src DCSVA; new in this batch)
+gloss: desirable; done from desire
+def 1: desirable
+def 2: beautiful
+def 3: amiable
+def 4: lovely
+places: 18:2:1 काम्यानां
+
+## VA-SAN2017  nyāsa  न्यास  (src DCS; new in this batch)
+gloss: abandonment
+def 1: putting down or in
+def 2: placing
+def 3: fixing
+def 4: inserting
+places: 18:2:3 न्यासं
+
+## VA-SAN2018  vicakṣaṇa  विचक्षण  (src DCS; new in this batch)
+gloss: wise
+def 1: conspicuous
+def 2: visible
+def 3: bright
+def 4: radiant
+places: 18:2:9 विचक्षणाः
+
+## VA-SAN2019  doṣavat  दोषवत्  (src DCS; new in this batch)
+gloss: evil
+def 1: having faults
+def 2: faulty
+def 3: defective
+def 4: blemished
+places: 18:3:1 दोषवदित्येके
+
+## VA-SAN2020  sattama  सत्तम  (src DCS; new in this batch)
+gloss: best
+def 1: very good or right
+def 2: the best
+def 3: first
+def 4: chief of
+places: 18:4:5 भरतसत्तम
+
+## VA-SAN2021  vyāghra  व्याघ्र  (src DCS; new in this batch)
+gloss: a tiger; any pre-eminently strong or noble person
+def 1: a tiger
+def 2: any pre-eminently strong or noble person
+def 3: Pongamia Glabra
+def 4: a red variety of the castor-oil plant
+places: 18:4:8 पुरुषव्याघ्र
+
+## VA-SAN2022  saṃprakīrtay  संप्रकीर्तय्  (src DCS; new in this batch)
+gloss: to call; to consider as
+def 1: to call
+def 2: to consider as
+def 3: to describe
+places: 18:4:10 सम्प्रकीर्तितः
+
+## VA-SAN2023  pāvana  पावन  (src DCS; new in this batch)
+gloss: purifying; purificatory
+def 1: purifying
+def 2: purificatory
+def 3: pure
+def 4: holy
+places: 18:5:9 पावनानि
+
+## VA-SAN2024  parityāga  परित्याग  (src DCS; new in this batch)
+gloss: the act of leaving; abandoning
+def 1: the act of leaving
+def 2: abandoning
+def 3: deserting
+def 4: quitting
+places: 18:7:6 परित्यागस्तामसः
+
+## VA-SAN2025  parikīrtay  परिकीर्तय्  (src DCS; new in this batch)
+gloss: to proclaim on all sides; to announce
+def 1: to proclaim on all sides
+def 2: to announce
+def 3: to relate
+def 4: to celebrate
+places: 18:7:7 परिकीर्तितः ; 18:27:6 परिकीर्तितः
+
+## VA-SAN2026  akuśala  अकुशल  (src DCSVA; new in this batch)
+gloss: bad; evil
+def 1: inauspicious
+def 2: evil
+def 3: not clever
+places: 18:10:1 द्वेष्ट्यकुशलं
+
+## VA-SAN2027  kuśala  कुशल  (src DCS; new in this batch)
+gloss: good
+def 1: proper
+def 2: suitable
+def 3: good
+def 4: well
+places: 18:10:3 कुशले
+
+## VA-SAN2028  tyāgin  त्यागिन्  (src DCS; new in this batch)
+gloss: renouncing
+def 1: liberal
+def 2: avoiding
+places: 18:10:5 त्यागी ; 18:11:7 कर्मफलत्यागी ; 18:11:9 त्यागीत्यभिधीयते
+
+## VA-SAN2029  samāviś  समाविश्  (src DCSVA; new in this batch)
+gloss: enter fully; possess
+def 1: to enter together or at once
+def 2: to enter into
+def 3: to enter thoroughly
+def 4: to take possession of
+places: 18:10:6 सत्त्वसमाविष्टो
+
+## VA-SAN2030  medhāvin  मेधाविन्  (src DCS; new in this batch)
+gloss: intelligent
+def 1: = -vat
+places: 18:10:7 मेधावी
+
+## VA-SAN2031  miśra  मिश्र  (src DCS; new in this batch)
+gloss: mixed; mingled
+def 1: mixed
+def 2: mingled
+def 3: manifold
+def 4: diverse
+places: 18:12:1 मिश्रं
+
+## VA-SAN2032  atyāgin  अत्यागिन्  (src DCS; new in this batch)
+gloss: not renouncing; not giving up
+def 1: not renouncing
+def 2: not giving up
+places: 18:12:6 भवत्यत्यागिनां
+
+## VA-SAN2033  kvacid  क्वचिद्  (src DCS; new in this batch)
+gloss: anywhere; somewhere
+def 1: anywhere
+def 2: somewhere
+def 3: at any time
+def 4: sometimes
+places: 18:12:11 क्वचित्
+
+## VA-SAN2034  kṛtānta  कृतान्त  (src DCSVA; new in this batch)
+gloss: settled doctrine; fate
+def 1: destiny
+def 2: fate
+def 3: name of Yama
+places: 18:13:6 कृतान्ते
+
+## VA-SAN2035  karaṇa  करण  (src DCSVA; new in this batch)
+gloss: instrument; organ
+def 1: act of making
+def 2: doing
+def 3: producing
+def 4: effecting
+places: 18:14:3 करणं ; 18:18:5 करणं
+
+## VA-SAN2036  daiva  दैव  (src DCSVA; new in this batch)
+gloss: divine power; fate
+def 1: a religious offering or rite
+def 2: divine power or will
+def 3: destiny
+def 4: fate
+places: 18:14:8 दैवं
+
+## VA-SAN2037  pañcama  पञ्चम  (src DCS; new in this batch)
+gloss: the fifth; forming the 5th part
+def 1: the fifth
+def 2: forming the 5th part
+places: 18:14:10 पञ्चमम्
+
+## VA-SAN2038  prārabh  प्रारभ्  (src DCSVA; new in this batch)
+gloss: begin; undertake
+def 1: to seize
+def 2: to lay hold on (acc.)
+def 3: to begin
+def 4: to commence
+places: 18:15:1 प्रारभते
+
+## VA-SAN2039  nyāyya  न्याय्य  (src DCSVA; new in this batch)
+gloss: right; proper
+def 1: regular
+def 2: customary
+def 3: usual
+def 4: correct
+places: 18:15:3 न्याय्यं
+
+## VA-SAN2040  akṛtabuddhi  अकृतबुद्धि  (src DCS; new in this batch)
+gloss: having an unformed mind; stupid
+def 1: having an unformed mind
+def 2: stupid
+places: 18:16:6 पश्यत्यकृतबुद्धित्वान्न
+
+## VA-SAN2041  durmati  दुर्मति  (src DCS; new in this batch)
+gloss: weak-minded; silly
+def 1: weak-minded
+def 2: silly
+def 3: ignorant (rarely "malicious")
+places: 18:16:9 दुर्मतिः
+
+## VA-SAN2042  ahaṃkṛta  अहंकृत  (src DCS; new in this batch)
+gloss: conscious of one's individuality; egotistic
+def 1: conscious of one's individuality
+def 2: egotistic
+def 3: proud
+def 4: haughty
+places: 18:17:1 नाहंकृतो
+
+## VA-SAN2043  parijñātṛ  परिज्ञातृ  (src DCS; new in this batch)
+gloss: one who knows or perceives; an observer
+def 1: one who knows or perceives
+def 2: an observer
+def 3: knower
+def 4: wise
+places: 18:18:2 परिज्ञाता
+
+## VA-SAN2044  codanā  चोदना  (src DCSVA; new in this batch)
+gloss: impulse; incitement
+def 1: reproof (as in Pāli)
+places: 18:18:4 कर्मचोदना
+
+## VA-SAN2045  tridhā  त्रिधा  (src DCS; new in this batch)
+gloss: in 3 ways; in 3 parts
+def 1: in 3 ways
+def 2: in 3 parts
+def 3: in 3 places
+def 4: triply
+places: 18:19:5 त्रिधैव
+
+## VA-SAN2046  saṃkhyāna  संख्यान  (src DCSVA; new in this batch)
+gloss: enumeration; reckoning
+def 1: becoming seen
+def 2: appearance
+def 3: reckoning up
+def 4: enumeration
+places: 18:19:8 गुणसङ्ख्याने
+
+## VA-SAN2047  yathāvat  यथावत्  (src DCS; new in this batch)
+gloss: duly; properly
+def 1: duly
+def 2: properly
+def 3: rightly
+def 4: suitably
+places: 18:19:9 यथावच्छृणु
+
+## VA-SAN2048  pṛthaktva  पृथक्त्व  (src DCS; new in this batch)
+gloss: separateness
+def 1: separateness
+places: 18:21:0 पृथक्त्वेन ; 18:29:5 पृथक्त्वेन
+
+## VA-SAN2049  ahaituka  अहैतुक  (src DCS; new in this batch)
+gloss: groundless; causeless
+def 1: groundless
+def 2: causeless
+def 3: unexpected (as samṛddhi)
+def 4: having no motive
+places: 18:22:3 सक्तमहैतुकम्
+
+## VA-SAN2050  arthavat  अर्थवत्  (src DCSVA; new in this batch)
+gloss: meaningful; having a purpose
+def 1: wealthy
+def 2: full of sense
+def 3: significant
+def 4: suitable to the object
+places: 18:22:4 अतत्त्वार्थवदल्पं
+
+## VA-SAN2051  rah  रह्  (src DCS; new in this batch)
+gloss: to leave; to abandon
+def 1: to leave
+def 2: to abandon
+def 3: to cause to give up or abandon
+places: 18:23:1 सङ्गरहितमरागद्वेषतः
+
+## VA-SAN2052  prepsu  प्रेप्सु  (src DCS; new in this batch)
+gloss: desirous
+def 1: wishing to attain
+def 2: desirous of obtaining
+def 3: seeking
+def 4: longing for
+places: 18:23:3 अफलप्रेप्सुना ; 18:27:1 कर्मफलप्रेप्सुर्लुब्धो
+
+## VA-SAN2053  īpsu  ईप्सु  (src DCS; new in this batch)
+gloss: striving to obtain; wishing to get or obtain
+def 1: striving to obtain
+def 2: wishing to get or obtain
+def 3: desirous of (with acc.)
+places: 18:24:1 कामेप्सुना
+
+## VA-SAN2054  āyāsa  आयास  (src DCS; new in this batch)
+gloss: effort; exertion (of bodily or mental power)
+def 1: effort
+def 2: exertion (of bodily or mental power)
+def 3: trouble
+def 4: labour
+places: 18:24:7 बहुलायासं
+
+## VA-SAN2055  anubandha  अनुबन्ध  (src DCS; new in this batch)
+gloss: consequence
+def 1: binding
+def 2: connection
+def 3: attachment
+def 4: encumbrance
+places: 18:25:0 अनुबन्धं ; 18:39:1 चानुबन्धे
+
+## VA-SAN2056  hiṃsā  हिंसा  (src DCS; new in this batch)
+gloss: injury; harm (to life or property)
+def 1: injury
+def 2: harm (to life or property)
+def 3: hurt
+def 4: mischief
+places: 18:25:2 हिंसामनपेक्ष्य ; 18:27:2 हिंसात्मकोऽशुचिः
+
+## VA-SAN2057  apekṣ  अपेक्ष्  (src DCSVA; new in this batch)
+gloss: have regard to; consider
+def 1: to look away
+def 2: to look round
+def 3: to have some design
+def 4: to have regard to
+places: 18:25:2 हिंसामनपेक्ष्य
+
+## VA-SAN2058  ahaṃvādin  अहंवादिन्  (src DCS; new in this batch)
+gloss: selfish
+def 1: presumptuous
+def 2: egoistic
+def 3: selfish
+places: 18:26:0 मुक्तसङ्गोऽनहंवादी
+
+## VA-SAN2059  utsāha  उत्साह  (src DCSVA; new in this batch)
+gloss: energy; perseverance
+def 1: power
+def 2: strength
+def 3: strength of will
+def 4: resolution
+places: 18:26:1 धृत्युत्साहसमन्वितः
+
+## VA-SAN2060  nirvikāra  निर्विकार  (src DCS; new in this batch)
+gloss: unchanged; unchangeable
+def 1: unchanged
+def 2: unchangeable
+def 3: uniform
+def 4: normal
+places: 18:26:2 सिद्ध्यसिद्ध्योर्निर्विकारः
+
+## VA-SAN2061  rāgin  रागिन्  (src DCSVA; new in this batch)
+gloss: passionate; full of desire
+def 1: coloured
+def 2: having a particular colour (applied to a kind of Amaurosis or blindness when it affects the second membrane of the eye)
+def 3: colouring
+def 4: dyeing
+places: 18:27:0 रागी
+
+## VA-SAN2062  lubh  लुभ्  (src DCSVA; new in this batch)
+gloss: covet; be greedy
+def 1: to be perplexed or disturbed
+def 2: to become disordered
+def 3: to go astray
+def 4: to desire greatly or eagerly
+places: 18:27:1 कर्मफलप्रेप्सुर्लुब्धो
+
+## VA-SAN2063  prākṛta  प्राकृत  (src DCSVA; new in this batch)
+gloss: vulgar; unrefined
+def 1: original
+def 2: artless
+def 3: normal
+def 4: low
+places: 18:28:1 प्राकृतः
+
+## VA-SAN2064  śaṭha  शठ  (src DCS; new in this batch)
+gloss: deceitful
+def 1: false
+def 2: deceitful
+def 3: fraudulent
+def 4: malignant
+places: 18:28:3 शठो
+
+## VA-SAN2065  naiṣkṛtika  नैष्कृतिक  (src VA; new in this batch)
+gloss: deceitful
+places: 18:28:4 नैष्कृतिकोऽलसः
+
+## VA-SAN2066  alasa  अलस  (src DCS; new in this batch)
+gloss: idle
+def 1: inactive
+def 2: without energy
+def 3: lazy
+def 4: idle
+places: 18:28:4 नैष्कृतिकोऽलसः
+
+## VA-SAN2067  viṣādin  विषादिन्  (src DCS; new in this batch)
+gloss: unhappy
+def 1: dejected
+def 2: dismayed
+def 3: disconsolate
+def 4: sad
+places: 18:28:5 विषादी
+
+## VA-SAN2068  dīrghasūtrin  दीर्घसूत्रिन्  (src DCS; new in this batch)
+gloss: dilatory
+places: 18:28:6 दीर्घसूत्री
+
+## VA-SAN2069  ayathāvat  अयथावत्  (src DCS; new in this batch)
+gloss: incorrectly
+def 1: incorrectly
+places: 18:31:6 अयथावत्प्रजानाति
+
+## VA-SAN2070  vṛ  वृ  (src DCS; new in this batch)
+gloss: to cover; to screen
+def 1: to cover
+def 2: to screen
+def 3: to veil
+def 4: to conceal
+places: 18:32:5 वृता
+
+## VA-SAN2071  prasaṅga  प्रसङ्ग  (src DCS; new in this batch)
+gloss: adherence; attachment
+def 1: adherence
+def 2: attachment
+def 3: inclination or devotion to
+def 4: indulgence in
+places: 18:34:5 प्रसङ्गेन
+
+## VA-SAN2072  dhṛti  धृति  (src DCSVA; new in this batch)
+gloss: firmness; steadiness
+def 1: wish
+def 2: name of one of the Viśve Devās
+def 3: name of a preceptor
+def 4: name of the son of Vijaya and father of Dhṛtavrata
+places: 18:34:7 धृतिः
+
+## VA-SAN2073  viṣāda  विषाद  (src DCSVA; new in this batch)
+gloss: dejection; despondency
+def 1: drooping state
+def 2: languor
+def 3: lassitude
+def 4: dejection
+places: 18:35:4 विषादं
+
+## VA-SAN2074  durmedhas  दुर्मेधस्  (src DCS; new in this batch)
+gloss: dull-witted; stupid
+def 1: dull-witted
+def 2: stupid
+def 3: ignorant
+places: 18:35:9 दुर्मेधा
+
+## VA-SAN2075  viṣa  विष  (src DCS; new in this batch)
+gloss: poison
+def 1: poison
+def 2: bane
+def 3: anything actively pernicious
+def 4: a particular vegetable poison
+places: 18:37:1 विषमिव ; 18:38:2 विषमिव
+
+## VA-SAN2076  pariṇāma  परिणाम  (src DCSVA; new in this batch)
+gloss: result; end; change
+def 1: change
+def 2: alteration
+def 3: transformation into (instr.)
+def 4: development
+places: 18:37:2 परिणामेऽमृतोपमम् ; 18:38:1 परिणामे
+
+## VA-SAN2077  upama  उपम  (src DCS; new in this batch)
+gloss: like
+def 1: equal
+def 2: similar
+def 3: resembling
+def 4: like
+places: 18:37:2 परिणामेऽमृतोपमम् ; 18:38:0 विषयेन्द्रियसंयोगाद्यत्तदग्रेऽमृतोपमम्
+
+## VA-SAN2078  uttha  उत्थ  (src DCSVA; new in this batch)
+gloss: arising from
+def 1: (generally ifc.) standing up
+def 2: rising
+def 3: arising
+def 4: coming forth
+places: 18:39:5 निद्रालस्यप्रमादोत्थं
+
+## VA-SAN2079  viś  विश्  (src DCSVA; new in this batch)
+gloss: the people; Vaiśya class
+def 1: a settlement
+def 2: homestead
+def 3: house
+def 4: dwelling
+places: 18:41:0 ब्राह्मणक्षत्रियविशां
+
+## VA-SAN2080  āstikya  आस्तिक्य  (src DCS; new in this batch)
+gloss: belief in God; piety
+def 1: belief in God
+def 2: piety
+def 3: faithfulness
+def 4: a believing nature or disposition
+places: 18:42:6 विज्ञानमास्तिक्यं
+
+## VA-SAN2081  śaurya  शौर्य  (src DCS; new in this batch)
+gloss: heroism; valour
+def 1: heroism
+def 2: valour
+def 3: prowess
+def 4: might
+places: 18:43:0 शौर्यं
+
+## VA-SAN2082  dākṣya  दाक्ष्य  (src DCS; new in this batch)
+gloss: cleverness; skill
+def 1: cleverness
+def 2: skill
+def 3: fitness
+def 4: capability
+places: 18:43:2 धृतिर्दाक्ष्यं
+
+## VA-SAN2083  apalāyana  अपलायन  (src DCSVA; new in this batch)
+gloss: not fleeing; standing firm
+def 1: not fleeing
+def 2: braveness
+places: 18:43:4 चाप्यपलायनम्
+
+## VA-SAN2084  kṣātra  क्षात्र  (src DCS; new in this batch)
+gloss: belonging or relating or peculiar to the second caste
+def 1: belonging or relating or peculiar to the second caste
+places: 18:43:6 क्षात्रं
+
+## VA-SAN2085  kṛṣi  कृषि  (src DCS; new in this batch)
+gloss: ploughing; cultivation of the soil
+def 1: ploughing
+def 2: cultivation of the soil
+def 3: agriculture
+def 4: cultivation of the soil personified
+places: 18:44:0 कृषिगौरक्ष्यवाणिज्यं
+
+## VA-SAN2086  gaurakṣya  गौरक्ष्य  (src DCS; new in this batch)
+gloss: breeding cattle
+def 1: breeding cattle
+places: 18:44:0 कृषिगौरक्ष्यवाणिज्यं
+
+## VA-SAN2087  vāṇijya  वाणिज्य  (src DCS; new in this batch)
+gloss: business
+def 1: business
+places: 18:44:0 कृषिगौरक्ष्यवाणिज्यं
+
+## VA-SAN2088  paricaryā  परिचर्या  (src DCSVA; new in this batch)
+gloss: service; attendance
+def 1: circumanibulation
+def 2: wandering about or through (comp.)
+def 3: attendance
+def 4: service
+places: 18:44:3 परिचर्यात्मकं
+
+## VA-SAN2089  abhiram  अभिरम्  (src DCSVA; new in this batch)
+gloss: delight in; be intent on
+def 1: to dwell
+def 2: to repose
+def 3: to delight in
+def 4: to be delighted
+places: 18:45:2 कर्मण्यभिरतः
+
+## VA-SAN2090  niram  निरम्  (src DCSVA; new in this batch)
+gloss: delight in; be devoted to
+def 1: to rest
+def 2: to come to rest
+def 3: to cease
+def 4: to engage in
+places: 18:45:6 स्वकर्मनिरतः
+
+## VA-SAN2091  abhyarc  अभ्यर्च्  (src DCSVA; new in this batch)
+gloss: worship; honour
+def 1: to praise
+def 2: to celebrate in song (instr.)
+def 3: to worship
+def 4: to reverence
+places: 18:46:6 तमभ्यर्च्य
+
+## VA-SAN2092  sahaja  सहज  (src DCS; new in this batch)
+gloss: natural; own
+def 1: always the same as from the beginning
+def 2: born together
+def 3: innate (<> yuktikṛta)
+def 4: original
+places: 18:48:0 सहजं
+
+## VA-SAN2093  vyudas  व्युदस्  (src DCSVA; new in this batch)
+gloss: cast off; abandon
+def 1: to throw about
+def 2: to scatter
+def 3: to discharge
+def 4: to emit
+places: 18:51:8 व्युदस्य
+
+## VA-SAN2094  vivikta  विविक्त  (src DCS; new in this batch)
+gloss: separation; solitude
+def 1: separation
+def 2: solitude
+def 3: a lonely place
+def 4: clearness
+places: 18:52:0 विविक्तसेवी
+
+## VA-SAN2095  laghu  लघु  (src DCS; new in this batch)
+gloss: light; swift
+def 1: light
+def 2: swift
+def 3: active
+def 4: nimble
+places: 18:52:1 लघ्वाशी
+
+## VA-SAN2096  samupāśri  समुपाश्रि  (src DCS; new in this batch)
+gloss: to lean against; to resort to
+def 1: to lean against
+def 2: to resort to
+def 3: to occupy one's self with
+places: 18:52:6 समुपाश्रितः
+
+## VA-SAN2097  durga  दुर्ग  (src DCS; new in this batch)
+gloss: a difficult or narrow passage; a place difficult of access
+def 1: a difficult or narrow passage
+def 2: a place difficult of access
+def 3: citadel
+def 4: rough ground
+places: 18:58:1 सर्वदुर्गाणि
+
+## VA-SAN2098  niyuj  नियुज्  (src DCSVA; new in this batch)
+gloss: urge; compel
+def 1: to bind on
+def 2: to tie or fasten to
+def 3: to tie to the pole of a carriage i.e. yoke
+def 4: to harness
+places: 18:59:8 नियोक्ष्यति
+
+## VA-SAN2099  bhrāmay  भ्रामय्  (src DCSVA; new in this batch)
+gloss: cause to whirl; turn round
+def 1: to confuse
+def 2: to move or roam about
+def 3: to cause to wander
+def 4: to whirl
+places: 18:61:4 भ्रामयन्सर्वभूतानि
+
+## VA-SAN2100  yantra  यन्त्र  (src DCSVA; new in this batch)
+gloss: machine; instrument
+def 1: any instrument for holding or restraining or fastening
+def 2: a prop
+def 3: support
+def 4: barrier
+places: 18:61:5 यन्त्रारूढानि
+
+## VA-SAN2101  guhya  गुह्य  (src DCS; new in this batch)
+gloss: to be covered or concealed or hidden or kept secret; concealable
+def 1: to be covered or concealed or hidden or kept secret
+def 2: concealable
+def 3: private
+def 4: secret
+places: 18:63:3 गुह्याद्‌गुह्यतरं ; 18:75:1 गुह्यमहं
+
+## VA-SAN2102  guhyatara  गुह्यतर  (src DCS; new in this batch)
+gloss: more secret; very secret
+def 1: more secret
+def 2: very secret
+places: 18:63:3 गुह्याद्‌गुह्यतरं
+
+## VA-SAN2103  vimṛś  विमृश्  (src DCSVA; new in this batch)
+gloss: reflect on; consider
+def 1: to touch (with the hands)
+def 2: to stroke
+def 3: to feel
+def 4: to touch (mentally)
+places: 18:63:5 विमृश्यैतदशेषेण
+
+## VA-SAN2104  dṛḍham  दृढम्  (src DCSVA; new in this batch)
+gloss: firmly; greatly
+def 1: intensively
+places: 18:64:8 दृढमिति
+
+## VA-SAN2105  parityaj  परित्यज्  (src DCS; new in this batch)
+gloss: to leave; to quit
+def 1: to leave
+def 2: to quit
+def 3: to abandon
+def 4: to give up
+places: 18:66:0 सर्वधर्मान्परित्यज्य
+
+## VA-SAN2106  mokṣay  मोक्षय्  (src DCS; new in this batch)
+gloss: to liberate; to free
+def 1: to liberate
+def 2: to free
+def 3: to remove
+places: 18:66:7 मोक्षयिष्यामि
+
+## VA-SAN2107  atapaska  अतपस्क  (src DCS; new in this batch)
+gloss: one who neglects tapas or the practice of ascetic austerities
+def 1: one who neglects tapas or the practice of ascetic austerities
+places: 18:67:2 नातपस्काय
+
+## VA-SAN2108  abhakta  अभक्त  (src DCSVA; new in this batch)
+gloss: not devoted
+def 1: not received as a share
+def 2: not attached to
+def 3: detached
+def 4: unconnected with
+places: 18:67:3 नाभक्ताय
+
+## VA-SAN2109  aśuśrūṣu  अशुश्रूषु  (src DCSVA; new in this batch)
+gloss: not wishing to listen
+def 1: not desirous of hearing or learning
+def 2: disobedient towards (gen.)
+places: 18:67:6 चाशुश्रूषवे
+
+## VA-SAN2110  priyatara  प्रियतर  (src DCS; new in this batch)
+gloss: dearer
+def 1: dearer
+places: 18:69:10 प्रियतरो
+
+## VA-SAN2111  bhū  भू  (src DCS; new in this batch)
+gloss: Earth
+def 1: Erde
+def 2: the act of arising
+def 3: space
+def 4: world
+places: 18:69:11 भुवि
+
+## VA-SAN2112  adhī  अधी  (src DCS; new in this batch)
+gloss: read; recite
+def 1: to turn the mind towards
+def 2: to observe
+def 3: to understand
+def 4: to study
+places: 18:70:0 अध्येष्यते
+
+## VA-SAN2113  saṃvāda  संवाद  (src DCS; new in this batch)
+gloss: dialogue
+def 1: speaking together
+def 2: conversation
+def 3: colloquy with (instr. with and without saha loc)
+def 4: appointment
+places: 18:70:5 संवादमावयोः ; 18:74:7 संवादमिममश्रौषमद्भुतं ; 18:76:2 संवादमिममद्भुतम्
+
+## VA-SAN2114  asūya  असूय  (src DCS; new in this batch)
+gloss: grumbling at; displeased with
+def 1: grumbling at
+def 2: displeased with
+places: 18:71:0 श्रद्धावाननसूयश्च
+
+## VA-SAN2115  saṃdeha  संदेह  (src DCSVA; new in this batch)
+gloss: doubt; uncertainty
+def 1: a conglomeration or conglutination (of material elements)
+def 2: doubt
+def 3: uncertainty about
+def 4: (in rhet.) a figure of speech expressive of doubt
+places: 18:73:7 गतसन्देहः
+
+## VA-SAN2116  harṣaṇa  हर्षण  (src DCS; new in this batch)
+gloss: causing the hair of the body to stand erect; thrilling with joy or desire
+def 1: causing the hair of the body to stand erect
+def 2: thrilling with joy or desire
+def 3: gladdening
+def 4: delightful
+places: 18:74:8 रोमहर्षणम्
+
+## VA-SAN2117  yogeśvara  योगेश्वर  (src DCS; new in this batch)
+gloss: Krishna
+def 1: a master in magical art
+def 2: a master or adept in the Yoga
+def 3: a deity
+def 4: the object of devout contemplation
+places: 18:75:4 योगेश्वरात्कृष्णात्साक्षात्कथयतः ; 18:78:1 योगेश्वरः
+
+## VA-SAN2118  sākṣāt  साक्षात्  (src DCS; new in this batch)
+gloss: personally
+def 1: with the eyes
+def 2: with one's own eyes
+def 3: before one's eyes
+def 4: evidently
+places: 18:75:4 योगेश्वरात्कृष्णात्साक्षात्कथयतः
+
+## VA-SAN2119  saṃsmṛ  संस्मृ  (src DCS; new in this batch)
+gloss: remember
+def 1: to remember fully
+def 2: to recollect
+places: 18:76:0 राजन्संस्मृत्य ; 18:76:1 संस्मृत्य ; 18:77:1 संस्मृत्य ; 18:77:2 संस्मृत्य
+
+## VA-SAN2120  muhur  मुहुर्  (src DCSVA; new in this batch)
+gloss: again and again; suddenly
+def 1: suddenly
+def 2: at once
+def 3: in a moment (often with a following )
+def 4: for a moment
+places: 18:76:7 मुहुर्मुहुः
+
+## VA-SAN2121  bhūti  भूति  (src DCS; new in this batch)
+gloss: well-being; auspiciousness
+def 1: existence
+def 2: being
+def 3: wellbeing
+def 4: thriving
+places: 18:78:8 भूतिर्ध्रुवा
+
+## VA-SAN2122  aparaspara  अपरस्पर  (src DCS; new in this batch)
+gloss: one after the other
+def 1: one after the other
+places: 16:8:3 अपरस्परसंभूतं

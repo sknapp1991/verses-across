@@ -1,0 +1,32 @@
+n	id	lemma	result	mw_headword	page_col	seen	mw_sense_supporting	why
+1	VA-SAN0070	eva	ok	1. eva	232,2	scan	'so, just so, exactly so ... indeed, truly, really'	emphatic eva in kāryam eva 'must indeed be done'; short 'surely' = 'truly, really' (affirmation)
+2	VA-SAN0194	man	ok	man (cl.8.4)	783,1	scan	'to think, believe ... to regard or consider any one or anything (acc.) as'	mataḥ 'is regarded (as sāttvika)'; both parts MW senses
+3	VA-SAN1381	div	ok	3. div, dyu	478,2-3	scan	'f. in later Skr. heaven, the sky'	divi loc. 'in heaven'; both parts MW
+4	VA-SAN0296	buddhi	ok	Buddhi	733,3	scan	'intelligence, reason, intellect ... comprehension, apprehension, understanding'	buddhi-yoga; understanding/intelligence both MW senses and fit
+5	VA-SAN0398	sarvatra	ok	Sarvatra	1189,2	scan	'everywhere, in every case, always'	sarvatra 'everywhere unattached'
+6	VA-SAN0074	vid	ok	1. vid	963,2	scan	'to know, understand ... (viddhi ... know that)'	viddhi imperative 'know'
+7	VA-SAN0046	mad	ok	1. mad	777,2	scan	'base of the first pers. pron. in the sg.'; s.v. 1. śru 1100,3 'hear ... from (abl., gen. ...)'	me is gen./dat. sg.; with śṛṇu the genitive marks the source, so 'from me' matches the form here; short 'I' = MW base sense
+8	VA-SAN0637	kāṅkṣ	ok	kāṅksh	268,1	scan	'to wish, desire, long for, hope for'	na ... kāṅkṣati 'does not long for'
+9	VA-SAN0722	prakṛti	ok	Pra-kṛiti	654,1	scan	'original or primary substance ... nature ... (Sāṃkhya) the original producer of the material world ... Nature (distinguished from purusha)'	prakṛti paired with puruṣa; 'nature' and 'primal matter' both MW
+10	VA-SAN0169	tva	not found	(1. tva 'one, several'; 2. tva 2nd pers. pron. base; 3. tva 'thy')	463,2	scan	none: MW's tva headwords are pronominal; no headword for the abstract suffix -tva 'state'	bhoktṛtve: abstract suffix -tva; MW gives 'state or condition of' only inside individual -tva compound entries, not as a headword
+11	VA-SAN0033	gam	ok	1. gam (Gata 'gone, gone away'; gata-rasa)	346,3-347,1	scan	'to go, move, go away, set out'; 'to go to any state or condition, undergo'; Gata-rasa 'which has lost its flavour or sap' (347,2)	gata-rasa 'whose taste has gone'; here 'go away' fits; short 'enter (a state); go' both MW
+12	VA-SAN0082	yad	ok	yad	844,2	scan	'who, which, what, whichever'	yā fem. nom. sg. relative 'which (buddhi)'
+13	VA-SAN0046	mad	ok	1. mad	777,2	scan	'base of the first pers. pron. in the sg.'	aham nom. sg. 'I'
+14	VA-SAN0215	anya	ok	2. anyá	45,2	scan	'other, different ... another person'	anye nom. pl. 'others'; 'other' is the MW adjective sense, not number-marked in English (borderline: plural 'others' would be exact)
+15	VA-SAN0324	phala	ok	Phála	716,3	scan	'fruit ... consequence, effect, result'	phalam anabhisandhāya 'without aiming at the fruit/result'
+16	VA-SAN1815	antika	ok	1. Antika	44,2	scan	'(am), n. vicinity, proximity, near'	antike loc. 'in the vicinity, near' (MW's own cross-ref on 43,1 says p.45; entry is on 44)
+17	VA-SAN1239	bhakti	ok	Bhakti	743,2	scan	'attachment, devotion, fondness for, devotion to (with loc.)'	bhaktim mayi 'devotion to me'
+18	VA-SAN0882	yaj	ok	1. yaj	838,3	scan	'to worship, adore, honour (esp. with sacrifice)'	yajante devān 'worship the gods'; both parts MW
+19	VA-SAN0123	iva	ok	iva	168,3	scan	'like, in the same manner as ...; as it were'	viṣam iva 'like poison'
+20	VA-SAN0138	sarva	ok	sárva	1184,3	scan	'whole, entire, all, every (m. sg. every one; pl. all)'	sarva-indriya 'all senses'; 'each' = MW 'every'
+21	VA-SAN1901	dvi	ok	dvi (and dva)	504,3; 503,2	scan	'du. two (nom. dvau, see dva)'	dvau 'two'
+22	VA-SAN0298	karman	ok	kárman	258,2	scan	'act, action, performance'	karma-anubandhīni 'binding by action'; both parts MW
+23	VA-SAN1917	sampad	ok	Sampád	1172,1	scan	'fate, destiny, Bhag. (also pl.)'	MW cites Bhag. for exactly this sense (daivī sampad); short 'destiny; fate' same MW sense
+24	VA-SAN0079	vā	ok	1. vā	934,2	scan	'or'	sthitaṃ vāpi bhuñjānaṃ vā 'or'
+25	VA-SAN0049	ca	ok	2. ca	380,1	scan	'and, both, also'	niyasya ca 'and'
+26	VA-SAN0046	mad	ok	1. mad	777,2	scan	'base of the first pers. pron. in the sg.'	mām acc. sg. 'me'; short 'I' = MW base sense
+27	VA-SAN1706	bhojana	ok	Bhójana	768,1	scan	'n. the act of enjoying, eating ... a meal, food'	bhojanam tāmasa-priyam 'food dear to the tāmasa'; 'a meal' is in the same MW sense group as 'food'; 'eating' MW
+28	VA-SAN0247	śru	ok	1. śru	1100,3	scan	'to hear, listen or attend to anything'	aśrauṣam 'I heard'
+29	VA-SAN1845	sañjay	ok	2. sañj (Caus. sañjayati)	1132,3	scan	'Caus. sañjayati ... to cause to stick or cling to, unite or connect with (loc.), Bhag.'	listed under root sañj as causative; sattvaṃ sukhe sañjayati 'attaches to happiness'
+30	VA-SAN0049	ca	ok	2. ca	380,1	scan	'and, both, also'	vedāś ca yajñāś ca 'and'
+#DONE ok=29 wrong=0 not_found=1

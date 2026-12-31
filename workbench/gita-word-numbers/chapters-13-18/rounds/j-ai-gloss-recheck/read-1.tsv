@@ -1,0 +1,30 @@
+id	lemma	result	new_gloss	mw_headword	page_col	seen	mw_words	why
+VA-SAN1768	kṣetrajña	ok		kshetra-jña	332,2	scan	(as), m. 'knowing the body,' i.e. the soul, the conscious principle in the corporeal frame	13:1 defines the field as the body; 'knower of the field' = MW's 'knowing the body', i.e. the soul
+VA-SAN1769	yādṛś	ok		yādṛiś	851,2	scan	which like, as like, of whatever kind or nature	13:4 yādṛk ca: of what nature (the field is)
+VA-SAN1774	brahmasūtra	ok		brahma-sūtra (under brahman)	740,2	scan	a Sūtra work treating of the knowledge of Brahma (esp. the aphorisms of the Vedānta philosophy	13:5 brahmasūtra-padaiḥ: aphoristic words about Brahman
+VA-SAN1775	hetumat	ok		hetu-mat	1304,1	scan	accompanied with arguments, provided with reasons or proofs, well-founded, Bhag.	13:5 hetumadbhir viniścitaiḥ
+VA-SAN1777	mahābhūta	ok		mahā-bhūta	798,2	scan	n. a great element, gross el° (of which 5 are reckoned, viz. ether, air, fire, water, earth	13:6 the great elements
+VA-SAN1780	gocara	ok		go-cara	364,1	scan	range, field for action ... the range of the organs of sense, object of sense, anything perceptible by the senses	13:6 indriya-gocarāḥ: the objects/range of the senses
+VA-SAN1781	saṃghāta	ok		sam-ghāta	1130,1	scan	close union or combination, collection ... any aggregate of matter, body, Bhag.	13:7 saṅghātaḥ: the aggregate, the body
+VA-SAN1782	vikāra	ok		vi-kāra	954,2	scan	change of form or nature, alteration or deviation from any natural state, transformation, modification	13:7 savikāram, 13:20 vikārān: modifications
+VA-SAN1783	udāhṛ	fix	declare; call	ud-ā-√hṛi	185,3	scan	to relate, declare, announce; to quote, cite, illustrate; to name, call	'describe' is not an MW sense; the places are 'is declared (to be)' and 'is called' (15:17 paramātmety udāhṛtaḥ, 17:24 om ity udāhṛtya)
+VA-SAN1784	mānin	ok		mānin	809,3	scan	high-minded, haughty, proud towards (prati) or of (-tas)	13:8 a-mānitva: absence of pride; the stem's sense is proud/haughty
+VA-SAN1786	kṣānti	ok		kshānti	326,3	scan	patience, forbearance, endurance, indulgence	13:8, 18:42 patience, forbearance
+VA-SAN1787	ārjava	ok		ārjava	151,3	scan	rectitude, propriety of act or observance; honesty, frankness, sincerity	13:8, 16:1, 17:14, 18:42 uprightness
+VA-SAN1788	upāsana	ok		upāsana	215,1	scan	serving, waiting upon, service, attendance, respect	13:8 ācāryopāsanam: service of the teacher
+VA-SAN1790	sthairya	ok		sthairya	1265,2	scan	firmness, hardness, solidity ... fixedness, stability ... steadfastness	13:8 steadfastness
+VA-SAN1791	vinigraha	ok		vi-nigraha	970,1	scan	restraining, checking, stopping, subduing, controlling	13:8, 17:16 ātma-vinigrahaḥ: self-control
+VA-SAN1792	anahaṃkāra	ok		an-ahaṃkāra	27,2	scan	non-egotism, absence of self-conceit	13:9 absence of egoism
+VA-SAN1795	asakti	ok		a-sakti	118,1	scan	the being detached from worldly feelings or passions, Bhag. xiii, 9	13:9/10 non-attachment; MW cites this verse
+VA-SAN1796	anabhiṣvaṅga	ok		an-abhishaṅga or an-abhishvaṅga	26,1	scan	absence of connection or attachment	13:10 absence of clinging (to son, wife, home)
+VA-SAN1798	gṛha	ok		gṛiha	361,3	scan	a house, habitation, home	13:10 putra-dāra-gṛhādiṣu: house, home
+VA-SAN1801	vyabhicārin	ok		vy-abhicārin	1032,2	scan	going astray, straying or deviating or diverging from (abl.)	13:11 and 18:33 a-vyabhicāriṇī: not deviating, unswerving
+VA-SAN1802	vivic	ok		vi-√vic; Vi-vikta	987,3	scan	to sift ... divide asunder, separate from; Vi-vikta: isolated, alone, solitary ... having a secluded seat, sitting at a sequestered place	13:11 vivikta-deśa: a secluded place
+VA-SAN1803	sevin	ok		sevin	1247,2	scan	(only ifc.) going or resorting to, frequenting, inhabiting	13:11, 18:52 resorting to a secluded place
+VA-SAN1805	saṃsad	ok		saṃ-sad	1119,1	scan	an assembly, meeting, congress, session	13:11 jana-saṃsadi: company of people
+VA-SAN1809	śrutimat	ok		śruti-mat	1101,3	scan	having ears, SvetUp.	13:14 having ears everywhere
+VA-SAN1811	nirguṇa	ok		nir-guṇa	541,1	scan	devoid of all qualities or properties, Up.; MBh. (said of the Supreme Being)	13:15, 13:32 without qualities (guṇas)
+VA-SAN1812	acara	ok		a-cara, a-carat	8,3	scan	mfn. immovable	13:16 acaram: the unmoving
+VA-SAN1814	sūkṣma	ok		sūkshma	1240,3	scan	minute, small, fine, thin ... subtle	13:16 sūkṣmatvāt: because of its subtlety
+VA-SAN1816	avibhakta	ok		a-vibhakta	109,2	scan	undivided, Lāṭy.; Bhag. xiii, 16	13:17, 18:20 undivided; MW cites this verse
+#DONE ok=27 fix=1 no_entry=0

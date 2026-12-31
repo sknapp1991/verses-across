@@ -1,0 +1,2 @@
+translit	ruling
+all spellings in homographs.tsv (first run, after the round j merge)	only dhṛti shares one wording: retag 18:34:7 VA-SAN2072 -> VA-SAN1137 (retag.tsv); VA-SAN2072 keeps its own DCS sense (gloss-fixes.tsv). Every other spelling has distinct wordings; pairs such as guhya (18:63 / 18:68), bhartṛ (13:17 / 13:23), satya (16:2 / 17:15) are DCS noun/adjective pairs and stay two ids

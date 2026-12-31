@@ -1,0 +1,287 @@
+## 15:1
+Devanagari: श्रीभगवानुवाच । ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् । छन्दांसि यस्य पर्णानि यस्तं वेद स वेदवित् ॥
+IAST: śrībhagavānuvāca । ūrdhvamūlamadhaḥśākhamaśvatthaṃ prāhuravyayam । chandāṃsi yasya parṇāni yastaṃ veda sa vedavit ॥
+Besant (English, for sense only): The Blessed Lord said: With roots above, branches below, the Asvattha is said to be indestructible; the leaves of it are hymns; he who knoweth it is a Veda-knower.
+15:1:0	श्रीभगवानुवाच	śrībhagavānuvāca
+15:1:1	ऊर्ध्वमूलमधःशाखमश्वत्थं	ūrdhvamūlamadhaḥśākhamaśvatthaṃ
+15:1:2	प्राहुरव्ययम्	prāhuravyayam
+15:1:3	छन्दांसि	chandāṃsi
+15:1:4	यस्य	yasya
+15:1:5	पर्णानि	parṇāni
+15:1:6	यस्तं	yastaṃ
+15:1:7	वेद	veda
+15:1:8	स	sa
+15:1:9	वेदवित्	vedavit
+
+## 15:2
+Devanagari: अधश्चोर्ध्वं प्रसृतास्तस्य शाखाः गुणप्रवृद्धा विषयप्रवालाः । अधश्च मूलान्यनुसन्ततानि कर्मानुबन्धीनि मनुष्यलोके ॥
+IAST: adhaścordhvaṃ prasṛtāstasya śākhāḥ guṇapravṛddhā viṣayapravālāḥ । adhaśca mūlānyanusantatāni karmānubandhīni manuṣyaloke ॥
+Besant (English, for sense only): Downwards and upwards spread the branches of it, nourished by the qualities; the objects of the senses its buds; and its roots grow downwards, the bonds of action in the world of men.
+15:2:0	अधश्चोर्ध्वं	adhaścordhvaṃ
+15:2:1	प्रसृतास्तस्य	prasṛtāstasya
+15:2:2	शाखाः	śākhāḥ
+15:2:3	गुणप्रवृद्धा	guṇapravṛddhā
+15:2:4	विषयप्रवालाः	viṣayapravālāḥ
+15:2:5	अधश्च	adhaśca
+15:2:6	मूलान्यनुसन्ततानि	mūlānyanusantatāni
+15:2:7	कर्मानुबन्धीनि	karmānubandhīni
+15:2:8	मनुष्यलोके	manuṣyaloke
+
+## 15:3
+Devanagari: न रूपमस्येह तथोपलभ्यते नान्तो न चादिर्न च संप्रतिष्ठा । अश्वत्थमेनं सुविरूढमूलमसङ्गशस्त्रेण दृढेन छित्त्वा ॥
+IAST: na rūpamasyeha tathopalabhyate nānto na cādirna ca saṃpratiṣṭhā । aśvatthamenaṃ suvirūḍhamūlamasaṅgaśastreṇa dṛḍhena chittvā ॥
+Besant (English, for sense only): Nor here may be acquired knowledge of its form, nor its end, nor its origin, nor its rooting-place; this strongly rooted Asvattha having been cut down by the unswerving weapon of non-attachment,
+15:3:0	न	na
+15:3:1	रूपमस्येह	rūpamasyeha
+15:3:2	तथोपलभ्यते	tathopalabhyate
+15:3:3	नान्तो	nānto
+15:3:4	न	na
+15:3:5	चादिर्न	cādirna
+15:3:6	च	ca
+15:3:7	संप्रतिष्ठा	saṃpratiṣṭhā
+15:3:8	अश्वत्थमेनं	aśvatthamenaṃ
+15:3:9	सुविरूढमूलमसङ्गशस्त्रेण	suvirūḍhamūlamasaṅgaśastreṇa
+15:3:10	दृढेन	dṛḍhena
+15:3:11	छित्त्वा	chittvā
+
+## 15:4
+Devanagari: ततः पदं तत्परिमार्गितव्यम् यस्मिन्गता न निवर्तन्ति भूयः । तमेव चाद्यं पुरुषं प्रपद्ये यतः प्रवृत्तिः प्रसृता पुराणी ॥
+IAST: tataḥ padaṃ tatparimārgitavyam yasmingatā na nivartanti bhūyaḥ । tameva cādyaṃ puruṣaṃ prapadye yataḥ pravṛttiḥ prasṛtā purāṇī ॥
+Besant (English, for sense only): That path beyond may be sought, treading which there is no return. I go indeed to that Primal Man, whence the ancient energy forth-streamed.
+15:4:0	ततः	tataḥ
+15:4:1	पदं	padaṃ
+15:4:2	तत्परिमार्गितव्यम्	tatparimārgitavyam
+15:4:3	यस्मिन्गता	yasmingatā
+15:4:4	न	na
+15:4:5	निवर्तन्ति	nivartanti
+15:4:6	भूयः	bhūyaḥ
+15:4:7	तमेव	tameva
+15:4:8	चाद्यं	cādyaṃ
+15:4:9	पुरुषं	puruṣaṃ
+15:4:10	प्रपद्ये	prapadye
+15:4:11	यतः	yataḥ
+15:4:12	प्रवृत्तिः	pravṛttiḥ
+15:4:13	प्रसृता	prasṛtā
+15:4:14	पुराणी	purāṇī
+
+## 15:5
+Devanagari: निर्मानमोहा जितसङ्गदोषाः अध्यात्मनित्या विनिवृत्तकामाः । द्वन्द्वैर्विमुक्ताः सुखदुःखसंज्ञै र्गच्छन्त्यमूढाः पदमव्ययं तत् ॥
+IAST: nirmānamohā jitasaṅgadoṣāḥ adhyātmanityā vinivṛttakāmāḥ । dvandvairvimuktāḥ sukhaduḥkhasaṃjñai rgacchantyamūḍhāḥ padamavyayaṃ tat ॥
+Besant (English, for sense only): Without pride and delusion, victorious over the vice of attachment, dwelling constantly in the Self, desire pacified, liberated from the pairs of opposites known as pleasure and pain, they tread, undeluded, that indestructible path.
+15:5:0	निर्मानमोहा	nirmānamohā
+15:5:1	जितसङ्गदोषाः	jitasaṅgadoṣāḥ
+15:5:2	अध्यात्मनित्या	adhyātmanityā
+15:5:3	विनिवृत्तकामाः	vinivṛttakāmāḥ
+15:5:4	द्वन्द्वैर्विमुक्ताः	dvandvairvimuktāḥ
+15:5:5	सुखदुःखसंज्ञै	sukhaduḥkhasaṃjñai
+15:5:6	र्गच्छन्त्यमूढाः	rgacchantyamūḍhāḥ
+15:5:7	पदमव्ययं	padamavyayaṃ
+15:5:8	तत्	tat
+
+## 15:6
+Devanagari: न तद्भासयते सूर्यो न शशाङ्को न पावकः । यद्गत्वा न निवर्तन्ते तद्धाम परमं मम ॥
+IAST: na tadbhāsayate sūryo na śaśāṅko na pāvakaḥ । yadgatvā na nivartante taddhāma paramaṃ mama ॥
+Besant (English, for sense only): Nor doth the sun lighten there, nor moon, nor fire; having gone thither they return not; that is My supreme abode.
+15:6:0	न	na
+15:6:1	तद्भासयते	tadbhāsayate
+15:6:2	सूर्यो	sūryo
+15:6:3	न	na
+15:6:4	शशाङ्को	śaśāṅko
+15:6:5	न	na
+15:6:6	पावकः	pāvakaḥ
+15:6:7	यद्गत्वा	yadgatvā
+15:6:8	न	na
+15:6:9	निवर्तन्ते	nivartante
+15:6:10	तद्धाम	taddhāma
+15:6:11	परमं	paramaṃ
+15:6:12	मम	mama
+
+## 15:7
+Devanagari: ममैवांशो जीवलोके जीवभूतः सनातनः । मनःषष्ठानीन्द्रियाणि प्रकृतिस्थानि कर्षति ॥
+IAST: mamaivāṃśo jīvaloke jīvabhūtaḥ sanātanaḥ । manaḥṣaṣṭhānīndriyāṇi prakṛtisthāni karṣati ॥
+Besant (English, for sense only): A portion of Mine own Self, transformed in the world of life into an immortal Spirit, draweth round itself the senses of which the mind is the sixth, veiled in matter.
+15:7:0	ममैवांशो	mamaivāṃśo
+15:7:1	जीवलोके	jīvaloke
+15:7:2	जीवभूतः	jīvabhūtaḥ
+15:7:3	सनातनः	sanātanaḥ
+15:7:4	मनःषष्ठानीन्द्रियाणि	manaḥṣaṣṭhānīndriyāṇi
+15:7:5	प्रकृतिस्थानि	prakṛtisthāni
+15:7:6	कर्षति	karṣati
+
+## 15:8
+Devanagari: शरीरं यदवाप्नोति यच्चाप्युत्क्रामतीश्वरः । गृहित्वैतानि संयाति वायुर्गन्धानिवाशयात् ॥
+IAST: śarīraṃ yadavāpnoti yaccāpyutkrāmatīśvaraḥ । gṛhitvaitāni saṃyāti vāyurgandhānivāśayāt ॥
+Besant (English, for sense only): When the Lord acquireth a body and when He abandoneth it, He seizeth these and goeth with them, as the wind takes fragrances from their retreats
+15:8:0	शरीरं	śarīraṃ
+15:8:1	यदवाप्नोति	yadavāpnoti
+15:8:2	यच्चाप्युत्क्रामतीश्वरः	yaccāpyutkrāmatīśvaraḥ
+15:8:3	गृहित्वैतानि	gṛhitvaitāni
+15:8:4	संयाति	saṃyāti
+15:8:5	वायुर्गन्धानिवाशयात्	vāyurgandhānivāśayāt
+
+## 15:9
+Devanagari: श्रोत्रं चक्षुः स्पर्शनं च रसनं घ्राणमेव च । अधिष्ठाय मनश्चायं विषयानुपसेवते ॥
+IAST: śrotraṃ cakṣuḥ sparśanaṃ ca rasanaṃ ghrāṇameva ca । adhiṣṭhāya manaścāyaṃ viṣayānupasevate ॥
+Besant (English, for sense only): Enshrined in the ear, the eye, the touch, the taste and the smell, and in the mind also, He enjoyeth the objects of the senses
+15:9:0	श्रोत्रं	śrotraṃ
+15:9:1	चक्षुः	cakṣuḥ
+15:9:2	स्पर्शनं	sparśanaṃ
+15:9:3	च	ca
+15:9:4	रसनं	rasanaṃ
+15:9:5	घ्राणमेव	ghrāṇameva
+15:9:6	च	ca
+15:9:7	अधिष्ठाय	adhiṣṭhāya
+15:9:8	मनश्चायं	manaścāyaṃ
+15:9:9	विषयानुपसेवते	viṣayānupasevate
+
+## 15:10
+Devanagari: उत्क्रामन्तं स्थितं वापि भुञ्जानं वा गुणान्वितम् । विमूढा नानुपश्यन्ति पश्यन्ति ज्ञानचक्षुषः ॥
+IAST: utkrāmantaṃ sthitaṃ vāpi bhuñjānaṃ vā guṇānvitam । vimūḍhā nānupaśyanti paśyanti jñānacakṣuṣaḥ ॥
+Besant (English, for sense only): The deluded do not perceive (Him) when He departeth or stayeth or enjoyeth, swayed by the qualities; the wisdom-eyed perceive.
+15:10:0	उत्क्रामन्तं	utkrāmantaṃ
+15:10:1	स्थितं	sthitaṃ
+15:10:2	वापि	vāpi
+15:10:3	भुञ्जानं	bhuñjānaṃ
+15:10:4	वा	vā
+15:10:5	गुणान्वितम्	guṇānvitam
+15:10:6	विमूढा	vimūḍhā
+15:10:7	नानुपश्यन्ति	nānupaśyanti
+15:10:8	पश्यन्ति	paśyanti
+15:10:9	ज्ञानचक्षुषः	jñānacakṣuṣaḥ
+
+## 15:11
+Devanagari: यतन्तो योगिनश्चैनं पश्यन्त्यात्मन्यवस्थितम् । यतन्तोऽप्यकृतात्मानो नैनं पश्यन्त्यचेतसः ॥
+IAST: yatanto yoginaścainaṃ paśyantyātmanyavasthitam । yatanto'pyakṛtātmāno nainaṃ paśyantyacetasaḥ ॥
+Besant (English, for sense only): Yogîs also, struggling, perceive Him, established in the Self; but though struggling, the unintelligent perceive Him not, their selves untrained.
+15:11:0	यतन्तो	yatanto
+15:11:1	योगिनश्चैनं	yoginaścainaṃ
+15:11:2	पश्यन्त्यात्मन्यवस्थितम्	paśyantyātmanyavasthitam
+15:11:3	यतन्तोऽप्यकृतात्मानो	yatanto'pyakṛtātmāno
+15:11:4	नैनं	nainaṃ
+15:11:5	पश्यन्त्यचेतसः	paśyantyacetasaḥ
+
+## 15:12
+Devanagari: यदादित्यगतं तेजो जगद्भासयतेऽखिलम् । यच्चन्द्रमसि यच्चाग्नौ तत्तेजो विद्धि मामकम् ॥
+IAST: yadādityagataṃ tejo jagadbhāsayate'khilam । yaccandramasi yaccāgnau tattejo viddhi māmakam ॥
+Besant (English, for sense only): That splendour issuing from the sun that enlighteneth the whole world, that which is in the moon and in fire, that splendour know as from Me.
+15:12:0	यदादित्यगतं	yadādityagataṃ
+15:12:1	तेजो	tejo
+15:12:2	जगद्भासयतेऽखिलम्	jagadbhāsayate'khilam
+15:12:3	यच्चन्द्रमसि	yaccandramasi
+15:12:4	यच्चाग्नौ	yaccāgnau
+15:12:5	तत्तेजो	tattejo
+15:12:6	विद्धि	viddhi
+15:12:7	मामकम्	māmakam
+
+## 15:13
+Devanagari: गामाविश्य च भूतानि धारयाम्यहमोजसा । पुष्णामि चौषधीः सर्वाः सोमो भूत्वा रसात्मकः ॥
+IAST: gāmāviśya ca bhūtāni dhārayāmyahamojasā । puṣṇāmi cauṣadhīḥ sarvāḥ somo bhūtvā rasātmakaḥ ॥
+Besant (English, for sense only): Permeating the soil, I support beings by my vital energy, and having become the delicious Soma I nourish all plants.
+15:13:0	गामाविश्य	gāmāviśya
+15:13:1	च	ca
+15:13:2	भूतानि	bhūtāni
+15:13:3	धारयाम्यहमोजसा	dhārayāmyahamojasā
+15:13:4	पुष्णामि	puṣṇāmi
+15:13:5	चौषधीः	cauṣadhīḥ
+15:13:6	सर्वाः	sarvāḥ
+15:13:7	सोमो	somo
+15:13:8	भूत्वा	bhūtvā
+15:13:9	रसात्मकः	rasātmakaḥ
+
+## 15:14
+Devanagari: अहं वैश्वानरो भूत्वा प्राणिनां देहमाश्रितः । प्राणापानसमायुक्तः पचाम्यन्नं चतुर्विधम् ॥
+IAST: ahaṃ vaiśvānaro bhūtvā prāṇināṃ dehamāśritaḥ । prāṇāpānasamāyuktaḥ pacāmyannaṃ caturvidham ॥
+Besant (English, for sense only): I, having become the Fire of Life, take possession of the bodies of breathing things, and united with the life-breaths, I digest the four kinds of food.
+15:14:0	अहं	ahaṃ
+15:14:1	वैश्वानरो	vaiśvānaro
+15:14:2	भूत्वा	bhūtvā
+15:14:3	प्राणिनां	prāṇināṃ
+15:14:4	देहमाश्रितः	dehamāśritaḥ
+15:14:5	प्राणापानसमायुक्तः	prāṇāpānasamāyuktaḥ
+15:14:6	पचाम्यन्नं	pacāmyannaṃ
+15:14:7	चतुर्विधम्	caturvidham
+
+## 15:15
+Devanagari: सर्वस्य चाहं हृदि सन्निविष्टो मत्तः स्मृतिर्ज्ञानमपोहनं च । वेदैश्च सर्वैरहमेव वेद्यो वेदान्तकृद्वेदविदेव चाहम् ॥
+IAST: sarvasya cāhaṃ hṛdi sanniviṣṭo mattaḥ smṛtirjñānamapohanaṃ ca । vedaiśca sarvairahameva vedyo vedāntakṛdvedavideva cāham ॥
+Besant (English, for sense only): And I am seated in the hearts of all, and from Me memory and wisdom and their absence. And that which is to be known in all the Vedas am I; and I indeed the Veda-knower and the author of the Vedanta.
+15:15:0	सर्वस्य	sarvasya
+15:15:1	चाहं	cāhaṃ
+15:15:2	हृदि	hṛdi
+15:15:3	सन्निविष्टो	sanniviṣṭo
+15:15:4	मत्तः	mattaḥ
+15:15:5	स्मृतिर्ज्ञानमपोहनं	smṛtirjñānamapohanaṃ
+15:15:6	च	ca
+15:15:7	वेदैश्च	vedaiśca
+15:15:8	सर्वैरहमेव	sarvairahameva
+15:15:9	वेद्यो	vedyo
+15:15:10	वेदान्तकृद्वेदविदेव	vedāntakṛdvedavideva
+15:15:11	चाहम्	cāham
+
+## 15:16
+Devanagari: द्वाविमौ पुरुषौ लोके क्षरश्चाक्षर एव च । क्षरः सर्वाणि भूतानि कूटस्थोऽक्षर उच्यते ॥
+IAST: dvāvimau puruṣau loke kṣaraścākṣara eva ca । kṣaraḥ sarvāṇi bhūtāni kūṭastho'kṣara ucyate ॥
+Besant (English, for sense only): There are two Energies in this world, the destructible and the indestructible; the destructible is all beings, the unchanging is called the indestructible.
+15:16:0	द्वाविमौ	dvāvimau
+15:16:1	पुरुषौ	puruṣau
+15:16:2	लोके	loke
+15:16:3	क्षरश्चाक्षर	kṣaraścākṣara
+15:16:4	एव	eva
+15:16:5	च	ca
+15:16:6	क्षरः	kṣaraḥ
+15:16:7	सर्वाणि	sarvāṇi
+15:16:8	भूतानि	bhūtāni
+15:16:9	कूटस्थोऽक्षर	kūṭastho'kṣara
+15:16:10	उच्यते	ucyate
+
+## 15:17
+Devanagari: उत्तमः पुरुषस्त्वन्यः परमात्मेत्युदाहृतः । यो लोकत्रयमाविश्य बिभर्त्यव्यय ईश्वरः ॥
+IAST: uttamaḥ puruṣastvanyaḥ paramātmetyudāhṛtaḥ । yo lokatrayamāviśya bibhartyavyaya īśvaraḥ ॥
+Besant (English, for sense only): The highest Energy is verily Another, declared as the Supreme Self, He who, pervading all, sustaineth the three worlds, the indestructible Lord.
+15:17:0	उत्तमः	uttamaḥ
+15:17:1	पुरुषस्त्वन्यः	puruṣastvanyaḥ
+15:17:2	परमात्मेत्युदाहृतः	paramātmetyudāhṛtaḥ
+15:17:3	यो	yo
+15:17:4	लोकत्रयमाविश्य	lokatrayamāviśya
+15:17:5	बिभर्त्यव्यय	bibhartyavyaya
+15:17:6	ईश्वरः	īśvaraḥ
+
+## 15:18
+Devanagari: यस्मात्क्षरमतीतोऽहमक्षरादपि चोत्तमः । अतोऽस्मि लोके वेदे च प्रथितः पुरुषोत्तमः ॥
+IAST: yasmātkṣaramatīto'hamakṣarādapi cottamaḥ । ato'smi loke vede ca prathitaḥ puruṣottamaḥ ॥
+Besant (English, for sense only): Since I excel the destructible, and am more excellent also than the indestructible, in the world and in the Veda I am proclaimed the Supreme Spirit.
+15:18:0	यस्मात्क्षरमतीतोऽहमक्षरादपि	yasmātkṣaramatīto'hamakṣarādapi
+15:18:1	चोत्तमः	cottamaḥ
+15:18:2	अतोऽस्मि	ato'smi
+15:18:3	लोके	loke
+15:18:4	वेदे	vede
+15:18:5	च	ca
+15:18:6	प्रथितः	prathitaḥ
+15:18:7	पुरुषोत्तमः	puruṣottamaḥ
+
+## 15:19
+Devanagari: यो मामेवमसंमूढो जानाति पुरुषोत्तमम् । स सर्वविद्भजति मां सर्वभावेन भारत ॥
+IAST: yo māmevamasaṃmūḍho jānāti puruṣottamam । sa sarvavidbhajati māṃ sarvabhāvena bhārata ॥
+Besant (English, for sense only): He who undeluded knoweth Me thus as the Supreme Spirit, he, all-knowing, worshippeth Me with his whole being, O Bhârata.
+15:19:0	यो	yo
+15:19:1	मामेवमसंमूढो	māmevamasaṃmūḍho
+15:19:2	जानाति	jānāti
+15:19:3	पुरुषोत्तमम्	puruṣottamam
+15:19:4	स	sa
+15:19:5	सर्वविद्भजति	sarvavidbhajati
+15:19:6	मां	māṃ
+15:19:7	सर्वभावेन	sarvabhāvena
+15:19:8	भारत	bhārata
+
+## 15:20
+Devanagari: इति गुह्यतमं शास्त्रमिदमुक्तं मयाऽनघ । एतद्‌बुध्वा बुद्धिमान् स्यात्कृतकृत्यश्च भारत ॥
+IAST: iti guhyatamaṃ śāstramidamuktaṃ mayā'nagha । etad‌budhvā buddhimān syātkṛtakṛtyaśca bhārata ॥
+Besant (English, for sense only): Thus by Me this most secret teaching hath been told O sinless one. This known, he hath become illuminated and hath finished his work, O Bhârata.
+15:20:0	इति	iti
+15:20:1	गुह्यतमं	guhyatamaṃ
+15:20:2	शास्त्रमिदमुक्तं	śāstramidamuktaṃ
+15:20:3	मयाऽनघ	mayā'nagha
+15:20:4	एतद्‌बुध्वा	etad‌budhvā
+15:20:5	बुद्धिमान्	buddhimān
+15:20:6	स्यात्कृतकृत्यश्च	syātkṛtakṛtyaśca
+15:20:7	भारत	bhārata

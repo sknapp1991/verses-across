@@ -1,0 +1,390 @@
+## 17:1
+Devanagari: अर्जुन उवाच । ये शास्त्रविधिमुत्सृज्य यजन्ते श्रद्धयाऽन्विताः । तेषां निष्ठा तु का कृष्ण सत्त्वमाहो रजस्तमः ॥
+IAST: arjuna uvāca । ye śāstravidhimutsṛjya yajante śraddhayā'nvitāḥ । teṣāṃ niṣṭhā tu kā kṛṣṇa sattvamāho rajastamaḥ ॥
+Besant (English, for sense only): Arjuna said: Those that sacrifice full of faith, but casting aside the ordinances of the Scriptures, what is verily their condition, O Krishna? Is it one of Purity, Passion, or Darkness?
+17:1:0	अर्जुन	arjuna	arjuna = Arjuna
+17:1:1	उवाच	uvāca	vac = say; call
+17:1:2	ये	ye	yad = who; which
+17:1:3	शास्त्रविधिमुत्सृज्य	śāstravidhimutsṛjya	śāstra = Śāstra | vidhi = a rule; formula | utsṛj = to let loose; to let off or go
+17:1:4	यजन्ते	yajante	yaj = to worship; to adore
+17:1:5	श्रद्धयाऽन्विताः	śraddhayā'nvitāḥ	śraddhā = faith; confidence | anvi = endowed with
+17:1:6	तेषां	teṣāṃ	tad = that; he, she, it
+17:1:7	निष्ठा	niṣṭhā	niṣṭhā = standpoint; firm devotion
+17:1:8	तु	tu	tu = now; but
+17:1:9	का	kā	ka = who; what
+17:1:10	कृष्ण	kṛṣṇa	kṛṣṇa = Krishna
+17:1:11	सत्त्वमाहो	sattvamāho	sattva = goodness; purity (the guṇa) | āho = uve!
+17:1:12	रजस्तमः	rajastamaḥ	rajas = passion (the active quality) | tamas = darkness; gloom
+
+## 17:2
+Devanagari: श्रीभगवानुवाच । त्रिविधा भवति श्रद्धा देहिनां सा स्वभावजा । सात्त्विकी राजसी चैव तामसी चेति तां शृणु ॥
+IAST: śrībhagavānuvāca । trividhā bhavati śraddhā dehināṃ sā svabhāvajā । sāttvikī rājasī caiva tāmasī ceti tāṃ śṛṇu ॥
+Besant (English, for sense only): The Blessed Lord said: Threefold is by nature the inborn faith of the embodied—pure, passionate, and dark. Hear thou of these.
+17:2:0	श्रीभगवानुवाच	śrībhagavānuvāca	śrī = holy (honorific prefix) | bhagavant = the divine one | vac = say; call
+17:2:1	त्रिविधा	trividhā	trividha = of 3 kinds; triple
+17:2:2	भवति	bhavati	bhū = exist; become
+17:2:3	श्रद्धा	śraddhā	śraddhā = faith; confidence
+17:2:4	देहिनां	dehināṃ	dehin = embodied one; soul
+17:2:5	सा	sā	tad = that; he, she, it
+17:2:6	स्वभावजा	svabhāvajā	svabhāva = nature | ja = born of; produced by
+17:2:7	सात्त्विकी	sāttvikī	sāttvika = of the quality sattva
+17:2:8	राजसी	rājasī	rājasa = of the quality rajas; passionate
+17:2:9	चैव	caiva	ca = and | eva = indeed; surely
+17:2:10	तामसी	tāmasī	tāmasa = of the quality tamas
+17:2:11	चेति	ceti	ca = and | iti = so
+17:2:12	तां	tāṃ	tad = that; he, she, it
+17:2:13	शृणु	śṛṇu	śru = hear
+
+## 17:3
+Devanagari: सत्त्वानुरूपा सर्वस्य श्रद्धा भवति भारत । श्रद्धामयोऽयं पुरुषो यो यच्छ्रद्धः स एव सः ॥
+IAST: sattvānurūpā sarvasya śraddhā bhavati bhārata । śraddhāmayo'yaṃ puruṣo yo yacchraddhaḥ sa eva saḥ ॥
+Besant (English, for sense only): The faith of each is shaped to his own nature, O Bhârata. The man consists of his faith; that which his faith is, he is even that.
+17:3:0	सत्त्वानुरूपा	sattvānurūpā	sattva = goodness; purity (the guṇa) | anurūpa = following the form; conformable
+17:3:1	सर्वस्य	sarvasya	sarva = all; each
+17:3:2	श्रद्धा	śraddhā	śraddhā = faith; confidence
+17:3:3	भवति	bhavati	bhū = exist; become
+17:3:4	भारत	bhārata	bhārata = descendant of Bharata
+17:3:5	श्रद्धामयोऽयं	śraddhāmayo'yaṃ	śraddhā = faith; confidence | maya = consisting or made of | idam = this
+17:3:6	पुरुषो	puruṣo	puruṣa = man
+17:3:7	यो	yo	yad = who; which
+17:3:8	यच्छ्रद्धः	yacchraddhaḥ	yad = who; which | śraddhā = faith; confidence
+17:3:9	स	sa	tad = that; he, she, it
+17:3:10	एव	eva	eva = indeed; surely
+17:3:11	सः	saḥ	tad = that; he, she, it
+
+## 17:4
+Devanagari: यजन्ते सात्त्विका देवान्यक्षरक्षांसि राजसाः । प्रेतान्भूतगणांश्चान्ये यजन्ते तामसा जनाः ॥
+IAST: yajante sāttvikā devānyakṣarakṣāṃsi rājasāḥ । pretānbhūtagaṇāṃścānye yajante tāmasā janāḥ ॥
+Besant (English, for sense only): Pure men worship the Gods; the passionate the gnomes and giants; the others, the dark folk, worship ghosts and troops of nature-spirits.
+17:4:0	यजन्ते	yajante	yaj = to worship; to adore
+17:4:1	सात्त्विका	sāttvikā	sāttvika = of the quality sattva
+17:4:2	देवान्यक्षरक्षांसि	devānyakṣarakṣāṃsi	deva = god; deity | yakṣa = Yakṣa | rakṣas = an evil being or demon
+17:4:3	राजसाः	rājasāḥ	rājasa = of the quality rajas; passionate
+17:4:4	प्रेतान्भूतगणांश्चान्ये	pretānbhūtagaṇāṃścānye	preta = the spirit of a dead person (esp. before obsequial rites are performed); a ghost | bhūta = being | gaṇa = multitude; series | ca = and | anya = other
+17:4:5	यजन्ते	yajante	yaj = to worship; to adore
+17:4:6	तामसा	tāmasā	tāmasa = of the quality tamas
+17:4:7	जनाः	janāḥ	jana = person; people
+
+## 17:5
+Devanagari: अशास्त्रविहितं घोरं तप्यन्ते ये तपो जनाः । दम्भाहङ्कारसंयुक्ताः कामरागबलान्विताः ॥
+IAST: aśāstravihitaṃ ghoraṃ tapyante ye tapo janāḥ । dambhāhaṅkārasaṃyuktāḥ kāmarāgabalānvitāḥ ॥
+Besant (English, for sense only): The men who perform severe austerities, unenjoined by the Scriptures, wedded to vanity and egoism, impelled by the force of their desires and passions,
+17:5:0	अशास्त्रविहितं	aśāstravihitaṃ	a = not | śāstra = Śāstra | vidhā = fix; establish
+17:5:1	घोरं	ghoraṃ	ghora = terrible; dreadful
+17:5:2	तप्यन्ते	tapyante	tap = to give out heat; to be hot
+17:5:3	ये	ye	yad = who; which
+17:5:4	तपो	tapo	tapas = austerity; penance
+17:5:5	जनाः	janāḥ	jana = person; people
+17:5:6	दम्भाहङ्कारसंयुक्ताः	dambhāhaṅkārasaṃyuktāḥ	dambha = deceit; fraud | ahaṃkāra = egoism; sense of I | saṃyuj = to join or attach together; to conjoin
+17:5:7	कामरागबलान्विताः	kāmarāgabalānvitāḥ	kāma = desire | rāga = passion; attachment | bala = army; force | anvi = endowed with
+
+## 17:6
+Devanagari: कर्शयन्तः शरीरस्थं भूतग्राममचेतसः । मां चैवान्तःशरीरस्थं तान्विद्ध्यासुरनिश्चयान् ॥
+IAST: karśayantaḥ śarīrasthaṃ bhūtagrāmamacetasaḥ । māṃ caivāntaḥśarīrasthaṃ tānviddhyāsuraniścayān ॥
+Besant (English, for sense only): Unintelligent, tormenting the aggregated elements forming the body, and Me also, seated in the inner body, know these demoniacal in their resolves.
+17:6:0	कर्शयन्तः	karśayantaḥ	karśay = to emaciate; schlecht behandeln
+17:6:1	शरीरस्थं	śarīrasthaṃ	śarīra = body | stha = abiding in; established in
+17:6:2	भूतग्राममचेतसः	bhūtagrāmamacetasaḥ	bhūta = being | grāma = multitude; collection | acetas = imprudent; unconscious
+17:6:3	मां	māṃ	mad = I
+17:6:4	चैवान्तःशरीरस्थं	caivāntaḥśarīrasthaṃ	ca = and | eva = indeed; surely | antar = inside | śarīra = body | stha = abiding in; established in
+17:6:5	तान्विद्ध्यासुरनिश्चयान्	tānviddhyāsuraniścayān	tad = that; he, she, it | vid = know | āsura = demoniac; of the Asuras | niścaya = resolve; determination
+
+## 17:7
+Devanagari: आहारस्त्वपि सर्वस्य त्रिविधो भवति प्रियः । यज्ञस्तपस्तथा दानं तेषां भेदमिमं शृणु ॥
+IAST: āhārastvapi sarvasya trividho bhavati priyaḥ । yajñastapastathā dānaṃ teṣāṃ bhedamimaṃ śṛṇu ॥
+Besant (English, for sense only): The food also which is dear to each is threefold, as also sacrifice, austerity and almsgiving. Hear thou the distinction of these.
+17:7:0	आहारस्त्वपि	āhārastvapi	āhāra = food | tu = now; but | api = even; also
+17:7:1	सर्वस्य	sarvasya	sarva = all; each
+17:7:2	त्रिविधो	trividho	trividha = of 3 kinds; triple
+17:7:3	भवति	bhavati	bhū = exist; become
+17:7:4	प्रियः	priyaḥ	priya = dear; pleasant
+17:7:5	यज्ञस्तपस्तथा	yajñastapastathā	yajña = sacrifice; worship | tapas = austerity; penance | tathā = so; thus
+17:7:6	दानं	dānaṃ	dāna = giving; gift
+17:7:7	तेषां	teṣāṃ	tad = that; he, she, it
+17:7:8	भेदमिमं	bhedamimaṃ	bheda = splitting; disturbance | idam = this
+17:7:9	शृणु	śṛṇu	śru = hear
+
+## 17:8
+Devanagari: आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः । रस्याः स्निग्धाः स्थिरा हृद्या आहाराः सात्त्विकप्रियाः ॥
+IAST: āyuḥsattvabalārogyasukhaprītivivardhanāḥ । rasyāḥ snigdhāḥ sthirā hṛdyā āhārāḥ sāttvikapriyāḥ ॥
+Besant (English, for sense only): The foods that augment vitality, energy, vigour, health, joy and cheerfulness, delicious, bland, substantial and agreeable, are dear to the pure.
+17:8:0	आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः	āyuḥsattvabalārogyasukhaprītivivardhanāḥ	āyus = life; vital power | sattva = goodness; purity (the guṇa) | bala = army; force | ārogya = freedom from disease; health | sukha = joy; pleasure | prīti = joy | vivardhana = augmenting; increasing
+17:8:1	रस्याः	rasyāḥ	rasya = juicy; tasty
+17:8:2	स्निग्धाः	snigdhāḥ	snih = to be adhesive; to be attached to
+17:8:3	स्थिरा	sthirā	sthira = firm; steady
+17:8:4	हृद्या	hṛdyā	hṛdya = being in the heart; internal
+17:8:5	आहाराः	āhārāḥ	āhāra = food
+17:8:6	सात्त्विकप्रियाः	sāttvikapriyāḥ	sāttvika = of the quality sattva | priya = dear; pleasant
+
+## 17:9
+Devanagari: कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः । आहारा राजसस्येष्टा दुःखशोकामयप्रदाः ॥
+IAST: kaṭ‌vamlalavaṇātyuṣṇatīkṣṇarūkṣavidāhinaḥ । āhārā rājasasyeṣṭā duḥkhaśokāmayapradāḥ ॥
+Besant (English, for sense only): The passionate desire foods that are bitter, sour, saline, over-hot, pungent, dry and burning and which produce pain, grief and sickness.
+17:9:0	कट्‌वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः	kaṭ‌vamlalavaṇātyuṣṇatīkṣṇarūkṣavidāhinaḥ	kaṭu = pungent; acrid | amla = sour; acid | lavaṇa = saline; salt | ati = very; extremely | uṣṇa = hot; warm | tīkṣṇa = sharp; hot | rūkṣa = rough; dry | vidāhin = burning; scorching
+17:9:1	आहारा	āhārā	āhāra = food
+17:9:2	राजसस्येष्टा	rājasasyeṣṭā	rājasa = of the quality rajas; passionate | iṣ = desire
+17:9:3	दुःखशोकामयप्रदाः	duḥkhaśokāmayapradāḥ	duḥkha = suffering; pain | śoka = grief | āmaya = sickness; disease | prada = giving; yielding
+
+## 17:10
+Devanagari: यातयामं गतरसं पूति पर्युषितं च यत् । उच्छिष्टमपि चामेध्यं भोजनं तामसप्रियम् ॥
+IAST: yātayāmaṃ gatarasaṃ pūti paryuṣitaṃ ca yat । ucchiṣṭamapi cāmedhyaṃ bhojanaṃ tāmasapriyam ॥
+Besant (English, for sense only): That which is stale and flat, putrid and corrupt, leavings also and unclean, is the food dear to the dark.
+17:10:0	यातयामं	yātayāmaṃ	yātayāma = used; spoiled
+17:10:1	गतरसं	gatarasaṃ	gam = enter (a state); go | rasa = taste; relish
+17:10:2	पूति	pūti	pūti = putrid; foul-smelling
+17:10:3	पर्युषितं	paryuṣitaṃ	parivas = to put on; to assume
+17:10:4	च	ca	ca = and
+17:10:5	यत्	yat	yad = who; which
+17:10:6	उच्छिष्टमपि	ucchiṣṭamapi	ucchiṣ = to leave as a remainder; to be impure | api = even; also
+17:10:7	चामेध्यं	cāmedhyaṃ	ca = and | amedhya = not able or not allowed to sacrifice; not fit for sacrifice
+17:10:8	भोजनं	bhojanaṃ	bhojana = eating; a meal
+17:10:9	तामसप्रियम्	tāmasapriyam	tāmasa = of the quality tamas | priya = dear; pleasant
+
+## 17:11
+Devanagari: अफलाकाङ्क्षिभिर्यज्ञो विधिदृष्टोय इज्यते । यष्टव्यमेवेति मनः समाधाय स सात्त्विकः ॥
+IAST: aphalākāṅkṣibhiryajño vidhidṛṣṭoya ijyate । yaṣṭavyameveti manaḥ samādhāya sa sāttvikaḥ ॥
+Besant (English, for sense only): The sacrifice which is offered by men without desire for fruit, as enjoined by the ordinances, under the firm belief that sacrifice is a duty, that is pure.
+17:11:0	अफलाकाङ्क्षिभिर्यज्ञो	aphalākāṅkṣibhiryajño	a = not | phala = fruit; result | ākāṅkṣin = ifc. wishing; desirous | yajña = sacrifice; worship
+17:11:1	विधिदृष्टोय	vidhidṛṣṭoya	vidhi = a rule; formula | dṛś = see | yad = who; which
+17:11:2	इज्यते	ijyate	yaj = to worship; to adore
+17:11:3	यष्टव्यमेवेति	yaṣṭavyameveti	yaj = to worship; to adore | eva = indeed; surely | iti = so
+17:11:4	मनः	manaḥ	manas = mind
+17:11:5	समाधाय	samādhāya	samādhā = to compose; fix (the mind)
+17:11:6	स	sa	tad = that; he, she, it
+17:11:7	सात्त्विकः	sāttvikaḥ	sāttvika = of the quality sattva
+
+## 17:12
+Devanagari: अभिसन्धाय तु फलं दम्भार्थमपि चैव यत् । इज्यते भरतश्रेष्ठ तं यज्ञं विद्धि राजसम् ॥
+IAST: abhisandhāya tu phalaṃ dambhārthamapi caiva yat । ijyate bharataśreṣṭha taṃ yajñaṃ viddhi rājasam ॥
+Besant (English, for sense only): The sacrifice offered with a view verily to fruit, and also indeed for self-glorification, O best of the Bhâratas; know thou that to be of passion.
+17:12:0	अभिसन्धाय	abhisandhāya	abhisaṃdhā = to snap at (acc.) for devouring; to take aim at (dat. or acc.)
+17:12:1	तु	tu	tu = now; but
+17:12:2	फलं	phalaṃ	phala = fruit; result
+17:12:3	दम्भार्थमपि	dambhārthamapi	dambha = deceit; fraud | artha = wealth; purpose | api = even; also
+17:12:4	चैव	caiva	ca = and | eva = indeed; surely
+17:12:5	यत्	yat	yad = who; which
+17:12:6	इज्यते	ijyate	yaj = to worship; to adore
+17:12:7	भरतश्रेष्ठ	bharataśreṣṭha	bharata = Bharata (celebrated ancient monarch); pl. his descendants | śreṣṭha = best; most excellent
+17:12:8	तं	taṃ	tad = that; he, she, it
+17:12:9	यज्ञं	yajñaṃ	yajña = sacrifice; worship
+17:12:10	विद्धि	viddhi	vid = know
+17:12:11	राजसम्	rājasam	rājasa = of the quality rajas; passionate
+
+## 17:13
+Devanagari: विधिहीनमसृष्टान्नं मन्त्रहीनमदक्षिणम् । श्रद्धाविरहितं यज्ञं तामसं परिचक्षते ॥
+IAST: vidhihīnamasṛṣṭānnaṃ mantrahīnamadakṣiṇam । śraddhāvirahitaṃ yajñaṃ tāmasaṃ paricakṣate ॥
+Besant (English, for sense only): The sacrifice contrary to the ordinances, without distributing food, devoid of words of power and without gifts, empty of faith, is said to be of darkness.
+17:13:0	विधिहीनमसृष्टान्नं	vidhihīnamasṛṣṭānnaṃ	vidhi = a rule; formula | hā = to leave; to abandon | a = not | sṛj = create; cause | anna = food
+17:13:1	मन्त्रहीनमदक्षिणम्	mantrahīnamadakṣiṇam	mantra = sacrificial formula | hā = to leave; to abandon | adakṣiṇa = not dexterous; not handy
+17:13:2	श्रद्धाविरहितं	śraddhāvirahitaṃ	śraddhā = faith; confidence | virah = to give up; to lack sth.
+17:13:3	यज्ञं	yajñaṃ	yajña = sacrifice; worship
+17:13:4	तामसं	tāmasaṃ	tāmasa = of the quality tamas
+17:13:5	परिचक्षते	paricakṣate	paricakṣ = to overlook; to pass over
+
+## 17:14
+Devanagari: देवद्विजगुरुप्राज्ञपूजनं शौचमार्जवम् । ब्रह्मचर्यमहिंसा च शारीरं तप उच्यते ॥
+IAST: devadvijaguruprājñapūjanaṃ śaucamārjavam । brahmacaryamahiṃsā ca śārīraṃ tapa ucyate ॥
+Besant (English, for sense only): Worship given to the Gods, to the twice-born, to the teachers and to the wise, purity, straightforwardness, continence and harmlessness, are called the austerity of the body.
+17:14:0	देवद्विजगुरुप्राज्ञपूजनं	devadvijaguruprājñapūjanaṃ	deva = god; deity | dvija = a man of any one of the first 3 classes; any Āryan | guru = venerable elder; teacher | prājña = intellectual; intelligent | pūjana = reverencing; honouring
+17:14:1	शौचमार्जवम्	śaucamārjavam	śauca = cleanness; purity | ārjava = straightness; straight direction
+17:14:2	ब्रह्मचर्यमहिंसा	brahmacaryamahiṃsā	brahmacarya = study of the Veda; the state of an unmarried religious student | ahiṃsā = harmlessness; non-injury
+17:14:3	च	ca	ca = and
+17:14:4	शारीरं	śārīraṃ	śārīra = bodily; corporeal
+17:14:5	तप	tapa	tapas = austerity; penance
+17:14:6	उच्यते	ucyate	vac = say; call
+
+## 17:15
+Devanagari: अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत् । स्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते ॥
+IAST: anudvegakaraṃ vākyaṃ satyaṃ priyahitaṃ ca yat । svādhyāyābhyasanaṃ caiva vāṅmayaṃ tapa ucyate ॥
+Besant (English, for sense only): Speech causing no annoyance, truthful, pleasant and beneficial, the practice of the study of the Scriptures, are called the austerity of speech.
+17:15:0	अनुद्वेगकरं	anudvegakaraṃ	an = not | udvega = agitation | kara = causing
+17:15:1	वाक्यं	vākyaṃ	vākya = speech; words
+17:15:2	सत्यं	satyaṃ	satya = true; real
+17:15:3	प्रियहितं	priyahitaṃ	priya = dear; pleasant | hita = put; laid upon
+17:15:4	च	ca	ca = and
+17:15:5	यत्	yat	yad = who; which
+17:15:6	स्वाध्यायाभ्यसनं	svādhyāyābhyasanaṃ	svādhyāya = study of scripture; recitation | abhyasana = practice; exercise
+17:15:7	चैव	caiva	ca = and | eva = indeed; surely
+17:15:8	वाङ्मयं	vāṅmayaṃ	tapas = austerity; penance | maya = consisting or made of
+17:15:9	तप	tapa	tapas = austerity; penance
+17:15:10	उच्यते	ucyate	vac = mental; of the mind
+
+## 17:16
+Devanagari: मनःप्रसादः सौम्यत्वं मौनमात्मविनिग्रहः । भावसंशुद्धिरित्येतत्तपो मानसमुच्यते ॥
+IAST: manaḥprasādaḥ saumyatvaṃ maunamātmavinigrahaḥ । bhāvasaṃśuddhirityetattapo mānasamucyate ॥
+Besant (English, for sense only): Mental happiness, equilibrium, silence, self-control, purity of nature—these are called the austerity of the mind.
+17:16:0	मनःप्रसादः	manaḥprasādaḥ	manas = mind | prasāda = serenity; clarity
+17:16:1	सौम्यत्वं	saumyatvaṃ	saumya = mild | tva = state
+17:16:2	मौनमात्मविनिग्रहः	maunamātmavinigrahaḥ	mauna = silence | ātman = self; soul | vinigraha = separation; division
+17:16:3	भावसंशुद्धिरित्येतत्तपो	bhāvasaṃśuddhirityetattapo	bhāva = being | saṃśuddhi = perfect purification or purity (also in a ritual sense); cleaning (the body) | iti = so | etad = this; he,she,it (pers. pron.) | tapas = austerity; penance
+17:16:4	मानसमुच्यते	mānasamucyate	mānasa = mental; of the mind | vac = say; call
+
+## 17:17
+Devanagari: श्रद्धया परया तप्तं तपस्तत्त्रिविधं नरैः । अफलाकाङ्क्षिभिर्युक्तैः सात्त्विकं परिचक्षते ॥
+IAST: śraddhayā parayā taptaṃ tapastattrividhaṃ naraiḥ । aphalākāṅkṣibhiryuktaiḥ sāttvikaṃ paricakṣate ॥
+Besant (English, for sense only): This threefold austerity, performed by men with the utmost faith, without desire for fruit, harmonised, is said to be pure.
+17:17:0	श्रद्धया	śraddhayā	śraddhā = faith; confidence
+17:17:1	परया	parayā	para = higher, supreme; other
+17:17:2	तप्तं	taptaṃ	tap = to give out heat; to be hot
+17:17:3	तपस्तत्त्रिविधं	tapastattrividhaṃ	tapas = austerity; penance | tad = that; he, she, it | trividha = of 3 kinds; triple
+17:17:4	नरैः	naraiḥ	nara = man
+17:17:5	अफलाकाङ्क्षिभिर्युक्तैः	aphalākāṅkṣibhiryuktaiḥ	a = not | phala = fruit; result | ākāṅkṣin = ifc. wishing; desirous | yuj = join; make ready
+17:17:6	सात्त्विकं	sāttvikaṃ	sāttvika = of the quality sattva
+17:17:7	परिचक्षते	paricakṣate	paricakṣ = to overlook; to pass over
+
+## 17:18
+Devanagari: सत्कारमानपूजार्थं तपो दम्भेन चैव यत् । क्रियते तदिह प्रोक्तं राजसं चलमध्रुवम् ॥
+IAST: satkāramānapūjārthaṃ tapo dambhena caiva yat । kriyate tadiha proktaṃ rājasaṃ calamadhruvam ॥
+Besant (English, for sense only): The austerity which is practised with the object of gaining respect, honour and worship, and for ostentation, is said to be of passion, unstable and fleeting.
+17:18:0	सत्कारमानपूजार्थं	satkāramānapūjārthaṃ	satkāra = kind treatment; honour | māna = honour | pūjā = respect | artha = wealth; purpose
+17:18:1	तपो	tapo	tapas = austerity; penance
+17:18:2	दम्भेन	dambhena	dambha = deceit; fraud
+17:18:3	चैव	caiva	ca = and | eva = indeed; surely
+17:18:4	यत्	yat	yad = who; which
+17:18:5	क्रियते	kriyate	kṛ = do; make
+17:18:6	तदिह	tadiha	tad = that; he, she, it | iha = in this world; here
+17:18:7	प्रोक्तं	proktaṃ	pravac = tell
+17:18:8	राजसं	rājasaṃ	rājasa = of the quality rajas; passionate
+17:18:9	चलमध्रुवम्	calamadhruvam	cala = moving; trembling | adhruva = not firm; mobile
+
+## 17:19
+Devanagari: मूढग्राहेणात्मनो यत्पीडया क्रियते तपः । परस्योत्सादनार्थं वा तत्तामसमुदाहृतम् ॥
+IAST: mūḍhagrāheṇātmano yatpīḍayā kriyate tapaḥ । parasyotsādanārthaṃ vā tattāmasamudāhṛtam ॥
+Besant (English, for sense only): That austerity done under a deluded understanding, with self-torture, or with the object of destroying another, that is declared of darkness.
+17:19:0	मूढग्राहेणात्मनो	mūḍhagrāheṇātmano	muh = be deluded; be bewildered | grāha = notion | ātman = self; soul
+17:19:1	यत्पीडया	yatpīḍayā	yad = who; which | pīḍā = pain; suffering
+17:19:2	क्रियते	kriyate	kṛ = do; make
+17:19:3	तपः	tapaḥ	tapas = austerity; penance
+17:19:4	परस्योत्सादनार्थं	parasyotsādanārthaṃ	para = higher, supreme; other | utsādana = putting away or aside; suspending | artha = wealth; purpose
+17:19:5	वा	vā	vā = or
+17:19:6	तत्तामसमुदाहृतम्	tattāmasamudāhṛtam	tad = that; he, she, it | tāmasa = of the quality tamas | udāhṛ = call
+
+## 17:20
+Devanagari: दातव्यमिति यद्दानं दीयतेऽनुपकारिणे । देशे काले च पात्रे च तद्दानं सात्त्विकं स्मृतम् ॥
+IAST: dātavyamiti yaddānaṃ dīyate'nupakāriṇe । deśe kāle ca pātre ca taddānaṃ sāttvikaṃ smṛtam ॥
+Besant (English, for sense only): That alms given to one who does nothing in return, believing that a gift ought to be made in a fit place and time to a worthy person, that alms is accounted pure.
+17:20:0	दातव्यमिति	dātavyamiti	dā = give | iti = so
+17:20:1	यद्दानं	yaddānaṃ	yad = who; which | dāna = giving; gift
+17:20:2	दीयतेऽनुपकारिणे	dīyate'nupakāriṇe	dā = give | anupakārin = not assisting; disobliging
+17:20:3	देशे	deśe	deśa = place; region
+17:20:4	काले	kāle	kāla = time
+17:20:5	च	ca	ca = and
+17:20:6	पात्रे	pātre	pātra = a drinking-vessel; goblet
+17:20:7	च	ca	tad = that; he, she, it
+17:20:8	तद्दानं	taddānaṃ	tad = that; he, she, it | dāna = giving; gift
+17:20:9	सात्त्विकं	sāttvikaṃ	sāttvika = of the quality sattva
+17:20:10	स्मृतम्	smṛtam	smṛ = remember; be regarded as
+
+## 17:21
+Devanagari: यत्तु प्रत्युपकारार्थं फलमुद्दिश्य वा पुनः । दीयते च परिक्लिष्टं तद्दानं राजसं स्मृतम् ॥
+IAST: yattu pratyupakārārthaṃ phalamuddiśya vā punaḥ । dīyate ca parikliṣṭaṃ taddānaṃ rājasaṃ smṛtam ॥
+Besant (English, for sense only): That given with a view to receiving in return, or looking for fruit again, or grudgingly, that alms is accounted of passion.
+17:21:0	यत्तु	yattu	yad = who; which | tu = now; but
+17:21:1	प्रत्युपकारार्थं	pratyupakārārthaṃ	pratyupakāra = returning a service or favour; gratitude | artha = wealth; purpose
+17:21:2	फलमुद्दिश्य	phalamuddiśya	phala = fruit; result | uddiś = intend
+17:21:3	वा	vā	punar = again
+17:21:4	पुनः	punaḥ	punar = again
+17:21:5	दीयते	dīyate	dā = give
+17:21:6	च	ca	ca = and
+17:21:7	परिक्लिष्टं	parikliṣṭaṃ	parikliś = to pain; to torment
+17:21:8	तद्दानं	taddānaṃ	tad = that; he, she, it | dāna = giving; gift
+17:21:9	राजसं	rājasaṃ	smṛ = remember; be regarded as
+17:21:10	स्मृतम्	smṛtam	rājasa = of the quality rajas; passionate
+
+## 17:22
+Devanagari: अदेशकाले यद्दानमपात्रेभ्यश्च दीयते । असत्कृतमवज्ञातं तत्तामसमुदाहृतम् ॥
+IAST: adeśakāle yaddānamapātrebhyaśca dīyate । asatkṛtamavajñātaṃ tattāmasamudāhṛtam ॥
+Besant (English, for sense only): That alms given at unfit place and time, and to unworthy persons, disrespectfully and contemptuously, that is declared of darkness.
+17:22:0	अदेशकाले	adeśakāle	a = not | deśa = place; region | kāla = time
+17:22:1	यद्दानमपात्रेभ्यश्च	yaddānamapātrebhyaśca	yad = who; which | dāna = giving; gift | apātra = a worthless or common utensil; an undeserving or worthless object | ca = and
+17:22:2	दीयते	dīyate	dā = give
+17:22:3	असत्कृतमवज्ञातं	asatkṛtamavajñātaṃ	asatkṛ = to treat badly | avajñā = to disesteem; to have a low opinion of
+17:22:4	तत्तामसमुदाहृतम्	tattāmasamudāhṛtam	tad = that; he, she, it | tāmasa = of the quality tamas | udāhṛ = call
+
+## 17:23
+Devanagari: ओं तत्सदिति निर्देशो ब्रह्मणस्त्रिविधः स्मृतः । ब्राह्मणास्तेन वेदाश्च यज्ञाश्च विहिताः पुरा ॥
+IAST: oṃ tatsaditi nirdeśo brahmaṇastrividhaḥ smṛtaḥ । brāhmaṇāstena vedāśca yajñāśca vihitāḥ purā ॥
+Besant (English, for sense only): " Aum Tat Sat," this has been considered to be the threefold designation of the Eternal. By that were ordained of old Brâhmanas, Vedas and sacrifices.
+17:23:0	ओं	oṃ	oṃ = Om, the sacred syllable
+17:23:1	तत्सदिति	tatsaditi	tad = that; he, she, it | as = exist; be | iti = so
+17:23:2	निर्देशो	nirdeśo	nirdeśa = pointing out; indicating
+17:23:3	ब्रह्मणस्त्रिविधः	brahmaṇastrividhaḥ	brahman = Brahman; the Veda | trividha = of 3 kinds; triple
+17:23:4	स्मृतः	smṛtaḥ	smṛ = remember; be regarded as
+17:23:5	ब्राह्मणास्तेन	brāhmaṇāstena	brāhmaṇa = relating to or given by a Brāhman; befitting or becoming a Brāhman | tad = that; he, she, it
+17:23:6	वेदाश्च	vedāśca	veda = Veda; the Vedas | ca = and
+17:23:7	यज्ञाश्च	yajñāśca	yajña = sacrifice; worship | ca = and
+17:23:8	विहिताः	vihitāḥ	vidhā = fix; establish
+17:23:9	पुरा	purā	purā = before; formerly
+
+## 17:24
+Devanagari: तस्मादोमित्युदाहृत्य यज्ञदानतपःक्रियाः । प्रवर्तन्ते विधानोक्ताः सततं ब्रह्मवादिनाम् ॥
+IAST: tasmādomityudāhṛtya yajñadānatapaḥkriyāḥ । pravartante vidhānoktāḥ satataṃ brahmavādinām ॥
+Besant (English, for sense only): Therefore with the pronunciation of " Aum " the acts of sacrifice, gift and austerity as laid down in the ordinances are always commenced by the knowers of the Eternal.
+17:24:0	तस्मादोमित्युदाहृत्य	tasmādomityudāhṛtya	tad = that; he, she, it | oṃ = Om, the sacred syllable | iti = so | udāhṛ = call
+17:24:1	यज्ञदानतपःक्रियाः	yajñadānatapaḥkriyāḥ	yajña = sacrifice; worship | dāna = giving; gift | tapas = austerity; penance | kriyā = act; activity
+17:24:2	प्रवर्तन्ते	pravartante	pravṛt = begin; proceed
+17:24:3	विधानोक्ताः	vidhānoktāḥ	vidhāna = order; measure | vac = say; call
+17:24:4	सततं	satataṃ	satatam = always
+17:24:5	ब्रह्मवादिनाम्	brahmavādinām	brahman = Brahman; the Veda | vādin = saying; discoursing
+
+## 17:25
+Devanagari: तदित्यनभिसन्धाय फलं यज्ञतपःक्रियाः । दानक्रियाश्च विविधाः क्रियन्ते मोक्षकाङ्क्षिभिः ॥
+IAST: tadityanabhisandhāya phalaṃ yajñatapaḥkriyāḥ । dānakriyāśca vividhāḥ kriyante mokṣakāṅkṣibhiḥ ॥
+Besant (English, for sense only): With the pronunciation of " Tat " and without aiming at fruit are performed the various acts of sacrifice, austerity and gift, by those desiring liberation.
+17:25:0	तदित्यनभिसन्धाय	tadityanabhisandhāya	tad = that; he, she, it | iti = so | an = not | abhisaṃdhā = to snap at (acc.) for devouring; to take aim at (dat. or acc.)
+17:25:1	फलं	phalaṃ	phala = fruit; result
+17:25:2	यज्ञतपःक्रियाः	yajñatapaḥkriyāḥ	yajña = sacrifice; worship | tapas = austerity; penance | kriyā = act; activity
+17:25:3	दानक्रियाश्च	dānakriyāśca	dāna = giving; gift | kriyā = act; activity | ca = and
+17:25:4	विविधाः	vividhāḥ	vividha = manifold
+17:25:5	क्रियन्ते	kriyante	kṛ = do; make
+17:25:6	मोक्षकाङ्क्षिभिः	mokṣakāṅkṣibhiḥ	mokṣa = final emancipation | kāṅkṣin = desiring; longing for
+
+## 17:26
+Devanagari: सद्भावे साधुभावे च सदित्येतत्प्रयुज्यते । प्रशस्ते कर्मणि तथा सच्छब्दः पार्थ युज्यते ॥
+IAST: sadbhāve sādhubhāve ca sadityetatprayujyate । praśaste karmaṇi tathā sacchabdaḥ pārtha yujyate ॥
+Besant (English, for sense only): " Sat " is used in the sense of reality and goodness; likewise, O Pârtha, the word " Sat " is used in the sense of a good work.
+17:26:0	सद्भावे	sadbhāve	sadbhāva = real being; existence
+17:26:1	साधुभावे	sādhubhāve	sādhu = good; virtuous | bhāva = being
+17:26:2	च	ca	ca = and
+17:26:3	सदित्येतत्प्रयुज्यते	sadityetatprayujyate	sat = good; right | iti = so | etad = this; he,she,it (pers. pron.) | prayuj = to impel; to urge
+17:26:4	प्रशस्ते	praśaste	praśaṃs = to proclaim; to declare
+17:26:5	कर्मणि	karmaṇi	karman = act; action
+17:26:6	तथा	tathā	tathā = so; thus
+17:26:7	सच्छब्दः	sacchabdaḥ	sat = good; right | śabda = sound
+17:26:8	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+17:26:9	युज्यते	yujyate	yuj = join; make ready
+
+## 17:27
+Devanagari: यज्ञे तपसि दाने च स्थितिः सदिति चोच्यते । कर्म चैव तदर्थीयं सदित्येवाभिधीयते ॥
+IAST: yajñe tapasi dāne ca sthitiḥ saditi cocyate । karma caiva tadarthīyaṃ sadityevābhidhīyate ॥
+Besant (English, for sense only): Steadfastness in sacrifice, austerity and gift is also called " Sat ", and action for the sake of the Supreme is also named " Sat."
+17:27:0	यज्ञे	yajñe	yajña = sacrifice; worship
+17:27:1	तपसि	tapasi	tapas = austerity; penance
+17:27:2	दाने	dāne	dāna = giving; gift
+17:27:3	च	ca	ca = and
+17:27:4	स्थितिः	sthitiḥ	sthiti = state; steadiness
+17:27:5	सदिति	saditi	sat = good; right | iti = so
+17:27:6	चोच्यते	cocyate	ca = and | vac = say; call
+17:27:7	कर्म	karma	karman = act; action
+17:27:8	चैव	caiva	ca = and | eva = indeed; surely
+17:27:9	तदर्थीयं	tadarthīyaṃ	tad = that; he, she, it | arthīya = related
+17:27:10	सदित्येवाभिधीयते	sadityevābhidhīyate	sat = good; right | iti = so | eva = indeed; surely | abhidhā = set forth; tell
+
+## 17:28
+Devanagari: अश्रद्धया हुतं दत्तं तपस्तप्तं कृतं च यत् । असदित्युच्यते पार्थ न च तत्प्रेत्य नो इह ॥
+IAST: aśraddhayā hutaṃ dattaṃ tapastaptaṃ kṛtaṃ ca yat । asadityucyate pārtha na ca tatpretya no iha ॥
+Besant (English, for sense only): Whatsoever is wrought without faith, oblation, gift, austerity, or other deed, "Asat" it is called, O Pârtha; it is nought, here or hereafter.
+17:28:0	अश्रद्धया	aśraddhayā	aśraddhā = want of trust; unbelief
+17:28:1	हुतं	hutaṃ	hu = sacrifice
+17:28:2	दत्तं	dattaṃ	dā = give
+17:28:3	तपस्तप्तं	tapastaptaṃ	tapas = austerity; penance | tap = to give out heat; to be hot
+17:28:4	कृतं	kṛtaṃ	kṛ = do; make
+17:28:5	च	ca	ca = and
+17:28:6	यत्	yat	yad = who; which
+17:28:7	असदित्युच्यते	asadityucyate	asat = nonexistent | iti = so | vac = say; call
+17:28:8	पार्थ	pārtha	pārtha = son of Pṛthā (Arjuna)
+17:28:9	न	na	na = not
+17:28:10	च	ca	ca = and
+17:28:11	तत्प्रेत्य	tatpretya	tad = that; he, she, it | pre = to come forth; to appear
+17:28:12	नो	no	no = = na + u
+17:28:13	इह	iha	iha = in this world; here
