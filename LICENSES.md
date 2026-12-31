@@ -393,6 +393,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | GOD RIITI MAJI KEPI | Kwoma | 1974 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [kmo](https://ebible.org/Scriptures/details.php?id=kmo) |
 | Buka Tumute | Mountain Koiali | 1981 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [kpx](https://ebible.org/Scriptures/details.php?id=kpx) |
 | Buka Zaḡoḡa Ḡoitore Iziga | Uare | 2024 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ksj](https://ebible.org/Scriptures/details.php?id=ksj) |
+| Fatalana God | Kwaio | 2013 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [kwd](https://ebible.org/Scriptures/details.php?id=kwd) |
+| Janeruwarete 'Ga Je'eg | Kayabí | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [kyzNT](https://ebible.org/Scriptures/details.php?id=kyzNT) |
+| Lacandon | Lacandon | 1978 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [lacNT](https://ebible.org/Scriptures/details.php?id=lacNT) |
+| Éhe̱n Nti̱a̱ná | Jalapa de Díaz Mazatec | 2013 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [majNT](https://ebible.org/Scriptures/details.php?id=majNT) |
+| Compromisu xi majo xi casahmi nina cojo xuta (El Nuevo Testamento en el mazateco de Chiquihuitlán de Juárez ... y en español) | Chiquihuitlán Mazatec | 1991 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [maqNT](https://ebible.org/Scriptures/details.php?id=maqNT) |
+| Xon⁴-le⁴ ni³na¹ xi³ tʔa³tsʔe⁴ Jesucristo | Huautla Mazatec | 1960 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mauNT](https://ebible.org/Scriptures/details.php?id=mauNT) |
+| Nu o̱ jña mizhocjimi nu mama ja ga cja e Jesucristo | Central Mazahua | 2007 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mazNT](https://ebible.org/Scriptures/details.php?id=mazNT) |
+| Iriniane Tasorintsi | Machiguenga | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mcbNT](https://ebible.org/Scriptures/details.php?id=mcbNT) |
+| Diospan Tsain | Sharanahua | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mcdNT](https://ebible.org/Scriptures/details.php?id=mcdNT) |
+| Esuquidistu Chuiquin Tantiamete | Matsés | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mcfNT](https://ebible.org/Scriptures/details.php?id=mcfNT) |
+| Nuevo Testamento en mixteco | Atatláhuca Mixtec | 1973 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mibNT](https://ebible.org/Scriptures/details.php?id=mibNT) |
+| Nuevo Testamento en mixteco de Ocotepec | Ocotepec Mixtec | 1977 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mieNT](https://ebible.org/Scriptures/details.php?id=mieNT) |
+| Mixtec, San Miguel el Grande | San Miguel el Grande Mixtec | 1951 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [migNT](https://ebible.org/Scriptures/details.php?id=migNT) |
+| Tnúhu ní cáháⁿ yǎ ndiǒxí xito cùu uú | Peñoles Mixtec | 2002 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [milNT](https://ebible.org/Scriptures/details.php?id=milNT) |
+| El Nuevo Testamento en mixe de Guichicovi | Isthmus Mixe | 1988 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mirNT](https://ebible.org/Scriptures/details.php?id=mirNT) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -770,6 +785,17 @@ the translator as "Wycliffe Bible Translators", without "Inc.", and the rows do 
 no page adds terms beyond the licence. Everything said above for the pilot holds for these. Held back
 (docs/errata/ebible.md says why): Iatmul (stretches of words typed twice or three times inside verses, as in Matthew
 25:16 and Acts 13:43).
+
+**Shown as published, wave 11 (CC BY-NC-ND 4.0).** The fifteen rows from Fatalana God down were added on 2026-12-31
+under the same rule, each the only text in its language on eBible.org, and each the New Testament only. Each licence was
+read on the version's eBible.org copyright page and again on the copr.htm inside its USFM download (the same text in
+all fifteen): all fifteen are Creative Commons Attribution-Noncommercial-No Derivatives 4.0, and every page also
+carries the older 3.0 statement that allows porting "to different file formats". The Machiguenga page names Bible
+League International in its "Copyright Information" line and Wycliffe Bible Translators, Inc. in its copyright line,
+and the credit copies both as they stand; the Kwaio page names the translator as "Wycliffe Bible Translators", without
+"Inc.", and so does its row. None calls itself a draft and no page adds terms beyond the licence. Everything said above
+for the pilot holds for these. Held back (docs/errata/ebible.md says why): Chayuco Mixtec (words of 2 Peter 3:12 stand
+again after the closing "Amen" of 3:18).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

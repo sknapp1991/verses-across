@@ -57,6 +57,8 @@ const DENIED = [
   "cpu-wbt", "cta-wbt", "cuc-wbt", "cut-wbt", "cux-wbt", "dgz-wbt", "eri-wbt", "ese-wbt", "fai-bspng", "far-wbt", "for-biblica", "geb-pbt", "guh-wbt", "gui-wbt", "hix-wbt",
   // wave 10 (CC BY-NC-ND 4.0)
   "cub-wbt", "hop-wbt", "hto-wbt", "huu-wbt", "imo-bl", "jac-wbt", "jiv-wbt", "kaq-wbt", "kbh-wbt", "kbm-wbt", "kgk-wbt", "kjs-wbt", "kmo-wbt", "kpx-wbt", "ksj-wbt",
+  // wave 11 (CC BY-NC-ND 4.0)
+  "kwd-wbt", "kyz-wbt", "lac-wbt", "maj-wbt", "maq-wbt", "mau-wbt", "maz-wbt", "mcb-wbt", "mcd-wbt", "mcf-wbt", "mib-wbt", "mie-wbt", "mig-wbt", "mil-wbt", "mir-wbt",
 ].sort();
 const denied = catalog.versions.filter((v) => !reuseOf(v).ok).map((v) => v.id).sort();
 ok(JSON.stringify(denied) === JSON.stringify(DENIED), `denied list: ${denied.join(", ")}`);

@@ -1,0 +1,20 @@
+{
+  "$comment": "Maps maq-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mrk 9:12": "mrk 9:12-13",
+    "luk 2:22": "luk 2:22-24",
+    "jhn 10:14": "jhn 10:14-15",
+    "rom 1:3": "rom 1:3-4",
+    "rom 9:11": "rom 9:11-12",
+    "1co 5:12": "1co 5:12-13",
+    "1co 10:28": "1co 10:28-29",
+    "2co 1:13": "2co 1:13-14",
+    "2co 12:2": "2co 12:2-3",
+    "col 2:20": "col 2:20-21",
+    "1th 2:19": "1th 2:19-20",
+    "heb 6:13": "heb 6:13-14",
+    "jud 1:24": "jud 1:24-25",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

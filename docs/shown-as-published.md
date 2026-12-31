@@ -74,6 +74,9 @@ as you do not change any of the text or punctuation of the Bible." On that groun
 - reading the publisher's file into one verse per row, and collapsing line breaks and spaces;
 - lining verses up on the KJV verse grid: verses the publisher gives together are shown together, and words it numbers
   differently (3 John 15, Revelation 12:18) are shown under the English number, **with its own number beside them**;
+- where a source numbers two verses together but gives only one verse's words (often a verse most modern translations
+  leave out, such as Mark 9:44 or Romans 16:24), the joined cell is shown as the source numbers it, and the text's note
+  names it;
 - reading a verse or a book from the publisher's own USFM where eBible.org's plain-text file cuts a verse short or types
   a heading into it (the Song of Songs' speaker labels). That brings the text closer to what was published, not further.
 
@@ -317,3 +320,25 @@ USFM (whitespace ignored); 200 random verses each match, and every cell the map 
 USFM verses sent to it. Iatmul was held after reading (stretches of words typed twice or three times inside many verses,
 as in Matthew 25:16 and Acts 13:43). docs/errata/ebible.md ("Shown as published, wave 10") lists each, with what was
 found. No fluent reader has checked any of them.
+
+## Wave 11 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org, each the New Testament only and each under CC BY-NC-ND
+4.0: Kwaio, Kayabí, Lacandon, Jalapa de Díaz Mazatec, Chiquihuitlán Mazatec, Huautla Mazatec, Central Mazahua,
+Machiguenga, Sharanahua, Matsés, Atatláhuca Mixtec, Ocotepec Mixtec, San Miguel el Grande Mixtec, Peñoles Mixtec and
+Isthmus Mixe. Kwaio was the last of wave 9's list of texts clean at its screen; the rest come from a new screen of ninety
+candidates, done the way wave 9's was, with wave 10's scan for words typed twice inside a verse. 2 Corinthians 13:11-14,
+3 John 13-15 and Revelation 12:17-13:1 were read by their words in every one before the maps were written (Kayabí gives
+the greetings in 2 Corinthians 13:12 and the grace in the verse it numbers 13:13-14; San Miguel el Grande Mixtec ends 2
+Corinthians at 13:13). Six carry closing lines in a book's last verse (Kayabí, Lacandon, Machiguenga, Sharanahua, Matsés
+and Peñoles Mixtec), and Atatláhuca and Ocotepec Mixtec one after each Gospel that may be one, shown with that verse as
+the source gives them and said so in their notes; Sharanahua keeps square brackets around words explaining the
+Passover. Kwaio's Matthew 18:11 is not in its text (given only in a footnote) and is shown as missing, with a note; cells
+where the source numbers two verses together but gives one verse's words (fourteen in Kwaio, nine in Kayabí, a few in
+others) are shown as it numbers them and named in their notes; three small slips are shown as published and named in their notes (a stray "21" opening John 15:1 in Jalapa de Díaz Mazatec,
+a mark after a space in Central Mazahua's Romans 9:18, two words said again at the end of Lacandon's Acts 26:15). Every
+book of each is identical to the publisher's USFM (whitespace ignored); 200 random verses each match, and every cell
+the map moves, joins or labels holds exactly the USFM verses sent to it. Chayuco Mixtec was held after reading (the last
+words of its 2 Peter 3:12 stand again after the closing "Amen" of 3:18). docs/errata/ebible.md ("Shown as published,
+wave 11") lists each, with what was found, and eleven more clean at the screen for a later wave. No fluent reader has
+checked any of them.
