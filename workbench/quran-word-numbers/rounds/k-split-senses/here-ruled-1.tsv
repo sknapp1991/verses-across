@@ -1,0 +1,168 @@
+at	k	lemma	pos	here	ruling	reason
+78:3:0	0	ٱلَّذِي	PRON	which	ok	
+78:4:0	0	كَلَّا	P	no indeed	ok	
+78:5:1	0	كَلَّا	P	no indeed	ok	
+78:6:1	0	جَعَلَ	V	make	ok	
+78:6:2	0	أَرْض	N	earth	ok	
+78:6:3	0	مِهَاد	N	bed	ok	
+78:7:1	0	وَتِد	N	peg	ok	
+78:8:1	0	زَوْج	N	pair	ok	
+78:9:0	1	جَعَلَ	V	make	ok	
+78:10:0	1	جَعَلَ	V	make	ok	
+78:10:2	0	لِبَاس	N	covering	ok	
+78:11:0	1	جَعَلَ	V	make	ok	
+78:11:1	0	نَهَار	N	day	ok	
+78:12:3	0	شَدِيد	N	strong	ok	
+78:13:0	1	جَعَلَ	V	make	ok	
+78:15:0	1	أَخْرَجَ	V	bring out	ok	
+78:15:3	1	نَبَات	N	vegetation	ok	
+78:16:1	0	لِفّ	N	dense	ok	
+78:17:0	0	إِنَّ	P	indeed	ok	
+78:17:2	0	فَصْل	N	decision	ok	
+78:18:3	0	صُور	N	trumpet	ok	
+78:18:5	0	فَوْج	N	crowd	ok	
+78:19:1	0	سَمَاء	N	sky	ok	
+78:19:3	0	بَاب	N	gate	ok	
+78:20:0	1	سَيَّرَ	V	set going	ok	
+78:21:0	0	إِنَّ	P	indeed	ok	
+78:21:3	0	مِرْصَاد	N	lookout place	ok	
+78:23:0	0	لَابِث	N	staying	ok	
+78:25:0	0	إِلَّا	P	except	ok	
+78:26:0	0	جَزَاء	N	recompense	ok	
+78:26:1	0	وِفَاق	N	fitting	ok	
+78:27:0	0	إِنَّ	P	indeed	ok	
+78:27:3	0	رَجَا	V	expect	ok	
+78:27:4	0	حِسَاب	N	reckoning	ok	
+78:28:0	1	كَذَّبَ	V	deny	ok	
+78:29:0	1	كُلّ	N	every	ok	
+78:29:2	0	أَحْصَى	V	record	ok	
+78:29:3	0	كِتَاب	N	record	ok	
+78:30:2	0	زَادَ	V	increase	ok	
+78:30:3	0	إِلَّا	P	except	ok	
+78:31:0	0	إِنَّ	P	indeed	ok	
+78:31:2	0	مَفَاز	N	success	ok	
+78:32:1	1	عِنَب	N	vine	ok	
+78:34:1	0	دِهَاق	N	full	ok	
+78:36:0	0	جَزَاء	N	recompense	ok	
+78:36:4	0	حِسَاب	N	account	changed	gift by account (reckoned, sufficient), not the Day of Reckoning
+78:37:1	0	سَمَاء	N	heaven	ok	
+78:37:2	1	أَرْض	N	earth	ok	
+78:37:7	0	مَلَكَ	V	have power over	ok	
+78:37:9	0	خِطَاب	N	speech	ok	
+78:38:4	0	صَفّ	N	row	ok	
+78:38:7	0	إِلَّا	P	except	ok	
+78:38:8	0	مَن	PRON	whoever	ok	
+78:38:13	0	صَوَاب	N	what is right	ok	
+78:39:2	0	حَقّ	N	true	changed	adjective on al-yawm: the true day
+78:39:3	1	مَن	PRON	whoever	ok	
+78:39:4	0	شَاءَ	V	will	ok	
+78:39:6	0	إِلَى	P	to	ok	
+78:40:0	0	إِنَّ	P	indeed	ok	
+78:40:5	0	نَظَرَ	V	see	ok	
+78:40:6	0	مَرْء	N	man	ok	
+78:40:12	1	لَيْتَ	P	would that	ok	
+79:3:1	0	سَبْح	N	gliding	ok	
+79:6:1	0	رَجَفَ	V	quake	ok	
+79:8:2	0	وَاجِف	N	pounding	ok	
+79:9:0	0	بَصَر	N	eyes	ok	
+79:10:1	1	إِنَّ	P	indeed	ok	
+79:10:2	0	لَ	P	surely	ok	
+79:11:3	0	نَخِر	N	decayed	ok	
+79:12:2	0	إِذًا	P	then	ok	
+79:12:4	0	خَاسِر	N	losing	ok	
+79:13:0	1	إِنَّ	P	only	changed	fa-innamā hiya: it is only one shout (restrictive)
+79:13:2	0	زَجْرَة	N	shout	ok	
+79:15:2	0	حَدِيث	N	story	ok	
+79:16:4	0	مُقَدَّس	N	holy	ok	
+79:17:1	0	إِلَى	P	to	ok	
+79:17:3	0	إِنَّ	P	indeed	ok	
+79:17:4	0	طَغَى	V	transgress	ok	
+79:18:3	0	إِلَى	P	to	ok	
+79:18:4	0	أَن	P	to	ok	
+79:18:5	0	تَزَكَّى	V	purify oneself	ok	
+79:19:1	0	إِلَى	P	to	ok	
+79:20:2	0	أَكْبَر	N	greatest	ok	
+79:21:0	1	كَذَّبَ	V	deny	ok	
+79:22:1	0	أَدْبَرَ	V	turn away	ok	
+79:22:2	0	سَعَى	V	hasten	ok	
+79:25:0	1	أَخَذَ	V	seize	ok	
+79:25:4	1	أَوَّل	N	first	ok	
+79:26:0	0	إِنَّ	P	indeed	ok	
+79:26:3	0	لَ	P	surely	ok	
+79:26:3	1	عِبْرَة	N	lesson	ok	
+79:26:4	1	مَن	PRON	whoever	ok	
+79:27:1	0	أَشَدّ	N	harder	ok	
+79:27:4	0	سَمَاء	N	sky	ok	
+79:28:1	0	سَمْك	N	height	ok	
+79:28:2	1	سَوَّى	V	fashion	ok	
+79:29:2	1	أَخْرَجَ	V	bring out	ok	
+79:29:3	0	ضُحَى	N	daylight	ok	
+79:30:0	1	أَرْض	N	earth	ok	
+79:31:0	0	أَخْرَجَ	V	bring out	ok	
+79:32:1	0	أَرْسَى	V	make firm	ok	
+79:33:0	0	مَتَاع	N	provision	ok	
+79:34:3	0	أَكْبَر	N	greatest	ok	
+79:35:2	0	إِنْسَان	N	man	ok	
+79:35:4	0	سَعَى	V	strive	ok	
+79:36:2	1	مَن	PRON	whoever	ok	
+79:37:1	0	مَن	PRON	whoever	ok	
+79:37:2	0	طَغَى	V	transgress	ok	
+79:38:2	0	أَدْنَى	N	worldly	ok	
+79:39:0	1	إِنَّ	P	indeed	ok	
+79:39:3	0	مَأْوَى	N	abode	ok	
+79:40:1	0	مَن	PRON	whoever	ok	
+79:40:3	0	مَقَام	N	standing	ok	
+79:40:5	1	نَهَى	V	restrain	ok	
+79:40:6	0	نَفْس	N	soul	ok	
+79:40:8	0	هَوَى	N	desire	ok	
+79:41:0	1	إِنَّ	P	indeed	ok	
+79:41:3	0	مَأْوَى	N	abode	ok	
+79:42:4	0	مُرْسَى	N	arrival	ok	
+79:43:3	0	ذِكْرَى	N	mention	changed	fima anta min dhikraha: what are you to mention it (the Hour)
+79:44:0	0	إِلَى	P	to	ok	
+79:44:2	0	مُنْتَهَى	N	final term	ok	
+79:45:0	0	إِنَّ	P	only	changed	innamā anta mundhir: you are only a warner (restrictive)
+79:45:3	0	مَن	PRON	whoever	ok	
+79:46:4	0	لَبِثَ	V	stay	ok	
+79:46:5	0	إِلَّا	P	except	ok	
+79:46:8	0	ضُحَى	N	late morning	ok	
+80:2:0	0	أَن	P	that	ok	
+80:3:3	0	تَزَكَّى	V	grow pure	ok	
+80:4:3	0	ذِكْرَى	N	reminder	ok	
+80:5:1	0	مَن	PRON	whoever	ok	
+80:7:2	0	أَن	P	that	ok	
+80:7:3	0	تَزَكَّى	V	grow pure	ok	
+80:8:1	0	مَن	PRON	whoever	ok	
+80:8:3	0	سَعَى	V	hasten	ok	
+80:11:0	0	كَلَّا	P	no indeed	ok	
+80:11:1	0	إِنَّ	P	indeed	ok	
+80:12:0	1	مَن	PRON	whoever	ok	
+80:12:1	0	شَاءَ	V	will	ok	
+80:13:1	0	صَحِيفَة	N	page	ok	
+80:14:0	0	مَرْفُوع	N	exalted	ok	
+80:16:1	0	بَارّ	N	righteous	ok	
+80:17:1	0	إِنْسَان	N	man	ok	
+80:18:1	0	أَيّ	PRON	what	ok	
+80:19:3	1	قَدَّرَ	V	measure out	ok	
+80:20:1	0	سَبِيل	N	way	ok	
+80:22:2	0	شَاءَ	V	will	ok	
+80:22:3	0	أَنْشَرَ	V	raise up	ok	
+80:23:0	0	كَلَّا	P	no indeed	ok	
+80:23:2	0	قَضَى	V	carry out	ok	
+80:24:0	2	نَظَرَ	V	look	ok	
+80:24:1	0	إِنْسَان	N	man	ok	
+80:24:2	0	إِلَى	P	to	ok	
+80:26:2	0	أَرْض	N	earth	ok	
+80:28:0	1	عِنَب	N	grape	ok	
+80:30:1	0	أَغْلَب	N	dense	ok	
+80:31:1	1	أَبّ	N	grass	ok	
+80:32:0	0	مَتَاع	N	provision	ok	
+80:34:2	0	مَرْء	N	man	ok	
+80:36:0	1	صَاحِبَة	N	wife	ok	
+80:37:0	1	كُلّ	N	every	ok	
+80:37:1	0	مَرْء	N	man	ok	
+80:37:4	0	شَأْن	N	concern	ok	
+80:38:2	0	مُسْفِر	N	bright	ok	
+80:41:0	0	رَهِقَ	V	cover	ok	
+80:41:1	0	قَتَرَة	N	darkness	ok	
+80:42:3	0	فَاجِر	N	wicked	ok	

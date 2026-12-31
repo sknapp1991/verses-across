@@ -1,0 +1,25 @@
+# Per-place packet 4: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 95:3  وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ
+   Pickthall: And by this land made safe;
+95:3:0	1	وَهَـٰذَا	هَٰذَا~-~PRON	this; these
+
+## 95:6  إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ
+   Pickthall: Save those who believe and do good works, and theirs is a reward unfailing.
+95:6:2	0	ءَامَنُوا۟	آمَنَ~ء م ن~V	believe; make safe
+
+## 98:2  رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً
+   Pickthall: A messenger from Allah, reading purified pages
+98:2:3	0	يَتْلُوا۟	تَلَا~ت ل و~V	recite; follow
+
+## 98:7  إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أُو۟لَـٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ
+   Pickthall: (And) lo! those who believe and do good works are the best of created beings.
+98:7:2	0	ءَامَنُوا۟	آمَنَ~ء م ن~V	believe; make safe
+
+## 103:3  إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ
+   Pickthall: Save those who believe and do good works, and exhort one another to truth and exhort one another to endurance.
+103:3:2	0	ءَامَنُوا۟	آمَنَ~ء م ن~V	believe; make safe
+
+## 106:3  فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ
+   Pickthall: So let them worship the Lord of this House,
+106:3:2	0	هَـٰذَا	هَٰذَا~-~PRON	this; these

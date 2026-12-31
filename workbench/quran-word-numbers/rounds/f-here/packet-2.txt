@@ -1,0 +1,645 @@
+# Per-place packet 2: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 81:1  إِذَا ٱلشَّمْسُ كُوِّرَتْ
+   Pickthall: When the sun is overthrown,
+81:1:0	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:2  وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ
+   Pickthall: And when the stars fall,
+81:2:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:2:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:3  وَإِذَا ٱلْجِبَالُ سُيِّرَتْ
+   Pickthall: And when the hills are moved,
+81:3:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:3:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:4  وَإِذَا ٱلْعِشَارُ عُطِّلَتْ
+   Pickthall: And when the camels big with young are abandoned,
+81:4:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:4:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:5  وَإِذَا ٱلْوُحُوشُ حُشِرَتْ
+   Pickthall: And when the wild beasts are herded together,
+81:5:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:5:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:6  وَإِذَا ٱلْبِحَارُ سُجِّرَتْ
+   Pickthall: And when the seas rise,
+81:6:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:6:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+81:6:2	0	سُجِّرَتْ	سَجَّرَ~س ج ر~V	fill; set ablaze
+
+## 81:7  وَإِذَا ٱلنُّفُوسُ زُوِّجَتْ
+   Pickthall: And when souls are reunited,
+81:7:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:7:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:8  وَإِذَا ٱلْمَوْءُۥدَةُ سُئِلَتْ
+   Pickthall: And when the girl-child that was buried alive is asked
+81:8:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:8:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:9  بِأَىِّ ذَنۢبٍ قُتِلَتْ
+   Pickthall: For what sin she was slain,
+81:9:0	0	بِأَىِّ	بِ~-~P	with, by; in
+
+## 81:10  وَإِذَا ٱلصُّحُفُ نُشِرَتْ
+   Pickthall: And when the pages are laid open,
+81:10:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:10:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:11  وَإِذَا ٱلسَّمَآءُ كُشِطَتْ
+   Pickthall: And when the sky is torn away,
+81:11:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:11:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:12  وَإِذَا ٱلْجَحِيمُ سُعِّرَتْ
+   Pickthall: And when hell is lighted,
+81:12:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:12:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:13  وَإِذَا ٱلْجَنَّةُ أُزْلِفَتْ
+   Pickthall: And when the garden is brought nigh,
+81:13:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+81:13:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:14  عَلِمَتْ نَفْسٌ مَّآ أَحْضَرَتْ
+   Pickthall: (Then) every soul will know what it hath made ready.
+81:14:2	0	مَّآ	مَا~-~PRON	what; that which, whatever; not
+
+## 81:15  فَلَآ أُقْسِمُ بِٱلْخُنَّسِ
+   Pickthall: Oh, but I call to witness the planets,
+81:15:0	0	فَلَآ	فَ~-~P	so, then; and
+81:15:2	0	بِٱلْخُنَّسِ	بِ~-~P	with, by; in
+
+## 81:17  وَٱلَّيْلِ إِذَا عَسْعَسَ
+   Pickthall: And the close of night,
+81:17:0	0	وَٱلَّيْلِ	وَ~-~P	and; by (in oaths)
+81:17:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+81:17:2	0	عَسْعَسَ	عَسْعَسَ~ع س ع س~V	come on; depart (of night)
+
+## 81:18  وَٱلصُّبْحِ إِذَا تَنَفَّسَ
+   Pickthall: And the breath of morning
+81:18:0	0	وَٱلصُّبْحِ	وَ~-~P	and; by (in oaths)
+81:18:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 81:19  إِنَّهُۥ لَقَوْلُ رَسُولٍ كَرِيمٍ
+   Pickthall: That this is in truth the word of an honoured messenger,
+81:19:0	1	إِنَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 81:21  مُّطَاعٍ ثَمَّ أَمِينٍ
+   Pickthall: (One) to be obeyed, and trustworthy;
+81:21:2	0	أَمِينٍ	أَمِين~ء م ن~N	trustworthy; secure
+
+## 81:22  وَمَا صَاحِبُكُم بِمَجْنُونٍ
+   Pickthall: And your comrade is not mad.
+81:22:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+81:22:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+81:22:1	1	صَاحِبُكُم	أَنْتُمْ~-~PRON	you (plural); your
+81:22:2	0	بِمَجْنُونٍ	بِ~-~P	with, by; in
+
+## 81:23  وَلَقَدْ رَءَاهُ بِٱلْأُفُقِ ٱلْمُبِينِ
+   Pickthall: Surely he beheld Him on the clear horizon.
+81:23:0	0	وَلَقَدْ	وَ~-~P	and; by (in oaths)
+81:23:1	1	رَءَاهُ	هُوَ~-~PRON	he; him; his; it, its
+81:23:2	0	بِٱلْأُفُقِ	بِ~-~P	with, by; in
+
+## 81:24  وَمَا هُوَ عَلَى ٱلْغَيْبِ بِضَنِينٍ
+   Pickthall: And he is not avid of the Unseen.
+81:24:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+81:24:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+81:24:1	0	هُوَ	هُوَ~-~PRON	he; him; his; it, its
+81:24:2	0	عَلَى	عَلَى~-~P	on, upon; against
+81:24:4	0	بِضَنِينٍ	بِ~-~P	with, by; in
+
+## 81:25  وَمَا هُوَ بِقَوْلِ شَيْطَـٰنٍ رَّجِيمٍ
+   Pickthall: Nor is this the utterance of a devil worthy to be stoned.
+81:25:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+81:25:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+81:25:1	0	هُوَ	هُوَ~-~PRON	he; him; his; it, its
+81:25:2	0	بِقَوْلِ	بِ~-~P	with, by; in
+
+## 81:26  فَأَيْنَ تَذْهَبُونَ
+   Pickthall: Whither then go ye?
+81:26:0	0	فَأَيْنَ	فَ~-~P	so, then; and
+
+## 81:27  إِنْ هُوَ إِلَّا ذِكْرٌ لِّلْعَـٰلَمِينَ
+   Pickthall: This is naught else than a reminder unto creation,
+81:27:0	0	إِنْ	إِن~-~P	if; not
+81:27:1	0	هُوَ	هُوَ~-~PRON	he; him; his; it, its
+81:27:4	0	لِّلْعَـٰلَمِينَ	لِ~-~P	for, to; so that
+
+## 81:28  لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ
+   Pickthall: Unto whomsoever of you willeth to walk straight.
+81:28:0	0	لِمَن	لِ~-~P	for, to; so that
+81:28:2	0	مِنكُمْ	مِن~-~P	from; of
+81:28:2	1	مِنكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 81:29  وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلْعَـٰلَمِينَ
+   Pickthall: And ye will not, unless (it be) that Allah willeth, the Lord of Creation.
+81:29:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+81:29:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+
+## 82:1  إِذَا ٱلسَّمَآءُ ٱنفَطَرَتْ
+   Pickthall: When the heaven is cleft asunder,
+82:1:0	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 82:2  وَإِذَا ٱلْكَوَاكِبُ ٱنتَثَرَتْ
+   Pickthall: When the planets are dispersed,
+82:2:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+82:2:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 82:3  وَإِذَا ٱلْبِحَارُ فُجِّرَتْ
+   Pickthall: When the seas are poured forth,
+82:3:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+82:3:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 82:4  وَإِذَا ٱلْقُبُورُ بُعْثِرَتْ
+   Pickthall: And the sepulchres are overturned,
+82:4:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+82:4:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 82:5  عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ
+   Pickthall: A soul will know what it hath sent before (it) and what left behind.
+82:5:2	0	مَّا	مَا~-~PRON	what; that which, whatever; not
+82:5:4	0	وَأَخَّرَتْ	وَ~-~P	and; by (in oaths)
+
+## 82:6  يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ
+   Pickthall: O man! What hath made thee careless concerning thy Lord, the Bountiful,
+82:6:2	0	مَا	مَا~-~PRON	what; that which, whatever; not
+82:6:3	1	غَرَّكَ	أَنْتَ~-~PRON	you; your
+82:6:4	0	بِرَبِّكَ	بِ~-~P	with, by; in
+82:6:4	2	بِرَبِّكَ	أَنْتَ~-~PRON	you; your
+
+## 82:7  ٱلَّذِى خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ
+   Pickthall: Who created thee, then fashioned, then proportioned thee?
+82:7:1	1	خَلَقَكَ	أَنْتَ~-~PRON	you; your
+82:7:2	0	فَسَوَّىٰكَ	فَ~-~P	so, then; and
+82:7:2	2	فَسَوَّىٰكَ	أَنْتَ~-~PRON	you; your
+82:7:3	0	فَعَدَلَكَ	فَ~-~P	so, then; and
+82:7:3	2	فَعَدَلَكَ	أَنْتَ~-~PRON	you; your
+
+## 82:8  فِىٓ أَىِّ صُورَةٍ مَّا شَآءَ رَكَّبَكَ
+   Pickthall: Into whatsoever form He will, He casteth thee.
+82:8:3	0	مَّا	مَا~-~PRON	what; that which, whatever; not
+82:8:5	1	رَكَّبَكَ	أَنْتَ~-~PRON	you; your
+
+## 82:9  كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ
+   Pickthall: Nay, but they deny the Judgement.
+82:9:3	0	بِٱلدِّينِ	بِ~-~P	with, by; in
+82:9:3	1	بِٱلدِّينِ	دِين~د ي ن~N	judgment; religion, way of life
+
+## 82:10  وَإِنَّ عَلَيْكُمْ لَحَـٰفِظِينَ
+   Pickthall: Lo! there are above you guardians,
+82:10:0	0	وَإِنَّ	وَ~-~P	and; by (in oaths)
+82:10:1	0	عَلَيْكُمْ	عَلَى~-~P	on, upon; against
+82:10:1	1	عَلَيْكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 82:12  يَعْلَمُونَ مَا تَفْعَلُونَ
+   Pickthall: Who know (all) that ye do.
+82:12:1	0	مَا	مَا~-~PRON	what; that which, whatever; not
+
+## 82:14  وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍ
+   Pickthall: And lo! the wicked verily will be in hell;
+82:14:0	0	وَإِنَّ	وَ~-~P	and; by (in oaths)
+
+## 82:15  يَصْلَوْنَهَا يَوْمَ ٱلدِّينِ
+   Pickthall: They will burn therein on the Day of Judgement,
+82:15:0	1	يَصْلَوْنَهَا	هِيَ~-~PRON	she; her; it, its
+82:15:2	0	ٱلدِّينِ	دِين~د ي ن~N	judgment; religion, way of life
+
+## 82:16  وَمَا هُمْ عَنْهَا بِغَآئِبِينَ
+   Pickthall: And will not be absent thence.
+82:16:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+82:16:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+82:16:1	0	هُمْ	هُمْ~-~PRON	they; them; their
+82:16:2	0	عَنْهَا	عَن~-~P	about; from
+82:16:2	1	عَنْهَا	هِيَ~-~PRON	she; her; it, its
+82:16:3	0	بِغَآئِبِينَ	بِ~-~P	with, by; in
+
+## 82:17  وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ
+   Pickthall: Ah, what will convey unto thee what the Day of Judgment is!
+82:17:0	0	وَمَآ	وَ~-~P	and; by (in oaths)
+82:17:0	1	وَمَآ	مَا~-~PRON	what; that which, whatever; not
+82:17:1	1	أَدْرَىٰكَ	أَنْتَ~-~PRON	you; your
+82:17:2	0	مَا	مَا~-~PRON	what; that which, whatever; not
+82:17:4	0	ٱلدِّينِ	دِين~د ي ن~N	judgment; religion, way of life
+
+## 82:18  ثُمَّ مَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ
+   Pickthall: Again, what will convey unto thee what the Day of Judgment is!
+82:18:1	0	مَآ	مَا~-~PRON	what; that which, whatever; not
+82:18:2	1	أَدْرَىٰكَ	أَنْتَ~-~PRON	you; your
+82:18:3	0	مَا	مَا~-~PRON	what; that which, whatever; not
+82:18:5	0	ٱلدِّينِ	دِين~د ي ن~N	judgment; religion, way of life
+
+## 82:19  يَوْمَ لَا تَمْلِكُ نَفْسٌ لِّنَفْسٍ شَيْـًٔا ۖ وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ
+   Pickthall: A day on which no soul hath power at all for any (other) soul. The (absolute) command on that day is Allah's.
+82:19:4	0	لِّنَفْسٍ	لِ~-~P	for, to; so that
+82:19:6	0	وَٱلْأَمْرُ	وَ~-~P	and; by (in oaths)
+82:19:6	1	وَٱلْأَمْرُ	أَمْر~ء م ر~N	affair; command
+82:19:7	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+82:19:8	0	لِّلَّهِ	لِ~-~P	for, to; so that
+
+## 83:1  وَيْلٌ لِّلْمُطَفِّفِينَ
+   Pickthall: Woe unto the defrauders:
+83:1:1	0	لِّلْمُطَفِّفِينَ	لِ~-~P	for, to; so that
+
+## 83:2  ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ
+   Pickthall: Those who when they take the measure from mankind demand it full,
+83:2:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+83:2:3	0	عَلَى	عَلَى~-~P	on, upon; against
+
+## 83:3  وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ
+   Pickthall: But if they measure unto them or weigh for them, they cause them loss.
+83:3:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+83:3:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+83:3:1	1	كَالُوهُمْ	هُمْ~-~PRON	they; them; their
+83:3:3	1	وَّزَنُوهُمْ	هُمْ~-~PRON	they; them; their
+
+## 83:4  أَلَا يَظُنُّ أُو۟لَـٰٓئِكَ أَنَّهُم مَّبْعُوثُونَ
+   Pickthall: Do such (men) not consider that they will be raised again
+83:4:3	1	أَنَّهُم	هُمْ~-~PRON	they; them; their
+
+## 83:5  لِيَوْمٍ عَظِيمٍ
+   Pickthall: Unto an awful Day,
+83:5:0	0	لِيَوْمٍ	لِ~-~P	for, to; so that
+
+## 83:6  يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ
+   Pickthall: The day when (all) mankind stand before the Lord of the Worlds?
+83:6:3	0	لِرَبِّ	لِ~-~P	for, to; so that
+
+## 83:8  وَمَآ أَدْرَىٰكَ مَا سِجِّينٌ
+   Pickthall: Ah! what will convey unto thee what Sijjîn is!—
+83:8:0	0	وَمَآ	وَ~-~P	and; by (in oaths)
+83:8:0	1	وَمَآ	مَا~-~PRON	what; that which, whatever; not
+83:8:1	1	أَدْرَىٰكَ	أَنْتَ~-~PRON	you; your
+83:8:2	0	مَا	مَا~-~PRON	what; that which, whatever; not
+
+## 83:10  وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ
+   Pickthall: Woe unto the repudiators on that day!
+83:10:1	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+83:10:2	0	لِّلْمُكَذِّبِينَ	لِ~-~P	for, to; so that
+
+## 83:11  ٱلَّذِينَ يُكَذِّبُونَ بِيَوْمِ ٱلدِّينِ
+   Pickthall: Those who deny the Day of Judgement
+83:11:2	0	بِيَوْمِ	بِ~-~P	with, by; in
+83:11:3	0	ٱلدِّينِ	دِين~د ي ن~N	judgment; religion, way of life
+
+## 83:12  وَمَا يُكَذِّبُ بِهِۦٓ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ
+   Pickthall: Which none denieth save each criminal transgressor,
+83:12:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+83:12:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+83:12:2	0	بِهِۦٓ	بِ~-~P	with, by; in
+83:12:2	1	بِهِۦٓ	هُوَ~-~PRON	he; him; his; it, its
+
+## 83:13  إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ
+   Pickthall: Who, when thou readest unto him Our revelations, saith: (Mere) fables of the men of old.
+83:13:0	0	إِذَا	إِذَا~-~P	when; then, suddenly
+83:13:2	0	عَلَيْهِ	عَلَى~-~P	on, upon; against
+83:13:2	1	عَلَيْهِ	هُوَ~-~PRON	he; him; his; it, its
+83:13:3	0	ءَايَـٰتُنَا	آيَة~ء ي ي~N	sign; verse
+83:13:3	1	ءَايَـٰتُنَا	نَحْنُ~-~PRON	we; us; our
+
+## 83:14  كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا۟ يَكْسِبُونَ
+   Pickthall: Nay, but that which they have earned is rust upon their hearts.
+83:14:3	0	عَلَىٰ	عَلَى~-~P	on, upon; against
+83:14:4	1	قُلُوبِهِم	هُمْ~-~PRON	they; them; their
+83:14:5	0	مَّا	مَا~-~PRON	what; that which, whatever; not
+
+## 83:15  كَلَّآ إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ
+   Pickthall: Nay, but surely on that day they will be covered from (the mercy of) their Lord.
+83:15:1	1	إِنَّهُمْ	هُمْ~-~PRON	they; them; their
+83:15:2	0	عَن	عَن~-~P	about; from
+83:15:3	1	رَّبِّهِمْ	هُمْ~-~PRON	they; them; their
+83:15:4	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+
+## 83:16  ثُمَّ إِنَّهُمْ لَصَالُوا۟ ٱلْجَحِيمِ
+   Pickthall: Then lo! they verily will burn in hell,
+83:16:1	1	إِنَّهُمْ	هُمْ~-~PRON	they; them; their
+
+## 83:17  ثُمَّ يُقَالُ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ
+   Pickthall: And it will be said (unto them): This is that which ye used to deny.
+83:17:5	0	بِهِۦ	بِ~-~P	with, by; in
+83:17:5	1	بِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+
+## 83:19  وَمَآ أَدْرَىٰكَ مَا عِلِّيُّونَ
+   Pickthall: Ah, what will convey unto thee what 'Illiyîn is!—
+83:19:0	0	وَمَآ	وَ~-~P	and; by (in oaths)
+83:19:0	1	وَمَآ	مَا~-~PRON	what; that which, whatever; not
+83:19:1	1	أَدْرَىٰكَ	أَنْتَ~-~PRON	you; your
+83:19:2	0	مَا	مَا~-~PRON	what; that which, whatever; not
+
+## 83:21  يَشْهَدُهُ ٱلْمُقَرَّبُونَ
+   Pickthall: Attested by those who are brought near (unto their Lord).
+83:21:0	1	يَشْهَدُهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 83:23  عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ
+   Pickthall: On couches, gazing,
+83:23:0	0	عَلَى	عَلَى~-~P	on, upon; against
+
+## 83:24  تَعْرِفُ فِى وُجُوهِهِمْ نَضْرَةَ ٱلنَّعِيمِ
+   Pickthall: Thou wilt know in their faces the radiance of delight.
+83:24:2	1	وُجُوهِهِمْ	هُمْ~-~PRON	they; them; their
+
+## 83:25  يُسْقَوْنَ مِن رَّحِيقٍ مَّخْتُومٍ
+   Pickthall: They are given to drink of a pure wine, sealed,
+83:25:1	0	مِن	مِن~-~P	from; of
+
+## 83:26  خِتَـٰمُهُۥ مِسْكٌ ۚ وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ
+   Pickthall: Whose seal is musk—For this let (all) those strive who strive for bliss—
+83:26:0	1	خِتَـٰمُهُۥ	هُوَ~-~PRON	he; him; his; it, its
+83:26:2	0	وَفِى	وَ~-~P	and; by (in oaths)
+83:26:4	0	فَلْيَتَنَافَسِ	فَ~-~P	so, then; and
+83:26:4	1	فَلْيَتَنَافَسِ	لِ~-~P	for, to; so that
+
+## 83:27  وَمِزَاجُهُۥ مِن تَسْنِيمٍ
+   Pickthall: And mixed with water of Tasnîm,
+83:27:0	0	وَمِزَاجُهُۥ	وَ~-~P	and; by (in oaths)
+83:27:0	2	وَمِزَاجُهُۥ	هُوَ~-~PRON	he; him; his; it, its
+83:27:1	0	مِن	مِن~-~P	from; of
+
+## 83:28  عَيْنًا يَشْرَبُ بِهَا ٱلْمُقَرَّبُونَ
+   Pickthall: A spring whence those brought near (to Allah) drink.
+83:28:0	0	عَيْنًا	عَيْن~ع ي ن~N	spring; eye
+83:28:2	0	بِهَا	بِ~-~P	with, by; in
+83:28:2	1	بِهَا	هِيَ~-~PRON	she; her; it, its
+
+## 83:29  إِنَّ ٱلَّذِينَ أَجْرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضْحَكُونَ
+   Pickthall: Lo! the guilty used to laugh at those who believed,
+83:29:4	0	مِنَ	مِن~-~P	from; of
+
+## 83:30  وَإِذَا مَرُّوا۟ بِهِمْ يَتَغَامَزُونَ
+   Pickthall: And wink one to another when they passed them;
+83:30:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+83:30:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+83:30:2	0	بِهِمْ	بِ~-~P	with, by; in
+83:30:2	1	بِهِمْ	هُمْ~-~PRON	they; them; their
+
+## 83:31  وَإِذَا ٱنقَلَبُوٓا۟ إِلَىٰٓ أَهْلِهِمُ ٱنقَلَبُوا۟ فَكِهِينَ
+   Pickthall: And when they returned to their own folk, they returned jesting;
+83:31:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+83:31:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+83:31:3	1	أَهْلِهِمُ	هُمْ~-~PRON	they; them; their
+
+## 83:32  وَإِذَا رَأَوْهُمْ قَالُوٓا۟ إِنَّ هَـٰٓؤُلَآءِ لَضَآلُّونَ
+   Pickthall: And when they saw them they said: Lo! these have gone astray.
+83:32:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+83:32:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+83:32:1	1	رَأَوْهُمْ	هُمْ~-~PRON	they; them; their
+
+## 83:33  وَمَآ أُرْسِلُوا۟ عَلَيْهِمْ حَـٰفِظِينَ
+   Pickthall: Yet they were not sent as guardians over them.
+83:33:0	0	وَمَآ	وَ~-~P	and; by (in oaths)
+83:33:0	1	وَمَآ	مَا~-~PRON	what; that which, whatever; not
+83:33:2	0	عَلَيْهِمْ	عَلَى~-~P	on, upon; against
+83:33:2	1	عَلَيْهِمْ	هُمْ~-~PRON	they; them; their
+
+## 83:34  فَٱلْيَوْمَ ٱلَّذِينَ ءَامَنُوا۟ مِنَ ٱلْكُفَّارِ يَضْحَكُونَ
+   Pickthall: This day it is those who believe who have the laugh of disbelievers,
+83:34:0	0	فَٱلْيَوْمَ	فَ~-~P	so, then; and
+83:34:3	0	مِنَ	مِن~-~P	from; of
+
+## 83:35  عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ
+   Pickthall: On high couches, gazing.
+83:35:0	0	عَلَى	عَلَى~-~P	on, upon; against
+
+## 83:36  هَلْ ثُوِّبَ ٱلْكُفَّارُ مَا كَانُوا۟ يَفْعَلُونَ
+   Pickthall: Are not the disbelievers paid for what they used to do?
+83:36:3	0	مَا	مَا~-~PRON	what; that which, whatever; not
+
+## 84:1  إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ
+   Pickthall: When the heaven is split asunder
+84:1:0	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 84:2  وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ
+   Pickthall: And attentive to her Lord in fear,
+84:2:0	0	وَأَذِنَتْ	وَ~-~P	and; by (in oaths)
+84:2:1	0	لِرَبِّهَا	لِ~-~P	for, to; so that
+84:2:1	2	لِرَبِّهَا	هِيَ~-~PRON	she; her; it, its
+84:2:2	0	وَحُقَّتْ	وَ~-~P	and; by (in oaths)
+
+## 84:3  وَإِذَا ٱلْأَرْضُ مُدَّتْ
+   Pickthall: And when the earth is spread out
+84:3:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+84:3:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 84:4  وَأَلْقَتْ مَا فِيهَا وَتَخَلَّتْ
+   Pickthall: And hath cast out all that was in her, and is empty
+84:4:0	0	وَأَلْقَتْ	وَ~-~P	and; by (in oaths)
+84:4:1	0	مَا	مَا~-~PRON	what; that which, whatever; not
+84:4:2	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+84:4:3	0	وَتَخَلَّتْ	وَ~-~P	and; by (in oaths)
+
+## 84:5  وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ
+   Pickthall: And attentive to her Lord in fear!
+84:5:0	0	وَأَذِنَتْ	وَ~-~P	and; by (in oaths)
+84:5:1	0	لِرَبِّهَا	لِ~-~P	for, to; so that
+84:5:1	2	لِرَبِّهَا	هِيَ~-~PRON	she; her; it, its
+84:5:2	0	وَحُقَّتْ	وَ~-~P	and; by (in oaths)
+
+## 84:6  يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَـٰقِيهِ
+   Pickthall: Thou, verily, O man, art working toward thy Lord a work which thou wilt meet (in His presence)
+84:6:2	1	إِنَّكَ	أَنْتَ~-~PRON	you; your
+84:6:5	1	رَبِّكَ	أَنْتَ~-~PRON	you; your
+84:6:7	0	فَمُلَـٰقِيهِ	فَ~-~P	so, then; and
+84:6:7	2	فَمُلَـٰقِيهِ	هُوَ~-~PRON	he; him; his; it, its
+
+## 84:7  فَأَمَّا مَنْ أُوتِىَ كِتَـٰبَهُۥ بِيَمِينِهِۦ
+   Pickthall: Then whoso is given his account in his right hand
+84:7:0	0	فَأَمَّا	فَ~-~P	so, then; and
+84:7:3	1	كِتَـٰبَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+84:7:4	0	بِيَمِينِهِۦ	بِ~-~P	with, by; in
+84:7:4	2	بِيَمِينِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+
+## 84:8  فَسَوْفَ يُحَاسَبُ حِسَابًا يَسِيرًا
+   Pickthall: He truly will receive an easy reckoning
+84:8:0	0	فَسَوْفَ	فَ~-~P	so, then; and
+
+## 84:9  وَيَنقَلِبُ إِلَىٰٓ أَهْلِهِۦ مَسْرُورًا
+   Pickthall: And will return unto his folk in joy.
+84:9:0	0	وَيَنقَلِبُ	وَ~-~P	and; by (in oaths)
+84:9:2	1	أَهْلِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+
+## 84:10  وَأَمَّا مَنْ أُوتِىَ كِتَـٰبَهُۥ وَرَآءَ ظَهْرِهِۦ
+   Pickthall: But whoso is given his account behind his back,
+84:10:0	0	وَأَمَّا	وَ~-~P	and; by (in oaths)
+84:10:3	1	كِتَـٰبَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+84:10:5	1	ظَهْرِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+
+## 84:11  فَسَوْفَ يَدْعُوا۟ ثُبُورًا
+   Pickthall: He surely will invoke destruction
+84:11:0	0	فَسَوْفَ	فَ~-~P	so, then; and
+
+## 84:12  وَيَصْلَىٰ سَعِيرًا
+   Pickthall: And be thrown to scorching fire.
+84:12:0	0	وَيَصْلَىٰ	وَ~-~P	and; by (in oaths)
+
+## 84:13  إِنَّهُۥ كَانَ فِىٓ أَهْلِهِۦ مَسْرُورًا
+   Pickthall: He verily lived joyous with his folk,
+84:13:0	1	إِنَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+84:13:3	1	أَهْلِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+
+## 84:14  إِنَّهُۥ ظَنَّ أَن لَّن يَحُورَ
+   Pickthall: He verily deemed that he would never return (unto Allah).
+84:14:0	1	إِنَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 84:15  بَلَىٰٓ إِنَّ رَبَّهُۥ كَانَ بِهِۦ بَصِيرًا
+   Pickthall: Nay, but lo! his Lord is ever looking on him!
+84:15:2	1	رَبَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+84:15:4	0	بِهِۦ	بِ~-~P	with, by; in
+84:15:4	1	بِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+
+## 84:16  فَلَآ أُقْسِمُ بِٱلشَّفَقِ
+   Pickthall: Oh, I swear by the afterglow of sunset,
+84:16:0	0	فَلَآ	فَ~-~P	so, then; and
+84:16:2	0	بِٱلشَّفَقِ	بِ~-~P	with, by; in
+
+## 84:17  وَٱلَّيْلِ وَمَا وَسَقَ
+   Pickthall: And by the night and all that it enshroudeth,
+84:17:0	0	وَٱلَّيْلِ	وَ~-~P	and; by (in oaths)
+84:17:1	0	وَمَا	وَ~-~P	and; by (in oaths)
+84:17:1	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+
+## 84:18  وَٱلْقَمَرِ إِذَا ٱتَّسَقَ
+   Pickthall: And by the moon when she is at the full,
+84:18:0	0	وَٱلْقَمَرِ	وَ~-~P	and; by (in oaths)
+84:18:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 84:19  لَتَرْكَبُنَّ طَبَقًا عَن طَبَقٍ
+   Pickthall: That ye shall journey on from plane to plane.
+84:19:2	0	عَن	عَن~-~P	about; from
+
+## 84:20  فَمَا لَهُمْ لَا يُؤْمِنُونَ
+   Pickthall: What aileth them, then, that they believe not
+84:20:0	0	فَمَا	فَ~-~P	so, then; and
+84:20:0	1	فَمَا	مَا~-~PRON	what; that which, whatever; not
+84:20:1	0	لَهُمْ	لِ~-~P	for, to; so that
+84:20:1	1	لَهُمْ	هُمْ~-~PRON	they; them; their
+
+## 84:21  وَإِذَا قُرِئَ عَلَيْهِمُ ٱلْقُرْءَانُ لَا يَسْجُدُونَ ۩
+   Pickthall: And, when the Qur'ân is recited unto them, worship not (Allah)?
+84:21:0	0	وَإِذَا	وَ~-~P	and; by (in oaths)
+84:21:0	1	وَإِذَا	إِذَا~-~P	when; then, suddenly
+84:21:2	0	عَلَيْهِمُ	عَلَى~-~P	on, upon; against
+84:21:2	1	عَلَيْهِمُ	هُمْ~-~PRON	they; them; their
+
+## 84:23  وَٱللَّهُ أَعْلَمُ بِمَا يُوعُونَ
+   Pickthall: And Allah knoweth best what they are hiding.
+84:23:0	0	وَٱللَّهُ	وَ~-~P	and; by (in oaths)
+84:23:2	0	بِمَا	بِ~-~P	with, by; in
+84:23:2	1	بِمَا	مَا~-~PRON	what; that which, whatever; not
+
+## 84:24  فَبَشِّرْهُم بِعَذَابٍ أَلِيمٍ
+   Pickthall: So give them tidings of a painful doom,
+84:24:0	0	فَبَشِّرْهُم	فَ~-~P	so, then; and
+84:24:0	2	فَبَشِّرْهُم	هُمْ~-~PRON	they; them; their
+84:24:1	0	بِعَذَابٍ	بِ~-~P	with, by; in
+
+## 84:25  إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۭ
+   Pickthall: Save those who believe and do good works, for theirs is a reward unfailing.
+84:25:3	0	وَعَمِلُوا۟	وَ~-~P	and; by (in oaths)
+84:25:5	0	لَهُمْ	لِ~-~P	for, to; so that
+84:25:5	1	لَهُمْ	هُمْ~-~PRON	they; them; their
+84:25:8	0	مَمْنُونٍۭ	مَمْنُون~م ن ن~N	cut off; reproached
+
+## 85:1  وَٱلسَّمَآءِ ذَاتِ ٱلْبُرُوجِ
+   Pickthall: By the heaven, holding mansions of the stars,
+85:1:0	0	وَٱلسَّمَآءِ	وَ~-~P	and; by (in oaths)
+85:1:2	0	ٱلْبُرُوجِ	بُرْج~ب ر ج~N	constellation; tower
+
+## 85:2  وَٱلْيَوْمِ ٱلْمَوْعُودِ
+   Pickthall: And by the Promised Day.
+85:2:0	0	وَٱلْيَوْمِ	وَ~-~P	and; by (in oaths)
+
+## 85:3  وَشَاهِدٍ وَمَشْهُودٍ
+   Pickthall: And by the witness and that whereunto he beareth testimony,
+85:3:0	0	وَشَاهِدٍ	وَ~-~P	and; by (in oaths)
+85:3:1	0	وَمَشْهُودٍ	وَ~-~P	and; by (in oaths)
+
+## 85:6  إِذْ هُمْ عَلَيْهَا قُعُودٌ
+   Pickthall: When they sat by it,
+85:6:0	0	إِذْ	إِذ~-~P	when; then (at that time)
+85:6:1	0	هُمْ	هُمْ~-~PRON	they; them; their
+85:6:2	0	عَلَيْهَا	عَلَى~-~P	on, upon; against
+85:6:2	1	عَلَيْهَا	هِيَ~-~PRON	she; her; it, its
+
+## 85:7  وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِٱلْمُؤْمِنِينَ شُهُودٌ
+   Pickthall: And were themselves the witnesses of what they did to the believers.
+85:7:0	0	وَهُمْ	وَ~-~P	and; by (in oaths)
+85:7:0	1	وَهُمْ	هُمْ~-~PRON	they; them; their
+85:7:1	0	عَلَىٰ	عَلَى~-~P	on, upon; against
+85:7:2	0	مَا	مَا~-~PRON	what; that which, whatever; not
+85:7:4	0	بِٱلْمُؤْمِنِينَ	بِ~-~P	with, by; in
+
+## 85:8  وَمَا نَقَمُوا۟ مِنْهُمْ إِلَّآ أَن يُؤْمِنُوا۟ بِٱللَّهِ ٱلْعَزِيزِ ٱلْحَمِيدِ
+   Pickthall: They had naught against them save that they believed in Allah, the Mighty, the Owner of Praise,
+85:8:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+85:8:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+85:8:2	0	مِنْهُمْ	مِن~-~P	from; of
+85:8:2	1	مِنْهُمْ	هُمْ~-~PRON	they; them; their
+85:8:6	0	بِٱللَّهِ	بِ~-~P	with, by; in
+
+## 85:9  ٱلَّذِى لَهُۥ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ
+   Pickthall: Him unto Whom, belongeth the Sovereignty of the heavens and the earth; and Allah is of all things the Witness.
+85:9:1	0	لَهُۥ	لِ~-~P	for, to; so that
+85:9:1	1	لَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+85:9:4	0	وَٱلْأَرْضِ	وَ~-~P	and; by (in oaths)
+85:9:5	0	وَٱللَّهُ	وَ~-~P	and; by (in oaths)
+85:9:6	0	عَلَىٰ	عَلَى~-~P	on, upon; against
+
+## 85:10  إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ ثُمَّ لَمْ يَتُوبُوا۟ فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ ٱلْحَرِيقِ
+   Pickthall: Lo! they who persecute believing men and believing women and repent not, theirs verily will be the doom of hell, and theirs the doom of burning.
+85:10:4	0	وَٱلْمُؤْمِنَـٰتِ	وَ~-~P	and; by (in oaths)
+85:10:8	0	فَلَهُمْ	فَ~-~P	so, then; and
+85:10:8	1	فَلَهُمْ	لِ~-~P	for, to; so that
+85:10:8	2	فَلَهُمْ	هُمْ~-~PRON	they; them; their
+85:10:11	0	وَلَهُمْ	وَ~-~P	and; by (in oaths)
+85:10:11	1	وَلَهُمْ	لِ~-~P	for, to; so that
+85:10:11	2	وَلَهُمْ	هُمْ~-~PRON	they; them; their
+
+## 85:11  إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْكَبِيرُ
+   Pickthall: Lo! those who believe and do good works, theirs will be Gardens underneath which rivers flow. That is the Great Success.
+85:11:3	0	وَعَمِلُوا۟	وَ~-~P	and; by (in oaths)
+85:11:5	0	لَهُمْ	لِ~-~P	for, to; so that
+85:11:5	1	لَهُمْ	هُمْ~-~PRON	they; them; their
+85:11:8	0	مِن	مِن~-~P	from; of
+85:11:9	1	تَحْتِهَا	هِيَ~-~PRON	she; her; it, its
+
+## 85:12  إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ
+   Pickthall: Lo! the punishment of thy Lord is stern.
+85:12:2	1	رَبِّكَ	أَنْتَ~-~PRON	you; your
+
+## 85:13  إِنَّهُۥ هُوَ يُبْدِئُ وَيُعِيدُ
+   Pickthall: Lo! He it is Who produceth, then reproduced,
+85:13:0	1	إِنَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+85:13:1	0	هُوَ	هُوَ~-~PRON	he; him; his; it, its
+85:13:3	0	وَيُعِيدُ	وَ~-~P	and; by (in oaths)
+
+## 85:14  وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ
+   Pickthall: And He is the Forgiving, the Loving,
+85:14:0	0	وَهُوَ	وَ~-~P	and; by (in oaths)
+85:14:0	1	وَهُوَ	هُوَ~-~PRON	he; him; his; it, its
+
+## 85:16  فَعَّالٌ لِّمَا يُرِيدُ
+   Pickthall: Doer of what He will.
+85:16:1	0	لِّمَا	لِ~-~P	for, to; so that
+85:16:1	1	لِّمَا	مَا~-~PRON	what; that which, whatever; not
+
+## 85:17  هَلْ أَتَىٰكَ حَدِيثُ ٱلْجُنُودِ
+   Pickthall: Hath there come unto thee the story of the hosts
+85:17:1	1	أَتَىٰكَ	أَنْتَ~-~PRON	you; your
+
+## 85:18  فِرْعَوْنَ وَثَمُودَ
+   Pickthall: Of Pharaoh and (the tribe of) Thamûd?
+85:18:1	0	وَثَمُودَ	وَ~-~P	and; by (in oaths)
+
+## 85:20  وَٱللَّهُ مِن وَرَآئِهِم مُّحِيطٌۢ
+   Pickthall: And Allah, all unseen, surroundeth them.
+85:20:0	0	وَٱللَّهُ	وَ~-~P	and; by (in oaths)
+85:20:1	0	مِن	مِن~-~P	from; of
+85:20:2	1	وَرَآئِهِم	هُمْ~-~PRON	they; them; their
+
+## 85:21  بَلْ هُوَ قُرْءَانٌ مَّجِيدٌ
+   Pickthall: Nay, but it is a glorious Qur'ân.
+85:21:1	0	هُوَ	هُوَ~-~PRON	he; him; his; it, its

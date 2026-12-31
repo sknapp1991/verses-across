@@ -1,0 +1,594 @@
+# Per-place packet 1: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 78:1  عَمَّ يَتَسَآءَلُونَ
+   Pickthall: Whereof do they question one another?
+78:1:0	0	عَمَّ	عَن~-~P	about; from
+78:1:0	1	عَمَّ	مَا~-~PRON	what; that which, whatever; not
+
+## 78:2  عَنِ ٱلنَّبَإِ ٱلْعَظِيمِ
+   Pickthall: (It is) of the awful tidings,
+78:2:0	0	عَنِ	عَن~-~P	about; from
+
+## 78:3  ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ
+   Pickthall: Concerning which they are in disagreement.
+78:3:1	0	هُمْ	هُمْ~-~PRON	they; them; their
+78:3:2	1	فِيهِ	هُوَ~-~PRON	he; him; his; it, its
+
+## 78:7  وَٱلْجِبَالَ أَوْتَادًا
+   Pickthall: And the high hills bulwarks?
+78:7:0	0	وَٱلْجِبَالَ	وَ~-~P	and; by (in oaths)
+
+## 78:8  وَخَلَقْنَـٰكُمْ أَزْوَٰجًا
+   Pickthall: And We have created you in pairs,
+78:8:0	0	وَخَلَقْنَـٰكُمْ	وَ~-~P	and; by (in oaths)
+78:8:0	2	وَخَلَقْنَـٰكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 78:9  وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا
+   Pickthall: And have appointed your sleep for repose,
+78:9:0	0	وَجَعَلْنَا	وَ~-~P	and; by (in oaths)
+78:9:1	1	نَوْمَكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 78:10  وَجَعَلْنَا ٱلَّيْلَ لِبَاسًا
+   Pickthall: And have appointed the night as a cloak,
+78:10:0	0	وَجَعَلْنَا	وَ~-~P	and; by (in oaths)
+
+## 78:11  وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًا
+   Pickthall: And have appointed the day for livelihood.
+78:11:0	0	وَجَعَلْنَا	وَ~-~P	and; by (in oaths)
+
+## 78:12  وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا
+   Pickthall: And We have built above you seven strong (heavens),
+78:12:0	0	وَبَنَيْنَا	وَ~-~P	and; by (in oaths)
+78:12:1	1	فَوْقَكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 78:13  وَجَعَلْنَا سِرَاجًا وَهَّاجًا
+   Pickthall: And have appointed a dazzling lamp,
+78:13:0	0	وَجَعَلْنَا	وَ~-~P	and; by (in oaths)
+
+## 78:14  وَأَنزَلْنَا مِنَ ٱلْمُعْصِرَٰتِ مَآءً ثَجَّاجًا
+   Pickthall: And have sent down from the rainy clouds abundant water,
+78:14:0	0	وَأَنزَلْنَا	وَ~-~P	and; by (in oaths)
+78:14:1	0	مِنَ	مِن~-~P	from; of
+
+## 78:15  لِّنُخْرِجَ بِهِۦ حَبًّا وَنَبَاتًا
+   Pickthall: Thereby to produce grain and plant,
+78:15:0	0	لِّنُخْرِجَ	لِ~-~P	for, to; so that
+78:15:1	0	بِهِۦ	بِ~-~P	with, by; in
+78:15:1	1	بِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+78:15:3	0	وَنَبَاتًا	وَ~-~P	and; by (in oaths)
+
+## 78:16  وَجَنَّـٰتٍ أَلْفَافًا
+   Pickthall: And gardens of thick foliage.
+78:16:0	0	وَجَنَّـٰتٍ	وَ~-~P	and; by (in oaths)
+
+## 78:18  يَوْمَ يُنفَخُ فِى ٱلصُّورِ فَتَأْتُونَ أَفْوَاجًا
+   Pickthall: A day when the trumpet is blown and ye come in multitudes,
+78:18:4	0	فَتَأْتُونَ	فَ~-~P	so, then; and
+
+## 78:19  وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتْ أَبْوَٰبًا
+   Pickthall: And the heaven is opened and becometh as gates,
+78:19:0	0	وَفُتِحَتِ	وَ~-~P	and; by (in oaths)
+78:19:2	0	فَكَانَتْ	فَ~-~P	so, then; and
+
+## 78:20  وَسُيِّرَتِ ٱلْجِبَالُ فَكَانَتْ سَرَابًا
+   Pickthall: And the hills are set in motion and become as a mirage.
+78:20:0	0	وَسُيِّرَتِ	وَ~-~P	and; by (in oaths)
+78:20:2	0	فَكَانَتْ	فَ~-~P	so, then; and
+
+## 78:22  لِّلطَّـٰغِينَ مَـَٔابًا
+   Pickthall: A home for the rebellious.
+78:22:0	0	لِّلطَّـٰغِينَ	لِ~-~P	for, to; so that
+
+## 78:23  لَّـٰبِثِينَ فِيهَآ أَحْقَابًا
+   Pickthall: They will abide therein for ages.
+78:23:1	1	فِيهَآ	هِيَ~-~PRON	she; her; it, its
+
+## 78:24  لَّا يَذُوقُونَ فِيهَا بَرْدًا وَلَا شَرَابًا
+   Pickthall: Therein taste they neither coolness nor (any) drink
+78:24:2	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+78:24:4	0	وَلَا	وَ~-~P	and; by (in oaths)
+
+## 78:25  إِلَّا حَمِيمًا وَغَسَّاقًا
+   Pickthall: Save boiling water and a paralysing cold:
+78:25:2	0	وَغَسَّاقًا	وَ~-~P	and; by (in oaths)
+
+## 78:27  إِنَّهُمْ كَانُوا۟ لَا يَرْجُونَ حِسَابًا
+   Pickthall: For lo! they looked not for a reckoning;
+78:27:0	1	إِنَّهُمْ	هُمْ~-~PRON	they; them; their
+
+## 78:28  وَكَذَّبُوا۟ بِـَٔايَـٰتِنَا كِذَّابًا
+   Pickthall: They called Our revelations false with strong denial.
+78:28:0	0	وَكَذَّبُوا۟	وَ~-~P	and; by (in oaths)
+78:28:1	0	بِـَٔايَـٰتِنَا	بِ~-~P	with, by; in
+78:28:1	1	بِـَٔايَـٰتِنَا	آيَة~ء ي ي~N	sign; verse
+78:28:1	2	بِـَٔايَـٰتِنَا	نَحْنُ~-~PRON	we; us; our
+
+## 78:29  وَكُلَّ شَىْءٍ أَحْصَيْنَـٰهُ كِتَـٰبًا
+   Pickthall: Everything have We recorded in a Book.
+78:29:0	0	وَكُلَّ	وَ~-~P	and; by (in oaths)
+78:29:2	1	أَحْصَيْنَـٰهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 78:30  فَذُوقُوا۟ فَلَن نَّزِيدَكُمْ إِلَّا عَذَابًا
+   Pickthall: So taste (of that which ye have earned). No increase do We give you save of torment.
+78:30:0	0	فَذُوقُوا۟	فَ~-~P	so, then; and
+78:30:1	0	فَلَن	فَ~-~P	so, then; and
+78:30:2	1	نَّزِيدَكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 78:31  إِنَّ لِلْمُتَّقِينَ مَفَازًا
+   Pickthall: Lo! for the duteous is achievement—
+78:31:1	0	لِلْمُتَّقِينَ	لِ~-~P	for, to; so that
+
+## 78:32  حَدَآئِقَ وَأَعْنَـٰبًا
+   Pickthall: Gardens enclosed and vineyards,
+78:32:1	0	وَأَعْنَـٰبًا	وَ~-~P	and; by (in oaths)
+
+## 78:33  وَكَوَاعِبَ أَتْرَابًا
+   Pickthall: And maidens for companions,
+78:33:0	0	وَكَوَاعِبَ	وَ~-~P	and; by (in oaths)
+
+## 78:34  وَكَأْسًا دِهَاقًا
+   Pickthall: And a full cup.
+78:34:0	0	وَكَأْسًا	وَ~-~P	and; by (in oaths)
+
+## 78:35  لَّا يَسْمَعُونَ فِيهَا لَغْوًا وَلَا كِذَّٰبًا
+   Pickthall: There hear they never vain discourse, nor lying—
+78:35:2	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+78:35:4	0	وَلَا	وَ~-~P	and; by (in oaths)
+
+## 78:36  جَزَآءً مِّن رَّبِّكَ عَطَآءً حِسَابًا
+   Pickthall: Requital from thy Lord—a gift in payment—
+78:36:1	0	مِّن	مِن~-~P	from; of
+78:36:2	1	رَّبِّكَ	أَنْتَ~-~PRON	you; your
+
+## 78:37  رَّبِّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ٱلرَّحْمَـٰنِ ۖ لَا يَمْلِكُونَ مِنْهُ خِطَابًا
+   Pickthall: Lord of the heavens and the earth, and (all) that is between them, the Beneficent; with Whom none can converse.
+78:37:2	0	وَٱلْأَرْضِ	وَ~-~P	and; by (in oaths)
+78:37:3	0	وَمَا	وَ~-~P	and; by (in oaths)
+78:37:3	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+78:37:4	1	بَيْنَهُمَا	هُمَا~-~PRON	the two; them two
+78:37:8	0	مِنْهُ	مِن~-~P	from; of
+78:37:8	1	مِنْهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 78:38  يَوْمَ يَقُومُ ٱلرُّوحُ وَٱلْمَلَـٰٓئِكَةُ صَفًّا ۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ ٱلرَّحْمَـٰنُ وَقَالَ صَوَابًا
+   Pickthall: On the day when the angels and the Spirit stand arrayed, they speak not, saving him whom the Beneficent alloweth and who speaketh right.
+78:38:3	0	وَٱلْمَلَـٰٓئِكَةُ	وَ~-~P	and; by (in oaths)
+78:38:10	0	لَهُ	لِ~-~P	for, to; so that
+78:38:10	1	لَهُ	هُوَ~-~PRON	he; him; his; it, its
+78:38:12	0	وَقَالَ	وَ~-~P	and; by (in oaths)
+
+## 78:39  ذَٰلِكَ ٱلْيَوْمُ ٱلْحَقُّ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ مَـَٔابًا
+   Pickthall: That is the True Day. So whoso will should seek recourse unto his Lord.
+78:39:3	0	فَمَن	فَ~-~P	so, then; and
+78:39:7	1	رَبِّهِۦ	هُوَ~-~PRON	he; him; his; it, its
+
+## 78:40  إِنَّآ أَنذَرْنَـٰكُمْ عَذَابًا قَرِيبًا يَوْمَ يَنظُرُ ٱلْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُولُ ٱلْكَافِرُ يَـٰلَيْتَنِى كُنتُ تُرَٰبًۢا
+   Pickthall: Lo! We warn you of a doom at hand, a day whereon a man will look on that which his own hands have sent before, and the disbeliever will cry: "Would that I were dust!"
+78:40:0	1	إِنَّآ	نَحْنُ~-~PRON	we; us; our
+78:40:1	1	أَنذَرْنَـٰكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+78:40:7	0	مَا	مَا~-~PRON	what; that which, whatever; not
+78:40:9	1	يَدَاهُ	هُوَ~-~PRON	he; him; his; it, its
+78:40:10	0	وَيَقُولُ	وَ~-~P	and; by (in oaths)
+78:40:12	2	يَـٰلَيْتَنِى	أَنَا~-~PRON	I; me; my
+
+## 79:1  وَٱلنَّـٰزِعَـٰتِ غَرْقًا
+   Pickthall: By those who drag forth to destruction,
+79:1:0	0	وَٱلنَّـٰزِعَـٰتِ	وَ~-~P	and; by (in oaths)
+
+## 79:2  وَٱلنَّـٰشِطَـٰتِ نَشْطًا
+   Pickthall: By the meteors rushing,
+79:2:0	0	وَٱلنَّـٰشِطَـٰتِ	وَ~-~P	and; by (in oaths)
+
+## 79:3  وَٱلسَّـٰبِحَـٰتِ سَبْحًا
+   Pickthall: By the lone stars floating,
+79:3:0	0	وَٱلسَّـٰبِحَـٰتِ	وَ~-~P	and; by (in oaths)
+
+## 79:4  فَٱلسَّـٰبِقَـٰتِ سَبْقًا
+   Pickthall: By the angels hastening,
+79:4:0	0	فَٱلسَّـٰبِقَـٰتِ	فَ~-~P	so, then; and
+
+## 79:5  فَٱلْمُدَبِّرَٰتِ أَمْرًا
+   Pickthall: And those who govern the event,
+79:5:0	0	فَٱلْمُدَبِّرَٰتِ	فَ~-~P	so, then; and
+79:5:1	0	أَمْرًا	أَمْر~ء م ر~N	affair; command
+
+## 79:7  تَتْبَعُهَا ٱلرَّادِفَةُ
+   Pickthall: And the second followeth it,
+79:7:0	1	تَتْبَعُهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:8  قُلُوبٌ يَوْمَئِذٍ وَاجِفَةٌ
+   Pickthall: On that day hearts beat painfully
+79:8:1	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+
+## 79:9  أَبْصَـٰرُهَا خَـٰشِعَةٌ
+   Pickthall: While eyes are downcast
+79:9:0	1	أَبْصَـٰرُهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:10  يَقُولُونَ أَءِنَّا لَمَرْدُودُونَ فِى ٱلْحَافِرَةِ
+   Pickthall: (Now) they are saying: Shall we really be restored to our first state
+79:10:1	2	أَءِنَّا	نَحْنُ~-~PRON	we; us; our
+
+## 79:11  أَءِذَا كُنَّا عِظَـٰمًا نَّخِرَةً
+   Pickthall: Even after we are crumbled bones?
+79:11:0	1	أَءِذَا	إِذَا~-~P	when; then, suddenly
+
+## 79:13  فَإِنَّمَا هِىَ زَجْرَةٌ وَٰحِدَةٌ
+   Pickthall: Surely it will need but one shout,
+79:13:0	0	فَإِنَّمَا	فَ~-~P	so, then; and
+79:13:0	2	فَإِنَّمَا	مَا~-~PRON	what; that which, whatever; not
+79:13:1	0	هِىَ	هِيَ~-~PRON	she; her; it, its
+
+## 79:14  فَإِذَا هُم بِٱلسَّاهِرَةِ
+   Pickthall: And lo! they will be awakened.
+79:14:0	0	فَإِذَا	فَ~-~P	so, then; and
+79:14:0	1	فَإِذَا	إِذَا~-~P	when; then, suddenly
+79:14:1	0	هُم	هُمْ~-~PRON	they; them; their
+79:14:2	0	بِٱلسَّاهِرَةِ	بِ~-~P	with, by; in
+
+## 79:15  هَلْ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ
+   Pickthall: Hath there come unto thee the history of Moses?
+79:15:1	1	أَتَىٰكَ	أَنْتَ~-~PRON	you; your
+
+## 79:16  إِذْ نَادَىٰهُ رَبُّهُۥ بِٱلْوَادِ ٱلْمُقَدَّسِ طُوًى
+   Pickthall: How his Lord called him in the holy vale of Ṭuwa,
+79:16:0	0	إِذْ	إِذ~-~P	when; then (at that time)
+79:16:1	1	نَادَىٰهُ	هُوَ~-~PRON	he; him; his; it, its
+79:16:2	1	رَبُّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+79:16:3	0	بِٱلْوَادِ	بِ~-~P	with, by; in
+
+## 79:17  ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ
+   Pickthall: (Saying:) Go thou unto Pharaoh—Lo! he hath rebelled—
+79:17:3	1	إِنَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 79:18  فَقُلْ هَل لَّكَ إِلَىٰٓ أَن تَزَكَّىٰ
+   Pickthall: And say (unto him): Hast thou (will) to grow (in grace)?
+79:18:0	0	فَقُلْ	فَ~-~P	so, then; and
+79:18:2	0	لَّكَ	لِ~-~P	for, to; so that
+79:18:2	1	لَّكَ	أَنْتَ~-~PRON	you; your
+
+## 79:19  وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ
+   Pickthall: Then I will guide thee to thy Lord and thou shalt fear (Him).
+79:19:0	0	وَأَهْدِيَكَ	وَ~-~P	and; by (in oaths)
+79:19:0	2	وَأَهْدِيَكَ	أَنْتَ~-~PRON	you; your
+79:19:2	1	رَبِّكَ	أَنْتَ~-~PRON	you; your
+79:19:3	0	فَتَخْشَىٰ	فَ~-~P	so, then; and
+
+## 79:20  فَأَرَىٰهُ ٱلْـَٔايَةَ ٱلْكُبْرَىٰ
+   Pickthall: And he showed him the tremendous token.
+79:20:0	0	فَأَرَىٰهُ	فَ~-~P	so, then; and
+79:20:0	2	فَأَرَىٰهُ	هُوَ~-~PRON	he; him; his; it, its
+79:20:1	0	ٱلْـَٔايَةَ	آيَة~ء ي ي~N	sign; verse
+
+## 79:21  فَكَذَّبَ وَعَصَىٰ
+   Pickthall: But he denied and disobeyed,
+79:21:0	0	فَكَذَّبَ	فَ~-~P	so, then; and
+79:21:1	0	وَعَصَىٰ	وَ~-~P	and; by (in oaths)
+
+## 79:23  فَحَشَرَ فَنَادَىٰ
+   Pickthall: Then gathered he and summoned
+79:23:0	0	فَحَشَرَ	فَ~-~P	so, then; and
+79:23:1	0	فَنَادَىٰ	فَ~-~P	so, then; and
+
+## 79:24  فَقَالَ أَنَا۠ رَبُّكُمُ ٱلْأَعْلَىٰ
+   Pickthall: And proclaimed: "I (Pharaoh) am your Lord the Highest."
+79:24:0	0	فَقَالَ	فَ~-~P	so, then; and
+79:24:1	0	أَنَا۠	أَنَا~-~PRON	I; me; my
+79:24:2	1	رَبُّكُمُ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 79:25  فَأَخَذَهُ ٱللَّهُ نَكَالَ ٱلْـَٔاخِرَةِ وَٱلْأُولَىٰٓ
+   Pickthall: So Allah seized him (and made him) an example for the after (life) and for the former.
+79:25:0	0	فَأَخَذَهُ	فَ~-~P	so, then; and
+79:25:0	2	فَأَخَذَهُ	هُوَ~-~PRON	he; him; his; it, its
+79:25:4	0	وَٱلْأُولَىٰٓ	وَ~-~P	and; by (in oaths)
+
+## 79:26  إِنَّ فِى ذَٰلِكَ لَعِبْرَةً لِّمَن يَخْشَىٰٓ
+   Pickthall: Lo! herein is indeed a lesson for him who feareth.
+79:26:4	0	لِّمَن	لِ~-~P	for, to; so that
+
+## 79:27  ءَأَنتُمْ أَشَدُّ خَلْقًا أَمِ ٱلسَّمَآءُ ۚ بَنَىٰهَا
+   Pickthall: Are ye the harder to create, or is the heaven that He built?
+79:27:0	1	ءَأَنتُمْ	أَنْتُمْ~-~PRON	you (plural); your
+79:27:5	1	بَنَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:28  رَفَعَ سَمْكَهَا فَسَوَّىٰهَا
+   Pickthall: He raised the height thereof and ordered it;
+79:28:1	1	سَمْكَهَا	هِيَ~-~PRON	she; her; it, its
+79:28:2	0	فَسَوَّىٰهَا	فَ~-~P	so, then; and
+79:28:2	2	فَسَوَّىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:29  وَأَغْطَشَ لَيْلَهَا وَأَخْرَجَ ضُحَىٰهَا
+   Pickthall: And He made dark the night thereof, and He brought forth the morn thereof.
+79:29:0	0	وَأَغْطَشَ	وَ~-~P	and; by (in oaths)
+79:29:1	1	لَيْلَهَا	هِيَ~-~PRON	she; her; it, its
+79:29:2	0	وَأَخْرَجَ	وَ~-~P	and; by (in oaths)
+79:29:3	1	ضُحَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:30  وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَىٰهَآ
+   Pickthall: And after that He spread the earth,
+79:30:0	0	وَٱلْأَرْضَ	وَ~-~P	and; by (in oaths)
+79:30:3	1	دَحَىٰهَآ	هِيَ~-~PRON	she; her; it, its
+
+## 79:31  أَخْرَجَ مِنْهَا مَآءَهَا وَمَرْعَىٰهَا
+   Pickthall: And produced therefrom the water thereof and the pasture thereof,
+79:31:1	0	مِنْهَا	مِن~-~P	from; of
+79:31:1	1	مِنْهَا	هِيَ~-~PRON	she; her; it, its
+79:31:2	1	مَآءَهَا	هِيَ~-~PRON	she; her; it, its
+79:31:3	0	وَمَرْعَىٰهَا	وَ~-~P	and; by (in oaths)
+79:31:3	2	وَمَرْعَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:32  وَٱلْجِبَالَ أَرْسَىٰهَا
+   Pickthall: And He made fast the hills,
+79:32:0	0	وَٱلْجِبَالَ	وَ~-~P	and; by (in oaths)
+79:32:1	1	أَرْسَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:33  مَتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ
+   Pickthall: A provision for you and for your cattle.
+79:33:1	0	لَّكُمْ	لِ~-~P	for, to; so that
+79:33:1	1	لَّكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+79:33:2	0	وَلِأَنْعَـٰمِكُمْ	وَ~-~P	and; by (in oaths)
+79:33:2	1	وَلِأَنْعَـٰمِكُمْ	لِ~-~P	for, to; so that
+79:33:2	3	وَلِأَنْعَـٰمِكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 79:34  فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلْكُبْرَىٰ
+   Pickthall: But when the great disaster cometh,
+79:34:0	0	فَإِذَا	فَ~-~P	so, then; and
+79:34:0	1	فَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 79:35  يَوْمَ يَتَذَكَّرُ ٱلْإِنسَـٰنُ مَا سَعَىٰ
+   Pickthall: The day when man will call to mind his (whole) endeavour,
+79:35:3	0	مَا	مَا~-~PRON	what; that which, whatever; not
+
+## 79:36  وَبُرِّزَتِ ٱلْجَحِيمُ لِمَن يَرَىٰ
+   Pickthall: And hell will stand forth visible to him who seeth,
+79:36:0	0	وَبُرِّزَتِ	وَ~-~P	and; by (in oaths)
+79:36:2	0	لِمَن	لِ~-~P	for, to; so that
+
+## 79:37  فَأَمَّا مَن طَغَىٰ
+   Pickthall: Then, as for him who rebelled
+79:37:0	0	فَأَمَّا	فَ~-~P	so, then; and
+
+## 79:38  وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا
+   Pickthall: And chose the life of the world,
+79:38:0	0	وَءَاثَرَ	وَ~-~P	and; by (in oaths)
+
+## 79:39  فَإِنَّ ٱلْجَحِيمَ هِىَ ٱلْمَأْوَىٰ
+   Pickthall: Lo! hell will be his home.
+79:39:0	0	فَإِنَّ	فَ~-~P	so, then; and
+79:39:2	0	هِىَ	هِيَ~-~PRON	she; her; it, its
+
+## 79:40  وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِۦ وَنَهَى ٱلنَّفْسَ عَنِ ٱلْهَوَىٰ
+   Pickthall: But as for him who feared to stand before his Lord and restrained his soul from lust,
+79:40:0	0	وَأَمَّا	وَ~-~P	and; by (in oaths)
+79:40:4	1	رَبِّهِۦ	هُوَ~-~PRON	he; him; his; it, its
+79:40:5	0	وَنَهَى	وَ~-~P	and; by (in oaths)
+79:40:7	0	عَنِ	عَن~-~P	about; from
+
+## 79:41  فَإِنَّ ٱلْجَنَّةَ هِىَ ٱلْمَأْوَىٰ
+   Pickthall: Lo! the Garden will be his home.
+79:41:0	0	فَإِنَّ	فَ~-~P	so, then; and
+79:41:2	0	هِىَ	هِيَ~-~PRON	she; her; it, its
+
+## 79:42  يَسْـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرْسَىٰهَا
+   Pickthall: They ask thee of the Hour: when will it come to port?
+79:42:0	1	يَسْـَٔلُونَكَ	أَنْتَ~-~PRON	you; your
+79:42:1	0	عَنِ	عَن~-~P	about; from
+79:42:4	1	مُرْسَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:43  فِيمَ أَنتَ مِن ذِكْرَىٰهَآ
+   Pickthall: Why (ask they)? What hast thou to tell thereof?
+79:43:0	1	فِيمَ	مَا~-~PRON	what; that which, whatever; not
+79:43:1	0	أَنتَ	أَنْتَ~-~PRON	you; your
+79:43:2	0	مِن	مِن~-~P	from; of
+79:43:3	1	ذِكْرَىٰهَآ	هِيَ~-~PRON	she; her; it, its
+
+## 79:44  إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ
+   Pickthall: Unto thy Lord belongeth (knowledge of) the term thereof.
+79:44:1	1	رَبِّكَ	أَنْتَ~-~PRON	you; your
+79:44:2	1	مُنتَهَىٰهَآ	هِيَ~-~PRON	she; her; it, its
+
+## 79:45  إِنَّمَآ أَنتَ مُنذِرُ مَن يَخْشَىٰهَا
+   Pickthall: Thou art but a warner unto him who feareth it.
+79:45:0	1	إِنَّمَآ	مَا~-~PRON	what; that which, whatever; not
+79:45:1	0	أَنتَ	أَنْتَ~-~PRON	you; your
+79:45:4	1	يَخْشَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 79:46  كَأَنَّهُمْ يَوْمَ يَرَوْنَهَا لَمْ يَلْبَثُوٓا۟ إِلَّا عَشِيَّةً أَوْ ضُحَىٰهَا
+   Pickthall: On the day when they behold it, it will be as if they had but tarried for an evening or the morn thereof.
+79:46:0	1	كَأَنَّهُمْ	هُمْ~-~PRON	they; them; their
+79:46:2	1	يَرَوْنَهَا	هِيَ~-~PRON	she; her; it, its
+79:46:8	1	ضُحَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 80:1  عَبَسَ وَتَوَلَّىٰٓ
+   Pickthall: He frowned and turned away
+80:1:1	0	وَتَوَلَّىٰٓ	وَ~-~P	and; by (in oaths)
+
+## 80:2  أَن جَآءَهُ ٱلْأَعْمَىٰ
+   Pickthall: Because the blind man came unto him.
+80:2:1	1	جَآءَهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:3  وَمَا يُدْرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ
+   Pickthall: What could inform thee but that he might grow (in grace)
+80:3:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+80:3:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+80:3:1	1	يُدْرِيكَ	أَنْتَ~-~PRON	you; your
+80:3:2	1	لَعَلَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:4  أَوْ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكْرَىٰٓ
+   Pickthall: Or take heed and so the reminder might avail him?
+80:4:2	0	فَتَنفَعَهُ	فَ~-~P	so, then; and
+80:4:2	2	فَتَنفَعَهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:6  فَأَنتَ لَهُۥ تَصَدَّىٰ
+   Pickthall: Unto him thou payest regard.
+80:6:0	0	فَأَنتَ	فَ~-~P	so, then; and
+80:6:0	1	فَأَنتَ	أَنْتَ~-~PRON	you; your
+80:6:1	0	لَهُۥ	لِ~-~P	for, to; so that
+80:6:1	1	لَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:7  وَمَا عَلَيْكَ أَلَّا يَزَّكَّىٰ
+   Pickthall: Yet it is not thy concern if he grow not (in grace).
+80:7:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+80:7:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+80:7:1	0	عَلَيْكَ	عَلَى~-~P	on, upon; against
+80:7:1	1	عَلَيْكَ	أَنْتَ~-~PRON	you; your
+
+## 80:8  وَأَمَّا مَن جَآءَكَ يَسْعَىٰ
+   Pickthall: But as for him who cometh unto thee with earnest purpose
+80:8:0	0	وَأَمَّا	وَ~-~P	and; by (in oaths)
+80:8:2	1	جَآءَكَ	أَنْتَ~-~PRON	you; your
+
+## 80:9  وَهُوَ يَخْشَىٰ
+   Pickthall: And hath fear,
+80:9:0	0	وَهُوَ	وَ~-~P	and; by (in oaths)
+80:9:0	1	وَهُوَ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:10  فَأَنتَ عَنْهُ تَلَهَّىٰ
+   Pickthall: From him thou art distracted.
+80:10:0	0	فَأَنتَ	فَ~-~P	so, then; and
+80:10:0	1	فَأَنتَ	أَنْتَ~-~PRON	you; your
+80:10:1	0	عَنْهُ	عَن~-~P	about; from
+80:10:1	1	عَنْهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:11  كَلَّآ إِنَّهَا تَذْكِرَةٌ
+   Pickthall: Nay, but verily it is an Admonishment,
+80:11:1	1	إِنَّهَا	هِيَ~-~PRON	she; her; it, its
+
+## 80:12  فَمَن شَآءَ ذَكَرَهُۥ
+   Pickthall: So let whosoever will pay heed to it,
+80:12:0	0	فَمَن	فَ~-~P	so, then; and
+80:12:2	1	ذَكَرَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:15  بِأَيْدِى سَفَرَةٍ
+   Pickthall: (Set down) by scribes
+80:15:0	0	بِأَيْدِى	بِ~-~P	with, by; in
+
+## 80:17  قُتِلَ ٱلْإِنسَـٰنُ مَآ أَكْفَرَهُۥ
+   Pickthall: Man is (self-)destroyed: how ungrateful!
+80:17:2	0	مَآ	مَا~-~PRON	what; that which, whatever; not
+80:17:3	1	أَكْفَرَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:18  مِنْ أَىِّ شَىْءٍ خَلَقَهُۥ
+   Pickthall: From what thing doth He create him?
+80:18:0	0	مِنْ	مِن~-~P	from; of
+80:18:3	1	خَلَقَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:19  مِن نُّطْفَةٍ خَلَقَهُۥ فَقَدَّرَهُۥ
+   Pickthall: From a drop of seed. He createth him and proportioneth him,
+80:19:0	0	مِن	مِن~-~P	from; of
+80:19:2	1	خَلَقَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+80:19:3	0	فَقَدَّرَهُۥ	فَ~-~P	so, then; and
+80:19:3	2	فَقَدَّرَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:20  ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ
+   Pickthall: Then maketh the way easy for him,
+80:20:2	1	يَسَّرَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:21  ثُمَّ أَمَاتَهُۥ فَأَقْبَرَهُۥ
+   Pickthall: Then causeth him to die, and burieth him;
+80:21:1	1	أَمَاتَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+80:21:2	0	فَأَقْبَرَهُۥ	فَ~-~P	so, then; and
+80:21:2	2	فَأَقْبَرَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:22  ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ
+   Pickthall: Then, when He will, He bringeth him again to life.
+80:22:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+80:22:3	1	أَنشَرَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:23  كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ
+   Pickthall: Nay, but (man) hath not done what He commanded him.
+80:23:1	0	لَمَّا	لَمَّا~-~P	not yet; except
+80:23:3	0	مَآ	مَا~-~PRON	what; that which, whatever; not
+80:23:4	1	أَمَرَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:24  فَلْيَنظُرِ ٱلْإِنسَـٰنُ إِلَىٰ طَعَامِهِۦٓ
+   Pickthall: Let man consider his food:
+80:24:0	0	فَلْيَنظُرِ	فَ~-~P	so, then; and
+80:24:0	1	فَلْيَنظُرِ	لِ~-~P	for, to; so that
+80:24:3	1	طَعَامِهِۦٓ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:25  أَنَّا صَبَبْنَا ٱلْمَآءَ صَبًّا
+   Pickthall: How We pour water in showers
+80:25:0	1	أَنَّا	نَحْنُ~-~PRON	we; us; our
+
+## 80:27  فَأَنۢبَتْنَا فِيهَا حَبًّا
+   Pickthall: And cause the grain to grow therein
+80:27:0	0	فَأَنۢبَتْنَا	فَ~-~P	so, then; and
+80:27:1	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+
+## 80:28  وَعِنَبًا وَقَضْبًا
+   Pickthall: And grapes and green fodder
+80:28:0	0	وَعِنَبًا	وَ~-~P	and; by (in oaths)
+80:28:1	0	وَقَضْبًا	وَ~-~P	and; by (in oaths)
+
+## 80:29  وَزَيْتُونًا وَنَخْلًا
+   Pickthall: And olive-trees and palm-trees
+80:29:0	0	وَزَيْتُونًا	وَ~-~P	and; by (in oaths)
+80:29:1	0	وَنَخْلًا	وَ~-~P	and; by (in oaths)
+
+## 80:30  وَحَدَآئِقَ غُلْبًا
+   Pickthall: And garden-closes of thick foliage
+80:30:0	0	وَحَدَآئِقَ	وَ~-~P	and; by (in oaths)
+
+## 80:31  وَفَـٰكِهَةً وَأَبًّا
+   Pickthall: And fruits and grasses:
+80:31:0	0	وَفَـٰكِهَةً	وَ~-~P	and; by (in oaths)
+80:31:1	0	وَأَبًّا	وَ~-~P	and; by (in oaths)
+
+## 80:32  مَّتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ
+   Pickthall: Provision for you and your cattle.
+80:32:1	0	لَّكُمْ	لِ~-~P	for, to; so that
+80:32:1	1	لَّكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+80:32:2	0	وَلِأَنْعَـٰمِكُمْ	وَ~-~P	and; by (in oaths)
+80:32:2	1	وَلِأَنْعَـٰمِكُمْ	لِ~-~P	for, to; so that
+80:32:2	3	وَلِأَنْعَـٰمِكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 80:33  فَإِذَا جَآءَتِ ٱلصَّآخَّةُ
+   Pickthall: But when the Shout cometh
+80:33:0	0	فَإِذَا	فَ~-~P	so, then; and
+80:33:0	1	فَإِذَا	إِذَا~-~P	when; then, suddenly
+
+## 80:34  يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ
+   Pickthall: On the day when a man fleeth from his brother
+80:34:3	0	مِنْ	مِن~-~P	from; of
+80:34:4	1	أَخِيهِ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:35  وَأُمِّهِۦ وَأَبِيهِ
+   Pickthall: And his mother and his father
+80:35:0	0	وَأُمِّهِۦ	وَ~-~P	and; by (in oaths)
+80:35:0	2	وَأُمِّهِۦ	هُوَ~-~PRON	he; him; his; it, its
+80:35:1	0	وَأَبِيهِ	وَ~-~P	and; by (in oaths)
+80:35:1	2	وَأَبِيهِ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:36  وَصَـٰحِبَتِهِۦ وَبَنِيهِ
+   Pickthall: And his wife and his children,
+80:36:0	0	وَصَـٰحِبَتِهِۦ	وَ~-~P	and; by (in oaths)
+80:36:0	2	وَصَـٰحِبَتِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+80:36:1	0	وَبَنِيهِ	وَ~-~P	and; by (in oaths)
+80:36:1	2	وَبَنِيهِ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:37  لِكُلِّ ٱمْرِئٍ مِّنْهُمْ يَوْمَئِذٍ شَأْنٌ يُغْنِيهِ
+   Pickthall: Every man that day will have concern enough to make him heedless (of others).
+80:37:0	0	لِكُلِّ	لِ~-~P	for, to; so that
+80:37:2	0	مِّنْهُمْ	مِن~-~P	from; of
+80:37:2	1	مِّنْهُمْ	هُمْ~-~PRON	they; them; their
+80:37:3	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+80:37:5	0	يُغْنِيهِ	أَغْنَى~غ ن ي~V	make free of need; avail
+80:37:5	1	يُغْنِيهِ	هُوَ~-~PRON	he; him; his; it, its
+
+## 80:38  وُجُوهٌ يَوْمَئِذٍ مُّسْفِرَةٌ
+   Pickthall: On that day faces will be bright as dawn,
+80:38:1	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+
+## 80:40  وَوُجُوهٌ يَوْمَئِذٍ عَلَيْهَا غَبَرَةٌ
+   Pickthall: And other faces, on that day, with dust upon them,
+80:40:0	0	وَوُجُوهٌ	وَ~-~P	and; by (in oaths)
+80:40:1	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+80:40:2	0	عَلَيْهَا	عَلَى~-~P	on, upon; against
+80:40:2	1	عَلَيْهَا	هِيَ~-~PRON	she; her; it, its
+
+## 80:41  تَرْهَقُهَا قَتَرَةٌ
+   Pickthall: Veiled in darkness,
+80:41:0	1	تَرْهَقُهَا	هِيَ~-~PRON	she; her; it, its
+
+## 80:42  أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ
+   Pickthall: Those are the disbelievers, the wicked.
+80:42:1	0	هُمُ	هُمْ~-~PRON	they; them; their

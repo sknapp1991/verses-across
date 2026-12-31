@@ -1,0 +1,605 @@
+# Per-place packet 4: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 93:1  وَٱلضُّحَىٰ
+   Pickthall: By the morning hours
+93:1:0	1	وَٱلضُّحَىٰ	ضُحَى~ض ح و~N	late morning, daylight
+
+## 93:2  وَٱلَّيْلِ إِذَا سَجَىٰ
+   Pickthall: And by the night when it is stillest,
+93:2:2	0	سَجَىٰ	سَجَا~س ج و~V	be still, grow dark
+
+## 93:3  مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ
+   Pickthall: Thy Lord hath not forsaken thee nor doth He hate thee,
+93:3:1	0	وَدَّعَكَ	وَدَّعَ~و د ع~V	leave, forsake
+93:3:4	0	قَلَىٰ	قَلَى~ق ل ي~V	hate, detest
+
+## 93:4  وَلَلْـَٔاخِرَةُ خَيْرٌ لَّكَ مِنَ ٱلْأُولَىٰ
+   Pickthall: And verily the latter portion will be better for thee than the former,
+93:4:0	1	وَلَلْـَٔاخِرَةُ	لَ~-~P	surely, indeed
+93:4:4	0	ٱلْأُولَىٰ	أَوَّل~ء و ل~N	first, former
+
+## 93:5  وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ
+   Pickthall: And verily thy Lord will give unto thee so that thou wilt be content.
+93:5:0	1	وَلَسَوْفَ	لَ~-~P	surely, indeed
+
+## 93:6  أَلَمْ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ
+   Pickthall: Did He not find thee an orphan and protect (thee)?
+93:6:3	1	فَـَٔاوَىٰ	آوَى~ء و ي~V	shelter, give refuge
+
+## 93:7  وَوَجَدَكَ ضَآلًّا فَهَدَىٰ
+   Pickthall: Did He not find thee wandering and direct (thee)?
+93:7:1	0	ضَآلًّا	ضَالّ~ض ل ل~N	astray, lost
+
+## 93:8  وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ
+   Pickthall: Did He not find thee destitute and enrich (thee)?
+93:8:1	0	عَآئِلًا	عَائِل~ع ي ل~N	poor, needy
+
+## 93:10  وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ
+   Pickthall: Therefor the beggar drive not away,
+93:10:1	0	ٱلسَّآئِلَ	سَائِل~س ء ل~N	one who asks, beggar
+93:10:3	0	تَنْهَرْ	نَهَرَ~ن ه ر~V	rebuke, repel
+
+## 93:11  وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ
+   Pickthall: Therefor of the bounty of thy Lord be thy discourse.
+93:11:1	1	بِنِعْمَةِ	نِعْمَة~ن ع م~N	favour, blessing
+93:11:3	1	فَحَدِّثْ	حَدَّثَ~ح د ث~V	tell, speak of
+
+## 94:1  أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ
+   Pickthall: Have We not caused thy bosom to dilate,
+94:1:1	0	نَشْرَحْ	شَرَحَ~ش ر ح~V	open up, expand
+94:1:3	0	صَدْرَكَ	صَدْر~ص د ر~N	chest, breast
+
+## 94:2  وَوَضَعْنَا عَنكَ وِزْرَكَ
+   Pickthall: And eased thee of the burden
+94:2:0	1	وَوَضَعْنَا	وَضَعَ~و ض ع~V	remove, lay down
+
+## 94:3  ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ
+   Pickthall: Which weighed down thy back;
+94:3:0	0	ٱلَّذِىٓ	ٱلَّذِي~-~PRON	who, which, that
+
+## 94:4  وَرَفَعْنَا لَكَ ذِكْرَكَ
+   Pickthall: And exalted thy fame?
+94:4:2	0	ذِكْرَكَ	ذِكْر~ذ ك ر~N	reminder, remembrance
+
+## 94:5  فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا
+   Pickthall: But lo! with hardship goeth ease,
+94:5:0	1	فَإِنَّ	إِنَّ~-~P	indeed, truly
+
+## 94:6  إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا
+   Pickthall: Lo! with hardship goeth ease;
+94:6:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+
+## 94:7  فَإِذَا فَرَغْتَ فَٱنصَبْ
+   Pickthall: So when thou art relieved, still toil
+94:7:1	0	فَرَغْتَ	فَرَغَ~ف ر غ~V	be free, finish
+94:7:2	1	فَٱنصَبْ	نَصِبَ~ن ص ب~V	toil, labour hard
+
+## 94:8  وَإِلَىٰ رَبِّكَ فَٱرْغَب
+   Pickthall: And strive to please thy Lord.
+94:8:0	1	وَإِلَىٰ	إِلَى~-~P	to, toward
+94:8:2	1	فَٱرْغَب	رَغِبَ~ر غ ب~V	turn eagerly, desire
+
+## 95:3  وَهَـٰذَا ٱلْبَلَدِ ٱلْأَمِينِ
+   Pickthall: And by this land made safe;
+95:3:1	0	ٱلْبَلَدِ	بَلَد~ب ل د~N	land, city
+
+## 95:4  لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ
+   Pickthall: Surely We created man of the best stature
+95:4:0	0	لَقَدْ	لَ~-~P	surely, indeed
+95:4:0	1	لَقَدْ	قَد~-~P	indeed, already
+95:4:2	0	ٱلْإِنسَـٰنَ	إِنْسَان~ء ن س~N	human being, man
+95:4:5	0	تَقْوِيمٍ	تَقْوِيم~ق و م~N	making upright, proportioning
+
+## 95:5  ثُمَّ رَدَدْنَـٰهُ أَسْفَلَ سَـٰفِلِينَ
+   Pickthall: Then We reduced him to the lowest of the low,
+95:5:1	0	رَدَدْنَـٰهُ	رَدَّ~ر د د~V	return, turn back
+95:5:3	0	سَـٰفِلِينَ	سَافِل~س ف ل~N	low, lowest
+
+## 95:6  إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ
+   Pickthall: Save those who believe and do good works, and theirs is a reward unfailing.
+95:6:0	0	إِلَّا	إِلَّا~-~P	except, but
+95:6:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+95:6:3	1	وَعَمِلُوا۟	عَمِلَ~ع م ل~V	do, work
+95:6:4	0	ٱلصَّـٰلِحَـٰتِ	صَالِح~ص ل ح~N	righteous, good (deed)
+95:6:6	0	أَجْرٌ	أَجْر~ء ج ر~N	reward, wage
+95:6:7	0	غَيْرُ	غَيْر~غ ي ر~N	other than, not
+
+## 95:7  فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ
+   Pickthall: So who henceforth will give the lie to thee about the judgement?
+95:7:1	0	يُكَذِّبُكَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 95:8  أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَـٰكِمِينَ
+   Pickthall: Is not Allah the most conclusive of all judges?
+95:8:2	1	بِأَحْكَمِ	أَحْكَم~ح ك م~N	wisest, most just
+95:8:3	0	ٱلْحَـٰكِمِينَ	حَاكِم~ح ك م~N	judge, ruler
+
+## 96:1  ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ
+   Pickthall: Read: In the name of thy Lord who createth,
+96:1:0	0	ٱقْرَأْ	قَرَأَ~ق ر ء~V	read, recite
+96:1:3	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+
+## 96:2  خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ
+   Pickthall: Createth man from a clot.
+96:2:1	0	ٱلْإِنسَـٰنَ	إِنْسَان~ء ن س~N	human being, man
+
+## 96:3  ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ
+   Pickthall: Read: And thy Lord is the Most Bounteous,
+96:3:0	0	ٱقْرَأْ	قَرَأَ~ق ر ء~V	read, recite
+
+## 96:4  ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ
+   Pickthall: Who teacheth by the pen,
+96:4:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+
+## 96:5  عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ
+   Pickthall: Teacheth man that which he knew not.
+96:5:1	0	ٱلْإِنسَـٰنَ	إِنْسَان~ء ن س~N	human being, man
+
+## 96:6  كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ
+   Pickthall: Nay, but verily man is rebellious
+96:6:0	0	كَلَّآ	كَلَّا~-~P	no indeed, by no means
+96:6:1	0	إِنَّ	إِنَّ~-~P	indeed, truly
+96:6:2	0	ٱلْإِنسَـٰنَ	إِنْسَان~ء ن س~N	human being, man
+96:6:3	0	لَيَطْغَىٰٓ	لَ~-~P	surely, indeed
+96:6:3	1	لَيَطْغَىٰٓ	طَغَى~ط غ ي~V	transgress, exceed bounds
+
+## 96:7  أَن رَّءَاهُ ٱسْتَغْنَىٰٓ
+   Pickthall: That he thinketh himself independent!
+96:7:0	0	أَن	أَن~-~P	that, to
+
+## 96:8  إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ
+   Pickthall: Lo! unto thy Lord is the return.
+96:8:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+96:8:1	0	إِلَىٰ	إِلَى~-~P	to, toward
+
+## 96:9  أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ
+   Pickthall: Hast thou seen him who dissuadeth
+96:9:1	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+96:9:2	0	يَنْهَىٰ	نَهَى~ن ه ي~V	forbid, restrain
+
+## 96:10  عَبْدًا إِذَا صَلَّىٰٓ
+   Pickthall: A slave when he prayeth?
+96:10:0	0	عَبْدًا	عَبْد~ع ب د~N	servant, slave
+
+## 96:13  أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ
+   Pickthall: Hast thou seen if he denieth (Allah’s guidance) and is froward?
+96:13:2	0	كَذَّبَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 96:15  كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ
+   Pickthall: Nay, but if he cease not We will seize him by the forelock—
+96:15:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+96:15:1	0	لَئِن	لَ~-~P	surely, indeed
+96:15:3	0	يَنتَهِ	اِنْتَهَى~ن ه ي~V	desist, stop
+96:15:4	0	لَنَسْفَعًۢا	لَ~-~P	surely, indeed
+96:15:4	1	لَنَسْفَعًۢا	سَفَعَ~س ف ع~V	seize, drag
+
+## 96:17  فَلْيَدْعُ نَادِيَهُۥ
+   Pickthall: Then let him call upon his henchmen!
+96:17:0	2	فَلْيَدْعُ	دَعَا~د ع و~V	call, call for
+96:17:1	0	نَادِيَهُۥ	نَادِي~ن د و~N	council, gathering
+
+## 96:18  سَنَدْعُ ٱلزَّبَانِيَةَ
+   Pickthall: We will call the guards of hell.
+96:18:0	1	سَنَدْعُ	دَعَا~د ع و~V	call, call for
+
+## 96:19  كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩
+   Pickthall: Nay! Obey not thou him. But prostrate thyself, and draw near (unto Allah).
+96:19:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+
+## 97:1  إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ
+   Pickthall: Lo! We revealed it on the Night of Power.
+97:1:0	0	إِنَّآ	إِنَّ~-~P	indeed, truly
+
+## 97:4  تَنَزَّلُ ٱلْمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ
+   Pickthall: The angels and the Spirit descend therein, by the permission of their Lord, with all decrees.
+97:4:7	0	كُلِّ	كُلّ~ك ل ل~N	all, every
+
+## 97:5  سَلَـٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ
+   Pickthall: (That night is) Peace until the rising of the dawn.
+97:5:3	0	مَطْلَعِ	مَطْلَع~ط ل ع~N	rising, appearing
+
+## 98:1  لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ
+   Pickthall: Those who disbelieve among the People of the Scripture and the idolaters could not have left off (erring) till the clear proof came unto them,
+98:1:2	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+98:1:5	0	أَهْلِ	أَهْل~ء ه ل~N	family, people
+98:1:6	0	ٱلْكِتَـٰبِ	كِتَاب~ك ت ب~N	book, record
+98:1:7	1	وَٱلْمُشْرِكِينَ	مُشْرِك~ش ر ك~N	idolater, one who associates
+98:1:8	0	مُنفَكِّينَ	مُنْفَكّ~ف ك ك~N	leaving off, separated
+
+## 98:2  رَسُولٌ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًا مُّطَهَّرَةً
+   Pickthall: A messenger from Allah, reading purified pages
+98:2:4	0	صُحُفًا	صَحِيفَة~ص ح ف~N	page, scroll
+
+## 98:3  فِيهَا كُتُبٌ قَيِّمَةٌ
+   Pickthall: Containing correct scriptures.
+98:3:1	0	كُتُبٌ	كِتَاب~ك ت ب~N	book, record
+98:3:2	0	قَيِّمَةٌ	قَيِّم~ق و م~N	upright, correct
+
+## 98:4  وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ
+   Pickthall: Nor were the People of the Scripture divided until after the clear proof came unto them.
+98:4:1	0	تَفَرَّقَ	تَفَرَّقَ~ف ر ق~V	divide, split up
+98:4:2	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+98:4:4	0	ٱلْكِتَـٰبَ	كِتَاب~ك ت ب~N	book, record
+98:4:5	0	إِلَّا	إِلَّا~-~P	except, but
+
+## 98:5  وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ
+   Pickthall: And they are ordered naught else than to serve Allah, keeping religion pure for Him, as men by nature upright, and to establish worship and to pay the poor-due. That is true religion.
+98:5:2	0	إِلَّا	إِلَّا~-~P	except, but
+98:5:3	1	لِيَعْبُدُوا۟	عَبَدَ~ع ب د~V	worship, serve
+98:5:5	0	مُخْلِصِينَ	مُخْلِص~خ ل ص~N	sincere, pure in devotion
+98:5:9	1	وَيُقِيمُوا۟	أَقَامَ~ق و م~V	establish, keep up
+98:5:15	0	ٱلْقَيِّمَةِ	قَيِّم~ق و م~N	upright, correct
+
+## 98:6  إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ ۚ أُو۟لَـٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ
+   Pickthall: Lo! those who disbelieve, among the People of the Scripture and the idolaters, will abide in fire of hell. They are the worst of created beings.
+98:6:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+98:6:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+98:6:4	0	أَهْلِ	أَهْل~ء ه ل~N	family, people
+98:6:5	0	ٱلْكِتَـٰبِ	كِتَاب~ك ت ب~N	book, record
+98:6:6	1	وَٱلْمُشْرِكِينَ	مُشْرِك~ش ر ك~N	idolater, one who associates
+98:6:15	0	ٱلْبَرِيَّةِ	بَرِيَّة~ب ر ء~N	creatures, creation
+
+## 98:7  إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أُو۟لَـٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ
+   Pickthall: (And) lo! those who believe and do good works are the best of created beings.
+98:7:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+98:7:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+98:7:3	1	وَعَمِلُوا۟	عَمِلَ~ع م ل~V	do, work
+98:7:4	0	ٱلصَّـٰلِحَـٰتِ	صَالِح~ص ل ح~N	righteous, good (deed)
+98:7:8	0	ٱلْبَرِيَّةِ	بَرِيَّة~ب ر ء~N	creatures, creation
+
+## 98:8  جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّـٰتُ عَدْنٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَآ أَبَدًا ۖ رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ
+   Pickthall: Their reward is with their Lord: Gardens of Eden underneath which rivers flow, wherein they dwell for ever. Allah hath pleasure in them and they have pleasure in Him. This is (in store) for him who feareth his Lord.
+98:8:0	0	جَزَآؤُهُمْ	جَزَاء~ج ز ي~N	reward, recompense
+98:8:1	0	عِندَ	عِنْدَ~ع ن د~N	with, near
+98:8:4	0	عَدْنٍ	عَدْن~ع د ن~N	Eden, lasting home
+98:8:11	0	أَبَدًا	أَبَد~ء ب د~N	ever, forever
+98:8:18	1	لِمَنْ	مَن~-~PRON	who, whoever
+
+## 99:1  إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا
+   Pickthall: When Earth is shaken with her (final) earthquake
+99:1:2	0	ٱلْأَرْضُ	أَرْض~ء ر ض~N	earth, land
+99:1:3	0	زِلْزَالَهَا	زِلْزَال~ز ل ز ل~N	earthquake, quaking
+
+## 99:2  وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا
+   Pickthall: And Earth yieldeth up her burdens,
+99:2:0	1	وَأَخْرَجَتِ	أَخْرَجَ~خ ر ج~V	bring out, produce
+99:2:1	0	ٱلْأَرْضُ	أَرْض~ء ر ض~N	earth, land
+99:2:2	0	أَثْقَالَهَا	ثِقْل~ث ق ل~N	burden, weight
+
+## 99:3  وَقَالَ ٱلْإِنسَـٰنُ مَا لَهَا
+   Pickthall: And man saith: What aileth her?
+99:3:1	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+
+## 99:4  يَوْمَئِذٍ تُحَدِّثُ أَخْبَارَهَا
+   Pickthall: That day she will relate her chronicles,
+99:4:1	0	تُحَدِّثُ	حَدَّثَ~ح د ث~V	tell, speak of
+99:4:2	0	أَخْبَارَهَا	خَبَر~خ ب ر~N	news, report
+
+## 99:5  بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا
+   Pickthall: Because thy Lord inspireth her.
+99:5:2	0	أَوْحَىٰ	أَوْحَى~و ح ي~V	reveal, inspire
+
+## 99:6  يَوْمَئِذٍ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًا لِّيُرَوْا۟ أَعْمَـٰلَهُمْ
+   Pickthall: That day mankind will issue forth in scattered groups to be shown their deeds.
+99:6:1	0	يَصْدُرُ	صَدَرَ~ص د ر~V	come forth, go out
+99:6:2	0	ٱلنَّاسُ	نَاس~ن و س~N	people, mankind
+99:6:5	0	أَعْمَـٰلَهُمْ	عَمَل~ع م ل~N	deed, work
+
+## 99:7  فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ
+   Pickthall: And whoso doeth good an atom's weight will see it then,
+99:7:0	1	فَمَن	مَن~-~PRON	who, whoever
+99:7:1	0	يَعْمَلْ	عَمِلَ~ع م ل~V	do, work
+99:7:3	0	ذَرَّةٍ	ذَرَّة~ذ ر ر~N	tiny particle, speck
+
+## 99:8  وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ
+   Pickthall: And whoso doeth ill an atom's weight will see it then.
+99:8:0	1	وَمَن	مَن~-~PRON	who, whoever
+99:8:1	0	يَعْمَلْ	عَمِلَ~ع م ل~V	do, work
+99:8:3	0	ذَرَّةٍ	ذَرَّة~ذ ر ر~N	tiny particle, speck
+
+## 100:1  وَٱلْعَـٰدِيَـٰتِ ضَبْحًا
+   Pickthall: By the snorting coursers,
+100:1:0	1	وَٱلْعَـٰدِيَـٰتِ	عَادِي~ع د و~N	runner, charger
+100:1:1	0	ضَبْحًا	ضَبْح~ض ب ح~N	panting, snorting
+
+## 100:4  فَأَثَرْنَ بِهِۦ نَقْعًا
+   Pickthall: Then, therewith, with their trail of dust,
+100:4:0	1	فَأَثَرْنَ	أَثَارَ~ث و ر~V	raise, stir up
+
+## 100:5  فَوَسَطْنَ بِهِۦ جَمْعًا
+   Pickthall: Cleaving, as one, the centre (of the foe),
+100:5:0	1	فَوَسَطْنَ	وَسَطَ~و س ط~V	penetrate, reach the middle
+100:5:2	0	جَمْعًا	جَمْع~ج م ع~N	gathering, crowd
+
+## 100:6  إِنَّ ٱلْإِنسَـٰنَ لِرَبِّهِۦ لَكَنُودٌ
+   Pickthall: Lo! man is an ingrate unto his Lord
+100:6:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+100:6:1	0	ٱلْإِنسَـٰنَ	إِنْسَان~ء ن س~N	human being, man
+100:6:3	0	لَكَنُودٌ	لَ~-~P	surely, indeed
+
+## 100:7  وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ
+   Pickthall: And lo! he is a witness unto that;
+100:7:0	1	وَإِنَّهُۥ	إِنَّ~-~P	indeed, truly
+100:7:3	0	لَشَهِيدٌ	لَ~-~P	surely, indeed
+
+## 100:8  وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ
+   Pickthall: And lo! in the love of wealth he is violent.
+100:8:0	1	وَإِنَّهُۥ	إِنَّ~-~P	indeed, truly
+100:8:3	0	لَشَدِيدٌ	لَ~-~P	surely, indeed
+100:8:3	1	لَشَدِيدٌ	شَدِيد~ش د د~N	severe, strong
+
+## 100:9  ۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ
+   Pickthall: Knoweth he not that, when the contents of the graves are poured forth
+100:9:3	0	بُعْثِرَ	بَعْثَرَ~ب ع ث ر~V	turn over, overturn
+
+## 100:10  وَحُصِّلَ مَا فِى ٱلصُّدُورِ
+   Pickthall: And the secrets of the breasts are made known,
+100:10:0	1	وَحُصِّلَ	حَصَّلَ~ح ص ل~V	bring out, gather
+100:10:3	0	ٱلصُّدُورِ	صَدْر~ص د ر~N	chest, breast
+
+## 100:11  إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌۢ
+   Pickthall: On that day will their Lord be perfectly informed concerning them.
+100:11:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+100:11:4	0	لَّخَبِيرٌۢ	لَ~-~P	surely, indeed
+
+## 101:4  يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ
+   Pickthall: A day wherein mankind will be as thickly-scattered moths
+101:4:2	0	ٱلنَّاسُ	نَاس~ن و س~N	people, mankind
+101:4:3	0	كَٱلْفَرَاشِ	كَ~-~P	like, as
+
+## 101:5  وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ
+   Pickthall: And the mountains will become as carded wool.
+101:5:2	0	كَٱلْعِهْنِ	كَ~-~P	like, as
+101:5:3	0	ٱلْمَنفُوشِ	مَنْفُوش~ن ف ش~N	fluffed up, carded
+
+## 101:6  فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ
+   Pickthall: Then, as for him whose scales are heavy (with good works),
+101:6:1	0	مَن	مَن~-~PRON	who, whoever
+101:6:3	0	مَوَٰزِينُهُۥ	مِيزَان~و ز ن~N	balance, scale
+
+## 101:7  فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ
+   Pickthall: He will live a pleasant life.
+101:7:2	0	عِيشَةٍ	عِيشَة~ع ي ش~N	life, living
+101:7:3	0	رَّاضِيَةٍ	رَاضِي~ر ض و~N	pleased, content
+
+## 101:8  وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ
+   Pickthall: But as for him whose scales are light,
+101:8:1	0	مَنْ	مَن~-~PRON	who, whoever
+101:8:3	0	مَوَٰزِينُهُۥ	مِيزَان~و ز ن~N	balance, scale
+
+## 101:9  فَأُمُّهُۥ هَاوِيَةٌ
+   Pickthall: The Bereft and Hungry One will be his mother.
+101:9:1	0	هَاوِيَةٌ	هَاوِيَة~ه و ي~N	abyss, pit
+
+## 102:2  حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ
+   Pickthall: Until ye come to the graves.
+102:2:2	0	ٱلْمَقَابِرَ	مَقْبَرَة~ق ب ر~N	grave, cemetery
+
+## 102:3  كَلَّا سَوْفَ تَعْلَمُونَ
+   Pickthall: Nay, but ye will come to know!
+102:3:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+
+## 102:4  ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ
+   Pickthall: Nay, but ye will come to know!
+102:4:1	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+
+## 102:5  كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ
+   Pickthall: Nay, would that ye knew (now) with a sure knowledge!
+102:5:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+
+## 102:6  لَتَرَوُنَّ ٱلْجَحِيمَ
+   Pickthall: For ye will behold hell-fire.
+102:6:0	0	لَتَرَوُنَّ	لَ~-~P	surely, indeed
+
+## 102:7  ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ
+   Pickthall: Aye, ye will behold it with sure vision.
+102:7:1	0	لَتَرَوُنَّهَا	لَ~-~P	surely, indeed
+
+## 102:8  ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ
+   Pickthall: Then, on that day, ye will be asked concerning pleasure.
+102:8:1	0	لَتُسْـَٔلُنَّ	لَ~-~P	surely, indeed
+102:8:4	0	ٱلنَّعِيمِ	نَعِيم~ن ع م~N	bliss, delight
+
+## 103:2  إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ
+   Pickthall: Lo! man is in a state of loss,
+103:2:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+103:2:1	0	ٱلْإِنسَـٰنَ	إِنْسَان~ء ن س~N	human being, man
+103:2:2	0	لَفِى	لَ~-~P	surely, indeed
+
+## 103:3  إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ
+   Pickthall: Save those who believe and do good works, and exhort one another to truth and exhort one another to endurance.
+103:3:0	0	إِلَّا	إِلَّا~-~P	except, but
+103:3:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+103:3:3	1	وَعَمِلُوا۟	عَمِلَ~ع م ل~V	do, work
+103:3:4	0	ٱلصَّـٰلِحَـٰتِ	صَالِح~ص ل ح~N	righteous, good (deed)
+103:3:6	1	بِٱلْحَقِّ	حَقّ~ح ق ق~N	truth, reality
+103:3:8	1	بِٱلصَّبْرِ	صَبْر~ص ب ر~N	patience, perseverance
+
+## 104:1  وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ
+   Pickthall: Woe unto every slandering traducer,
+104:1:1	1	لِّكُلِّ	كُلّ~ك ل ل~N	all, every
+104:1:2	0	هُمَزَةٍ	هُمَزَة~ه م ز~N	backbiter, slanderer
+
+## 104:2  ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ
+   Pickthall: Who hath gathered wealth (of this world) and arranged it.
+104:2:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+104:2:1	0	جَمَعَ	جَمَعَ~ج م ع~V	gather, amass
+104:2:2	0	مَالًا	مَال~م و ل~N	wealth, property
+
+## 104:3  يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ
+   Pickthall: He thinketh that his wealth will render him immortal.
+104:3:0	0	يَحْسَبُ	حَسِبَ~ح س ب~V	think, reckon
+104:3:2	0	مَالَهُۥٓ	مَال~م و ل~N	wealth, property
+
+## 104:4  كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ
+   Pickthall: Nay, but verily he will be flung to the Consuming One.
+104:4:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+104:4:1	0	لَيُنۢبَذَنَّ	لَ~-~P	surely, indeed
+104:4:1	1	لَيُنۢبَذَنَّ	نَبَذَ~ن ب ذ~V	throw, cast
+
+## 104:7  ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ
+   Pickthall: Which leapeth up over the hearts (of men).
+104:7:0	0	ٱلَّتِى	ٱلَّذِي~-~PRON	who, which, that
+104:7:1	0	تَطَّلِعُ	اِطَّلَعَ~ط ل ع~V	reach, rise over
+
+## 104:8  إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ
+   Pickthall: Lo! it is closed in on them
+104:8:0	0	إِنَّهَا	إِنَّ~-~P	indeed, truly
+104:8:2	0	مُّؤْصَدَةٌ	مُؤْصَد~ء ص د~N	closed over, shut
+
+## 104:9  فِى عَمَدٍ مُّمَدَّدَةٍۭ
+   Pickthall: In outstretched columns.
+104:9:1	0	عَمَدٍ	عَمُود~ع م د~N	column, pillar
+104:9:2	0	مُّمَدَّدَةٍۭ	مُمَدَّد~م د د~N	extended, stretched out
+
+## 105:2  أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ
+   Pickthall: Did He not bring their stratagem to naught,
+105:2:1	0	يَجْعَلْ	جَعَلَ~ج ع ل~V	make, set, place
+105:2:2	0	كَيْدَهُمْ	كَيْد~ك ي د~N	plot, scheme
+105:2:4	0	تَضْلِيلٍ	تَضْلِيل~ض ل ل~N	going astray, ruin
+
+## 105:4  تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ
+   Pickthall: Which pelted them with stones of baked clay,
+105:4:0	0	تَرْمِيهِم	رَمَى~ر م ي~V	pelt, throw
+
+## 105:5  فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ
+   Pickthall: And made them like green crops devoured (by cattle)?
+105:5:0	1	فَجَعَلَهُمْ	جَعَلَ~ج ع ل~V	make, set, place
+105:5:1	0	كَعَصْفٍ	كَ~-~P	like, as
+105:5:1	1	كَعَصْفٍ	عَصْف~ع ص ف~N	straw, leaves
+
+## 106:1  لِإِيلَـٰفِ قُرَيْشٍ
+   Pickthall: For the taming of Qureysh
+106:1:0	1	لِإِيلَـٰفِ	إِيلَاف~ء ل ف~N	custom, security
+
+## 106:2  إِۦلَـٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ
+   Pickthall: For their taming (We cause) the caravans to set forth in winter and summer.
+106:2:0	0	إِۦلَـٰفِهِمْ	إِيلَاف~ء ل ف~N	custom, security
+
+## 106:3  فَلْيَعْبُدُوا۟ رَبَّ هَـٰذَا ٱلْبَيْتِ
+   Pickthall: So let them worship the Lord of this House,
+106:3:0	2	فَلْيَعْبُدُوا۟	عَبَدَ~ع ب د~V	worship, serve
+
+## 106:4  ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ
+   Pickthall: Who hath fed them against hunger And hath made them safe from fear.
+106:4:0	0	ٱلَّذِىٓ	ٱلَّذِي~-~PRON	who, which, that
+
+## 107:1  أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ
+   Pickthall: Hast thou observed him who belieth religion?
+107:1:1	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+107:1:2	0	يُكَذِّبُ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 107:2  فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ
+   Pickthall: That is he who repelleth the orphan,
+107:2:1	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+
+## 107:3  وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ
+   Pickthall: And urgeth not the feeding of the needy.
+107:3:4	0	ٱلْمِسْكِينِ	مِسْكِين~س ك ن~N	poor person, needy
+
+## 107:5  ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ
+   Pickthall: Who are heedless of their prayer;
+107:5:0	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+
+## 107:6  ٱلَّذِينَ هُمْ يُرَآءُونَ
+   Pickthall: Who would be seen (at worship)
+107:6:0	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+
+## 107:7  وَيَمْنَعُونَ ٱلْمَاعُونَ
+   Pickthall: Yet refuse small kindnesses!
+107:7:1	0	ٱلْمَاعُونَ	مَاعُون~م ع ن~N	small kindness, aid
+
+## 108:1  إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ
+   Pickthall: Lo! We have given thee Abundance;
+108:1:0	0	إِنَّآ	إِنَّ~-~P	indeed, truly
+
+## 108:3  إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ
+   Pickthall: Lo! it is thy insulter (and not thou) who is without posterity.
+108:3:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+108:3:1	0	شَانِئَكَ	شَانِئ~ش ن ء~N	hater, enemy
+
+## 109:2  لَآ أَعْبُدُ مَا تَعْبُدُونَ
+   Pickthall: I worship not that which ye worship;
+109:2:1	0	أَعْبُدُ	عَبَدَ~ع ب د~V	worship, serve
+109:2:3	0	تَعْبُدُونَ	عَبَدَ~ع ب د~V	worship, serve
+
+## 109:3  وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ
+   Pickthall: Nor worship ye that which I worship.
+109:3:4	0	أَعْبُدُ	عَبَدَ~ع ب د~V	worship, serve
+
+## 109:4  وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ
+   Pickthall: And I shall not worship that which ye worship.
+109:4:4	0	عَبَدتُّمْ	عَبَدَ~ع ب د~V	worship, serve
+
+## 109:5  وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ
+   Pickthall: Nor will ye worship that which I worship.
+109:5:4	0	أَعْبُدُ	عَبَدَ~ع ب د~V	worship, serve
+
+## 110:1  إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ
+   Pickthall: When Allah's succour and the triumph cometh
+110:1:2	0	نَصْرُ	نَصْر~ن ص ر~N	help, victory
+110:1:4	1	وَٱلْفَتْحُ	فَتْح~ف ت ح~N	opening, victory
+
+## 110:2  وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا
+   Pickthall: And thou seest mankind entering the religion of Allah in troops,
+110:2:1	0	ٱلنَّاسَ	نَاس~ن و س~N	people, mankind
+110:2:6	0	أَفْوَاجًا	فَوْج~ف و ج~N	crowd, group
+
+## 110:3  فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا
+   Pickthall: Then hymn the praises of thy Lord, and seek forgiveness of Him. Lo! He is ever ready to show mercy.
+110:3:4	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+
+## 111:2  مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ
+   Pickthall: His wealth and gains will not exempt him.
+111:2:3	0	مَالُهُۥ	مَال~م و ل~N	wealth, property
+
+## 111:3  سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ
+   Pickthall: He will be plunged in flaming fire,
+111:3:0	1	سَيَصْلَىٰ	صَلِيَ~ص ل ي~V	burn in, enter (fire)
+111:3:2	0	ذَاتَ	ذُو~ذ و ي~N	possessor, having
+
+## 111:4  وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ
+   Pickthall: And his wife, the wood-carrier,
+111:4:0	1	وَٱمْرَأَتُهُۥ	اِمْرَأَة~م ر ء~N	woman, wife
+
+## 112:1  قُلْ هُوَ ٱللَّهُ أَحَدٌ
+   Pickthall: Say: He is Allah, the One!
+112:1:3	0	أَحَدٌ	أَحَد~ء ح د~N	one, anyone
+
+## 112:4  وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
+   Pickthall: And there is none comparable unto Him.
+112:4:4	0	أَحَدٌۢ	أَحَد~ء ح د~N	one, anyone
+
+## 113:3  وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ
+   Pickthall: From the evil of the darkness when it is intense,
+113:3:2	0	غَاسِقٍ	غَاسِق~غ س ق~N	darkness, night
+113:3:4	0	وَقَبَ	وَقَبَ~و ق ب~V	spread, become dark
+
+## 113:4  وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ
+   Pickthall: And from the evil of malignant witchcraft,
+113:4:2	0	ٱلنَّفَّـٰثَـٰتِ	نَفَّاث~ن ف ث~N	blower, one who blows
+
+## 114:1  قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ
+   Pickthall: Say: I seek refuge in the Lord of mankind,
+114:1:3	0	ٱلنَّاسِ	نَاس~ن و س~N	people, mankind
+
+## 114:2  مَلِكِ ٱلنَّاسِ
+   Pickthall: The King of mankind,
+114:2:1	0	ٱلنَّاسِ	نَاس~ن و س~N	people, mankind
+
+## 114:3  إِلَـٰهِ ٱلنَّاسِ
+   Pickthall: The God of mankind,
+114:3:1	0	ٱلنَّاسِ	نَاس~ن و س~N	people, mankind
+
+## 114:4  مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ
+   Pickthall: From the evil of the sneaking whisperer,
+114:4:3	0	ٱلْخَنَّاسِ	خَنَّاس~خ ن س~N	one who withdraws, slinks back
+
+## 114:5  ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ
+   Pickthall: Who whispereth in the hearts of mankind,
+114:5:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+114:5:3	0	صُدُورِ	صَدْر~ص د ر~N	chest, breast
+114:5:4	0	ٱلنَّاسِ	نَاس~ن و س~N	people, mankind
+
+## 114:6  مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ
+   Pickthall: Of the jinn and of mankind.
+114:6:2	1	وَٱلنَّاسِ	نَاس~ن و س~N	people, mankind

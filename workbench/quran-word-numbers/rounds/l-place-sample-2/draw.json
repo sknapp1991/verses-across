@@ -1,0 +1,339 @@
+{
+ "seed": "quran-juz-amma-places-2-2026-12-31",
+ "drawnAt": "2026-12-31T10:59:51.344Z",
+ "excluded": 60,
+ "items": [
+  {
+   "n": "1",
+   "at": "88:13:2",
+   "word": "مَّرْفُوعَةٌ",
+   "k": 0,
+   "lemma": "مَرْفُوع",
+   "root": "ر ف ع",
+   "pos": "N",
+   "meaning": "raised"
+  },
+  {
+   "n": "2",
+   "at": "89:11:0",
+   "word": "ٱلَّذِينَ",
+   "k": 0,
+   "lemma": "ٱلَّذِي",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "who"
+  },
+  {
+   "n": "3",
+   "at": "114:1:1",
+   "word": "أَعُوذُ",
+   "k": 0,
+   "lemma": "عَاذَ",
+   "root": "ع و ذ",
+   "pos": "V",
+   "meaning": "seek refuge"
+  },
+  {
+   "n": "4",
+   "at": "91:15:1",
+   "word": "يَخَافُ",
+   "k": 0,
+   "lemma": "خَافَ",
+   "root": "خ و ف",
+   "pos": "V",
+   "meaning": "fear"
+  },
+  {
+   "n": "5",
+   "at": "101:10:1",
+   "word": "أَدْرَىٰكَ",
+   "k": 1,
+   "lemma": "أَنْتَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "you"
+  },
+  {
+   "n": "6",
+   "at": "78:40:10",
+   "word": "وَيَقُولُ",
+   "k": 1,
+   "lemma": "قَالَ",
+   "root": "ق و ل",
+   "pos": "V",
+   "meaning": "say"
+  },
+  {
+   "n": "7",
+   "at": "85:7:4",
+   "word": "بِٱلْمُؤْمِنِينَ",
+   "k": 1,
+   "lemma": "مُؤْمِن",
+   "root": "ء م ن",
+   "pos": "N",
+   "meaning": "believer"
+  },
+  {
+   "n": "8",
+   "at": "92:15:1",
+   "word": "يَصْلَىٰهَآ",
+   "k": 0,
+   "lemma": "صَلِيَ",
+   "root": "ص ل ي",
+   "pos": "V",
+   "meaning": "burn in"
+  },
+  {
+   "n": "9",
+   "at": "87:9:3",
+   "word": "ٱلذِّكْرَىٰ",
+   "k": 0,
+   "lemma": "ذِكْرَى",
+   "root": "ذ ك ر",
+   "pos": "N",
+   "meaning": "reminder"
+  },
+  {
+   "n": "10",
+   "at": "84:13:0",
+   "word": "إِنَّهُۥ",
+   "k": 1,
+   "lemma": "هُوَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "he"
+  },
+  {
+   "n": "11",
+   "at": "92:20:0",
+   "word": "إِلَّا",
+   "k": 0,
+   "lemma": "إِلَّا",
+   "root": "-",
+   "pos": "P",
+   "meaning": "except"
+  },
+  {
+   "n": "12",
+   "at": "104:7:0",
+   "word": "ٱلَّتِى",
+   "k": 0,
+   "lemma": "ٱلَّذِي",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "which"
+  },
+  {
+   "n": "13",
+   "at": "85:19:0",
+   "word": "بَلِ",
+   "k": 0,
+   "lemma": "بَل",
+   "root": "-",
+   "pos": "P",
+   "meaning": "rather"
+  },
+  {
+   "n": "14",
+   "at": "114:4:1",
+   "word": "شَرِّ",
+   "k": 0,
+   "lemma": "شَرّ",
+   "root": "ش ر ر",
+   "pos": "N",
+   "meaning": "evil"
+  },
+  {
+   "n": "15",
+   "at": "81:21:0",
+   "word": "مُّطَاعٍ",
+   "k": 0,
+   "lemma": "مُطَاع",
+   "root": "ط و ع",
+   "pos": "N",
+   "meaning": "obeyed"
+  },
+  {
+   "n": "16",
+   "at": "98:1:6",
+   "word": "ٱلْكِتَـٰبِ",
+   "k": 0,
+   "lemma": "كِتَاب",
+   "root": "ك ت ب",
+   "pos": "N",
+   "meaning": "book"
+  },
+  {
+   "n": "17",
+   "at": "81:24:1",
+   "word": "هُوَ",
+   "k": 0,
+   "lemma": "هُوَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "he"
+  },
+  {
+   "n": "18",
+   "at": "112:1:2",
+   "word": "ٱللَّهُ",
+   "k": 0,
+   "lemma": "ٱللَّه",
+   "root": "-",
+   "pos": "NAME",
+   "meaning": "Allah"
+  },
+  {
+   "n": "19",
+   "at": "96:1:0",
+   "word": "ٱقْرَأْ",
+   "k": 0,
+   "lemma": "قَرَأَ",
+   "root": "ق ر ء",
+   "pos": "V",
+   "meaning": "read"
+  },
+  {
+   "n": "20",
+   "at": "89:16:2",
+   "word": "مَا",
+   "k": 0,
+   "lemma": "مَا",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "(adds emphasis)"
+  },
+  {
+   "n": "21",
+   "at": "94:1:2",
+   "word": "لَكَ",
+   "k": 1,
+   "lemma": "أَنْتَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "you"
+  },
+  {
+   "n": "22",
+   "at": "83:28:3",
+   "word": "ٱلْمُقَرَّبُونَ",
+   "k": 0,
+   "lemma": "مُقَرَّب",
+   "root": "ق ر ب",
+   "pos": "N",
+   "meaning": "brought near"
+  },
+  {
+   "n": "23",
+   "at": "80:5:2",
+   "word": "ٱسْتَغْنَىٰ",
+   "k": 0,
+   "lemma": "اِسْتَغْنَى",
+   "root": "غ ن ي",
+   "pos": "V",
+   "meaning": "consider oneself free of need"
+  },
+  {
+   "n": "24",
+   "at": "82:17:2",
+   "word": "مَا",
+   "k": 0,
+   "lemma": "مَا",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "what"
+  },
+  {
+   "n": "25",
+   "at": "83:12:3",
+   "word": "إِلَّا",
+   "k": 0,
+   "lemma": "إِلَّا",
+   "root": "-",
+   "pos": "P",
+   "meaning": "except"
+  },
+  {
+   "n": "26",
+   "at": "80:37:5",
+   "word": "يُغْنِيهِ",
+   "k": 0,
+   "lemma": "أَغْنَى",
+   "root": "غ ن ي",
+   "pos": "V",
+   "meaning": "occupy fully"
+  },
+  {
+   "n": "27",
+   "at": "86:2:0",
+   "word": "وَمَآ",
+   "k": 1,
+   "lemma": "مَا",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "what"
+  },
+  {
+   "n": "28",
+   "at": "78:37:4",
+   "word": "بَيْنَهُمَا",
+   "k": 1,
+   "lemma": "هُمَا",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "them two"
+  },
+  {
+   "n": "29",
+   "at": "78:2:0",
+   "word": "عَنِ",
+   "k": 0,
+   "lemma": "عَن",
+   "root": "-",
+   "pos": "P",
+   "meaning": "about"
+  },
+  {
+   "n": "30",
+   "at": "83:17:4",
+   "word": "كُنتُم",
+   "k": 0,
+   "lemma": "كَانَ",
+   "root": "ك و ن",
+   "pos": "V",
+   "meaning": "be"
+  }
+ ],
+ "extras": [
+  {
+   "n": "E1",
+   "at": "79:12:1",
+   "word": "تِلْكَ",
+   "k": 0,
+   "lemma": "ذَٰلِكَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "that"
+  },
+  {
+   "n": "E2",
+   "at": "84:20:2",
+   "word": "لَا",
+   "k": 0,
+   "lemma": "لَا",
+   "root": "-",
+   "pos": "P",
+   "meaning": "not"
+  },
+  {
+   "n": "E3",
+   "at": "95:4:5",
+   "word": "تَقْوِيمٍ",
+   "k": 0,
+   "lemma": "تَقْوِيم",
+   "root": "ق و م",
+   "pos": "N",
+   "meaning": "proportioning"
+  }
+ ]
+}

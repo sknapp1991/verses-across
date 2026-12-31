@@ -1,0 +1,507 @@
+# Per-place packet 2: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 81:1  إِذَا ٱلشَّمْسُ كُوِّرَتْ
+   Pickthall: When the sun is overthrown,
+81:1:2	0	كُوِّرَتْ	كَوَّرَ~ك و ر~V	wrap up, roll up
+
+## 81:2  وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ
+   Pickthall: And when the stars fall,
+81:2:2	0	ٱنكَدَرَتْ	اِنْكَدَرَ~ك د ر~V	fall, lose light
+
+## 81:3  وَإِذَا ٱلْجِبَالُ سُيِّرَتْ
+   Pickthall: And when the hills are moved,
+81:3:2	0	سُيِّرَتْ	سَيَّرَ~س ي ر~V	make move, set going
+
+## 81:4  وَإِذَا ٱلْعِشَارُ عُطِّلَتْ
+   Pickthall: And when the camels big with young are abandoned,
+81:4:2	0	عُطِّلَتْ	عَطَّلَ~ع ط ل~V	abandon, leave untended
+
+## 81:7  وَإِذَا ٱلنُّفُوسُ زُوِّجَتْ
+   Pickthall: And when souls are reunited,
+81:7:1	0	ٱلنُّفُوسُ	نَفْس~ن ف س~N	self, soul
+81:7:2	0	زُوِّجَتْ	زَوَّجَ~ز و ج~V	pair, join
+
+## 81:9  بِأَىِّ ذَنۢبٍ قُتِلَتْ
+   Pickthall: For what sin she was slain,
+81:9:0	1	بِأَىِّ	أَيّ~-~PRON	which, what
+81:9:1	0	ذَنۢبٍ	ذَنْب~ذ ن ب~N	sin, crime
+
+## 81:10  وَإِذَا ٱلصُّحُفُ نُشِرَتْ
+   Pickthall: And when the pages are laid open,
+81:10:1	0	ٱلصُّحُفُ	صَحِيفَة~ص ح ف~N	page, scroll
+81:10:2	0	نُشِرَتْ	نَشَرَ~ن ش ر~V	spread open, unroll
+
+## 81:11  وَإِذَا ٱلسَّمَآءُ كُشِطَتْ
+   Pickthall: And when the sky is torn away,
+81:11:1	0	ٱلسَّمَآءُ	سَمَاء~س م و~N	sky, heaven
+
+## 81:12  وَإِذَا ٱلْجَحِيمُ سُعِّرَتْ
+   Pickthall: And when hell is lighted,
+81:12:2	0	سُعِّرَتْ	سَعَّرَ~س ع ر~V	kindle, set blazing
+
+## 81:14  عَلِمَتْ نَفْسٌ مَّآ أَحْضَرَتْ
+   Pickthall: (Then) every soul will know what it hath made ready.
+81:14:1	0	نَفْسٌ	نَفْس~ن ف س~N	self, soul
+81:14:3	0	أَحْضَرَتْ	أَحْضَرَ~ح ض ر~V	bring, present
+
+## 81:15  فَلَآ أُقْسِمُ بِٱلْخُنَّسِ
+   Pickthall: Oh, but I call to witness the planets,
+81:15:2	1	بِٱلْخُنَّسِ	خَانِس~خ ن س~N	receding, withdrawing
+
+## 81:16  ٱلْجَوَارِ ٱلْكُنَّسِ
+   Pickthall: The stars which rise and set,
+81:16:0	0	ٱلْجَوَارِ	جَارِي~ج ر ي~N	running, flowing
+81:16:1	0	ٱلْكُنَّسِ	كَانِس~ك ن س~N	hiding, retreating
+
+## 81:19  إِنَّهُۥ لَقَوْلُ رَسُولٍ كَرِيمٍ
+   Pickthall: That this is in truth the word of an honoured messenger,
+81:19:0	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+81:19:1	0	لَقَوْلُ	لَ~-~P	surely, indeed
+81:19:1	1	لَقَوْلُ	قَوْل~ق و ل~N	saying, word
+
+## 81:20  ذِى قُوَّةٍ عِندَ ذِى ٱلْعَرْشِ مَكِينٍ
+   Pickthall: Mighty, established in the presence of the Lord of the Throne,
+81:20:0	0	ذِى	ذُو~ذ و ي~N	possessor, having
+81:20:1	0	قُوَّةٍ	قُوَّة~ق و ي~N	strength, power
+81:20:2	0	عِندَ	عِنْدَ~ع ن د~N	with, near
+81:20:3	0	ذِى	ذُو~ذ و ي~N	possessor, having
+81:20:5	0	مَكِينٍ	مَكِين~م ك ن~N	secure, established
+
+## 81:22  وَمَا صَاحِبُكُم بِمَجْنُونٍ
+   Pickthall: And your comrade is not mad.
+81:22:2	1	بِمَجْنُونٍ	مَجْنُون~ج ن ن~N	mad, possessed
+
+## 81:23  وَلَقَدْ رَءَاهُ بِٱلْأُفُقِ ٱلْمُبِينِ
+   Pickthall: Surely he beheld Him on the clear horizon.
+81:23:0	1	وَلَقَدْ	لَ~-~P	surely, indeed
+81:23:0	2	وَلَقَدْ	قَد~-~P	indeed, already
+
+## 81:24  وَمَا هُوَ عَلَى ٱلْغَيْبِ بِضَنِينٍ
+   Pickthall: And he is not avid of the Unseen.
+81:24:4	1	بِضَنِينٍ	ضَنِين~ض ن ن~N	withholding, stingy
+
+## 81:25  وَمَا هُوَ بِقَوْلِ شَيْطَـٰنٍ رَّجِيمٍ
+   Pickthall: Nor is this the utterance of a devil worthy to be stoned.
+81:25:2	1	بِقَوْلِ	قَوْل~ق و ل~N	saying, word
+81:25:3	0	شَيْطَـٰنٍ	شَيْطَان~ش ط ن~N	devil, satan
+81:25:4	0	رَّجِيمٍ	رَجِيم~ر ج م~N	cursed, pelted
+
+## 81:27  إِنْ هُوَ إِلَّا ذِكْرٌ لِّلْعَـٰلَمِينَ
+   Pickthall: This is naught else than a reminder unto creation,
+81:27:2	0	إِلَّا	إِلَّا~-~P	except, but
+81:27:3	0	ذِكْرٌ	ذِكْر~ذ ك ر~N	reminder, remembrance
+
+## 81:28  لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ
+   Pickthall: Unto whomsoever of you willeth to walk straight.
+81:28:0	1	لِمَن	مَن~-~PRON	who, whoever
+81:28:1	0	شَآءَ	شَاءَ~ش ي ء~V	will, wish
+81:28:3	0	أَن	أَن~-~P	that, to
+81:28:4	0	يَسْتَقِيمَ	اِسْتَقَامَ~ق و م~V	go straight, be upright
+
+## 81:29  وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلْعَـٰلَمِينَ
+   Pickthall: And ye will not, unless (it be) that Allah willeth, the Lord of Creation.
+81:29:1	0	تَشَآءُونَ	شَاءَ~ش ي ء~V	will, wish
+81:29:2	0	إِلَّآ	إِلَّا~-~P	except, but
+81:29:3	0	أَن	أَن~-~P	that, to
+81:29:4	0	يَشَآءَ	شَاءَ~ش ي ء~V	will, wish
+
+## 82:1  إِذَا ٱلسَّمَآءُ ٱنفَطَرَتْ
+   Pickthall: When the heaven is cleft asunder,
+82:1:1	0	ٱلسَّمَآءُ	سَمَاء~س م و~N	sky, heaven
+
+## 82:2  وَإِذَا ٱلْكَوَاكِبُ ٱنتَثَرَتْ
+   Pickthall: When the planets are dispersed,
+82:2:1	0	ٱلْكَوَاكِبُ	كَوْكَب~ك و ك ب~N	star, planet
+
+## 82:4  وَإِذَا ٱلْقُبُورُ بُعْثِرَتْ
+   Pickthall: And the sepulchres are overturned,
+82:4:2	0	بُعْثِرَتْ	بَعْثَرَ~ب ع ث ر~V	turn over, overturn
+
+## 82:5  عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ
+   Pickthall: A soul will know what it hath sent before (it) and what left behind.
+82:5:1	0	نَفْسٌ	نَفْس~ن ف س~N	self, soul
+82:5:4	1	وَأَخَّرَتْ	أَخَّرَ~ء خ ر~V	hold back, leave behind
+
+## 82:6  يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ
+   Pickthall: O man! What hath made thee careless concerning thy Lord, the Bountiful,
+82:6:1	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+
+## 82:7  ٱلَّذِى خَلَقَكَ فَسَوَّىٰكَ فَعَدَلَكَ
+   Pickthall: Who created thee, then fashioned, then proportioned thee?
+82:7:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+82:7:2	1	فَسَوَّىٰكَ	سَوَّى~س و ي~V	fashion, make level
+82:7:3	1	فَعَدَلَكَ	عَدَلَ~ع د ل~V	proportion, make balanced
+
+## 82:8  فِىٓ أَىِّ صُورَةٍ مَّا شَآءَ رَكَّبَكَ
+   Pickthall: Into whatsoever form He will, He casteth thee.
+82:8:1	0	أَىِّ	أَيّ~-~PRON	which, what
+82:8:2	0	صُورَةٍ	صُورَة~ص و ر~N	form, shape
+82:8:4	0	شَآءَ	شَاءَ~ش ي ء~V	will, wish
+82:8:5	0	رَكَّبَكَ	رَكَّبَ~ر ك ب~V	put together, assemble
+
+## 82:9  كَلَّا بَلْ تُكَذِّبُونَ بِٱلدِّينِ
+   Pickthall: Nay, but they deny the Judgement.
+82:9:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+82:9:1	0	بَلْ	بَل~-~P	rather, but
+82:9:2	0	تُكَذِّبُونَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 82:10  وَإِنَّ عَلَيْكُمْ لَحَـٰفِظِينَ
+   Pickthall: Lo! there are above you guardians,
+82:10:0	1	وَإِنَّ	إِنَّ~-~P	indeed, truly
+82:10:2	0	لَحَـٰفِظِينَ	لَ~-~P	surely, indeed
+82:10:2	1	لَحَـٰفِظِينَ	حَافِظ~ح ف ظ~N	guardian, watcher
+
+## 82:13  إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ
+   Pickthall: Lo! the righteous verily will be in delight.
+82:13:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+82:13:1	0	ٱلْأَبْرَارَ	بَرّ~ب ر ر~N	righteous, dutiful
+82:13:2	0	لَفِى	لَ~-~P	surely, indeed
+82:13:3	0	نَعِيمٍ	نَعِيم~ن ع م~N	bliss, delight
+
+## 82:14  وَإِنَّ ٱلْفُجَّارَ لَفِى جَحِيمٍ
+   Pickthall: And lo! the wicked verily will be in hell;
+82:14:0	1	وَإِنَّ	إِنَّ~-~P	indeed, truly
+82:14:1	0	ٱلْفُجَّارَ	فَاجِر~ف ج ر~N	wicked, sinner
+82:14:2	0	لَفِى	لَ~-~P	surely, indeed
+
+## 82:15  يَصْلَوْنَهَا يَوْمَ ٱلدِّينِ
+   Pickthall: They will burn therein on the Day of Judgement,
+82:15:0	0	يَصْلَوْنَهَا	صَلِيَ~ص ل ي~V	burn in, enter (fire)
+
+## 82:19  يَوْمَ لَا تَمْلِكُ نَفْسٌ لِّنَفْسٍ شَيْـًٔا ۖ وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ
+   Pickthall: A day on which no soul hath power at all for any (other) soul. The (absolute) command on that day is Allah's.
+82:19:2	0	تَمْلِكُ	مَلَكَ~م ل ك~V	own, have power over
+82:19:3	0	نَفْسٌ	نَفْس~ن ف س~N	self, soul
+82:19:4	1	لِّنَفْسٍ	نَفْس~ن ف س~N	self, soul
+
+## 83:2  ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ
+   Pickthall: Those who when they take the measure from mankind demand it full,
+83:2:0	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+83:2:4	0	ٱلنَّاسِ	نَاس~ن و س~N	people, mankind
+
+## 83:3  وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ
+   Pickthall: But if they measure unto them or weigh for them, they cause them loss.
+83:3:4	0	يُخْسِرُونَ	أَخْسَرَ~خ س ر~V	cause loss, give short
+
+## 83:4  أَلَا يَظُنُّ أُو۟لَـٰٓئِكَ أَنَّهُم مَّبْعُوثُونَ
+   Pickthall: Do such (men) not consider that they will be raised again
+83:4:1	0	يَظُنُّ	ظَنَّ~ظ ن ن~V	think, suppose
+83:4:4	0	مَّبْعُوثُونَ	مَبْعُوث~ب ع ث~N	raised, resurrected
+
+## 83:6  يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ
+   Pickthall: The day when (all) mankind stand before the Lord of the Worlds?
+83:6:2	0	ٱلنَّاسُ	نَاس~ن و س~N	people, mankind
+
+## 83:7  كَلَّآ إِنَّ كِتَـٰبَ ٱلْفُجَّارِ لَفِى سِجِّينٍ
+   Pickthall: Nay, but the record of the vile is in Sijjîn—
+83:7:0	0	كَلَّآ	كَلَّا~-~P	no indeed, by no means
+83:7:1	0	إِنَّ	إِنَّ~-~P	indeed, truly
+83:7:2	0	كِتَـٰبَ	كِتَاب~ك ت ب~N	book, record
+83:7:3	0	ٱلْفُجَّارِ	فَاجِر~ف ج ر~N	wicked, sinner
+83:7:4	0	لَفِى	لَ~-~P	surely, indeed
+
+## 83:9  كِتَـٰبٌ مَّرْقُومٌ
+   Pickthall: A written record.
+83:9:0	0	كِتَـٰبٌ	كِتَاب~ك ت ب~N	book, record
+83:9:1	0	مَّرْقُومٌ	مَرْقُوم~ر ق م~N	inscribed, written
+
+## 83:11  ٱلَّذِينَ يُكَذِّبُونَ بِيَوْمِ ٱلدِّينِ
+   Pickthall: Those who deny the Day of Judgement
+83:11:0	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+83:11:1	0	يُكَذِّبُونَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 83:12  وَمَا يُكَذِّبُ بِهِۦٓ إِلَّا كُلُّ مُعْتَدٍ أَثِيمٍ
+   Pickthall: Which none denieth save each criminal transgressor,
+83:12:1	0	يُكَذِّبُ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+83:12:3	0	إِلَّا	إِلَّا~-~P	except, but
+83:12:4	0	كُلُّ	كُلّ~ك ل ل~N	all, every
+
+## 83:13  إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ
+   Pickthall: Who, when thou readest unto him Our revelations, saith: (Mere) fables of the men of old.
+83:13:5	0	أَسَـٰطِيرُ	أُسْطُورَة~س ط ر~N	tale, legend
+83:13:6	0	ٱلْأَوَّلِينَ	أَوَّل~ء و ل~N	first, former
+
+## 83:14  كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا۟ يَكْسِبُونَ
+   Pickthall: Nay, but that which they have earned is rust upon their hearts.
+83:14:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+83:14:1	0	بَلْ	بَل~-~P	rather, but
+83:14:2	0	رَانَ	رَانَ~ر ي ن~V	cover, rust over
+
+## 83:15  كَلَّآ إِنَّهُمْ عَن رَّبِّهِمْ يَوْمَئِذٍ لَّمَحْجُوبُونَ
+   Pickthall: Nay, but surely on that day they will be covered from (the mercy of) their Lord.
+83:15:0	0	كَلَّآ	كَلَّا~-~P	no indeed, by no means
+83:15:1	0	إِنَّهُمْ	إِنَّ~-~P	indeed, truly
+83:15:5	0	لَّمَحْجُوبُونَ	لَ~-~P	surely, indeed
+83:15:5	1	لَّمَحْجُوبُونَ	مَحْجُوب~ح ج ب~N	veiled, shut out
+
+## 83:16  ثُمَّ إِنَّهُمْ لَصَالُوا۟ ٱلْجَحِيمِ
+   Pickthall: Then lo! they verily will burn in hell,
+83:16:1	0	إِنَّهُمْ	إِنَّ~-~P	indeed, truly
+83:16:2	0	لَصَالُوا۟	لَ~-~P	surely, indeed
+83:16:2	1	لَصَالُوا۟	صَالِي~ص ل ي~N	one who burns, entering
+
+## 83:17  ثُمَّ يُقَالُ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ
+   Pickthall: And it will be said (unto them): This is that which ye used to deny.
+83:17:3	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+83:17:6	0	تُكَذِّبُونَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 83:18  كَلَّآ إِنَّ كِتَـٰبَ ٱلْأَبْرَارِ لَفِى عِلِّيِّينَ
+   Pickthall: Nay, but the record of the righteous is in 'Illiyîn—
+83:18:0	0	كَلَّآ	كَلَّا~-~P	no indeed, by no means
+83:18:1	0	إِنَّ	إِنَّ~-~P	indeed, truly
+83:18:2	0	كِتَـٰبَ	كِتَاب~ك ت ب~N	book, record
+83:18:3	0	ٱلْأَبْرَارِ	بَرّ~ب ر ر~N	righteous, dutiful
+83:18:4	0	لَفِى	لَ~-~P	surely, indeed
+
+## 83:20  كِتَـٰبٌ مَّرْقُومٌ
+   Pickthall: A written record,
+83:20:0	0	كِتَـٰبٌ	كِتَاب~ك ت ب~N	book, record
+83:20:1	0	مَّرْقُومٌ	مَرْقُوم~ر ق م~N	inscribed, written
+
+## 83:21  يَشْهَدُهُ ٱلْمُقَرَّبُونَ
+   Pickthall: Attested by those who are brought near (unto their Lord).
+83:21:0	0	يَشْهَدُهُ	شَهِدَ~ش ه د~V	witness, be present
+
+## 83:22  إِنَّ ٱلْأَبْرَارَ لَفِى نَعِيمٍ
+   Pickthall: Lo! the righteous verily are in delight,
+83:22:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+83:22:1	0	ٱلْأَبْرَارَ	بَرّ~ب ر ر~N	righteous, dutiful
+83:22:2	0	لَفِى	لَ~-~P	surely, indeed
+83:22:3	0	نَعِيمٍ	نَعِيم~ن ع م~N	bliss, delight
+
+## 83:23  عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ
+   Pickthall: On couches, gazing,
+83:23:2	0	يَنظُرُونَ	نَظَرَ~ن ظ ر~V	look, see
+
+## 83:24  تَعْرِفُ فِى وُجُوهِهِمْ نَضْرَةَ ٱلنَّعِيمِ
+   Pickthall: Thou wilt know in their faces the radiance of delight.
+83:24:4	0	ٱلنَّعِيمِ	نَعِيم~ن ع م~N	bliss, delight
+
+## 83:26  خِتَـٰمُهُۥ مِسْكٌ ۚ وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ
+   Pickthall: Whose seal is musk—For this let (all) those strive who strive for bliss—
+83:26:0	0	خِتَـٰمُهُۥ	خِتَام~خ ت م~N	seal, end
+83:26:4	2	فَلْيَتَنَافَسِ	تَنَافَسَ~ن ف س~V	compete, strive
+
+## 83:29  إِنَّ ٱلَّذِينَ أَجْرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضْحَكُونَ
+   Pickthall: Lo! the guilty used to laugh at those who believed,
+83:29:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+83:29:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+83:29:5	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+
+## 83:31  وَإِذَا ٱنقَلَبُوٓا۟ إِلَىٰٓ أَهْلِهِمُ ٱنقَلَبُوا۟ فَكِهِينَ
+   Pickthall: And when they returned to their own folk, they returned jesting;
+83:31:1	0	ٱنقَلَبُوٓا۟	اِنْقَلَبَ~ق ل ب~V	return, go back
+83:31:2	0	إِلَىٰٓ	إِلَى~-~P	to, toward
+83:31:3	0	أَهْلِهِمُ	أَهْل~ء ه ل~N	family, people
+83:31:4	0	ٱنقَلَبُوا۟	اِنْقَلَبَ~ق ل ب~V	return, go back
+83:31:5	0	فَكِهِينَ	فَكِه~ف ك ه~N	jesting, enjoying
+
+## 83:32  وَإِذَا رَأَوْهُمْ قَالُوٓا۟ إِنَّ هَـٰٓؤُلَآءِ لَضَآلُّونَ
+   Pickthall: And when they saw them they said: Lo! these have gone astray.
+83:32:3	0	إِنَّ	إِنَّ~-~P	indeed, truly
+83:32:5	0	لَضَآلُّونَ	لَ~-~P	surely, indeed
+83:32:5	1	لَضَآلُّونَ	ضَالّ~ض ل ل~N	astray, lost
+
+## 83:33  وَمَآ أُرْسِلُوا۟ عَلَيْهِمْ حَـٰفِظِينَ
+   Pickthall: Yet they were not sent as guardians over them.
+83:33:3	0	حَـٰفِظِينَ	حَافِظ~ح ف ظ~N	guardian, watcher
+
+## 83:34  فَٱلْيَوْمَ ٱلَّذِينَ ءَامَنُوا۟ مِنَ ٱلْكُفَّارِ يَضْحَكُونَ
+   Pickthall: This day it is those who believe who have the laugh of disbelievers,
+83:34:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+
+## 83:35  عَلَى ٱلْأَرَآئِكِ يَنظُرُونَ
+   Pickthall: On high couches, gazing.
+83:35:2	0	يَنظُرُونَ	نَظَرَ~ن ظ ر~V	look, see
+
+## 83:36  هَلْ ثُوِّبَ ٱلْكُفَّارُ مَا كَانُوا۟ يَفْعَلُونَ
+   Pickthall: Are not the disbelievers paid for what they used to do?
+83:36:1	0	ثُوِّبَ	ثَوَّبَ~ث و ب~V	repay, reward
+
+## 84:1  إِذَا ٱلسَّمَآءُ ٱنشَقَّتْ
+   Pickthall: When the heaven is split asunder
+84:1:1	0	ٱلسَّمَآءُ	سَمَاء~س م و~N	sky, heaven
+
+## 84:2  وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ
+   Pickthall: And attentive to her Lord in fear,
+84:2:2	1	وَحُقَّتْ	حَقَّ~ح ق ق~V	be due, be rightly bound
+
+## 84:3  وَإِذَا ٱلْأَرْضُ مُدَّتْ
+   Pickthall: And when the earth is spread out
+84:3:1	0	ٱلْأَرْضُ	أَرْض~ء ر ض~N	earth, land
+84:3:2	0	مُدَّتْ	مَدَّ~م د د~V	stretch, spread out
+
+## 84:4  وَأَلْقَتْ مَا فِيهَا وَتَخَلَّتْ
+   Pickthall: And hath cast out all that was in her, and is empty
+84:4:0	1	وَأَلْقَتْ	أَلْقَى~ل ق ي~V	throw out, cast
+
+## 84:5  وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ
+   Pickthall: And attentive to her Lord in fear!
+84:5:2	1	وَحُقَّتْ	حَقَّ~ح ق ق~V	be due, be rightly bound
+
+## 84:6  يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًا فَمُلَـٰقِيهِ
+   Pickthall: Thou, verily, O man, art working toward thy Lord a work which thou wilt meet (in His presence)
+84:6:1	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+84:6:2	0	إِنَّكَ	إِنَّ~-~P	indeed, truly
+84:6:3	0	كَادِحٌ	كَادِح~ك د ح~N	toiling, striving
+84:6:4	0	إِلَىٰ	إِلَى~-~P	to, toward
+84:6:6	0	كَدْحًا	كَدْح~ك د ح~N	toil, labour
+
+## 84:7  فَأَمَّا مَنْ أُوتِىَ كِتَـٰبَهُۥ بِيَمِينِهِۦ
+   Pickthall: Then whoso is given his account in his right hand
+84:7:1	0	مَنْ	مَن~-~PRON	who, whoever
+84:7:3	0	كِتَـٰبَهُۥ	كِتَاب~ك ت ب~N	book, record
+
+## 84:8  فَسَوْفَ يُحَاسَبُ حِسَابًا يَسِيرًا
+   Pickthall: He truly will receive an easy reckoning
+84:8:2	0	حِسَابًا	حِسَاب~ح س ب~N	reckoning, account
+
+## 84:9  وَيَنقَلِبُ إِلَىٰٓ أَهْلِهِۦ مَسْرُورًا
+   Pickthall: And will return unto his folk in joy.
+84:9:0	1	وَيَنقَلِبُ	اِنْقَلَبَ~ق ل ب~V	return, go back
+84:9:1	0	إِلَىٰٓ	إِلَى~-~P	to, toward
+84:9:2	0	أَهْلِهِۦ	أَهْل~ء ه ل~N	family, people
+84:9:3	0	مَسْرُورًا	مَسْرُور~س ر ر~N	happy, joyful
+
+## 84:10  وَأَمَّا مَنْ أُوتِىَ كِتَـٰبَهُۥ وَرَآءَ ظَهْرِهِۦ
+   Pickthall: But whoso is given his account behind his back,
+84:10:1	0	مَنْ	مَن~-~PRON	who, whoever
+84:10:3	0	كِتَـٰبَهُۥ	كِتَاب~ك ت ب~N	book, record
+
+## 84:11  فَسَوْفَ يَدْعُوا۟ ثُبُورًا
+   Pickthall: He surely will invoke destruction
+84:11:1	0	يَدْعُوا۟	دَعَا~د ع و~V	call, call for
+84:11:2	0	ثُبُورًا	ثُبُور~ث ب ر~N	destruction, ruin
+
+## 84:12  وَيَصْلَىٰ سَعِيرًا
+   Pickthall: And be thrown to scorching fire.
+84:12:0	1	وَيَصْلَىٰ	صَلِيَ~ص ل ي~V	burn in, enter (fire)
+
+## 84:13  إِنَّهُۥ كَانَ فِىٓ أَهْلِهِۦ مَسْرُورًا
+   Pickthall: He verily lived joyous with his folk,
+84:13:0	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+84:13:3	0	أَهْلِهِۦ	أَهْل~ء ه ل~N	family, people
+84:13:4	0	مَسْرُورًا	مَسْرُور~س ر ر~N	happy, joyful
+
+## 84:14  إِنَّهُۥ ظَنَّ أَن لَّن يَحُورَ
+   Pickthall: He verily deemed that he would never return (unto Allah).
+84:14:0	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+84:14:1	0	ظَنَّ	ظَنَّ~ظ ن ن~V	think, suppose
+84:14:2	0	أَن	أَن~-~P	that, to
+
+## 84:15  بَلَىٰٓ إِنَّ رَبَّهُۥ كَانَ بِهِۦ بَصِيرًا
+   Pickthall: Nay, but lo! his Lord is ever looking on him!
+84:15:1	0	إِنَّ	إِنَّ~-~P	indeed, truly
+84:15:5	0	بَصِيرًا	بَصِير~ب ص ر~N	seeing, watchful
+
+## 84:17  وَٱلَّيْلِ وَمَا وَسَقَ
+   Pickthall: And by the night and all that it enshroudeth,
+84:17:2	0	وَسَقَ	وَسَقَ~و س ق~V	gather, envelop
+
+## 84:19  لَتَرْكَبُنَّ طَبَقًا عَن طَبَقٍ
+   Pickthall: That ye shall journey on from plane to plane.
+84:19:0	0	لَتَرْكَبُنَّ	لَ~-~P	surely, indeed
+84:19:0	1	لَتَرْكَبُنَّ	رَكِبَ~ر ك ب~V	ride, pass through
+84:19:1	0	طَبَقًا	طَبَق~ط ب ق~N	stage, layer
+84:19:3	0	طَبَقٍ	طَبَق~ط ب ق~N	stage, layer
+
+## 84:21  وَإِذَا قُرِئَ عَلَيْهِمُ ٱلْقُرْءَانُ لَا يَسْجُدُونَ ۩
+   Pickthall: And, when the Qur'ân is recited unto them, worship not (Allah)?
+84:21:1	0	قُرِئَ	قَرَأَ~ق ر ء~V	read, recite
+84:21:3	0	ٱلْقُرْءَانُ	قُرْآن~ق ر ء~N	Quran, recitation
+
+## 84:22  بَلِ ٱلَّذِينَ كَفَرُوا۟ يُكَذِّبُونَ
+   Pickthall: Nay, but those who disbelieve will deny;
+84:22:0	0	بَلِ	بَل~-~P	rather, but
+84:22:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+84:22:3	0	يُكَذِّبُونَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 84:23  وَٱللَّهُ أَعْلَمُ بِمَا يُوعُونَ
+   Pickthall: And Allah knoweth best what they are hiding.
+84:23:3	0	يُوعُونَ	أَوْعَى~و ع ي~V	hold, store up
+
+## 84:25  إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۭ
+   Pickthall: Save those who believe and do good works, for theirs is a reward unfailing.
+84:25:0	0	إِلَّا	إِلَّا~-~P	except, but
+84:25:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+84:25:3	1	وَعَمِلُوا۟	عَمِلَ~ع م ل~V	do, work
+84:25:4	0	ٱلصَّـٰلِحَـٰتِ	صَالِح~ص ل ح~N	righteous, good (deed)
+84:25:6	0	أَجْرٌ	أَجْر~ء ج ر~N	reward, wage
+84:25:7	0	غَيْرُ	غَيْر~غ ي ر~N	other than, not
+
+## 85:1  وَٱلسَّمَآءِ ذَاتِ ٱلْبُرُوجِ
+   Pickthall: By the heaven, holding mansions of the stars,
+85:1:0	1	وَٱلسَّمَآءِ	سَمَاء~س م و~N	sky, heaven
+85:1:1	0	ذَاتِ	ذُو~ذ و ي~N	possessor, having
+
+## 85:5  ٱلنَّارِ ذَاتِ ٱلْوَقُودِ
+   Pickthall: Of the fuel-fed fire,
+85:5:1	0	ذَاتِ	ذُو~ذ و ي~N	possessor, having
+
+## 85:8  وَمَا نَقَمُوا۟ مِنْهُمْ إِلَّآ أَن يُؤْمِنُوا۟ بِٱللَّهِ ٱلْعَزِيزِ ٱلْحَمِيدِ
+   Pickthall: They had naught against them save that they believed in Allah, the Mighty, the Owner of Praise,
+85:8:1	0	نَقَمُوا۟	نَقَمَ~ن ق م~V	resent, take revenge
+85:8:3	0	إِلَّآ	إِلَّا~-~P	except, but
+85:8:4	0	أَن	أَن~-~P	that, to
+
+## 85:9  ٱلَّذِى لَهُۥ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ شَهِيدٌ
+   Pickthall: Him unto Whom, belongeth the Sovereignty of the heavens and the earth; and Allah is of all things the Witness.
+85:9:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+85:9:2	0	مُلْكُ	مُلْك~م ل ك~N	dominion, sovereignty
+85:9:3	0	ٱلسَّمَـٰوَٰتِ	سَمَاء~س م و~N	sky, heaven
+85:9:4	1	وَٱلْأَرْضِ	أَرْض~ء ر ض~N	earth, land
+85:9:7	0	كُلِّ	كُلّ~ك ل ل~N	all, every
+
+## 85:10  إِنَّ ٱلَّذِينَ فَتَنُوا۟ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ ثُمَّ لَمْ يَتُوبُوا۟ فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ ٱلْحَرِيقِ
+   Pickthall: Lo! they who persecute believing men and believing women and repent not, theirs verily will be the doom of hell, and theirs the doom of burning.
+85:10:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+85:10:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+85:10:2	0	فَتَنُوا۟	فَتَنَ~ف ت ن~V	persecute, try
+
+## 85:11  إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْكَبِيرُ
+   Pickthall: Lo! those who believe and do good works, theirs will be Gardens underneath which rivers flow. That is the Great Success.
+85:11:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+85:11:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+85:11:3	1	وَعَمِلُوا۟	عَمِلَ~ع م ل~V	do, work
+85:11:4	0	ٱلصَّـٰلِحَـٰتِ	صَالِح~ص ل ح~N	righteous, good (deed)
+85:11:12	0	ٱلْفَوْزُ	فَوْز~ف و ز~N	success, triumph
+
+## 85:12  إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ
+   Pickthall: Lo! the punishment of thy Lord is stern.
+85:12:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+85:12:1	0	بَطْشَ	بَطْش~ب ط ش~N	grip, assault
+85:12:3	0	لَشَدِيدٌ	لَ~-~P	surely, indeed
+85:12:3	1	لَشَدِيدٌ	شَدِيد~ش د د~N	severe, strong
+
+## 85:13  إِنَّهُۥ هُوَ يُبْدِئُ وَيُعِيدُ
+   Pickthall: Lo! He it is Who produceth, then reproduced,
+85:13:0	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+85:13:2	0	يُبْدِئُ	أَبْدَأَ~ب د ء~V	begin, originate
+85:13:3	1	وَيُعِيدُ	أَعَادَ~ع و د~V	repeat, restore
+
+## 85:15  ذُو ٱلْعَرْشِ ٱلْمَجِيدُ
+   Pickthall: Lord of the Throne of Glory,
+85:15:0	0	ذُو	ذُو~ذ و ي~N	possessor, having
+
+## 85:16  فَعَّالٌ لِّمَا يُرِيدُ
+   Pickthall: Doer of what He will.
+85:16:2	0	يُرِيدُ	أَرَادَ~ر و د~V	want, intend
+
+## 85:17  هَلْ أَتَىٰكَ حَدِيثُ ٱلْجُنُودِ
+   Pickthall: Hath there come unto thee the story of the hosts
+85:17:2	0	حَدِيثُ	حَدِيث~ح د ث~N	story, report
+85:17:3	0	ٱلْجُنُودِ	جُنْد~ج ن د~N	army, host
+
+## 85:19  بَلِ ٱلَّذِينَ كَفَرُوا۟ فِى تَكْذِيبٍ
+   Pickthall: Nay, but those who disbelieve live in denial
+85:19:0	0	بَلِ	بَل~-~P	rather, but
+85:19:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+
+## 85:21  بَلْ هُوَ قُرْءَانٌ مَّجِيدٌ
+   Pickthall: Nay, but it is a glorious Qur'ân.
+85:21:0	0	بَلْ	بَل~-~P	rather, but
+85:21:2	0	قُرْءَانٌ	قُرْآن~ق ر ء~N	Quran, recitation
+
+## 85:22  فِى لَوْحٍ مَّحْفُوظٍۭ
+   Pickthall: On a guarded tablet.
+85:22:2	0	مَّحْفُوظٍۭ	مَحْفُوظ~ح ف ظ~N	guarded, preserved

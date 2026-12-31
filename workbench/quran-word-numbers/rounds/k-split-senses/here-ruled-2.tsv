@@ -1,0 +1,219 @@
+at	k	lemma	pos	here	ruling	reason
+81:1:2	0	كَوَّرَ	V	wrap up	ok	
+81:2:2	0	اِنْكَدَرَ	V	fall	ok	
+81:3:2	0	سَيَّرَ	V	set going	ok	
+81:4:2	0	عَطَّلَ	V	leave untended	ok	
+81:7:1	0	نَفْس	N	soul	ok	
+81:7:2	0	زَوَّجَ	V	pair	ok	
+81:9:0	1	أَيّ	PRON	what	ok	
+81:9:1	0	ذَنْب	N	sin	ok	
+81:10:1	0	صَحِيفَة	N	page	ok	
+81:10:2	0	نَشَرَ	V	spread open	ok	
+81:11:1	0	سَمَاء	N	sky	ok	
+81:12:2	0	سَعَّرَ	V	set blazing	ok	
+81:14:1	0	نَفْس	N	soul	ok	
+81:14:3	0	أَحْضَرَ	V	bring	ok	
+81:15:2	1	خَانِس	N	receding	ok	
+81:16:0	0	جَارِي	N	running	ok	
+81:16:1	0	كَانِس	N	hiding	ok	
+81:19:0	0	إِنَّ	P	indeed	ok	
+81:19:1	0	لَ	P	surely	ok	
+81:19:1	1	قَوْل	N	word	ok	
+81:20:0	0	ذُو	N	possessor	ok	
+81:20:1	0	قُوَّة	N	strength	ok	
+81:20:2	0	عِنْدَ	N	with	ok	
+81:20:3	0	ذُو	N	possessor	ok	
+81:20:5	0	مَكِين	N	established	changed	makin: firmly placed in rank near the Owner of the Throne, not 'safe'
+81:22:2	1	مَجْنُون	N	mad	ok	
+81:23:0	1	لَ	P	surely	ok	
+81:23:0	2	قَد	P	indeed	ok	
+81:24:4	1	ضَنِين	N	withholding	ok	
+81:25:2	1	قَوْل	N	word	ok	
+81:25:3	0	شَيْطَان	N	devil	ok	
+81:25:4	0	رَجِيم	N	cursed	ok	
+81:27:2	0	إِلَّا	P	except	ok	
+81:27:3	0	ذِكْر	N	reminder	ok	
+81:28:0	1	مَن	PRON	whoever	ok	
+81:28:1	0	شَاءَ	V	will	ok	
+81:28:3	0	أَن	P	to	ok	
+81:28:4	0	اِسْتَقَامَ	V	go straight	ok	
+81:29:1	0	شَاءَ	V	will	ok	
+81:29:2	0	إِلَّا	P	except	ok	
+81:29:3	0	أَن	P	that	ok	
+81:29:4	0	شَاءَ	V	will	ok	
+82:1:1	0	سَمَاء	N	sky	ok	
+82:2:1	0	كَوْكَب	N	star	ok	
+82:4:2	0	بَعْثَرَ	V	overturn	ok	
+82:5:1	0	نَفْس	N	soul	ok	
+82:5:4	1	أَخَّرَ	V	leave behind	ok	
+82:6:1	0	إِنْسَان	N	man	ok	
+82:7:0	0	ٱلَّذِي	PRON	who	ok	
+82:7:2	1	سَوَّى	V	fashion	ok	
+82:7:3	1	عَدَلَ	V	proportion	ok	
+82:8:1	0	أَيّ	PRON	which	ok	
+82:8:2	0	صُورَة	N	form	ok	
+82:8:4	0	شَاءَ	V	will	ok	
+82:8:5	0	رَكَّبَ	V	assemble	ok	
+82:9:0	0	كَلَّا	P	no indeed	ok	
+82:9:1	0	بَل	P	rather	ok	
+82:9:2	0	كَذَّبَ	V	deny	ok	
+82:10:0	1	إِنَّ	P	indeed	ok	
+82:10:2	0	لَ	P	surely	ok	
+82:10:2	1	حَافِظ	N	guardian	ok	
+82:13:0	0	إِنَّ	P	indeed	ok	
+82:13:1	0	بَرّ	N	righteous	ok	
+82:13:2	0	لَ	P	surely	ok	
+82:13:3	0	نَعِيم	N	bliss	ok	
+82:14:0	1	إِنَّ	P	indeed	ok	
+82:14:1	0	فَاجِر	N	wicked	ok	
+82:14:2	0	لَ	P	surely	ok	
+82:15:0	0	صَلِيَ	V	burn in	ok	
+82:19:2	0	مَلَكَ	V	have power over	ok	
+82:19:3	0	نَفْس	N	soul	ok	
+82:19:4	1	نَفْس	N	soul	ok	
+83:2:0	0	ٱلَّذِي	PRON	who	ok	
+83:2:4	0	نَاس	N	people	ok	
+83:3:4	0	أَخْسَرَ	V	give short	ok	
+83:4:1	0	ظَنَّ	V	think	ok	
+83:4:4	0	مَبْعُوث	N	raised	ok	
+83:6:2	0	نَاس	N	mankind	ok	
+83:7:0	0	كَلَّا	P	no indeed	ok	
+83:7:1	0	إِنَّ	P	indeed	ok	
+83:7:2	0	كِتَاب	N	record	ok	
+83:7:3	0	فَاجِر	N	wicked	ok	
+83:7:4	0	لَ	P	surely	ok	
+83:9:0	0	كِتَاب	N	record	ok	
+83:9:1	0	مَرْقُوم	N	inscribed	ok	
+83:11:0	0	ٱلَّذِي	PRON	who	ok	
+83:11:1	0	كَذَّبَ	V	deny	ok	
+83:12:1	0	كَذَّبَ	V	deny	ok	
+83:12:3	0	إِلَّا	P	except	ok	
+83:12:4	0	كُلّ	N	every	ok	
+83:13:5	0	أُسْطُورَة	N	tale	ok	
+83:13:6	0	أَوَّل	N	former	ok	
+83:14:0	0	كَلَّا	P	no indeed	ok	
+83:14:1	0	بَل	P	rather	ok	
+83:14:2	0	رَانَ	V	cover	ok	
+83:15:0	0	كَلَّا	P	no indeed	ok	
+83:15:1	0	إِنَّ	P	indeed	ok	
+83:15:5	0	لَ	P	surely	ok	
+83:15:5	1	مَحْجُوب	N	veiled	ok	
+83:16:1	0	إِنَّ	P	indeed	ok	
+83:16:2	0	لَ	P	surely	ok	
+83:16:2	1	صَالِي	N	entering	ok	
+83:17:3	0	ٱلَّذِي	PRON	which	ok	
+83:17:6	0	كَذَّبَ	V	deny	ok	
+83:18:0	0	كَلَّا	P	no indeed	ok	
+83:18:1	0	إِنَّ	P	indeed	ok	
+83:18:2	0	كِتَاب	N	record	ok	
+83:18:3	0	بَرّ	N	righteous	ok	
+83:18:4	0	لَ	P	surely	ok	
+83:20:0	0	كِتَاب	N	record	ok	
+83:20:1	0	مَرْقُوم	N	inscribed	ok	
+83:21:0	0	شَهِدَ	V	witness	ok	
+83:22:0	0	إِنَّ	P	indeed	ok	
+83:22:1	0	بَرّ	N	righteous	ok	
+83:22:2	0	لَ	P	surely	ok	
+83:22:3	0	نَعِيم	N	bliss	ok	
+83:23:2	0	نَظَرَ	V	look	ok	
+83:24:4	0	نَعِيم	N	bliss	ok	
+83:26:0	0	خِتَام	N	seal	ok	
+83:26:4	2	تَنَافَسَ	V	compete	ok	
+83:29:0	0	إِنَّ	P	indeed	ok	
+83:29:1	0	ٱلَّذِي	PRON	those who	ok	
+83:29:5	0	ٱلَّذِي	PRON	those who	ok	
+83:31:1	0	اِنْقَلَبَ	V	go back	ok	
+83:31:2	0	إِلَى	P	to	ok	
+83:31:3	0	أَهْل	N	family	ok	
+83:31:4	0	اِنْقَلَبَ	V	go back	ok	
+83:31:5	0	فَكِه	N	jesting	ok	
+83:32:3	0	إِنَّ	P	indeed	ok	
+83:32:5	0	لَ	P	surely	ok	
+83:32:5	1	ضَالّ	N	astray	ok	
+83:33:3	0	حَافِظ	N	guardian	ok	
+83:34:1	0	ٱلَّذِي	PRON	those who	ok	
+83:35:2	0	نَظَرَ	V	look	ok	
+83:36:1	0	ثَوَّبَ	V	repay	ok	
+84:1:1	0	سَمَاء	N	sky	ok	
+84:2:2	1	حَقَّ	V	be rightly bound	ok	
+84:3:1	0	أَرْض	N	earth	ok	
+84:3:2	0	مَدَّ	V	spread out	ok	
+84:4:0	1	أَلْقَى	V	throw out	ok	
+84:5:2	1	حَقَّ	V	be rightly bound	ok	
+84:6:1	0	إِنْسَان	N	man	ok	
+84:6:2	0	إِنَّ	P	indeed	ok	
+84:6:3	0	كَادِح	N	toiling	ok	
+84:6:4	0	إِلَى	P	to	ok	
+84:6:6	0	كَدْح	N	toil	ok	
+84:7:1	0	مَن	PRON	whoever	ok	
+84:7:3	0	كِتَاب	N	record	ok	
+84:8:2	0	حِسَاب	N	reckoning	ok	
+84:9:0	1	اِنْقَلَبَ	V	return	ok	
+84:9:1	0	إِلَى	P	to	ok	
+84:9:2	0	أَهْل	N	family	ok	
+84:9:3	0	مَسْرُور	N	joyful	ok	
+84:10:1	0	مَن	PRON	whoever	ok	
+84:10:3	0	كِتَاب	N	record	ok	
+84:11:1	0	دَعَا	V	call for	ok	
+84:11:2	0	ثُبُور	N	destruction	ok	
+84:12:0	1	صَلِيَ	V	burn in	ok	
+84:13:0	0	إِنَّ	P	indeed	ok	
+84:13:3	0	أَهْل	N	family	ok	
+84:13:4	0	مَسْرُور	N	joyful	ok	
+84:14:0	0	إِنَّ	P	indeed	ok	
+84:14:1	0	ظَنَّ	V	think	ok	
+84:14:2	0	أَن	P	that	ok	
+84:15:1	0	إِنَّ	P	indeed	ok	
+84:15:5	0	بَصِير	N	seeing	ok	
+84:17:2	0	وَسَقَ	V	gather	ok	
+84:19:0	0	لَ	P	surely	ok	
+84:19:0	1	رَكِبَ	V	pass through	ok	
+84:19:1	0	طَبَق	N	stage	ok	
+84:19:3	0	طَبَق	N	stage	ok	
+84:21:1	0	قَرَأَ	V	recite	ok	
+84:21:3	0	قُرْآن	N	Quran	ok	
+84:22:0	0	بَل	P	rather	ok	
+84:22:1	0	ٱلَّذِي	PRON	those who	ok	
+84:22:3	0	كَذَّبَ	V	deny	ok	
+84:23:3	0	أَوْعَى	V	hold	ok	
+84:25:0	0	إِلَّا	P	except	ok	
+84:25:1	0	ٱلَّذِي	PRON	those who	ok	
+84:25:3	1	عَمِلَ	V	do	ok	
+84:25:4	0	صَالِح	N	good (deed)	ok	
+84:25:6	0	أَجْر	N	reward	ok	
+84:25:7	0	غَيْر	N	not	ok	
+85:1:0	1	سَمَاء	N	sky	ok	
+85:1:1	0	ذُو	N	having	ok	
+85:5:1	0	ذُو	N	having	ok	
+85:8:1	0	نَقَمَ	V	resent	ok	
+85:8:3	0	إِلَّا	P	except	ok	
+85:8:4	0	أَن	P	that	ok	
+85:9:0	0	ٱلَّذِي	PRON	who	ok	
+85:9:2	0	مُلْك	N	dominion	ok	
+85:9:3	0	سَمَاء	N	heaven	ok	
+85:9:4	1	أَرْض	N	earth	ok	
+85:9:7	0	كُلّ	N	every	ok	
+85:10:0	0	إِنَّ	P	indeed	ok	
+85:10:1	0	ٱلَّذِي	PRON	those who	ok	
+85:10:2	0	فَتَنَ	V	persecute	ok	
+85:11:0	0	إِنَّ	P	indeed	ok	
+85:11:1	0	ٱلَّذِي	PRON	those who	ok	
+85:11:3	1	عَمِلَ	V	do	ok	
+85:11:4	0	صَالِح	N	good (deed)	ok	
+85:11:12	0	فَوْز	N	success	ok	
+85:12:0	0	إِنَّ	P	indeed	ok	
+85:12:1	0	بَطْش	N	grip	ok	
+85:12:3	0	لَ	P	surely	ok	
+85:12:3	1	شَدِيد	N	severe	ok	
+85:13:0	0	إِنَّ	P	indeed	ok	
+85:13:2	0	أَبْدَأَ	V	begin	ok	
+85:13:3	1	أَعَادَ	V	restore	changed	yu'idu after yubdi'u: brings (creation) back
+85:15:0	0	ذُو	N	possessor	ok	
+85:16:2	0	أَرَادَ	V	intend	ok	
+85:17:2	0	حَدِيث	N	story	ok	
+85:17:3	0	جُنْد	N	host	ok	
+85:19:0	0	بَل	P	rather	ok	
+85:19:1	0	ٱلَّذِي	PRON	those who	ok	
+85:21:0	0	بَل	P	rather	ok	
+85:21:2	0	قُرْآن	N	Quran	ok	
+85:22:2	0	مَحْفُوظ	N	guarded	ok	

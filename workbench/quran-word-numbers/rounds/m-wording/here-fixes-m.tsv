@@ -1,0 +1,10 @@
+at	k	lemma	pos	here	reason
+93:7:1	0	ضَالّ	N	lost	review: "lost" at 93:7 (Lane: "losing his way")
+96:1:0	0	قَرَأَ	V	read, or recite (both common readings)	review: show both common senses, marked as two readings
+96:3:0	0	قَرَأَ	V	read, or recite (both common readings)	same word, same command, 96:3
+97:1:4	0	قَدْر	N	decree, or power (both common readings)	review: laylat al-qadr read both ways; Lane names "decree" first
+97:2:4	0	قَدْر	N	decree, or power (both common readings)	same phrase
+97:3:1	0	قَدْر	N	decree, or power (both common readings)	same phrase
+107:1:3	1	دِين	N	judgment, or religion (both common readings)	review: both common readings of "who denies the din"
+95:7:3	1	دِين	N	judgment, or religion (both common readings)	the same phrase read both ways (not named by the review; done for consistency)
+78:36:4	0	حِسَاب	N	sufficient, or by account (both readings)	round n item 15 (after the sample; does not change its score): Lane part 2 p. 567 col. 1 cites 78:36 for "a sufficing gift" (and "according to one's works")

@@ -1,0 +1,706 @@
+# Per-place packet 3: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 86:1  وَٱلسَّمَآءِ وَٱلطَّارِقِ
+   Pickthall: By the heaven and the Morning Star
+86:1:0	0	وَٱلسَّمَآءِ	وَ~-~P	and; by (in oaths)
+86:1:1	0	وَٱلطَّارِقِ	وَ~-~P	and; by (in oaths)
+
+## 86:2  وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ
+   Pickthall: —Ah, what will tell thee what the Morning Star is!
+86:2:0	0	وَمَآ	وَ~-~P	and; by (in oaths)
+86:2:0	1	وَمَآ	مَا~-~PRON	what; that which, whatever; not
+86:2:1	1	أَدْرَىٰكَ	أَنْتَ~-~PRON	you; your
+86:2:2	0	مَا	مَا~-~PRON	what; that which, whatever; not
+
+## 86:4  إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ
+   Pickthall: No human soul but hath a guardian over it.
+86:4:0	0	إِن	إِن~-~P	if; not
+86:4:3	0	لَّمَّا	لَمَّا~-~P	not yet; except
+86:4:4	0	عَلَيْهَا	عَلَى~-~P	on, upon; against
+86:4:4	1	عَلَيْهَا	هِيَ~-~PRON	she; her; it, its
+
+## 86:5  فَلْيَنظُرِ ٱلْإِنسَـٰنُ مِمَّ خُلِقَ
+   Pickthall: So let man consider from what he is created.
+86:5:0	0	فَلْيَنظُرِ	فَ~-~P	so, then; and
+86:5:0	1	فَلْيَنظُرِ	لِ~-~P	for, to; so that
+86:5:2	0	مِمَّ	مِن~-~P	from; of
+86:5:2	1	مِمَّ	مَا~-~PRON	what; that which, whatever; not
+
+## 86:6  خُلِقَ مِن مَّآءٍ دَافِقٍ
+   Pickthall: He is created from a gushing fluid
+86:6:1	0	مِن	مِن~-~P	from; of
+
+## 86:7  يَخْرُجُ مِنۢ بَيْنِ ٱلصُّلْبِ وَٱلتَّرَآئِبِ
+   Pickthall: That issued from between the loins and ribs.
+86:7:1	0	مِنۢ	مِن~-~P	from; of
+86:7:4	0	وَٱلتَّرَآئِبِ	وَ~-~P	and; by (in oaths)
+
+## 86:8  إِنَّهُۥ عَلَىٰ رَجْعِهِۦ لَقَادِرٌ
+   Pickthall: Lo! He verily is Able to return him (unto life)
+86:8:0	1	إِنَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+86:8:1	0	عَلَىٰ	عَلَى~-~P	on, upon; against
+86:8:2	0	رَجْعِهِۦ	رَجْع~ر ج ع~N	return; rain
+86:8:2	1	رَجْعِهِۦ	هُوَ~-~PRON	he; him; his; it, its
+
+## 86:10  فَمَا لَهُۥ مِن قُوَّةٍ وَلَا نَاصِرٍ
+   Pickthall: Then will he have no might nor any helper.
+86:10:0	0	فَمَا	فَ~-~P	so, then; and
+86:10:0	1	فَمَا	مَا~-~PRON	what; that which, whatever; not
+86:10:1	0	لَهُۥ	لِ~-~P	for, to; so that
+86:10:1	1	لَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+86:10:2	0	مِن	مِن~-~P	from; of
+86:10:4	0	وَلَا	وَ~-~P	and; by (in oaths)
+
+## 86:11  وَٱلسَّمَآءِ ذَاتِ ٱلرَّجْعِ
+   Pickthall: By the heaven which giveth the returning rain,
+86:11:0	0	وَٱلسَّمَآءِ	وَ~-~P	and; by (in oaths)
+86:11:2	0	ٱلرَّجْعِ	رَجْع~ر ج ع~N	return; rain
+
+## 86:12  وَٱلْأَرْضِ ذَاتِ ٱلصَّدْعِ
+   Pickthall: And the earth which splitteth (with the growth of trees and plants)
+86:12:0	0	وَٱلْأَرْضِ	وَ~-~P	and; by (in oaths)
+
+## 86:13  إِنَّهُۥ لَقَوْلٌ فَصْلٌ
+   Pickthall: Lo! this (Qur'ân) is a conclusive word,
+86:13:0	1	إِنَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 86:14  وَمَا هُوَ بِٱلْهَزْلِ
+   Pickthall: It is no pleasantry.
+86:14:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+86:14:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+86:14:1	0	هُوَ	هُوَ~-~PRON	he; him; his; it, its
+86:14:2	0	بِٱلْهَزْلِ	بِ~-~P	with, by; in
+
+## 86:15  إِنَّهُمْ يَكِيدُونَ كَيْدًا
+   Pickthall: Lo! they plot a plot (against thee, O Muhammad)
+86:15:0	1	إِنَّهُمْ	هُمْ~-~PRON	they; them; their
+
+## 86:16  وَأَكِيدُ كَيْدًا
+   Pickthall: And I plot a plot (against them).
+86:16:0	0	وَأَكِيدُ	وَ~-~P	and; by (in oaths)
+
+## 86:17  فَمَهِّلِ ٱلْكَـٰفِرِينَ أَمْهِلْهُمْ رُوَيْدًۢا
+   Pickthall: So give a respite to the disbelievers. Deal thou gently with them for a while.
+86:17:0	0	فَمَهِّلِ	فَ~-~P	so, then; and
+86:17:2	1	أَمْهِلْهُمْ	هُمْ~-~PRON	they; them; their
+
+## 87:1  سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى
+   Pickthall: Praise the name of thy Lord the Most High,
+87:1:2	1	رَبِّكَ	أَنْتَ~-~PRON	you; your
+
+## 87:2  ٱلَّذِى خَلَقَ فَسَوَّىٰ
+   Pickthall: Who createth, then disposeth;
+87:2:2	0	فَسَوَّىٰ	فَ~-~P	so, then; and
+
+## 87:3  وَٱلَّذِى قَدَّرَ فَهَدَىٰ
+   Pickthall: Who measureth, then guideth;
+87:3:0	0	وَٱلَّذِى	وَ~-~P	and; by (in oaths)
+87:3:2	0	فَهَدَىٰ	فَ~-~P	so, then; and
+
+## 87:4  وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ
+   Pickthall: Who bringeth forth the pasturage,
+87:4:0	0	وَٱلَّذِىٓ	وَ~-~P	and; by (in oaths)
+
+## 87:5  فَجَعَلَهُۥ غُثَآءً أَحْوَىٰ
+   Pickthall: Then turneth it to russet stubble.
+87:5:0	0	فَجَعَلَهُۥ	فَ~-~P	so, then; and
+87:5:0	2	فَجَعَلَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 87:6  سَنُقْرِئُكَ فَلَا تَنسَىٰٓ
+   Pickthall: We shall make thee read (O Muhammad) so that thou shalt not forget
+87:6:0	2	سَنُقْرِئُكَ	أَنْتَ~-~PRON	you; your
+87:6:1	0	فَلَا	فَ~-~P	so, then; and
+
+## 87:7  إِلَّا مَا شَآءَ ٱللَّهُ ۚ إِنَّهُۥ يَعْلَمُ ٱلْجَهْرَ وَمَا يَخْفَىٰ
+   Pickthall: Save that which Allah willeth. Lo! He knoweth the disclosed and that which still is hidden;
+87:7:1	0	مَا	مَا~-~PRON	what; that which, whatever; not
+87:7:4	1	إِنَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+87:7:7	0	وَمَا	وَ~-~P	and; by (in oaths)
+87:7:7	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+
+## 87:8  وَنُيَسِّرُكَ لِلْيُسْرَىٰ
+   Pickthall: And We shall ease thy way unto the state of ease.
+87:8:0	0	وَنُيَسِّرُكَ	وَ~-~P	and; by (in oaths)
+87:8:0	2	وَنُيَسِّرُكَ	أَنْتَ~-~PRON	you; your
+87:8:1	0	لِلْيُسْرَىٰ	لِ~-~P	for, to; so that
+
+## 87:9  فَذَكِّرْ إِن نَّفَعَتِ ٱلذِّكْرَىٰ
+   Pickthall: Therefor remind (men), for of use is the reminder.
+87:9:0	0	فَذَكِّرْ	فَ~-~P	so, then; and
+87:9:1	0	إِن	إِن~-~P	if; not
+
+## 87:11  وَيَتَجَنَّبُهَا ٱلْأَشْقَى
+   Pickthall: But the most hapless will flout it,
+87:11:0	0	وَيَتَجَنَّبُهَا	وَ~-~P	and; by (in oaths)
+87:11:0	2	وَيَتَجَنَّبُهَا	هِيَ~-~PRON	she; her; it, its
+
+## 87:13  ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ
+   Pickthall: Wherein he will neither die nor live.
+87:13:3	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+87:13:4	0	وَلَا	وَ~-~P	and; by (in oaths)
+
+## 87:15  وَذَكَرَ ٱسْمَ رَبِّهِۦ فَصَلَّىٰ
+   Pickthall: And remembereth the name of his Lord, so prayeth.
+87:15:0	0	وَذَكَرَ	وَ~-~P	and; by (in oaths)
+87:15:2	1	رَبِّهِۦ	هُوَ~-~PRON	he; him; his; it, its
+87:15:3	0	فَصَلَّىٰ	فَ~-~P	so, then; and
+
+## 87:17  وَٱلْـَٔاخِرَةُ خَيْرٌ وَأَبْقَىٰٓ
+   Pickthall: Although the Hereafter is better and more lasting.
+87:17:0	0	وَٱلْـَٔاخِرَةُ	وَ~-~P	and; by (in oaths)
+87:17:1	0	خَيْرٌ	خَيْر~خ ي ر~N	better; good
+87:17:2	0	وَأَبْقَىٰٓ	وَ~-~P	and; by (in oaths)
+
+## 87:19  صُحُفِ إِبْرَٰهِيمَ وَمُوسَىٰ
+   Pickthall: The Books of Abraham and Moses.
+87:19:2	0	وَمُوسَىٰ	وَ~-~P	and; by (in oaths)
+
+## 88:1  هَلْ أَتَىٰكَ حَدِيثُ ٱلْغَـٰشِيَةِ
+   Pickthall: Hath there come unto thee tidings of the Overwhelming?
+88:1:1	1	أَتَىٰكَ	أَنْتَ~-~PRON	you; your
+
+## 88:2  وُجُوهٌ يَوْمَئِذٍ خَـٰشِعَةٌ
+   Pickthall: On that day (many) faces will be downcast,
+88:2:1	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+
+## 88:5  تُسْقَىٰ مِنْ عَيْنٍ ءَانِيَةٍ
+   Pickthall: Drinking from a boiling spring,
+88:5:1	0	مِنْ	مِن~-~P	from; of
+88:5:2	0	عَيْنٍ	عَيْن~ع ي ن~N	spring; eye
+
+## 88:6  لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ضَرِيعٍ
+   Pickthall: No food for them save bitter thorn-fruit
+88:6:1	0	لَهُمْ	لِ~-~P	for, to; so that
+88:6:1	1	لَهُمْ	هُمْ~-~PRON	they; them; their
+88:6:4	0	مِن	مِن~-~P	from; of
+
+## 88:7  لَّا يُسْمِنُ وَلَا يُغْنِى مِن جُوعٍ
+   Pickthall: Which doth not nourish nor release from hunger.
+88:7:2	0	وَلَا	وَ~-~P	and; by (in oaths)
+88:7:3	0	يُغْنِى	أَغْنَى~غ ن ي~V	make free of need; avail
+88:7:4	0	مِن	مِن~-~P	from; of
+
+## 88:8  وُجُوهٌ يَوْمَئِذٍ نَّاعِمَةٌ
+   Pickthall: In that day other faces will be calm,
+88:8:1	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+
+## 88:9  لِّسَعْيِهَا رَاضِيَةٌ
+   Pickthall: Glad for their effort past,
+88:9:0	0	لِّسَعْيِهَا	لِ~-~P	for, to; so that
+88:9:0	2	لِّسَعْيِهَا	هِيَ~-~PRON	she; her; it, its
+
+## 88:11  لَّا تَسْمَعُ فِيهَا لَـٰغِيَةً
+   Pickthall: Where they hear no idle speech,
+88:11:2	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+
+## 88:12  فِيهَا عَيْنٌ جَارِيَةٌ
+   Pickthall: Wherein is a gushing spring,
+88:12:0	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+88:12:1	0	عَيْنٌ	عَيْن~ع ي ن~N	spring; eye
+
+## 88:13  فِيهَا سُرُرٌ مَّرْفُوعَةٌ
+   Pickthall: Wherein are couches raised
+88:13:0	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+
+## 88:14  وَأَكْوَابٌ مَّوْضُوعَةٌ
+   Pickthall: And goblets set at hand
+88:14:0	0	وَأَكْوَابٌ	وَ~-~P	and; by (in oaths)
+
+## 88:15  وَنَمَارِقُ مَصْفُوفَةٌ
+   Pickthall: And cushions ranged
+88:15:0	0	وَنَمَارِقُ	وَ~-~P	and; by (in oaths)
+
+## 88:16  وَزَرَابِىُّ مَبْثُوثَةٌ
+   Pickthall: And silken carpets spread.
+88:16:0	0	وَزَرَابِىُّ	وَ~-~P	and; by (in oaths)
+
+## 88:17  أَفَلَا يَنظُرُونَ إِلَى ٱلْإِبِلِ كَيْفَ خُلِقَتْ
+   Pickthall: Will they not regard the camels, how they are created?
+88:17:0	1	أَفَلَا	فَ~-~P	so, then; and
+
+## 88:18  وَإِلَى ٱلسَّمَآءِ كَيْفَ رُفِعَتْ
+   Pickthall: And the heaven, how it is raised?
+88:18:0	0	وَإِلَى	وَ~-~P	and; by (in oaths)
+
+## 88:19  وَإِلَى ٱلْجِبَالِ كَيْفَ نُصِبَتْ
+   Pickthall: And the hills, how they are set up?
+88:19:0	0	وَإِلَى	وَ~-~P	and; by (in oaths)
+
+## 88:20  وَإِلَى ٱلْأَرْضِ كَيْفَ سُطِحَتْ
+   Pickthall: And the earth, how it is spread?
+88:20:0	0	وَإِلَى	وَ~-~P	and; by (in oaths)
+
+## 88:21  فَذَكِّرْ إِنَّمَآ أَنتَ مُذَكِّرٌ
+   Pickthall: Remind them, for thou art but a remembrancer,
+88:21:0	0	فَذَكِّرْ	فَ~-~P	so, then; and
+88:21:1	1	إِنَّمَآ	مَا~-~PRON	what; that which, whatever; not
+88:21:2	0	أَنتَ	أَنْتَ~-~PRON	you; your
+
+## 88:22  لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ
+   Pickthall: Thou art not at all a warder over them.
+88:22:1	0	عَلَيْهِم	عَلَى~-~P	on, upon; against
+88:22:1	1	عَلَيْهِم	هُمْ~-~PRON	they; them; their
+88:22:2	0	بِمُصَيْطِرٍ	بِ~-~P	with, by; in
+
+## 88:23  إِلَّا مَن تَوَلَّىٰ وَكَفَرَ
+   Pickthall: But whoso is averse and disbelieveth,
+88:23:3	0	وَكَفَرَ	وَ~-~P	and; by (in oaths)
+
+## 88:24  فَيُعَذِّبُهُ ٱللَّهُ ٱلْعَذَابَ ٱلْأَكْبَرَ
+   Pickthall: Allah will punish him with direst punishment.
+88:24:0	0	فَيُعَذِّبُهُ	فَ~-~P	so, then; and
+88:24:0	2	فَيُعَذِّبُهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 88:25  إِنَّ إِلَيْنَآ إِيَابَهُمْ
+   Pickthall: Lo! unto Us is their return
+88:25:1	1	إِلَيْنَآ	نَحْنُ~-~PRON	we; us; our
+88:25:2	1	إِيَابَهُمْ	هُمْ~-~PRON	they; them; their
+
+## 88:26  ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم
+   Pickthall: And Ours their reckoning.
+88:26:2	0	عَلَيْنَا	عَلَى~-~P	on, upon; against
+88:26:2	1	عَلَيْنَا	نَحْنُ~-~PRON	we; us; our
+88:26:3	1	حِسَابَهُم	هُمْ~-~PRON	they; them; their
+
+## 89:1  وَٱلْفَجْرِ
+   Pickthall: By the Dawn
+89:1:0	0	وَٱلْفَجْرِ	وَ~-~P	and; by (in oaths)
+
+## 89:2  وَلَيَالٍ عَشْرٍ
+   Pickthall: And ten nights,
+89:2:0	0	وَلَيَالٍ	وَ~-~P	and; by (in oaths)
+
+## 89:3  وَٱلشَّفْعِ وَٱلْوَتْرِ
+   Pickthall: And the Even and the Odd,
+89:3:0	0	وَٱلشَّفْعِ	وَ~-~P	and; by (in oaths)
+89:3:1	0	وَٱلْوَتْرِ	وَ~-~P	and; by (in oaths)
+
+## 89:4  وَٱلَّيْلِ إِذَا يَسْرِ
+   Pickthall: And the night when it departeth,
+89:4:0	0	وَٱلَّيْلِ	وَ~-~P	and; by (in oaths)
+89:4:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 89:5  هَلْ فِى ذَٰلِكَ قَسَمٌ لِّذِى حِجْرٍ
+   Pickthall: There surely is an oath for thinking man.
+89:5:4	0	لِّذِى	لِ~-~P	for, to; so that
+
+## 89:6  أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِعَادٍ
+   Pickthall: Dost thou not consider how thy Lord dealt with (the tribe of) A'âd,
+89:6:4	1	رَبُّكَ	أَنْتَ~-~PRON	you; your
+89:6:5	0	بِعَادٍ	بِ~-~P	with, by; in
+
+## 89:8  ٱلَّتِى لَمْ يُخْلَقْ مِثْلُهَا فِى ٱلْبِلَـٰدِ
+   Pickthall: The like of which was not created in the lands;
+89:8:3	1	مِثْلُهَا	هِيَ~-~PRON	she; her; it, its
+
+## 89:9  وَثَمُودَ ٱلَّذِينَ جَابُوا۟ ٱلصَّخْرَ بِٱلْوَادِ
+   Pickthall: And with (the tribe of) Thamûd, who clove the rocks in the valley;
+89:9:0	0	وَثَمُودَ	وَ~-~P	and; by (in oaths)
+89:9:4	0	بِٱلْوَادِ	بِ~-~P	with, by; in
+
+## 89:10  وَفِرْعَوْنَ ذِى ٱلْأَوْتَادِ
+   Pickthall: And with Pharaoh, firm of might,
+89:10:0	0	وَفِرْعَوْنَ	وَ~-~P	and; by (in oaths)
+
+## 89:12  فَأَكْثَرُوا۟ فِيهَا ٱلْفَسَادَ
+   Pickthall: And multiplied iniquity therein?
+89:12:0	0	فَأَكْثَرُوا۟	فَ~-~P	so, then; and
+89:12:1	1	فِيهَا	هِيَ~-~PRON	she; her; it, its
+
+## 89:13  فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ
+   Pickthall: Therefor thy Lord poured on them the disaster of His punishment.
+89:13:0	0	فَصَبَّ	فَ~-~P	so, then; and
+89:13:1	0	عَلَيْهِمْ	عَلَى~-~P	on, upon; against
+89:13:1	1	عَلَيْهِمْ	هُمْ~-~PRON	they; them; their
+89:13:2	1	رَبُّكَ	أَنْتَ~-~PRON	you; your
+
+## 89:14  إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ
+   Pickthall: Lo! thy Lord is ever watchful.
+89:14:1	1	رَبَّكَ	أَنْتَ~-~PRON	you; your
+89:14:2	1	لَبِٱلْمِرْصَادِ	بِ~-~P	with, by; in
+
+## 89:15  فَأَمَّا ٱلْإِنسَـٰنُ إِذَا مَا ٱبْتَلَىٰهُ رَبُّهُۥ فَأَكْرَمَهُۥ وَنَعَّمَهُۥ فَيَقُولُ رَبِّىٓ أَكْرَمَنِ
+   Pickthall: As for man, whenever his Lord trieth him by honouring him, and is gracious unto him, he saith: My Lord honoureth me.
+89:15:0	0	فَأَمَّا	فَ~-~P	so, then; and
+89:15:2	0	إِذَا	إِذَا~-~P	when; then, suddenly
+89:15:3	0	مَا	مَا~-~PRON	what; that which, whatever; not
+89:15:4	1	ٱبْتَلَىٰهُ	هُوَ~-~PRON	he; him; his; it, its
+89:15:5	1	رَبُّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+89:15:6	0	فَأَكْرَمَهُۥ	فَ~-~P	so, then; and
+89:15:6	2	فَأَكْرَمَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+89:15:7	0	وَنَعَّمَهُۥ	وَ~-~P	and; by (in oaths)
+89:15:7	2	وَنَعَّمَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+89:15:8	0	فَيَقُولُ	فَ~-~P	so, then; and
+89:15:9	1	رَبِّىٓ	أَنَا~-~PRON	I; me; my
+89:15:10	1	أَكْرَمَنِ	أَنَا~-~PRON	I; me; my
+
+## 89:16  وَأَمَّآ إِذَا مَا ٱبْتَلَىٰهُ فَقَدَرَ عَلَيْهِ رِزْقَهُۥ فَيَقُولُ رَبِّىٓ أَهَـٰنَنِ
+   Pickthall: But whenever He trieth him by straitening his means of life, he saith: My Lord despiseth me.
+89:16:0	0	وَأَمَّآ	وَ~-~P	and; by (in oaths)
+89:16:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+89:16:2	0	مَا	مَا~-~PRON	what; that which, whatever; not
+89:16:3	1	ٱبْتَلَىٰهُ	هُوَ~-~PRON	he; him; his; it, its
+89:16:4	0	فَقَدَرَ	فَ~-~P	so, then; and
+89:16:4	1	فَقَدَرَ	قَدَرَ~ق د ر~V	restrict, measure out; have power over
+89:16:5	0	عَلَيْهِ	عَلَى~-~P	on, upon; against
+89:16:5	1	عَلَيْهِ	هُوَ~-~PRON	he; him; his; it, its
+89:16:6	1	رِزْقَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+89:16:7	0	فَيَقُولُ	فَ~-~P	so, then; and
+89:16:8	1	رَبِّىٓ	أَنَا~-~PRON	I; me; my
+89:16:9	1	أَهَـٰنَنِ	أَنَا~-~PRON	I; me; my
+
+## 89:18  وَلَا تَحَـٰٓضُّونَ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ
+   Pickthall: And urge not on the feeding of the poor,
+89:18:0	0	وَلَا	وَ~-~P	and; by (in oaths)
+89:18:2	0	عَلَىٰ	عَلَى~-~P	on, upon; against
+
+## 89:19  وَتَأْكُلُونَ ٱلتُّرَاثَ أَكْلًا لَّمًّا
+   Pickthall: And ye devour heritages with devouring greed
+89:19:0	0	وَتَأْكُلُونَ	وَ~-~P	and; by (in oaths)
+
+## 89:20  وَتُحِبُّونَ ٱلْمَالَ حُبًّا جَمًّا
+   Pickthall: And love wealth with abounding love.
+89:20:0	0	وَتُحِبُّونَ	وَ~-~P	and; by (in oaths)
+
+## 89:21  كَلَّآ إِذَا دُكَّتِ ٱلْأَرْضُ دَكًّا دَكًّا
+   Pickthall: Nay, but when the earth is ground to atoms, grinding, grinding,
+89:21:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 89:22  وَجَآءَ رَبُّكَ وَٱلْمَلَكُ صَفًّا صَفًّا
+   Pickthall: And thy Lord shall come with angels, rank on rank,
+89:22:0	0	وَجَآءَ	وَ~-~P	and; by (in oaths)
+89:22:1	1	رَبُّكَ	أَنْتَ~-~PRON	you; your
+89:22:2	0	وَٱلْمَلَكُ	وَ~-~P	and; by (in oaths)
+
+## 89:23  وَجِا۟ىٓءَ يَوْمَئِذٍۭ بِجَهَنَّمَ ۚ يَوْمَئِذٍ يَتَذَكَّرُ ٱلْإِنسَـٰنُ وَأَنَّىٰ لَهُ ٱلذِّكْرَىٰ
+   Pickthall: And hell is brought near that day; on that day man will remember, but how will the remembrance (then avail him)?
+89:23:0	0	وَجِا۟ىٓءَ	وَ~-~P	and; by (in oaths)
+89:23:1	1	يَوْمَئِذٍۭ	إِذ~-~P	when; then (at that time)
+89:23:2	0	بِجَهَنَّمَ	بِ~-~P	with, by; in
+89:23:3	1	يَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+89:23:6	0	وَأَنَّىٰ	وَ~-~P	and; by (in oaths)
+89:23:6	1	وَأَنَّىٰ	أَنَّى~-~P	how; when
+89:23:7	0	لَهُ	لِ~-~P	for, to; so that
+89:23:7	1	لَهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 89:24  يَقُولُ يَـٰلَيْتَنِى قَدَّمْتُ لِحَيَاتِى
+   Pickthall: He will say: Ah, would that I had sent before me (some provision) for my life!
+89:24:1	2	يَـٰلَيْتَنِى	أَنَا~-~PRON	I; me; my
+89:24:3	0	لِحَيَاتِى	لِ~-~P	for, to; so that
+89:24:3	2	لِحَيَاتِى	أَنَا~-~PRON	I; me; my
+
+## 89:25  فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُۥٓ أَحَدٌ
+   Pickthall: None punisheth as He will punish on that day!
+89:25:0	0	فَيَوْمَئِذٍ	فَ~-~P	so, then; and
+89:25:0	2	فَيَوْمَئِذٍ	إِذ~-~P	when; then (at that time)
+89:25:3	1	عَذَابَهُۥٓ	هُوَ~-~PRON	he; him; his; it, its
+
+## 89:26  وَلَا يُوثِقُ وَثَاقَهُۥٓ أَحَدٌ
+   Pickthall: None bindeth as He then will bind.
+89:26:0	0	وَلَا	وَ~-~P	and; by (in oaths)
+89:26:2	1	وَثَاقَهُۥٓ	هُوَ~-~PRON	he; him; his; it, its
+
+## 89:28  ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً
+   Pickthall: Return unto thy Lord, content in His good pleasure!
+89:28:2	1	رَبِّكِ	أَنْتِ~-~PRON	you (feminine); your
+
+## 89:29  فَٱدْخُلِى فِى عِبَـٰدِى
+   Pickthall: Enter thou among My bondmen!
+89:29:0	0	فَٱدْخُلِى	فَ~-~P	so, then; and
+89:29:2	1	عِبَـٰدِى	أَنَا~-~PRON	I; me; my
+
+## 89:30  وَٱدْخُلِى جَنَّتِى
+   Pickthall: Enter thou My Garden!
+89:30:0	0	وَٱدْخُلِى	وَ~-~P	and; by (in oaths)
+89:30:1	1	جَنَّتِى	أَنَا~-~PRON	I; me; my
+
+## 90:1  لَآ أُقْسِمُ بِهَـٰذَا ٱلْبَلَدِ
+   Pickthall: Nay, I swear by this city—
+90:1:2	0	بِهَـٰذَا	بِ~-~P	with, by; in
+
+## 90:2  وَأَنتَ حِلٌّۢ بِهَـٰذَا ٱلْبَلَدِ
+   Pickthall: And thou art an indweller of this city—
+90:2:0	0	وَأَنتَ	وَ~-~P	and; by (in oaths)
+90:2:0	1	وَأَنتَ	أَنْتَ~-~PRON	you; your
+90:2:1	0	حِلٌّۢ	حِلّ~ح ل ل~N	dwelling; lawful, free
+90:2:2	0	بِهَـٰذَا	بِ~-~P	with, by; in
+
+## 90:3  وَوَالِدٍ وَمَا وَلَدَ
+   Pickthall: And the begetter and that which he begat,
+90:3:0	0	وَوَالِدٍ	وَ~-~P	and; by (in oaths)
+90:3:1	0	وَمَا	وَ~-~P	and; by (in oaths)
+90:3:1	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+
+## 90:5  أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ
+   Pickthall: Thinketh he that none hath power over him?
+90:5:3	0	يَقْدِرَ	قَدَرَ~ق د ر~V	restrict, measure out; have power over
+90:5:4	0	عَلَيْهِ	عَلَى~-~P	on, upon; against
+90:5:4	1	عَلَيْهِ	هُوَ~-~PRON	he; him; his; it, its
+
+## 90:7  أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ
+   Pickthall: Thinketh he that none beholdeth him?
+90:7:3	1	يَرَهُۥٓ	هُوَ~-~PRON	he; him; his; it, its
+
+## 90:8  أَلَمْ نَجْعَل لَّهُۥ عَيْنَيْنِ
+   Pickthall: Did We not assign unto him two eyes
+90:8:2	0	لَّهُۥ	لِ~-~P	for, to; so that
+90:8:2	1	لَّهُۥ	هُوَ~-~PRON	he; him; his; it, its
+90:8:3	0	عَيْنَيْنِ	عَيْن~ع ي ن~N	spring; eye
+
+## 90:9  وَلِسَانًا وَشَفَتَيْنِ
+   Pickthall: And a tongue and two lips,
+90:9:0	0	وَلِسَانًا	وَ~-~P	and; by (in oaths)
+90:9:1	0	وَشَفَتَيْنِ	وَ~-~P	and; by (in oaths)
+
+## 90:10  وَهَدَيْنَـٰهُ ٱلنَّجْدَيْنِ
+   Pickthall: And guide him to the parting of the mountain ways?
+90:10:0	0	وَهَدَيْنَـٰهُ	وَ~-~P	and; by (in oaths)
+90:10:0	2	وَهَدَيْنَـٰهُ	هُوَ~-~PRON	he; him; his; it, its
+
+## 90:11  فَلَا ٱقْتَحَمَ ٱلْعَقَبَةَ
+   Pickthall: But he hath not attempted the Ascent—
+90:11:0	0	فَلَا	فَ~-~P	so, then; and
+
+## 90:12  وَمَآ أَدْرَىٰكَ مَا ٱلْعَقَبَةُ
+   Pickthall: Ah, what will convey unto thee what the Ascent is!—
+90:12:0	0	وَمَآ	وَ~-~P	and; by (in oaths)
+90:12:0	1	وَمَآ	مَا~-~PRON	what; that which, whatever; not
+90:12:1	1	أَدْرَىٰكَ	أَنْتَ~-~PRON	you; your
+90:12:2	0	مَا	مَا~-~PRON	what; that which, whatever; not
+
+## 90:13  فَكُّ رَقَبَةٍ
+   Pickthall: (It is) to free a slave,
+90:13:1	0	رَقَبَةٍ	رَقَبَة~ر ق ب~N	neck; slave
+
+## 90:17  ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ
+   Pickthall: And to be of those who believe and exhort one another to perseverance and exhort one another to pity
+90:17:2	0	مِنَ	مِن~-~P	from; of
+90:17:5	0	وَتَوَاصَوْا۟	وَ~-~P	and; by (in oaths)
+90:17:6	0	بِٱلصَّبْرِ	بِ~-~P	with, by; in
+90:17:7	0	وَتَوَاصَوْا۟	وَ~-~P	and; by (in oaths)
+90:17:8	0	بِٱلْمَرْحَمَةِ	بِ~-~P	with, by; in
+
+## 90:19  وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِنَا هُمْ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ
+   Pickthall: But those who disbelieve Our revelations, their place will be on the left hand.
+90:19:0	0	وَٱلَّذِينَ	وَ~-~P	and; by (in oaths)
+90:19:2	0	بِـَٔايَـٰتِنَا	بِ~-~P	with, by; in
+90:19:2	1	بِـَٔايَـٰتِنَا	آيَة~ء ي ي~N	sign; verse
+90:19:2	2	بِـَٔايَـٰتِنَا	نَحْنُ~-~PRON	we; us; our
+90:19:3	0	هُمْ	هُمْ~-~PRON	they; them; their
+
+## 90:20  عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ
+   Pickthall: Fire will be an awning over them.
+90:20:0	0	عَلَيْهِمْ	عَلَى~-~P	on, upon; against
+90:20:0	1	عَلَيْهِمْ	هُمْ~-~PRON	they; them; their
+
+## 91:1  وَٱلشَّمْسِ وَضُحَىٰهَا
+   Pickthall: By the sun and his brightness,
+91:1:0	0	وَٱلشَّمْسِ	وَ~-~P	and; by (in oaths)
+91:1:1	0	وَضُحَىٰهَا	وَ~-~P	and; by (in oaths)
+91:1:1	2	وَضُحَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:2  وَٱلْقَمَرِ إِذَا تَلَىٰهَا
+   Pickthall: And the moon when she followeth him,
+91:2:0	0	وَٱلْقَمَرِ	وَ~-~P	and; by (in oaths)
+91:2:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+91:2:2	1	تَلَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:3  وَٱلنَّهَارِ إِذَا جَلَّىٰهَا
+   Pickthall: And the day when it revealeth him,
+91:3:0	0	وَٱلنَّهَارِ	وَ~-~P	and; by (in oaths)
+91:3:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+91:3:2	1	جَلَّىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:4  وَٱلَّيْلِ إِذَا يَغْشَىٰهَا
+   Pickthall: And the night when it enshroudeth him,
+91:4:0	0	وَٱلَّيْلِ	وَ~-~P	and; by (in oaths)
+91:4:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+91:4:2	1	يَغْشَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:5  وَٱلسَّمَآءِ وَمَا بَنَىٰهَا
+   Pickthall: And the heaven and Him who built it,
+91:5:0	0	وَٱلسَّمَآءِ	وَ~-~P	and; by (in oaths)
+91:5:1	0	وَمَا	وَ~-~P	and; by (in oaths)
+91:5:1	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+91:5:2	1	بَنَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:6  وَٱلْأَرْضِ وَمَا طَحَىٰهَا
+   Pickthall: And the earth and Him who spread it,
+91:6:0	0	وَٱلْأَرْضِ	وَ~-~P	and; by (in oaths)
+91:6:1	0	وَمَا	وَ~-~P	and; by (in oaths)
+91:6:1	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+91:6:2	1	طَحَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:7  وَنَفْسٍ وَمَا سَوَّىٰهَا
+   Pickthall: And a soul and Him who perfected it
+91:7:0	0	وَنَفْسٍ	وَ~-~P	and; by (in oaths)
+91:7:1	0	وَمَا	وَ~-~P	and; by (in oaths)
+91:7:1	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+91:7:2	1	سَوَّىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:8  فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا
+   Pickthall: And inspired it (with conscience of) what is wrong for it and (what is) right for it.
+91:8:0	0	فَأَلْهَمَهَا	فَ~-~P	so, then; and
+91:8:0	2	فَأَلْهَمَهَا	هِيَ~-~PRON	she; her; it, its
+91:8:1	1	فُجُورَهَا	هِيَ~-~PRON	she; her; it, its
+91:8:2	0	وَتَقْوَىٰهَا	وَ~-~P	and; by (in oaths)
+91:8:2	2	وَتَقْوَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:9  قَدْ أَفْلَحَ مَن زَكَّىٰهَا
+   Pickthall: He is indeed successful who causeth it to grow,
+91:9:3	1	زَكَّىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:10  وَقَدْ خَابَ مَن دَسَّىٰهَا
+   Pickthall: And he is indeed a failure who stunteth it.
+91:10:0	0	وَقَدْ	وَ~-~P	and; by (in oaths)
+91:10:3	1	دَسَّىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:11  كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ
+   Pickthall: (The tribe of) Thamûd denied (the truth) in their rebellious pride,
+91:11:2	0	بِطَغْوَىٰهَآ	بِ~-~P	with, by; in
+91:11:2	2	بِطَغْوَىٰهَآ	هِيَ~-~PRON	she; her; it, its
+
+## 91:12  إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا
+   Pickthall: When the basest of them broke forth
+91:12:0	0	إِذِ	إِذ~-~P	when; then (at that time)
+91:12:2	1	أَشْقَىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:13  فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا
+   Pickthall: And the messenger of Allah said: It is the she-camel of Allah, so let her drink!
+91:13:0	0	فَقَالَ	فَ~-~P	so, then; and
+91:13:1	0	لَهُمْ	لِ~-~P	for, to; so that
+91:13:1	1	لَهُمْ	هُمْ~-~PRON	they; them; their
+91:13:6	0	وَسُقْيَـٰهَا	وَ~-~P	and; by (in oaths)
+91:13:6	2	وَسُقْيَـٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:14  فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنۢبِهِمْ فَسَوَّىٰهَا
+   Pickthall: But they denied him, and they hamstrung her, so Allah doomed them for their sin and rased (their dwellings).
+91:14:0	0	فَكَذَّبُوهُ	فَ~-~P	so, then; and
+91:14:0	2	فَكَذَّبُوهُ	هُوَ~-~PRON	he; him; his; it, its
+91:14:1	0	فَعَقَرُوهَا	فَ~-~P	so, then; and
+91:14:1	2	فَعَقَرُوهَا	هِيَ~-~PRON	she; her; it, its
+91:14:2	0	فَدَمْدَمَ	فَ~-~P	so, then; and
+91:14:3	0	عَلَيْهِمْ	عَلَى~-~P	on, upon; against
+91:14:3	1	عَلَيْهِمْ	هُمْ~-~PRON	they; them; their
+91:14:4	1	رَبُّهُم	هُمْ~-~PRON	they; them; their
+91:14:5	0	بِذَنۢبِهِمْ	بِ~-~P	with, by; in
+91:14:5	2	بِذَنۢبِهِمْ	هُمْ~-~PRON	they; them; their
+91:14:6	0	فَسَوَّىٰهَا	فَ~-~P	so, then; and
+91:14:6	2	فَسَوَّىٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 91:15  وَلَا يَخَافُ عُقْبَـٰهَا
+   Pickthall: He dreadeth not the sequel (of events).
+91:15:0	0	وَلَا	وَ~-~P	and; by (in oaths)
+91:15:2	1	عُقْبَـٰهَا	هِيَ~-~PRON	she; her; it, its
+
+## 92:1  وَٱلَّيْلِ إِذَا يَغْشَىٰ
+   Pickthall: By the night enshrouding
+92:1:0	0	وَٱلَّيْلِ	وَ~-~P	and; by (in oaths)
+92:1:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 92:2  وَٱلنَّهَارِ إِذَا تَجَلَّىٰ
+   Pickthall: And the day resplendent
+92:2:0	0	وَٱلنَّهَارِ	وَ~-~P	and; by (in oaths)
+92:2:1	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 92:3  وَمَا خَلَقَ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ
+   Pickthall: And Him Who hath created male and female,
+92:3:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+92:3:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+92:3:3	0	وَٱلْأُنثَىٰٓ	وَ~-~P	and; by (in oaths)
+
+## 92:4  إِنَّ سَعْيَكُمْ لَشَتَّىٰ
+   Pickthall: Lo! your effort is dispersed (toward divers ends).
+92:4:1	1	سَعْيَكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 92:5  فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ
+   Pickthall: As for him who giveth and is dutiful (toward Allah)
+92:5:0	0	فَأَمَّا	فَ~-~P	so, then; and
+92:5:3	0	وَٱتَّقَىٰ	وَ~-~P	and; by (in oaths)
+
+## 92:6  وَصَدَّقَ بِٱلْحُسْنَىٰ
+   Pickthall: And believeth in goodness;
+92:6:0	0	وَصَدَّقَ	وَ~-~P	and; by (in oaths)
+92:6:1	0	بِٱلْحُسْنَىٰ	بِ~-~P	with, by; in
+
+## 92:7  فَسَنُيَسِّرُهُۥ لِلْيُسْرَىٰ
+   Pickthall: Surely We will ease his way unto the state of ease.
+92:7:0	0	فَسَنُيَسِّرُهُۥ	فَ~-~P	so, then; and
+92:7:0	3	فَسَنُيَسِّرُهُۥ	هُوَ~-~PRON	he; him; his; it, its
+92:7:1	0	لِلْيُسْرَىٰ	لِ~-~P	for, to; so that
+
+## 92:8  وَأَمَّا مَنۢ بَخِلَ وَٱسْتَغْنَىٰ
+   Pickthall: But as for him who hoardeth and deemeth himself independent,
+92:8:0	0	وَأَمَّا	وَ~-~P	and; by (in oaths)
+92:8:3	0	وَٱسْتَغْنَىٰ	وَ~-~P	and; by (in oaths)
+
+## 92:9  وَكَذَّبَ بِٱلْحُسْنَىٰ
+   Pickthall: And disbelieveth in goodness;
+92:9:0	0	وَكَذَّبَ	وَ~-~P	and; by (in oaths)
+92:9:1	0	بِٱلْحُسْنَىٰ	بِ~-~P	with, by; in
+
+## 92:10  فَسَنُيَسِّرُهُۥ لِلْعُسْرَىٰ
+   Pickthall: Surely We will ease his way unto adversity.
+92:10:0	0	فَسَنُيَسِّرُهُۥ	فَ~-~P	so, then; and
+92:10:0	3	فَسَنُيَسِّرُهُۥ	هُوَ~-~PRON	he; him; his; it, its
+92:10:1	0	لِلْعُسْرَىٰ	لِ~-~P	for, to; so that
+
+## 92:11  وَمَا يُغْنِى عَنْهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ
+   Pickthall: His riches will not save him when he perisheth.
+92:11:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+92:11:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+92:11:1	0	يُغْنِى	أَغْنَى~غ ن ي~V	make free of need; avail
+92:11:2	0	عَنْهُ	عَن~-~P	about; from
+92:11:2	1	عَنْهُ	هُوَ~-~PRON	he; him; his; it, its
+92:11:3	1	مَالُهُۥٓ	هُوَ~-~PRON	he; him; his; it, its
+92:11:4	0	إِذَا	إِذَا~-~P	when; then, suddenly
+
+## 92:12  إِنَّ عَلَيْنَا لَلْهُدَىٰ
+   Pickthall: Lo! Ours it is (to give) the guidance
+92:12:1	0	عَلَيْنَا	عَلَى~-~P	on, upon; against
+92:12:1	1	عَلَيْنَا	نَحْنُ~-~PRON	we; us; our
+
+## 92:13  وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ
+   Pickthall: And lo! unto Us belong the latter portion and the former.
+92:13:0	0	وَإِنَّ	وَ~-~P	and; by (in oaths)
+92:13:1	0	لَنَا	لِ~-~P	for, to; so that
+92:13:1	1	لَنَا	نَحْنُ~-~PRON	we; us; our
+92:13:3	0	وَٱلْأُولَىٰ	وَ~-~P	and; by (in oaths)
+
+## 92:14  فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ
+   Pickthall: Therefor have I warned you of the flaming Fire
+92:14:0	0	فَأَنذَرْتُكُمْ	فَ~-~P	so, then; and
+92:14:0	2	فَأَنذَرْتُكُمْ	أَنْتُمْ~-~PRON	you (plural); your
+
+## 92:15  لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى
+   Pickthall: Which only the most wretched must endure,
+92:15:1	1	يَصْلَىٰهَآ	هِيَ~-~PRON	she; her; it, its
+
+## 92:16  ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ
+   Pickthall: He who denieth and turneth away.
+92:16:2	0	وَتَوَلَّىٰ	وَ~-~P	and; by (in oaths)
+
+## 92:17  وَسَيُجَنَّبُهَا ٱلْأَتْقَى
+   Pickthall: Far removed from it will be the righteous
+92:17:0	0	وَسَيُجَنَّبُهَا	وَ~-~P	and; by (in oaths)
+92:17:0	3	وَسَيُجَنَّبُهَا	هِيَ~-~PRON	she; her; it, its
+
+## 92:18  ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ
+   Pickthall: Who giveth his wealth that he may grow (in goodness),
+92:18:2	1	مَالَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+
+## 92:19  وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍ تُجْزَىٰٓ
+   Pickthall: And none hath with him any favour for reward,
+92:19:0	0	وَمَا	وَ~-~P	and; by (in oaths)
+92:19:0	1	وَمَا	مَا~-~PRON	what; that which, whatever; not
+92:19:1	0	لِأَحَدٍ	لِ~-~P	for, to; so that
+92:19:2	1	عِندَهُۥ	هُوَ~-~PRON	he; him; his; it, its
+92:19:3	0	مِن	مِن~-~P	from; of
+
+## 92:20  إِلَّا ٱبْتِغَآءَ وَجْهِ رَبِّهِ ٱلْأَعْلَىٰ
+   Pickthall: Except as seeking (to fulfil) the purpose of his Lord Most High.
+92:20:3	1	رَبِّهِ	هُوَ~-~PRON	he; him; his; it, its
+
+## 92:21  وَلَسَوْفَ يَرْضَىٰ
+   Pickthall: He verily will be content.
+92:21:0	0	وَلَسَوْفَ	وَ~-~P	and; by (in oaths)

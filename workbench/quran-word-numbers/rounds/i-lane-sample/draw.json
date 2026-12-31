@@ -1,0 +1,306 @@
+{
+ "seed": "quran-juz-amma-lane-2026-12-31",
+ "drawnAt": "2026-12-31T10:16:21.336Z",
+ "items": [
+  {
+   "n": 1,
+   "at": "79:19:3",
+   "word": "فَتَخْشَىٰ",
+   "k": 1,
+   "lemma": "خَشِيَ",
+   "root": "خ ش ي",
+   "pos": "V",
+   "meaning": "fear"
+  },
+  {
+   "n": 2,
+   "at": "100:3:0",
+   "word": "فَٱلْمُغِيرَٰتِ",
+   "k": 1,
+   "lemma": "مُغِير",
+   "root": "غ و ر",
+   "pos": "N",
+   "meaning": "raider"
+  },
+  {
+   "n": 3,
+   "at": "89:22:1",
+   "word": "رَبُّكَ",
+   "k": 0,
+   "lemma": "رَبّ",
+   "root": "ر ب ب",
+   "pos": "N",
+   "meaning": "Lord"
+  },
+  {
+   "n": 4,
+   "at": "79:20:2",
+   "word": "ٱلْكُبْرَىٰ",
+   "k": 0,
+   "lemma": "أَكْبَر",
+   "root": "ك ب ر",
+   "pos": "N",
+   "meaning": "greatest, great"
+  },
+  {
+   "n": 5,
+   "at": "89:4:2",
+   "word": "يَسْرِ",
+   "k": 0,
+   "lemma": "سَرَى",
+   "root": "س ر ي",
+   "pos": "V",
+   "meaning": "travel by night, pass"
+  },
+  {
+   "n": 6,
+   "at": "78:17:1",
+   "word": "يَوْمَ",
+   "k": 0,
+   "lemma": "يَوْم",
+   "root": "ي و م",
+   "pos": "N",
+   "meaning": "day"
+  },
+  {
+   "n": 7,
+   "at": "86:13:2",
+   "word": "فَصْلٌ",
+   "k": 0,
+   "lemma": "فَصْل",
+   "root": "ف ص ل",
+   "pos": "N",
+   "meaning": "decision, judging"
+  },
+  {
+   "n": 8,
+   "at": "78:31:1",
+   "word": "لِلْمُتَّقِينَ",
+   "k": 1,
+   "lemma": "مُتَّقِي",
+   "root": "و ق ي",
+   "pos": "N",
+   "meaning": "mindful (of Allah)"
+  },
+  {
+   "n": 9,
+   "at": "79:35:0",
+   "word": "يَوْمَ",
+   "k": 0,
+   "lemma": "يَوْم",
+   "root": "ي و م",
+   "pos": "N",
+   "meaning": "day"
+  },
+  {
+   "n": 10,
+   "at": "95:4:5",
+   "word": "تَقْوِيمٍ",
+   "k": 0,
+   "lemma": "تَقْوِيم",
+   "root": "ق و م",
+   "pos": "N",
+   "meaning": "form, stature"
+  },
+  {
+   "n": 11,
+   "at": "85:8:8",
+   "word": "ٱلْحَمِيدِ",
+   "k": 0,
+   "lemma": "حَمِيد",
+   "root": "ح م د",
+   "pos": "N",
+   "meaning": "praiseworthy"
+  },
+  {
+   "n": 12,
+   "at": "89:23:5",
+   "word": "ٱلْإِنسَـٰنُ",
+   "k": 0,
+   "lemma": "إِنْسَان",
+   "root": "ء ن س",
+   "pos": "N",
+   "meaning": "human being, man"
+  },
+  {
+   "n": 13,
+   "at": "110:3:3",
+   "word": "وَٱسْتَغْفِرْهُ",
+   "k": 1,
+   "lemma": "اِسْتَغْفَرَ",
+   "root": "غ ف ر",
+   "pos": "V",
+   "meaning": "ask forgiveness"
+  },
+  {
+   "n": 14,
+   "at": "97:3:1",
+   "word": "ٱلْقَدْرِ",
+   "k": 0,
+   "lemma": "قَدْر",
+   "root": "ق د ر",
+   "pos": "N",
+   "meaning": "decree"
+  },
+  {
+   "n": 15,
+   "at": "91:8:0",
+   "word": "فَأَلْهَمَهَا",
+   "k": 1,
+   "lemma": "أَلْهَمَ",
+   "root": "ل ه م",
+   "pos": "V",
+   "meaning": "inspire"
+  },
+  {
+   "n": 16,
+   "at": "82:17:3",
+   "word": "يَوْمُ",
+   "k": 0,
+   "lemma": "يَوْم",
+   "root": "ي و م",
+   "pos": "N",
+   "meaning": "day"
+  },
+  {
+   "n": 17,
+   "at": "106:2:3",
+   "word": "وَٱلصَّيْفِ",
+   "k": 1,
+   "lemma": "صَيْف",
+   "root": "ص ي ف",
+   "pos": "N",
+   "meaning": "summer"
+  },
+  {
+   "n": 18,
+   "at": "99:2:1",
+   "word": "ٱلْأَرْضُ",
+   "k": 0,
+   "lemma": "أَرْض",
+   "root": "ء ر ض",
+   "pos": "N",
+   "meaning": "earth, land"
+  },
+  {
+   "n": 19,
+   "at": "90:16:1",
+   "word": "مِسْكِينًا",
+   "k": 0,
+   "lemma": "مِسْكِين",
+   "root": "س ك ن",
+   "pos": "N",
+   "meaning": "poor person, needy"
+  },
+  {
+   "n": 20,
+   "at": "111:5:2",
+   "word": "حَبْلٌ",
+   "k": 0,
+   "lemma": "حَبْل",
+   "root": "ح ب ل",
+   "pos": "N",
+   "meaning": "rope"
+  },
+  {
+   "n": 21,
+   "at": "79:38:1",
+   "word": "ٱلْحَيَوٰةَ",
+   "k": 0,
+   "lemma": "حَيَاة",
+   "root": "ح ي ي",
+   "pos": "N",
+   "meaning": "life"
+  },
+  {
+   "n": 22,
+   "at": "87:4:1",
+   "word": "أَخْرَجَ",
+   "k": 0,
+   "lemma": "أَخْرَجَ",
+   "root": "خ ر ج",
+   "pos": "V",
+   "meaning": "bring out, produce"
+  },
+  {
+   "n": 23,
+   "at": "99:7:5",
+   "word": "يَرَهُۥ",
+   "k": 0,
+   "lemma": "رَأَى",
+   "root": "ر ء ي",
+   "pos": "V",
+   "meaning": "see"
+  },
+  {
+   "n": 24,
+   "at": "94:1:1",
+   "word": "نَشْرَحْ",
+   "k": 0,
+   "lemma": "شَرَحَ",
+   "root": "ش ر ح",
+   "pos": "V",
+   "meaning": "open up, expand"
+  },
+  {
+   "n": 25,
+   "at": "84:8:1",
+   "word": "يُحَاسَبُ",
+   "k": 0,
+   "lemma": "حَاسَبَ",
+   "root": "ح س ب",
+   "pos": "V",
+   "meaning": "call to account"
+  },
+  {
+   "n": 26,
+   "at": "96:19:4",
+   "word": "وَٱقْتَرِب",
+   "k": 1,
+   "lemma": "اِقْتَرَبَ",
+   "root": "ق ر ب",
+   "pos": "V",
+   "meaning": "draw near"
+  },
+  {
+   "n": 27,
+   "at": "84:10:2",
+   "word": "أُوتِىَ",
+   "k": 0,
+   "lemma": "آتَى",
+   "root": "ء ت ي",
+   "pos": "V",
+   "meaning": "give"
+  },
+  {
+   "n": 28,
+   "at": "80:13:2",
+   "word": "مُّكَرَّمَةٍ",
+   "k": 0,
+   "lemma": "مُكَرَّم",
+   "root": "ك ر م",
+   "pos": "N",
+   "meaning": "honoured"
+  },
+  {
+   "n": 29,
+   "at": "96:2:1",
+   "word": "ٱلْإِنسَـٰنَ",
+   "k": 0,
+   "lemma": "إِنْسَان",
+   "root": "ء ن س",
+   "pos": "N",
+   "meaning": "human being, man"
+  },
+  {
+   "n": 30,
+   "at": "98:3:2",
+   "word": "قَيِّمَةٌ",
+   "k": 0,
+   "lemma": "قَيِّم",
+   "root": "ق و م",
+   "pos": "N",
+   "meaning": "upright, correct"
+  }
+ ]
+}

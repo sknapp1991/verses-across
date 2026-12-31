@@ -1,0 +1,19 @@
+at	k	lemma	pos	here	ruling	reason
+86:10:4	1	لَا	P	no	ok	
+87:6:1	1	لَا	P	not	ok	
+87:13:1	0	لَا	P	not	ok	
+87:13:4	1	لَا	P	not	ok	
+88:7:0	0	لَا	P	not	ok	
+88:7:2	1	لَا	P	not	ok	
+88:11:0	0	لَا	P	not	ok	
+88:17:0	2	لَا	P	not	ok	
+89:5:2	0	ذَٰلِكَ	PRON	that	ok	
+89:17:2	0	لَا	P	not	ok	
+89:18:0	1	لَا	P	not	ok	
+89:25:1	0	لَا	P	not	ok	
+89:26:0	1	لَا	P	not	ok	
+90:1:0	0	لَا	P	no	ok	
+90:11:0	1	لَا	P	not	ok	
+90:18:0	0	ذَٰلِكَ	PRON	those	ok	
+91:15:0	1	لَا	P	not	ok	
+92:15:0	0	لَا	P	not	ok	

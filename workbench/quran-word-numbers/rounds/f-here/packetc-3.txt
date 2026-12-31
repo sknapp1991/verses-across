@@ -1,0 +1,67 @@
+# Per-place packet 3: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 86:10  فَمَا لَهُۥ مِن قُوَّةٍ وَلَا نَاصِرٍ
+   Pickthall: Then will he have no might nor any helper.
+86:10:4	1	وَلَا	لَا~-~P	not; no
+
+## 87:6  سَنُقْرِئُكَ فَلَا تَنسَىٰٓ
+   Pickthall: We shall make thee read (O Muhammad) so that thou shalt not forget
+87:6:1	1	فَلَا	لَا~-~P	not; no
+
+## 87:13  ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ
+   Pickthall: Wherein he will neither die nor live.
+87:13:1	0	لَا	لَا~-~P	not; no
+87:13:4	1	وَلَا	لَا~-~P	not; no
+
+## 88:7  لَّا يُسْمِنُ وَلَا يُغْنِى مِن جُوعٍ
+   Pickthall: Which doth not nourish nor release from hunger.
+88:7:0	0	لَّا	لَا~-~P	not; no
+88:7:2	1	وَلَا	لَا~-~P	not; no
+
+## 88:11  لَّا تَسْمَعُ فِيهَا لَـٰغِيَةً
+   Pickthall: Where they hear no idle speech,
+88:11:0	0	لَّا	لَا~-~P	not; no
+
+## 88:17  أَفَلَا يَنظُرُونَ إِلَى ٱلْإِبِلِ كَيْفَ خُلِقَتْ
+   Pickthall: Will they not regard the camels, how they are created?
+88:17:0	2	أَفَلَا	لَا~-~P	not; no
+
+## 89:5  هَلْ فِى ذَٰلِكَ قَسَمٌ لِّذِى حِجْرٍ
+   Pickthall: There surely is an oath for thinking man.
+89:5:2	0	ذَٰلِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 89:17  كَلَّا ۖ بَل لَّا تُكْرِمُونَ ٱلْيَتِيمَ
+   Pickthall: Nay, but ye (for your part) honour not the orphan
+89:17:2	0	لَّا	لَا~-~P	not; no
+
+## 89:18  وَلَا تَحَـٰٓضُّونَ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ
+   Pickthall: And urge not on the feeding of the poor,
+89:18:0	1	وَلَا	لَا~-~P	not; no
+
+## 89:25  فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُۥٓ أَحَدٌ
+   Pickthall: None punisheth as He will punish on that day!
+89:25:1	0	لَّا	لَا~-~P	not; no
+
+## 89:26  وَلَا يُوثِقُ وَثَاقَهُۥٓ أَحَدٌ
+   Pickthall: None bindeth as He then will bind.
+89:26:0	1	وَلَا	لَا~-~P	not; no
+
+## 90:1  لَآ أُقْسِمُ بِهَـٰذَا ٱلْبَلَدِ
+   Pickthall: Nay, I swear by this city—
+90:1:0	0	لَآ	لَا~-~P	not; no
+
+## 90:11  فَلَا ٱقْتَحَمَ ٱلْعَقَبَةَ
+   Pickthall: But he hath not attempted the Ascent—
+90:11:0	1	فَلَا	لَا~-~P	not; no
+
+## 90:18  أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْمَيْمَنَةِ
+   Pickthall: Their place will be on the right hand.
+90:18:0	0	أُو۟لَـٰٓئِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 91:15  وَلَا يَخَافُ عُقْبَـٰهَا
+   Pickthall: He dreadeth not the sequel (of events).
+91:15:0	1	وَلَا	لَا~-~P	not; no
+
+## 92:15  لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى
+   Pickthall: Which only the most wretched must endure,
+92:15:0	0	لَا	لَا~-~P	not; no

@@ -1,0 +1,581 @@
+# Per-place packet 3: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 86:1  وَٱلسَّمَآءِ وَٱلطَّارِقِ
+   Pickthall: By the heaven and the Morning Star
+86:1:0	1	وَٱلسَّمَآءِ	سَمَاء~س م و~N	sky, heaven
+
+## 86:4  إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ
+   Pickthall: No human soul but hath a guardian over it.
+86:4:1	0	كُلُّ	كُلّ~ك ل ل~N	all, every
+86:4:2	0	نَفْسٍ	نَفْس~ن ف س~N	self, soul
+86:4:5	0	حَافِظٌ	حَافِظ~ح ف ظ~N	guardian, watcher
+
+## 86:5  فَلْيَنظُرِ ٱلْإِنسَـٰنُ مِمَّ خُلِقَ
+   Pickthall: So let man consider from what he is created.
+86:5:0	2	فَلْيَنظُرِ	نَظَرَ~ن ظ ر~V	look, see
+86:5:1	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+
+## 86:7  يَخْرُجُ مِنۢ بَيْنِ ٱلصُّلْبِ وَٱلتَّرَآئِبِ
+   Pickthall: That issued from between the loins and ribs.
+86:7:3	0	ٱلصُّلْبِ	صُلْب~ص ل ب~N	backbone, loins
+86:7:4	1	وَٱلتَّرَآئِبِ	تَرِيبَة~ت ر ب~N	breastbone, ribs
+
+## 86:8  إِنَّهُۥ عَلَىٰ رَجْعِهِۦ لَقَادِرٌ
+   Pickthall: Lo! He verily is Able to return him (unto life)
+86:8:0	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+86:8:3	0	لَقَادِرٌ	لَ~-~P	surely, indeed
+
+## 86:9  يَوْمَ تُبْلَى ٱلسَّرَآئِرُ
+   Pickthall: On the day when hidden thoughts shall be searched out.
+86:9:1	0	تُبْلَى	بَلَا~ب ل و~V	test, be examined
+
+## 86:10  فَمَا لَهُۥ مِن قُوَّةٍ وَلَا نَاصِرٍ
+   Pickthall: Then will he have no might nor any helper.
+86:10:3	0	قُوَّةٍ	قُوَّة~ق و ي~N	strength, power
+
+## 86:11  وَٱلسَّمَآءِ ذَاتِ ٱلرَّجْعِ
+   Pickthall: By the heaven which giveth the returning rain,
+86:11:0	1	وَٱلسَّمَآءِ	سَمَاء~س م و~N	sky, heaven
+86:11:1	0	ذَاتِ	ذُو~ذ و ي~N	possessor, having
+
+## 86:12  وَٱلْأَرْضِ ذَاتِ ٱلصَّدْعِ
+   Pickthall: And the earth which splitteth (with the growth of trees and plants)
+86:12:0	1	وَٱلْأَرْضِ	أَرْض~ء ر ض~N	earth, land
+86:12:1	0	ذَاتِ	ذُو~ذ و ي~N	possessor, having
+86:12:2	0	ٱلصَّدْعِ	صَدْع~ص د ع~N	crack, splitting
+
+## 86:13  إِنَّهُۥ لَقَوْلٌ فَصْلٌ
+   Pickthall: Lo! this (Qur'ân) is a conclusive word,
+86:13:0	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+86:13:1	0	لَقَوْلٌ	لَ~-~P	surely, indeed
+86:13:1	1	لَقَوْلٌ	قَوْل~ق و ل~N	saying, word
+86:13:2	0	فَصْلٌ	فَصْل~ف ص ل~N	decision, judging
+
+## 86:14  وَمَا هُوَ بِٱلْهَزْلِ
+   Pickthall: It is no pleasantry.
+86:14:2	1	بِٱلْهَزْلِ	هَزْل~ه ز ل~N	jest, idle talk
+
+## 86:15  إِنَّهُمْ يَكِيدُونَ كَيْدًا
+   Pickthall: Lo! they plot a plot (against thee, O Muhammad)
+86:15:0	0	إِنَّهُمْ	إِنَّ~-~P	indeed, truly
+86:15:1	0	يَكِيدُونَ	كَادَ~ك ي د~V	plot, scheme
+86:15:2	0	كَيْدًا	كَيْد~ك ي د~N	plot, scheme
+
+## 86:16  وَأَكِيدُ كَيْدًا
+   Pickthall: And I plot a plot (against them).
+86:16:0	1	وَأَكِيدُ	كَادَ~ك ي د~V	plot, scheme
+86:16:1	0	كَيْدًا	كَيْد~ك ي د~N	plot, scheme
+
+## 86:17  فَمَهِّلِ ٱلْكَـٰفِرِينَ أَمْهِلْهُمْ رُوَيْدًۢا
+   Pickthall: So give a respite to the disbelievers. Deal thou gently with them for a while.
+86:17:3	0	رُوَيْدًۢا	رُوَيْد~ر و د~N	a little while, gently
+
+## 87:2  ٱلَّذِى خَلَقَ فَسَوَّىٰ
+   Pickthall: Who createth, then disposeth;
+87:2:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+87:2:2	1	فَسَوَّىٰ	سَوَّى~س و ي~V	fashion, make level
+
+## 87:3  وَٱلَّذِى قَدَّرَ فَهَدَىٰ
+   Pickthall: Who measureth, then guideth;
+87:3:0	1	وَٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+87:3:1	0	قَدَّرَ	قَدَّرَ~ق د ر~V	determine, measure out
+
+## 87:4  وَٱلَّذِىٓ أَخْرَجَ ٱلْمَرْعَىٰ
+   Pickthall: Who bringeth forth the pasturage,
+87:4:0	1	وَٱلَّذِىٓ	ٱلَّذِي~-~PRON	who, which, that
+87:4:1	0	أَخْرَجَ	أَخْرَجَ~خ ر ج~V	bring out, produce
+
+## 87:5  فَجَعَلَهُۥ غُثَآءً أَحْوَىٰ
+   Pickthall: Then turneth it to russet stubble.
+87:5:0	1	فَجَعَلَهُۥ	جَعَلَ~ج ع ل~V	make, set, place
+87:5:1	0	غُثَآءً	غُثَاء~غ ث و~N	stubble, scum
+
+## 87:7  إِلَّا مَا شَآءَ ٱللَّهُ ۚ إِنَّهُۥ يَعْلَمُ ٱلْجَهْرَ وَمَا يَخْفَىٰ
+   Pickthall: Save that which Allah willeth. Lo! He knoweth the disclosed and that which still is hidden;
+87:7:0	0	إِلَّا	إِلَّا~-~P	except, but
+87:7:2	0	شَآءَ	شَاءَ~ش ي ء~V	will, wish
+87:7:4	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+
+## 87:9  فَذَكِّرْ إِن نَّفَعَتِ ٱلذِّكْرَىٰ
+   Pickthall: Therefor remind (men), for of use is the reminder.
+87:9:3	0	ٱلذِّكْرَىٰ	ذِكْرَى~ذ ك ر~N	reminder, remembrance
+
+## 87:10  سَيَذَّكَّرُ مَن يَخْشَىٰ
+   Pickthall: He will heed who feareth,
+87:10:1	0	مَن	مَن~-~PRON	who, whoever
+
+## 87:11  وَيَتَجَنَّبُهَا ٱلْأَشْقَى
+   Pickthall: But the most hapless will flout it,
+87:11:0	1	وَيَتَجَنَّبُهَا	تَجَنَّبَ~ج ن ب~V	avoid, keep away from
+
+## 87:12  ٱلَّذِى يَصْلَى ٱلنَّارَ ٱلْكُبْرَىٰ
+   Pickthall: He who will be flung to the great fire
+87:12:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+87:12:1	0	يَصْلَى	صَلِيَ~ص ل ي~V	burn in, enter (fire)
+87:12:3	0	ٱلْكُبْرَىٰ	أَكْبَر~ك ب ر~N	greatest, great
+
+## 87:14  قَدْ أَفْلَحَ مَن تَزَكَّىٰ
+   Pickthall: He is successful who groweth,
+87:14:0	0	قَدْ	قَد~-~P	indeed, already
+87:14:1	0	أَفْلَحَ	أَفْلَحَ~ف ل ح~V	succeed, prosper
+87:14:2	0	مَن	مَن~-~PRON	who, whoever
+87:14:3	0	تَزَكَّىٰ	تَزَكَّى~ز ك و~V	purify oneself, grow pure
+
+## 87:16  بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا
+   Pickthall: But ye prefer the life of the world
+87:16:0	0	بَلْ	بَل~-~P	rather, but
+87:16:3	0	ٱلدُّنْيَا	أَدْنَى~د ن و~N	nearer, worldly
+
+## 87:18  إِنَّ هَـٰذَا لَفِى ٱلصُّحُفِ ٱلْأُولَىٰ
+   Pickthall: Lo! This is in the former scrolls,
+87:18:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+87:18:2	0	لَفِى	لَ~-~P	surely, indeed
+87:18:3	0	ٱلصُّحُفِ	صَحِيفَة~ص ح ف~N	page, scroll
+87:18:4	0	ٱلْأُولَىٰ	أَوَّل~ء و ل~N	first, former
+
+## 87:19  صُحُفِ إِبْرَٰهِيمَ وَمُوسَىٰ
+   Pickthall: The Books of Abraham and Moses.
+87:19:0	0	صُحُفِ	صَحِيفَة~ص ح ف~N	page, scroll
+
+## 88:1  هَلْ أَتَىٰكَ حَدِيثُ ٱلْغَـٰشِيَةِ
+   Pickthall: Hath there come unto thee tidings of the Overwhelming?
+88:1:2	0	حَدِيثُ	حَدِيث~ح د ث~N	story, report
+
+## 88:4  تَصْلَىٰ نَارًا حَامِيَةً
+   Pickthall: Scorched by burning fire,
+88:4:0	0	تَصْلَىٰ	صَلِيَ~ص ل ي~V	burn in, enter (fire)
+
+## 88:6  لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ضَرِيعٍ
+   Pickthall: No food for them save bitter thorn-fruit
+88:6:3	0	إِلَّا	إِلَّا~-~P	except, but
+
+## 88:7  لَّا يُسْمِنُ وَلَا يُغْنِى مِن جُوعٍ
+   Pickthall: Which doth not nourish nor release from hunger.
+88:7:1	0	يُسْمِنُ	أَسْمَنَ~س م ن~V	fatten, nourish
+
+## 88:8  وُجُوهٌ يَوْمَئِذٍ نَّاعِمَةٌ
+   Pickthall: In that day other faces will be calm,
+88:8:2	0	نَّاعِمَةٌ	نَاعِم~ن ع م~N	joyful, soft
+
+## 88:9  لِّسَعْيِهَا رَاضِيَةٌ
+   Pickthall: Glad for their effort past,
+88:9:0	1	لِّسَعْيِهَا	سَعْي~س ع ي~N	effort, striving
+88:9:1	0	رَاضِيَةٌ	رَاضِي~ر ض و~N	pleased, content
+
+## 88:10  فِى جَنَّةٍ عَالِيَةٍ
+   Pickthall: In a high garden
+88:10:2	0	عَالِيَةٍ	عَالِي~ع ل و~N	high, lofty
+
+## 88:12  فِيهَا عَيْنٌ جَارِيَةٌ
+   Pickthall: Wherein is a gushing spring,
+88:12:2	0	جَارِيَةٌ	جَارِي~ج ر ي~N	running, flowing
+
+## 88:13  فِيهَا سُرُرٌ مَّرْفُوعَةٌ
+   Pickthall: Wherein are couches raised
+88:13:2	0	مَّرْفُوعَةٌ	مَرْفُوع~ر ف ع~N	raised, exalted
+
+## 88:14  وَأَكْوَابٌ مَّوْضُوعَةٌ
+   Pickthall: And goblets set at hand
+88:14:1	0	مَّوْضُوعَةٌ	مَوْضُوع~و ض ع~N	set, placed
+
+## 88:17  أَفَلَا يَنظُرُونَ إِلَى ٱلْإِبِلِ كَيْفَ خُلِقَتْ
+   Pickthall: Will they not regard the camels, how they are created?
+88:17:1	0	يَنظُرُونَ	نَظَرَ~ن ظ ر~V	look, see
+88:17:2	0	إِلَى	إِلَى~-~P	to, toward
+
+## 88:18  وَإِلَى ٱلسَّمَآءِ كَيْفَ رُفِعَتْ
+   Pickthall: And the heaven, how it is raised?
+88:18:0	1	وَإِلَى	إِلَى~-~P	to, toward
+88:18:1	0	ٱلسَّمَآءِ	سَمَاء~س م و~N	sky, heaven
+
+## 88:19  وَإِلَى ٱلْجِبَالِ كَيْفَ نُصِبَتْ
+   Pickthall: And the hills, how they are set up?
+88:19:0	1	وَإِلَى	إِلَى~-~P	to, toward
+
+## 88:20  وَإِلَى ٱلْأَرْضِ كَيْفَ سُطِحَتْ
+   Pickthall: And the earth, how it is spread?
+88:20:0	1	وَإِلَى	إِلَى~-~P	to, toward
+88:20:1	0	ٱلْأَرْضِ	أَرْض~ء ر ض~N	earth, land
+88:20:3	0	سُطِحَتْ	سَطَحَ~س ط ح~V	spread out, make flat
+
+## 88:21  فَذَكِّرْ إِنَّمَآ أَنتَ مُذَكِّرٌ
+   Pickthall: Remind them, for thou art but a remembrancer,
+88:21:1	0	إِنَّمَآ	إِنَّ~-~P	indeed, truly
+
+## 88:22  لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ
+   Pickthall: Thou art not at all a warder over them.
+88:22:2	1	بِمُصَيْطِرٍ	مُصَيْطِر~س ط ر~N	controller, overseer
+
+## 88:23  إِلَّا مَن تَوَلَّىٰ وَكَفَرَ
+   Pickthall: But whoso is averse and disbelieveth,
+88:23:0	0	إِلَّا	إِلَّا~-~P	except, but
+88:23:1	0	مَن	مَن~-~PRON	who, whoever
+
+## 88:24  فَيُعَذِّبُهُ ٱللَّهُ ٱلْعَذَابَ ٱلْأَكْبَرَ
+   Pickthall: Allah will punish him with direst punishment.
+88:24:3	0	ٱلْأَكْبَرَ	أَكْبَر~ك ب ر~N	greatest, great
+
+## 88:25  إِنَّ إِلَيْنَآ إِيَابَهُمْ
+   Pickthall: Lo! unto Us is their return
+88:25:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+88:25:1	0	إِلَيْنَآ	إِلَى~-~P	to, toward
+
+## 88:26  ثُمَّ إِنَّ عَلَيْنَا حِسَابَهُم
+   Pickthall: And Ours their reckoning.
+88:26:1	0	إِنَّ	إِنَّ~-~P	indeed, truly
+88:26:3	0	حِسَابَهُم	حِسَاب~ح س ب~N	reckoning, account
+
+## 89:4  وَٱلَّيْلِ إِذَا يَسْرِ
+   Pickthall: And the night when it departeth,
+89:4:2	0	يَسْرِ	سَرَى~س ر ي~V	travel by night, pass
+
+## 89:5  هَلْ فِى ذَٰلِكَ قَسَمٌ لِّذِى حِجْرٍ
+   Pickthall: There surely is an oath for thinking man.
+89:5:4	1	لِّذِى	ذُو~ذ و ي~N	possessor, having
+89:5:5	0	حِجْرٍ	حِجْر~ح ج ر~N	understanding, mind
+
+## 89:7  إِرَمَ ذَاتِ ٱلْعِمَادِ
+   Pickthall: With many-columned Iram,
+89:7:1	0	ذَاتِ	ذُو~ذ و ي~N	possessor, having
+
+## 89:8  ٱلَّتِى لَمْ يُخْلَقْ مِثْلُهَا فِى ٱلْبِلَـٰدِ
+   Pickthall: The like of which was not created in the lands;
+89:8:0	0	ٱلَّتِى	ٱلَّذِي~-~PRON	who, which, that
+89:8:5	0	ٱلْبِلَـٰدِ	بَلَد~ب ل د~N	land, city
+
+## 89:9  وَثَمُودَ ٱلَّذِينَ جَابُوا۟ ٱلصَّخْرَ بِٱلْوَادِ
+   Pickthall: And with (the tribe of) Thamûd, who clove the rocks in the valley;
+89:9:1	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+89:9:2	0	جَابُوا۟	جَابَ~ج و ب~V	cut, hew
+
+## 89:10  وَفِرْعَوْنَ ذِى ٱلْأَوْتَادِ
+   Pickthall: And with Pharaoh, firm of might,
+89:10:1	0	ذِى	ذُو~ذ و ي~N	possessor, having
+89:10:2	0	ٱلْأَوْتَادِ	وَتِد~و ت د~N	stake, peg
+
+## 89:11  ٱلَّذِينَ طَغَوْا۟ فِى ٱلْبِلَـٰدِ
+   Pickthall: Who (all) were rebellious (to Allah) in these lands,
+89:11:0	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+89:11:1	0	طَغَوْا۟	طَغَى~ط غ ي~V	transgress, exceed bounds
+89:11:3	0	ٱلْبِلَـٰدِ	بَلَد~ب ل د~N	land, city
+
+## 89:12  فَأَكْثَرُوا۟ فِيهَا ٱلْفَسَادَ
+   Pickthall: And multiplied iniquity therein?
+89:12:0	1	فَأَكْثَرُوا۟	أَكْثَرَ~ك ث ر~V	increase, do much
+
+## 89:13  فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ
+   Pickthall: Therefor thy Lord poured on them the disaster of His punishment.
+89:13:3	0	سَوْطَ	سَوْط~س و ط~N	whip, scourge
+
+## 89:14  إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ
+   Pickthall: Lo! thy Lord is ever watchful.
+89:14:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+89:14:2	0	لَبِٱلْمِرْصَادِ	لَ~-~P	surely, indeed
+89:14:2	2	لَبِٱلْمِرْصَادِ	مِرْصَاد~ر ص د~N	watch, lookout place
+
+## 89:15  فَأَمَّا ٱلْإِنسَـٰنُ إِذَا مَا ٱبْتَلَىٰهُ رَبُّهُۥ فَأَكْرَمَهُۥ وَنَعَّمَهُۥ فَيَقُولُ رَبِّىٓ أَكْرَمَنِ
+   Pickthall: As for man, whenever his Lord trieth him by honouring him, and is gracious unto him, he saith: My Lord honoureth me.
+89:15:1	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+89:15:4	0	ٱبْتَلَىٰهُ	اِبْتَلَى~ب ل و~V	test, try
+89:15:6	1	فَأَكْرَمَهُۥ	أَكْرَمَ~ك ر م~V	honour, be generous to
+89:15:7	1	وَنَعَّمَهُۥ	نَعَّمَ~ن ع م~V	bless, give comfort
+89:15:10	0	أَكْرَمَنِ	أَكْرَمَ~ك ر م~V	honour, be generous to
+
+## 89:16  وَأَمَّآ إِذَا مَا ٱبْتَلَىٰهُ فَقَدَرَ عَلَيْهِ رِزْقَهُۥ فَيَقُولُ رَبِّىٓ أَهَـٰنَنِ
+   Pickthall: But whenever He trieth him by straitening his means of life, he saith: My Lord despiseth me.
+89:16:3	0	ٱبْتَلَىٰهُ	اِبْتَلَى~ب ل و~V	test, try
+89:16:6	0	رِزْقَهُۥ	رِزْق~ر ز ق~N	provision, sustenance
+
+## 89:17  كَلَّا ۖ بَل لَّا تُكْرِمُونَ ٱلْيَتِيمَ
+   Pickthall: Nay, but ye (for your part) honour not the orphan
+89:17:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+89:17:1	0	بَل	بَل~-~P	rather, but
+89:17:3	0	تُكْرِمُونَ	أَكْرَمَ~ك ر م~V	honour, be generous to
+
+## 89:18  وَلَا تَحَـٰٓضُّونَ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ
+   Pickthall: And urge not on the feeding of the poor,
+89:18:4	0	ٱلْمِسْكِينِ	مِسْكِين~س ك ن~N	poor person, needy
+
+## 89:19  وَتَأْكُلُونَ ٱلتُّرَاثَ أَكْلًا لَّمًّا
+   Pickthall: And ye devour heritages with devouring greed
+89:19:3	0	لَّمًّا	لَمّ~ل م م~N	greedy, gathering all
+
+## 89:20  وَتُحِبُّونَ ٱلْمَالَ حُبًّا جَمًّا
+   Pickthall: And love wealth with abounding love.
+89:20:1	0	ٱلْمَالَ	مَال~م و ل~N	wealth, property
+89:20:3	0	جَمًّا	جَمّ~ج م م~N	abundant, great
+
+## 89:21  كَلَّآ إِذَا دُكَّتِ ٱلْأَرْضُ دَكًّا دَكًّا
+   Pickthall: Nay, but when the earth is ground to atoms, grinding, grinding,
+89:21:0	0	كَلَّآ	كَلَّا~-~P	no indeed, by no means
+89:21:2	0	دُكَّتِ	دَكَّ~د ك ك~V	crush, pound flat
+89:21:3	0	ٱلْأَرْضُ	أَرْض~ء ر ض~N	earth, land
+89:21:4	0	دَكًّا	دَكّ~د ك ك~N	crushing, levelling
+89:21:5	0	دَكًّا	دَكّ~د ك ك~N	crushing, levelling
+
+## 89:22  وَجَآءَ رَبُّكَ وَٱلْمَلَكُ صَفًّا صَفًّا
+   Pickthall: And thy Lord shall come with angels, rank on rank,
+89:22:3	0	صَفًّا	صَفّ~ص ف ف~N	row, rank
+89:22:4	0	صَفًّا	صَفّ~ص ف ف~N	row, rank
+
+## 89:23  وَجِا۟ىٓءَ يَوْمَئِذٍۭ بِجَهَنَّمَ ۚ يَوْمَئِذٍ يَتَذَكَّرُ ٱلْإِنسَـٰنُ وَأَنَّىٰ لَهُ ٱلذِّكْرَىٰ
+   Pickthall: And hell is brought near that day; on that day man will remember, but how will the remembrance (then avail him)?
+89:23:5	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+89:23:8	0	ٱلذِّكْرَىٰ	ذِكْرَى~ذ ك ر~N	reminder, remembrance
+
+## 89:24  يَقُولُ يَـٰلَيْتَنِى قَدَّمْتُ لِحَيَاتِى
+   Pickthall: He will say: Ah, would that I had sent before me (some provision) for my life!
+89:24:1	1	يَـٰلَيْتَنِى	لَيْتَ~-~P	would that, if only
+
+## 89:25  فَيَوْمَئِذٍ لَّا يُعَذِّبُ عَذَابَهُۥٓ أَحَدٌ
+   Pickthall: None punisheth as He will punish on that day!
+89:25:4	0	أَحَدٌ	أَحَد~ء ح د~N	one, anyone
+
+## 89:26  وَلَا يُوثِقُ وَثَاقَهُۥٓ أَحَدٌ
+   Pickthall: None bindeth as He then will bind.
+89:26:2	0	وَثَاقَهُۥٓ	وَثَاق~و ث ق~N	bond, fetter
+89:26:3	0	أَحَدٌ	أَحَد~ء ح د~N	one, anyone
+
+## 89:27  يَـٰٓأَيَّتُهَا ٱلنَّفْسُ ٱلْمُطْمَئِنَّةُ
+   Pickthall: But ah! thou soul at peace!
+89:27:1	0	ٱلنَّفْسُ	نَفْس~ن ف س~N	self, soul
+89:27:2	0	ٱلْمُطْمَئِنَّةُ	مُطْمَئِنّ~ط م ن~N	at rest, reassured
+
+## 89:28  ٱرْجِعِىٓ إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً
+   Pickthall: Return unto thy Lord, content in His good pleasure!
+89:28:1	0	إِلَىٰ	إِلَى~-~P	to, toward
+89:28:3	0	رَاضِيَةً	رَاضِي~ر ض و~N	pleased, content
+89:28:4	0	مَّرْضِيَّةً	مَرْضِيّ~ر ض و~N	well-pleasing, approved
+
+## 89:29  فَٱدْخُلِى فِى عِبَـٰدِى
+   Pickthall: Enter thou among My bondmen!
+89:29:2	0	عِبَـٰدِى	عَبْد~ع ب د~N	servant, slave
+
+## 90:1  لَآ أُقْسِمُ بِهَـٰذَا ٱلْبَلَدِ
+   Pickthall: Nay, I swear by this city—
+90:1:3	0	ٱلْبَلَدِ	بَلَد~ب ل د~N	land, city
+
+## 90:2  وَأَنتَ حِلٌّۢ بِهَـٰذَا ٱلْبَلَدِ
+   Pickthall: And thou art an indweller of this city—
+90:2:3	0	ٱلْبَلَدِ	بَلَد~ب ل د~N	land, city
+
+## 90:3  وَوَالِدٍ وَمَا وَلَدَ
+   Pickthall: And the begetter and that which he begat,
+90:3:0	1	وَوَالِدٍ	وَالِد~و ل د~N	father, begetter
+
+## 90:4  لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ
+   Pickthall: We verily have created man in an atmosphere:
+90:4:0	0	لَقَدْ	لَ~-~P	surely, indeed
+90:4:0	1	لَقَدْ	قَد~-~P	indeed, already
+90:4:2	0	ٱلْإِنسَـٰنَ	إِنْسَان~ء ن س~N	human being, man
+90:4:4	0	كَبَدٍ	كَبَد~ك ب د~N	toil, hardship
+
+## 90:5  أَيَحْسَبُ أَن لَّن يَقْدِرَ عَلَيْهِ أَحَدٌ
+   Pickthall: Thinketh he that none hath power over him?
+90:5:0	1	أَيَحْسَبُ	حَسِبَ~ح س ب~V	think, reckon
+90:5:1	0	أَن	أَن~-~P	that, to
+90:5:5	0	أَحَدٌ	أَحَد~ء ح د~N	one, anyone
+
+## 90:6  يَقُولُ أَهْلَكْتُ مَالًا لُّبَدًا
+   Pickthall: And he saith: I have destroyed vast wealth:
+90:6:1	0	أَهْلَكْتُ	أَهْلَكَ~ه ل ك~V	destroy, squander
+90:6:2	0	مَالًا	مَال~م و ل~N	wealth, property
+90:6:3	0	لُّبَدًا	لُبَد~ل ب د~N	heaped up, abundant
+
+## 90:7  أَيَحْسَبُ أَن لَّمْ يَرَهُۥٓ أَحَدٌ
+   Pickthall: Thinketh he that none beholdeth him?
+90:7:0	1	أَيَحْسَبُ	حَسِبَ~ح س ب~V	think, reckon
+90:7:1	0	أَن	أَن~-~P	that, to
+90:7:4	0	أَحَدٌ	أَحَد~ء ح د~N	one, anyone
+
+## 90:8  أَلَمْ نَجْعَل لَّهُۥ عَيْنَيْنِ
+   Pickthall: Did We not assign unto him two eyes
+90:8:1	0	نَجْعَل	جَعَلَ~ج ع ل~V	make, set, place
+
+## 90:10  وَهَدَيْنَـٰهُ ٱلنَّجْدَيْنِ
+   Pickthall: And guide him to the parting of the mountain ways?
+90:10:1	0	ٱلنَّجْدَيْنِ	نَجْد~ن ج د~N	high road, path
+
+## 90:11  فَلَا ٱقْتَحَمَ ٱلْعَقَبَةَ
+   Pickthall: But he hath not attempted the Ascent—
+90:11:1	0	ٱقْتَحَمَ	اِقْتَحَمَ~ق ح م~V	attempt, rush into
+
+## 90:14  أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ
+   Pickthall: And to feed in the day of hunger
+90:14:4	0	ذِى	ذُو~ذ و ي~N	possessor, having
+90:14:5	0	مَسْغَبَةٍ	مَسْغَبَة~س غ ب~N	hunger, famine
+
+## 90:15  يَتِيمًا ذَا مَقْرَبَةٍ
+   Pickthall: An orphan near of kin,
+90:15:1	0	ذَا	ذُو~ذ و ي~N	possessor, having
+90:15:2	0	مَقْرَبَةٍ	مَقْرَبَة~ق ر ب~N	kinship, nearness
+
+## 90:16  أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ
+   Pickthall: Or some poor wretch in misery,
+90:16:1	0	مِسْكِينًا	مِسْكِين~س ك ن~N	poor person, needy
+90:16:2	0	ذَا	ذُو~ذ و ي~N	possessor, having
+
+## 90:17  ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ
+   Pickthall: And to be of those who believe and exhort one another to perseverance and exhort one another to pity
+90:17:3	0	ٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+90:17:6	1	بِٱلصَّبْرِ	صَبْر~ص ب ر~N	patience, perseverance
+90:17:8	1	بِٱلْمَرْحَمَةِ	مَرْحَمَة~ر ح م~N	compassion, mercy
+
+## 90:19  وَٱلَّذِينَ كَفَرُوا۟ بِـَٔايَـٰتِنَا هُمْ أَصْحَـٰبُ ٱلْمَشْـَٔمَةِ
+   Pickthall: But those who disbelieve Our revelations, their place will be on the left hand.
+90:19:0	1	وَٱلَّذِينَ	ٱلَّذِي~-~PRON	who, which, that
+
+## 90:20  عَلَيْهِمْ نَارٌ مُّؤْصَدَةٌۢ
+   Pickthall: Fire will be an awning over them.
+90:20:2	0	مُّؤْصَدَةٌۢ	مُؤْصَد~ء ص د~N	closed over, shut
+
+## 91:1  وَٱلشَّمْسِ وَضُحَىٰهَا
+   Pickthall: By the sun and his brightness,
+91:1:1	1	وَضُحَىٰهَا	ضُحَى~ض ح و~N	late morning, daylight
+
+## 91:3  وَٱلنَّهَارِ إِذَا جَلَّىٰهَا
+   Pickthall: And the day when it revealeth him,
+91:3:0	1	وَٱلنَّهَارِ	نَهَار~ن ه ر~N	day, daytime
+91:3:2	0	جَلَّىٰهَا	جَلَّى~ج ل و~V	reveal, make bright
+
+## 91:4  وَٱلَّيْلِ إِذَا يَغْشَىٰهَا
+   Pickthall: And the night when it enshroudeth him,
+91:4:2	0	يَغْشَىٰهَا	غَشِيَ~غ ش ي~V	cover, overwhelm
+
+## 91:5  وَٱلسَّمَآءِ وَمَا بَنَىٰهَا
+   Pickthall: And the heaven and Him who built it,
+91:5:0	1	وَٱلسَّمَآءِ	سَمَاء~س م و~N	sky, heaven
+
+## 91:6  وَٱلْأَرْضِ وَمَا طَحَىٰهَا
+   Pickthall: And the earth and Him who spread it,
+91:6:0	1	وَٱلْأَرْضِ	أَرْض~ء ر ض~N	earth, land
+
+## 91:7  وَنَفْسٍ وَمَا سَوَّىٰهَا
+   Pickthall: And a soul and Him who perfected it
+91:7:0	1	وَنَفْسٍ	نَفْس~ن ف س~N	self, soul
+91:7:2	0	سَوَّىٰهَا	سَوَّى~س و ي~V	fashion, make level
+
+## 91:9  قَدْ أَفْلَحَ مَن زَكَّىٰهَا
+   Pickthall: He is indeed successful who causeth it to grow,
+91:9:0	0	قَدْ	قَد~-~P	indeed, already
+91:9:1	0	أَفْلَحَ	أَفْلَحَ~ف ل ح~V	succeed, prosper
+91:9:2	0	مَن	مَن~-~PRON	who, whoever
+
+## 91:10  وَقَدْ خَابَ مَن دَسَّىٰهَا
+   Pickthall: And he is indeed a failure who stunteth it.
+91:10:0	1	وَقَدْ	قَد~-~P	indeed, already
+91:10:1	0	خَابَ	خَابَ~خ ي ب~V	fail, lose
+91:10:2	0	مَن	مَن~-~PRON	who, whoever
+91:10:3	0	دَسَّىٰهَا	دَسَّى~د س س~V	bury, hide
+
+## 91:11  كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ
+   Pickthall: (The tribe of) Thamûd denied (the truth) in their rebellious pride,
+91:11:0	0	كَذَّبَتْ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 91:12  إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا
+   Pickthall: When the basest of them broke forth
+91:12:1	0	ٱنۢبَعَثَ	اِنْبَعَثَ~ب ع ث~V	rise up, be sent forth
+
+## 91:13  فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا
+   Pickthall: And the messenger of Allah said: It is the she-camel of Allah, so let her drink!
+91:13:6	1	وَسُقْيَـٰهَا	سُقْيَا~س ق ي~N	drinking water, watering
+
+## 91:14  فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنۢبِهِمْ فَسَوَّىٰهَا
+   Pickthall: But they denied him, and they hamstrung her, so Allah doomed them for their sin and rased (their dwellings).
+91:14:0	1	فَكَذَّبُوهُ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+91:14:2	1	فَدَمْدَمَ	دَمْدَمَ~د م د م~V	destroy, crush
+91:14:5	1	بِذَنۢبِهِمْ	ذَنْب~ذ ن ب~N	sin, crime
+91:14:6	1	فَسَوَّىٰهَا	سَوَّى~س و ي~V	fashion, make level
+
+## 91:15  وَلَا يَخَافُ عُقْبَـٰهَا
+   Pickthall: He dreadeth not the sequel (of events).
+91:15:2	0	عُقْبَـٰهَا	عُقْبَى~ع ق ب~N	consequence, outcome
+
+## 92:1  وَٱلَّيْلِ إِذَا يَغْشَىٰ
+   Pickthall: By the night enshrouding
+92:1:2	0	يَغْشَىٰ	غَشِيَ~غ ش ي~V	cover, overwhelm
+
+## 92:2  وَٱلنَّهَارِ إِذَا تَجَلَّىٰ
+   Pickthall: And the day resplendent
+92:2:0	1	وَٱلنَّهَارِ	نَهَار~ن ه ر~N	day, daytime
+92:2:2	0	تَجَلَّىٰ	تَجَلَّى~ج ل و~V	become bright, shine
+
+## 92:4  إِنَّ سَعْيَكُمْ لَشَتَّىٰ
+   Pickthall: Lo! your effort is dispersed (toward divers ends).
+92:4:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+92:4:1	0	سَعْيَكُمْ	سَعْي~س ع ي~N	effort, striving
+92:4:2	0	لَشَتَّىٰ	لَ~-~P	surely, indeed
+92:4:2	1	لَشَتَّىٰ	شَتِيت~ش ت ت~N	diverse, scattered
+
+## 92:5  فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ
+   Pickthall: As for him who giveth and is dutiful (toward Allah)
+92:5:1	0	مَنْ	مَن~-~PRON	who, whoever
+
+## 92:6  وَصَدَّقَ بِٱلْحُسْنَىٰ
+   Pickthall: And believeth in goodness;
+92:6:0	1	وَصَدَّقَ	صَدَّقَ~ص د ق~V	confirm, affirm truth of
+92:6:1	1	بِٱلْحُسْنَىٰ	حُسْنَى~ح س ن~N	best, the good (reward)
+
+## 92:8  وَأَمَّا مَنۢ بَخِلَ وَٱسْتَغْنَىٰ
+   Pickthall: But as for him who hoardeth and deemeth himself independent,
+92:8:1	0	مَنۢ	مَن~-~PRON	who, whoever
+
+## 92:9  وَكَذَّبَ بِٱلْحُسْنَىٰ
+   Pickthall: And disbelieveth in goodness;
+92:9:0	1	وَكَذَّبَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+92:9:1	1	بِٱلْحُسْنَىٰ	حُسْنَى~ح س ن~N	best, the good (reward)
+
+## 92:10  فَسَنُيَسِّرُهُۥ لِلْعُسْرَىٰ
+   Pickthall: Surely We will ease his way unto adversity.
+92:10:1	1	لِلْعُسْرَىٰ	عُسْرَى~ع س ر~N	hardship, difficulty
+
+## 92:11  وَمَا يُغْنِى عَنْهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ
+   Pickthall: His riches will not save him when he perisheth.
+92:11:3	0	مَالُهُۥٓ	مَال~م و ل~N	wealth, property
+92:11:5	0	تَرَدَّىٰٓ	تَرَدَّى~ر د ي~V	fall, perish
+
+## 92:12  إِنَّ عَلَيْنَا لَلْهُدَىٰ
+   Pickthall: Lo! Ours it is (to give) the guidance
+92:12:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+92:12:2	0	لَلْهُدَىٰ	لَ~-~P	surely, indeed
+
+## 92:13  وَإِنَّ لَنَا لَلْـَٔاخِرَةَ وَٱلْأُولَىٰ
+   Pickthall: And lo! unto Us belong the latter portion and the former.
+92:13:0	1	وَإِنَّ	إِنَّ~-~P	indeed, truly
+92:13:2	0	لَلْـَٔاخِرَةَ	لَ~-~P	surely, indeed
+92:13:3	1	وَٱلْأُولَىٰ	أَوَّل~ء و ل~N	first, former
+
+## 92:14  فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ
+   Pickthall: Therefor have I warned you of the flaming Fire
+92:14:2	0	تَلَظَّىٰ	تَلَظَّى~ل ظ ي~V	blaze, flame
+
+## 92:15  لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى
+   Pickthall: Which only the most wretched must endure,
+92:15:1	0	يَصْلَىٰهَآ	صَلِيَ~ص ل ي~V	burn in, enter (fire)
+92:15:2	0	إِلَّا	إِلَّا~-~P	except, but
+
+## 92:16  ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ
+   Pickthall: He who denieth and turneth away.
+92:16:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+92:16:1	0	كَذَّبَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 92:18  ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ
+   Pickthall: Who giveth his wealth that he may grow (in goodness),
+92:18:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+92:18:2	0	مَالَهُۥ	مَال~م و ل~N	wealth, property
+92:18:3	0	يَتَزَكَّىٰ	تَزَكَّى~ز ك و~V	purify oneself, grow pure
+
+## 92:19  وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍ تُجْزَىٰٓ
+   Pickthall: And none hath with him any favour for reward,
+92:19:1	1	لِأَحَدٍ	أَحَد~ء ح د~N	one, anyone
+92:19:2	0	عِندَهُۥ	عِنْدَ~ع ن د~N	with, near
+92:19:4	0	نِّعْمَةٍ	نِعْمَة~ن ع م~N	favour, blessing
+92:19:5	0	تُجْزَىٰٓ	جَزَى~ج ز ي~V	repay, reward
+
+## 92:20  إِلَّا ٱبْتِغَآءَ وَجْهِ رَبِّهِ ٱلْأَعْلَىٰ
+   Pickthall: Except as seeking (to fulfil) the purpose of his Lord Most High.
+92:20:0	0	إِلَّا	إِلَّا~-~P	except, but
+
+## 92:21  وَلَسَوْفَ يَرْضَىٰ
+   Pickthall: He verily will be content.
+92:21:0	1	وَلَسَوْفَ	لَ~-~P	surely, indeed

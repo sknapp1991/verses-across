@@ -1,0 +1,61 @@
+# Per-place packet 4: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 93:9  فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ
+   Pickthall: Therefor the orphan oppress not,
+93:9:2	1	فَلَا	لَا~-~P	not; no
+
+## 93:10  وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ
+   Pickthall: Therefor the beggar drive not away,
+93:10:2	1	فَلَا	لَا~-~P	not; no
+
+## 96:19  كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩
+   Pickthall: Nay! Obey not thou him. But prostrate thyself, and draw near (unto Allah).
+96:19:1	0	لَا	لَا~-~P	not; no
+
+## 98:5  وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ
+   Pickthall: And they are ordered naught else than to serve Allah, keeping religion pure for Him, as men by nature upright, and to establish worship and to pay the poor-due. That is true religion.
+98:5:13	1	وَذَٰلِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 98:6  إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَـٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَـٰلِدِينَ فِيهَآ ۚ أُو۟لَـٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ
+   Pickthall: Lo! those who disbelieve, among the People of the Scripture and the idolaters, will abide in fire of hell. They are the worst of created beings.
+98:6:12	0	أُو۟لَـٰٓئِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 98:7  إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أُو۟لَـٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ
+   Pickthall: (And) lo! those who believe and do good works are the best of created beings.
+98:7:5	0	أُو۟لَـٰٓئِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 98:8  جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّـٰتُ عَدْنٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ خَـٰلِدِينَ فِيهَآ أَبَدًا ۖ رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ
+   Pickthall: Their reward is with their Lord: Gardens of Eden underneath which rivers flow, wherein they dwell for ever. Allah hath pleasure in them and they have pleasure in Him. This is (in store) for him who feareth his Lord.
+98:8:17	0	ذَٰلِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 100:7  وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ
+   Pickthall: And lo! he is a witness unto that;
+100:7:2	0	ذَٰلِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 100:9  ۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ
+   Pickthall: Knoweth he not that, when the contents of the graves are poured forth
+100:9:0	2	أَفَلَا	لَا~-~P	not; no
+
+## 107:2  فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ
+   Pickthall: That is he who repelleth the orphan,
+107:2:0	1	فَذَٰلِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 107:3  وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ
+   Pickthall: And urgeth not the feeding of the needy.
+107:3:0	1	وَلَا	لَا~-~P	not; no
+
+## 109:2  لَآ أَعْبُدُ مَا تَعْبُدُونَ
+   Pickthall: I worship not that which ye worship;
+109:2:0	0	لَآ	لَا~-~P	not; no
+
+## 109:3  وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ
+   Pickthall: Nor worship ye that which I worship.
+109:3:0	1	وَلَآ	لَا~-~P	not; no
+
+## 109:4  وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمْ
+   Pickthall: And I shall not worship that which ye worship.
+109:4:0	1	وَلَآ	لَا~-~P	not; no
+
+## 109:5  وَلَآ أَنتُمْ عَـٰبِدُونَ مَآ أَعْبُدُ
+   Pickthall: Nor will ye worship that which I worship.
+109:5:0	1	وَلَآ	لَا~-~P	not; no

@@ -1,0 +1,34 @@
+# Per-place packet 2: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 81:15  فَلَآ أُقْسِمُ بِٱلْخُنَّسِ
+   Pickthall: Oh, but I call to witness the planets,
+81:15:0	1	فَلَآ	لَا~-~P	not; no
+
+## 82:19  يَوْمَ لَا تَمْلِكُ نَفْسٌ لِّنَفْسٍ شَيْـًٔا ۖ وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ
+   Pickthall: A day on which no soul hath power at all for any (other) soul. The (absolute) command on that day is Allah's.
+82:19:1	0	لَا	لَا~-~P	not; no
+
+## 83:4  أَلَا يَظُنُّ أُو۟لَـٰٓئِكَ أَنَّهُم مَّبْعُوثُونَ
+   Pickthall: Do such (men) not consider that they will be raised again
+83:4:0	1	أَلَا	لَا~-~P	not; no
+83:4:2	0	أُو۟لَـٰٓئِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 83:26  خِتَـٰمُهُۥ مِسْكٌ ۚ وَفِى ذَٰلِكَ فَلْيَتَنَافَسِ ٱلْمُتَنَـٰفِسُونَ
+   Pickthall: Whose seal is musk—For this let (all) those strive who strive for bliss—
+83:26:3	0	ذَٰلِكَ	ذَٰلِكَ~-~PRON	that; those
+
+## 84:16  فَلَآ أُقْسِمُ بِٱلشَّفَقِ
+   Pickthall: Oh, I swear by the afterglow of sunset,
+84:16:0	1	فَلَآ	لَا~-~P	not; no
+
+## 84:20  فَمَا لَهُمْ لَا يُؤْمِنُونَ
+   Pickthall: What aileth them, then, that they believe not
+84:20:2	0	لَا	لَا~-~P	not; no
+
+## 84:21  وَإِذَا قُرِئَ عَلَيْهِمُ ٱلْقُرْءَانُ لَا يَسْجُدُونَ ۩
+   Pickthall: And, when the Qur'ân is recited unto them, worship not (Allah)?
+84:21:4	0	لَا	لَا~-~P	not; no
+
+## 85:11  إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْكَبِيرُ
+   Pickthall: Lo! those who believe and do good works, theirs will be Gardens underneath which rivers flow. That is the Great Success.
+85:11:11	0	ذَٰلِكَ	ذَٰلِكَ~-~PRON	that; those

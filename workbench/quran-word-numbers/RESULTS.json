@@ -1,0 +1,60 @@
+{
+ "scope": "Surahs 78-114 of our Arabic text (data/texts/quran/tanzil/quran/78.json ... 114.json), 564 verses, every surface word (FORMAT.md): 2,308 words.",
+ "date": "2026-12-31",
+ "lines": {
+  "coverage": {
+   "words": 2308,
+   "withId": 2308,
+   "skipped": 0,
+   "passed": true
+  },
+  "agreement": {
+   "lemmaShare": 0.9908,
+   "min": 0.85,
+   "rootShare": 0.9788,
+   "rootMin": 0.9,
+   "strictIdKeyShare": 0.9877,
+   "passed": true
+  },
+  "plants": {
+   "caught": 19,
+   "of": 20,
+   "min": 18,
+   "missed": [
+    "79:28:2 drop"
+   ],
+   "passed": true
+  },
+  "laneSample": {
+   "ok": 29,
+   "wrong": 1,
+   "notFound": 0,
+   "maxWrong": 2,
+   "passed": true
+  },
+  "placeSample": {
+   "ok": 28,
+   "wrong": 2,
+   "maxWrong": 2,
+   "passed": true
+  },
+  "placeSample3": {
+   "ok": 29,
+   "wrong": 1,
+   "maxWrong": 2,
+   "seed": "quran-juz-amma-places-3-2026-12-31",
+   "passed": true
+  },
+  "placeSample2": {
+   "ok": 30,
+   "wrong": 0,
+   "maxWrong": 2,
+   "seed": "quran-juz-amma-places-2-2026-12-31",
+   "passed": true
+  }
+ },
+ "lemmas": 846,
+ "passed": true,
+ "readyToShip": true,
+ "note": "every line of the frozen bar passed; wired behind the numbers switch, labelled beta"
+}

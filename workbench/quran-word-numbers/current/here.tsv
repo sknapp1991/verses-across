@@ -1,0 +1,2142 @@
+at	k	id	lemma	here
+78:1:0	0	VA-ARA0001	عَن	about
+78:1:0	1	VA-ARA0002	مَا	what
+78:2:0	0	VA-ARA0001	عَن	about
+78:3:0	0	VA-ARA0006	ٱلَّذِي	which
+78:3:1	0	VA-ARA0007	هُمْ	they
+78:3:2	1	VA-ARA0009	هُوَ	it
+78:4:0	0	VA-ARA0011	كَلَّا	no indeed
+78:5:1	0	VA-ARA0011	كَلَّا	no indeed
+78:6:1	0	VA-ARA0017	جَعَلَ	make
+78:6:2	0	VA-ARA0018	أَرْض	earth
+78:6:3	0	VA-ARA0019	مِهَاد	bed
+78:7:0	0	VA-ARA0020	وَ	and
+78:7:1	0	VA-ARA0022	وَتِد	peg
+78:8:0	0	VA-ARA0020	وَ	and
+78:8:0	2	VA-ARA0024	أَنْتُمْ	you
+78:8:1	0	VA-ARA0025	زَوْج	pair
+78:9:0	0	VA-ARA0020	وَ	and
+78:9:0	1	VA-ARA0017	جَعَلَ	make
+78:9:1	1	VA-ARA0024	أَنْتُمْ	your
+78:10:0	0	VA-ARA0020	وَ	and
+78:10:0	1	VA-ARA0017	جَعَلَ	make
+78:10:2	0	VA-ARA0029	لِبَاس	covering
+78:11:0	0	VA-ARA0020	وَ	and
+78:11:0	1	VA-ARA0017	جَعَلَ	make
+78:11:1	0	VA-ARA0030	نَهَار	day
+78:12:0	0	VA-ARA0020	وَ	and
+78:12:1	1	VA-ARA0024	أَنْتُمْ	you
+78:12:3	0	VA-ARA0035	شَدِيد	strong
+78:13:0	0	VA-ARA0020	وَ	and
+78:13:0	1	VA-ARA0017	جَعَلَ	make
+78:14:0	0	VA-ARA0020	وَ	and
+78:14:1	0	VA-ARA0039	مِن	from
+78:15:0	0	VA-ARA0043	لِ	so that
+78:15:0	1	VA-ARA0044	أَخْرَجَ	bring out
+78:15:1	0	VA-ARA0045	بِ	with
+78:15:1	1	VA-ARA0009	هُوَ	it
+78:15:3	0	VA-ARA0020	وَ	and
+78:15:3	1	VA-ARA0047	نَبَات	vegetation
+78:16:0	0	VA-ARA0020	وَ	and
+78:16:1	0	VA-ARA0049	لِفّ	dense
+78:17:0	0	VA-ARA0050	إِنَّ	indeed
+78:17:2	0	VA-ARA0052	فَصْل	decision
+78:18:3	0	VA-ARA0056	صُور	trumpet
+78:18:4	0	VA-ARA0057	فَ	then
+78:18:5	0	VA-ARA0059	فَوْج	crowd
+78:19:0	0	VA-ARA0020	وَ	and
+78:19:1	0	VA-ARA0061	سَمَاء	sky
+78:19:2	0	VA-ARA0057	فَ	so
+78:19:3	0	VA-ARA0062	بَاب	gate
+78:20:0	0	VA-ARA0020	وَ	and
+78:20:0	1	VA-ARA0063	سَيَّرَ	set going
+78:20:2	0	VA-ARA0057	فَ	so
+78:21:0	0	VA-ARA0050	إِنَّ	indeed
+78:21:3	0	VA-ARA0066	مِرْصَاد	lookout place
+78:22:0	0	VA-ARA0043	لِ	for
+78:23:0	0	VA-ARA0069	لَابِث	staying
+78:23:1	1	VA-ARA0070	هِيَ	it
+78:24:0	0	VA-ARA0072	لَا	not
+78:24:2	1	VA-ARA0070	هِيَ	it
+78:24:4	0	VA-ARA0020	وَ	and
+78:24:4	1	VA-ARA0072	لَا	no
+78:25:0	0	VA-ARA0076	إِلَّا	except
+78:25:2	0	VA-ARA0020	وَ	and
+78:26:0	0	VA-ARA0079	جَزَاء	recompense
+78:26:1	0	VA-ARA0080	وِفَاق	fitting
+78:27:0	0	VA-ARA0050	إِنَّ	indeed
+78:27:0	1	VA-ARA0007	هُمْ	they
+78:27:2	0	VA-ARA0072	لَا	not
+78:27:3	0	VA-ARA0081	رَجَا	expect
+78:27:4	0	VA-ARA0082	حِسَاب	reckoning
+78:28:0	0	VA-ARA0020	وَ	and
+78:28:0	1	VA-ARA0083	كَذَّبَ	deny
+78:28:1	0	VA-ARA0045	بِ	with
+78:28:1	1	VA-ARA0084	آيَة	sign
+78:28:1	2	VA-ARA0085	نَحْنُ	our
+78:29:0	0	VA-ARA0020	وَ	and
+78:29:0	1	VA-ARA0087	كُلّ	every
+78:29:2	0	VA-ARA0089	أَحْصَى	record
+78:29:2	1	VA-ARA0009	هُوَ	it
+78:29:3	0	VA-ARA0090	كِتَاب	record
+78:30:0	0	VA-ARA0057	فَ	so
+78:30:1	0	VA-ARA0057	فَ	so
+78:30:2	0	VA-ARA0092	زَادَ	increase
+78:30:2	1	VA-ARA0024	أَنْتُمْ	you
+78:30:3	0	VA-ARA0076	إِلَّا	except
+78:31:0	0	VA-ARA0050	إِنَّ	indeed
+78:31:1	0	VA-ARA0043	لِ	for
+78:31:2	0	VA-ARA0095	مَفَاز	success
+78:32:1	0	VA-ARA0020	وَ	and
+78:32:1	1	VA-ARA0097	عِنَب	vine
+78:33:0	0	VA-ARA0020	وَ	and
+78:34:0	0	VA-ARA0020	وَ	and
+78:34:1	0	VA-ARA0101	دِهَاق	full
+78:35:0	0	VA-ARA0072	لَا	not
+78:35:2	1	VA-ARA0070	هِيَ	it
+78:35:4	0	VA-ARA0020	وَ	and
+78:35:4	1	VA-ARA0072	لَا	no
+78:36:0	0	VA-ARA0079	جَزَاء	recompense
+78:36:1	0	VA-ARA0039	مِن	from
+78:36:2	1	VA-ARA0105	أَنْتَ	your
+78:36:4	0	VA-ARA0082	حِسَاب	sufficient, or by account (both readings)
+78:37:1	0	VA-ARA0061	سَمَاء	heaven
+78:37:2	0	VA-ARA0020	وَ	and
+78:37:2	1	VA-ARA0018	أَرْض	earth
+78:37:3	0	VA-ARA0020	وَ	and
+78:37:3	1	VA-ARA0002	مَا	that which
+78:37:4	1	VA-ARA0108	هُمَا	them two
+78:37:6	0	VA-ARA0072	لَا	not
+78:37:7	0	VA-ARA0110	مَلَكَ	have power over
+78:37:8	0	VA-ARA0039	مِن	from
+78:37:8	1	VA-ARA0009	هُوَ	him
+78:37:9	0	VA-ARA0111	خِطَاب	speech
+78:38:3	0	VA-ARA0020	وَ	and
+78:38:4	0	VA-ARA0115	صَفّ	row
+78:38:5	0	VA-ARA0072	لَا	not
+78:38:7	0	VA-ARA0076	إِلَّا	except
+78:38:8	0	VA-ARA0117	مَن	whoever
+78:38:9	0	VA-ARA0118	أَذِنَ	permit
+78:38:10	0	VA-ARA0043	لِ	to
+78:38:10	1	VA-ARA0009	هُوَ	him
+78:38:12	0	VA-ARA0020	وَ	and
+78:38:13	0	VA-ARA0120	صَوَاب	what is right
+78:39:0	0	VA-ARA0121	ذَٰلِكَ	that
+78:39:2	0	VA-ARA0122	حَقّ	true
+78:39:3	0	VA-ARA0057	فَ	so
+78:39:3	1	VA-ARA0117	مَن	whoever
+78:39:4	0	VA-ARA0123	شَاءَ	will
+78:39:6	0	VA-ARA0125	إِلَى	to
+78:39:7	1	VA-ARA0009	هُوَ	his
+78:40:0	0	VA-ARA0050	إِنَّ	indeed
+78:40:0	1	VA-ARA0085	نَحْنُ	we
+78:40:1	1	VA-ARA0024	أَنْتُمْ	you
+78:40:5	0	VA-ARA0128	نَظَرَ	see
+78:40:6	0	VA-ARA0129	مَرْء	man
+78:40:7	0	VA-ARA0002	مَا	what
+78:40:9	1	VA-ARA0009	هُوَ	his
+78:40:10	0	VA-ARA0020	وَ	and
+78:40:12	1	VA-ARA0134	لَيْتَ	would that
+78:40:12	2	VA-ARA0135	أَنَا	I
+79:1:0	0	VA-ARA0020	وَ	by (oath)
+79:2:0	0	VA-ARA0020	وَ	by (oath)
+79:3:0	0	VA-ARA0020	وَ	by (oath)
+79:3:1	0	VA-ARA0142	سَبْح	gliding
+79:4:0	0	VA-ARA0057	فَ	then
+79:5:0	0	VA-ARA0057	فَ	then
+79:5:1	0	VA-ARA0146	أَمْر	affair
+79:6:1	0	VA-ARA0147	رَجَفَ	quake
+79:7:0	1	VA-ARA0070	هِيَ	it
+79:8:1	1	VA-ARA0152	إِذ	then
+79:8:2	0	VA-ARA0153	وَاجِف	pounding
+79:9:0	0	VA-ARA0154	بَصَر	eyes
+79:9:0	1	VA-ARA0070	هِيَ	their
+79:10:1	1	VA-ARA0050	إِنَّ	indeed
+79:10:1	2	VA-ARA0085	نَحْنُ	we
+79:10:2	0	VA-ARA0156	لَ	surely
+79:11:0	1	VA-ARA0159	إِذَا	when
+79:11:3	0	VA-ARA0161	نَخِر	decayed
+79:12:1	0	VA-ARA0121	ذَٰلِكَ	that
+79:12:2	0	VA-ARA0162	إِذًا	then
+79:12:4	0	VA-ARA0164	خَاسِر	losing
+79:13:0	0	VA-ARA0057	فَ	so
+79:13:0	1	VA-ARA0050	إِنَّ	only
+79:13:0	2	VA-ARA0002	مَا	only
+79:13:1	0	VA-ARA0070	هِيَ	it
+79:13:2	0	VA-ARA0165	زَجْرَة	shout
+79:14:0	0	VA-ARA0057	فَ	and
+79:14:0	1	VA-ARA0159	إِذَا	suddenly
+79:14:1	0	VA-ARA0007	هُمْ	they
+79:14:2	0	VA-ARA0045	بِ	in
+79:15:1	1	VA-ARA0105	أَنْتَ	you
+79:15:2	0	VA-ARA0169	حَدِيث	story
+79:16:0	0	VA-ARA0152	إِذ	when
+79:16:1	1	VA-ARA0009	هُوَ	him
+79:16:2	1	VA-ARA0009	هُوَ	his
+79:16:3	0	VA-ARA0045	بِ	in
+79:16:4	0	VA-ARA0173	مُقَدَّس	holy
+79:17:1	0	VA-ARA0125	إِلَى	to
+79:17:3	0	VA-ARA0050	إِنَّ	indeed
+79:17:3	1	VA-ARA0009	هُوَ	he
+79:17:4	0	VA-ARA0177	طَغَى	transgress
+79:18:0	0	VA-ARA0057	فَ	and
+79:18:2	0	VA-ARA0043	لِ	for
+79:18:2	1	VA-ARA0105	أَنْتَ	you
+79:18:3	0	VA-ARA0125	إِلَى	to
+79:18:4	0	VA-ARA0178	أَن	to
+79:18:5	0	VA-ARA0179	تَزَكَّى	purify oneself
+79:19:0	0	VA-ARA0020	وَ	and
+79:19:0	2	VA-ARA0105	أَنْتَ	you
+79:19:1	0	VA-ARA0125	إِلَى	to
+79:19:2	1	VA-ARA0105	أَنْتَ	your
+79:19:3	0	VA-ARA0057	فَ	so
+79:20:0	0	VA-ARA0057	فَ	so
+79:20:0	2	VA-ARA0009	هُوَ	him
+79:20:1	0	VA-ARA0084	آيَة	sign
+79:20:2	0	VA-ARA0183	أَكْبَر	greatest
+79:21:0	0	VA-ARA0057	فَ	then
+79:21:0	1	VA-ARA0083	كَذَّبَ	deny
+79:21:1	0	VA-ARA0020	وَ	and
+79:22:1	0	VA-ARA0185	أَدْبَرَ	turn away
+79:22:2	0	VA-ARA0186	سَعَى	hasten
+79:23:0	0	VA-ARA0057	فَ	then
+79:23:1	0	VA-ARA0057	فَ	and
+79:24:0	0	VA-ARA0057	فَ	and
+79:24:1	0	VA-ARA0135	أَنَا	I
+79:24:2	1	VA-ARA0024	أَنْتُمْ	your
+79:25:0	0	VA-ARA0057	فَ	so
+79:25:0	1	VA-ARA0189	أَخَذَ	seize
+79:25:0	2	VA-ARA0009	هُوَ	him
+79:25:4	0	VA-ARA0020	وَ	and
+79:25:4	1	VA-ARA0193	أَوَّل	first
+79:26:0	0	VA-ARA0050	إِنَّ	indeed
+79:26:2	0	VA-ARA0121	ذَٰلِكَ	that
+79:26:3	0	VA-ARA0156	لَ	surely
+79:26:3	1	VA-ARA0194	عِبْرَة	lesson
+79:26:4	0	VA-ARA0043	لِ	for
+79:26:4	1	VA-ARA0117	مَن	whoever
+79:27:0	1	VA-ARA0024	أَنْتُمْ	you
+79:27:1	0	VA-ARA0195	أَشَدّ	harder
+79:27:4	0	VA-ARA0061	سَمَاء	sky
+79:27:5	1	VA-ARA0070	هِيَ	it
+79:28:1	0	VA-ARA0199	سَمْك	height
+79:28:1	1	VA-ARA0070	هِيَ	its
+79:28:2	0	VA-ARA0057	فَ	and
+79:28:2	1	VA-ARA0200	سَوَّى	fashion
+79:28:2	2	VA-ARA0070	هِيَ	it
+79:29:0	0	VA-ARA0020	وَ	and
+79:29:1	1	VA-ARA0070	هِيَ	its
+79:29:2	0	VA-ARA0020	وَ	and
+79:29:2	1	VA-ARA0044	أَخْرَجَ	bring out
+79:29:3	0	VA-ARA0202	ضُحَى	daylight
+79:29:3	1	VA-ARA0070	هِيَ	its
+79:30:0	0	VA-ARA0020	وَ	and
+79:30:0	1	VA-ARA0018	أَرْض	earth
+79:30:2	0	VA-ARA0121	ذَٰلِكَ	that
+79:30:3	1	VA-ARA0070	هِيَ	it
+79:31:0	0	VA-ARA0044	أَخْرَجَ	bring out
+79:31:1	0	VA-ARA0039	مِن	from
+79:31:1	1	VA-ARA0070	هِيَ	it
+79:31:2	1	VA-ARA0070	هِيَ	its
+79:31:3	0	VA-ARA0020	وَ	and
+79:31:3	2	VA-ARA0070	هِيَ	its
+79:32:0	0	VA-ARA0020	وَ	and
+79:32:1	0	VA-ARA0206	أَرْسَى	make firm
+79:32:1	1	VA-ARA0070	هِيَ	them
+79:33:0	0	VA-ARA0207	مَتَاع	provision
+79:33:1	0	VA-ARA0043	لِ	for
+79:33:1	1	VA-ARA0024	أَنْتُمْ	you
+79:33:2	0	VA-ARA0020	وَ	and
+79:33:2	1	VA-ARA0043	لِ	for
+79:33:2	3	VA-ARA0024	أَنْتُمْ	your
+79:34:0	0	VA-ARA0057	فَ	so
+79:34:0	1	VA-ARA0159	إِذَا	when
+79:34:3	0	VA-ARA0183	أَكْبَر	greatest
+79:35:2	0	VA-ARA0212	إِنْسَان	man
+79:35:3	0	VA-ARA0002	مَا	what
+79:35:4	0	VA-ARA0186	سَعَى	strive
+79:36:0	0	VA-ARA0020	وَ	and
+79:36:2	0	VA-ARA0043	لِ	to
+79:36:2	1	VA-ARA0117	مَن	whoever
+79:37:0	0	VA-ARA0057	فَ	so
+79:37:1	0	VA-ARA0117	مَن	whoever
+79:37:2	0	VA-ARA0177	طَغَى	transgress
+79:38:0	0	VA-ARA0020	وَ	and
+79:38:2	0	VA-ARA0219	أَدْنَى	worldly
+79:39:0	0	VA-ARA0057	فَ	so
+79:39:0	1	VA-ARA0050	إِنَّ	indeed
+79:39:2	0	VA-ARA0070	هِيَ	it
+79:39:3	0	VA-ARA0220	مَأْوَى	abode
+79:40:0	0	VA-ARA0020	وَ	and
+79:40:1	0	VA-ARA0117	مَن	whoever
+79:40:3	0	VA-ARA0222	مَقَام	standing
+79:40:4	1	VA-ARA0009	هُوَ	his
+79:40:5	0	VA-ARA0020	وَ	and
+79:40:5	1	VA-ARA0223	نَهَى	restrain
+79:40:6	0	VA-ARA0224	نَفْس	soul
+79:40:7	0	VA-ARA0001	عَن	from
+79:40:8	0	VA-ARA0225	هَوَى	desire
+79:41:0	0	VA-ARA0057	فَ	so
+79:41:0	1	VA-ARA0050	إِنَّ	indeed
+79:41:2	0	VA-ARA0070	هِيَ	it
+79:41:3	0	VA-ARA0220	مَأْوَى	abode
+79:42:0	1	VA-ARA0105	أَنْتَ	you
+79:42:1	0	VA-ARA0001	عَن	about
+79:42:4	0	VA-ARA0229	مُرْسَى	arrival
+79:42:4	1	VA-ARA0070	هِيَ	its
+79:43:0	1	VA-ARA0002	مَا	what
+79:43:1	0	VA-ARA0105	أَنْتَ	you
+79:43:2	0	VA-ARA0039	مِن	of
+79:43:3	0	VA-ARA0230	ذِكْرَى	mention
+79:43:3	1	VA-ARA0070	هِيَ	its
+79:44:0	0	VA-ARA0125	إِلَى	to
+79:44:1	1	VA-ARA0105	أَنْتَ	your
+79:44:2	0	VA-ARA0231	مُنْتَهَى	final term
+79:44:2	1	VA-ARA0070	هِيَ	its
+79:45:0	0	VA-ARA0050	إِنَّ	only
+79:45:0	1	VA-ARA0002	مَا	only
+79:45:1	0	VA-ARA0105	أَنْتَ	you
+79:45:3	0	VA-ARA0117	مَن	whoever
+79:45:4	1	VA-ARA0070	هِيَ	it
+79:46:0	1	VA-ARA0007	هُمْ	they
+79:46:2	1	VA-ARA0070	هِيَ	it
+79:46:4	0	VA-ARA0234	لَبِثَ	stay
+79:46:5	0	VA-ARA0076	إِلَّا	except
+79:46:8	0	VA-ARA0202	ضُحَى	late morning
+79:46:8	1	VA-ARA0070	هِيَ	its
+80:1:1	0	VA-ARA0020	وَ	and
+80:2:0	0	VA-ARA0178	أَن	that
+80:2:1	1	VA-ARA0009	هُوَ	him
+80:3:0	0	VA-ARA0020	وَ	and
+80:3:0	1	VA-ARA0002	مَا	what
+80:3:1	1	VA-ARA0105	أَنْتَ	you
+80:3:2	1	VA-ARA0009	هُوَ	he
+80:3:3	0	VA-ARA0179	تَزَكَّى	grow pure
+80:4:2	0	VA-ARA0057	فَ	so
+80:4:2	2	VA-ARA0009	هُوَ	him
+80:4:3	0	VA-ARA0230	ذِكْرَى	reminder
+80:5:1	0	VA-ARA0117	مَن	whoever
+80:6:0	0	VA-ARA0057	فَ	so
+80:6:0	1	VA-ARA0105	أَنْتَ	you
+80:6:1	0	VA-ARA0043	لِ	to
+80:6:1	1	VA-ARA0009	هُوَ	him
+80:7:0	0	VA-ARA0020	وَ	and
+80:7:0	1	VA-ARA0002	مَا	not
+80:7:1	0	VA-ARA0245	عَلَى	upon
+80:7:1	1	VA-ARA0105	أَنْتَ	you
+80:7:2	0	VA-ARA0178	أَن	that
+80:7:2	1	VA-ARA0072	لَا	not
+80:7:3	0	VA-ARA0179	تَزَكَّى	grow pure
+80:8:0	0	VA-ARA0020	وَ	and
+80:8:1	0	VA-ARA0117	مَن	whoever
+80:8:2	1	VA-ARA0105	أَنْتَ	you
+80:8:3	0	VA-ARA0186	سَعَى	hasten
+80:9:0	0	VA-ARA0020	وَ	and
+80:9:0	1	VA-ARA0009	هُوَ	he
+80:10:0	0	VA-ARA0057	فَ	so
+80:10:0	1	VA-ARA0105	أَنْتَ	you
+80:10:1	0	VA-ARA0001	عَن	from
+80:10:1	1	VA-ARA0009	هُوَ	him
+80:11:0	0	VA-ARA0011	كَلَّا	no indeed
+80:11:1	0	VA-ARA0050	إِنَّ	indeed
+80:11:1	1	VA-ARA0070	هِيَ	it
+80:12:0	0	VA-ARA0057	فَ	so
+80:12:0	1	VA-ARA0117	مَن	whoever
+80:12:1	0	VA-ARA0123	شَاءَ	will
+80:12:2	1	VA-ARA0009	هُوَ	it
+80:13:1	0	VA-ARA0249	صَحِيفَة	page
+80:14:0	0	VA-ARA0251	مَرْفُوع	exalted
+80:15:0	0	VA-ARA0045	بِ	by
+80:16:1	0	VA-ARA0255	بَارّ	righteous
+80:17:1	0	VA-ARA0212	إِنْسَان	man
+80:17:2	0	VA-ARA0002	مَا	how
+80:17:3	1	VA-ARA0009	هُوَ	him
+80:18:0	0	VA-ARA0039	مِن	from
+80:18:1	0	VA-ARA0258	أَيّ	what
+80:18:3	1	VA-ARA0009	هُوَ	him
+80:19:0	0	VA-ARA0039	مِن	from
+80:19:2	1	VA-ARA0009	هُوَ	him
+80:19:3	0	VA-ARA0057	فَ	then
+80:19:3	1	VA-ARA0260	قَدَّرَ	measure out
+80:19:3	2	VA-ARA0009	هُوَ	him
+80:20:1	0	VA-ARA0261	سَبِيل	way
+80:20:2	1	VA-ARA0009	هُوَ	it
+80:21:1	1	VA-ARA0009	هُوَ	him
+80:21:2	0	VA-ARA0057	فَ	then
+80:21:2	2	VA-ARA0009	هُوَ	him
+80:22:1	0	VA-ARA0159	إِذَا	when
+80:22:2	0	VA-ARA0123	شَاءَ	will
+80:22:3	0	VA-ARA0265	أَنْشَرَ	raise up
+80:22:3	1	VA-ARA0009	هُوَ	him
+80:23:0	0	VA-ARA0011	كَلَّا	no indeed
+80:23:1	0	VA-ARA0266	لَمَّا	not yet
+80:23:2	0	VA-ARA0267	قَضَى	carry out
+80:23:3	0	VA-ARA0002	مَا	what
+80:23:4	1	VA-ARA0009	هُوَ	him
+80:24:0	0	VA-ARA0057	فَ	so
+80:24:0	1	VA-ARA0043	لِ	let
+80:24:0	2	VA-ARA0128	نَظَرَ	look
+80:24:1	0	VA-ARA0212	إِنْسَان	man
+80:24:2	0	VA-ARA0125	إِلَى	to
+80:24:3	1	VA-ARA0009	هُوَ	his
+80:25:0	1	VA-ARA0085	نَحْنُ	we
+80:26:2	0	VA-ARA0018	أَرْض	earth
+80:27:0	0	VA-ARA0057	فَ	then
+80:27:1	1	VA-ARA0070	هِيَ	it
+80:28:0	0	VA-ARA0020	وَ	and
+80:28:0	1	VA-ARA0097	عِنَب	grape
+80:28:1	0	VA-ARA0020	وَ	and
+80:29:0	0	VA-ARA0020	وَ	and
+80:29:1	0	VA-ARA0020	وَ	and
+80:30:0	0	VA-ARA0020	وَ	and
+80:30:1	0	VA-ARA0279	أَغْلَب	dense
+80:31:0	0	VA-ARA0020	وَ	and
+80:31:1	0	VA-ARA0020	وَ	and
+80:31:1	1	VA-ARA0281	أَبّ	grass
+80:32:0	0	VA-ARA0207	مَتَاع	provision
+80:32:1	0	VA-ARA0043	لِ	for
+80:32:1	1	VA-ARA0024	أَنْتُمْ	you
+80:32:2	0	VA-ARA0020	وَ	and
+80:32:2	1	VA-ARA0043	لِ	for
+80:32:2	3	VA-ARA0024	أَنْتُمْ	your
+80:33:0	0	VA-ARA0057	فَ	so
+80:33:0	1	VA-ARA0159	إِذَا	when
+80:34:2	0	VA-ARA0129	مَرْء	man
+80:34:3	0	VA-ARA0039	مِن	from
+80:34:4	1	VA-ARA0009	هُوَ	his
+80:35:0	0	VA-ARA0020	وَ	and
+80:35:0	2	VA-ARA0009	هُوَ	his
+80:35:1	0	VA-ARA0020	وَ	and
+80:35:1	2	VA-ARA0009	هُوَ	his
+80:36:0	0	VA-ARA0020	وَ	and
+80:36:0	1	VA-ARA0287	صَاحِبَة	wife
+80:36:0	2	VA-ARA0009	هُوَ	his
+80:36:1	0	VA-ARA0020	وَ	and
+80:36:1	2	VA-ARA0009	هُوَ	his
+80:37:0	0	VA-ARA0043	لِ	for
+80:37:0	1	VA-ARA0087	كُلّ	every
+80:37:1	0	VA-ARA0129	مَرْء	man
+80:37:2	0	VA-ARA0039	مِن	of
+80:37:2	1	VA-ARA0007	هُمْ	them
+80:37:3	1	VA-ARA0152	إِذ	then
+80:37:4	0	VA-ARA0289	شَأْن	concern
+80:37:5	0	VA-ARA0290	أَغْنَى	occupy fully
+80:37:5	1	VA-ARA0009	هُوَ	him
+80:38:1	1	VA-ARA0152	إِذ	then
+80:38:2	0	VA-ARA0292	مُسْفِر	bright
+80:40:0	0	VA-ARA0020	وَ	and
+80:40:1	1	VA-ARA0152	إِذ	then
+80:40:2	0	VA-ARA0245	عَلَى	upon
+80:40:2	1	VA-ARA0070	هِيَ	them
+80:41:0	0	VA-ARA0296	رَهِقَ	cover
+80:41:0	1	VA-ARA0070	هِيَ	them
+80:41:1	0	VA-ARA0297	قَتَرَة	darkness
+80:42:0	0	VA-ARA0121	ذَٰلِكَ	those
+80:42:1	0	VA-ARA0007	هُمْ	they
+80:42:3	0	VA-ARA0298	فَاجِر	wicked
+81:1:0	0	VA-ARA0159	إِذَا	when
+81:1:2	0	VA-ARA0300	كَوَّرَ	wrap up
+81:2:0	0	VA-ARA0020	وَ	and
+81:2:0	1	VA-ARA0159	إِذَا	when
+81:2:2	0	VA-ARA0302	اِنْكَدَرَ	fall
+81:3:0	0	VA-ARA0020	وَ	and
+81:3:0	1	VA-ARA0159	إِذَا	when
+81:3:2	0	VA-ARA0063	سَيَّرَ	set going
+81:4:0	0	VA-ARA0020	وَ	and
+81:4:0	1	VA-ARA0159	إِذَا	when
+81:4:2	0	VA-ARA0304	عَطَّلَ	leave untended
+81:5:0	0	VA-ARA0020	وَ	and
+81:5:0	1	VA-ARA0159	إِذَا	when
+81:6:0	0	VA-ARA0020	وَ	and
+81:6:0	1	VA-ARA0159	إِذَا	when
+81:6:2	0	VA-ARA0307	سَجَّرَ	fill
+81:7:0	0	VA-ARA0020	وَ	and
+81:7:0	1	VA-ARA0159	إِذَا	when
+81:7:1	0	VA-ARA0224	نَفْس	soul
+81:7:2	0	VA-ARA0308	زَوَّجَ	pair
+81:8:0	0	VA-ARA0020	وَ	and
+81:8:0	1	VA-ARA0159	إِذَا	when
+81:9:0	0	VA-ARA0045	بِ	for
+81:9:0	1	VA-ARA0258	أَيّ	what
+81:9:1	0	VA-ARA0310	ذَنْب	sin
+81:10:0	0	VA-ARA0020	وَ	and
+81:10:0	1	VA-ARA0159	إِذَا	when
+81:10:1	0	VA-ARA0249	صَحِيفَة	page
+81:10:2	0	VA-ARA0311	نَشَرَ	spread open
+81:11:0	0	VA-ARA0020	وَ	and
+81:11:0	1	VA-ARA0159	إِذَا	when
+81:11:1	0	VA-ARA0061	سَمَاء	sky
+81:12:0	0	VA-ARA0020	وَ	and
+81:12:0	1	VA-ARA0159	إِذَا	when
+81:12:2	0	VA-ARA0313	سَعَّرَ	set blazing
+81:13:0	0	VA-ARA0020	وَ	and
+81:13:0	1	VA-ARA0159	إِذَا	when
+81:14:1	0	VA-ARA0224	نَفْس	soul
+81:14:2	0	VA-ARA0002	مَا	what
+81:14:3	0	VA-ARA0315	أَحْضَرَ	bring
+81:15:0	0	VA-ARA0057	فَ	so
+81:15:0	1	VA-ARA0072	لَا	no
+81:15:2	0	VA-ARA0045	بِ	by (oath)
+81:15:2	1	VA-ARA0317	خَانِس	receding
+81:16:0	0	VA-ARA0318	جَارِي	running
+81:16:1	0	VA-ARA0319	كَانِس	hiding
+81:17:0	0	VA-ARA0020	وَ	by (oath)
+81:17:1	0	VA-ARA0159	إِذَا	when
+81:17:2	0	VA-ARA0320	عَسْعَسَ	depart
+81:18:0	0	VA-ARA0020	وَ	by (oath)
+81:18:1	0	VA-ARA0159	إِذَا	when
+81:19:0	0	VA-ARA0050	إِنَّ	indeed
+81:19:0	1	VA-ARA0009	هُوَ	it
+81:19:1	0	VA-ARA0156	لَ	surely
+81:19:1	1	VA-ARA0323	قَوْل	word
+81:20:0	0	VA-ARA0325	ذُو	possessor
+81:20:1	0	VA-ARA0326	قُوَّة	strength
+81:20:2	0	VA-ARA0327	عِنْدَ	with
+81:20:3	0	VA-ARA0325	ذُو	possessor
+81:20:5	0	VA-ARA0329	مَكِين	established
+81:21:2	0	VA-ARA0332	أَمِين	trustworthy
+81:22:0	0	VA-ARA0020	وَ	and
+81:22:0	1	VA-ARA0002	مَا	not
+81:22:1	1	VA-ARA0024	أَنْتُمْ	your
+81:22:2	0	VA-ARA0045	بِ	(stresses the not)
+81:22:2	1	VA-ARA0334	مَجْنُون	mad
+81:23:0	0	VA-ARA0020	وَ	and
+81:23:0	1	VA-ARA0156	لَ	surely
+81:23:0	2	VA-ARA0335	قَد	indeed
+81:23:1	1	VA-ARA0009	هُوَ	him
+81:23:2	0	VA-ARA0045	بِ	on
+81:24:0	0	VA-ARA0020	وَ	and
+81:24:0	1	VA-ARA0002	مَا	not
+81:24:1	0	VA-ARA0009	هُوَ	he
+81:24:2	0	VA-ARA0245	عَلَى	with regard to
+81:24:4	0	VA-ARA0045	بِ	(stresses the not)
+81:24:4	1	VA-ARA0339	ضَنِين	withholding
+81:25:0	0	VA-ARA0020	وَ	and
+81:25:0	1	VA-ARA0002	مَا	not
+81:25:1	0	VA-ARA0009	هُوَ	it
+81:25:2	0	VA-ARA0045	بِ	(stresses the not)
+81:25:2	1	VA-ARA0323	قَوْل	word
+81:25:3	0	VA-ARA0340	شَيْطَان	devil
+81:25:4	0	VA-ARA0341	رَجِيم	cursed
+81:26:0	0	VA-ARA0057	فَ	so
+81:27:0	0	VA-ARA0343	إِن	not
+81:27:1	0	VA-ARA0009	هُوَ	it
+81:27:2	0	VA-ARA0076	إِلَّا	except
+81:27:3	0	VA-ARA0344	ذِكْر	reminder
+81:27:4	0	VA-ARA0043	لِ	to
+81:28:0	0	VA-ARA0043	لِ	to
+81:28:0	1	VA-ARA0117	مَن	whoever
+81:28:1	0	VA-ARA0123	شَاءَ	will
+81:28:2	0	VA-ARA0039	مِن	of
+81:28:2	1	VA-ARA0024	أَنْتُمْ	you
+81:28:3	0	VA-ARA0178	أَن	to
+81:28:4	0	VA-ARA0346	اِسْتَقَامَ	go straight
+81:29:0	0	VA-ARA0020	وَ	and
+81:29:0	1	VA-ARA0002	مَا	not
+81:29:1	0	VA-ARA0123	شَاءَ	will
+81:29:2	0	VA-ARA0076	إِلَّا	except
+81:29:3	0	VA-ARA0178	أَن	that
+81:29:4	0	VA-ARA0123	شَاءَ	will
+82:1:0	0	VA-ARA0159	إِذَا	when
+82:1:1	0	VA-ARA0061	سَمَاء	sky
+82:2:0	0	VA-ARA0020	وَ	and
+82:2:0	1	VA-ARA0159	إِذَا	when
+82:2:1	0	VA-ARA0348	كَوْكَب	star
+82:3:0	0	VA-ARA0020	وَ	and
+82:3:0	1	VA-ARA0159	إِذَا	when
+82:4:0	0	VA-ARA0020	وَ	and
+82:4:0	1	VA-ARA0159	إِذَا	when
+82:4:2	0	VA-ARA0352	بَعْثَرَ	overturn
+82:5:1	0	VA-ARA0224	نَفْس	soul
+82:5:2	0	VA-ARA0002	مَا	what
+82:5:4	0	VA-ARA0020	وَ	and
+82:5:4	1	VA-ARA0353	أَخَّرَ	leave behind
+82:6:1	0	VA-ARA0212	إِنْسَان	man
+82:6:2	0	VA-ARA0002	مَا	what
+82:6:3	1	VA-ARA0105	أَنْتَ	you
+82:6:4	0	VA-ARA0045	بِ	about
+82:6:4	2	VA-ARA0105	أَنْتَ	your
+82:7:0	0	VA-ARA0006	ٱلَّذِي	who
+82:7:1	1	VA-ARA0105	أَنْتَ	you
+82:7:2	0	VA-ARA0057	فَ	then
+82:7:2	1	VA-ARA0200	سَوَّى	fashion
+82:7:2	2	VA-ARA0105	أَنْتَ	you
+82:7:3	0	VA-ARA0057	فَ	then
+82:7:3	1	VA-ARA0356	عَدَلَ	proportion
+82:7:3	2	VA-ARA0105	أَنْتَ	you
+82:8:1	0	VA-ARA0258	أَيّ	which
+82:8:2	0	VA-ARA0357	صُورَة	form
+82:8:3	0	VA-ARA0002	مَا	whatever
+82:8:4	0	VA-ARA0123	شَاءَ	will
+82:8:5	0	VA-ARA0358	رَكَّبَ	assemble
+82:8:5	1	VA-ARA0105	أَنْتَ	you
+82:9:0	0	VA-ARA0011	كَلَّا	no indeed
+82:9:1	0	VA-ARA0359	بَل	rather
+82:9:2	0	VA-ARA0083	كَذَّبَ	deny
+82:9:3	0	VA-ARA0045	بِ	(marks what is denied)
+82:9:3	1	VA-ARA0360	دِين	judgment
+82:10:0	0	VA-ARA0020	وَ	and
+82:10:0	1	VA-ARA0050	إِنَّ	indeed
+82:10:1	0	VA-ARA0245	عَلَى	upon
+82:10:1	1	VA-ARA0024	أَنْتُمْ	you
+82:10:2	0	VA-ARA0156	لَ	surely
+82:10:2	1	VA-ARA0361	حَافِظ	guardian
+82:12:1	0	VA-ARA0002	مَا	what
+82:13:0	0	VA-ARA0050	إِنَّ	indeed
+82:13:1	0	VA-ARA0364	بَرّ	righteous
+82:13:2	0	VA-ARA0156	لَ	surely
+82:13:3	0	VA-ARA0365	نَعِيم	bliss
+82:14:0	0	VA-ARA0020	وَ	and
+82:14:0	1	VA-ARA0050	إِنَّ	indeed
+82:14:1	0	VA-ARA0298	فَاجِر	wicked
+82:14:2	0	VA-ARA0156	لَ	surely
+82:15:0	0	VA-ARA0366	صَلِيَ	burn in
+82:15:0	1	VA-ARA0070	هِيَ	it
+82:15:2	0	VA-ARA0360	دِين	judgment
+82:16:0	0	VA-ARA0020	وَ	and
+82:16:0	1	VA-ARA0002	مَا	not
+82:16:1	0	VA-ARA0007	هُمْ	they
+82:16:2	0	VA-ARA0001	عَن	from
+82:16:2	1	VA-ARA0070	هِيَ	it
+82:16:3	0	VA-ARA0045	بِ	(stresses the not)
+82:17:0	0	VA-ARA0020	وَ	and
+82:17:0	1	VA-ARA0002	مَا	what
+82:17:1	1	VA-ARA0105	أَنْتَ	you
+82:17:2	0	VA-ARA0002	مَا	what
+82:17:4	0	VA-ARA0360	دِين	judgment
+82:18:1	0	VA-ARA0002	مَا	what
+82:18:2	1	VA-ARA0105	أَنْتَ	you
+82:18:3	0	VA-ARA0002	مَا	what
+82:18:5	0	VA-ARA0360	دِين	judgment
+82:19:1	0	VA-ARA0072	لَا	not
+82:19:2	0	VA-ARA0110	مَلَكَ	have power over
+82:19:3	0	VA-ARA0224	نَفْس	soul
+82:19:4	0	VA-ARA0043	لِ	for
+82:19:4	1	VA-ARA0224	نَفْس	soul
+82:19:6	0	VA-ARA0020	وَ	and
+82:19:6	1	VA-ARA0146	أَمْر	command
+82:19:7	1	VA-ARA0152	إِذ	then
+82:19:8	0	VA-ARA0043	لِ	to
+83:1:1	0	VA-ARA0043	لِ	to
+83:2:0	0	VA-ARA0006	ٱلَّذِي	who
+83:2:1	0	VA-ARA0159	إِذَا	when
+83:2:3	0	VA-ARA0245	عَلَى	from
+83:2:4	0	VA-ARA0371	نَاس	people
+83:3:0	0	VA-ARA0020	وَ	and
+83:3:0	1	VA-ARA0159	إِذَا	when
+83:3:1	1	VA-ARA0007	هُمْ	them
+83:3:3	1	VA-ARA0007	هُمْ	them
+83:3:4	0	VA-ARA0375	أَخْسَرَ	give short
+83:4:0	1	VA-ARA0072	لَا	not
+83:4:1	0	VA-ARA0376	ظَنَّ	think
+83:4:2	0	VA-ARA0121	ذَٰلِكَ	those
+83:4:3	1	VA-ARA0007	هُمْ	they
+83:4:4	0	VA-ARA0377	مَبْعُوث	raised
+83:5:0	0	VA-ARA0043	لِ	for
+83:6:2	0	VA-ARA0371	نَاس	mankind
+83:6:3	0	VA-ARA0043	لِ	for
+83:7:0	0	VA-ARA0011	كَلَّا	no indeed
+83:7:1	0	VA-ARA0050	إِنَّ	indeed
+83:7:2	0	VA-ARA0090	كِتَاب	record
+83:7:3	0	VA-ARA0298	فَاجِر	wicked
+83:7:4	0	VA-ARA0156	لَ	surely
+83:8:0	0	VA-ARA0020	وَ	and
+83:8:0	1	VA-ARA0002	مَا	what
+83:8:1	1	VA-ARA0105	أَنْتَ	you
+83:8:2	0	VA-ARA0002	مَا	what
+83:9:0	0	VA-ARA0090	كِتَاب	record
+83:9:1	0	VA-ARA0379	مَرْقُوم	inscribed
+83:10:1	1	VA-ARA0152	إِذ	then
+83:10:2	0	VA-ARA0043	لِ	to
+83:11:0	0	VA-ARA0006	ٱلَّذِي	who
+83:11:1	0	VA-ARA0083	كَذَّبَ	deny
+83:11:2	0	VA-ARA0045	بِ	(marks what is denied)
+83:11:3	0	VA-ARA0360	دِين	judgment
+83:12:0	0	VA-ARA0020	وَ	and
+83:12:0	1	VA-ARA0002	مَا	not
+83:12:1	0	VA-ARA0083	كَذَّبَ	deny
+83:12:2	0	VA-ARA0045	بِ	(marks what is denied)
+83:12:2	1	VA-ARA0009	هُوَ	it
+83:12:3	0	VA-ARA0076	إِلَّا	except
+83:12:4	0	VA-ARA0087	كُلّ	every
+83:13:0	0	VA-ARA0159	إِذَا	when
+83:13:1	0	VA-ARA0383	تَلَا	recite
+83:13:2	0	VA-ARA0245	عَلَى	to
+83:13:2	1	VA-ARA0009	هُوَ	him
+83:13:3	0	VA-ARA0084	آيَة	verse
+83:13:3	1	VA-ARA0085	نَحْنُ	our
+83:13:5	0	VA-ARA0384	أُسْطُورَة	tale
+83:13:6	0	VA-ARA0193	أَوَّل	former
+83:14:0	0	VA-ARA0011	كَلَّا	no indeed
+83:14:1	0	VA-ARA0359	بَل	rather
+83:14:2	0	VA-ARA0385	رَانَ	cover
+83:14:3	0	VA-ARA0245	عَلَى	upon
+83:14:4	1	VA-ARA0007	هُمْ	their
+83:14:5	0	VA-ARA0002	مَا	that which
+83:15:0	0	VA-ARA0011	كَلَّا	no indeed
+83:15:1	0	VA-ARA0050	إِنَّ	indeed
+83:15:1	1	VA-ARA0007	هُمْ	they
+83:15:2	0	VA-ARA0001	عَن	from
+83:15:3	1	VA-ARA0007	هُمْ	their
+83:15:4	1	VA-ARA0152	إِذ	then
+83:15:5	0	VA-ARA0156	لَ	surely
+83:15:5	1	VA-ARA0387	مَحْجُوب	veiled
+83:16:1	0	VA-ARA0050	إِنَّ	indeed
+83:16:1	1	VA-ARA0007	هُمْ	they
+83:16:2	0	VA-ARA0156	لَ	surely
+83:16:2	1	VA-ARA0388	صَالِي	entering
+83:17:2	0	VA-ARA0389	هَٰذَا	this
+83:17:3	0	VA-ARA0006	ٱلَّذِي	which
+83:17:5	0	VA-ARA0045	بِ	(marks what is denied)
+83:17:5	1	VA-ARA0009	هُوَ	it
+83:17:6	0	VA-ARA0083	كَذَّبَ	deny
+83:18:0	0	VA-ARA0011	كَلَّا	no indeed
+83:18:1	0	VA-ARA0050	إِنَّ	indeed
+83:18:2	0	VA-ARA0090	كِتَاب	record
+83:18:3	0	VA-ARA0364	بَرّ	righteous
+83:18:4	0	VA-ARA0156	لَ	surely
+83:19:0	0	VA-ARA0020	وَ	and
+83:19:0	1	VA-ARA0002	مَا	what
+83:19:1	1	VA-ARA0105	أَنْتَ	you
+83:19:2	0	VA-ARA0002	مَا	what
+83:20:0	0	VA-ARA0090	كِتَاب	record
+83:20:1	0	VA-ARA0379	مَرْقُوم	inscribed
+83:21:0	0	VA-ARA0391	شَهِدَ	witness
+83:21:0	1	VA-ARA0009	هُوَ	it
+83:22:0	0	VA-ARA0050	إِنَّ	indeed
+83:22:1	0	VA-ARA0364	بَرّ	righteous
+83:22:2	0	VA-ARA0156	لَ	surely
+83:22:3	0	VA-ARA0365	نَعِيم	bliss
+83:23:0	0	VA-ARA0245	عَلَى	on
+83:23:2	0	VA-ARA0128	نَظَرَ	look
+83:24:2	1	VA-ARA0007	هُمْ	their
+83:24:4	0	VA-ARA0365	نَعِيم	bliss
+83:25:1	0	VA-ARA0039	مِن	from
+83:26:0	0	VA-ARA0399	خِتَام	seal
+83:26:0	1	VA-ARA0009	هُوَ	its
+83:26:2	0	VA-ARA0020	وَ	and
+83:26:3	0	VA-ARA0121	ذَٰلِكَ	that
+83:26:4	0	VA-ARA0057	فَ	so
+83:26:4	1	VA-ARA0043	لِ	let
+83:26:4	2	VA-ARA0401	تَنَافَسَ	compete
+83:27:0	0	VA-ARA0020	وَ	and
+83:27:0	2	VA-ARA0009	هُوَ	its
+83:27:1	0	VA-ARA0039	مِن	of
+83:28:0	0	VA-ARA0405	عَيْن	spring
+83:28:2	0	VA-ARA0045	بِ	from
+83:28:2	1	VA-ARA0070	هِيَ	it
+83:29:0	0	VA-ARA0050	إِنَّ	indeed
+83:29:1	0	VA-ARA0006	ٱلَّذِي	those who
+83:29:4	0	VA-ARA0039	مِن	at
+83:29:5	0	VA-ARA0006	ٱلَّذِي	those who
+83:29:6	0	VA-ARA0408	آمَنَ	believe
+83:30:0	0	VA-ARA0020	وَ	and
+83:30:0	1	VA-ARA0159	إِذَا	when
+83:30:2	0	VA-ARA0045	بِ	by
+83:30:2	1	VA-ARA0007	هُمْ	them
+83:31:0	0	VA-ARA0020	وَ	and
+83:31:0	1	VA-ARA0159	إِذَا	when
+83:31:1	0	VA-ARA0412	اِنْقَلَبَ	go back
+83:31:2	0	VA-ARA0125	إِلَى	to
+83:31:3	0	VA-ARA0413	أَهْل	family
+83:31:3	1	VA-ARA0007	هُمْ	their
+83:31:4	0	VA-ARA0412	اِنْقَلَبَ	go back
+83:31:5	0	VA-ARA0414	فَكِه	jesting
+83:32:0	0	VA-ARA0020	وَ	and
+83:32:0	1	VA-ARA0159	إِذَا	when
+83:32:1	1	VA-ARA0007	هُمْ	them
+83:32:3	0	VA-ARA0050	إِنَّ	indeed
+83:32:4	0	VA-ARA0389	هَٰذَا	these
+83:32:5	0	VA-ARA0156	لَ	surely
+83:32:5	1	VA-ARA0415	ضَالّ	astray
+83:33:0	0	VA-ARA0020	وَ	and
+83:33:0	1	VA-ARA0002	مَا	not
+83:33:2	0	VA-ARA0245	عَلَى	over
+83:33:2	1	VA-ARA0007	هُمْ	them
+83:33:3	0	VA-ARA0361	حَافِظ	guardian
+83:34:0	0	VA-ARA0057	فَ	so
+83:34:1	0	VA-ARA0006	ٱلَّذِي	those who
+83:34:2	0	VA-ARA0408	آمَنَ	believe
+83:34:3	0	VA-ARA0039	مِن	at
+83:35:0	0	VA-ARA0245	عَلَى	on
+83:35:2	0	VA-ARA0128	نَظَرَ	look
+83:36:1	0	VA-ARA0417	ثَوَّبَ	repay
+83:36:3	0	VA-ARA0002	مَا	what
+84:1:0	0	VA-ARA0159	إِذَا	when
+84:1:1	0	VA-ARA0061	سَمَاء	sky
+84:2:0	0	VA-ARA0020	وَ	and
+84:2:0	1	VA-ARA0118	أَذِنَ	listen, obey
+84:2:1	0	VA-ARA0043	لِ	to
+84:2:1	2	VA-ARA0070	هِيَ	its
+84:2:2	0	VA-ARA0020	وَ	and
+84:2:2	1	VA-ARA0419	حَقَّ	be rightly bound
+84:3:0	0	VA-ARA0020	وَ	and
+84:3:0	1	VA-ARA0159	إِذَا	when
+84:3:1	0	VA-ARA0018	أَرْض	earth
+84:3:2	0	VA-ARA0420	مَدَّ	spread out
+84:4:0	0	VA-ARA0020	وَ	and
+84:4:0	1	VA-ARA0421	أَلْقَى	throw out
+84:4:1	0	VA-ARA0002	مَا	what
+84:4:2	1	VA-ARA0070	هِيَ	it
+84:4:3	0	VA-ARA0020	وَ	and
+84:5:0	0	VA-ARA0020	وَ	and
+84:5:0	1	VA-ARA0118	أَذِنَ	listen, obey
+84:5:1	0	VA-ARA0043	لِ	to
+84:5:1	2	VA-ARA0070	هِيَ	its
+84:5:2	0	VA-ARA0020	وَ	and
+84:5:2	1	VA-ARA0419	حَقَّ	be rightly bound
+84:6:1	0	VA-ARA0212	إِنْسَان	man
+84:6:2	0	VA-ARA0050	إِنَّ	indeed
+84:6:2	1	VA-ARA0105	أَنْتَ	you
+84:6:3	0	VA-ARA0423	كَادِح	toiling
+84:6:4	0	VA-ARA0125	إِلَى	to
+84:6:5	1	VA-ARA0105	أَنْتَ	your
+84:6:6	0	VA-ARA0424	كَدْح	toil
+84:6:7	0	VA-ARA0057	فَ	so
+84:6:7	2	VA-ARA0009	هُوَ	it
+84:7:0	0	VA-ARA0057	فَ	so
+84:7:1	0	VA-ARA0117	مَن	whoever
+84:7:3	0	VA-ARA0090	كِتَاب	record
+84:7:3	1	VA-ARA0009	هُوَ	his
+84:7:4	0	VA-ARA0045	بِ	in
+84:7:4	2	VA-ARA0009	هُوَ	his
+84:8:0	0	VA-ARA0057	فَ	then
+84:8:2	0	VA-ARA0082	حِسَاب	reckoning
+84:9:0	0	VA-ARA0020	وَ	and
+84:9:0	1	VA-ARA0412	اِنْقَلَبَ	return
+84:9:1	0	VA-ARA0125	إِلَى	to
+84:9:2	0	VA-ARA0413	أَهْل	family
+84:9:2	1	VA-ARA0009	هُوَ	his
+84:9:3	0	VA-ARA0431	مَسْرُور	joyful
+84:10:0	0	VA-ARA0020	وَ	and
+84:10:1	0	VA-ARA0117	مَن	whoever
+84:10:3	0	VA-ARA0090	كِتَاب	record
+84:10:3	1	VA-ARA0009	هُوَ	his
+84:10:5	1	VA-ARA0009	هُوَ	his
+84:11:0	0	VA-ARA0057	فَ	then
+84:11:1	0	VA-ARA0434	دَعَا	call for
+84:11:2	0	VA-ARA0435	ثُبُور	destruction
+84:12:0	0	VA-ARA0020	وَ	and
+84:12:0	1	VA-ARA0366	صَلِيَ	burn in
+84:13:0	0	VA-ARA0050	إِنَّ	indeed
+84:13:0	1	VA-ARA0009	هُوَ	he
+84:13:3	0	VA-ARA0413	أَهْل	family
+84:13:3	1	VA-ARA0009	هُوَ	his
+84:13:4	0	VA-ARA0431	مَسْرُور	joyful
+84:14:0	0	VA-ARA0050	إِنَّ	indeed
+84:14:0	1	VA-ARA0009	هُوَ	he
+84:14:1	0	VA-ARA0376	ظَنَّ	think
+84:14:2	0	VA-ARA0178	أَن	that
+84:15:1	0	VA-ARA0050	إِنَّ	indeed
+84:15:2	1	VA-ARA0009	هُوَ	his
+84:15:4	0	VA-ARA0045	بِ	of
+84:15:4	1	VA-ARA0009	هُوَ	him
+84:15:5	0	VA-ARA0439	بَصِير	seeing
+84:16:0	0	VA-ARA0057	فَ	so
+84:16:0	1	VA-ARA0072	لَا	no
+84:16:2	0	VA-ARA0045	بِ	by
+84:17:0	0	VA-ARA0020	وَ	by (oath)
+84:17:1	0	VA-ARA0020	وَ	and
+84:17:1	1	VA-ARA0002	مَا	what
+84:17:2	0	VA-ARA0441	وَسَقَ	gather
+84:18:0	0	VA-ARA0020	وَ	by (oath)
+84:18:1	0	VA-ARA0159	إِذَا	when
+84:19:0	0	VA-ARA0156	لَ	surely
+84:19:0	1	VA-ARA0444	رَكِبَ	pass through
+84:19:1	0	VA-ARA0445	طَبَق	stage
+84:19:2	0	VA-ARA0001	عَن	after
+84:19:3	0	VA-ARA0445	طَبَق	stage
+84:20:0	0	VA-ARA0057	فَ	so
+84:20:0	1	VA-ARA0002	مَا	what
+84:20:1	0	VA-ARA0043	لِ	with
+84:20:1	1	VA-ARA0007	هُمْ	them
+84:20:2	0	VA-ARA0072	لَا	not
+84:20:3	0	VA-ARA0408	آمَنَ	believe
+84:21:0	0	VA-ARA0020	وَ	and
+84:21:0	1	VA-ARA0159	إِذَا	when
+84:21:1	0	VA-ARA0446	قَرَأَ	recite
+84:21:2	0	VA-ARA0245	عَلَى	to
+84:21:2	1	VA-ARA0007	هُمْ	them
+84:21:3	0	VA-ARA0447	قُرْآن	Quran
+84:21:4	0	VA-ARA0072	لَا	not
+84:22:0	0	VA-ARA0359	بَل	rather
+84:22:1	0	VA-ARA0006	ٱلَّذِي	those who
+84:22:3	0	VA-ARA0083	كَذَّبَ	deny
+84:23:0	0	VA-ARA0020	وَ	and
+84:23:2	0	VA-ARA0045	بِ	of
+84:23:2	1	VA-ARA0002	مَا	what
+84:23:3	0	VA-ARA0451	أَوْعَى	hold
+84:24:0	0	VA-ARA0057	فَ	so
+84:24:0	2	VA-ARA0007	هُمْ	them
+84:24:1	0	VA-ARA0045	بِ	of
+84:25:0	0	VA-ARA0076	إِلَّا	except
+84:25:1	0	VA-ARA0006	ٱلَّذِي	those who
+84:25:2	0	VA-ARA0408	آمَنَ	believe
+84:25:3	0	VA-ARA0020	وَ	and
+84:25:3	1	VA-ARA0454	عَمِلَ	do
+84:25:4	0	VA-ARA0455	صَالِح	good (deed)
+84:25:5	0	VA-ARA0043	لِ	for
+84:25:5	1	VA-ARA0007	هُمْ	them
+84:25:6	0	VA-ARA0456	أَجْر	reward
+84:25:7	0	VA-ARA0457	غَيْر	not
+84:25:8	0	VA-ARA0458	مَمْنُون	cut off
+85:1:0	0	VA-ARA0020	وَ	by (oath)
+85:1:0	1	VA-ARA0061	سَمَاء	sky
+85:1:1	0	VA-ARA0325	ذُو	having
+85:1:2	0	VA-ARA0459	بُرْج	constellation
+85:2:0	0	VA-ARA0020	وَ	by (oath)
+85:3:0	0	VA-ARA0020	وَ	by (oath)
+85:3:1	0	VA-ARA0020	وَ	and
+85:5:1	0	VA-ARA0325	ذُو	having
+85:6:0	0	VA-ARA0152	إِذ	when
+85:6:1	0	VA-ARA0007	هُمْ	they
+85:6:2	0	VA-ARA0245	عَلَى	by
+85:6:2	1	VA-ARA0070	هِيَ	it
+85:7:0	0	VA-ARA0020	وَ	and
+85:7:0	1	VA-ARA0007	هُمْ	they
+85:7:1	0	VA-ARA0245	عَلَى	to
+85:7:2	0	VA-ARA0002	مَا	what
+85:7:4	0	VA-ARA0045	بِ	to
+85:8:0	0	VA-ARA0020	وَ	and
+85:8:0	1	VA-ARA0002	مَا	not
+85:8:1	0	VA-ARA0468	نَقَمَ	resent
+85:8:2	0	VA-ARA0039	مِن	against
+85:8:2	1	VA-ARA0007	هُمْ	them
+85:8:3	0	VA-ARA0076	إِلَّا	except
+85:8:4	0	VA-ARA0178	أَن	that
+85:8:5	0	VA-ARA0408	آمَنَ	believe
+85:8:6	0	VA-ARA0045	بِ	in
+85:9:0	0	VA-ARA0006	ٱلَّذِي	who
+85:9:1	0	VA-ARA0043	لِ	to
+85:9:1	1	VA-ARA0009	هُوَ	him
+85:9:2	0	VA-ARA0471	مُلْك	dominion
+85:9:3	0	VA-ARA0061	سَمَاء	heaven
+85:9:4	0	VA-ARA0020	وَ	and
+85:9:4	1	VA-ARA0018	أَرْض	earth
+85:9:5	0	VA-ARA0020	وَ	and
+85:9:6	0	VA-ARA0245	عَلَى	over
+85:9:7	0	VA-ARA0087	كُلّ	every
+85:10:0	0	VA-ARA0050	إِنَّ	indeed
+85:10:1	0	VA-ARA0006	ٱلَّذِي	those who
+85:10:2	0	VA-ARA0473	فَتَنَ	persecute
+85:10:4	0	VA-ARA0020	وَ	and
+85:10:8	0	VA-ARA0057	فَ	then
+85:10:8	1	VA-ARA0043	لِ	for
+85:10:8	2	VA-ARA0007	هُمْ	them
+85:10:11	0	VA-ARA0020	وَ	and
+85:10:11	1	VA-ARA0043	لِ	for
+85:10:11	2	VA-ARA0007	هُمْ	them
+85:11:0	0	VA-ARA0050	إِنَّ	indeed
+85:11:1	0	VA-ARA0006	ٱلَّذِي	those who
+85:11:2	0	VA-ARA0408	آمَنَ	believe
+85:11:3	0	VA-ARA0020	وَ	and
+85:11:3	1	VA-ARA0454	عَمِلَ	do
+85:11:4	0	VA-ARA0455	صَالِح	good (deed)
+85:11:5	0	VA-ARA0043	لِ	for
+85:11:5	1	VA-ARA0007	هُمْ	them
+85:11:8	0	VA-ARA0039	مِن	from
+85:11:9	1	VA-ARA0070	هِيَ	them
+85:11:11	0	VA-ARA0121	ذَٰلِكَ	that
+85:11:12	0	VA-ARA0479	فَوْز	success
+85:12:0	0	VA-ARA0050	إِنَّ	indeed
+85:12:1	0	VA-ARA0481	بَطْش	grip
+85:12:2	1	VA-ARA0105	أَنْتَ	your
+85:12:3	0	VA-ARA0156	لَ	surely
+85:12:3	1	VA-ARA0035	شَدِيد	severe
+85:13:0	0	VA-ARA0050	إِنَّ	indeed
+85:13:0	1	VA-ARA0009	هُوَ	he
+85:13:1	0	VA-ARA0009	هُوَ	he
+85:13:2	0	VA-ARA0482	أَبْدَأَ	begin
+85:13:3	0	VA-ARA0020	وَ	and
+85:13:3	1	VA-ARA0483	أَعَادَ	restore
+85:14:0	0	VA-ARA0020	وَ	and
+85:14:0	1	VA-ARA0009	هُوَ	he
+85:15:0	0	VA-ARA0325	ذُو	possessor
+85:16:1	0	VA-ARA0043	لِ	of
+85:16:1	1	VA-ARA0002	مَا	what
+85:16:2	0	VA-ARA0488	أَرَادَ	intend
+85:17:1	1	VA-ARA0105	أَنْتَ	you
+85:17:2	0	VA-ARA0169	حَدِيث	story
+85:17:3	0	VA-ARA0489	جُنْد	host
+85:18:1	0	VA-ARA0020	وَ	and
+85:19:0	0	VA-ARA0359	بَل	rather
+85:19:1	0	VA-ARA0006	ٱلَّذِي	those who
+85:20:0	0	VA-ARA0020	وَ	and
+85:20:1	0	VA-ARA0039	مِن	from
+85:20:2	1	VA-ARA0007	هُمْ	them
+85:21:0	0	VA-ARA0359	بَل	rather
+85:21:1	0	VA-ARA0009	هُوَ	it
+85:21:2	0	VA-ARA0447	قُرْآن	Quran
+85:22:2	0	VA-ARA0494	مَحْفُوظ	guarded
+86:1:0	0	VA-ARA0020	وَ	by (oath)
+86:1:0	1	VA-ARA0061	سَمَاء	sky
+86:1:1	0	VA-ARA0020	وَ	and
+86:2:0	0	VA-ARA0020	وَ	and
+86:2:0	1	VA-ARA0002	مَا	what
+86:2:1	1	VA-ARA0105	أَنْتَ	you
+86:2:2	0	VA-ARA0002	مَا	what
+86:4:0	0	VA-ARA0343	إِن	not
+86:4:1	0	VA-ARA0087	كُلّ	every
+86:4:2	0	VA-ARA0224	نَفْس	soul
+86:4:3	0	VA-ARA0266	لَمَّا	except
+86:4:4	0	VA-ARA0245	عَلَى	over
+86:4:4	1	VA-ARA0070	هِيَ	it
+86:4:5	0	VA-ARA0361	حَافِظ	guardian
+86:5:0	0	VA-ARA0057	فَ	so
+86:5:0	1	VA-ARA0043	لِ	let
+86:5:0	2	VA-ARA0128	نَظَرَ	look
+86:5:1	0	VA-ARA0212	إِنْسَان	human being
+86:5:2	0	VA-ARA0039	مِن	from
+86:5:2	1	VA-ARA0002	مَا	what
+86:6:1	0	VA-ARA0039	مِن	from
+86:7:1	0	VA-ARA0039	مِن	from
+86:7:3	0	VA-ARA0499	صُلْب	backbone
+86:7:4	0	VA-ARA0020	وَ	and
+86:7:4	1	VA-ARA0500	تَرِيبَة	ribs
+86:8:0	0	VA-ARA0050	إِنَّ	indeed
+86:8:0	1	VA-ARA0009	هُوَ	he
+86:8:1	0	VA-ARA0245	عَلَى	to
+86:8:2	0	VA-ARA0501	رَجْع	return
+86:8:2	1	VA-ARA0009	هُوَ	his
+86:8:3	0	VA-ARA0156	لَ	surely
+86:9:1	0	VA-ARA0503	بَلَا	be examined
+86:10:0	0	VA-ARA0057	فَ	then
+86:10:0	1	VA-ARA0002	مَا	not
+86:10:1	0	VA-ARA0043	لِ	for
+86:10:1	1	VA-ARA0009	هُوَ	him
+86:10:2	0	VA-ARA0039	مِن	any
+86:10:3	0	VA-ARA0326	قُوَّة	power
+86:10:4	0	VA-ARA0020	وَ	and
+86:10:4	1	VA-ARA0072	لَا	no
+86:11:0	0	VA-ARA0020	وَ	by (oath)
+86:11:0	1	VA-ARA0061	سَمَاء	sky
+86:11:1	0	VA-ARA0325	ذُو	having
+86:11:2	0	VA-ARA0501	رَجْع	rain
+86:12:0	0	VA-ARA0020	وَ	and
+86:12:0	1	VA-ARA0018	أَرْض	earth
+86:12:1	0	VA-ARA0325	ذُو	having
+86:12:2	0	VA-ARA0506	صَدْع	splitting
+86:13:0	0	VA-ARA0050	إِنَّ	indeed
+86:13:0	1	VA-ARA0009	هُوَ	it
+86:13:1	0	VA-ARA0156	لَ	surely
+86:13:1	1	VA-ARA0323	قَوْل	word
+86:13:2	0	VA-ARA0052	فَصْل	decision
+86:14:0	0	VA-ARA0020	وَ	and
+86:14:0	1	VA-ARA0002	مَا	not
+86:14:1	0	VA-ARA0009	هُوَ	it
+86:14:2	0	VA-ARA0045	بِ	(stresses "not")
+86:14:2	1	VA-ARA0507	هَزْل	jest
+86:15:0	0	VA-ARA0050	إِنَّ	indeed
+86:15:0	1	VA-ARA0007	هُمْ	they
+86:15:1	0	VA-ARA0508	كَادَ	plot
+86:15:2	0	VA-ARA0509	كَيْد	plot
+86:16:0	0	VA-ARA0020	وَ	and
+86:16:0	1	VA-ARA0508	كَادَ	plot
+86:16:1	0	VA-ARA0509	كَيْد	plot
+86:17:0	0	VA-ARA0057	فَ	so
+86:17:2	1	VA-ARA0007	هُمْ	them
+86:17:3	0	VA-ARA0512	رُوَيْد	a little while
+87:1:2	1	VA-ARA0105	أَنْتَ	your
+87:2:0	0	VA-ARA0006	ٱلَّذِي	who
+87:2:2	0	VA-ARA0057	فَ	then
+87:2:2	1	VA-ARA0200	سَوَّى	fashion
+87:3:0	0	VA-ARA0020	وَ	and
+87:3:0	1	VA-ARA0006	ٱلَّذِي	who
+87:3:1	0	VA-ARA0260	قَدَّرَ	determine
+87:3:2	0	VA-ARA0057	فَ	then
+87:4:0	0	VA-ARA0020	وَ	and
+87:4:0	1	VA-ARA0006	ٱلَّذِي	who
+87:4:1	0	VA-ARA0044	أَخْرَجَ	bring out
+87:5:0	0	VA-ARA0057	فَ	then
+87:5:0	1	VA-ARA0017	جَعَلَ	make
+87:5:0	2	VA-ARA0009	هُوَ	it
+87:5:1	0	VA-ARA0515	غُثَاء	stubble
+87:6:0	2	VA-ARA0105	أَنْتَ	you
+87:6:1	0	VA-ARA0057	فَ	so
+87:6:1	1	VA-ARA0072	لَا	not
+87:7:0	0	VA-ARA0076	إِلَّا	except
+87:7:1	0	VA-ARA0002	مَا	what
+87:7:2	0	VA-ARA0123	شَاءَ	will
+87:7:4	0	VA-ARA0050	إِنَّ	indeed
+87:7:4	1	VA-ARA0009	هُوَ	he
+87:7:7	0	VA-ARA0020	وَ	and
+87:7:7	1	VA-ARA0002	مَا	what
+87:8:0	0	VA-ARA0020	وَ	and
+87:8:0	2	VA-ARA0105	أَنْتَ	you
+87:8:1	0	VA-ARA0043	لِ	to
+87:9:0	0	VA-ARA0057	فَ	so
+87:9:1	0	VA-ARA0343	إِن	if
+87:9:3	0	VA-ARA0230	ذِكْرَى	reminder
+87:10:1	0	VA-ARA0117	مَن	whoever
+87:11:0	0	VA-ARA0020	وَ	and
+87:11:0	1	VA-ARA0523	تَجَنَّبَ	avoid
+87:11:0	2	VA-ARA0070	هِيَ	it
+87:12:0	0	VA-ARA0006	ٱلَّذِي	who
+87:12:1	0	VA-ARA0366	صَلِيَ	enter (fire)
+87:12:3	0	VA-ARA0183	أَكْبَر	greatest
+87:13:1	0	VA-ARA0072	لَا	not
+87:13:3	1	VA-ARA0070	هِيَ	it
+87:13:4	0	VA-ARA0020	وَ	and
+87:13:4	1	VA-ARA0072	لَا	not
+87:14:0	0	VA-ARA0335	قَد	indeed
+87:14:1	0	VA-ARA0527	أَفْلَحَ	succeed
+87:14:2	0	VA-ARA0117	مَن	whoever
+87:14:3	0	VA-ARA0179	تَزَكَّى	purify oneself
+87:15:0	0	VA-ARA0020	وَ	and
+87:15:2	1	VA-ARA0009	هُوَ	his
+87:15:3	0	VA-ARA0057	فَ	so
+87:16:0	0	VA-ARA0359	بَل	rather
+87:16:3	0	VA-ARA0219	أَدْنَى	worldly
+87:17:0	0	VA-ARA0020	وَ	and
+87:17:1	0	VA-ARA0529	خَيْر	better
+87:17:2	0	VA-ARA0020	وَ	and
+87:18:0	0	VA-ARA0050	إِنَّ	indeed
+87:18:1	0	VA-ARA0389	هَٰذَا	this
+87:18:2	0	VA-ARA0156	لَ	surely
+87:18:3	0	VA-ARA0249	صَحِيفَة	scroll
+87:18:4	0	VA-ARA0193	أَوَّل	former
+87:19:0	0	VA-ARA0249	صَحِيفَة	scroll
+87:19:2	0	VA-ARA0020	وَ	and
+88:1:1	1	VA-ARA0105	أَنْتَ	you
+88:1:2	0	VA-ARA0169	حَدِيث	story
+88:2:1	1	VA-ARA0152	إِذ	then (at that time)
+88:4:0	0	VA-ARA0366	صَلِيَ	burn in
+88:5:1	0	VA-ARA0039	مِن	from
+88:5:2	0	VA-ARA0405	عَيْن	spring
+88:6:1	0	VA-ARA0043	لِ	for
+88:6:1	1	VA-ARA0007	هُمْ	them
+88:6:3	0	VA-ARA0076	إِلَّا	except
+88:6:4	0	VA-ARA0039	مِن	from
+88:7:0	0	VA-ARA0072	لَا	not
+88:7:1	0	VA-ARA0539	أَسْمَنَ	fatten
+88:7:2	0	VA-ARA0020	وَ	and
+88:7:2	1	VA-ARA0072	لَا	not
+88:7:3	0	VA-ARA0290	أَغْنَى	avail
+88:7:4	0	VA-ARA0039	مِن	from
+88:8:1	1	VA-ARA0152	إِذ	then (at that time)
+88:8:2	0	VA-ARA0541	نَاعِم	joyful
+88:9:0	0	VA-ARA0043	لِ	for
+88:9:0	1	VA-ARA0542	سَعْي	striving
+88:9:0	2	VA-ARA0070	هِيَ	their
+88:9:1	0	VA-ARA0543	رَاضِي	content
+88:10:2	0	VA-ARA0544	عَالِي	high
+88:11:0	0	VA-ARA0072	لَا	not
+88:11:2	1	VA-ARA0070	هِيَ	it
+88:12:0	1	VA-ARA0070	هِيَ	it
+88:12:1	0	VA-ARA0405	عَيْن	spring
+88:12:2	0	VA-ARA0318	جَارِي	flowing
+88:13:0	1	VA-ARA0070	هِيَ	it
+88:13:2	0	VA-ARA0251	مَرْفُوع	raised
+88:14:0	0	VA-ARA0020	وَ	and
+88:14:1	0	VA-ARA0548	مَوْضُوع	set
+88:15:0	0	VA-ARA0020	وَ	and
+88:16:0	0	VA-ARA0020	وَ	and
+88:17:0	1	VA-ARA0057	فَ	then
+88:17:0	2	VA-ARA0072	لَا	not
+88:17:1	0	VA-ARA0128	نَظَرَ	look
+88:17:2	0	VA-ARA0125	إِلَى	to
+88:18:0	0	VA-ARA0020	وَ	and
+88:18:0	1	VA-ARA0125	إِلَى	to
+88:18:1	0	VA-ARA0061	سَمَاء	sky
+88:19:0	0	VA-ARA0020	وَ	and
+88:19:0	1	VA-ARA0125	إِلَى	to
+88:20:0	0	VA-ARA0020	وَ	and
+88:20:0	1	VA-ARA0125	إِلَى	to
+88:20:1	0	VA-ARA0018	أَرْض	earth
+88:20:3	0	VA-ARA0556	سَطَحَ	spread out
+88:21:0	0	VA-ARA0057	فَ	so
+88:21:1	0	VA-ARA0050	إِنَّ	only
+88:21:1	1	VA-ARA0002	مَا	only
+88:21:2	0	VA-ARA0105	أَنْتَ	you
+88:22:1	0	VA-ARA0245	عَلَى	over
+88:22:1	1	VA-ARA0007	هُمْ	them
+88:22:2	0	VA-ARA0045	بِ	(stresses "not")
+88:22:2	1	VA-ARA0558	مُصَيْطِر	overseer
+88:23:0	0	VA-ARA0076	إِلَّا	except
+88:23:1	0	VA-ARA0117	مَن	whoever
+88:23:3	0	VA-ARA0020	وَ	and
+88:24:0	0	VA-ARA0057	فَ	so
+88:24:0	2	VA-ARA0009	هُوَ	him
+88:24:3	0	VA-ARA0183	أَكْبَر	greatest
+88:25:0	0	VA-ARA0050	إِنَّ	indeed
+88:25:1	0	VA-ARA0125	إِلَى	to
+88:25:1	1	VA-ARA0085	نَحْنُ	us
+88:25:2	1	VA-ARA0007	هُمْ	their
+88:26:1	0	VA-ARA0050	إِنَّ	indeed
+88:26:2	0	VA-ARA0245	عَلَى	upon
+88:26:2	1	VA-ARA0085	نَحْنُ	us
+88:26:3	0	VA-ARA0082	حِسَاب	reckoning
+88:26:3	1	VA-ARA0007	هُمْ	their
+89:1:0	0	VA-ARA0020	وَ	by (oath)
+89:2:0	0	VA-ARA0020	وَ	and
+89:3:0	0	VA-ARA0020	وَ	and
+89:3:1	0	VA-ARA0020	وَ	and
+89:4:0	0	VA-ARA0020	وَ	and
+89:4:1	0	VA-ARA0159	إِذَا	when
+89:4:2	0	VA-ARA0566	سَرَى	pass
+89:5:2	0	VA-ARA0121	ذَٰلِكَ	that
+89:5:4	0	VA-ARA0043	لِ	for
+89:5:4	1	VA-ARA0325	ذُو	possessor
+89:5:5	0	VA-ARA0568	حِجْر	understanding
+89:6:4	1	VA-ARA0105	أَنْتَ	your
+89:6:5	0	VA-ARA0045	بِ	with
+89:7:1	0	VA-ARA0325	ذُو	having
+89:8:0	0	VA-ARA0006	ٱلَّذِي	which
+89:8:3	1	VA-ARA0070	هِيَ	it
+89:8:5	0	VA-ARA0573	بَلَد	land
+89:9:0	0	VA-ARA0020	وَ	and
+89:9:1	0	VA-ARA0006	ٱلَّذِي	who
+89:9:2	0	VA-ARA0574	جَابَ	hew
+89:9:4	0	VA-ARA0045	بِ	in
+89:10:0	0	VA-ARA0020	وَ	and
+89:10:1	0	VA-ARA0325	ذُو	possessor
+89:10:2	0	VA-ARA0022	وَتِد	stake
+89:11:0	0	VA-ARA0006	ٱلَّذِي	who
+89:11:1	0	VA-ARA0177	طَغَى	transgress
+89:11:3	0	VA-ARA0573	بَلَد	land
+89:12:0	0	VA-ARA0057	فَ	and
+89:12:0	1	VA-ARA0576	أَكْثَرَ	do much
+89:12:1	1	VA-ARA0070	هِيَ	them
+89:13:0	0	VA-ARA0057	فَ	so
+89:13:1	0	VA-ARA0245	عَلَى	on
+89:13:1	1	VA-ARA0007	هُمْ	them
+89:13:2	1	VA-ARA0105	أَنْتَ	your
+89:13:3	0	VA-ARA0578	سَوْط	whip
+89:14:0	0	VA-ARA0050	إِنَّ	indeed
+89:14:1	1	VA-ARA0105	أَنْتَ	your
+89:14:2	0	VA-ARA0156	لَ	surely
+89:14:2	1	VA-ARA0045	بِ	in
+89:14:2	2	VA-ARA0066	مِرْصَاد	watch
+89:15:0	0	VA-ARA0057	فَ	so
+89:15:1	0	VA-ARA0212	إِنْسَان	human being
+89:15:2	0	VA-ARA0159	إِذَا	when
+89:15:3	0	VA-ARA0002	مَا	(adds emphasis)
+89:15:4	0	VA-ARA0579	اِبْتَلَى	test
+89:15:4	1	VA-ARA0009	هُوَ	him
+89:15:5	1	VA-ARA0009	هُوَ	his
+89:15:6	0	VA-ARA0057	فَ	and
+89:15:6	1	VA-ARA0580	أَكْرَمَ	honour
+89:15:6	2	VA-ARA0009	هُوَ	him
+89:15:7	0	VA-ARA0020	وَ	and
+89:15:7	1	VA-ARA0581	نَعَّمَ	give comfort
+89:15:7	2	VA-ARA0009	هُوَ	him
+89:15:8	0	VA-ARA0057	فَ	then
+89:15:9	1	VA-ARA0135	أَنَا	my
+89:15:10	0	VA-ARA0580	أَكْرَمَ	honour
+89:15:10	1	VA-ARA0135	أَنَا	me
+89:16:0	0	VA-ARA0020	وَ	and
+89:16:1	0	VA-ARA0159	إِذَا	when
+89:16:2	0	VA-ARA0002	مَا	(adds emphasis)
+89:16:3	0	VA-ARA0579	اِبْتَلَى	test
+89:16:3	1	VA-ARA0009	هُوَ	him
+89:16:4	0	VA-ARA0057	فَ	and
+89:16:4	1	VA-ARA0582	قَدَرَ	restrict
+89:16:5	0	VA-ARA0245	عَلَى	on
+89:16:5	1	VA-ARA0009	هُوَ	him
+89:16:6	0	VA-ARA0583	رِزْق	provision
+89:16:6	1	VA-ARA0009	هُوَ	his
+89:16:7	0	VA-ARA0057	فَ	then
+89:16:8	1	VA-ARA0135	أَنَا	my
+89:16:9	1	VA-ARA0135	أَنَا	me
+89:17:0	0	VA-ARA0011	كَلَّا	no indeed
+89:17:1	0	VA-ARA0359	بَل	rather
+89:17:2	0	VA-ARA0072	لَا	not
+89:17:3	0	VA-ARA0580	أَكْرَمَ	honour
+89:18:0	0	VA-ARA0020	وَ	and
+89:18:0	1	VA-ARA0072	لَا	not
+89:18:2	0	VA-ARA0245	عَلَى	to
+89:18:4	0	VA-ARA0587	مِسْكِين	poor person
+89:19:0	0	VA-ARA0020	وَ	and
+89:19:3	0	VA-ARA0591	لَمّ	gathering all
+89:20:0	0	VA-ARA0020	وَ	and
+89:20:1	0	VA-ARA0593	مَال	wealth
+89:20:3	0	VA-ARA0595	جَمّ	abundant
+89:21:0	0	VA-ARA0011	كَلَّا	no indeed
+89:21:1	0	VA-ARA0159	إِذَا	when
+89:21:2	0	VA-ARA0596	دَكَّ	pound flat
+89:21:3	0	VA-ARA0018	أَرْض	earth
+89:21:4	0	VA-ARA0597	دَكّ	crushing
+89:21:5	0	VA-ARA0597	دَكّ	crushing
+89:22:0	0	VA-ARA0020	وَ	and
+89:22:1	1	VA-ARA0105	أَنْتَ	your
+89:22:2	0	VA-ARA0020	وَ	and
+89:22:3	0	VA-ARA0115	صَفّ	rank
+89:22:4	0	VA-ARA0115	صَفّ	rank
+89:23:0	0	VA-ARA0020	وَ	and
+89:23:1	1	VA-ARA0152	إِذ	then (at that time)
+89:23:2	0	VA-ARA0045	بِ	with
+89:23:3	1	VA-ARA0152	إِذ	then (at that time)
+89:23:5	0	VA-ARA0212	إِنْسَان	human being
+89:23:6	0	VA-ARA0020	وَ	and
+89:23:6	1	VA-ARA0598	أَنَّى	how
+89:23:7	0	VA-ARA0043	لِ	for
+89:23:7	1	VA-ARA0009	هُوَ	him
+89:23:8	0	VA-ARA0230	ذِكْرَى	remembrance
+89:24:1	1	VA-ARA0134	لَيْتَ	would that
+89:24:1	2	VA-ARA0135	أَنَا	I
+89:24:3	0	VA-ARA0043	لِ	for
+89:24:3	2	VA-ARA0135	أَنَا	my
+89:25:0	0	VA-ARA0057	فَ	so
+89:25:0	2	VA-ARA0152	إِذ	then (at that time)
+89:25:1	0	VA-ARA0072	لَا	not
+89:25:3	1	VA-ARA0009	هُوَ	his
+89:25:4	0	VA-ARA0599	أَحَد	anyone
+89:26:0	0	VA-ARA0020	وَ	and
+89:26:0	1	VA-ARA0072	لَا	not
+89:26:2	0	VA-ARA0601	وَثَاق	bond
+89:26:2	1	VA-ARA0009	هُوَ	his
+89:26:3	0	VA-ARA0599	أَحَد	anyone
+89:27:1	0	VA-ARA0224	نَفْس	soul
+89:27:2	0	VA-ARA0602	مُطْمَئِنّ	at rest
+89:28:1	0	VA-ARA0125	إِلَى	to
+89:28:2	1	VA-ARA0604	أَنْتِ	your
+89:28:3	0	VA-ARA0543	رَاضِي	content
+89:28:4	0	VA-ARA0605	مَرْضِيّ	well-pleasing
+89:29:0	0	VA-ARA0057	فَ	so
+89:29:2	0	VA-ARA0607	عَبْد	servant
+89:29:2	1	VA-ARA0135	أَنَا	my
+89:30:0	0	VA-ARA0020	وَ	and
+89:30:1	1	VA-ARA0135	أَنَا	my
+90:1:0	0	VA-ARA0072	لَا	no
+90:1:2	0	VA-ARA0045	بِ	by
+90:1:2	1	VA-ARA0389	هَٰذَا	this
+90:1:3	0	VA-ARA0573	بَلَد	city
+90:2:0	0	VA-ARA0020	وَ	and
+90:2:0	1	VA-ARA0105	أَنْتَ	you
+90:2:1	0	VA-ARA0608	حِلّ	dwelling
+90:2:2	0	VA-ARA0045	بِ	in
+90:2:2	1	VA-ARA0389	هَٰذَا	this
+90:2:3	0	VA-ARA0573	بَلَد	city
+90:3:0	0	VA-ARA0020	وَ	and
+90:3:0	1	VA-ARA0609	وَالِد	begetter
+90:3:1	0	VA-ARA0020	وَ	and
+90:3:1	1	VA-ARA0002	مَا	that which
+90:4:0	0	VA-ARA0156	لَ	surely
+90:4:0	1	VA-ARA0335	قَد	indeed
+90:4:2	0	VA-ARA0212	إِنْسَان	human being
+90:4:4	0	VA-ARA0611	كَبَد	hardship
+90:5:0	1	VA-ARA0612	حَسِبَ	think
+90:5:1	0	VA-ARA0178	أَن	that
+90:5:3	0	VA-ARA0582	قَدَرَ	have power over
+90:5:4	0	VA-ARA0245	عَلَى	over
+90:5:4	1	VA-ARA0009	هُوَ	him
+90:5:5	0	VA-ARA0599	أَحَد	anyone
+90:6:1	0	VA-ARA0613	أَهْلَكَ	squander
+90:6:2	0	VA-ARA0593	مَال	wealth
+90:6:3	0	VA-ARA0614	لُبَد	heaped up
+90:7:0	1	VA-ARA0612	حَسِبَ	think
+90:7:1	0	VA-ARA0178	أَن	that
+90:7:3	1	VA-ARA0009	هُوَ	him
+90:7:4	0	VA-ARA0599	أَحَد	anyone
+90:8:1	0	VA-ARA0017	جَعَلَ	make
+90:8:2	0	VA-ARA0043	لِ	for
+90:8:2	1	VA-ARA0009	هُوَ	him
+90:8:3	0	VA-ARA0405	عَيْن	eye
+90:9:0	0	VA-ARA0020	وَ	and
+90:9:1	0	VA-ARA0020	وَ	and
+90:10:0	0	VA-ARA0020	وَ	and
+90:10:0	2	VA-ARA0009	هُوَ	him
+90:10:1	0	VA-ARA0617	نَجْد	high road
+90:11:0	0	VA-ARA0057	فَ	so
+90:11:0	1	VA-ARA0072	لَا	not
+90:11:1	0	VA-ARA0618	اِقْتَحَمَ	rush into
+90:12:0	0	VA-ARA0020	وَ	and
+90:12:0	1	VA-ARA0002	مَا	what
+90:12:1	1	VA-ARA0105	أَنْتَ	you
+90:12:2	0	VA-ARA0002	مَا	what
+90:13:1	0	VA-ARA0621	رَقَبَة	slave
+90:14:4	0	VA-ARA0325	ذُو	having
+90:14:5	0	VA-ARA0623	مَسْغَبَة	hunger
+90:15:1	0	VA-ARA0325	ذُو	possessor
+90:15:2	0	VA-ARA0624	مَقْرَبَة	kinship
+90:16:1	0	VA-ARA0587	مِسْكِين	poor person
+90:16:2	0	VA-ARA0325	ذُو	possessor
+90:17:2	0	VA-ARA0039	مِن	of
+90:17:3	0	VA-ARA0006	ٱلَّذِي	those who
+90:17:4	0	VA-ARA0408	آمَنَ	believe
+90:17:5	0	VA-ARA0020	وَ	and
+90:17:6	0	VA-ARA0045	بِ	to
+90:17:6	1	VA-ARA0627	صَبْر	patience
+90:17:7	0	VA-ARA0020	وَ	and
+90:17:8	0	VA-ARA0045	بِ	to
+90:17:8	1	VA-ARA0628	مَرْحَمَة	compassion
+90:18:0	0	VA-ARA0121	ذَٰلِكَ	those
+90:19:0	0	VA-ARA0020	وَ	and
+90:19:0	1	VA-ARA0006	ٱلَّذِي	those who
+90:19:2	0	VA-ARA0045	بِ	in
+90:19:2	1	VA-ARA0084	آيَة	sign
+90:19:2	2	VA-ARA0085	نَحْنُ	our
+90:19:3	0	VA-ARA0007	هُمْ	they
+90:20:0	0	VA-ARA0245	عَلَى	over
+90:20:0	1	VA-ARA0007	هُمْ	them
+90:20:2	0	VA-ARA0631	مُؤْصَد	closed over
+91:1:0	0	VA-ARA0020	وَ	by (oath)
+91:1:1	0	VA-ARA0020	وَ	and
+91:1:1	1	VA-ARA0202	ضُحَى	daylight
+91:1:1	2	VA-ARA0070	هِيَ	its
+91:2:0	0	VA-ARA0020	وَ	and
+91:2:1	0	VA-ARA0159	إِذَا	when
+91:2:2	0	VA-ARA0383	تَلَا	follow
+91:2:2	1	VA-ARA0070	هِيَ	it
+91:3:0	0	VA-ARA0020	وَ	and
+91:3:0	1	VA-ARA0030	نَهَار	day
+91:3:1	0	VA-ARA0159	إِذَا	when
+91:3:2	0	VA-ARA0632	جَلَّى	reveal
+91:3:2	1	VA-ARA0070	هِيَ	it
+91:4:0	0	VA-ARA0020	وَ	and
+91:4:1	0	VA-ARA0159	إِذَا	when
+91:4:2	0	VA-ARA0633	غَشِيَ	cover
+91:4:2	1	VA-ARA0070	هِيَ	it
+91:5:0	0	VA-ARA0020	وَ	and
+91:5:0	1	VA-ARA0061	سَمَاء	sky
+91:5:1	0	VA-ARA0020	وَ	and
+91:5:1	1	VA-ARA0002	مَا	that which
+91:5:2	1	VA-ARA0070	هِيَ	it
+91:6:0	0	VA-ARA0020	وَ	and
+91:6:0	1	VA-ARA0018	أَرْض	earth
+91:6:1	0	VA-ARA0020	وَ	and
+91:6:1	1	VA-ARA0002	مَا	that which
+91:6:2	1	VA-ARA0070	هِيَ	it
+91:7:0	0	VA-ARA0020	وَ	and
+91:7:0	1	VA-ARA0224	نَفْس	soul
+91:7:1	0	VA-ARA0020	وَ	and
+91:7:1	1	VA-ARA0002	مَا	that which
+91:7:2	0	VA-ARA0200	سَوَّى	fashion
+91:7:2	1	VA-ARA0070	هِيَ	it
+91:8:0	0	VA-ARA0057	فَ	then
+91:8:0	2	VA-ARA0070	هِيَ	it
+91:8:1	1	VA-ARA0070	هِيَ	its
+91:8:2	0	VA-ARA0020	وَ	and
+91:8:2	2	VA-ARA0070	هِيَ	its
+91:9:0	0	VA-ARA0335	قَد	indeed
+91:9:1	0	VA-ARA0527	أَفْلَحَ	succeed
+91:9:2	0	VA-ARA0117	مَن	whoever
+91:9:3	1	VA-ARA0070	هِيَ	it
+91:10:0	0	VA-ARA0020	وَ	and
+91:10:0	1	VA-ARA0335	قَد	indeed
+91:10:1	0	VA-ARA0639	خَابَ	fail
+91:10:2	0	VA-ARA0117	مَن	whoever
+91:10:3	0	VA-ARA0640	دَسَّى	bury
+91:10:3	1	VA-ARA0070	هِيَ	it
+91:11:0	0	VA-ARA0083	كَذَّبَ	deny
+91:11:2	0	VA-ARA0045	بِ	by
+91:11:2	2	VA-ARA0070	هِيَ	its
+91:12:0	0	VA-ARA0152	إِذ	when
+91:12:1	0	VA-ARA0642	اِنْبَعَثَ	rise up
+91:12:2	1	VA-ARA0070	هِيَ	its
+91:13:0	0	VA-ARA0057	فَ	so
+91:13:1	0	VA-ARA0043	لِ	to
+91:13:1	1	VA-ARA0007	هُمْ	them
+91:13:6	0	VA-ARA0020	وَ	and
+91:13:6	1	VA-ARA0644	سُقْيَا	drinking water
+91:13:6	2	VA-ARA0070	هِيَ	her
+91:14:0	0	VA-ARA0057	فَ	and
+91:14:0	1	VA-ARA0083	كَذَّبَ	call a liar
+91:14:0	2	VA-ARA0009	هُوَ	him
+91:14:1	0	VA-ARA0057	فَ	then
+91:14:1	2	VA-ARA0070	هِيَ	her
+91:14:2	0	VA-ARA0057	فَ	so
+91:14:2	1	VA-ARA0646	دَمْدَمَ	destroy
+91:14:3	0	VA-ARA0245	عَلَى	upon
+91:14:3	1	VA-ARA0007	هُمْ	them
+91:14:4	1	VA-ARA0007	هُمْ	their
+91:14:5	0	VA-ARA0045	بِ	for
+91:14:5	1	VA-ARA0310	ذَنْب	sin
+91:14:5	2	VA-ARA0007	هُمْ	their
+91:14:6	0	VA-ARA0057	فَ	and
+91:14:6	1	VA-ARA0200	سَوَّى	make level
+91:14:6	2	VA-ARA0070	هِيَ	it
+91:15:0	0	VA-ARA0020	وَ	and
+91:15:0	1	VA-ARA0072	لَا	not
+91:15:2	0	VA-ARA0647	عُقْبَى	consequence
+91:15:2	1	VA-ARA0070	هِيَ	its
+92:1:0	0	VA-ARA0020	وَ	by (oath)
+92:1:1	0	VA-ARA0159	إِذَا	when
+92:1:2	0	VA-ARA0633	غَشِيَ	cover
+92:2:0	0	VA-ARA0020	وَ	and
+92:2:0	1	VA-ARA0030	نَهَار	day
+92:2:1	0	VA-ARA0159	إِذَا	when
+92:2:2	0	VA-ARA0648	تَجَلَّى	shine
+92:3:0	0	VA-ARA0020	وَ	and
+92:3:0	1	VA-ARA0002	مَا	that which
+92:3:3	0	VA-ARA0020	وَ	and
+92:4:0	0	VA-ARA0050	إِنَّ	indeed
+92:4:1	0	VA-ARA0542	سَعْي	striving
+92:4:1	1	VA-ARA0024	أَنْتُمْ	your
+92:4:2	0	VA-ARA0156	لَ	surely
+92:4:2	1	VA-ARA0651	شَتِيت	diverse
+92:5:0	0	VA-ARA0057	فَ	so
+92:5:1	0	VA-ARA0117	مَن	whoever
+92:5:3	0	VA-ARA0020	وَ	and
+92:6:0	0	VA-ARA0020	وَ	and
+92:6:0	1	VA-ARA0654	صَدَّقَ	affirm truth of
+92:6:1	0	VA-ARA0045	بِ	in
+92:6:1	1	VA-ARA0655	حُسْنَى	best
+92:7:0	0	VA-ARA0057	فَ	then
+92:7:0	3	VA-ARA0009	هُوَ	him
+92:7:1	0	VA-ARA0043	لِ	to
+92:8:0	0	VA-ARA0020	وَ	and
+92:8:1	0	VA-ARA0117	مَن	whoever
+92:8:3	0	VA-ARA0020	وَ	and
+92:9:0	0	VA-ARA0020	وَ	and
+92:9:0	1	VA-ARA0083	كَذَّبَ	deny
+92:9:1	0	VA-ARA0045	بِ	in
+92:9:1	1	VA-ARA0655	حُسْنَى	best
+92:10:0	0	VA-ARA0057	فَ	then
+92:10:0	3	VA-ARA0009	هُوَ	him
+92:10:1	0	VA-ARA0043	لِ	to
+92:10:1	1	VA-ARA0657	عُسْرَى	hardship
+92:11:0	0	VA-ARA0020	وَ	and
+92:11:0	1	VA-ARA0002	مَا	not
+92:11:1	0	VA-ARA0290	أَغْنَى	avail
+92:11:2	0	VA-ARA0001	عَن	for
+92:11:2	1	VA-ARA0009	هُوَ	him
+92:11:3	0	VA-ARA0593	مَال	wealth
+92:11:3	1	VA-ARA0009	هُوَ	his
+92:11:4	0	VA-ARA0159	إِذَا	when
+92:11:5	0	VA-ARA0658	تَرَدَّى	fall
+92:12:0	0	VA-ARA0050	إِنَّ	indeed
+92:12:1	0	VA-ARA0245	عَلَى	upon
+92:12:1	1	VA-ARA0085	نَحْنُ	us
+92:12:2	0	VA-ARA0156	لَ	surely
+92:13:0	0	VA-ARA0020	وَ	and
+92:13:0	1	VA-ARA0050	إِنَّ	indeed
+92:13:1	0	VA-ARA0043	لِ	to
+92:13:1	1	VA-ARA0085	نَحْنُ	us
+92:13:2	0	VA-ARA0156	لَ	surely
+92:13:3	0	VA-ARA0020	وَ	and
+92:13:3	1	VA-ARA0193	أَوَّل	former
+92:14:0	0	VA-ARA0057	فَ	so
+92:14:0	2	VA-ARA0024	أَنْتُمْ	you
+92:14:2	0	VA-ARA0660	تَلَظَّى	blaze
+92:15:0	0	VA-ARA0072	لَا	not
+92:15:1	0	VA-ARA0366	صَلِيَ	burn in
+92:15:1	1	VA-ARA0070	هِيَ	it
+92:15:2	0	VA-ARA0076	إِلَّا	except
+92:16:0	0	VA-ARA0006	ٱلَّذِي	who
+92:16:1	0	VA-ARA0083	كَذَّبَ	deny
+92:16:2	0	VA-ARA0020	وَ	and
+92:17:0	0	VA-ARA0020	وَ	and
+92:17:0	3	VA-ARA0070	هِيَ	it
+92:18:0	0	VA-ARA0006	ٱلَّذِي	who
+92:18:2	0	VA-ARA0593	مَال	wealth
+92:18:2	1	VA-ARA0009	هُوَ	his
+92:18:3	0	VA-ARA0179	تَزَكَّى	grow pure
+92:19:0	0	VA-ARA0020	وَ	and
+92:19:0	1	VA-ARA0002	مَا	not
+92:19:1	0	VA-ARA0043	لِ	to
+92:19:1	1	VA-ARA0599	أَحَد	anyone
+92:19:2	0	VA-ARA0327	عِنْدَ	with
+92:19:2	1	VA-ARA0009	هُوَ	him
+92:19:3	0	VA-ARA0039	مِن	any
+92:19:4	0	VA-ARA0663	نِعْمَة	favour
+92:19:5	0	VA-ARA0664	جَزَى	repay
+92:20:0	0	VA-ARA0076	إِلَّا	except
+92:20:3	1	VA-ARA0009	هُوَ	his
+92:21:0	0	VA-ARA0020	وَ	and
+92:21:0	1	VA-ARA0156	لَ	surely
+93:1:0	0	VA-ARA0020	وَ	by (oath)
+93:1:0	1	VA-ARA0202	ضُحَى	late morning
+93:2:0	0	VA-ARA0020	وَ	and
+93:2:1	0	VA-ARA0159	إِذَا	when
+93:2:2	0	VA-ARA0667	سَجَا	be still
+93:3:0	0	VA-ARA0002	مَا	not
+93:3:1	0	VA-ARA0668	وَدَّعَ	forsake
+93:3:1	1	VA-ARA0105	أَنْتَ	you
+93:3:2	1	VA-ARA0105	أَنْتَ	your
+93:3:3	0	VA-ARA0020	وَ	and
+93:3:3	1	VA-ARA0002	مَا	not
+93:3:4	0	VA-ARA0669	قَلَى	hate
+93:4:0	0	VA-ARA0020	وَ	and
+93:4:0	1	VA-ARA0156	لَ	surely
+93:4:1	0	VA-ARA0529	خَيْر	better
+93:4:2	0	VA-ARA0043	لِ	for
+93:4:2	1	VA-ARA0105	أَنْتَ	you
+93:4:3	0	VA-ARA0039	مِن	than
+93:4:4	0	VA-ARA0193	أَوَّل	former
+93:5:0	0	VA-ARA0020	وَ	and
+93:5:0	1	VA-ARA0156	لَ	surely
+93:5:1	1	VA-ARA0105	أَنْتَ	you
+93:5:2	1	VA-ARA0105	أَنْتَ	your
+93:5:3	0	VA-ARA0057	فَ	so
+93:6:1	1	VA-ARA0105	أَنْتَ	you
+93:6:3	0	VA-ARA0057	فَ	and
+93:6:3	1	VA-ARA0671	آوَى	give refuge
+93:7:0	0	VA-ARA0020	وَ	and
+93:7:0	2	VA-ARA0105	أَنْتَ	you
+93:7:1	0	VA-ARA0415	ضَالّ	lost
+93:7:2	0	VA-ARA0057	فَ	and
+93:8:0	0	VA-ARA0020	وَ	and
+93:8:0	2	VA-ARA0105	أَنْتَ	you
+93:8:1	0	VA-ARA0672	عَائِل	poor
+93:8:2	0	VA-ARA0057	فَ	and
+93:8:2	1	VA-ARA0290	أَغْنَى	make free of need
+93:9:0	0	VA-ARA0057	فَ	so
+93:9:2	0	VA-ARA0057	فَ	then
+93:9:2	1	VA-ARA0072	لَا	not
+93:10:0	0	VA-ARA0020	وَ	and
+93:10:1	0	VA-ARA0674	سَائِل	one who asks
+93:10:2	0	VA-ARA0057	فَ	then
+93:10:2	1	VA-ARA0072	لَا	not
+93:10:3	0	VA-ARA0675	نَهَرَ	repel
+93:11:0	0	VA-ARA0020	وَ	and
+93:11:1	0	VA-ARA0045	بِ	about
+93:11:1	1	VA-ARA0663	نِعْمَة	favour
+93:11:2	1	VA-ARA0105	أَنْتَ	your
+93:11:3	0	VA-ARA0057	فَ	then
+93:11:3	1	VA-ARA0676	حَدَّثَ	speak of
+94:1:1	0	VA-ARA0677	شَرَحَ	open up
+94:1:2	0	VA-ARA0043	لِ	for
+94:1:2	1	VA-ARA0105	أَنْتَ	you
+94:1:3	0	VA-ARA0678	صَدْر	breast
+94:1:3	1	VA-ARA0105	أَنْتَ	your
+94:2:0	0	VA-ARA0020	وَ	and
+94:2:0	1	VA-ARA0679	وَضَعَ	remove
+94:2:1	0	VA-ARA0001	عَن	from
+94:2:1	1	VA-ARA0105	أَنْتَ	you
+94:2:2	1	VA-ARA0105	أَنْتَ	your
+94:3:0	0	VA-ARA0006	ٱلَّذِي	which
+94:3:2	1	VA-ARA0105	أَنْتَ	your
+94:4:0	0	VA-ARA0020	وَ	and
+94:4:1	0	VA-ARA0043	لِ	for
+94:4:1	1	VA-ARA0105	أَنْتَ	you
+94:4:2	0	VA-ARA0344	ذِكْر	remembrance
+94:4:2	1	VA-ARA0105	أَنْتَ	your
+94:5:0	0	VA-ARA0057	فَ	so
+94:5:0	1	VA-ARA0050	إِنَّ	indeed
+94:6:0	0	VA-ARA0050	إِنَّ	indeed
+94:7:0	0	VA-ARA0057	فَ	so
+94:7:0	1	VA-ARA0159	إِذَا	when
+94:7:1	0	VA-ARA0685	فَرَغَ	be free
+94:7:2	0	VA-ARA0057	فَ	then
+94:7:2	1	VA-ARA0686	نَصِبَ	toil
+94:8:0	0	VA-ARA0020	وَ	and
+94:8:0	1	VA-ARA0125	إِلَى	to
+94:8:1	1	VA-ARA0105	أَنْتَ	your
+94:8:2	0	VA-ARA0057	فَ	then
+94:8:2	1	VA-ARA0687	رَغِبَ	turn eagerly
+95:1:0	0	VA-ARA0020	وَ	by (oath)
+95:1:1	0	VA-ARA0020	وَ	and
+95:2:0	0	VA-ARA0020	وَ	and
+95:3:0	0	VA-ARA0020	وَ	and
+95:3:0	1	VA-ARA0389	هَٰذَا	this
+95:3:1	0	VA-ARA0573	بَلَد	land
+95:3:2	0	VA-ARA0332	أَمِين	secure
+95:4:0	0	VA-ARA0156	لَ	surely
+95:4:0	1	VA-ARA0335	قَد	indeed
+95:4:2	0	VA-ARA0212	إِنْسَان	human being
+95:4:5	0	VA-ARA0692	تَقْوِيم	proportioning
+95:5:1	0	VA-ARA0693	رَدَّ	turn back
+95:5:1	1	VA-ARA0009	هُوَ	him
+95:5:3	0	VA-ARA0695	سَافِل	low
+95:6:0	0	VA-ARA0076	إِلَّا	except
+95:6:1	0	VA-ARA0006	ٱلَّذِي	those who
+95:6:2	0	VA-ARA0408	آمَنَ	believe
+95:6:3	0	VA-ARA0020	وَ	and
+95:6:3	1	VA-ARA0454	عَمِلَ	do
+95:6:4	0	VA-ARA0455	صَالِح	good (deed)
+95:6:5	0	VA-ARA0057	فَ	so
+95:6:5	1	VA-ARA0043	لِ	for
+95:6:5	2	VA-ARA0007	هُمْ	them
+95:6:6	0	VA-ARA0456	أَجْر	reward
+95:6:7	0	VA-ARA0457	غَيْر	not
+95:6:8	0	VA-ARA0458	مَمْنُون	cut off
+95:7:0	0	VA-ARA0057	فَ	so
+95:7:0	1	VA-ARA0002	مَا	what
+95:7:1	0	VA-ARA0083	كَذَّبَ	call a lie
+95:7:1	1	VA-ARA0105	أَنْتَ	you
+95:7:3	0	VA-ARA0045	بِ	in
+95:7:3	1	VA-ARA0360	دِين	judgment, or religion (both common readings)
+95:8:2	0	VA-ARA0045	بِ	(stresses "not")
+95:8:2	1	VA-ARA0696	أَحْكَم	most just
+95:8:3	0	VA-ARA0697	حَاكِم	judge
+96:1:0	0	VA-ARA0446	قَرَأَ	read, or recite (both common readings)
+96:1:1	0	VA-ARA0045	بِ	in
+96:1:2	1	VA-ARA0105	أَنْتَ	your
+96:1:3	0	VA-ARA0006	ٱلَّذِي	who
+96:2:1	0	VA-ARA0212	إِنْسَان	human being
+96:2:2	0	VA-ARA0039	مِن	from
+96:3:0	0	VA-ARA0446	قَرَأَ	read, or recite (both common readings)
+96:3:1	0	VA-ARA0020	وَ	and
+96:3:1	2	VA-ARA0105	أَنْتَ	your
+96:4:0	0	VA-ARA0006	ٱلَّذِي	who
+96:4:2	0	VA-ARA0045	بِ	by
+96:5:1	0	VA-ARA0212	إِنْسَان	human being
+96:5:2	0	VA-ARA0002	مَا	that which
+96:6:0	0	VA-ARA0011	كَلَّا	no indeed
+96:6:1	0	VA-ARA0050	إِنَّ	indeed
+96:6:2	0	VA-ARA0212	إِنْسَان	human being
+96:6:3	0	VA-ARA0156	لَ	surely
+96:6:3	1	VA-ARA0177	طَغَى	transgress
+96:7:0	0	VA-ARA0178	أَن	that
+96:7:1	1	VA-ARA0009	هُوَ	himself
+96:8:0	0	VA-ARA0050	إِنَّ	indeed
+96:8:1	0	VA-ARA0125	إِلَى	to
+96:8:2	1	VA-ARA0105	أَنْتَ	your
+96:9:1	0	VA-ARA0006	ٱلَّذِي	him who
+96:9:2	0	VA-ARA0223	نَهَى	forbid
+96:10:0	0	VA-ARA0607	عَبْد	servant
+96:10:1	0	VA-ARA0159	إِذَا	when
+96:11:1	0	VA-ARA0343	إِن	if
+96:11:3	0	VA-ARA0245	عَلَى	on
+96:12:2	0	VA-ARA0045	بِ	to
+96:13:1	0	VA-ARA0343	إِن	if
+96:13:2	0	VA-ARA0083	كَذَّبَ	deny
+96:13:3	0	VA-ARA0020	وَ	and
+96:14:2	0	VA-ARA0045	بِ	of
+96:15:0	0	VA-ARA0011	كَلَّا	no indeed
+96:15:1	0	VA-ARA0156	لَ	surely
+96:15:1	1	VA-ARA0343	إِن	if
+96:15:3	0	VA-ARA0703	اِنْتَهَى	desist
+96:15:4	0	VA-ARA0156	لَ	surely
+96:15:4	1	VA-ARA0704	سَفَعَ	seize
+96:15:5	0	VA-ARA0045	بِ	by
+96:17:0	0	VA-ARA0057	فَ	so
+96:17:0	1	VA-ARA0043	لِ	let
+96:17:0	2	VA-ARA0434	دَعَا	call
+96:17:1	0	VA-ARA0708	نَادِي	council
+96:17:1	1	VA-ARA0009	هُوَ	his
+96:18:0	1	VA-ARA0434	دَعَا	call
+96:19:0	0	VA-ARA0011	كَلَّا	no indeed
+96:19:1	0	VA-ARA0072	لَا	not
+96:19:2	1	VA-ARA0009	هُوَ	him
+96:19:3	0	VA-ARA0020	وَ	and
+96:19:4	0	VA-ARA0020	وَ	and
+97:1:0	0	VA-ARA0050	إِنَّ	indeed
+97:1:0	1	VA-ARA0085	نَحْنُ	we
+97:1:1	1	VA-ARA0009	هُوَ	it
+97:1:4	0	VA-ARA0712	قَدْر	decree, or power (both common readings)
+97:2:0	0	VA-ARA0020	وَ	and
+97:2:0	1	VA-ARA0002	مَا	what
+97:2:1	1	VA-ARA0105	أَنْتَ	you
+97:2:2	0	VA-ARA0002	مَا	what
+97:2:4	0	VA-ARA0712	قَدْر	decree, or power (both common readings)
+97:3:1	0	VA-ARA0712	قَدْر	decree, or power (both common readings)
+97:3:2	0	VA-ARA0529	خَيْر	better
+97:3:3	0	VA-ARA0039	مِن	than
+97:4:2	0	VA-ARA0020	وَ	and
+97:4:3	1	VA-ARA0070	هِيَ	it
+97:4:4	0	VA-ARA0045	بِ	by
+97:4:5	1	VA-ARA0007	هُمْ	their
+97:4:6	0	VA-ARA0039	مِن	for
+97:4:7	0	VA-ARA0087	كُلّ	every
+97:4:8	0	VA-ARA0146	أَمْر	affair
+97:5:1	0	VA-ARA0070	هِيَ	it
+97:5:3	0	VA-ARA0719	مَطْلَع	rising
+98:1:2	0	VA-ARA0006	ٱلَّذِي	those who
+98:1:4	0	VA-ARA0039	مِن	of
+98:1:5	0	VA-ARA0413	أَهْل	people
+98:1:6	0	VA-ARA0090	كِتَاب	book
+98:1:7	0	VA-ARA0020	وَ	and
+98:1:8	0	VA-ARA0721	مُنْفَكّ	leaving off
+98:1:10	1	VA-ARA0007	هُمْ	them
+98:2:1	0	VA-ARA0039	مِن	from
+98:2:3	0	VA-ARA0383	تَلَا	recite
+98:2:4	0	VA-ARA0249	صَحِيفَة	page
+98:3:0	1	VA-ARA0070	هِيَ	them
+98:3:1	0	VA-ARA0090	كِتَاب	book
+98:3:2	0	VA-ARA0723	قَيِّم	correct
+98:4:0	0	VA-ARA0020	وَ	and
+98:4:0	1	VA-ARA0002	مَا	not
+98:4:1	0	VA-ARA0724	تَفَرَّقَ	divide
+98:4:2	0	VA-ARA0006	ٱلَّذِي	those who
+98:4:4	0	VA-ARA0090	كِتَاب	book
+98:4:5	0	VA-ARA0076	إِلَّا	except
+98:4:6	0	VA-ARA0039	مِن	from
+98:4:8	0	VA-ARA0002	مَا	(marks "came" as a noun)
+98:4:9	1	VA-ARA0007	هُمْ	them
+98:5:0	0	VA-ARA0020	وَ	and
+98:5:0	1	VA-ARA0002	مَا	not
+98:5:2	0	VA-ARA0076	إِلَّا	except
+98:5:3	0	VA-ARA0043	لِ	to
+98:5:3	1	VA-ARA0725	عَبَدَ	worship
+98:5:5	0	VA-ARA0726	مُخْلِص	sincere
+98:5:6	0	VA-ARA0043	لِ	for
+98:5:6	1	VA-ARA0009	هُوَ	him
+98:5:7	0	VA-ARA0360	دِين	religion
+98:5:9	0	VA-ARA0020	وَ	and
+98:5:9	1	VA-ARA0728	أَقَامَ	establish
+98:5:11	0	VA-ARA0020	وَ	and
+98:5:13	0	VA-ARA0020	وَ	and
+98:5:13	1	VA-ARA0121	ذَٰلِكَ	that
+98:5:14	0	VA-ARA0360	دِين	religion
+98:5:15	0	VA-ARA0723	قَيِّم	upright
+98:6:0	0	VA-ARA0050	إِنَّ	indeed
+98:6:1	0	VA-ARA0006	ٱلَّذِي	those who
+98:6:3	0	VA-ARA0039	مِن	of
+98:6:4	0	VA-ARA0413	أَهْل	people
+98:6:5	0	VA-ARA0090	كِتَاب	book
+98:6:6	0	VA-ARA0020	وَ	and
+98:6:11	1	VA-ARA0070	هِيَ	it
+98:6:12	0	VA-ARA0121	ذَٰلِكَ	those
+98:6:13	0	VA-ARA0007	هُمْ	they
+98:6:14	0	VA-ARA0732	شَرّ	worst
+98:6:15	0	VA-ARA0733	بَرِيَّة	creatures
+98:7:0	0	VA-ARA0050	إِنَّ	indeed
+98:7:1	0	VA-ARA0006	ٱلَّذِي	those who
+98:7:2	0	VA-ARA0408	آمَنَ	believe
+98:7:3	0	VA-ARA0020	وَ	and
+98:7:3	1	VA-ARA0454	عَمِلَ	do
+98:7:4	0	VA-ARA0455	صَالِح	good (deed)
+98:7:5	0	VA-ARA0121	ذَٰلِكَ	those
+98:7:6	0	VA-ARA0007	هُمْ	they
+98:7:7	0	VA-ARA0529	خَيْر	best
+98:7:8	0	VA-ARA0733	بَرِيَّة	creatures
+98:8:0	0	VA-ARA0079	جَزَاء	reward
+98:8:0	1	VA-ARA0007	هُمْ	their
+98:8:1	0	VA-ARA0327	عِنْدَ	with
+98:8:2	1	VA-ARA0007	هُمْ	their
+98:8:4	0	VA-ARA0734	عَدْن	Eden
+98:8:6	0	VA-ARA0039	مِن	from
+98:8:7	1	VA-ARA0070	هِيَ	them
+98:8:10	1	VA-ARA0070	هِيَ	them
+98:8:11	0	VA-ARA0735	أَبَد	forever
+98:8:14	0	VA-ARA0001	عَن	with
+98:8:14	1	VA-ARA0007	هُمْ	them
+98:8:15	0	VA-ARA0020	وَ	and
+98:8:16	0	VA-ARA0001	عَن	with
+98:8:16	1	VA-ARA0009	هُوَ	him
+98:8:17	0	VA-ARA0121	ذَٰلِكَ	that
+98:8:18	0	VA-ARA0043	لِ	for
+98:8:18	1	VA-ARA0117	مَن	whoever
+98:8:20	1	VA-ARA0009	هُوَ	his
+99:1:0	0	VA-ARA0159	إِذَا	when
+99:1:2	0	VA-ARA0018	أَرْض	earth
+99:1:3	0	VA-ARA0737	زِلْزَال	earthquake
+99:1:3	1	VA-ARA0070	هِيَ	its
+99:2:0	0	VA-ARA0020	وَ	and
+99:2:0	1	VA-ARA0044	أَخْرَجَ	bring out
+99:2:1	0	VA-ARA0018	أَرْض	earth
+99:2:2	0	VA-ARA0738	ثِقْل	burden
+99:2:2	1	VA-ARA0070	هِيَ	its
+99:3:0	0	VA-ARA0020	وَ	and
+99:3:1	0	VA-ARA0212	إِنْسَان	human being
+99:3:2	0	VA-ARA0002	مَا	what
+99:3:3	0	VA-ARA0043	لِ	with
+99:3:3	1	VA-ARA0070	هِيَ	it
+99:4:0	1	VA-ARA0152	إِذ	then (at that time)
+99:4:1	0	VA-ARA0676	حَدَّثَ	tell
+99:4:2	0	VA-ARA0739	خَبَر	news
+99:4:2	1	VA-ARA0070	هِيَ	its
+99:5:0	0	VA-ARA0045	بِ	because
+99:5:1	1	VA-ARA0105	أَنْتَ	your
+99:5:2	0	VA-ARA0740	أَوْحَى	inspire
+99:5:3	0	VA-ARA0043	لِ	to
+99:5:3	1	VA-ARA0070	هِيَ	it
+99:6:0	1	VA-ARA0152	إِذ	then (at that time)
+99:6:1	0	VA-ARA0741	صَدَرَ	come forth
+99:6:2	0	VA-ARA0371	نَاس	mankind
+99:6:4	0	VA-ARA0043	لِ	so that
+99:6:5	0	VA-ARA0743	عَمَل	deed
+99:6:5	1	VA-ARA0007	هُمْ	their
+99:7:0	0	VA-ARA0057	فَ	so
+99:7:0	1	VA-ARA0117	مَن	whoever
+99:7:1	0	VA-ARA0454	عَمِلَ	do
+99:7:3	0	VA-ARA0745	ذَرَّة	tiny particle
+99:7:4	0	VA-ARA0529	خَيْر	good
+99:7:5	1	VA-ARA0009	هُوَ	it
+99:8:0	0	VA-ARA0020	وَ	and
+99:8:0	1	VA-ARA0117	مَن	whoever
+99:8:1	0	VA-ARA0454	عَمِلَ	do
+99:8:3	0	VA-ARA0745	ذَرَّة	tiny particle
+99:8:4	0	VA-ARA0732	شَرّ	evil
+99:8:5	1	VA-ARA0009	هُوَ	it
+100:1:0	0	VA-ARA0020	وَ	by (oath)
+100:1:0	1	VA-ARA0746	عَادِي	charger
+100:1:1	0	VA-ARA0747	ضَبْح	panting
+100:2:0	0	VA-ARA0057	فَ	then
+100:3:0	0	VA-ARA0057	فَ	then
+100:4:0	0	VA-ARA0057	فَ	then
+100:4:0	1	VA-ARA0751	أَثَارَ	raise
+100:4:1	0	VA-ARA0045	بِ	with
+100:4:1	1	VA-ARA0009	هُوَ	it
+100:5:0	0	VA-ARA0057	فَ	then
+100:5:0	1	VA-ARA0753	وَسَطَ	reach the middle
+100:5:1	0	VA-ARA0045	بِ	with
+100:5:1	1	VA-ARA0009	هُوَ	it
+100:5:2	0	VA-ARA0754	جَمْع	crowd
+100:6:0	0	VA-ARA0050	إِنَّ	indeed
+100:6:1	0	VA-ARA0212	إِنْسَان	human being
+100:6:2	0	VA-ARA0043	لِ	to
+100:6:2	2	VA-ARA0009	هُوَ	his
+100:6:3	0	VA-ARA0156	لَ	surely
+100:7:0	0	VA-ARA0020	وَ	and
+100:7:0	1	VA-ARA0050	إِنَّ	indeed
+100:7:0	2	VA-ARA0009	هُوَ	he
+100:7:1	0	VA-ARA0245	عَلَى	to
+100:7:2	0	VA-ARA0121	ذَٰلِكَ	that
+100:7:3	0	VA-ARA0156	لَ	surely
+100:8:0	0	VA-ARA0020	وَ	and
+100:8:0	1	VA-ARA0050	إِنَّ	indeed
+100:8:0	2	VA-ARA0009	هُوَ	he
+100:8:1	0	VA-ARA0043	لِ	for
+100:8:2	0	VA-ARA0529	خَيْر	wealth
+100:8:3	0	VA-ARA0156	لَ	surely
+100:8:3	1	VA-ARA0035	شَدِيد	strong
+100:9:0	1	VA-ARA0057	فَ	then
+100:9:0	2	VA-ARA0072	لَا	not
+100:9:2	0	VA-ARA0159	إِذَا	when
+100:9:3	0	VA-ARA0352	بَعْثَرَ	overturn
+100:9:4	0	VA-ARA0002	مَا	that which
+100:10:0	0	VA-ARA0020	وَ	and
+100:10:0	1	VA-ARA0756	حَصَّلَ	bring out
+100:10:1	0	VA-ARA0002	مَا	that which
+100:10:3	0	VA-ARA0678	صَدْر	breast
+100:11:0	0	VA-ARA0050	إِنَّ	indeed
+100:11:1	1	VA-ARA0007	هُمْ	their
+100:11:2	0	VA-ARA0045	بِ	of
+100:11:2	1	VA-ARA0007	هُمْ	them
+100:11:3	1	VA-ARA0152	إِذ	then (at that time)
+100:11:4	0	VA-ARA0156	لَ	surely
+101:2:0	0	VA-ARA0002	مَا	what
+101:3:0	0	VA-ARA0020	وَ	and
+101:3:0	1	VA-ARA0002	مَا	what
+101:3:1	1	VA-ARA0105	أَنْتَ	you
+101:3:2	0	VA-ARA0002	مَا	what
+101:4:2	0	VA-ARA0371	نَاس	mankind
+101:4:3	0	VA-ARA0759	كَ	like
+101:5:0	0	VA-ARA0020	وَ	and
+101:5:2	0	VA-ARA0759	كَ	like
+101:5:3	0	VA-ARA0762	مَنْفُوش	carded
+101:6:0	0	VA-ARA0057	فَ	so
+101:6:1	0	VA-ARA0117	مَن	whoever
+101:6:3	0	VA-ARA0764	مِيزَان	scale
+101:6:3	1	VA-ARA0009	هُوَ	his
+101:7:0	0	VA-ARA0057	فَ	then
+101:7:0	1	VA-ARA0009	هُوَ	he
+101:7:2	0	VA-ARA0765	عِيشَة	life
+101:7:3	0	VA-ARA0543	رَاضِي	pleasing
+101:8:0	0	VA-ARA0020	وَ	and
+101:8:1	0	VA-ARA0117	مَن	whoever
+101:8:3	0	VA-ARA0764	مِيزَان	scale
+101:8:3	1	VA-ARA0009	هُوَ	his
+101:9:0	0	VA-ARA0057	فَ	then
+101:9:0	2	VA-ARA0009	هُوَ	his
+101:9:1	0	VA-ARA0767	هَاوِيَة	abyss
+101:10:0	0	VA-ARA0020	وَ	and
+101:10:0	1	VA-ARA0002	مَا	what
+101:10:1	1	VA-ARA0105	أَنْتَ	you
+101:10:2	0	VA-ARA0002	مَا	what
+101:10:3	0	VA-ARA0070	هِيَ	it
+102:1:0	1	VA-ARA0024	أَنْتُمْ	you
+102:2:2	0	VA-ARA0771	مَقْبَرَة	grave
+102:3:0	0	VA-ARA0011	كَلَّا	no indeed
+102:4:1	0	VA-ARA0011	كَلَّا	no indeed
+102:5:0	0	VA-ARA0011	كَلَّا	no indeed
+102:6:0	0	VA-ARA0156	لَ	surely
+102:7:1	0	VA-ARA0156	لَ	surely
+102:7:1	2	VA-ARA0070	هِيَ	it
+102:7:2	0	VA-ARA0405	عَيْن	eye
+102:8:1	0	VA-ARA0156	لَ	surely
+102:8:2	1	VA-ARA0152	إِذ	then (at that time)
+102:8:3	0	VA-ARA0001	عَن	about
+102:8:4	0	VA-ARA0365	نَعِيم	delight
+103:1:0	0	VA-ARA0020	وَ	by (oath)
+103:1:0	1	VA-ARA0775	عَصْر	time
+103:2:0	0	VA-ARA0050	إِنَّ	indeed
+103:2:1	0	VA-ARA0212	إِنْسَان	human being
+103:2:2	0	VA-ARA0156	لَ	surely
+103:3:0	0	VA-ARA0076	إِلَّا	except
+103:3:1	0	VA-ARA0006	ٱلَّذِي	those who
+103:3:2	0	VA-ARA0408	آمَنَ	believe
+103:3:3	0	VA-ARA0020	وَ	and
+103:3:3	1	VA-ARA0454	عَمِلَ	do
+103:3:4	0	VA-ARA0455	صَالِح	good (deed)
+103:3:5	0	VA-ARA0020	وَ	and
+103:3:6	0	VA-ARA0045	بِ	to
+103:3:6	1	VA-ARA0122	حَقّ	truth
+103:3:7	0	VA-ARA0020	وَ	and
+103:3:8	0	VA-ARA0045	بِ	to
+103:3:8	1	VA-ARA0627	صَبْر	patience
+104:1:1	0	VA-ARA0043	لِ	to
+104:1:1	1	VA-ARA0087	كُلّ	every
+104:1:2	0	VA-ARA0777	هُمَزَة	backbiter
+104:2:0	0	VA-ARA0006	ٱلَّذِي	who
+104:2:1	0	VA-ARA0779	جَمَعَ	gather
+104:2:2	0	VA-ARA0593	مَال	wealth
+104:2:3	0	VA-ARA0020	وَ	and
+104:2:3	2	VA-ARA0009	هُوَ	it
+104:3:0	0	VA-ARA0612	حَسِبَ	think
+104:3:2	0	VA-ARA0593	مَال	wealth
+104:3:2	1	VA-ARA0009	هُوَ	his
+104:3:3	1	VA-ARA0009	هُوَ	him
+104:4:0	0	VA-ARA0011	كَلَّا	no indeed
+104:4:1	0	VA-ARA0156	لَ	surely
+104:4:1	1	VA-ARA0782	نَبَذَ	throw
+104:5:0	0	VA-ARA0020	وَ	and
+104:5:0	1	VA-ARA0002	مَا	what
+104:5:1	1	VA-ARA0105	أَنْتَ	you
+104:5:2	0	VA-ARA0002	مَا	what
+104:7:0	0	VA-ARA0006	ٱلَّذِي	which
+104:7:1	0	VA-ARA0785	اِطَّلَعَ	rise over
+104:7:2	0	VA-ARA0245	عَلَى	over
+104:8:0	0	VA-ARA0050	إِنَّ	indeed
+104:8:0	1	VA-ARA0070	هِيَ	it
+104:8:1	0	VA-ARA0245	عَلَى	on
+104:8:1	1	VA-ARA0007	هُمْ	them
+104:8:2	0	VA-ARA0631	مُؤْصَد	closed over
+104:9:1	0	VA-ARA0787	عَمُود	column
+104:9:2	0	VA-ARA0788	مُمَدَّد	stretched out
+105:1:4	1	VA-ARA0105	أَنْتَ	your
+105:1:5	0	VA-ARA0045	بِ	with
+105:2:1	0	VA-ARA0017	جَعَلَ	make
+105:2:2	0	VA-ARA0509	كَيْد	plot
+105:2:2	1	VA-ARA0007	هُمْ	their
+105:2:4	0	VA-ARA0790	تَضْلِيل	going astray
+105:3:0	0	VA-ARA0020	وَ	and
+105:3:1	0	VA-ARA0245	عَلَى	against
+105:3:1	1	VA-ARA0007	هُمْ	them
+105:4:0	0	VA-ARA0793	رَمَى	pelt
+105:4:0	1	VA-ARA0007	هُمْ	them
+105:4:1	0	VA-ARA0045	بِ	with
+105:4:2	0	VA-ARA0039	مِن	of
+105:5:0	0	VA-ARA0057	فَ	so
+105:5:0	1	VA-ARA0017	جَعَلَ	make
+105:5:0	2	VA-ARA0007	هُمْ	them
+105:5:1	0	VA-ARA0759	كَ	like
+105:5:1	1	VA-ARA0796	عَصْف	straw
+106:1:0	0	VA-ARA0043	لِ	for
+106:1:0	1	VA-ARA0798	إِيلَاف	custom
+106:2:0	0	VA-ARA0798	إِيلَاف	custom
+106:2:0	1	VA-ARA0007	هُمْ	their
+106:2:3	0	VA-ARA0020	وَ	and
+106:3:0	0	VA-ARA0057	فَ	so
+106:3:0	1	VA-ARA0043	لِ	let
+106:3:0	2	VA-ARA0725	عَبَدَ	worship
+106:3:2	0	VA-ARA0389	هَٰذَا	this
+106:4:0	0	VA-ARA0006	ٱلَّذِي	who
+106:4:1	1	VA-ARA0007	هُمْ	them
+106:4:2	0	VA-ARA0039	مِن	from
+106:4:4	0	VA-ARA0020	وَ	and
+106:4:4	1	VA-ARA0408	آمَنَ	make safe
+106:4:4	2	VA-ARA0007	هُمْ	them
+106:4:5	0	VA-ARA0039	مِن	from
+107:1:1	0	VA-ARA0006	ٱلَّذِي	him who
+107:1:2	0	VA-ARA0083	كَذَّبَ	deny
+107:1:3	0	VA-ARA0045	بِ	in
+107:1:3	1	VA-ARA0360	دِين	judgment, or religion (both common readings)
+107:2:0	0	VA-ARA0057	فَ	then
+107:2:0	1	VA-ARA0121	ذَٰلِكَ	that
+107:2:1	0	VA-ARA0006	ٱلَّذِي	he who
+107:3:0	0	VA-ARA0020	وَ	and
+107:3:0	1	VA-ARA0072	لَا	not
+107:3:2	0	VA-ARA0245	عَلَى	to
+107:3:4	0	VA-ARA0587	مِسْكِين	needy
+107:4:0	0	VA-ARA0057	فَ	so
+107:4:1	0	VA-ARA0043	لِ	to
+107:5:0	0	VA-ARA0006	ٱلَّذِي	those who
+107:5:1	0	VA-ARA0007	هُمْ	they
+107:5:2	0	VA-ARA0001	عَن	about
+107:5:3	1	VA-ARA0007	هُمْ	their
+107:6:0	0	VA-ARA0006	ٱلَّذِي	those who
+107:6:1	0	VA-ARA0007	هُمْ	they
+107:7:0	0	VA-ARA0020	وَ	and
+107:7:1	0	VA-ARA0812	مَاعُون	small kindness
+108:1:0	0	VA-ARA0050	إِنَّ	indeed
+108:1:0	1	VA-ARA0085	نَحْنُ	we
+108:1:1	1	VA-ARA0105	أَنْتَ	you
+108:2:0	0	VA-ARA0057	فَ	so
+108:2:1	0	VA-ARA0043	لِ	to
+108:2:1	2	VA-ARA0105	أَنْتَ	your
+108:2:2	0	VA-ARA0020	وَ	and
+108:3:0	0	VA-ARA0050	إِنَّ	indeed
+108:3:1	0	VA-ARA0815	شَانِئ	hater
+108:3:1	1	VA-ARA0105	أَنْتَ	your
+108:3:2	0	VA-ARA0009	هُوَ	he
+109:2:0	0	VA-ARA0072	لَا	not
+109:2:1	0	VA-ARA0725	عَبَدَ	worship
+109:2:2	0	VA-ARA0002	مَا	that which
+109:2:3	0	VA-ARA0725	عَبَدَ	worship
+109:3:0	0	VA-ARA0020	وَ	and
+109:3:0	1	VA-ARA0072	لَا	not
+109:3:1	0	VA-ARA0024	أَنْتُمْ	you
+109:3:3	0	VA-ARA0002	مَا	that which
+109:3:4	0	VA-ARA0725	عَبَدَ	worship
+109:4:0	0	VA-ARA0020	وَ	and
+109:4:0	1	VA-ARA0072	لَا	not
+109:4:1	0	VA-ARA0135	أَنَا	I
+109:4:3	0	VA-ARA0002	مَا	that which
+109:4:4	0	VA-ARA0725	عَبَدَ	worship
+109:5:0	0	VA-ARA0020	وَ	and
+109:5:0	1	VA-ARA0072	لَا	not
+109:5:1	0	VA-ARA0024	أَنْتُمْ	you
+109:5:3	0	VA-ARA0002	مَا	that which
+109:5:4	0	VA-ARA0725	عَبَدَ	worship
+109:6:0	0	VA-ARA0043	لِ	for
+109:6:0	1	VA-ARA0024	أَنْتُمْ	you
+109:6:1	0	VA-ARA0360	دِين	religion
+109:6:1	1	VA-ARA0024	أَنْتُمْ	your
+109:6:2	0	VA-ARA0020	وَ	and
+109:6:2	1	VA-ARA0043	لِ	for
+109:6:2	2	VA-ARA0135	أَنَا	me
+109:6:3	0	VA-ARA0360	دِين	religion
+109:6:3	1	VA-ARA0135	أَنَا	my
+110:1:0	0	VA-ARA0159	إِذَا	when
+110:1:2	0	VA-ARA0818	نَصْر	help
+110:1:4	0	VA-ARA0020	وَ	and
+110:1:4	1	VA-ARA0819	فَتْح	victory
+110:2:0	0	VA-ARA0020	وَ	and
+110:2:1	0	VA-ARA0371	نَاس	mankind
+110:2:4	0	VA-ARA0360	دِين	religion
+110:2:6	0	VA-ARA0059	فَوْج	crowd
+110:3:0	0	VA-ARA0057	فَ	then
+110:3:1	0	VA-ARA0045	بِ	with
+110:3:2	1	VA-ARA0105	أَنْتَ	your
+110:3:3	0	VA-ARA0020	وَ	and
+110:3:3	2	VA-ARA0009	هُوَ	him
+110:3:4	0	VA-ARA0050	إِنَّ	indeed
+110:3:4	1	VA-ARA0009	هُوَ	he
+111:1:4	0	VA-ARA0020	وَ	and
+111:2:0	0	VA-ARA0002	مَا	not
+111:2:1	0	VA-ARA0290	أَغْنَى	avail
+111:2:2	0	VA-ARA0001	عَن	for
+111:2:2	1	VA-ARA0009	هُوَ	him
+111:2:3	0	VA-ARA0593	مَال	wealth
+111:2:3	1	VA-ARA0009	هُوَ	his
+111:2:4	0	VA-ARA0020	وَ	and
+111:2:4	1	VA-ARA0002	مَا	that which
+111:3:0	1	VA-ARA0366	صَلِيَ	burn in
+111:3:2	0	VA-ARA0325	ذُو	having
+111:4:0	0	VA-ARA0020	وَ	and
+111:4:0	1	VA-ARA0825	اِمْرَأَة	wife
+111:4:0	2	VA-ARA0009	هُوَ	his
+111:5:1	1	VA-ARA0070	هِيَ	her
+111:5:3	0	VA-ARA0039	مِن	of
+112:1:1	0	VA-ARA0009	هُوَ	he
+112:1:3	0	VA-ARA0599	أَحَد	one
+112:3:2	0	VA-ARA0020	وَ	and
+112:4:0	0	VA-ARA0020	وَ	and
+112:4:2	0	VA-ARA0043	لِ	to
+112:4:2	1	VA-ARA0009	هُوَ	him
+112:4:4	0	VA-ARA0599	أَحَد	anyone
+113:1:2	0	VA-ARA0045	بِ	in
+113:2:0	0	VA-ARA0039	مِن	from
+113:2:1	0	VA-ARA0732	شَرّ	evil
+113:2:2	0	VA-ARA0002	مَا	that which
+113:3:0	0	VA-ARA0020	وَ	and
+113:3:0	1	VA-ARA0039	مِن	from
+113:3:1	0	VA-ARA0732	شَرّ	evil
+113:3:2	0	VA-ARA0835	غَاسِق	darkness
+113:3:3	0	VA-ARA0159	إِذَا	when
+113:3:4	0	VA-ARA0836	وَقَبَ	become dark
+113:4:0	0	VA-ARA0020	وَ	and
+113:4:0	1	VA-ARA0039	مِن	from
+113:4:1	0	VA-ARA0732	شَرّ	evil
+113:4:2	0	VA-ARA0837	نَفَّاث	blower
+113:5:0	0	VA-ARA0020	وَ	and
+113:5:0	1	VA-ARA0039	مِن	from
+113:5:1	0	VA-ARA0732	شَرّ	evil
+113:5:3	0	VA-ARA0159	إِذَا	when
+114:1:2	0	VA-ARA0045	بِ	in
+114:1:3	0	VA-ARA0371	نَاس	mankind
+114:2:1	0	VA-ARA0371	نَاس	mankind
+114:3:1	0	VA-ARA0371	نَاس	mankind
+114:4:0	0	VA-ARA0039	مِن	from
+114:4:1	0	VA-ARA0732	شَرّ	evil
+114:4:3	0	VA-ARA0844	خَنَّاس	one who withdraws
+114:5:0	0	VA-ARA0006	ٱلَّذِي	who
+114:5:3	0	VA-ARA0678	صَدْر	breast
+114:5:4	0	VA-ARA0371	نَاس	mankind
+114:6:0	0	VA-ARA0039	مِن	of
+114:6:2	0	VA-ARA0020	وَ	and
+114:6:2	1	VA-ARA0371	نَاس	mankind

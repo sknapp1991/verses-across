@@ -1,0 +1,17 @@
+{
+ "components": 3245,
+ "lemmaAgree": 3215,
+ "lemmaShare": 0.9908,
+ "lemmaBar": 0.85,
+ "rootsCompared": 1512,
+ "rootAgree": 1480,
+ "rootShare": 0.9788,
+ "rootBar": 0.9,
+ "strictIdKeyAgree": 3205,
+ "strictIdKeyShare": 0.9877,
+ "words": 2308,
+ "wholeWordSame": 2278,
+ "wholeWordShare": 0.987,
+ "sentToRuler": 71,
+ "passed": true
+}

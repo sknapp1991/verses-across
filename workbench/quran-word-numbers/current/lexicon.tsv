@@ -1,0 +1,847 @@
+id	lemma	root	pos	count	first	translit	gloss
+VA-ARA0001	عَن	-	P	15	78:1:0	ʿan	about; from
+VA-ARA0002	مَا	-	PRON	85	78:1:0	mā	what; that which, whatever; not
+VA-ARA0003	تَسَاءَلَ	س ء ل	V	1	78:1:1	tasāʾala	ask one another
+VA-ARA0004	نَبَأ	ن ب ء	N	1	78:2:1	nabaʾ	news
+VA-ARA0005	عَظِيم	ع ظ م	N	2	78:2:2	ʿaẓīm	great
+VA-ARA0006	ٱلَّذِي	-	PRON	43	78:3:0	alladhī	who, which, that
+VA-ARA0007	هُمْ	-	PRON	66	78:3:1	hum	they; them; their
+VA-ARA0008	فِي	-	P	53	78:3:2	fī	in
+VA-ARA0009	هُوَ	-	PRON	124	78:3:2	huwa	he; him; his; it, its
+VA-ARA0010	مُخْتَلِف	خ ل ف	N	1	78:3:3	mukhtalif	differing
+VA-ARA0011	كَلَّا	-	P	18	78:4:0	kallā	no indeed, by no means
+VA-ARA0012	سَ	-	P	9	78:4:1	sa	will (future)
+VA-ARA0013	عَلِمَ	ع ل م	V	12	78:4:1	ʿalima	know
+VA-ARA0014	ثُمَّ	-	P	17	78:5:0	thumma	then
+VA-ARA0015	أَ	-	P	21	78:6:0	a	(question marker)
+VA-ARA0016	لَم	-	P	18	78:6:0	lam	not (past)
+VA-ARA0017	جَعَلَ	ج ع ل	V	9	78:6:1	jaʿala	make, set, place
+VA-ARA0018	أَرْض	ء ر ض	N	12	78:6:2	arḍ	earth, land
+VA-ARA0019	مِهَاد	م ه د	N	1	78:6:3	mihād	bed, resting place
+VA-ARA0020	وَ	-	P	284	78:7:0	wa	and; by (in oaths)
+VA-ARA0021	جَبَل	ج ب ل	N	6	78:7:0	jabal	mountain
+VA-ARA0022	وَتِد	و ت د	N	2	78:7:1	watid	stake, peg
+VA-ARA0023	خَلَقَ	خ ل ق	V	15	78:8:0	khalaqa	create
+VA-ARA0024	أَنْتُمْ	-	PRON	21	78:8:0	antum	you (plural); your
+VA-ARA0025	زَوْج	ز و ج	N	1	78:8:1	zawj	pair, mate
+VA-ARA0026	نَوْم	ن و م	N	1	78:9:1	nawm	sleep
+VA-ARA0027	سُبَات	س ب ت	N	1	78:9:2	subāt	rest
+VA-ARA0028	لَيْل	ل ي ل	N	8	78:10:1	layl	night
+VA-ARA0029	لِبَاس	ل ب س	N	1	78:10:2	libās	clothing, covering
+VA-ARA0030	نَهَار	ن ه ر	N	3	78:11:1	nahār	day, daytime
+VA-ARA0031	مَعَاش	ع ي ش	N	1	78:11:2	maʿāsh	livelihood
+VA-ARA0032	بَنَى	ب ن ي	V	3	78:12:0	banā	build
+VA-ARA0033	فَوْق	ف و ق	N	1	78:12:1	fawq	above
+VA-ARA0034	سَبْع	س ب ع	N	1	78:12:2	sabʿ	seven
+VA-ARA0035	شَدِيد	ش د د	N	3	78:12:3	shadīd	severe, strong
+VA-ARA0036	سِرَاج	س ر ج	N	1	78:13:1	sirāj	lamp
+VA-ARA0037	وَهَّاج	و ه ج	N	1	78:13:2	wahhāj	blazing
+VA-ARA0038	أَنْزَلَ	ن ز ل	V	2	78:14:0	anzala	send down
+VA-ARA0039	مِن	-	P	45	78:14:1	min	from; of
+VA-ARA0040	مُعْصِر	ع ص ر	N	1	78:14:2	muʿṣir	rain cloud
+VA-ARA0041	مَاء	م و ه	N	4	78:14:3	māʾ	water
+VA-ARA0042	ثَجَّاج	ث ج ج	N	1	78:14:4	thajjāj	pouring abundantly
+VA-ARA0043	لِ	-	P	67	78:15:0	li	for, to; so that
+VA-ARA0044	أَخْرَجَ	خ ر ج	V	5	78:15:0	akhraja	bring out, produce
+VA-ARA0045	بِ	-	P	62	78:15:1	bi	with, by; in
+VA-ARA0046	حَبّ	ح ب ب	N	2	78:15:2	ḥabb	grain
+VA-ARA0047	نَبَات	ن ب ت	N	1	78:15:3	nabāt	plant, vegetation
+VA-ARA0048	جَنَّة	ج ن ن	N	7	78:16:0	jannah	garden
+VA-ARA0049	لِفّ	ل ف ف	N	1	78:16:1	liff	dense, thick foliage
+VA-ARA0050	إِنَّ	-	P	60	78:17:0	inna	indeed, truly
+VA-ARA0051	يَوْم	ي و م	N	37	78:17:1	yawm	day
+VA-ARA0052	فَصْل	ف ص ل	N	2	78:17:2	faṣl	decision, judging
+VA-ARA0053	كَانَ	ك و ن	V	20	78:17:3	kāna	be
+VA-ARA0054	مِيقَات	و ق ت	N	1	78:17:4	mīqāt	appointed time
+VA-ARA0055	نَفَخَ	ن ف خ	V	1	78:18:1	nafakha	blow
+VA-ARA0056	صُور	ص و ر	N	1	78:18:3	ṣūr	horn, trumpet
+VA-ARA0057	فَ	-	P	108	78:18:4	fa	so, then; and
+VA-ARA0058	أَتَى	ء ت ي	V	5	78:18:4	atā	come
+VA-ARA0059	فَوْج	ف و ج	N	2	78:18:5	fawj	crowd, group
+VA-ARA0060	فَتَحَ	ف ت ح	V	1	78:19:0	fataḥa	open
+VA-ARA0061	سَمَاء	س م و	N	12	78:19:1	samāʾ	sky, heaven
+VA-ARA0062	بَاب	ب و ب	N	1	78:19:3	bāb	door, gate
+VA-ARA0063	سَيَّرَ	س ي ر	V	2	78:20:0	sayyara	make move, set going
+VA-ARA0064	سَرَاب	س ر ب	N	1	78:20:3	sarāb	mirage
+VA-ARA0065	جَهَنَّم	-	NAME	4	78:21:1	jahannam	Hell (Jahannam)
+VA-ARA0066	مِرْصَاد	ر ص د	N	2	78:21:3	mirṣād	watch, lookout place
+VA-ARA0067	طَاغِي	ط غ ي	N	1	78:22:0	ṭāghī	transgressor
+VA-ARA0068	مَآب	ء و ب	N	2	78:22:1	maʾāb	place of return
+VA-ARA0069	لَابِث	ل ب ث	N	1	78:23:0	lābith	staying, remaining
+VA-ARA0070	هِيَ	-	PRON	80	78:23:1	hiya	she; her; it, its
+VA-ARA0071	حُقْب	ح ق ب	N	1	78:23:2	ḥuqb	long age
+VA-ARA0072	لَا	-	P	39	78:24:0	lā	not; no
+VA-ARA0073	ذَاقَ	ذ و ق	V	2	78:24:1	dhāqa	taste
+VA-ARA0074	بَرْد	ب ر د	N	1	78:24:3	bard	coolness
+VA-ARA0075	شَرَاب	ش ر ب	N	1	78:24:5	sharāb	drink
+VA-ARA0076	إِلَّا	-	P	18	78:25:0	illā	except, but
+VA-ARA0077	حَمِيم	ح م م	N	1	78:25:1	ḥamīm	scalding water
+VA-ARA0078	غَسَّاق	غ س ق	N	1	78:25:2	ghassāq	dark cold fluid
+VA-ARA0079	جَزَاء	ج ز ي	N	3	78:26:0	jazāʾ	reward, recompense
+VA-ARA0080	وِفَاق	و ف ق	N	1	78:26:1	wifāq	fitting, in accord
+VA-ARA0081	رَجَا	ر ج و	V	1	78:27:3	rajā	hope, expect
+VA-ARA0082	حِسَاب	ح س ب	N	4	78:27:4	ḥisāb	reckoning, account
+VA-ARA0083	كَذَّبَ	ك ذ ب	V	14	78:28:0	kadhdhaba	deny, call a lie
+VA-ARA0084	آيَة	ء ي ي	N	4	78:28:1	āyah	sign; verse
+VA-ARA0085	نَحْنُ	-	PRON	12	78:28:1	naḥnu	we; us; our
+VA-ARA0086	كِذَّاب	ك ذ ب	N	2	78:28:2	kidhdhāb	denial
+VA-ARA0087	كُلّ	ك ل ل	N	7	78:29:0	kull	all, every
+VA-ARA0088	شَيْء	ش ي ء	N	4	78:29:1	shayʾ	thing
+VA-ARA0089	أَحْصَى	ح ص ي	V	1	78:29:2	aḥṣā	count, record
+VA-ARA0090	كِتَاب	ك ت ب	N	11	78:29:3	kitāb	book, record
+VA-ARA0091	لَن	-	P	3	78:30:1	lan	never (will not)
+VA-ARA0092	زَادَ	ز ي د	V	1	78:30:2	zāda	increase, add
+VA-ARA0093	عَذَاب	ع ذ ب	N	8	78:30:4	ʿadhāb	punishment
+VA-ARA0094	مُتَّقِي	و ق ي	N	1	78:31:1	muttaqī	mindful (of Allah)
+VA-ARA0095	مَفَاز	ف و ز	N	1	78:31:2	mafāz	success, place of safety
+VA-ARA0096	حَدِيقَة	ح د ق	N	2	78:32:0	ḥadīqah	walled garden
+VA-ARA0097	عِنَب	ع ن ب	N	2	78:32:1	ʿinab	grape, vine
+VA-ARA0098	كَاعِب	ك ع ب	N	1	78:33:0	kāʿib	young maiden
+VA-ARA0099	تِرْب	ت ر ب	N	1	78:33:1	tirb	of equal age
+VA-ARA0100	كَأْس	ك ء س	N	1	78:34:0	kaʾs	cup
+VA-ARA0101	دِهَاق	د ه ق	N	1	78:34:1	dihāq	full, overflowing
+VA-ARA0102	سَمِعَ	س م ع	V	2	78:35:1	samiʿa	hear
+VA-ARA0103	لَغْو	ل غ و	N	1	78:35:3	laghw	idle talk
+VA-ARA0104	رَبّ	ر ب ب	N	48	78:36:2	rabb	Lord
+VA-ARA0105	أَنْتَ	-	PRON	71	78:36:2	anta	you; your
+VA-ARA0106	عَطَاء	ع ط و	N	1	78:36:3	ʿaṭāʾ	gift
+VA-ARA0107	بَيْن	ب ي ن	N	2	78:37:4	bayn	between
+VA-ARA0108	هُمَا	-	PRON	1	78:37:4	humā	the two; them two
+VA-ARA0109	رَحْمَٰن	ر ح م	N	2	78:37:5	raḥmān	the All-Merciful
+VA-ARA0110	مَلَكَ	م ل ك	V	2	78:37:7	malaka	own, have power over
+VA-ARA0111	خِطَاب	خ ط ب	N	1	78:37:9	khiṭāb	speech, address
+VA-ARA0112	قَامَ	ق و م	V	2	78:38:1	qāma	stand
+VA-ARA0113	رُوح	ر و ح	N	2	78:38:2	rūḥ	spirit
+VA-ARA0114	مَلَك	م ل ك	N	3	78:38:3	malak	angel
+VA-ARA0115	صَفّ	ص ف ف	N	3	78:38:4	ṣaff	row, rank
+VA-ARA0116	تَكَلَّمَ	ك ل م	V	1	78:38:6	takallama	speak
+VA-ARA0117	مَن	-	PRON	25	78:38:8	man	who, whoever
+VA-ARA0118	أَذِنَ	ء ذ ن	V	3	78:38:9	adhina	listen, obey; permit
+VA-ARA0119	قَالَ	ق و ل	V	19	78:38:12	qāla	say
+VA-ARA0120	صَوَاب	ص و ب	N	1	78:38:13	ṣawāb	what is right, correct
+VA-ARA0121	ذَٰلِكَ	-	PRON	16	78:39:0	dhālika	that; those
+VA-ARA0122	حَقّ	ح ق ق	N	2	78:39:2	ḥaqq	truth, reality
+VA-ARA0123	شَاءَ	ش ي ء	V	8	78:39:4	shāʾa	will, wish
+VA-ARA0124	اِتَّخَذَ	ء خ ذ	V	1	78:39:5	ittakhadha	take
+VA-ARA0125	إِلَى	-	P	17	78:39:6	ilā	to, toward
+VA-ARA0126	أَنْذَرَ	ن ذ ر	V	2	78:40:1	andhara	warn
+VA-ARA0127	قَرِيب	ق ر ب	N	1	78:40:3	qarīb	near
+VA-ARA0128	نَظَرَ	ن ظ ر	V	6	78:40:5	naẓara	look, see
+VA-ARA0129	مَرْء	م ر ء	N	3	78:40:6	marʾ	man, person
+VA-ARA0130	قَدَّمَ	ق د م	V	3	78:40:8	qaddama	send ahead
+VA-ARA0131	يَد	ي د ي	N	3	78:40:9	yad	hand
+VA-ARA0132	كَافِر	ك ف ر	N	6	78:40:11	kāfir	disbeliever
+VA-ARA0133	يَا	-	P	6	78:40:12	yā	O
+VA-ARA0134	لَيْتَ	-	P	2	78:40:12	layta	would that, if only
+VA-ARA0135	أَنَا	-	PRON	13	78:40:12	anā	I; me; my
+VA-ARA0136	تُرَاب	ت ر ب	N	1	78:40:14	turāb	dust
+VA-ARA0137	نَازِع	ن ز ع	N	1	79:1:0	nāziʿ	one who pulls out
+VA-ARA0138	غَرْق	غ ر ق	N	1	79:1:1	gharq	drawing forcefully
+VA-ARA0139	نَاشِط	ن ش ط	N	1	79:2:0	nāshiṭ	one who draws out
+VA-ARA0140	نَشْط	ن ش ط	N	1	79:2:1	nashṭ	drawing out gently
+VA-ARA0141	سَابِح	س ب ح	N	1	79:3:0	sābiḥ	one who glides
+VA-ARA0142	سَبْح	س ب ح	N	1	79:3:1	sabḥ	gliding, swimming
+VA-ARA0143	سَابِق	س ب ق	N	1	79:4:0	sābiq	one who races ahead
+VA-ARA0144	سَبْق	س ب ق	N	1	79:4:1	sabq	racing
+VA-ARA0145	مُدَبِّر	د ب ر	N	1	79:5:0	mudabbir	one who manages
+VA-ARA0146	أَمْر	ء م ر	N	3	79:5:1	amr	affair; command
+VA-ARA0147	رَجَفَ	ر ج ف	V	1	79:6:1	rajafa	quake, tremble
+VA-ARA0148	رَاجِفَة	ر ج ف	N	1	79:6:2	rājifah	the quake
+VA-ARA0149	تَبِعَ	ت ب ع	V	1	79:7:0	tabiʿa	follow
+VA-ARA0150	رَادِفَة	ر د ف	N	1	79:7:1	rādifah	the one that follows
+VA-ARA0151	قَلْب	ق ل ب	N	2	79:8:0	qalb	heart
+VA-ARA0152	إِذ	-	P	19	79:8:1	idh	when; then (at that time)
+VA-ARA0153	وَاجِف	و ج ف	N	1	79:8:2	wājif	trembling, pounding
+VA-ARA0154	بَصَر	ب ص ر	N	1	79:9:0	baṣar	sight, eyes
+VA-ARA0155	خَاشِع	خ ش ع	N	2	79:9:1	khāshiʿ	humbled
+VA-ARA0156	لَ	-	P	39	79:10:2	la	surely, indeed
+VA-ARA0157	مَرْدُود	ر د د	N	1	79:10:2	mardūd	returned
+VA-ARA0158	حَافِرَة	ح ف ر	N	1	79:10:4	ḥāfirah	former state
+VA-ARA0159	إِذَا	-	P	51	79:11:0	idhā	when; then, suddenly
+VA-ARA0160	عَظْم	ع ظ م	N	1	79:11:2	ʿaẓm	bone
+VA-ARA0161	نَخِر	ن خ ر	N	1	79:11:3	nakhir	decayed, crumbled
+VA-ARA0162	إِذًا	-	P	1	79:12:2	idhan	in that case, then
+VA-ARA0163	كَرَّة	ك ر ر	N	1	79:12:3	karrah	return
+VA-ARA0164	خَاسِر	خ س ر	N	1	79:12:4	khāsir	losing, ruinous
+VA-ARA0165	زَجْرَة	ز ج ر	N	1	79:13:2	zajrah	shout, single cry
+VA-ARA0166	وَاحِد	و ح د	N	1	79:13:3	wāḥid	one
+VA-ARA0167	سَاهِرَة	س ه ر	N	1	79:14:2	sāhirah	open surface of the earth
+VA-ARA0168	هَل	-	P	6	79:15:0	hal	(question marker)
+VA-ARA0169	حَدِيث	ح د ث	N	3	79:15:2	ḥadīth	story, report
+VA-ARA0170	مُوسَى	-	NAME	2	79:15:3	mūsā	Moses
+VA-ARA0171	نَادَى	ن د و	V	2	79:16:1	nādā	call out
+VA-ARA0172	وَادِي	و د ي	N	2	79:16:3	wādī	valley
+VA-ARA0173	مُقَدَّس	ق د س	N	1	79:16:4	muqaddas	sacred, holy
+VA-ARA0174	طُوًى	-	NAME	1	79:16:5	ṭuwan	Tuwa
+VA-ARA0175	ذَهَبَ	ذ ه ب	V	2	79:17:0	dhahaba	go
+VA-ARA0176	فِرْعَوْن	-	NAME	3	79:17:2	firʿawn	Pharaoh
+VA-ARA0177	طَغَى	ط غ ي	V	4	79:17:4	ṭaghā	transgress, exceed bounds
+VA-ARA0178	أَن	-	P	10	79:18:4	an	that, to
+VA-ARA0179	تَزَكَّى	ز ك و	V	5	79:18:5	tazakkā	purify oneself, grow pure
+VA-ARA0180	هَدَى	ه د ي	V	4	79:19:0	hadā	guide
+VA-ARA0181	خَشِيَ	خ ش ي	V	6	79:19:3	khashiya	fear
+VA-ARA0182	أَرَى	ر ء ي	V	2	79:20:0	arā	show
+VA-ARA0183	أَكْبَر	ك ب ر	N	4	79:20:2	akbar	greatest, great
+VA-ARA0184	عَصَى	ع ص ي	V	1	79:21:1	ʿaṣā	disobey
+VA-ARA0185	أَدْبَرَ	د ب ر	V	1	79:22:1	adbara	turn back, turn away
+VA-ARA0186	سَعَى	س ع ي	V	3	79:22:2	saʿā	hasten, strive
+VA-ARA0187	حَشَرَ	ح ش ر	V	2	79:23:0	ḥashara	gather
+VA-ARA0188	أَعْلَى	ع ل و	N	3	79:24:3	aʿlā	highest
+VA-ARA0189	أَخَذَ	ء خ ذ	V	1	79:25:0	akhadha	seize, take
+VA-ARA0190	ٱللَّه	-	NAME	21	79:25:1	allāh	Allah
+VA-ARA0191	نَكَال	ن ك ل	N	1	79:25:2	nakāl	exemplary punishment
+VA-ARA0192	آخِرَة	ء خ ر	N	4	79:25:3	ākhirah	hereafter
+VA-ARA0193	أَوَّل	ء و ل	N	5	79:25:4	awwal	first, former
+VA-ARA0194	عِبْرَة	ع ب ر	N	1	79:26:3	ʿibrah	lesson, warning
+VA-ARA0195	أَشَدّ	ش د د	N	1	79:27:1	ashadd	harder, stronger
+VA-ARA0196	خَلْق	خ ل ق	N	1	79:27:2	khalq	creation
+VA-ARA0197	أَمْ	-	P	1	79:27:3	am	or
+VA-ARA0198	رَفَعَ	ر ف ع	V	3	79:28:0	rafaʿa	raise
+VA-ARA0199	سَمْك	س م ك	N	1	79:28:1	samk	height, ceiling
+VA-ARA0200	سَوَّى	س و ي	V	5	79:28:2	sawwā	fashion, make level
+VA-ARA0201	أَغْطَشَ	غ ط ش	V	1	79:29:0	aghṭasha	make dark
+VA-ARA0202	ضُحَى	ض ح و	N	4	79:29:3	ḍuḥā	late morning, daylight
+VA-ARA0203	بَعْد	ب ع د	N	3	79:30:1	baʿd	after
+VA-ARA0204	دَحَا	د ح و	V	1	79:30:3	daḥā	spread out
+VA-ARA0205	مَرْعَى	ر ع ي	N	2	79:31:3	marʿā	pasture
+VA-ARA0206	أَرْسَى	ر س و	V	1	79:32:1	arsā	make firm, fix
+VA-ARA0207	مَتَاع	م ت ع	N	2	79:33:0	matāʿ	provision, enjoyment
+VA-ARA0208	نَعَم	ن ع م	N	2	79:33:2	naʿam	livestock
+VA-ARA0209	جَاءَ	ج ي ء	V	8	79:34:1	jāʾa	come
+VA-ARA0210	طَامَّة	ط م م	N	1	79:34:2	ṭāmmah	overwhelming calamity
+VA-ARA0211	تَذَكَّرَ	ذ ك ر	V	4	79:35:1	tadhakkara	remember
+VA-ARA0212	إِنْسَان	ء ن س	N	16	79:35:2	insān	human being, man
+VA-ARA0213	بَرَّزَ	ب ر ز	V	1	79:36:0	barraza	make appear
+VA-ARA0214	جَحِيم	ج ح م	N	6	79:36:1	jaḥīm	blazing fire
+VA-ARA0215	رَأَى	ر ء ي	V	18	79:36:3	raʾā	see
+VA-ARA0216	أَمَّا	-	P	15	79:37:0	ammā	as for
+VA-ARA0217	آثَرَ	ء ث ر	V	2	79:38:0	āthara	prefer
+VA-ARA0218	حَيَاة	ح ي ي	N	3	79:38:1	ḥayāh	life
+VA-ARA0219	أَدْنَى	د ن و	N	2	79:38:2	adnā	nearer, worldly
+VA-ARA0220	مَأْوَى	ء و ي	N	2	79:39:3	maʾwā	refuge, abode
+VA-ARA0221	خَافَ	خ و ف	V	2	79:40:2	khāfa	fear
+VA-ARA0222	مَقَام	ق و م	N	1	79:40:3	maqām	standing, station
+VA-ARA0223	نَهَى	ن ه ي	V	2	79:40:5	nahā	forbid, restrain
+VA-ARA0224	نَفْس	ن ف س	N	9	79:40:6	nafs	self, soul
+VA-ARA0225	هَوَى	ه و ي	N	1	79:40:8	hawā	desire, whim
+VA-ARA0226	سَأَلَ	س ء ل	V	3	79:42:0	saʾala	ask
+VA-ARA0227	سَاعَة	س و ع	N	1	79:42:2	sāʿah	the Hour
+VA-ARA0228	أَيَّانَ	-	P	1	79:42:3	ayyāna	when
+VA-ARA0229	مُرْسَى	ر س و	N	1	79:42:4	mursā	arrival, fixed time
+VA-ARA0230	ذِكْرَى	ذ ك ر	N	4	79:43:3	dhikrā	reminder, remembrance
+VA-ARA0231	مُنْتَهَى	ن ه ي	N	1	79:44:2	muntahā	end, final term
+VA-ARA0232	مُنْذِر	ن ذ ر	N	1	79:45:2	mundhir	warner
+VA-ARA0233	كَأَنَّ	-	P	1	79:46:0	kaʾanna	as if
+VA-ARA0234	لَبِثَ	ل ب ث	V	1	79:46:4	labitha	stay, remain
+VA-ARA0235	عَشِيَّة	ع ش و	N	1	79:46:6	ʿashiyyah	evening
+VA-ARA0236	أَوْ	-	P	6	79:46:7	aw	or
+VA-ARA0237	عَبَسَ	ع ب س	V	1	80:1:0	ʿabasa	frown
+VA-ARA0238	تَوَلَّى	و ل ي	V	4	80:1:1	tawallā	turn away
+VA-ARA0239	أَعْمَى	ع م ي	N	1	80:2:2	aʿmā	blind
+VA-ARA0240	أَدْرَى	د ر ي	V	11	80:3:1	adrā	make know
+VA-ARA0241	لَعَلَّ	-	P	1	80:3:2	laʿalla	perhaps
+VA-ARA0242	نَفَعَ	ن ف ع	V	2	80:4:2	nafaʿa	benefit
+VA-ARA0243	اِسْتَغْنَى	غ ن ي	V	3	80:5:2	istaghnā	consider oneself free of need
+VA-ARA0244	تَصَدَّى	ص د ي	V	1	80:6:2	taṣaddā	attend to
+VA-ARA0245	عَلَى	-	P	31	80:7:1	ʿalā	on, upon; against
+VA-ARA0246	تَلَهَّى	ل ه و	V	1	80:10:2	talahhā	be distracted
+VA-ARA0247	تَذْكِرَة	ذ ك ر	N	1	80:11:2	tadhkirah	reminder
+VA-ARA0248	ذَكَرَ	ذ ك ر	V	2	80:12:2	dhakara	remember
+VA-ARA0249	صَحِيفَة	ص ح ف	N	5	80:13:1	ṣaḥīfah	page, scroll
+VA-ARA0250	مُكَرَّم	ك ر م	N	1	80:13:2	mukarram	honoured
+VA-ARA0251	مَرْفُوع	ر ف ع	N	2	80:14:0	marfūʿ	raised, exalted
+VA-ARA0252	مُطَهَّر	ط ه ر	N	2	80:14:1	muṭahhar	purified
+VA-ARA0253	سَافِر	س ف ر	N	1	80:15:1	sāfir	scribe
+VA-ARA0254	كَرِيم	ك ر م	N	4	80:16:0	karīm	noble
+VA-ARA0255	بَارّ	ب ر ر	N	1	80:16:1	bārr	righteous, dutiful
+VA-ARA0256	قَتَلَ	ق ت ل	V	3	80:17:0	qatala	kill
+VA-ARA0257	أَكْفَرَ	ك ف ر	V	1	80:17:3	akfara	how ungrateful (exclamation)
+VA-ARA0258	أَيّ	-	PRON	3	80:18:1	ayy	which, what
+VA-ARA0259	نُطْفَة	ن ط ف	N	1	80:19:1	nuṭfah	drop of fluid
+VA-ARA0260	قَدَّرَ	ق د ر	V	2	80:19:3	qaddara	determine, measure out
+VA-ARA0261	سَبِيل	س ب ل	N	1	80:20:1	sabīl	way, path
+VA-ARA0262	يَسَّرَ	ي س ر	V	4	80:20:2	yassara	make easy
+VA-ARA0263	أَمَاتَ	م و ت	V	1	80:21:1	amāta	cause to die
+VA-ARA0264	أَقْبَرَ	ق ب ر	V	1	80:21:2	aqbara	bury
+VA-ARA0265	أَنْشَرَ	ن ش ر	V	1	80:22:3	anshara	raise up, revive
+VA-ARA0266	لَمَّا	-	P	2	80:23:1	lammā	not yet; except
+VA-ARA0267	قَضَى	ق ض ي	V	1	80:23:2	qaḍā	carry out, fulfil
+VA-ARA0268	أَمَرَ	ء م ر	V	3	80:23:4	amara	command
+VA-ARA0269	طَعَام	ط ع م	N	4	80:24:3	ṭaʿām	food
+VA-ARA0270	أَنَّ	-	P	5	80:25:0	anna	that
+VA-ARA0271	صَبَّ	ص ب ب	V	2	80:25:1	ṣabba	pour
+VA-ARA0272	صَبّ	ص ب ب	N	1	80:25:3	ṣabb	pouring
+VA-ARA0273	شَقَّ	ش ق ق	V	1	80:26:1	shaqqa	split
+VA-ARA0274	شَقّ	ش ق ق	N	1	80:26:3	shaqq	splitting
+VA-ARA0275	أَنْبَتَ	ن ب ت	V	1	80:27:0	anbata	make grow
+VA-ARA0276	قَضْب	ق ض ب	N	1	80:28:1	qaḍb	green fodder
+VA-ARA0277	زَيْتُون	ز ي ت	N	2	80:29:0	zaytūn	olive
+VA-ARA0278	نَخْل	ن خ ل	N	1	80:29:1	nakhl	date palm
+VA-ARA0279	أَغْلَب	غ ل ب	N	1	80:30:1	aghlab	thick with trees, dense
+VA-ARA0280	فَاكِهَة	ف ك ه	N	1	80:31:0	fākihah	fruit
+VA-ARA0281	أَبّ	ء ب ب	N	1	80:31:1	abb	grass, pasture
+VA-ARA0282	صَاخَّة	ص خ خ	N	1	80:33:2	ṣākhkhah	deafening blast
+VA-ARA0283	فَرَّ	ف ر ر	V	1	80:34:1	farra	flee
+VA-ARA0284	أَخ	ء خ و	N	1	80:34:4	akh	brother
+VA-ARA0285	أُمّ	ء م م	N	2	80:35:0	umm	mother
+VA-ARA0286	أَب	ء ب و	N	2	80:35:1	ab	father
+VA-ARA0287	صَاحِبَة	ص ح ب	N	1	80:36:0	ṣāḥibah	wife, companion
+VA-ARA0288	اِبْن	ب ن ي	N	1	80:36:1	ibn	son
+VA-ARA0289	شَأْن	ش ء ن	N	1	80:37:4	shaʾn	affair, concern
+VA-ARA0290	أَغْنَى	غ ن ي	V	5	80:37:5	aghnā	make free of need; avail
+VA-ARA0291	وَجْه	و ج ه	N	6	80:38:0	wajh	face
+VA-ARA0292	مُسْفِر	س ف ر	N	1	80:38:2	musfir	shining, bright
+VA-ARA0293	ضَاحِك	ض ح ك	N	1	80:39:0	ḍāḥik	laughing
+VA-ARA0294	مُسْتَبْشِر	ب ش ر	N	1	80:39:1	mustabshir	joyful
+VA-ARA0295	غَبَرَة	غ ب ر	N	1	80:40:3	ghabarah	dust
+VA-ARA0296	رَهِقَ	ر ه ق	V	1	80:41:0	rahiqa	cover, overtake
+VA-ARA0297	قَتَرَة	ق ت ر	N	1	80:41:1	qatarah	darkness, gloom
+VA-ARA0298	فَاجِر	ف ج ر	N	3	80:42:3	fājir	wicked, sinner
+VA-ARA0299	شَمْس	ش م س	N	2	81:1:1	shams	sun
+VA-ARA0300	كَوَّرَ	ك و ر	V	1	81:1:2	kawwara	wrap up, roll up
+VA-ARA0301	نَجْم	ن ج م	N	2	81:2:1	najm	star
+VA-ARA0302	اِنْكَدَرَ	ك د ر	V	1	81:2:2	inkadara	fall, lose light
+VA-ARA0303	عُشَرَاء	ع ش ر	N	1	81:4:1	ʿusharāʾ	pregnant camel
+VA-ARA0304	عَطَّلَ	ع ط ل	V	1	81:4:2	ʿaṭṭala	abandon, leave untended
+VA-ARA0305	وَحْش	و ح ش	N	1	81:5:1	waḥsh	wild beast
+VA-ARA0306	بَحْر	ب ح ر	N	2	81:6:1	baḥr	sea
+VA-ARA0307	سَجَّرَ	س ج ر	V	1	81:6:2	sajjara	fill; set ablaze
+VA-ARA0308	زَوَّجَ	ز و ج	V	1	81:7:2	zawwaja	pair, join
+VA-ARA0309	مَوْءُود	و ء د	N	1	81:8:1	mawʾūd	buried alive (girl)
+VA-ARA0310	ذَنْب	ذ ن ب	N	2	81:9:1	dhanb	sin, crime
+VA-ARA0311	نَشَرَ	ن ش ر	V	1	81:10:2	nashara	spread open, unroll
+VA-ARA0312	كَشَطَ	ك ش ط	V	1	81:11:2	kashaṭa	strip away
+VA-ARA0313	سَعَّرَ	س ع ر	V	1	81:12:2	saʿʿara	kindle, set blazing
+VA-ARA0314	أَزْلَفَ	ز ل ف	V	1	81:13:2	azlafa	bring near
+VA-ARA0315	أَحْضَرَ	ح ض ر	V	1	81:14:3	aḥḍara	bring, present
+VA-ARA0316	أَقْسَمَ	ق س م	V	3	81:15:1	aqsama	swear
+VA-ARA0317	خَانِس	خ ن س	N	1	81:15:2	khānis	receding, withdrawing
+VA-ARA0318	جَارِي	ج ر ي	N	2	81:16:0	jārī	running, flowing
+VA-ARA0319	كَانِس	ك ن س	N	1	81:16:1	kānis	hiding, retreating
+VA-ARA0320	عَسْعَسَ	ع س ع س	V	1	81:17:2	ʿasʿasa	come on; depart (of night)
+VA-ARA0321	صُبْح	ص ب ح	N	2	81:18:0	ṣubḥ	morning
+VA-ARA0322	تَنَفَّسَ	ن ف س	V	1	81:18:2	tanaffasa	breathe
+VA-ARA0323	قَوْل	ق و ل	N	3	81:19:1	qawl	saying, word
+VA-ARA0324	رَسُول	ر س ل	N	3	81:19:2	rasūl	messenger
+VA-ARA0325	ذُو	ذ و ي	N	14	81:20:0	dhū	possessor, having
+VA-ARA0326	قُوَّة	ق و ي	N	2	81:20:1	quwwah	strength, power
+VA-ARA0327	عِنْدَ	ع ن د	N	3	81:20:2	ʿinda	with, near
+VA-ARA0328	عَرْش	ع ر ش	N	2	81:20:4	ʿarsh	throne
+VA-ARA0329	مَكِين	م ك ن	N	1	81:20:5	makīn	secure, established
+VA-ARA0330	مُطَاع	ط و ع	N	1	81:21:0	muṭāʿ	obeyed
+VA-ARA0331	ثَمَّ	-	P	1	81:21:1	thamma	there
+VA-ARA0332	أَمِين	ء م ن	N	2	81:21:2	amīn	trustworthy; secure
+VA-ARA0333	صَاحِب	ص ح ب	N	5	81:22:1	ṣāḥib	companion
+VA-ARA0334	مَجْنُون	ج ن ن	N	1	81:22:2	majnūn	mad, possessed
+VA-ARA0335	قَد	-	P	6	81:23:0	qad	indeed, already
+VA-ARA0336	أُفُق	ء ف ق	N	1	81:23:2	ufuq	horizon
+VA-ARA0337	مُبِين	ب ي ن	N	1	81:23:3	mubīn	clear
+VA-ARA0338	غَيْب	غ ي ب	N	1	81:24:3	ghayb	unseen
+VA-ARA0339	ضَنِين	ض ن ن	N	1	81:24:4	ḍanīn	withholding, stingy
+VA-ARA0340	شَيْطَان	ش ط ن	N	1	81:25:3	shayṭān	devil, satan
+VA-ARA0341	رَجِيم	ر ج م	N	1	81:25:4	rajīm	cursed, pelted
+VA-ARA0342	أَيْنَ	-	P	1	81:26:0	ayna	where
+VA-ARA0343	إِن	-	P	6	81:27:0	in	if; not
+VA-ARA0344	ذِكْر	ذ ك ر	N	2	81:27:3	dhikr	reminder, remembrance
+VA-ARA0345	عَالَم	ع ل م	N	3	81:27:4	ʿālam	world
+VA-ARA0346	اِسْتَقَامَ	ق و م	V	1	81:28:4	istaqāma	go straight, be upright
+VA-ARA0347	اِنْفَطَرَ	ف ط ر	V	1	82:1:2	infaṭara	split apart
+VA-ARA0348	كَوْكَب	ك و ك ب	N	1	82:2:1	kawkab	star, planet
+VA-ARA0349	اِنْتَثَرَ	ن ث ر	V	1	82:2:2	intathara	scatter
+VA-ARA0350	فَجَّرَ	ف ج ر	V	1	82:3:2	fajjara	make burst forth
+VA-ARA0351	قَبْر	ق ب ر	N	2	82:4:1	qabr	grave
+VA-ARA0352	بَعْثَرَ	ب ع ث ر	V	2	82:4:2	baʿthara	turn over, overturn
+VA-ARA0353	أَخَّرَ	ء خ ر	V	1	82:5:4	akhkhara	hold back, leave behind
+VA-ARA0354	أَيُّهَا	-	P	4	82:6:0	ayyuhā	O (you)
+VA-ARA0355	غَرَّ	غ ر ر	V	1	82:6:3	gharra	deceive
+VA-ARA0356	عَدَلَ	ع د ل	V	1	82:7:3	ʿadala	proportion, make balanced
+VA-ARA0357	صُورَة	ص و ر	N	1	82:8:2	ṣūrah	form, shape
+VA-ARA0358	رَكَّبَ	ر ك ب	V	1	82:8:5	rakkaba	put together, assemble
+VA-ARA0359	بَل	-	P	7	82:9:1	bal	rather, but
+VA-ARA0360	دِين	د ي ن	N	12	82:9:3	dīn	judgment; religion, way of life
+VA-ARA0361	حَافِظ	ح ف ظ	N	3	82:10:2	ḥāfiẓ	guardian, watcher
+VA-ARA0362	كَاتِب	ك ت ب	N	1	82:11:1	kātib	writer
+VA-ARA0363	فَعَلَ	ف ع ل	V	5	82:12:2	faʿala	do
+VA-ARA0364	بَرّ	ب ر ر	N	3	82:13:1	barr	righteous, dutiful
+VA-ARA0365	نَعِيم	ن ع م	N	4	82:13:3	naʿīm	bliss, delight
+VA-ARA0366	صَلِيَ	ص ل ي	V	6	82:15:0	ṣaliya	burn in, enter (fire)
+VA-ARA0367	غَائِب	غ ي ب	N	1	82:16:3	ghāʾib	absent
+VA-ARA0368	وَيْل	و ي ل	N	4	83:1:0	wayl	woe
+VA-ARA0369	مُطَفِّف	ط ف ف	N	1	83:1:1	muṭaffif	one who gives short measure
+VA-ARA0370	اِكْتَالَ	ك ي ل	V	1	83:2:2	iktāla	take by measure
+VA-ARA0371	نَاس	ن و س	N	10	83:2:4	nās	people, mankind
+VA-ARA0372	اِسْتَوْفَى	و ف ي	V	1	83:2:5	istawfā	take in full
+VA-ARA0373	كَالَ	ك ي ل	V	1	83:3:1	kāla	measure out
+VA-ARA0374	وَزَنَ	و ز ن	V	1	83:3:3	wazana	weigh
+VA-ARA0375	أَخْسَرَ	خ س ر	V	1	83:3:4	akhsara	cause loss, give short
+VA-ARA0376	ظَنَّ	ظ ن ن	V	2	83:4:1	ẓanna	think, suppose
+VA-ARA0377	مَبْعُوث	ب ع ث	N	1	83:4:4	mabʿūth	raised, resurrected
+VA-ARA0378	سِجِّين	س ج ن	N	2	83:7:5	sijjīn	Sijjin
+VA-ARA0379	مَرْقُوم	ر ق م	N	2	83:9:1	marqūm	inscribed, written
+VA-ARA0380	مُكَذِّب	ك ذ ب	N	1	83:10:2	mukadhdhib	denier
+VA-ARA0381	مُعْتَدِي	ع د و	N	1	83:12:5	muʿtadī	transgressor
+VA-ARA0382	أَثِيم	ء ث م	N	1	83:12:6	athīm	sinful
+VA-ARA0383	تَلَا	ت ل و	V	3	83:13:1	talā	recite; follow
+VA-ARA0384	أُسْطُورَة	س ط ر	N	1	83:13:5	usṭūrah	tale, legend
+VA-ARA0385	رَانَ	ر ي ن	V	1	83:14:2	rāna	cover, rust over
+VA-ARA0386	كَسَبَ	ك س ب	V	2	83:14:7	kasaba	earn
+VA-ARA0387	مَحْجُوب	ح ج ب	N	1	83:15:5	maḥjūb	veiled, shut out
+VA-ARA0388	صَالِي	ص ل ي	N	1	83:16:2	ṣālī	one who burns, entering
+VA-ARA0389	هَٰذَا	-	PRON	7	83:17:2	hādhā	this; these
+VA-ARA0390	عِلِّيّ	ع ل و	N	2	83:18:5	ʿilliyy	Illiyyun
+VA-ARA0391	شَهِدَ	ش ه د	V	1	83:21:0	shahida	witness, be present
+VA-ARA0392	مُقَرَّب	ق ر ب	N	2	83:21:1	muqarrab	brought near
+VA-ARA0393	أَرِيكَة	ء ر ك	N	2	83:23:1	arīkah	couch
+VA-ARA0394	عَرَفَ	ع ر ف	V	1	83:24:0	ʿarafa	recognize
+VA-ARA0395	نَضْرَة	ن ض ر	N	1	83:24:3	naḍrah	radiance
+VA-ARA0396	سَقَى	س ق ي	V	2	83:25:0	saqā	give to drink
+VA-ARA0397	رَحِيق	ر ح ق	N	1	83:25:2	raḥīq	pure wine
+VA-ARA0398	مَخْتُوم	خ ت م	N	1	83:25:3	makhtūm	sealed
+VA-ARA0399	خِتَام	خ ت م	N	1	83:26:0	khitām	seal, end
+VA-ARA0400	مِسْك	م س ك	N	1	83:26:1	misk	musk
+VA-ARA0401	تَنَافَسَ	ن ف س	V	1	83:26:4	tanāfasa	compete, strive
+VA-ARA0402	مُتَنَافِس	ن ف س	N	1	83:26:5	mutanāfis	competitor
+VA-ARA0403	مِزَاج	م ز ج	N	1	83:27:0	mizāj	mixture
+VA-ARA0404	تَسْنِيم	س ن م	N	1	83:27:2	tasnīm	Tasnim
+VA-ARA0405	عَيْن	ع ي ن	N	5	83:28:0	ʿayn	spring; eye
+VA-ARA0406	شَرِبَ	ش ر ب	V	1	83:28:1	shariba	drink
+VA-ARA0407	أَجْرَمَ	ج ر م	V	1	83:29:2	ajrama	commit crimes
+VA-ARA0408	آمَنَ	ء م ن	V	11	83:29:6	āmana	believe; make safe
+VA-ARA0409	ضَحِكَ	ض ح ك	V	2	83:29:7	ḍaḥika	laugh
+VA-ARA0410	مَرَّ	م ر ر	V	1	83:30:1	marra	pass by
+VA-ARA0411	تَغَامَزَ	غ م ز	V	1	83:30:3	taghāmaza	wink at one another
+VA-ARA0412	اِنْقَلَبَ	ق ل ب	V	3	83:31:1	inqalaba	return, go back
+VA-ARA0413	أَهْل	ء ه ل	N	5	83:31:3	ahl	family, people
+VA-ARA0414	فَكِه	ف ك ه	N	1	83:31:5	fakih	jesting, enjoying
+VA-ARA0415	ضَالّ	ض ل ل	N	2	83:32:5	ḍāll	astray; lost
+VA-ARA0416	أَرْسَلَ	ر س ل	V	2	83:33:1	arsala	send
+VA-ARA0417	ثَوَّبَ	ث و ب	V	1	83:36:1	thawwaba	repay, reward
+VA-ARA0418	اِنْشَقَّ	ش ق ق	V	1	84:1:2	inshaqqa	split open
+VA-ARA0419	حَقَّ	ح ق ق	V	2	84:2:2	ḥaqqa	be due, be rightly bound
+VA-ARA0420	مَدَّ	م د د	V	1	84:3:2	madda	stretch, spread out
+VA-ARA0421	أَلْقَى	ل ق ي	V	1	84:4:0	alqā	throw out, cast
+VA-ARA0422	تَخَلَّى	خ ل و	V	1	84:4:3	takhallā	empty oneself
+VA-ARA0423	كَادِح	ك د ح	N	1	84:6:3	kādiḥ	toiling, striving
+VA-ARA0424	كَدْح	ك د ح	N	1	84:6:6	kadḥ	toil, labour
+VA-ARA0425	مُلَاقِي	ل ق ي	N	1	84:6:7	mulāqī	meeting
+VA-ARA0426	آتَى	ء ت ي	V	5	84:7:2	ātā	give
+VA-ARA0427	يَمِين	ي م ن	N	1	84:7:4	yamīn	right hand
+VA-ARA0428	سَوْفَ	-	P	6	84:8:0	sawfa	will (future)
+VA-ARA0429	حَاسَبَ	ح س ب	V	1	84:8:1	ḥāsaba	call to account
+VA-ARA0430	يَسِير	ي س ر	N	1	84:8:3	yasīr	easy
+VA-ARA0431	مَسْرُور	س ر ر	N	2	84:9:3	masrūr	happy, joyful
+VA-ARA0432	وَرَاء	و ر ي	N	2	84:10:4	warāʾ	behind
+VA-ARA0433	ظَهْر	ظ ه ر	N	2	84:10:5	ẓahr	back
+VA-ARA0434	دَعَا	د ع و	V	3	84:11:1	daʿā	call, call for
+VA-ARA0435	ثُبُور	ث ب ر	N	1	84:11:2	thubūr	destruction, ruin
+VA-ARA0436	سَعِير	س ع ر	N	1	84:12:1	saʿīr	blaze
+VA-ARA0437	حَارَ	ح و ر	V	1	84:14:4	ḥāra	return
+VA-ARA0438	بَلَى	-	P	1	84:15:0	balā	yes indeed
+VA-ARA0439	بَصِير	ب ص ر	N	1	84:15:5	baṣīr	seeing, watchful
+VA-ARA0440	شَفَق	ش ف ق	N	1	84:16:2	shafaq	twilight glow
+VA-ARA0441	وَسَقَ	و س ق	V	1	84:17:2	wasaqa	gather, envelop
+VA-ARA0442	قَمَر	ق م ر	N	2	84:18:0	qamar	moon
+VA-ARA0443	اِتَّسَقَ	و س ق	V	1	84:18:2	ittasaqa	become full
+VA-ARA0444	رَكِبَ	ر ك ب	V	1	84:19:0	rakiba	ride, pass through
+VA-ARA0445	طَبَق	ط ب ق	N	2	84:19:1	ṭabaq	stage, layer
+VA-ARA0446	قَرَأَ	ق ر ء	V	3	84:21:1	qaraʾa	read; recite
+VA-ARA0447	قُرْآن	ق ر ء	N	2	84:21:3	qurʾān	Quran, recitation
+VA-ARA0448	سَجَدَ	س ج د	V	2	84:21:5	sajada	prostrate
+VA-ARA0449	كَفَرَ	ك ف ر	V	6	84:22:2	kafara	disbelieve
+VA-ARA0450	أَعْلَم	ع ل م	N	1	84:23:1	aʿlam	best knowing
+VA-ARA0451	أَوْعَى	و ع ي	V	1	84:23:3	awʿā	hold, store up
+VA-ARA0452	بَشَّرَ	ب ش ر	V	1	84:24:0	bashshara	give good news
+VA-ARA0453	أَلِيم	ء ل م	N	1	84:24:2	alīm	painful
+VA-ARA0454	عَمِلَ	ع م ل	V	7	84:25:3	ʿamila	do, work
+VA-ARA0455	صَالِح	ص ل ح	N	5	84:25:4	ṣāliḥ	righteous, good (deed)
+VA-ARA0456	أَجْر	ء ج ر	N	2	84:25:6	ajr	reward, wage
+VA-ARA0457	غَيْر	غ ي ر	N	2	84:25:7	ghayr	other than, not
+VA-ARA0458	مَمْنُون	م ن ن	N	2	84:25:8	mamnūn	cut off; reproached
+VA-ARA0459	بُرْج	ب ر ج	N	1	85:1:2	burj	constellation; tower
+VA-ARA0460	مَوْعُود	و ع د	N	1	85:2:1	mawʿūd	promised
+VA-ARA0461	شَاهِد	ش ه د	N	2	85:3:0	shāhid	witness
+VA-ARA0462	مَشْهُود	ش ه د	N	1	85:3:1	mashhūd	witnessed
+VA-ARA0463	أُخْدُود	خ د د	N	1	85:4:2	ukhdūd	trench
+VA-ARA0464	نَار	ن و ر	N	9	85:5:0	nār	fire
+VA-ARA0465	وَقُود	و ق د	N	1	85:5:2	waqūd	fuel
+VA-ARA0466	قَاعِد	ق ع د	N	1	85:6:3	qāʿid	sitting
+VA-ARA0467	مُؤْمِن	ء م ن	N	3	85:7:4	muʾmin	believer
+VA-ARA0468	نَقَمَ	ن ق م	V	1	85:8:1	naqama	resent, take revenge
+VA-ARA0469	عَزِيز	ع ز ز	N	1	85:8:7	ʿazīz	mighty
+VA-ARA0470	حَمِيد	ح م د	N	1	85:8:8	ḥamīd	praiseworthy
+VA-ARA0471	مُلْك	م ل ك	N	1	85:9:2	mulk	dominion, sovereignty
+VA-ARA0472	شَهِيد	ش ه د	N	2	85:9:9	shahīd	witness
+VA-ARA0473	فَتَنَ	ف ت ن	V	1	85:10:2	fatana	persecute, try
+VA-ARA0474	تَابَ	ت و ب	V	1	85:10:7	tāba	repent
+VA-ARA0475	حَرِيق	ح ر ق	N	1	85:10:13	ḥarīq	burning
+VA-ARA0476	جَرَى	ج ر ي	V	2	85:11:7	jarā	flow
+VA-ARA0477	تَحْت	ت ح ت	N	2	85:11:9	taḥt	beneath
+VA-ARA0478	نَهَر	ن ه ر	N	2	85:11:10	nahar	river
+VA-ARA0479	فَوْز	ف و ز	N	1	85:11:12	fawz	success, triumph
+VA-ARA0480	كَبِير	ك ب ر	N	1	85:11:13	kabīr	great
+VA-ARA0481	بَطْش	ب ط ش	N	1	85:12:1	baṭsh	grip, assault
+VA-ARA0482	أَبْدَأَ	ب د ء	V	1	85:13:2	abdaʾa	begin, originate
+VA-ARA0483	أَعَادَ	ع و د	V	1	85:13:3	aʿāda	repeat, restore
+VA-ARA0484	غَفُور	غ ف ر	N	1	85:14:1	ghafūr	forgiving
+VA-ARA0485	وَدُود	و د د	N	1	85:14:2	wadūd	loving
+VA-ARA0486	مَجِيد	م ج د	N	2	85:15:2	majīd	glorious
+VA-ARA0487	فَعَّال	ف ع ل	N	1	85:16:0	faʿʿāl	doer
+VA-ARA0488	أَرَادَ	ر و د	V	1	85:16:2	arāda	want, intend
+VA-ARA0489	جُنْد	ج ن د	N	1	85:17:3	jund	army, host
+VA-ARA0490	ثَمُود	-	NAME	3	85:18:1	thamūd	Thamud
+VA-ARA0491	تَكْذِيب	ك ذ ب	N	1	85:19:4	takdhīb	denial
+VA-ARA0492	مُحِيط	ح و ط	N	1	85:20:3	muḥīṭ	encompassing
+VA-ARA0493	لَوْح	ل و ح	N	1	85:22:1	lawḥ	tablet
+VA-ARA0494	مَحْفُوظ	ح ف ظ	N	1	85:22:2	maḥfūẓ	guarded, preserved
+VA-ARA0495	طَارِق	ط ر ق	N	2	86:1:1	ṭāriq	night visitor
+VA-ARA0496	ثَاقِب	ث ق ب	N	1	86:3:1	thāqib	piercing
+VA-ARA0497	دَافِق	د ف ق	N	1	86:6:3	dāfiq	gushing
+VA-ARA0498	خَرَجَ	خ ر ج	V	1	86:7:0	kharaja	come out
+VA-ARA0499	صُلْب	ص ل ب	N	1	86:7:3	ṣulb	backbone, loins
+VA-ARA0500	تَرِيبَة	ت ر ب	N	1	86:7:4	tarībah	breastbone, ribs
+VA-ARA0501	رَجْع	ر ج ع	N	2	86:8:2	rajʿ	return; rain
+VA-ARA0502	قَادِر	ق د ر	N	1	86:8:3	qādir	able
+VA-ARA0503	بَلَا	ب ل و	V	1	86:9:1	balā	test, be examined
+VA-ARA0504	سَرِيرَة	س ر ر	N	1	86:9:2	sarīrah	secret
+VA-ARA0505	نَاصِر	ن ص ر	N	1	86:10:5	nāṣir	helper
+VA-ARA0506	صَدْع	ص د ع	N	1	86:12:2	ṣadʿ	crack, splitting
+VA-ARA0507	هَزْل	ه ز ل	N	1	86:14:2	hazl	jest, idle talk
+VA-ARA0508	كَادَ	ك ي د	V	2	86:15:1	kāda	plot, scheme
+VA-ARA0509	كَيْد	ك ي د	N	3	86:15:2	kayd	plot, scheme
+VA-ARA0510	مَهَّلَ	م ه ل	V	1	86:17:0	mahhala	give respite
+VA-ARA0511	أَمْهَلَ	م ه ل	V	1	86:17:2	amhala	give respite
+VA-ARA0512	رُوَيْد	ر و د	N	1	86:17:3	ruwayd	a little while, gently
+VA-ARA0513	سَبَّحَ	س ب ح	V	2	87:1:0	sabbaḥa	glorify
+VA-ARA0514	اِسْم	س م و	N	3	87:1:1	ism	name
+VA-ARA0515	غُثَاء	غ ث و	N	1	87:5:1	ghuthāʾ	stubble, scum
+VA-ARA0516	أَحْوَى	ح و ي	N	1	87:5:2	aḥwā	dark
+VA-ARA0517	أَقْرَأَ	ق ر ء	V	1	87:6:0	aqraʾa	make recite
+VA-ARA0518	نَسِيَ	ن س ي	V	1	87:6:2	nasiya	forget
+VA-ARA0519	جَهْر	ج ه ر	N	1	87:7:6	jahr	what is spoken aloud
+VA-ARA0520	خَفِيَ	خ ف ي	V	1	87:7:8	khafiya	be hidden
+VA-ARA0521	يُسْرَى	ي س ر	N	2	87:8:1	yusrā	ease
+VA-ARA0522	ذَكَّرَ	ذ ك ر	V	2	87:9:0	dhakkara	remind
+VA-ARA0523	تَجَنَّبَ	ج ن ب	V	1	87:11:0	tajannaba	avoid, keep away from
+VA-ARA0524	أَشْقَى	ش ق و	N	3	87:11:1	ashqā	most wretched
+VA-ARA0525	مَاتَ	م و ت	V	1	87:13:2	māta	die
+VA-ARA0526	حَيِيَ	ح ي ي	V	1	87:13:5	ḥayiya	live
+VA-ARA0527	أَفْلَحَ	ف ل ح	V	2	87:14:1	aflaḥa	succeed, prosper
+VA-ARA0528	صَلَّى	ص ل و	V	3	87:15:3	ṣallā	pray
+VA-ARA0529	خَيْر	خ ي ر	N	6	87:17:1	khayr	better; good
+VA-ARA0530	أَبْقَى	ب ق ي	N	1	87:17:2	abqā	more lasting
+VA-ARA0531	إِبْرَاهِيم	-	NAME	1	87:19:1	ibrāhīm	Abraham
+VA-ARA0532	غَاشِيَة	غ ش ي	N	1	88:1:3	ghāshiyah	overwhelming event
+VA-ARA0533	عَامِل	ع م ل	N	1	88:3:0	ʿāmil	labouring
+VA-ARA0534	نَاصِب	ن ص ب	N	1	88:3:1	nāṣib	weary
+VA-ARA0535	حَامِي	ح م ي	N	2	88:4:2	ḥāmī	burning hot
+VA-ARA0536	آنِي	ء ن ي	N	1	88:5:3	ānī	boiling hot
+VA-ARA0537	لَيْسَ	ل ي س	V	3	88:6:0	laysa	not be
+VA-ARA0538	ضَرِيع	ض ر ع	N	1	88:6:5	ḍarīʿ	thorny plant
+VA-ARA0539	أَسْمَنَ	س م ن	V	1	88:7:1	asmana	fatten, nourish
+VA-ARA0540	جُوع	ج و ع	N	2	88:7:5	jūʿ	hunger
+VA-ARA0541	نَاعِم	ن ع م	N	1	88:8:2	nāʿim	joyful, soft
+VA-ARA0542	سَعْي	س ع ي	N	2	88:9:0	saʿy	effort, striving
+VA-ARA0543	رَاضِي	ر ض و	N	3	88:9:1	rāḍī	pleased, content
+VA-ARA0544	عَالِي	ع ل و	N	1	88:10:2	ʿālī	high, lofty
+VA-ARA0545	لَاغِيَة	ل غ و	N	1	88:11:3	lāghiyah	idle talk
+VA-ARA0546	سَرِير	س ر ر	N	1	88:13:1	sarīr	raised couch
+VA-ARA0547	كُوب	ك و ب	N	1	88:14:0	kūb	goblet
+VA-ARA0548	مَوْضُوع	و ض ع	N	1	88:14:1	mawḍūʿ	set, placed
+VA-ARA0549	نُمْرُقَة	ن م ر ق	N	1	88:15:0	numruqah	cushion
+VA-ARA0550	مَصْفُوف	ص ف ف	N	1	88:15:1	maṣfūf	arranged in rows
+VA-ARA0551	زَرْبِيَّة	ز ر ب	N	1	88:16:0	zarbiyyah	carpet
+VA-ARA0552	مَبْثُوث	ب ث ث	N	2	88:16:1	mabthūth	spread out
+VA-ARA0553	إِبِل	ء ب ل	N	1	88:17:3	ibil	camel
+VA-ARA0554	كَيْفَ	-	P	6	88:17:4	kayfa	how
+VA-ARA0555	نَصَبَ	ن ص ب	V	1	88:19:3	naṣaba	set up
+VA-ARA0556	سَطَحَ	س ط ح	V	1	88:20:3	saṭaḥa	spread out, make flat
+VA-ARA0557	مُذَكِّر	ذ ك ر	N	1	88:21:3	mudhakkir	reminder (one who reminds)
+VA-ARA0558	مُصَيْطِر	س ط ر	N	1	88:22:2	muṣayṭir	controller, overseer
+VA-ARA0559	عَذَّبَ	ع ذ ب	V	2	88:24:0	ʿadhdhaba	punish
+VA-ARA0560	إِيَاب	ء و ب	N	1	88:25:2	iyāb	return
+VA-ARA0561	فَجْر	ف ج ر	N	2	89:1:0	fajr	dawn
+VA-ARA0562	لَيْلَة	ل ي ل	N	4	89:2:0	laylah	night
+VA-ARA0563	عَشْر	ع ش ر	N	1	89:2:1	ʿashr	ten
+VA-ARA0564	شَفْع	ش ف ع	N	1	89:3:0	shafʿ	even
+VA-ARA0565	وَتْر	و ت ر	N	1	89:3:1	watr	odd
+VA-ARA0566	سَرَى	س ر ي	V	1	89:4:2	sarā	travel by night, pass
+VA-ARA0567	قَسَم	ق س م	N	1	89:5:3	qasam	oath
+VA-ARA0568	حِجْر	ح ج ر	N	1	89:5:5	ḥijr	understanding, mind
+VA-ARA0569	عَاد	-	NAME	1	89:6:5	ʿād	ʿAd
+VA-ARA0570	إِرَم	-	NAME	1	89:7:0	iram	Iram
+VA-ARA0571	عِمَاد	ع م د	N	1	89:7:2	ʿimād	pillar
+VA-ARA0572	مِثْل	م ث ل	N	1	89:8:3	mithl	like
+VA-ARA0573	بَلَد	ب ل د	N	5	89:8:5	balad	land, city
+VA-ARA0574	جَابَ	ج و ب	V	1	89:9:2	jāba	cut, hew
+VA-ARA0575	صَخْر	ص خ ر	N	1	89:9:3	ṣakhr	rock
+VA-ARA0576	أَكْثَرَ	ك ث ر	V	1	89:12:0	akthara	increase, do much
+VA-ARA0577	فَسَاد	ف س د	N	1	89:12:2	fasād	corruption
+VA-ARA0578	سَوْط	س و ط	N	1	89:13:3	sawṭ	whip, scourge
+VA-ARA0579	اِبْتَلَى	ب ل و	V	2	89:15:4	ibtalā	test, try
+VA-ARA0580	أَكْرَمَ	ك ر م	V	3	89:15:6	akrama	honour, be generous to
+VA-ARA0581	نَعَّمَ	ن ع م	V	1	89:15:7	naʿʿama	bless, give comfort
+VA-ARA0582	قَدَرَ	ق د ر	V	2	89:16:4	qadara	restrict, measure out; have power over
+VA-ARA0583	رِزْق	ر ز ق	N	1	89:16:6	rizq	provision, sustenance
+VA-ARA0584	أَهَانَ	ه و ن	V	1	89:16:9	ahāna	humiliate
+VA-ARA0585	يَتِيم	ي ت م	N	5	89:17:4	yatīm	orphan
+VA-ARA0586	تَحَاضَّ	ح ض ض	V	1	89:18:1	taḥāḍḍa	urge one another
+VA-ARA0587	مِسْكِين	س ك ن	N	3	89:18:4	miskīn	poor person, needy
+VA-ARA0588	أَكَلَ	ء ك ل	V	1	89:19:0	akala	eat
+VA-ARA0589	تُرَاث	و ر ث	N	1	89:19:1	turāth	inheritance
+VA-ARA0590	أَكْل	ء ك ل	N	1	89:19:2	akl	eating
+VA-ARA0591	لَمّ	ل م م	N	1	89:19:3	lamm	greedy, gathering all
+VA-ARA0592	أَحَبَّ	ح ب ب	V	1	89:20:0	aḥabba	love
+VA-ARA0593	مَال	م و ل	N	7	89:20:1	māl	wealth, property
+VA-ARA0594	حُبّ	ح ب ب	N	2	89:20:2	ḥubb	love
+VA-ARA0595	جَمّ	ج م م	N	1	89:20:3	jamm	abundant, great
+VA-ARA0596	دَكَّ	د ك ك	V	1	89:21:2	dakka	crush, pound flat
+VA-ARA0597	دَكّ	د ك ك	N	2	89:21:4	dakk	crushing, levelling
+VA-ARA0598	أَنَّى	-	P	1	89:23:6	annā	how; when
+VA-ARA0599	أَحَد	ء ح د	N	7	89:25:4	aḥad	one, anyone
+VA-ARA0600	أَوْثَقَ	و ث ق	V	1	89:26:1	awthaqa	bind
+VA-ARA0601	وَثَاق	و ث ق	N	1	89:26:2	wathāq	bond, fetter
+VA-ARA0602	مُطْمَئِنّ	ط م ن	N	1	89:27:2	muṭmaʾinn	at rest, reassured
+VA-ARA0603	رَجَعَ	ر ج ع	V	1	89:28:0	rajaʿa	return
+VA-ARA0604	أَنْتِ	-	PRON	1	89:28:2	anti	you (feminine); your
+VA-ARA0605	مَرْضِيّ	ر ض و	N	1	89:28:4	marḍiyy	well-pleasing, approved
+VA-ARA0606	دَخَلَ	د خ ل	V	3	89:29:0	dakhala	enter
+VA-ARA0607	عَبْد	ع ب د	N	2	89:29:2	ʿabd	servant, slave
+VA-ARA0608	حِلّ	ح ل ل	N	1	90:2:1	ḥill	dwelling; lawful, free
+VA-ARA0609	وَالِد	و ل د	N	1	90:3:0	wālid	father, begetter
+VA-ARA0610	وَلَدَ	و ل د	V	3	90:3:2	walada	beget
+VA-ARA0611	كَبَد	ك ب د	N	1	90:4:4	kabad	toil, hardship
+VA-ARA0612	حَسِبَ	ح س ب	V	3	90:5:0	ḥasiba	think, reckon
+VA-ARA0613	أَهْلَكَ	ه ل ك	V	1	90:6:1	ahlaka	destroy, squander
+VA-ARA0614	لُبَد	ل ب د	N	1	90:6:3	lubad	heaped up, abundant
+VA-ARA0615	لِسَان	ل س ن	N	1	90:9:0	lisān	tongue
+VA-ARA0616	شَفَة	ش ف ه	N	1	90:9:1	shafah	lip
+VA-ARA0617	نَجْد	ن ج د	N	1	90:10:1	najd	high road, path
+VA-ARA0618	اِقْتَحَمَ	ق ح م	V	1	90:11:1	iqtaḥama	attempt, rush into
+VA-ARA0619	عَقَبَة	ع ق ب	N	2	90:11:2	ʿaqabah	steep ascent
+VA-ARA0620	فَكّ	ف ك ك	N	1	90:13:0	fakk	freeing
+VA-ARA0621	رَقَبَة	ر ق ب	N	1	90:13:1	raqabah	neck; slave
+VA-ARA0622	إِطْعَام	ط ع م	N	1	90:14:1	iṭʿām	feeding
+VA-ARA0623	مَسْغَبَة	س غ ب	N	1	90:14:5	masghabah	hunger, famine
+VA-ARA0624	مَقْرَبَة	ق ر ب	N	1	90:15:2	maqrabah	kinship, nearness
+VA-ARA0625	مَتْرَبَة	ت ر ب	N	1	90:16:3	matrabah	dire poverty
+VA-ARA0626	تَوَاصَى	و ص ي	V	4	90:17:5	tawāṣā	urge one another
+VA-ARA0627	صَبْر	ص ب ر	N	2	90:17:6	ṣabr	patience, perseverance
+VA-ARA0628	مَرْحَمَة	ر ح م	N	1	90:17:8	marḥamah	compassion, mercy
+VA-ARA0629	مَيْمَنَة	ي م ن	N	1	90:18:2	maymanah	right hand side
+VA-ARA0630	مَشْأَمَة	ش ء م	N	1	90:19:5	mashʾamah	left hand side
+VA-ARA0631	مُؤْصَد	ء ص د	N	2	90:20:2	muʾṣad	closed over, shut
+VA-ARA0632	جَلَّى	ج ل و	V	1	91:3:2	jallā	reveal, make bright
+VA-ARA0633	غَشِيَ	غ ش ي	V	2	91:4:2	ghashiya	cover, overwhelm
+VA-ARA0634	طَحَا	ط ح و	V	1	91:6:2	ṭaḥā	spread out
+VA-ARA0635	أَلْهَمَ	ل ه م	V	1	91:8:0	alhama	inspire
+VA-ARA0636	فُجُور	ف ج ر	N	1	91:8:1	fujūr	wickedness
+VA-ARA0637	تَقْوَى	و ق ي	N	2	91:8:2	taqwā	mindfulness (of Allah)
+VA-ARA0638	زَكَّى	ز ك و	V	1	91:9:3	zakkā	purify
+VA-ARA0639	خَابَ	خ ي ب	V	1	91:10:1	khāba	fail, lose
+VA-ARA0640	دَسَّى	د س س	V	1	91:10:3	dassā	bury, hide
+VA-ARA0641	طَغْوَى	ط غ ي	N	1	91:11:2	ṭaghwā	transgression
+VA-ARA0642	اِنْبَعَثَ	ب ع ث	V	1	91:12:1	inbaʿatha	rise up, be sent forth
+VA-ARA0643	نَاقَة	ن و ق	N	1	91:13:4	nāqah	she-camel
+VA-ARA0644	سُقْيَا	س ق ي	N	1	91:13:6	suqyā	drinking water, watering
+VA-ARA0645	عَقَرَ	ع ق ر	V	1	91:14:1	ʿaqara	hamstring
+VA-ARA0646	دَمْدَمَ	د م د م	V	1	91:14:2	damdama	destroy, crush
+VA-ARA0647	عُقْبَى	ع ق ب	N	1	91:15:2	ʿuqbā	consequence, outcome
+VA-ARA0648	تَجَلَّى	ج ل و	V	1	92:2:2	tajallā	become bright, shine
+VA-ARA0649	ذَكَر	ذ ك ر	N	1	92:3:2	dhakar	male
+VA-ARA0650	أُنْثَى	ء ن ث	N	1	92:3:3	unthā	female
+VA-ARA0651	شَتِيت	ش ت ت	N	1	92:4:2	shatīt	diverse, scattered
+VA-ARA0652	أَعْطَى	ع ط و	V	3	92:5:2	aʿṭā	give
+VA-ARA0653	اِتَّقَى	و ق ي	V	1	92:5:3	ittaqā	be mindful (of Allah)
+VA-ARA0654	صَدَّقَ	ص د ق	V	1	92:6:0	ṣaddaqa	confirm, affirm truth of
+VA-ARA0655	حُسْنَى	ح س ن	N	2	92:6:1	ḥusnā	best, the good (reward)
+VA-ARA0656	بَخِلَ	ب خ ل	V	1	92:8:2	bakhila	be stingy
+VA-ARA0657	عُسْرَى	ع س ر	N	1	92:10:1	ʿusrā	hardship, difficulty
+VA-ARA0658	تَرَدَّى	ر د ي	V	1	92:11:5	taraddā	fall, perish
+VA-ARA0659	هُدَى	ه د ي	N	2	92:12:2	hudā	guidance
+VA-ARA0660	تَلَظَّى	ل ظ ي	V	1	92:14:2	talaẓẓā	blaze, flame
+VA-ARA0661	جَنَّبَ	ج ن ب	V	1	92:17:0	jannaba	keep away from
+VA-ARA0662	أَتْقَى	و ق ي	N	1	92:17:1	atqā	most mindful (of Allah)
+VA-ARA0663	نِعْمَة	ن ع م	N	2	92:19:4	niʿmah	favour, blessing
+VA-ARA0664	جَزَى	ج ز ي	V	1	92:19:5	jazā	repay, reward
+VA-ARA0665	اِبْتِغَاء	ب غ ي	N	1	92:20:1	ibtighāʾ	seeking
+VA-ARA0666	رَضِيَ	ر ض و	V	4	92:21:1	raḍiya	be pleased
+VA-ARA0667	سَجَا	س ج و	V	1	93:2:2	sajā	be still, grow dark
+VA-ARA0668	وَدَّعَ	و د ع	V	1	93:3:1	waddaʿa	leave, forsake
+VA-ARA0669	قَلَى	ق ل ي	V	1	93:3:4	qalā	hate, detest
+VA-ARA0670	وَجَدَ	و ج د	V	3	93:6:1	wajada	find
+VA-ARA0671	آوَى	ء و ي	V	1	93:6:3	āwā	shelter, give refuge
+VA-ARA0672	عَائِل	ع ي ل	N	1	93:8:1	ʿāʾil	poor, needy
+VA-ARA0673	قَهَرَ	ق ه ر	V	1	93:9:3	qahara	oppress
+VA-ARA0674	سَائِل	س ء ل	N	1	93:10:1	sāʾil	one who asks, beggar
+VA-ARA0675	نَهَرَ	ن ه ر	V	1	93:10:3	nahara	rebuke, repel
+VA-ARA0676	حَدَّثَ	ح د ث	V	2	93:11:3	ḥaddatha	tell, speak of
+VA-ARA0677	شَرَحَ	ش ر ح	V	1	94:1:1	sharaḥa	open up, expand
+VA-ARA0678	صَدْر	ص د ر	N	3	94:1:3	ṣadr	chest, breast
+VA-ARA0679	وَضَعَ	و ض ع	V	1	94:2:0	waḍaʿa	remove, lay down
+VA-ARA0680	وِزْر	و ز ر	N	1	94:2:2	wizr	burden
+VA-ARA0681	أَنْقَضَ	ن ق ض	V	1	94:3:1	anqaḍa	weigh down
+VA-ARA0682	مَعَ	-	P	2	94:5:1	maʿa	with
+VA-ARA0683	عُسْر	ع س ر	N	2	94:5:2	ʿusr	hardship
+VA-ARA0684	يُسْر	ي س ر	N	2	94:5:3	yusr	ease
+VA-ARA0685	فَرَغَ	ف ر غ	V	1	94:7:1	faragha	be free, finish
+VA-ARA0686	نَصِبَ	ن ص ب	V	1	94:7:2	naṣiba	toil, labour hard
+VA-ARA0687	رَغِبَ	ر غ ب	V	1	94:8:2	raghiba	turn eagerly, desire
+VA-ARA0688	تِين	ت ي ن	N	1	95:1:0	tīn	fig
+VA-ARA0689	طُور	ط و ر	N	1	95:2:0	ṭūr	mountain
+VA-ARA0690	سِينِين	-	NAME	1	95:2:1	sīnīn	Sinai
+VA-ARA0691	أَحْسَن	ح س ن	N	1	95:4:4	aḥsan	best
+VA-ARA0692	تَقْوِيم	ق و م	N	1	95:4:5	taqwīm	making upright, proportioning
+VA-ARA0693	رَدَّ	ر د د	V	1	95:5:1	radda	return, turn back
+VA-ARA0694	أَسْفَل	س ف ل	N	1	95:5:2	asfal	lowest
+VA-ARA0695	سَافِل	س ف ل	N	1	95:5:3	sāfil	low, lowest
+VA-ARA0696	أَحْكَم	ح ك م	N	1	95:8:2	aḥkam	wisest, most just
+VA-ARA0697	حَاكِم	ح ك م	N	1	95:8:3	ḥākim	judge, ruler
+VA-ARA0698	عَلَق	ع ل ق	N	1	96:2:3	ʿalaq	clinging clot
+VA-ARA0699	أَكْرَم	ك ر م	N	1	96:3:2	akram	most generous
+VA-ARA0700	عَلَّمَ	ع ل م	V	2	96:4:1	ʿallama	teach
+VA-ARA0701	قَلَم	ق ل م	N	1	96:4:2	qalam	pen
+VA-ARA0702	رُجْعَى	ر ج ع	N	1	96:8:3	rujʿā	return
+VA-ARA0703	اِنْتَهَى	ن ه ي	V	1	96:15:3	intahā	desist, stop
+VA-ARA0704	سَفَعَ	س ف ع	V	1	96:15:4	safaʿa	seize, drag
+VA-ARA0705	نَاصِيَة	ن ص و	N	2	96:15:5	nāṣiyah	forelock
+VA-ARA0706	كَاذِب	ك ذ ب	N	1	96:16:1	kādhib	lying
+VA-ARA0707	خَاطِئ	خ ط ء	N	1	96:16:2	khāṭiʾ	sinful
+VA-ARA0708	نَادِي	ن د و	N	1	96:17:1	nādī	council, gathering
+VA-ARA0709	زَبَانِيَة	ز ب ن	N	1	96:18:1	zabāniyah	guards of Hell
+VA-ARA0710	أَطَاعَ	ط و ع	V	1	96:19:2	aṭāʿa	obey
+VA-ARA0711	اِقْتَرَبَ	ق ر ب	V	1	96:19:4	iqtaraba	draw near
+VA-ARA0712	قَدْر	ق د ر	N	3	97:1:4	qadr	decree; measure, power
+VA-ARA0713	أَلْف	ء ل ف	N	1	97:3:4	alf	thousand
+VA-ARA0714	شَهْر	ش ه ر	N	1	97:3:5	shahr	month
+VA-ARA0715	تَنَزَّلَ	ن ز ل	V	1	97:4:0	tanazzala	come down
+VA-ARA0716	إِذْن	ء ذ ن	N	1	97:4:4	idhn	permission
+VA-ARA0717	سَلَام	س ل م	N	1	97:5:0	salām	peace
+VA-ARA0718	حَتَّى	-	P	3	97:5:2	ḥattā	until
+VA-ARA0719	مَطْلَع	ط ل ع	N	1	97:5:3	maṭlaʿ	rising, appearing
+VA-ARA0720	مُشْرِك	ش ر ك	N	2	98:1:7	mushrik	one who associates partners (with Allah)
+VA-ARA0721	مُنْفَكّ	ف ك ك	N	1	98:1:8	munfakk	leaving off, separated
+VA-ARA0722	بَيِّنَة	ب ي ن	N	2	98:1:11	bayyinah	clear proof
+VA-ARA0723	قَيِّم	ق و م	N	2	98:3:2	qayyim	upright, correct
+VA-ARA0724	تَفَرَّقَ	ف ر ق	V	1	98:4:1	tafarraqa	divide, split up
+VA-ARA0725	عَبَدَ	ع ب د	V	7	98:5:3	ʿabada	worship, serve
+VA-ARA0726	مُخْلِص	خ ل ص	N	1	98:5:5	mukhliṣ	sincere, pure in devotion
+VA-ARA0727	حَنِيف	ح ن ف	N	1	98:5:8	ḥanīf	upright (in faith)
+VA-ARA0728	أَقَامَ	ق و م	V	1	98:5:9	aqāma	establish, keep up
+VA-ARA0729	صَلَاة	ص ل و	N	2	98:5:10	ṣalāh	prayer
+VA-ARA0730	زَكَاة	ز ك و	N	1	98:5:12	zakāh	alms
+VA-ARA0731	خَالِد	خ ل د	N	2	98:6:10	khālid	abiding forever
+VA-ARA0732	شَرّ	ش ر ر	N	7	98:6:14	sharr	evil; worst
+VA-ARA0733	بَرِيَّة	ب ر ء	N	2	98:6:15	bariyyah	creatures, creation
+VA-ARA0734	عَدْن	ع د ن	N	1	98:8:4	ʿadn	Eden, lasting home
+VA-ARA0735	أَبَد	ء ب د	N	1	98:8:11	abad	ever, forever
+VA-ARA0736	زَلْزَلَ	ز ل ز ل	V	1	99:1:1	zalzala	shake
+VA-ARA0737	زِلْزَال	ز ل ز ل	N	1	99:1:3	zilzāl	earthquake, quaking
+VA-ARA0738	ثِقْل	ث ق ل	N	1	99:2:2	thiql	burden, weight
+VA-ARA0739	خَبَر	خ ب ر	N	1	99:4:2	khabar	news, report
+VA-ARA0740	أَوْحَى	و ح ي	V	1	99:5:2	awḥā	reveal, inspire
+VA-ARA0741	صَدَرَ	ص د ر	V	1	99:6:1	ṣadara	come forth, go out
+VA-ARA0742	شَتّ	ش ت ت	N	1	99:6:3	shatt	scattered group
+VA-ARA0743	عَمَل	ع م ل	N	1	99:6:5	ʿamal	deed, work
+VA-ARA0744	مِثْقَال	ث ق ل	N	2	99:7:2	mithqāl	weight
+VA-ARA0745	ذَرَّة	ذ ر ر	N	2	99:7:3	dharrah	tiny particle, speck
+VA-ARA0746	عَادِي	ع د و	N	1	100:1:0	ʿādī	runner, charger
+VA-ARA0747	ضَبْح	ض ب ح	N	1	100:1:1	ḍabḥ	panting, snorting
+VA-ARA0748	مُورِي	و ر ي	N	1	100:2:0	mūrī	striker of sparks
+VA-ARA0749	قَدْح	ق د ح	N	1	100:2:1	qadḥ	striking (sparks)
+VA-ARA0750	مُغِير	غ و ر	N	1	100:3:0	mughīr	raider
+VA-ARA0751	أَثَارَ	ث و ر	V	1	100:4:0	athāra	raise, stir up
+VA-ARA0752	نَقْع	ن ق ع	N	1	100:4:2	naqʿ	dust
+VA-ARA0753	وَسَطَ	و س ط	V	1	100:5:0	wasaṭa	penetrate, reach the middle
+VA-ARA0754	جَمْع	ج م ع	N	1	100:5:2	jamʿ	gathering, crowd
+VA-ARA0755	كَنُود	ك ن د	N	1	100:6:3	kanūd	ungrateful
+VA-ARA0756	حَصَّلَ	ح ص ل	V	1	100:10:0	ḥaṣṣala	bring out, gather
+VA-ARA0757	خَبِير	خ ب ر	N	1	100:11:4	khabīr	fully aware
+VA-ARA0758	قَارِعَة	ق ر ع	N	3	101:1:0	qāriʿah	striking calamity
+VA-ARA0759	كَ	-	P	3	101:4:3	ka	like, as
+VA-ARA0760	فَرَاش	ف ر ش	N	1	101:4:3	farāsh	moth
+VA-ARA0761	عِهْن	ع ه ن	N	1	101:5:2	ʿihn	wool
+VA-ARA0762	مَنْفُوش	ن ف ش	N	1	101:5:3	manfūsh	fluffed up, carded
+VA-ARA0763	ثَقُلَ	ث ق ل	V	1	101:6:2	thaqula	be heavy
+VA-ARA0764	مِيزَان	و ز ن	N	2	101:6:3	mīzān	balance, scale
+VA-ARA0765	عِيشَة	ع ي ش	N	1	101:7:2	ʿīshah	life, living
+VA-ARA0766	خَفَّ	خ ف ف	V	1	101:8:2	khaffa	be light
+VA-ARA0767	هَاوِيَة	ه و ي	N	1	101:9:1	hāwiyah	abyss, pit
+VA-ARA0768	أَلْهَى	ل ه و	V	1	102:1:0	alhā	distract
+VA-ARA0769	تَكَاثُر	ك ث ر	N	1	102:1:1	takāthur	rivalry for more
+VA-ARA0770	زَارَ	ز و ر	V	1	102:2:1	zāra	visit
+VA-ARA0771	مَقْبَرَة	ق ب ر	N	1	102:2:2	maqbarah	grave, cemetery
+VA-ARA0772	لَوْ	-	P	1	102:5:1	law	if
+VA-ARA0773	عِلْم	ع ل م	N	1	102:5:3	ʿilm	knowledge
+VA-ARA0774	يَقِين	ي ق ن	N	2	102:5:4	yaqīn	certainty
+VA-ARA0775	عَصْر	ع ص ر	N	1	103:1:0	ʿaṣr	time; afternoon
+VA-ARA0776	خُسْر	خ س ر	N	1	103:2:3	khusr	loss
+VA-ARA0777	هُمَزَة	ه م ز	N	1	104:1:2	humazah	backbiter, slanderer
+VA-ARA0778	لُمَزَة	ل م ز	N	1	104:1:3	lumazah	fault-finder
+VA-ARA0779	جَمَعَ	ج م ع	V	1	104:2:1	jamaʿa	gather, amass
+VA-ARA0780	عَدَّدَ	ع د د	V	1	104:2:3	ʿaddada	count over
+VA-ARA0781	أَخْلَدَ	خ ل د	V	1	104:3:3	akhlada	make immortal
+VA-ARA0782	نَبَذَ	ن ب ذ	V	1	104:4:1	nabadha	throw, cast
+VA-ARA0783	حُطَمَة	ح ط م	N	2	104:4:3	ḥuṭamah	crusher
+VA-ARA0784	مُوقَد	و ق د	N	1	104:6:2	mūqad	kindled
+VA-ARA0785	اِطَّلَعَ	ط ل ع	V	1	104:7:1	iṭṭalaʿa	reach, rise over
+VA-ARA0786	فُؤَاد	ف ء د	N	1	104:7:3	fuʾād	heart
+VA-ARA0787	عَمُود	ع م د	N	1	104:9:1	ʿamūd	column, pillar
+VA-ARA0788	مُمَدَّد	م د د	N	1	104:9:2	mumaddad	extended, stretched out
+VA-ARA0789	فِيل	ف ي ل	N	1	105:1:6	fīl	elephant
+VA-ARA0790	تَضْلِيل	ض ل ل	N	1	105:2:4	taḍlīl	going astray, ruin
+VA-ARA0791	طَيْر	ط ي ر	N	1	105:3:2	ṭayr	birds
+VA-ARA0792	أَبَابِيل	ء ب ل	N	1	105:3:3	abābīl	in flocks
+VA-ARA0793	رَمَى	ر م ي	V	1	105:4:0	ramā	pelt, throw
+VA-ARA0794	حَجَر	ح ج ر	N	1	105:4:1	ḥajar	stone
+VA-ARA0795	سِجِّيل	س ج ل	N	1	105:4:3	sijjīl	baked clay
+VA-ARA0796	عَصْف	ع ص ف	N	1	105:5:1	ʿaṣf	straw, leaves
+VA-ARA0797	مَأْكُول	ء ك ل	N	1	105:5:2	maʾkūl	eaten up
+VA-ARA0798	إِيلَاف	ء ل ف	N	2	106:1:0	īlāf	custom, security
+VA-ARA0799	قُرَيْش	-	NAME	1	106:1:1	quraysh	Quraysh
+VA-ARA0800	رِحْلَة	ر ح ل	N	1	106:2:1	riḥlah	journey
+VA-ARA0801	شِتَاء	ش ت و	N	1	106:2:2	shitāʾ	winter
+VA-ARA0802	صَيْف	ص ي ف	N	1	106:2:3	ṣayf	summer
+VA-ARA0803	بَيْت	ب ي ت	N	1	106:3:3	bayt	house
+VA-ARA0804	أَطْعَمَ	ط ع م	V	1	106:4:1	aṭʿama	feed
+VA-ARA0805	خَوْف	خ و ف	N	1	106:4:6	khawf	fear
+VA-ARA0806	دَعَّ	د ع ع	V	1	107:2:2	daʿʿa	push away roughly
+VA-ARA0807	حَضَّ	ح ض ض	V	1	107:3:1	ḥaḍḍa	urge
+VA-ARA0808	مُصَلِّي	ص ل و	N	1	107:4:1	muṣallī	one who prays
+VA-ARA0809	سَاهِي	س ه و	N	1	107:5:4	sāhī	heedless
+VA-ARA0810	رَاءَى	ر ء ي	V	1	107:6:2	rāʾā	show off
+VA-ARA0811	مَنَعَ	م ن ع	V	1	107:7:0	manaʿa	withhold
+VA-ARA0812	مَاعُون	م ع ن	N	1	107:7:1	māʿūn	small kindness, aid
+VA-ARA0813	كَوْثَر	ك ث ر	N	1	108:1:2	kawthar	abundance
+VA-ARA0814	نَحَرَ	ن ح ر	V	1	108:2:2	naḥara	sacrifice
+VA-ARA0815	شَانِئ	ش ن ء	N	1	108:3:1	shāniʾ	hater, enemy
+VA-ARA0816	أَبْتَر	ب ت ر	N	1	108:3:3	abtar	cut off
+VA-ARA0817	عَابِد	ع ب د	N	3	109:3:2	ʿābid	worshipper
+VA-ARA0818	نَصْر	ن ص ر	N	1	110:1:2	naṣr	help, victory
+VA-ARA0819	فَتْح	ف ت ح	N	1	110:1:4	fatḥ	opening, victory
+VA-ARA0820	حَمْد	ح م د	N	1	110:3:1	ḥamd	praise
+VA-ARA0821	اِسْتَغْفَرَ	غ ف ر	V	1	110:3:3	istaghfara	ask forgiveness
+VA-ARA0822	تَوَّاب	ت و ب	N	1	110:3:6	tawwāb	accepting repentance
+VA-ARA0823	تَبَّ	ت ب ب	V	2	111:1:0	tabba	perish
+VA-ARA0824	لَهَب	ل ه ب	N	2	111:1:3	lahab	flame
+VA-ARA0825	اِمْرَأَة	م ر ء	N	1	111:4:0	imraʾah	woman, wife
+VA-ARA0826	حَمَّال	ح م ل	N	1	111:4:1	ḥammāl	carrier
+VA-ARA0827	حَطَب	ح ط ب	N	1	111:4:2	ḥaṭab	firewood
+VA-ARA0828	جِيد	ج ي د	N	1	111:5:1	jīd	neck
+VA-ARA0829	حَبْل	ح ب ل	N	1	111:5:2	ḥabl	rope
+VA-ARA0830	مَسَد	م س د	N	1	111:5:4	masad	palm fibre
+VA-ARA0831	صَمَد	ص م د	N	1	112:2:1	ṣamad	lord turned to in need
+VA-ARA0832	كُفُؤ	ك ف ء	N	1	112:4:3	kufuʾ	equal
+VA-ARA0833	عَاذَ	ع و ذ	V	2	113:1:1	ʿādha	seek refuge
+VA-ARA0834	فَلَق	ف ل ق	N	1	113:1:3	falaq	daybreak
+VA-ARA0835	غَاسِق	غ س ق	N	1	113:3:2	ghāsiq	darkness, night
+VA-ARA0836	وَقَبَ	و ق ب	V	1	113:3:4	waqaba	spread, become dark
+VA-ARA0837	نَفَّاث	ن ف ث	N	1	113:4:2	naffāth	blower, one who blows
+VA-ARA0838	عُقْدَة	ع ق د	N	1	113:4:4	ʿuqdah	knot
+VA-ARA0839	حَاسِد	ح س د	N	1	113:5:2	ḥāsid	envier
+VA-ARA0840	حَسَدَ	ح س د	V	1	113:5:4	ḥasada	envy
+VA-ARA0841	مَلِك	م ل ك	N	1	114:2:0	malik	king
+VA-ARA0842	إِلَٰه	ء ل ه	N	1	114:3:0	ilāh	god
+VA-ARA0843	وَسْوَاس	و س و س	N	1	114:4:2	waswās	whisperer
+VA-ARA0844	خَنَّاس	خ ن س	N	1	114:4:3	khannās	one who withdraws, slinks back
+VA-ARA0845	وَسْوَسَ	و س و س	V	1	114:5:1	waswasa	whisper
+VA-ARA0846	جِنَّة	ج ن ن	N	1	114:6:1	jinnah	jinn

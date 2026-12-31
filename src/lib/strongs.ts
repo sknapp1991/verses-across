@@ -111,21 +111,33 @@ export const BETA_LINKED: Record<string, Record<string, Set<string>>> = {
   gita: { sanskrit: new Set(["gita"]) },
   // Dec 31: all 81 chapters passed their frozen bar (scan 30/30, plants 6/6; fit 59/60, plants 8/8)
   "tao-te-ching": { "ttc-zh": new Set(["ttc"]) },
+  // Dec 31: the Quran's Juz ʿAmma (surahs 78-114) passed its frozen bar (agreement 99.1% / roots 97.9%, plants 19/20,
+  // Lane 29/30, per-place 28/30), then round l (every joined meaning and pronoun given per-place meanings; fresh sample
+  // 30/30) and round n (after the review's wording fixes: a fresh sample, 29 content words checked on Lane, 29/30);
+  // the tags file holds only those surahs (data/strongs/tanzil/quran.json)
+  quran: { tanzil: new Set(["quran"]) },
 };
 /**
  * Every beta-numbered text, wired or not: its work → its version, its books, its open record (the workbench whose
  * RESULTS.json readyToShip decides whether BETA_LINKED lists it), and what the card and the tip say (the lang of a
  * number's original word is numLang's).
  */
-export const BETA_RECORDS: Record<string, { version: string; books: string[]; record: string; note: string }> = {
-  gita: { version: "sanskrit", books: ["gita"], record: "workbench/gita-word-numbers", note: "AI-built, beta: not checked by a fluent reader" },
+export const BETA_RECORDS: Record<string, { version: string; books: string[]; record: string; note: string; unit?: string; total?: number }> = {
+  // (unit, total: what a chapter is called and how many the book has, so the card can say "in surahs 78–114 (numbered
+  // so far)" while only part of a book carries numbers: strongs-marks.ts numberedSoFar)
+  gita: { version: "sanskrit", books: ["gita"], record: "workbench/gita-word-numbers", note: "AI-built, beta: not checked by a fluent reader", unit: "chapter", total: 18 },
   "tao-te-ching": {
     version: "ttc-zh",
     books: ["ttc"],
     record: "workbench/ttc-word-numbers",
+    unit: "chapter",
+    total: 81,
     // (workbench/ttc-word-numbers/FORMAT.md METHOD-CHANGES 2: "sample-checked", as the checks were samples)
     note: "Beta: character numbers and meanings from Unicode’s Unihan, sample-checked by AI, not by a fluent reader",
   },
+  // the Quran's Arabic (Tanzil, shown unchanged; the numbers only point at its words): VA-ARA ids, lemmas, roots and
+  // meanings all written by AI (no open lemma data could be used: workbench/quran-word-numbers/SOURCES.md)
+  quran: { version: "tanzil", books: ["quran"], record: "workbench/quran-word-numbers", note: "AI-built, beta: not checked by a fluent reader", unit: "surah", total: 114 },
 };
 /** The beta record of a version (its BETA_RECORDS entry), wired or not. */
 export const betaRecord = (version: string) => Object.values(BETA_RECORDS).find((r) => r.version === version) ?? null;
@@ -203,6 +215,11 @@ export function loadTags(version: string, book: string): Promise<BookTags | null
       k,
       fetch(`/strongs/${folder}/${book}.json`)
         .then((r) => (r.ok ? (r.json() as Promise<BookTags>) : null))
+        // (a text's licence notice may ride in its tags file, as Tanzil's terms ask: data/strongs/tanzil/quran.json "notice")
+        .then((t) => {
+          if (t && "notice" in t) delete (t as Record<string, unknown>).notice;
+          return t;
+        })
         .catch(() => null),
     );
   return tagCache.get(k)!;

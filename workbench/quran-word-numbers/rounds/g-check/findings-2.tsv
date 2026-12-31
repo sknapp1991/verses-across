@@ -1,0 +1,7 @@
+at	problem	suggestion
+81:5:2	root of حَشَرَ given as و ح ش (the previous word's root), should be ح ش ر	حَشَرَ~ح ش ر~V~gather
+81:24:2	particle عَلَى given the root غ ي ب; particles have root -	عَلَى~-~P~with regard to
+83:32:4	meaning "this" for the plural هَٰٓؤُلَآءِ misleads; here it is "these"	here: these
+84:2:0	wrong sense of أَذِنَ: with لِ here it means listened/obeyed (the sky hearkens to its Lord), not "permit"	وَ~-~P~and|أَذِنَ~ء ذ ن~V~listen, obey
+84:5:0	wrong sense of أَذِنَ: with لِ here it means listened/obeyed (the earth hearkens to its Lord), not "permit"	وَ~-~P~and|أَذِنَ~ء ذ ن~V~listen, obey
+85:5:1	ذَاتِ tagged as وَقُود (the next word); it is ذُو (fem. ذَات), "possessor, having"	ذُو~ذ و ي~N~possessor, having

@@ -1,0 +1,142 @@
+[
+ {
+  "n": 1,
+  "at": "102:8:1",
+  "word": "لَتُسْـَٔلُنَّ",
+  "kind": "meaning",
+  "detail": "سَأَلَ: meaning \"ask\" -> \"surely, indeed\""
+ },
+ {
+  "n": 2,
+  "at": "91:13:3",
+  "word": "ٱللَّهِ",
+  "kind": "lemma",
+  "detail": "ٱللَّه -> نَاقَة"
+ },
+ {
+  "n": 3,
+  "at": "85:5:1",
+  "word": "ذَاتِ",
+  "kind": "lemma",
+  "detail": "ذُو -> وَقُود"
+ },
+ {
+  "n": 4,
+  "at": "96:8:3",
+  "word": "ٱلرُّجْعَىٰٓ",
+  "kind": "meaning",
+  "detail": "رُجْعَى: meaning \"return\" -> \"(question marker)\""
+ },
+ {
+  "n": 5,
+  "at": "94:1:3",
+  "word": "صَدْرَكَ",
+  "kind": "lemma",
+  "detail": "صَدْر -> شَرَحَ"
+ },
+ {
+  "n": 6,
+  "at": "80:24:2",
+  "word": "إِلَىٰ",
+  "kind": "root",
+  "detail": "root إِلَى: - -> ط ع م"
+ },
+ {
+  "n": 7,
+  "at": "88:15:1",
+  "word": "مَصْفُوفَةٌ",
+  "kind": "lemma",
+  "detail": "مَصْفُوف -> نُمْرُقَة"
+ },
+ {
+  "n": 8,
+  "at": "79:11:3",
+  "word": "نَّخِرَةً",
+  "kind": "meaning",
+  "detail": "نَخِر: meaning \"decayed, crumbled\" -> \"it\""
+ },
+ {
+  "n": 9,
+  "at": "91:12:1",
+  "word": "ٱنۢبَعَثَ",
+  "kind": "lemma",
+  "detail": "اِنْبَعَثَ -> أَشْقَى"
+ },
+ {
+  "n": 10,
+  "at": "79:21:0",
+  "word": "فَكَذَّبَ",
+  "kind": "root",
+  "detail": "root كَذَّبَ: ك ذ ب -> ع ص ي"
+ },
+ {
+  "n": 11,
+  "at": "80:35:1",
+  "word": "وَأَبِيهِ",
+  "kind": "meaning",
+  "detail": "أَب: meaning \"father\" -> \"affair, concern\""
+ },
+ {
+  "n": 12,
+  "at": "81:24:2",
+  "word": "عَلَى",
+  "kind": "root",
+  "detail": "root عَلَى: - -> غ ي ب"
+ },
+ {
+  "n": 13,
+  "at": "79:28:2",
+  "word": "فَسَوَّىٰهَا",
+  "kind": "drop",
+  "detail": "dropped {\"lemma\":\"هِيَ\",\"root\":\"-\",\"pos\":\"PRON\",\"meaning\":\"it\"}"
+ },
+ {
+  "n": 14,
+  "at": "109:4:2",
+  "word": "عَابِدٌ",
+  "kind": "lemma",
+  "detail": "عَابِد -> عَبَدَ"
+ },
+ {
+  "n": 15,
+  "at": "98:4:2",
+  "word": "ٱلَّذِينَ",
+  "kind": "lemma",
+  "detail": "ٱلَّذِي -> آتَى"
+ },
+ {
+  "n": 16,
+  "at": "87:2:1",
+  "word": "خَلَقَ",
+  "kind": "meaning",
+  "detail": "خَلَقَ: meaning \"create\" -> \"pasture\""
+ },
+ {
+  "n": 17,
+  "at": "81:5:2",
+  "word": "حُشِرَتْ",
+  "kind": "root",
+  "detail": "root حَشَرَ: ح ش ر -> و ح ش"
+ },
+ {
+  "n": 18,
+  "at": "114:5:4",
+  "word": "ٱلنَّاسِ",
+  "kind": "lemma",
+  "detail": "نَاس -> صَدْر"
+ },
+ {
+  "n": 19,
+  "at": "80:34:2",
+  "word": "ٱلْمَرْءُ",
+  "kind": "lemma",
+  "detail": "مَرْء -> أَخ"
+ },
+ {
+  "n": 20,
+  "at": "80:13:1",
+  "word": "صُحُفٍ",
+  "kind": "root",
+  "detail": "root صَحِيفَة: ص ح ف -> ك ر م"
+ }
+]

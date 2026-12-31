@@ -1,0 +1,468 @@
+# Per-place packet 1: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 78:3  ٱلَّذِى هُمْ فِيهِ مُخْتَلِفُونَ
+   Pickthall: Concerning which they are in disagreement.
+78:3:0	0	ٱلَّذِى	ٱلَّذِي~-~PRON	who, which, that
+
+## 78:4  كَلَّا سَيَعْلَمُونَ
+   Pickthall: Nay, but they will come to know!
+78:4:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+
+## 78:5  ثُمَّ كَلَّا سَيَعْلَمُونَ
+   Pickthall: Nay, again, but they will come to know!
+78:5:1	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+
+## 78:6  أَلَمْ نَجْعَلِ ٱلْأَرْضَ مِهَـٰدًا
+   Pickthall: Have We not made the earth an expanse,
+78:6:1	0	نَجْعَلِ	جَعَلَ~ج ع ل~V	make, set, place
+78:6:2	0	ٱلْأَرْضَ	أَرْض~ء ر ض~N	earth, land
+78:6:3	0	مِهَـٰدًا	مِهَاد~م ه د~N	bed, resting place
+
+## 78:7  وَٱلْجِبَالَ أَوْتَادًا
+   Pickthall: And the high hills bulwarks?
+78:7:1	0	أَوْتَادًا	وَتِد~و ت د~N	stake, peg
+
+## 78:8  وَخَلَقْنَـٰكُمْ أَزْوَٰجًا
+   Pickthall: And We have created you in pairs,
+78:8:1	0	أَزْوَٰجًا	زَوْج~ز و ج~N	pair, mate
+
+## 78:9  وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا
+   Pickthall: And have appointed your sleep for repose,
+78:9:0	1	وَجَعَلْنَا	جَعَلَ~ج ع ل~V	make, set, place
+
+## 78:10  وَجَعَلْنَا ٱلَّيْلَ لِبَاسًا
+   Pickthall: And have appointed the night as a cloak,
+78:10:0	1	وَجَعَلْنَا	جَعَلَ~ج ع ل~V	make, set, place
+78:10:2	0	لِبَاسًا	لِبَاس~ل ب س~N	clothing, covering
+
+## 78:11  وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًا
+   Pickthall: And have appointed the day for livelihood.
+78:11:0	1	وَجَعَلْنَا	جَعَلَ~ج ع ل~V	make, set, place
+78:11:1	0	ٱلنَّهَارَ	نَهَار~ن ه ر~N	day, daytime
+
+## 78:12  وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا
+   Pickthall: And We have built above you seven strong (heavens),
+78:12:3	0	شِدَادًا	شَدِيد~ش د د~N	severe, strong
+
+## 78:13  وَجَعَلْنَا سِرَاجًا وَهَّاجًا
+   Pickthall: And have appointed a dazzling lamp,
+78:13:0	1	وَجَعَلْنَا	جَعَلَ~ج ع ل~V	make, set, place
+
+## 78:15  لِّنُخْرِجَ بِهِۦ حَبًّا وَنَبَاتًا
+   Pickthall: Thereby to produce grain and plant,
+78:15:0	1	لِّنُخْرِجَ	أَخْرَجَ~خ ر ج~V	bring out, produce
+78:15:3	1	وَنَبَاتًا	نَبَات~ن ب ت~N	plant, vegetation
+
+## 78:16  وَجَنَّـٰتٍ أَلْفَافًا
+   Pickthall: And gardens of thick foliage.
+78:16:1	0	أَلْفَافًا	لِفّ~ل ف ف~N	dense, thick foliage
+
+## 78:17  إِنَّ يَوْمَ ٱلْفَصْلِ كَانَ مِيقَـٰتًا
+   Pickthall: Lo! the Day of Decision is a fixed time,
+78:17:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+78:17:2	0	ٱلْفَصْلِ	فَصْل~ف ص ل~N	decision, judging
+
+## 78:18  يَوْمَ يُنفَخُ فِى ٱلصُّورِ فَتَأْتُونَ أَفْوَاجًا
+   Pickthall: A day when the trumpet is blown and ye come in multitudes,
+78:18:3	0	ٱلصُّورِ	صُور~ص و ر~N	horn, trumpet
+78:18:5	0	أَفْوَاجًا	فَوْج~ف و ج~N	crowd, group
+
+## 78:19  وَفُتِحَتِ ٱلسَّمَآءُ فَكَانَتْ أَبْوَٰبًا
+   Pickthall: And the heaven is opened and becometh as gates,
+78:19:1	0	ٱلسَّمَآءُ	سَمَاء~س م و~N	sky, heaven
+78:19:3	0	أَبْوَٰبًا	بَاب~ب و ب~N	door, gate
+
+## 78:20  وَسُيِّرَتِ ٱلْجِبَالُ فَكَانَتْ سَرَابًا
+   Pickthall: And the hills are set in motion and become as a mirage.
+78:20:0	1	وَسُيِّرَتِ	سَيَّرَ~س ي ر~V	make move, set going
+
+## 78:21  إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا
+   Pickthall: Lo! hell lurketh in ambush,
+78:21:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+78:21:3	0	مِرْصَادًا	مِرْصَاد~ر ص د~N	watch, lookout place
+
+## 78:23  لَّـٰبِثِينَ فِيهَآ أَحْقَابًا
+   Pickthall: They will abide therein for ages.
+78:23:0	0	لَّـٰبِثِينَ	لَابِث~ل ب ث~N	staying, remaining
+
+## 78:25  إِلَّا حَمِيمًا وَغَسَّاقًا
+   Pickthall: Save boiling water and a paralysing cold:
+78:25:0	0	إِلَّا	إِلَّا~-~P	except, but
+
+## 78:26  جَزَآءً وِفَاقًا
+   Pickthall: Reward proportioned (to their evil deeds).
+78:26:0	0	جَزَآءً	جَزَاء~ج ز ي~N	reward, recompense
+78:26:1	0	وِفَاقًا	وِفَاق~و ف ق~N	fitting, in accord
+
+## 78:27  إِنَّهُمْ كَانُوا۟ لَا يَرْجُونَ حِسَابًا
+   Pickthall: For lo! they looked not for a reckoning;
+78:27:0	0	إِنَّهُمْ	إِنَّ~-~P	indeed, truly
+78:27:3	0	يَرْجُونَ	رَجَا~ر ج و~V	hope, expect
+78:27:4	0	حِسَابًا	حِسَاب~ح س ب~N	reckoning, account
+
+## 78:28  وَكَذَّبُوا۟ بِـَٔايَـٰتِنَا كِذَّابًا
+   Pickthall: They called Our revelations false with strong denial.
+78:28:0	1	وَكَذَّبُوا۟	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 78:29  وَكُلَّ شَىْءٍ أَحْصَيْنَـٰهُ كِتَـٰبًا
+   Pickthall: Everything have We recorded in a Book.
+78:29:0	1	وَكُلَّ	كُلّ~ك ل ل~N	all, every
+78:29:2	0	أَحْصَيْنَـٰهُ	أَحْصَى~ح ص ي~V	count, record
+78:29:3	0	كِتَـٰبًا	كِتَاب~ك ت ب~N	book, record
+
+## 78:30  فَذُوقُوا۟ فَلَن نَّزِيدَكُمْ إِلَّا عَذَابًا
+   Pickthall: So taste (of that which ye have earned). No increase do We give you save of torment.
+78:30:2	0	نَّزِيدَكُمْ	زَادَ~ز ي د~V	increase, add
+78:30:3	0	إِلَّا	إِلَّا~-~P	except, but
+
+## 78:31  إِنَّ لِلْمُتَّقِينَ مَفَازًا
+   Pickthall: Lo! for the duteous is achievement—
+78:31:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+78:31:2	0	مَفَازًا	مَفَاز~ف و ز~N	success, place of safety
+
+## 78:32  حَدَآئِقَ وَأَعْنَـٰبًا
+   Pickthall: Gardens enclosed and vineyards,
+78:32:1	1	وَأَعْنَـٰبًا	عِنَب~ع ن ب~N	grape, vine
+
+## 78:34  وَكَأْسًا دِهَاقًا
+   Pickthall: And a full cup.
+78:34:1	0	دِهَاقًا	دِهَاق~د ه ق~N	full, overflowing
+
+## 78:36  جَزَآءً مِّن رَّبِّكَ عَطَآءً حِسَابًا
+   Pickthall: Requital from thy Lord—a gift in payment—
+78:36:0	0	جَزَآءً	جَزَاء~ج ز ي~N	reward, recompense
+78:36:4	0	حِسَابًا	حِسَاب~ح س ب~N	reckoning, account
+
+## 78:37  رَّبِّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَمَا بَيْنَهُمَا ٱلرَّحْمَـٰنِ ۖ لَا يَمْلِكُونَ مِنْهُ خِطَابًا
+   Pickthall: Lord of the heavens and the earth, and (all) that is between them, the Beneficent; with Whom none can converse.
+78:37:1	0	ٱلسَّمَـٰوَٰتِ	سَمَاء~س م و~N	sky, heaven
+78:37:2	1	وَٱلْأَرْضِ	أَرْض~ء ر ض~N	earth, land
+78:37:7	0	يَمْلِكُونَ	مَلَكَ~م ل ك~V	own, have power over
+78:37:9	0	خِطَابًا	خِطَاب~خ ط ب~N	speech, address
+
+## 78:38  يَوْمَ يَقُومُ ٱلرُّوحُ وَٱلْمَلَـٰٓئِكَةُ صَفًّا ۖ لَّا يَتَكَلَّمُونَ إِلَّا مَنْ أَذِنَ لَهُ ٱلرَّحْمَـٰنُ وَقَالَ صَوَابًا
+   Pickthall: On the day when the angels and the Spirit stand arrayed, they speak not, saving him whom the Beneficent alloweth and who speaketh right.
+78:38:4	0	صَفًّا	صَفّ~ص ف ف~N	row, rank
+78:38:7	0	إِلَّا	إِلَّا~-~P	except, but
+78:38:8	0	مَنْ	مَن~-~PRON	who, whoever
+78:38:13	0	صَوَابًا	صَوَاب~ص و ب~N	what is right, correct
+
+## 78:39  ذَٰلِكَ ٱلْيَوْمُ ٱلْحَقُّ ۖ فَمَن شَآءَ ٱتَّخَذَ إِلَىٰ رَبِّهِۦ مَـَٔابًا
+   Pickthall: That is the True Day. So whoso will should seek recourse unto his Lord.
+78:39:2	0	ٱلْحَقُّ	حَقّ~ح ق ق~N	truth, reality
+78:39:3	1	فَمَن	مَن~-~PRON	who, whoever
+78:39:4	0	شَآءَ	شَاءَ~ش ي ء~V	will, wish
+78:39:6	0	إِلَىٰ	إِلَى~-~P	to, toward
+
+## 78:40  إِنَّآ أَنذَرْنَـٰكُمْ عَذَابًا قَرِيبًا يَوْمَ يَنظُرُ ٱلْمَرْءُ مَا قَدَّمَتْ يَدَاهُ وَيَقُولُ ٱلْكَافِرُ يَـٰلَيْتَنِى كُنتُ تُرَٰبًۢا
+   Pickthall: Lo! We warn you of a doom at hand, a day whereon a man will look on that which his own hands have sent before, and the disbeliever will cry: "Would that I were dust!"
+78:40:0	0	إِنَّآ	إِنَّ~-~P	indeed, truly
+78:40:5	0	يَنظُرُ	نَظَرَ~ن ظ ر~V	look, see
+78:40:6	0	ٱلْمَرْءُ	مَرْء~م ر ء~N	man, person
+78:40:12	1	يَـٰلَيْتَنِى	لَيْتَ~-~P	would that, if only
+
+## 79:3  وَٱلسَّـٰبِحَـٰتِ سَبْحًا
+   Pickthall: By the lone stars floating,
+79:3:1	0	سَبْحًا	سَبْح~س ب ح~N	gliding, swimming
+
+## 79:6  يَوْمَ تَرْجُفُ ٱلرَّاجِفَةُ
+   Pickthall: On the day when the first trump resoundeth
+79:6:1	0	تَرْجُفُ	رَجَفَ~ر ج ف~V	quake, tremble
+
+## 79:8  قُلُوبٌ يَوْمَئِذٍ وَاجِفَةٌ
+   Pickthall: On that day hearts beat painfully
+79:8:2	0	وَاجِفَةٌ	وَاجِف~و ج ف~N	trembling, pounding
+
+## 79:9  أَبْصَـٰرُهَا خَـٰشِعَةٌ
+   Pickthall: While eyes are downcast
+79:9:0	0	أَبْصَـٰرُهَا	بَصَر~ب ص ر~N	sight, eyes
+
+## 79:10  يَقُولُونَ أَءِنَّا لَمَرْدُودُونَ فِى ٱلْحَافِرَةِ
+   Pickthall: (Now) they are saying: Shall we really be restored to our first state
+79:10:1	1	أَءِنَّا	إِنَّ~-~P	indeed, truly
+79:10:2	0	لَمَرْدُودُونَ	لَ~-~P	surely, indeed
+
+## 79:11  أَءِذَا كُنَّا عِظَـٰمًا نَّخِرَةً
+   Pickthall: Even after we are crumbled bones?
+79:11:3	0	نَّخِرَةً	نَخِر~ن خ ر~N	decayed, crumbled
+
+## 79:12  قَالُوا۟ تِلْكَ إِذًا كَرَّةٌ خَاسِرَةٌ
+   Pickthall: They say: Then that would be a vain proceeding.
+79:12:2	0	إِذًا	إِذًا~-~P	in that case, then
+79:12:4	0	خَاسِرَةٌ	خَاسِر~خ س ر~N	losing, ruinous
+
+## 79:13  فَإِنَّمَا هِىَ زَجْرَةٌ وَٰحِدَةٌ
+   Pickthall: Surely it will need but one shout,
+79:13:0	1	فَإِنَّمَا	إِنَّ~-~P	indeed, truly
+79:13:2	0	زَجْرَةٌ	زَجْرَة~ز ج ر~N	shout, single cry
+
+## 79:15  هَلْ أَتَىٰكَ حَدِيثُ مُوسَىٰٓ
+   Pickthall: Hath there come unto thee the history of Moses?
+79:15:2	0	حَدِيثُ	حَدِيث~ح د ث~N	story, report
+
+## 79:16  إِذْ نَادَىٰهُ رَبُّهُۥ بِٱلْوَادِ ٱلْمُقَدَّسِ طُوًى
+   Pickthall: How his Lord called him in the holy vale of Ṭuwa,
+79:16:4	0	ٱلْمُقَدَّسِ	مُقَدَّس~ق د س~N	sacred, holy
+
+## 79:17  ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ
+   Pickthall: (Saying:) Go thou unto Pharaoh—Lo! he hath rebelled—
+79:17:1	0	إِلَىٰ	إِلَى~-~P	to, toward
+79:17:3	0	إِنَّهُۥ	إِنَّ~-~P	indeed, truly
+79:17:4	0	طَغَىٰ	طَغَى~ط غ ي~V	transgress, exceed bounds
+
+## 79:18  فَقُلْ هَل لَّكَ إِلَىٰٓ أَن تَزَكَّىٰ
+   Pickthall: And say (unto him): Hast thou (will) to grow (in grace)?
+79:18:3	0	إِلَىٰٓ	إِلَى~-~P	to, toward
+79:18:4	0	أَن	أَن~-~P	that, to
+79:18:5	0	تَزَكَّىٰ	تَزَكَّى~ز ك و~V	purify oneself, grow pure
+
+## 79:19  وَأَهْدِيَكَ إِلَىٰ رَبِّكَ فَتَخْشَىٰ
+   Pickthall: Then I will guide thee to thy Lord and thou shalt fear (Him).
+79:19:1	0	إِلَىٰ	إِلَى~-~P	to, toward
+
+## 79:20  فَأَرَىٰهُ ٱلْـَٔايَةَ ٱلْكُبْرَىٰ
+   Pickthall: And he showed him the tremendous token.
+79:20:2	0	ٱلْكُبْرَىٰ	أَكْبَر~ك ب ر~N	greatest, great
+
+## 79:21  فَكَذَّبَ وَعَصَىٰ
+   Pickthall: But he denied and disobeyed,
+79:21:0	1	فَكَذَّبَ	كَذَّبَ~ك ذ ب~V	deny, call a lie
+
+## 79:22  ثُمَّ أَدْبَرَ يَسْعَىٰ
+   Pickthall: Then turned he away in haste,
+79:22:1	0	أَدْبَرَ	أَدْبَرَ~د ب ر~V	turn back, turn away
+79:22:2	0	يَسْعَىٰ	سَعَى~س ع ي~V	hasten, strive
+
+## 79:25  فَأَخَذَهُ ٱللَّهُ نَكَالَ ٱلْـَٔاخِرَةِ وَٱلْأُولَىٰٓ
+   Pickthall: So Allah seized him (and made him) an example for the after (life) and for the former.
+79:25:0	1	فَأَخَذَهُ	أَخَذَ~ء خ ذ~V	seize, take
+79:25:4	1	وَٱلْأُولَىٰٓ	أَوَّل~ء و ل~N	first, former
+
+## 79:26  إِنَّ فِى ذَٰلِكَ لَعِبْرَةً لِّمَن يَخْشَىٰٓ
+   Pickthall: Lo! herein is indeed a lesson for him who feareth.
+79:26:0	0	إِنَّ	إِنَّ~-~P	indeed, truly
+79:26:3	0	لَعِبْرَةً	لَ~-~P	surely, indeed
+79:26:3	1	لَعِبْرَةً	عِبْرَة~ع ب ر~N	lesson, warning
+79:26:4	1	لِّمَن	مَن~-~PRON	who, whoever
+
+## 79:27  ءَأَنتُمْ أَشَدُّ خَلْقًا أَمِ ٱلسَّمَآءُ ۚ بَنَىٰهَا
+   Pickthall: Are ye the harder to create, or is the heaven that He built?
+79:27:1	0	أَشَدُّ	أَشَدّ~ش د د~N	harder, stronger
+79:27:4	0	ٱلسَّمَآءُ	سَمَاء~س م و~N	sky, heaven
+
+## 79:28  رَفَعَ سَمْكَهَا فَسَوَّىٰهَا
+   Pickthall: He raised the height thereof and ordered it;
+79:28:1	0	سَمْكَهَا	سَمْك~س م ك~N	height, ceiling
+79:28:2	1	فَسَوَّىٰهَا	سَوَّى~س و ي~V	fashion, make level
+
+## 79:29  وَأَغْطَشَ لَيْلَهَا وَأَخْرَجَ ضُحَىٰهَا
+   Pickthall: And He made dark the night thereof, and He brought forth the morn thereof.
+79:29:2	1	وَأَخْرَجَ	أَخْرَجَ~خ ر ج~V	bring out, produce
+79:29:3	0	ضُحَىٰهَا	ضُحَى~ض ح و~N	late morning, daylight
+
+## 79:30  وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَىٰهَآ
+   Pickthall: And after that He spread the earth,
+79:30:0	1	وَٱلْأَرْضَ	أَرْض~ء ر ض~N	earth, land
+
+## 79:31  أَخْرَجَ مِنْهَا مَآءَهَا وَمَرْعَىٰهَا
+   Pickthall: And produced therefrom the water thereof and the pasture thereof,
+79:31:0	0	أَخْرَجَ	أَخْرَجَ~خ ر ج~V	bring out, produce
+
+## 79:32  وَٱلْجِبَالَ أَرْسَىٰهَا
+   Pickthall: And He made fast the hills,
+79:32:1	0	أَرْسَىٰهَا	أَرْسَى~ر س و~V	make firm, fix
+
+## 79:33  مَتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ
+   Pickthall: A provision for you and for your cattle.
+79:33:0	0	مَتَـٰعًا	مَتَاع~م ت ع~N	provision, enjoyment
+
+## 79:34  فَإِذَا جَآءَتِ ٱلطَّآمَّةُ ٱلْكُبْرَىٰ
+   Pickthall: But when the great disaster cometh,
+79:34:3	0	ٱلْكُبْرَىٰ	أَكْبَر~ك ب ر~N	greatest, great
+
+## 79:35  يَوْمَ يَتَذَكَّرُ ٱلْإِنسَـٰنُ مَا سَعَىٰ
+   Pickthall: The day when man will call to mind his (whole) endeavour,
+79:35:2	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+79:35:4	0	سَعَىٰ	سَعَى~س ع ي~V	hasten, strive
+
+## 79:36  وَبُرِّزَتِ ٱلْجَحِيمُ لِمَن يَرَىٰ
+   Pickthall: And hell will stand forth visible to him who seeth,
+79:36:2	1	لِمَن	مَن~-~PRON	who, whoever
+
+## 79:37  فَأَمَّا مَن طَغَىٰ
+   Pickthall: Then, as for him who rebelled
+79:37:1	0	مَن	مَن~-~PRON	who, whoever
+79:37:2	0	طَغَىٰ	طَغَى~ط غ ي~V	transgress, exceed bounds
+
+## 79:38  وَءَاثَرَ ٱلْحَيَوٰةَ ٱلدُّنْيَا
+   Pickthall: And chose the life of the world,
+79:38:2	0	ٱلدُّنْيَا	أَدْنَى~د ن و~N	nearer, worldly
+
+## 79:39  فَإِنَّ ٱلْجَحِيمَ هِىَ ٱلْمَأْوَىٰ
+   Pickthall: Lo! hell will be his home.
+79:39:0	1	فَإِنَّ	إِنَّ~-~P	indeed, truly
+79:39:3	0	ٱلْمَأْوَىٰ	مَأْوَى~ء و ي~N	refuge, abode
+
+## 79:40  وَأَمَّا مَنْ خَافَ مَقَامَ رَبِّهِۦ وَنَهَى ٱلنَّفْسَ عَنِ ٱلْهَوَىٰ
+   Pickthall: But as for him who feared to stand before his Lord and restrained his soul from lust,
+79:40:1	0	مَنْ	مَن~-~PRON	who, whoever
+79:40:3	0	مَقَامَ	مَقَام~ق و م~N	standing, station
+79:40:5	1	وَنَهَى	نَهَى~ن ه ي~V	forbid, restrain
+79:40:6	0	ٱلنَّفْسَ	نَفْس~ن ف س~N	self, soul
+79:40:8	0	ٱلْهَوَىٰ	هَوَى~ه و ي~N	desire, whim
+
+## 79:41  فَإِنَّ ٱلْجَنَّةَ هِىَ ٱلْمَأْوَىٰ
+   Pickthall: Lo! the Garden will be his home.
+79:41:0	1	فَإِنَّ	إِنَّ~-~P	indeed, truly
+79:41:3	0	ٱلْمَأْوَىٰ	مَأْوَى~ء و ي~N	refuge, abode
+
+## 79:42  يَسْـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرْسَىٰهَا
+   Pickthall: They ask thee of the Hour: when will it come to port?
+79:42:4	0	مُرْسَىٰهَا	مُرْسَى~ر س و~N	arrival, fixed time
+
+## 79:43  فِيمَ أَنتَ مِن ذِكْرَىٰهَآ
+   Pickthall: Why (ask they)? What hast thou to tell thereof?
+79:43:3	0	ذِكْرَىٰهَآ	ذِكْرَى~ذ ك ر~N	reminder, remembrance
+
+## 79:44  إِلَىٰ رَبِّكَ مُنتَهَىٰهَآ
+   Pickthall: Unto thy Lord belongeth (knowledge of) the term thereof.
+79:44:0	0	إِلَىٰ	إِلَى~-~P	to, toward
+79:44:2	0	مُنتَهَىٰهَآ	مُنْتَهَى~ن ه ي~N	end, final term
+
+## 79:45  إِنَّمَآ أَنتَ مُنذِرُ مَن يَخْشَىٰهَا
+   Pickthall: Thou art but a warner unto him who feareth it.
+79:45:0	0	إِنَّمَآ	إِنَّ~-~P	indeed, truly
+79:45:3	0	مَن	مَن~-~PRON	who, whoever
+
+## 79:46  كَأَنَّهُمْ يَوْمَ يَرَوْنَهَا لَمْ يَلْبَثُوٓا۟ إِلَّا عَشِيَّةً أَوْ ضُحَىٰهَا
+   Pickthall: On the day when they behold it, it will be as if they had but tarried for an evening or the morn thereof.
+79:46:4	0	يَلْبَثُوٓا۟	لَبِثَ~ل ب ث~V	stay, remain
+79:46:5	0	إِلَّا	إِلَّا~-~P	except, but
+79:46:8	0	ضُحَىٰهَا	ضُحَى~ض ح و~N	late morning, daylight
+
+## 80:2  أَن جَآءَهُ ٱلْأَعْمَىٰ
+   Pickthall: Because the blind man came unto him.
+80:2:0	0	أَن	أَن~-~P	that, to
+
+## 80:3  وَمَا يُدْرِيكَ لَعَلَّهُۥ يَزَّكَّىٰٓ
+   Pickthall: What could inform thee but that he might grow (in grace)
+80:3:3	0	يَزَّكَّىٰٓ	تَزَكَّى~ز ك و~V	purify oneself, grow pure
+
+## 80:4  أَوْ يَذَّكَّرُ فَتَنفَعَهُ ٱلذِّكْرَىٰٓ
+   Pickthall: Or take heed and so the reminder might avail him?
+80:4:3	0	ٱلذِّكْرَىٰٓ	ذِكْرَى~ذ ك ر~N	reminder, remembrance
+
+## 80:5  أَمَّا مَنِ ٱسْتَغْنَىٰ
+   Pickthall: As for him who thinketh himself independent,
+80:5:1	0	مَنِ	مَن~-~PRON	who, whoever
+
+## 80:7  وَمَا عَلَيْكَ أَلَّا يَزَّكَّىٰ
+   Pickthall: Yet it is not thy concern if he grow not (in grace).
+80:7:2	0	أَلَّا	أَن~-~P	that, to
+80:7:3	0	يَزَّكَّىٰ	تَزَكَّى~ز ك و~V	purify oneself, grow pure
+
+## 80:8  وَأَمَّا مَن جَآءَكَ يَسْعَىٰ
+   Pickthall: But as for him who cometh unto thee with earnest purpose
+80:8:1	0	مَن	مَن~-~PRON	who, whoever
+80:8:3	0	يَسْعَىٰ	سَعَى~س ع ي~V	hasten, strive
+
+## 80:11  كَلَّآ إِنَّهَا تَذْكِرَةٌ
+   Pickthall: Nay, but verily it is an Admonishment,
+80:11:0	0	كَلَّآ	كَلَّا~-~P	no indeed, by no means
+80:11:1	0	إِنَّهَا	إِنَّ~-~P	indeed, truly
+
+## 80:12  فَمَن شَآءَ ذَكَرَهُۥ
+   Pickthall: So let whosoever will pay heed to it,
+80:12:0	1	فَمَن	مَن~-~PRON	who, whoever
+80:12:1	0	شَآءَ	شَاءَ~ش ي ء~V	will, wish
+
+## 80:13  فِى صُحُفٍ مُّكَرَّمَةٍ
+   Pickthall: On honoured leaves
+80:13:1	0	صُحُفٍ	صَحِيفَة~ص ح ف~N	page, scroll
+
+## 80:14  مَّرْفُوعَةٍ مُّطَهَّرَةٍۭ
+   Pickthall: Exalted, purified,
+80:14:0	0	مَّرْفُوعَةٍ	مَرْفُوع~ر ف ع~N	raised, exalted
+
+## 80:16  كِرَامٍۭ بَرَرَةٍ
+   Pickthall: Noble and righteous.
+80:16:1	0	بَرَرَةٍ	بَارّ~ب ر ر~N	righteous, dutiful
+
+## 80:17  قُتِلَ ٱلْإِنسَـٰنُ مَآ أَكْفَرَهُۥ
+   Pickthall: Man is (self-)destroyed: how ungrateful!
+80:17:1	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+
+## 80:18  مِنْ أَىِّ شَىْءٍ خَلَقَهُۥ
+   Pickthall: From what thing doth He create him?
+80:18:1	0	أَىِّ	أَيّ~-~PRON	which, what
+
+## 80:19  مِن نُّطْفَةٍ خَلَقَهُۥ فَقَدَّرَهُۥ
+   Pickthall: From a drop of seed. He createth him and proportioneth him,
+80:19:3	1	فَقَدَّرَهُۥ	قَدَّرَ~ق د ر~V	determine, measure out
+
+## 80:20  ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ
+   Pickthall: Then maketh the way easy for him,
+80:20:1	0	ٱلسَّبِيلَ	سَبِيل~س ب ل~N	way, path
+
+## 80:22  ثُمَّ إِذَا شَآءَ أَنشَرَهُۥ
+   Pickthall: Then, when He will, He bringeth him again to life.
+80:22:2	0	شَآءَ	شَاءَ~ش ي ء~V	will, wish
+80:22:3	0	أَنشَرَهُۥ	أَنْشَرَ~ن ش ر~V	raise up, revive
+
+## 80:23  كَلَّا لَمَّا يَقْضِ مَآ أَمَرَهُۥ
+   Pickthall: Nay, but (man) hath not done what He commanded him.
+80:23:0	0	كَلَّا	كَلَّا~-~P	no indeed, by no means
+80:23:2	0	يَقْضِ	قَضَى~ق ض ي~V	carry out, fulfil
+
+## 80:24  فَلْيَنظُرِ ٱلْإِنسَـٰنُ إِلَىٰ طَعَامِهِۦٓ
+   Pickthall: Let man consider his food:
+80:24:0	2	فَلْيَنظُرِ	نَظَرَ~ن ظ ر~V	look, see
+80:24:1	0	ٱلْإِنسَـٰنُ	إِنْسَان~ء ن س~N	human being, man
+80:24:2	0	إِلَىٰ	إِلَى~-~P	to, toward
+
+## 80:26  ثُمَّ شَقَقْنَا ٱلْأَرْضَ شَقًّا
+   Pickthall: Then split the earth in clefts
+80:26:2	0	ٱلْأَرْضَ	أَرْض~ء ر ض~N	earth, land
+
+## 80:28  وَعِنَبًا وَقَضْبًا
+   Pickthall: And grapes and green fodder
+80:28:0	1	وَعِنَبًا	عِنَب~ع ن ب~N	grape, vine
+
+## 80:30  وَحَدَآئِقَ غُلْبًا
+   Pickthall: And garden-closes of thick foliage
+80:30:1	0	غُلْبًا	أَغْلَب~غ ل ب~N	thick with trees, dense
+
+## 80:31  وَفَـٰكِهَةً وَأَبًّا
+   Pickthall: And fruits and grasses:
+80:31:1	1	وَأَبًّا	أَبّ~ء ب ب~N	grass, pasture
+
+## 80:32  مَّتَـٰعًا لَّكُمْ وَلِأَنْعَـٰمِكُمْ
+   Pickthall: Provision for you and your cattle.
+80:32:0	0	مَّتَـٰعًا	مَتَاع~م ت ع~N	provision, enjoyment
+
+## 80:34  يَوْمَ يَفِرُّ ٱلْمَرْءُ مِنْ أَخِيهِ
+   Pickthall: On the day when a man fleeth from his brother
+80:34:2	0	ٱلْمَرْءُ	مَرْء~م ر ء~N	man, person
+
+## 80:36  وَصَـٰحِبَتِهِۦ وَبَنِيهِ
+   Pickthall: And his wife and his children,
+80:36:0	1	وَصَـٰحِبَتِهِۦ	صَاحِبَة~ص ح ب~N	wife, companion
+
+## 80:37  لِكُلِّ ٱمْرِئٍ مِّنْهُمْ يَوْمَئِذٍ شَأْنٌ يُغْنِيهِ
+   Pickthall: Every man that day will have concern enough to make him heedless (of others).
+80:37:0	1	لِكُلِّ	كُلّ~ك ل ل~N	all, every
+80:37:1	0	ٱمْرِئٍ	مَرْء~م ر ء~N	man, person
+80:37:4	0	شَأْنٌ	شَأْن~ش ء ن~N	affair, concern
+
+## 80:38  وُجُوهٌ يَوْمَئِذٍ مُّسْفِرَةٌ
+   Pickthall: On that day faces will be bright as dawn,
+80:38:2	0	مُّسْفِرَةٌ	مُسْفِر~س ف ر~N	shining, bright
+
+## 80:41  تَرْهَقُهَا قَتَرَةٌ
+   Pickthall: Veiled in darkness,
+80:41:0	0	تَرْهَقُهَا	رَهِقَ~ر ه ق~V	cover, overtake
+80:41:1	0	قَتَرَةٌ	قَتَرَة~ق ت ر~N	darkness, gloom
+
+## 80:42  أُو۟لَـٰٓئِكَ هُمُ ٱلْكَفَرَةُ ٱلْفَجَرَةُ
+   Pickthall: Those are the disbelievers, the wicked.
+80:42:3	0	ٱلْفَجَرَةُ	فَاجِر~ف ج ر~N	wicked, sinner

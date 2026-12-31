@@ -1,0 +1,33 @@
+# Per-place packet 2: place<TAB>component index<TAB>word<TAB>lemma~root~pos<TAB>its meaning (senses split by "; ")
+
+## 83:13  إِذَا تُتْلَىٰ عَلَيْهِ ءَايَـٰتُنَا قَالَ أَسَـٰطِيرُ ٱلْأَوَّلِينَ
+   Pickthall: Who, when thou readest unto him Our revelations, saith: (Mere) fables of the men of old.
+83:13:1	0	تُتْلَىٰ	تَلَا~ت ل و~V	recite; follow
+
+## 83:17  ثُمَّ يُقَالُ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تُكَذِّبُونَ
+   Pickthall: And it will be said (unto them): This is that which ye used to deny.
+83:17:2	0	هَـٰذَا	هَٰذَا~-~PRON	this; these
+
+## 83:29  إِنَّ ٱلَّذِينَ أَجْرَمُوا۟ كَانُوا۟ مِنَ ٱلَّذِينَ ءَامَنُوا۟ يَضْحَكُونَ
+   Pickthall: Lo! the guilty used to laugh at those who believed,
+83:29:6	0	ءَامَنُوا۟	آمَنَ~ء م ن~V	believe; make safe
+
+## 83:34  فَٱلْيَوْمَ ٱلَّذِينَ ءَامَنُوا۟ مِنَ ٱلْكُفَّارِ يَضْحَكُونَ
+   Pickthall: This day it is those who believe who have the laugh of disbelievers,
+83:34:2	0	ءَامَنُوا۟	آمَنَ~ء م ن~V	believe; make safe
+
+## 84:20  فَمَا لَهُمْ لَا يُؤْمِنُونَ
+   Pickthall: What aileth them, then, that they believe not
+84:20:3	0	يُؤْمِنُونَ	آمَنَ~ء م ن~V	believe; make safe
+
+## 84:25  إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۭ
+   Pickthall: Save those who believe and do good works, for theirs is a reward unfailing.
+84:25:2	0	ءَامَنُوا۟	آمَنَ~ء م ن~V	believe; make safe
+
+## 85:8  وَمَا نَقَمُوا۟ مِنْهُمْ إِلَّآ أَن يُؤْمِنُوا۟ بِٱللَّهِ ٱلْعَزِيزِ ٱلْحَمِيدِ
+   Pickthall: They had naught against them save that they believed in Allah, the Mighty, the Owner of Praise,
+85:8:5	0	يُؤْمِنُوا۟	آمَنَ~ء م ن~V	believe; make safe
+
+## 85:11  إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ لَهُمْ جَنَّـٰتٌ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۚ ذَٰلِكَ ٱلْفَوْزُ ٱلْكَبِيرُ
+   Pickthall: Lo! those who believe and do good works, theirs will be Gardens underneath which rivers flow. That is the Great Success.
+85:11:2	0	ءَامَنُوا۟	آمَنَ~ء م ن~V	believe; make safe

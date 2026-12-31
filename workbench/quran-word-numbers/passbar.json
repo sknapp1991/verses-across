@@ -1,0 +1,52 @@
+{
+  "about": "The pass bar for word numbers on the Quran's Juz ʿAmma (surahs 78-114), Tanzil Uthmani text. Frozen 2026-12-31 (UTC) before any tagging, gloss or check ran. Never moved after results are seen. If any line fails, the data is not wired into the site and the failure is reported as it is.",
+  "frozen": "2026-12-31",
+  "scope": "Surahs 78-114 of our Arabic text (data/texts/quran/tanzil/quran/78.json ... 114.json), 564 verses, every surface word (FORMAT.md): 2,308 words.",
+  "coverage": {
+    "rule": "Every surface word carries at least one VA-ARA id, or an explicit skip reason from the allowed list.",
+    "allowedSkips": [],
+    "maxSkippedShare": 0
+  },
+  "agreement": {
+    "what": "Pass A against pass B (two Claude helpers that never see each other's work, from the Arabic only): for each pass-A component, does pass B give the same lemma (lemmaKey, FORMAT.md) somewhere in the same surface word?",
+    "min": 0.85,
+    "roots": {
+      "what": "For each pass-A component with a root (pos N or V) whose lemma pass B also gives in that word: does pass B give the same root (rootKey)?",
+      "min": 0.9
+    },
+    "alsoReported": "whole-word agreement (same lemma keys in the same order); no bar on it"
+  },
+  "plants": {
+    "seed": "quran-juz-amma-plants-2026-12-31",
+    "kinds": { "root": 5, "lemma": 5, "meaning": 5, "drop": 5 },
+    "rules": {
+      "root": "the word's first component with a root (else its first component) gets the root of the nearest other component in the verse (then the surah) whose root differs; lemma and meaning unchanged",
+      "lemma": "the word's first content component (pos N or V, else its first component) gets the lemma, root and meaning of the first content component of the next surface word in the verse with a different lemma (else the previous word, else the next verse)",
+      "meaning": "the word's first content component (else its first component) keeps lemma and root but shows the meaning of the first lemma 7 or more words later in the surah order (wrapping) whose meaning differs",
+      "drop": "the word loses its last component; a one-component word gets a 'lemma' plant instead"
+    },
+    "where": "in the copy the full checker reads; the checker is not told how many there are or what kinds",
+    "minCaught": 18,
+    "of": 20,
+    "keyOutsideRepo": "~/.quran-word-plants/juz-amma/key.json until scoring; its SHA-256 is in plants/key.sha256; published as plants/key.json after scoring"
+  },
+  "fullCheck": "Every surface word of the 37 surahs is read by a checker that tagged none of it (Claude, fresh helpers), from the Arabic, with each component's lemma, root and the meaning shown at that place. Every finding that is not a plant is ruled yes or no by another fresh Claude helper with a reason; yes rulings are applied before any sample is drawn.",
+  "laneSample": {
+    "seed": "quran-juz-amma-lane-2026-12-31",
+    "size": 30,
+    "draw": "30 distinct surface words drawn with the seed from the final tags, among words with at least one component with a root (pos N or V); in a word with several such components, the component is drawn with the same seed stream",
+    "dictionary": "Lane, An Arabic-English Lexicon (London, 1863-1893; parts 6-8 completed by S. Lane-Poole), public-domain page scans of the original printing read online (archive.org), read only. Online Lane transcriptions (lexicon.quranic-research.net, Perseus) may be used only to find the page, never copied.",
+    "eachItem": "the root is Lane's root article for this word AND our lemma (or this word's form) is found in that article AND the meaning shown at this place (the 'here' meaning, else the short meaning) is one Lane gives for it; cite part, page and column; tag what was seen (scan image, or page text only)",
+    "maxWrong": 2,
+    "notFoundCountsAsWrong": true
+  },
+  "placeSample": {
+    "seed": "quran-juz-amma-places-2026-12-31",
+    "size": 30,
+    "draw": "30 places (surface word, then one of its components with the same seed stream) from the final tags, words already in the Lane sample left out",
+    "eachItem": "strict, per place: the lemma and root are right for this word in this verse, AND the meaning shown at this place (the 'here' meaning, else the short meaning) is right for this verse as a whole (a meaning with one part that does not fit here counts as wrong). Read by a fresh Claude helper from the Arabic, with Pickthall (1930) beside it for the verse's sense only.",
+    "maxWrong": 2
+  },
+  "seedsRule": "Each sample's draw is written to its round folder (draw.json) before its reader starts. A sample that fails is kept on record; a repair round must freeze its own new seed in METHOD-CHANGES before drawing again.",
+  "label": "Wherever shown: 'AI-built, beta: not checked by a fluent reader; report a word'. Never on by default: only behind the existing original-word numbers switch. The meanings are labelled as written by AI."
+}

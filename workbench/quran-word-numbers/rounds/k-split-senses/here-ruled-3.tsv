@@ -1,0 +1,224 @@
+at	k	lemma	pos	here	ruling	reason
+86:1:0	1	سَمَاء	N	sky	ok	
+86:4:1	0	كُلّ	N	every	ok	
+86:4:2	0	نَفْس	N	soul	ok	
+86:4:5	0	حَافِظ	N	guardian	ok	
+86:5:0	2	نَظَرَ	V	look	ok	
+86:5:1	0	إِنْسَان	N	human being	ok	
+86:7:3	0	صُلْب	N	backbone	ok	
+86:7:4	1	تَرِيبَة	N	ribs	ok	
+86:8:0	0	إِنَّ	P	indeed	ok	
+86:8:3	0	لَ	P	surely	ok	
+86:9:1	0	بَلَا	V	be examined	ok	
+86:10:3	0	قُوَّة	N	power	ok	
+86:11:0	1	سَمَاء	N	sky	ok	
+86:11:1	0	ذُو	N	having	ok	
+86:12:0	1	أَرْض	N	earth	ok	
+86:12:1	0	ذُو	N	having	ok	
+86:12:2	0	صَدْع	N	splitting	ok	
+86:13:0	0	إِنَّ	P	indeed	ok	
+86:13:1	0	لَ	P	surely	ok	
+86:13:1	1	قَوْل	N	word	ok	
+86:13:2	0	فَصْل	N	decision	ok	
+86:14:2	1	هَزْل	N	jest	ok	
+86:15:0	0	إِنَّ	P	indeed	ok	
+86:15:1	0	كَادَ	V	plot	ok	
+86:15:2	0	كَيْد	N	plot	ok	
+86:16:0	1	كَادَ	V	plot	ok	
+86:16:1	0	كَيْد	N	plot	ok	
+86:17:3	0	رُوَيْد	N	a little while	changed	amhilhum ruwaydan: respite for a little while (time), not manner
+87:2:0	0	ٱلَّذِي	PRON	who	ok	
+87:2:2	1	سَوَّى	V	fashion	ok	
+87:3:0	1	ٱلَّذِي	PRON	who	ok	
+87:3:1	0	قَدَّرَ	V	determine	ok	
+87:4:0	1	ٱلَّذِي	PRON	who	ok	
+87:4:1	0	أَخْرَجَ	V	bring out	ok	
+87:5:0	1	جَعَلَ	V	make	ok	
+87:5:1	0	غُثَاء	N	stubble	ok	
+87:7:0	0	إِلَّا	P	except	ok	
+87:7:2	0	شَاءَ	V	will	ok	
+87:7:4	0	إِنَّ	P	indeed	ok	
+87:9:3	0	ذِكْرَى	N	reminder	ok	
+87:10:1	0	مَن	PRON	whoever	ok	
+87:11:0	1	تَجَنَّبَ	V	avoid	ok	
+87:12:0	0	ٱلَّذِي	PRON	who	ok	
+87:12:1	0	صَلِيَ	V	enter (fire)	ok	
+87:12:3	0	أَكْبَر	N	greatest	ok	
+87:14:0	0	قَد	P	indeed	ok	
+87:14:1	0	أَفْلَحَ	V	succeed	ok	
+87:14:2	0	مَن	PRON	whoever	ok	
+87:14:3	0	تَزَكَّى	V	purify oneself	ok	
+87:16:0	0	بَل	P	rather	ok	
+87:16:3	0	أَدْنَى	N	worldly	ok	
+87:18:0	0	إِنَّ	P	indeed	ok	
+87:18:2	0	لَ	P	surely	ok	
+87:18:3	0	صَحِيفَة	N	scroll	ok	
+87:18:4	0	أَوَّل	N	former	ok	
+87:19:0	0	صَحِيفَة	N	scroll	ok	
+88:1:2	0	حَدِيث	N	story	ok	
+88:4:0	0	صَلِيَ	V	burn in	ok	
+88:6:3	0	إِلَّا	P	except	ok	
+88:7:1	0	أَسْمَنَ	V	fatten	ok	
+88:8:2	0	نَاعِم	N	joyful	ok	
+88:9:0	1	سَعْي	N	striving	ok	
+88:9:1	0	رَاضِي	N	content	ok	
+88:10:2	0	عَالِي	N	high	ok	
+88:12:2	0	جَارِي	N	flowing	ok	
+88:13:2	0	مَرْفُوع	N	raised	ok	
+88:14:1	0	مَوْضُوع	N	set	ok	
+88:17:1	0	نَظَرَ	V	look	ok	
+88:17:2	0	إِلَى	P	to	ok	
+88:18:0	1	إِلَى	P	to	ok	
+88:18:1	0	سَمَاء	N	sky	ok	
+88:19:0	1	إِلَى	P	to	ok	
+88:20:0	1	إِلَى	P	to	ok	
+88:20:1	0	أَرْض	N	earth	ok	
+88:20:3	0	سَطَحَ	V	spread out	ok	
+88:21:1	0	إِنَّ	P	only	changed	innamā here restricts: you are only a reminder
+88:22:2	1	مُصَيْطِر	N	overseer	ok	
+88:23:0	0	إِلَّا	P	except	ok	
+88:23:1	0	مَن	PRON	whoever	ok	
+88:24:3	0	أَكْبَر	N	greatest	ok	
+88:25:0	0	إِنَّ	P	indeed	ok	
+88:25:1	0	إِلَى	P	to	ok	
+88:26:1	0	إِنَّ	P	indeed	ok	
+88:26:3	0	حِسَاب	N	reckoning	ok	
+89:4:2	0	سَرَى	V	pass	ok	
+89:5:4	1	ذُو	N	possessor	ok	
+89:5:5	0	حِجْر	N	understanding	ok	
+89:7:1	0	ذُو	N	having	ok	
+89:8:0	0	ٱلَّذِي	PRON	which	ok	
+89:8:5	0	بَلَد	N	land	ok	
+89:9:1	0	ٱلَّذِي	PRON	who	ok	
+89:9:2	0	جَابَ	V	hew	ok	
+89:10:1	0	ذُو	N	possessor	ok	
+89:10:2	0	وَتِد	N	stake	ok	
+89:11:0	0	ٱلَّذِي	PRON	who	ok	
+89:11:1	0	طَغَى	V	transgress	ok	
+89:11:3	0	بَلَد	N	land	ok	
+89:12:0	1	أَكْثَرَ	V	do much	ok	
+89:13:3	0	سَوْط	N	whip	ok	
+89:14:0	0	إِنَّ	P	indeed	ok	
+89:14:2	0	لَ	P	surely	ok	
+89:14:2	2	مِرْصَاد	N	watch	ok	
+89:15:1	0	إِنْسَان	N	human being	ok	
+89:15:4	0	اِبْتَلَى	V	test	ok	
+89:15:6	1	أَكْرَمَ	V	honour	ok	
+89:15:7	1	نَعَّمَ	V	give comfort	ok	
+89:15:10	0	أَكْرَمَ	V	honour	ok	
+89:16:3	0	اِبْتَلَى	V	test	ok	
+89:16:6	0	رِزْق	N	provision	ok	
+89:17:0	0	كَلَّا	P	no indeed	ok	
+89:17:1	0	بَل	P	rather	ok	
+89:17:3	0	أَكْرَمَ	V	honour	ok	
+89:18:4	0	مِسْكِين	N	poor person	ok	
+89:19:3	0	لَمّ	N	gathering all	ok	
+89:20:1	0	مَال	N	wealth	ok	
+89:20:3	0	جَمّ	N	abundant	ok	
+89:21:0	0	كَلَّا	P	no indeed	ok	
+89:21:2	0	دَكَّ	V	pound flat	ok	
+89:21:3	0	أَرْض	N	earth	ok	
+89:21:4	0	دَكّ	N	crushing	ok	
+89:21:5	0	دَكّ	N	crushing	ok	
+89:22:3	0	صَفّ	N	rank	ok	
+89:22:4	0	صَفّ	N	rank	ok	
+89:23:5	0	إِنْسَان	N	human being	ok	
+89:23:8	0	ذِكْرَى	N	remembrance	ok	
+89:24:1	1	لَيْتَ	P	would that	ok	
+89:25:4	0	أَحَد	N	anyone	ok	
+89:26:2	0	وَثَاق	N	bond	ok	
+89:26:3	0	أَحَد	N	anyone	ok	
+89:27:1	0	نَفْس	N	soul	ok	
+89:27:2	0	مُطْمَئِنّ	N	at rest	ok	
+89:28:1	0	إِلَى	P	to	ok	
+89:28:3	0	رَاضِي	N	content	ok	
+89:28:4	0	مَرْضِيّ	N	well-pleasing	ok	
+89:29:2	0	عَبْد	N	servant	ok	
+90:1:3	0	بَلَد	N	city	ok	
+90:2:3	0	بَلَد	N	city	ok	
+90:3:0	1	وَالِد	N	begetter	ok	
+90:4:0	0	لَ	P	surely	ok	
+90:4:0	1	قَد	P	indeed	ok	
+90:4:2	0	إِنْسَان	N	human being	ok	
+90:4:4	0	كَبَد	N	hardship	ok	
+90:5:0	1	حَسِبَ	V	think	ok	
+90:5:1	0	أَن	P	that	ok	
+90:5:5	0	أَحَد	N	anyone	ok	
+90:6:1	0	أَهْلَكَ	V	squander	ok	
+90:6:2	0	مَال	N	wealth	ok	
+90:6:3	0	لُبَد	N	heaped up	ok	
+90:7:0	1	حَسِبَ	V	think	ok	
+90:7:1	0	أَن	P	that	ok	
+90:7:4	0	أَحَد	N	anyone	ok	
+90:8:1	0	جَعَلَ	V	make	ok	
+90:10:1	0	نَجْد	N	high road	ok	
+90:11:1	0	اِقْتَحَمَ	V	rush into	ok	
+90:14:4	0	ذُو	N	having	ok	
+90:14:5	0	مَسْغَبَة	N	hunger	ok	
+90:15:1	0	ذُو	N	possessor	ok	
+90:15:2	0	مَقْرَبَة	N	kinship	ok	
+90:16:1	0	مِسْكِين	N	poor person	ok	
+90:16:2	0	ذُو	N	possessor	ok	
+90:17:3	0	ٱلَّذِي	PRON	those who	ok	
+90:17:6	1	صَبْر	N	patience	ok	
+90:17:8	1	مَرْحَمَة	N	compassion	ok	
+90:19:0	1	ٱلَّذِي	PRON	those who	ok	
+90:20:2	0	مُؤْصَد	N	closed over	ok	
+91:1:1	1	ضُحَى	N	daylight	ok	
+91:3:0	1	نَهَار	N	day	ok	
+91:3:2	0	جَلَّى	V	reveal	ok	
+91:4:2	0	غَشِيَ	V	cover	ok	
+91:5:0	1	سَمَاء	N	sky	ok	
+91:6:0	1	أَرْض	N	earth	ok	
+91:7:0	1	نَفْس	N	soul	ok	
+91:7:2	0	سَوَّى	V	fashion	ok	
+91:9:0	0	قَد	P	indeed	ok	
+91:9:1	0	أَفْلَحَ	V	succeed	ok	
+91:9:2	0	مَن	PRON	whoever	ok	
+91:10:0	1	قَد	P	indeed	ok	
+91:10:1	0	خَابَ	V	fail	ok	
+91:10:2	0	مَن	PRON	whoever	ok	
+91:10:3	0	دَسَّى	V	bury	ok	
+91:11:0	0	كَذَّبَ	V	deny	ok	
+91:12:1	0	اِنْبَعَثَ	V	rise up	ok	
+91:13:6	1	سُقْيَا	N	drinking water	ok	
+91:14:0	1	كَذَّبَ	V	call a liar	changed	object is a person (the messenger): they called him a liar
+91:14:2	1	دَمْدَمَ	V	destroy	ok	
+91:14:5	1	ذَنْب	N	sin	ok	
+91:14:6	1	سَوَّى	V	make level	ok	
+91:15:2	0	عُقْبَى	N	consequence	ok	
+92:1:2	0	غَشِيَ	V	cover	ok	
+92:2:0	1	نَهَار	N	day	ok	
+92:2:2	0	تَجَلَّى	V	shine	ok	
+92:4:0	0	إِنَّ	P	indeed	ok	
+92:4:1	0	سَعْي	N	striving	ok	
+92:4:2	0	لَ	P	surely	ok	
+92:4:2	1	شَتِيت	N	diverse	ok	
+92:5:1	0	مَن	PRON	whoever	ok	
+92:6:0	1	صَدَّقَ	V	affirm truth of	ok	
+92:6:1	1	حُسْنَى	N	best	ok	
+92:8:1	0	مَن	PRON	whoever	ok	
+92:9:0	1	كَذَّبَ	V	deny	ok	
+92:9:1	1	حُسْنَى	N	best	ok	
+92:10:1	1	عُسْرَى	N	hardship	ok	
+92:11:3	0	مَال	N	wealth	ok	
+92:11:5	0	تَرَدَّى	V	fall	ok	
+92:12:0	0	إِنَّ	P	indeed	ok	
+92:12:2	0	لَ	P	surely	ok	
+92:13:0	1	إِنَّ	P	indeed	ok	
+92:13:2	0	لَ	P	surely	ok	
+92:13:3	1	أَوَّل	N	former	ok	
+92:14:2	0	تَلَظَّى	V	blaze	ok	
+92:15:1	0	صَلِيَ	V	burn in	ok	
+92:15:2	0	إِلَّا	P	except	ok	
+92:16:0	0	ٱلَّذِي	PRON	who	ok	
+92:16:1	0	كَذَّبَ	V	deny	ok	
+92:18:0	0	ٱلَّذِي	PRON	who	ok	
+92:18:2	0	مَال	N	wealth	ok	
+92:18:3	0	تَزَكَّى	V	grow pure	ok	
+92:19:1	1	أَحَد	N	anyone	ok	
+92:19:2	0	عِنْدَ	N	with	ok	
+92:19:4	0	نِعْمَة	N	favour	ok	
+92:19:5	0	جَزَى	V	repay	ok	
+92:20:0	0	إِلَّا	P	except	ok	
+92:21:0	1	لَ	P	surely	ok	

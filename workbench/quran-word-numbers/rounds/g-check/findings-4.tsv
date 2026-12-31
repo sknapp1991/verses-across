@@ -1,0 +1,8 @@
+at	problem	suggestion
+94:1:3	wrong lemma, root, pos and meaning: the word is the noun "chest", not the verb sharaha (copied from the previous word)	صَدْر~ص د ر~N~chest, breast|أَنْتَ~-~PRON~your
+96:8:3	wrong meaning: "(question marker)" is not this noun's sense; ar-ruj'a is "the return"	رُجْعَى~ر ج ع~N~return
+98:4:2	wrong lemma, root, pos and meaning: the word is the relative pronoun, not the verb aata (copied from the next word)	ٱلَّذِي~-~PRON~who, which, that
+102:8:1	wrong meaning on the verb: "surely, indeed" (the la' prefix's meaning) given to sa'ala	لَ~-~P~surely, indeed|سَأَلَ~س ء ل~V~ask (here: be asked)
+106:4:4	wrong sense: aamana here is form IV "make safe, give security" (from fear), not "believe"	وَ~-~P~and|آمَنَ~ء م ن~V~make safe, secure|هُمْ~-~PRON~them
+109:4:2	wrong lemma and pos: ʿaabidun is the active participle (noun), not the verb	عَابِد~ع ب د~N~worshipper
+114:5:4	wrong lemma, root and meaning: the word is an-naas "people", not sadr (copied from the previous word)	نَاس~ن و س~N~people, mankind

@@ -886,6 +886,12 @@ bilara-data, all dedicated to the public domain (CC0) (`scripts/import-tipitaka.
 114 surahs in the standard (Hafs) verse numbering.
 - **Arabic** – Tanzil Quran Text (Uthmani), © Tanzil Project, CC BY 3.0, https://tanzil.net/ . Shown
   verbatim as the licence requires (search ignores vowel marks internally, but the text is never changed).
+  **Word numbers for the Arabic (beta, surahs 78-114 so far; added Dec 31 2026):** `data/strongs/tanzil/quran.json`,
+  `quran.here.json` and `data/lexicon/arabic-va.json`. Lemmas, roots, meanings, per-place meanings and VA-ARA ids
+  written by AI (Claude) for Verses Across, site only, not yet offered for reuse; they point at Tanzil's words and never
+  change them, and the tags file carries Tanzil's copyright notice. Checked by AI against Lane, *An Arabic-English
+  Lexicon* (1863-1893, public domain). No Quranic Arabic Corpus or Tarteel QUL data used (both GPL, "changing it is
+  not allowed"). Record: `workbench/quran-word-numbers/`.
 - **Pickthall** – "The Meaning of the Glorious Koran", Marmaduke Pickthall (Alfred A. Knopf, 1930);
   public domain in the US since 1 January 2026 (published 1930). Text from Wikisource's proofread
   transcription of the 1930 edition (79 surahs) and, for the rest, the Internet Archive scan's text layer

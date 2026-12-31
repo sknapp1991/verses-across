@@ -16,9 +16,30 @@ export const uniqNums = (nums: string[]) => nums.filter((n, i) => (/^(?:[HG]|VA-
 
 /** The superscript as printed: just the digits ("3056"), several joined with a middle dot ("1722·746"); ours as "va12". */
 export function numLabel(nums: string[]): string {
-  return uniqNums(nums)
-    .map((n) => (n.startsWith("VA-") ? `va${Number(n.replace(/^VA-[A-Z]+/, ""))}` : KX.test(n) ? kxLabel(n) : n.slice(1)))
-    .join("·");
+  const u = uniqNums(nums);
+  const out = u.map((n) => (n.startsWith("VA-") ? `va${Number(n.replace(/^VA-[A-Z]+/, ""))}` : KX.test(n) ? kxLabel(n) : n.slice(1)));
+  // Arabic (right to left): each number isolated left to right (U+2066 ... U+2069, the string form of <bdi dir="ltr">),
+  // so in the verse's right-to-left line the numbers run right to left too and the prefix's number (wa-, bi-) sits
+  // nearest its word; the label is drawn by CSS from data-n, so it can't hold elements
+  if (u.length > 1 && u.every((n) => n.startsWith("VA-ARA"))) return out.map((x) => `\u2066${x}\u2069`).join("·");
+  return out.join("·");
+}
+
+/**
+ * Where a beta text carries numbers so far, when that is only part of the book: "surahs 78–114", "chapters 1–6, 8",
+ * "surah 112"; null when every chapter (1..total) has them. chs: the tagged chapters, unit and total from BETA_RECORDS.
+ */
+export function numberedSoFar(chs: number[], unit = "chapter", total?: number): string | null {
+  const list = [...new Set(chs)].filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
+  if (!list.length || (total && list.length === total && list[0] === 1 && list[list.length - 1] === total)) return null;
+  const runs: string[] = [];
+  for (let i = 0; i < list.length; ) {
+    let j = i;
+    while (j + 1 < list.length && list[j + 1] === list[j] + 1) j++;
+    runs.push(j > i ? `${list[i]}–${list[j]}` : `${list[i]}`);
+    i = j + 1;
+  }
+  return `${unit}${list.length > 1 ? "s" : ""} ${runs.join(", ")}`;
 }
 
 /** A Kangxi place as printed: page without its zeros, the two-digit position, "v" for a virtual one ("1262.06", "669.10v"). */

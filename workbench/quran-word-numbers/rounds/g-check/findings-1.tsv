@@ -1,0 +1,8 @@
+at	problem	suggestion
+79:11:3	meaning "it" is wrong: nakhir means decayed, crumbling (bones)	نَخِر~ن خ ر~N~decayed, crumbled
+79:21:0	root of كَذَّبَ given as ع ص ي (the next word's root); should be ك ذ ب	فَ~-~P~then|كَذَّبَ~ك ذ ب~V~deny, call a lie
+80:13:1	root of صَحِيفَة given as ك ر م (the next word's root); should be ص ح ف	صَحِيفَة~ص ح ف~N~page, scroll
+80:17:3	meaning wrong here: مَا أَكْفَرَهُ is the exclamation "how ungrateful he is" (verb of wonder), not "make ungrateful, cause to disbelieve"	أَكْفَرَ~ك ف ر~V~how ungrateful (he is)|هُوَ~-~PRON~him
+80:24:2	particle إِلَى given root ط ع م; particles take root -	إِلَى~-~P~to, toward
+80:34:2	wrong lemma, root and meaning: ٱلْمَرْءُ is marʼ "man, person", not أَخ "brother"	مَرْء~م ر ء~N~man, person
+80:35:1	meaning of أَب given as "affair, concern" (another word's); should be "father"	وَ~-~P~and|أَب~ء ب و~N~father|هُوَ~-~PRON~his

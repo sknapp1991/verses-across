@@ -1,0 +1,6 @@
+at	problem	suggestion
+87:2:1	wrong meaning: "pasture" is another word's meaning (al-marʿā, 87:4); here the verb is "create"	خَلَقَ~خ ل ق~V~create
+88:15:1	wrong lemma, root and meaning: مَصْفُوفَةٌ is tagged as the noun نُمْرُقَة "cushion" (the previous word); it is the passive participle "lined up"	مَصْفُوف~ص ف ف~N~lined up, set in rows
+91:2:2	wrong sense: تَلَا here is "follow" (the moon following the sun), not "recite"	تَلَا~ت ل و~V~follow|هِيَ~-~PRON~it
+91:12:1	wrong component: ٱنۢبَعَثَ is tagged as أَشْقَى "most wretched" (the next word); it is the form VII verb "rose up"	اِنْبَعَثَ~ب ع ث~V~rise up, be roused
+91:13:3	wrong component: ٱللَّهِ is tagged as نَاقَة "she-camel" (the next word); it is the name Allah	ٱللَّه~-~NAME~Allah

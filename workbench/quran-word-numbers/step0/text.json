@@ -1,0 +1,13 @@
+{
+ "textSha256": "b03afe0b6cb67180053f7f49b787bbabf6179c8bb16715cfc4318f726e5f561c",
+ "surahs": "78-114",
+ "words": 2308,
+ "versesThatDoNotJoinBack": 0,
+ "tokensThatAreNotWords": {
+  "ۖ": 8,
+  "ۚ": 10,
+  "ۜ": 1,
+  "۩": 2,
+  "۞": 1
+ }
+}

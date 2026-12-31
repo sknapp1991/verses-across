@@ -1,0 +1,219 @@
+at	k	lemma	pos	here	note
+81:1:2	0	كَوَّرَ	V	wrap up	
+81:2:2	0	اِنْكَدَرَ	V	fall	
+81:3:2	0	سَيَّرَ	V	set going	
+81:4:2	0	عَطَّلَ	V	leave untended	
+81:7:1	0	نَفْس	N	soul	
+81:7:2	0	زَوَّجَ	V	pair	
+81:9:0	1	أَيّ	PRON	what	
+81:9:1	0	ذَنْب	N	sin	
+81:10:1	0	صَحِيفَة	N	page	
+81:10:2	0	نَشَرَ	V	spread open	
+81:11:1	0	سَمَاء	N	sky	
+81:12:2	0	سَعَّرَ	V	set blazing	
+81:14:1	0	نَفْس	N	soul	
+81:14:3	0	أَحْضَرَ	V	bring	
+81:15:2	1	خَانِس	N	receding	
+81:16:0	0	جَارِي	N	running	
+81:16:1	0	كَانِس	N	hiding	
+81:19:0	0	إِنَّ	P	indeed	
+81:19:1	0	لَ	P	surely	
+81:19:1	1	قَوْل	N	word	
+81:20:0	0	ذُو	N	possessor	
+81:20:1	0	قُوَّة	N	strength	
+81:20:2	0	عِنْدَ	N	with	
+81:20:3	0	ذُو	N	possessor	
+81:20:5	0	مَكِين	N	secure	
+81:22:2	1	مَجْنُون	N	mad	
+81:23:0	1	لَ	P	surely	
+81:23:0	2	قَد	P	indeed	
+81:24:4	1	ضَنِين	N	withholding	
+81:25:2	1	قَوْل	N	word	
+81:25:3	0	شَيْطَان	N	devil	
+81:25:4	0	رَجِيم	N	cursed	
+81:27:2	0	إِلَّا	P	except	
+81:27:3	0	ذِكْر	N	reminder	
+81:28:0	1	مَن	PRON	whoever	
+81:28:1	0	شَاءَ	V	will	
+81:28:3	0	أَن	P	to	
+81:28:4	0	اِسْتَقَامَ	V	go straight	
+81:29:1	0	شَاءَ	V	will	
+81:29:2	0	إِلَّا	P	except	
+81:29:3	0	أَن	P	that	
+81:29:4	0	شَاءَ	V	will	
+82:1:1	0	سَمَاء	N	sky	
+82:2:1	0	كَوْكَب	N	star	
+82:4:2	0	بَعْثَرَ	V	overturn	
+82:5:1	0	نَفْس	N	soul	
+82:5:4	1	أَخَّرَ	V	leave behind	
+82:6:1	0	إِنْسَان	N	man	
+82:7:0	0	ٱلَّذِي	PRON	who	
+82:7:2	1	سَوَّى	V	fashion	
+82:7:3	1	عَدَلَ	V	proportion	
+82:8:1	0	أَيّ	PRON	which	
+82:8:2	0	صُورَة	N	form	
+82:8:4	0	شَاءَ	V	will	
+82:8:5	0	رَكَّبَ	V	assemble	
+82:9:0	0	كَلَّا	P	no indeed	
+82:9:1	0	بَل	P	rather	
+82:9:2	0	كَذَّبَ	V	deny	
+82:10:0	1	إِنَّ	P	indeed	
+82:10:2	0	لَ	P	surely	
+82:10:2	1	حَافِظ	N	guardian	
+82:13:0	0	إِنَّ	P	indeed	
+82:13:1	0	بَرّ	N	righteous	
+82:13:2	0	لَ	P	surely	
+82:13:3	0	نَعِيم	N	bliss	
+82:14:0	1	إِنَّ	P	indeed	
+82:14:1	0	فَاجِر	N	wicked	
+82:14:2	0	لَ	P	surely	
+82:15:0	0	صَلِيَ	V	burn in	
+82:19:2	0	مَلَكَ	V	have power over	
+82:19:3	0	نَفْس	N	soul	
+82:19:4	1	نَفْس	N	soul	
+83:2:0	0	ٱلَّذِي	PRON	who	
+83:2:4	0	نَاس	N	people	
+83:3:4	0	أَخْسَرَ	V	give short	
+83:4:1	0	ظَنَّ	V	think	
+83:4:4	0	مَبْعُوث	N	raised	
+83:6:2	0	نَاس	N	mankind	
+83:7:0	0	كَلَّا	P	no indeed	
+83:7:1	0	إِنَّ	P	indeed	
+83:7:2	0	كِتَاب	N	record	
+83:7:3	0	فَاجِر	N	wicked	
+83:7:4	0	لَ	P	surely	
+83:9:0	0	كِتَاب	N	record	
+83:9:1	0	مَرْقُوم	N	inscribed	
+83:11:0	0	ٱلَّذِي	PRON	who	
+83:11:1	0	كَذَّبَ	V	deny	
+83:12:1	0	كَذَّبَ	V	deny	
+83:12:3	0	إِلَّا	P	except	
+83:12:4	0	كُلّ	N	every	
+83:13:5	0	أُسْطُورَة	N	tale	
+83:13:6	0	أَوَّل	N	former	
+83:14:0	0	كَلَّا	P	no indeed	
+83:14:1	0	بَل	P	rather	
+83:14:2	0	رَانَ	V	cover	
+83:15:0	0	كَلَّا	P	no indeed	
+83:15:1	0	إِنَّ	P	indeed	
+83:15:5	0	لَ	P	surely	
+83:15:5	1	مَحْجُوب	N	veiled	
+83:16:1	0	إِنَّ	P	indeed	
+83:16:2	0	لَ	P	surely	
+83:16:2	1	صَالِي	N	entering	
+83:17:3	0	ٱلَّذِي	PRON	which	
+83:17:6	0	كَذَّبَ	V	deny	
+83:18:0	0	كَلَّا	P	no indeed	
+83:18:1	0	إِنَّ	P	indeed	
+83:18:2	0	كِتَاب	N	record	
+83:18:3	0	بَرّ	N	righteous	
+83:18:4	0	لَ	P	surely	
+83:20:0	0	كِتَاب	N	record	
+83:20:1	0	مَرْقُوم	N	inscribed	
+83:21:0	0	شَهِدَ	V	witness	
+83:22:0	0	إِنَّ	P	indeed	
+83:22:1	0	بَرّ	N	righteous	
+83:22:2	0	لَ	P	surely	
+83:22:3	0	نَعِيم	N	bliss	
+83:23:2	0	نَظَرَ	V	look	
+83:24:4	0	نَعِيم	N	bliss	
+83:26:0	0	خِتَام	N	seal	
+83:26:4	2	تَنَافَسَ	V	compete	
+83:29:0	0	إِنَّ	P	indeed	
+83:29:1	0	ٱلَّذِي	PRON	those who	plural, with no separate antecedent in English
+83:29:5	0	ٱلَّذِي	PRON	those who	plural, with no separate antecedent in English
+83:31:1	0	اِنْقَلَبَ	V	go back	
+83:31:2	0	إِلَى	P	to	
+83:31:3	0	أَهْل	N	family	
+83:31:4	0	اِنْقَلَبَ	V	go back	
+83:31:5	0	فَكِه	N	jesting	
+83:32:3	0	إِنَّ	P	indeed	
+83:32:5	0	لَ	P	surely	
+83:32:5	1	ضَالّ	N	astray	
+83:33:3	0	حَافِظ	N	guardian	
+83:34:1	0	ٱلَّذِي	PRON	those who	plural, with no separate antecedent in English
+83:35:2	0	نَظَرَ	V	look	
+83:36:1	0	ثَوَّبَ	V	repay	
+84:1:1	0	سَمَاء	N	sky	
+84:2:2	1	حَقَّ	V	be rightly bound	
+84:3:1	0	أَرْض	N	earth	
+84:3:2	0	مَدَّ	V	spread out	
+84:4:0	1	أَلْقَى	V	throw out	
+84:5:2	1	حَقَّ	V	be rightly bound	
+84:6:1	0	إِنْسَان	N	man	
+84:6:2	0	إِنَّ	P	indeed	
+84:6:3	0	كَادِح	N	toiling	
+84:6:4	0	إِلَى	P	to	
+84:6:6	0	كَدْح	N	toil	
+84:7:1	0	مَن	PRON	whoever	
+84:7:3	0	كِتَاب	N	record	
+84:8:2	0	حِسَاب	N	reckoning	
+84:9:0	1	اِنْقَلَبَ	V	return	
+84:9:1	0	إِلَى	P	to	
+84:9:2	0	أَهْل	N	family	
+84:9:3	0	مَسْرُور	N	joyful	
+84:10:1	0	مَن	PRON	whoever	
+84:10:3	0	كِتَاب	N	record	
+84:11:1	0	دَعَا	V	call for	
+84:11:2	0	ثُبُور	N	destruction	
+84:12:0	1	صَلِيَ	V	burn in	
+84:13:0	0	إِنَّ	P	indeed	
+84:13:3	0	أَهْل	N	family	
+84:13:4	0	مَسْرُور	N	joyful	
+84:14:0	0	إِنَّ	P	indeed	
+84:14:1	0	ظَنَّ	V	think	
+84:14:2	0	أَن	P	that	
+84:15:1	0	إِنَّ	P	indeed	
+84:15:5	0	بَصِير	N	seeing	
+84:17:2	0	وَسَقَ	V	gather	
+84:19:0	0	لَ	P	surely	
+84:19:0	1	رَكِبَ	V	pass through	
+84:19:1	0	طَبَق	N	stage	
+84:19:3	0	طَبَق	N	stage	
+84:21:1	0	قَرَأَ	V	recite	
+84:21:3	0	قُرْآن	N	Quran	
+84:22:0	0	بَل	P	rather	
+84:22:1	0	ٱلَّذِي	PRON	those who	plural, with no separate antecedent in English
+84:22:3	0	كَذَّبَ	V	deny	
+84:23:3	0	أَوْعَى	V	hold	
+84:25:0	0	إِلَّا	P	except	
+84:25:1	0	ٱلَّذِي	PRON	those who	plural, with no separate antecedent in English
+84:25:3	1	عَمِلَ	V	do	
+84:25:4	0	صَالِح	N	good (deed)	
+84:25:6	0	أَجْر	N	reward	
+84:25:7	0	غَيْر	N	not	
+85:1:0	1	سَمَاء	N	sky	
+85:1:1	0	ذُو	N	having	
+85:5:1	0	ذُو	N	having	
+85:8:1	0	نَقَمَ	V	resent	
+85:8:3	0	إِلَّا	P	except	
+85:8:4	0	أَن	P	that	
+85:9:0	0	ٱلَّذِي	PRON	who	
+85:9:2	0	مُلْك	N	dominion	
+85:9:3	0	سَمَاء	N	heaven	
+85:9:4	1	أَرْض	N	earth	
+85:9:7	0	كُلّ	N	every	
+85:10:0	0	إِنَّ	P	indeed	
+85:10:1	0	ٱلَّذِي	PRON	those who	plural, with no separate antecedent in English
+85:10:2	0	فَتَنَ	V	persecute	
+85:11:0	0	إِنَّ	P	indeed	
+85:11:1	0	ٱلَّذِي	PRON	those who	plural, with no separate antecedent in English
+85:11:3	1	عَمِلَ	V	do	
+85:11:4	0	صَالِح	N	good (deed)	
+85:11:12	0	فَوْز	N	success	
+85:12:0	0	إِنَّ	P	indeed	
+85:12:1	0	بَطْش	N	grip	
+85:12:3	0	لَ	P	surely	
+85:12:3	1	شَدِيد	N	severe	
+85:13:0	0	إِنَّ	P	indeed	
+85:13:2	0	أَبْدَأَ	V	begin	
+85:13:3	1	أَعَادَ	V	repeat	
+85:15:0	0	ذُو	N	possessor	
+85:16:2	0	أَرَادَ	V	intend	
+85:17:2	0	حَدِيث	N	story	
+85:17:3	0	جُنْد	N	host	
+85:19:0	0	بَل	P	rather	
+85:19:1	0	ٱلَّذِي	PRON	those who	plural, with no separate antecedent in English
+85:21:0	0	بَل	P	rather	
+85:21:2	0	قُرْآن	N	Quran	
+85:22:2	0	مَحْفُوظ	N	guarded	

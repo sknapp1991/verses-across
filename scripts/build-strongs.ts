@@ -614,6 +614,10 @@ async function pack() {
   // the Tao Te Ching's characters: KX ids (Kangxi Dictionary places) with Unihan's readings and meanings (Unicode
   // License V3; scripts/ttc-words/run.mts build)
   const KX_FILE = path.join(ROOT, "data", "lexicon", "kangxi-ttc.json");
+  // the Quran's Arabic, Juz ʿAmma: VA-ARA ids with lemmas, roots and meanings written by AI (scripts/quran-numbers/run.mts
+  // build; workbench/quran-word-numbers)
+  const ARA_FILE = path.join(ROOT, "data", "lexicon", "arabic-va.json");
+  if (await exists(ARA_FILE)) for (const [k, e] of Object.entries(JSON.parse(await readFile(ARA_FILE, "utf8")) as Lex)) ext[k] = e;
   if (await exists(KX_FILE)) for (const [k, e] of Object.entries(JSON.parse(await readFile(KX_FILE, "utf8")) as Lex)) ext[k] = e;
   const shards = new Map<string, Lex>();
   for (const [k, e] of [...Object.entries(lex), ...Object.entries(ext).filter(([k]) => !lex[k])]) {

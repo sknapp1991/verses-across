@@ -9,7 +9,7 @@ import { selectXref } from "@/lib/ui-store";
 import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
 import Link from "next/link";
 import { findBook, getVersion } from "@/lib/catalog";
-import { derivNums, padNum, placesOf, placesShown, renderings, unpadNum } from "@/lib/strongs-marks";
+import { derivNums, numberedSoFar, padNum, placesOf, placesShown, renderings, unpadNum } from "@/lib/strongs-marks";
 import { openFeedback } from "@/lib/feedback";
 import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
@@ -502,11 +502,15 @@ function useRenderings(n: string, pick: WordPick) {
 function usePlaces(n: string, pick: WordPick) {
   const key = `${n}|${pick.version}|${pick.book}`;
   const on = betaLinked(pick.version, pick.book);
-  const [got, setGot] = useState<{ key: string; list: string[]; unit: "chapter" | "verse" } | null>(null);
+  const [got, setGot] = useState<{ key: string; list: string[]; unit: "chapter" | "verse"; so?: string | null } | null>(null);
   useEffect(() => {
     if (!on) return;
     let live = true;
-    loadTags(pick.version, pick.book).then((t) => live && setGot({ key, ...placesShown(t, placesOf(t, n)) }));
+    // (so: only part of the book carries numbers yet, "surahs 78–114": the card says so instead of naming the whole book)
+    const rec = betaRecord(pick.version);
+    loadTags(pick.version, pick.book).then(
+      (t) => live && setGot({ key, ...placesShown(t, placesOf(t, n)), so: numberedSoFar(Object.keys(t ?? {}).map((k) => Number(k.split(":")[0])), rec?.unit, rec?.total) }),
+    );
     return () => {
       live = false;
     };
@@ -599,7 +603,7 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
     <div className="text-sm">
       <p className="flex flex-wrap items-baseline gap-x-2">
         {e?.lemma && (
-          <span className={kx ? "lang-name text-2xl" : "font-serif text-lg"} lang={origLang}>
+          <span className={kx ? "lang-name text-2xl" : "font-serif text-lg"} lang={origLang} dir={origLang === "ar" ? "rtl" : undefined}>
             {e.lemma}
           </span>
         )}
@@ -617,6 +621,14 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
       {hereFailed && <p className="mt-0.5 text-xs text-faint">This verse’s meanings didn’t load: the meaning below is the word’s general one, not necessarily this verse’s.</p>}
       {e?.gloss && <p className={here || hereFailed ? "mt-0.5 text-muted" : "mt-0.5 font-medium"}>{here || hereFailed ? <>in general: {e.gloss}</> : e.gloss}</p>}
       {e?.def && <p className="mt-0.5">{e.def}</p>}
+      {e?.root && (
+        <p className="mt-0.5 text-xs text-muted">
+          root:{" "}
+          <span lang="ar" dir="rtl" className="font-serif text-sm">
+            {e.root}
+          </span>
+        </p>
+      )}
       {e?.src && (e.src === "DCS" || e.src === "DCSVA") ? (
         <p className="mt-0.5 text-xs text-faint">
           Ids and links: Verses Across, free to reuse with credit (
@@ -632,6 +644,21 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
             CC BY 4.0
           </a>
           , shortened.{e.src === "DCSVA" && " The short meaning above it was written by AI (Claude) for Verses Across."}
+        </p>
+      ) : e?.src === "VA" && n.startsWith("VA-ARA") ? (
+        // (the Quran's Arabic, Juz ʿAmma: workbench/quran-word-numbers; no open lemma data could be used, so all ours)
+        <p className="mt-0.5 text-xs text-faint">
+          Dictionary form, root and meaning written by AI (Claude) for Verses Across from the Arabic, checked by AI against
+          Lane’s Lexicon (1863-93) on a sample, not yet by a fluent reader (
+          <a href={betaRecordUrl(pick.version)} target="_blank" rel="noopener" className="underline hover:text-ink">
+            how they were made
+          </a>
+          ). Transliteration by rule. A short dictionary sense; where a word is read two common ways, both are given. The
+          Arabic text:{" "}
+          <a href="https://tanzil.net/" target="_blank" rel="noopener" className="underline hover:text-ink">
+            Tanzil
+          </a>
+          , shown unchanged.
         </p>
       ) : e?.src === "UNIHAN" ? (
         <p className="mt-0.5 text-xs text-faint">
@@ -676,7 +703,7 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
       )}
       {places && places.list.length > 0 && (
         <p className="mt-0.5 text-xs text-muted">
-          {kx && e?.count ? `${e.count} ${e.count === 1 ? "time" : "times"} in ${bookName}, ` : `In ${bookName} `}
+          {kx && e?.count ? `${e.count} ${e.count === 1 ? "time" : "times"} in ${bookName}, ` : places.so ? `In ${places.so} (numbered so far), ` : `In ${bookName} `}
           {places.list.length === 1 ? `only in this ${places.unit}` : `in ${places.list.length} ${places.unit}s`}
           {places.list.length > 1 && (
             <>
@@ -745,6 +772,8 @@ const kxPage = (n: string) => Number(KX.exec(n)?.[1] ?? 0);
 const numTitle = (n: string) =>
   KX.test(n)
     ? "The character’s page and position in the standard Zhonghua edition of the Kangxi Dictionary, as Unicode’s Unihan gives it (kKangXi)"
+    : n.startsWith("VA-ARA")
+    ? "Our own number for this Arabic dictionary word (lemma), written by AI and checked by AI; not checked by a fluent reader"
     : n.startsWith("VA-SAN")
     ? "Our own number for this Sanskrit word. Ids and links: free to reuse with credit; lemmas and meanings from the Digital Corpus of Sanskrit, CC BY 4.0"
     : extendedNum(n)
@@ -849,7 +878,7 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
       {bible && nums && nums.length === 0 && (
         <p className="mt-2 text-sm text-muted">
           {beta
-            ? `No number for this word yet: word numbers for this text are a beta${betaChs?.length ? `, so far in chapter${betaChs.length > 1 ? "s" : ""} ${betaChs.join(", ")} only` : ""}.`
+            ? `No number for this word yet: word numbers for this text are a beta${betaChs?.length ? `, so far in ${numberedSoFar(betaChs, betaRecord(pick.version)?.unit, betaRecord(pick.version)?.total) ?? "every chapter"} only` : ""}.`
             : tagFolder(pick.version, pick.book)
             ? "This word isn’t linked to a Hebrew or Greek word in this version (small words and added words often aren’t)."
             : `This version has no word links to the Hebrew and Greek. Tap the word in ${taggedNames()} to see it across versions.`}

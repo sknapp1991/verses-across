@@ -1,0 +1,32 @@
+n	at	result	why
+1	85:7:0	ok	
+2	81:14:3	ok	close: 'bring, present' both fit 'what it has brought forward'
+3	101:1:0	ok	
+4	85:6:0	ok	
+5	81:23:3	ok	
+6	94:5:3	ok	
+7	79:24:1	ok	
+8	85:11:8	ok	
+9	78:40:6	ok	
+10	84:24:2	ok	
+11	91:1:1	ok	
+12	81:4:1	ok	lemma = singular of عشار, fine
+13	84:7:3	ok	close: here the record (of deeds); 'book' is the same thing named
+14	99:8:0	ok	close: conditional, 'whoever' fits; 'who' is the same word's rendering
+15	79:12:1	wrong	تلك is singular here ('that'); 'those' does not fit this place
+16	83:32:1	ok	
+17	106:4:0	ok	close: relative for a person; 'which' fits poorly, 'who/that' fit
+18	90:7:2	ok	
+19	83:34:3	ok	laugh at (ضحك من), 'at' fits
+20	78:6:2	ok	close: 'earth' fits; 'land' as ground acceptable
+21	85:10:13	ok	
+22	90:5:4	ok	
+23	93:8:0	ok	
+24	97:4:3	ok	refers to the night (fem.)
+25	82:13:1	ok	close: 'dutiful' a nuance of righteous here
+26	80:26:1	ok	
+27	84:20:2	wrong	here only 'not' (negating the verb); 'no' does not fit
+28	78:26:1	ok	
+29	110:3:4	ok	
+30	79:31:2	ok	its = the earth's
+#DONE ok=28 wrong=2

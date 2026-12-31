@@ -1,0 +1,297 @@
+at	k	lemma	pos	here	note
+81:1:0	0	إِذَا	P	when	
+81:2:0	0	وَ	P	and	
+81:2:0	1	إِذَا	P	when	
+81:3:0	0	وَ	P	and	
+81:3:0	1	إِذَا	P	when	
+81:4:0	0	وَ	P	and	
+81:4:0	1	إِذَا	P	when	
+81:5:0	0	وَ	P	and	
+81:5:0	1	إِذَا	P	when	
+81:6:0	0	وَ	P	and	
+81:6:0	1	إِذَا	P	when	
+81:6:2	0	سَجَّرَ	V	fill	
+81:7:0	0	وَ	P	and	
+81:7:0	1	إِذَا	P	when	
+81:8:0	0	وَ	P	and	
+81:8:0	1	إِذَا	P	when	
+81:9:0	0	بِ	P	for	the ba here gives the reason ("for what sin"); no listed sense fits
+81:10:0	0	وَ	P	and	
+81:10:0	1	إِذَا	P	when	
+81:11:0	0	وَ	P	and	
+81:11:0	1	إِذَا	P	when	
+81:12:0	0	وَ	P	and	
+81:12:0	1	إِذَا	P	when	
+81:13:0	0	وَ	P	and	
+81:13:0	1	إِذَا	P	when	
+81:14:2	0	مَا	PRON	what	
+81:15:0	0	فَ	P	so	
+81:15:2	0	بِ	P	by (oath)	
+81:17:0	0	وَ	P	by (oath)	
+81:17:1	0	إِذَا	P	when	
+81:17:2	0	عَسْعَسَ	V	depart	
+81:18:0	0	وَ	P	by (oath)	
+81:18:1	0	إِذَا	P	when	
+81:19:0	1	هُوَ	PRON	it	
+81:21:2	0	أَمِين	N	trustworthy	
+81:22:0	0	وَ	P	and	
+81:22:0	1	مَا	PRON	not	
+81:22:1	1	أَنْتُمْ	PRON	your	
+81:22:2	0	بِ	P	(stresses the not)	ba on the predicate of a negation adds emphasis and has no English word of its own
+81:23:0	0	وَ	P	and	
+81:23:1	1	هُوَ	PRON	him	
+81:23:2	0	بِ	P	on	place sense of ba; "with, by; in" does not read with "horizon"
+81:24:0	0	وَ	P	and	
+81:24:0	1	مَا	PRON	not	
+81:24:1	0	هُوَ	PRON	he	
+81:24:2	0	عَلَى	P	with regard to	ala here marks what the withholding concerns; "on, upon; against" does not fit
+81:24:4	0	بِ	P	(stresses the not)	ba on the predicate of a negation adds emphasis and has no English word of its own
+81:25:0	0	وَ	P	and	
+81:25:0	1	مَا	PRON	not	
+81:25:1	0	هُوَ	PRON	he	
+81:25:2	0	بِ	P	(stresses the not)	ba on the predicate of a negation adds emphasis and has no English word of its own
+81:26:0	0	فَ	P	so	
+81:27:0	0	إِن	P	not	
+81:27:1	0	هُوَ	PRON	it	
+81:27:4	0	لِ	P	to	
+81:28:0	0	لِ	P	to	
+81:28:2	0	مِن	P	of	
+81:28:2	1	أَنْتُمْ	PRON	your	
+81:29:0	0	وَ	P	and	
+81:29:0	1	مَا	PRON	not	
+82:1:0	0	إِذَا	P	when	
+82:2:0	0	وَ	P	and	
+82:2:0	1	إِذَا	P	when	
+82:3:0	0	وَ	P	and	
+82:3:0	1	إِذَا	P	when	
+82:4:0	0	وَ	P	and	
+82:4:0	1	إِذَا	P	when	
+82:5:2	0	مَا	PRON	what	
+82:5:4	0	وَ	P	and	
+82:6:2	0	مَا	PRON	what	
+82:6:3	1	أَنْتَ	PRON	you	
+82:6:4	0	بِ	P	about	ba here marks what one is deluded about
+82:6:4	2	أَنْتَ	PRON	your	
+82:7:1	1	أَنْتَ	PRON	you	
+82:7:2	0	فَ	P	then	
+82:7:2	2	أَنْتَ	PRON	you	
+82:7:3	0	فَ	P	then	
+82:7:3	2	أَنْتَ	PRON	you	
+82:8:3	0	مَا	PRON	whatever	
+82:8:5	1	أَنْتَ	PRON	you	
+82:9:3	0	بِ	P	(marks what is denied)	ba goes with the verb "deny" and marks its object; "with, by; in" does not read here
+82:9:3	1	دِين	N	judgment	
+82:10:0	0	وَ	P	and	
+82:10:1	0	عَلَى	P	upon	
+82:10:1	1	أَنْتُمْ	PRON	you	
+82:12:1	0	مَا	PRON	what	
+82:14:0	0	وَ	P	and	
+82:15:0	1	هِيَ	PRON	it	
+82:15:2	0	دِين	N	judgment	
+82:16:0	0	وَ	P	and	
+82:16:0	1	مَا	PRON	not	
+82:16:1	0	هُمْ	PRON	they	
+82:16:2	0	عَن	P	from	
+82:16:2	1	هِيَ	PRON	it	
+82:16:3	0	بِ	P	(stresses the not)	ba on the predicate of a negation adds emphasis and has no English word of its own
+82:17:0	0	وَ	P	and	
+82:17:0	1	مَا	PRON	what	
+82:17:1	1	أَنْتَ	PRON	you	
+82:17:2	0	مَا	PRON	what	
+82:17:4	0	دِين	N	judgment	
+82:18:1	0	مَا	PRON	what	
+82:18:2	1	أَنْتَ	PRON	you	
+82:18:3	0	مَا	PRON	what	
+82:18:5	0	دِين	N	judgment	
+82:19:4	0	لِ	P	for	
+82:19:6	0	وَ	P	and	
+82:19:6	1	أَمْر	N	command	
+82:19:7	1	إِذ	P	then	
+82:19:8	0	لِ	P	to	
+83:1:1	0	لِ	P	to	
+83:2:1	0	إِذَا	P	when	
+83:2:3	0	عَلَى	P	from	after this verb ala marks whom the measure is taken from
+83:3:0	0	وَ	P	and	
+83:3:0	1	إِذَا	P	when	
+83:3:1	1	هُمْ	PRON	them	
+83:3:3	1	هُمْ	PRON	them	
+83:4:3	1	هُمْ	PRON	they	
+83:5:0	0	لِ	P	for	
+83:6:3	0	لِ	P	for	
+83:8:0	0	وَ	P	and	
+83:8:0	1	مَا	PRON	what	
+83:8:1	1	أَنْتَ	PRON	you	
+83:8:2	0	مَا	PRON	what	
+83:10:1	1	إِذ	P	then	
+83:10:2	0	لِ	P	to	
+83:11:2	0	بِ	P	(marks what is denied)	ba goes with the verb "deny" and marks its object; "with, by; in" does not read here
+83:11:3	0	دِين	N	judgment	
+83:12:0	0	وَ	P	and	
+83:12:0	1	مَا	PRON	not	
+83:12:2	0	بِ	P	(marks what is denied)	ba goes with the verb "deny" and marks its object; "with, by; in" does not read here
+83:12:2	1	هُوَ	PRON	it	
+83:13:0	0	إِذَا	P	when	
+83:13:2	0	عَلَى	P	to	recited "to" him; "upon" reads oddly
+83:13:2	1	هُوَ	PRON	him	
+83:13:3	0	آيَة	N	sign	
+83:13:3	1	نَحْنُ	PRON	our	
+83:14:3	0	عَلَى	P	upon	
+83:14:4	1	هُمْ	PRON	their	
+83:14:5	0	مَا	PRON	that which	
+83:15:1	1	هُمْ	PRON	they	
+83:15:2	0	عَن	P	from	
+83:15:3	1	هُمْ	PRON	their	
+83:15:4	1	إِذ	P	then	
+83:16:1	1	هُمْ	PRON	they	
+83:17:5	0	بِ	P	(marks what is denied)	ba goes with the verb "deny" and marks its object; "with, by; in" does not read here
+83:17:5	1	هُوَ	PRON	it	
+83:19:0	0	وَ	P	and	
+83:19:0	1	مَا	PRON	what	
+83:19:1	1	أَنْتَ	PRON	you	
+83:19:2	0	مَا	PRON	what	
+83:21:0	1	هُوَ	PRON	it	
+83:23:0	0	عَلَى	P	on	
+83:24:2	1	هُمْ	PRON	their	
+83:25:1	0	مِن	P	from	
+83:26:0	1	هُوَ	PRON	its	
+83:26:2	0	وَ	P	and	
+83:26:4	0	فَ	P	so	
+83:26:4	1	لِ	P	let	lam of command; no listed sense fits
+83:27:0	0	وَ	P	and	
+83:27:0	2	هُوَ	PRON	its	
+83:27:1	0	مِن	P	of	
+83:28:0	0	عَيْن	N	spring	
+83:28:2	0	بِ	P	from	with "drink", ba means from
+83:28:2	1	هِيَ	PRON	it	
+83:29:4	0	مِن	P	at	with "laugh", min means at
+83:30:0	0	وَ	P	and	
+83:30:0	1	إِذَا	P	when	
+83:30:2	0	بِ	P	by	with "pass", ba means by
+83:30:2	1	هُمْ	PRON	them	
+83:31:0	0	وَ	P	and	
+83:31:0	1	إِذَا	P	when	
+83:31:3	1	هُمْ	PRON	their	
+83:32:0	0	وَ	P	and	
+83:32:0	1	إِذَا	P	when	
+83:32:1	1	هُمْ	PRON	them	
+83:33:0	0	وَ	P	and	
+83:33:0	1	مَا	PRON	not	
+83:33:2	0	عَلَى	P	over	guardians "over" them
+83:33:2	1	هُمْ	PRON	them	
+83:34:0	0	فَ	P	so	
+83:34:3	0	مِن	P	at	with "laugh", min means at
+83:35:0	0	عَلَى	P	on	
+83:36:3	0	مَا	PRON	what	
+84:1:0	0	إِذَا	P	when	
+84:2:0	0	وَ	P	and	
+84:2:1	0	لِ	P	to	
+84:2:1	2	هِيَ	PRON	its	
+84:2:2	0	وَ	P	and	
+84:3:0	0	وَ	P	and	
+84:3:0	1	إِذَا	P	when	
+84:4:0	0	وَ	P	and	
+84:4:1	0	مَا	PRON	what	
+84:4:2	1	هِيَ	PRON	it	
+84:4:3	0	وَ	P	and	
+84:5:0	0	وَ	P	and	
+84:5:1	0	لِ	P	to	
+84:5:1	2	هِيَ	PRON	its	
+84:5:2	0	وَ	P	and	
+84:6:2	1	أَنْتَ	PRON	you	
+84:6:5	1	أَنْتَ	PRON	your	
+84:6:7	0	فَ	P	so	
+84:6:7	2	هُوَ	PRON	it	
+84:7:0	0	فَ	P	so	
+84:7:3	1	هُوَ	PRON	his	
+84:7:4	0	بِ	P	in	
+84:7:4	2	هُوَ	PRON	his	
+84:8:0	0	فَ	P	then	
+84:9:0	0	وَ	P	and	
+84:9:2	1	هُوَ	PRON	his	
+84:10:0	0	وَ	P	and	
+84:10:3	1	هُوَ	PRON	his	
+84:10:5	1	هُوَ	PRON	his	
+84:11:0	0	فَ	P	then	
+84:12:0	0	وَ	P	and	
+84:13:0	1	هُوَ	PRON	he	
+84:13:3	1	هُوَ	PRON	his	
+84:14:0	1	هُوَ	PRON	he	
+84:15:2	1	هُوَ	PRON	his	
+84:15:4	0	بِ	P	of	after "seeing", ba means of; "with, by; in" does not read
+84:15:4	1	هُوَ	PRON	him	
+84:16:0	0	فَ	P	so	
+84:16:2	0	بِ	P	by	
+84:17:0	0	وَ	P	by (oath)	
+84:17:1	0	وَ	P	and	
+84:17:1	1	مَا	PRON	what	
+84:18:0	0	وَ	P	by (oath)	
+84:18:1	0	إِذَا	P	when	
+84:19:2	0	عَن	P	after	here an means one stage after another; "about; from" does not read
+84:20:0	0	فَ	P	so	
+84:20:0	1	مَا	PRON	what	
+84:20:1	0	لِ	P	with	"what is with them" (what ails them); "for, to; so that" does not read
+84:20:1	1	هُمْ	PRON	them	
+84:21:0	0	وَ	P	and	
+84:21:0	1	إِذَا	P	when	
+84:21:2	0	عَلَى	P	to	recited "to" them; "upon" reads oddly
+84:21:2	1	هُمْ	PRON	them	
+84:23:0	0	وَ	P	and	
+84:23:2	0	بِ	P	of	after "knowing", ba means of
+84:23:2	1	مَا	PRON	what	
+84:24:0	0	فَ	P	so	
+84:24:0	2	هُمْ	PRON	them	
+84:24:1	0	بِ	P	of	"give tidings of"; "with, by; in" reads less plainly
+84:25:3	0	وَ	P	and	
+84:25:5	0	لِ	P	for	
+84:25:5	1	هُمْ	PRON	them	
+84:25:8	0	مَمْنُون	N	cut off	
+85:1:0	0	وَ	P	by (oath)	
+85:1:2	0	بُرْج	N	constellation	
+85:2:0	0	وَ	P	by (oath)	
+85:3:0	0	وَ	P	by (oath)	
+85:3:1	0	وَ	P	and	
+85:6:0	0	إِذ	P	when	
+85:6:1	0	هُمْ	PRON	they	
+85:6:2	0	عَلَى	P	by	they sat by it (at its edge); "on, upon; against" would say they sat on it
+85:6:2	1	هِيَ	PRON	it	
+85:7:0	0	وَ	P	and	
+85:7:0	1	هُمْ	PRON	they	
+85:7:1	0	عَلَى	P	to	witnesses "to" what was done
+85:7:2	0	مَا	PRON	what	
+85:7:4	0	بِ	P	to	"did to the believers"; "with, by; in" does not read
+85:8:0	0	وَ	P	and	
+85:8:0	1	مَا	PRON	not	
+85:8:2	0	مِن	P	against	with this verb (to resent), min marks whom it is held against
+85:8:2	1	هُمْ	PRON	them	
+85:8:6	0	بِ	P	in	
+85:9:1	0	لِ	P	to	
+85:9:1	1	هُوَ	PRON	him	
+85:9:4	0	وَ	P	and	
+85:9:5	0	وَ	P	and	
+85:9:6	0	عَلَى	P	over	witness "over" all things
+85:10:4	0	وَ	P	and	
+85:10:8	0	فَ	P	then	
+85:10:8	1	لِ	P	for	
+85:10:8	2	هُمْ	PRON	them	
+85:10:11	0	وَ	P	and	
+85:10:11	1	لِ	P	for	
+85:10:11	2	هُمْ	PRON	them	
+85:11:3	0	وَ	P	and	
+85:11:5	0	لِ	P	for	
+85:11:5	1	هُمْ	PRON	them	
+85:11:8	0	مِن	P	from	
+85:11:9	1	هِيَ	PRON	them	refers to the gardens, a non-human plural
+85:12:2	1	أَنْتَ	PRON	your	
+85:13:0	1	هُوَ	PRON	he	
+85:13:1	0	هُوَ	PRON	he	
+85:13:3	0	وَ	P	and	
+85:14:0	0	وَ	P	and	
+85:14:0	1	هُوَ	PRON	he	
+85:16:1	0	لِ	P	of	"doer of what he wills"; lam here strengthens the object
+85:16:1	1	مَا	PRON	what	
+85:17:1	1	أَنْتَ	PRON	you	
+85:18:1	0	وَ	P	and	
+85:20:0	0	وَ	P	and	
+85:20:1	0	مِن	P	from	
+85:20:2	1	هُمْ	PRON	them	
+85:21:1	0	هُوَ	PRON	it	

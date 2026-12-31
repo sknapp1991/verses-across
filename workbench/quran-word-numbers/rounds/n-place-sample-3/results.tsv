@@ -1,0 +1,32 @@
+n	at	result	why	lane
+1	79:24:2	ok		Part 3, p.1003, col. 2: رَبّ "A lord, a possessor, an owner"; with the article applied only to God. seen: scan
+2	85:3:0	ok		Part 4, p.1611, col. 1: شَاهِد "a witness ... one who gives testimony". seen: scan
+3	84:4:3	ok	close call: Lane gives form 5 as "made himself vacant" (no gloss of 84:4 itself); "empty oneself" fits the earth emptying itself	Part 2, p.804, col. 2: 5. تَخَلَّى "He was, or became, or made himself, vacant". seen: scan
+4	113:5:1	ok		Part 4, p.1524, col. 3: شَرّ "Evil, [moral and physical]". seen: scan
+5	90:7:4	ok		Part 1, p.27, col. 3: أَحَد "Used in a negative phrase, signifies Any one". seen: scan
+6	80:24:1	ok		Part 1, p.114, col. 1 (art. انس): إِنْسَان, applied to male and female, man/mankind. seen: scan
+7	79:46:2	ok		Part 3, p.998, col. 2: رَأَى "He saw [a person or thing] with the eye". seen: scan
+8	84:7:4	ok	close call: Lane's Supplement gives اليمين "the location that is on the right" (oath sense apart), not the words "right hand"; the right-hand sense is plainly the one here	Part 8 (Supplement), p.3064, col. 2: يَمِين "The location that is on the right". seen: scan
+9	91:5:0	ok		Part 4, p.1434, col. 2: سَمَاء "[The sky, or heaven;] the canopy of the earth". seen: scan
+10	106:3:3	ok		Part 1, p.280, col. 2: بَيْت "a house; a chamber"; البيت applied to the Kaabeh. seen: scan
+11	96:13:3	ok		Part 8 (Supplement), p.3060, col. 3: 5. تَوَلَّى "He turned away (Idem, xix. 50)". seen: scan
+12	110:1:1	ok		Part 2, p.492, col. 1: جَاءَ "He, or it, came", citing إذا جاء نصر الله (Kur cx. 1). seen: scan
+13	80:15:1	ok		Part 4, p.1371, col. 3: سَافِر "A writer; a scribe", pl. سَفَرَة, applied to the angels who register actions. seen: scan
+14	80:15:0	ok	Lane arranges يَد under يد; root convention is ours (FORMAT)	Part 8 (Supplement), p.3063, col. 1: يَد "The arm, from the shoulder-joint to the extremities of the fingers". seen: scan
+15	78:36:4	wrong	different sense: Lane cites this very verse for حساب as "a sufficing [gift]" (S, K, Bd), or "a large gift" (Jel), or "a gift according to one's works" (Bd); "account" (reckoning) is the word's general sense, not this place's ("a gift, sufficient")	Part 2, p.567, col. 1: حِسَاب "†A sufficing thing, and gift (S, K, and Bd in lxxviii. 36) ... or a large gift (Jel ib.) or a gift according to one's works (Bd ib.)". seen: scan
+16	98:7:8	ok		Part 1, p.179, col. 3: البَرِيَّة "The creation; as meaning the beings, or things, that are created". seen: scan
+17	90:18:2	ok	close call: Lane's Supplement gives مَيْمَنَة only as "The right wing of an army"; "right hand side" is the same orientation sense	Part 8 (Supplement), p.3064, col. 2: مَيْمَنَة "The right wing of an army". seen: scan
+18	82:11:0	ok		Part 8 (Supplement), p.2999, col. 3: كَرِيم "Generous; liberal; honourable; noble". seen: scan
+19	93:7:2	ok		Part 8 (Supplement), p.3042, col. 2: هَدَى "He directed him, or guided him, to the way". seen: scan
+20	87:13:5	ok		Part 2, p.679, col. 3: حَيِيَ "He, or it, lived". seen: scan
+21	81:26:1	ok		Part 3, p.982, col. 2-3: ذَهَبَ "He went ... went away"; أين تذهب "whither". seen: scan
+22	83:3:0	ok	conjunction "and" (Pickthall "But"); fits	
+23	88:21:3	ok	participle of form 2	Part 3, p.969, col. 1: 2. ذَكَّرَهُ "He reminded him of, or caused him to remember". seen: scan
+24	96:19:3	ok		Part 4, p.1307, col. 1: سَجَدَ "he put his forehead on the ground" (prostrating oneself in prayer). seen: scan
+25	98:2:4	ok		Part 4, p.1655, col. 1: صَحِيفَة "A written piece of paper or of skin; a writing; a book". seen: scan
+26	82:2:2	ok		Part 8, p.2763, col. 2: 8. اِنْتَثَرَ "It became scattered"; انتثرت الكواكب "The stars became dispersed". seen: scan
+27	84:10:5	ok		Part 5, p.1928, col. 1 (art. ظهر): ظَهْر the back (e.g. "like the back of my mother"). seen: scan
+28	98:2:3	ok		Part 1, p.313, col. 3: تَلَا "He read, or perused, or he recited". seen: scan
+29	104:7:1	ok		Part 5, p.1868, col. 1: اِطَّلَعَ على, Kur civ. 7, "whereof the pain shall reach the hearts ... or which shall rise above the hearts". seen: scan
+30	91:14:2	ok		Part 3, p.910, col. 2: R.Q.1 دَمْدَمَ, Kur xci. 14 "their Lord crushed them, and destroyed them". seen: scan
+#DONE ok=29 wrong=1 lane_seen=29

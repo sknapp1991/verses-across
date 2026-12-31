@@ -1,0 +1,322 @@
+at	k	lemma	pos	here	note
+86:1:0	0	وَ	P	by (oath)	
+86:1:1	0	وَ	P	and	
+86:2:0	0	وَ	P	and	
+86:2:0	1	مَا	PRON	what	
+86:2:1	1	أَنْتَ	PRON	you	
+86:2:2	0	مَا	PRON	what	
+86:4:0	0	إِن	P	not	
+86:4:3	0	لَمَّا	P	except	
+86:4:4	0	عَلَى	P	over	over fits a guardian watching
+86:4:4	1	هِيَ	PRON	it	
+86:5:0	0	فَ	P	so	
+86:5:0	1	لِ	P	let	lam before an imperative verb
+86:5:2	0	مِن	P	from	
+86:5:2	1	مَا	PRON	what	
+86:6:1	0	مِن	P	from	
+86:7:1	0	مِن	P	from	
+86:7:4	0	وَ	P	and	
+86:8:0	1	هُوَ	PRON	he	
+86:8:1	0	عَلَى	P	to	'ala after "able" reads as "to"
+86:8:2	0	رَجْع	N	return	
+86:8:2	1	هُوَ	PRON	his	
+86:10:0	0	فَ	P	then	
+86:10:0	1	مَا	PRON	not	
+86:10:1	0	لِ	P	for	
+86:10:1	1	هُوَ	PRON	him	
+86:10:2	0	مِن	P	any	min after a negation stresses "any"
+86:10:4	0	وَ	P	and	
+86:11:0	0	وَ	P	by (oath)	
+86:11:2	0	رَجْع	N	rain	
+86:12:0	0	وَ	P	by (oath)	
+86:13:0	1	هُوَ	PRON	it	
+86:14:0	0	وَ	P	and	
+86:14:0	1	مَا	PRON	not	
+86:14:1	0	هُوَ	PRON	it	
+86:14:2	0	بِ	P	(stresses "not")	bi after a negation is not translated
+86:15:0	1	هُمْ	PRON	they	
+86:16:0	0	وَ	P	and	
+86:17:0	0	فَ	P	so	
+86:17:2	1	هُمْ	PRON	them	
+87:1:2	1	أَنْتَ	PRON	your	
+87:2:2	0	فَ	P	then	
+87:3:0	0	وَ	P	and	
+87:3:2	0	فَ	P	then	
+87:4:0	0	وَ	P	and	
+87:5:0	0	فَ	P	then	
+87:5:0	2	هُوَ	PRON	it	
+87:6:0	2	أَنْتَ	PRON	you	
+87:6:1	0	فَ	P	so	
+87:7:1	0	مَا	PRON	what	
+87:7:4	1	هُوَ	PRON	he	
+87:7:7	0	وَ	P	and	
+87:7:7	1	مَا	PRON	what	
+87:8:0	0	وَ	P	and	
+87:8:0	2	أَنْتَ	PRON	you	
+87:8:1	0	لِ	P	to	
+87:9:0	0	فَ	P	so	
+87:9:1	0	إِن	P	if	
+87:11:0	0	وَ	P	and	
+87:11:0	2	هِيَ	PRON	it	
+87:13:3	1	هِيَ	PRON	it	
+87:13:4	0	وَ	P	and	
+87:15:0	0	وَ	P	and	
+87:15:2	1	هُوَ	PRON	his	
+87:15:3	0	فَ	P	so	
+87:17:0	0	وَ	P	and	
+87:17:1	0	خَيْر	N	better	
+87:17:2	0	وَ	P	and	
+87:19:2	0	وَ	P	and	
+88:1:1	1	أَنْتَ	PRON	you	
+88:2:1	1	إِذ	P	then (at that time)	
+88:5:1	0	مِن	P	from	
+88:5:2	0	عَيْن	N	spring	
+88:6:1	0	لِ	P	for	
+88:6:1	1	هُمْ	PRON	them	
+88:6:4	0	مِن	P	from	
+88:7:2	0	وَ	P	and	
+88:7:3	0	أَغْنَى	V	avail	
+88:7:4	0	مِن	P	from	
+88:8:1	1	إِذ	P	then (at that time)	
+88:9:0	0	لِ	P	for	
+88:9:0	2	هِيَ	PRON	their	feminine singular refers to the faces, plural in English
+88:11:2	1	هِيَ	PRON	it	
+88:12:0	1	هِيَ	PRON	it	
+88:12:1	0	عَيْن	N	spring	
+88:13:0	1	هِيَ	PRON	it	
+88:14:0	0	وَ	P	and	
+88:15:0	0	وَ	P	and	
+88:16:0	0	وَ	P	and	
+88:17:0	1	فَ	P	then	
+88:18:0	0	وَ	P	and	
+88:19:0	0	وَ	P	and	
+88:20:0	0	وَ	P	and	
+88:21:0	0	فَ	P	so	
+88:21:1	1	مَا	PRON	only	ma joined to inna gives "only"
+88:21:2	0	أَنْتَ	PRON	you	
+88:22:1	0	عَلَى	P	over	over fits a warder set above people
+88:22:1	1	هُمْ	PRON	them	
+88:22:2	0	بِ	P	(stresses "not")	bi after a negation is not translated
+88:23:3	0	وَ	P	and	
+88:24:0	0	فَ	P	so	
+88:24:0	2	هُوَ	PRON	him	
+88:25:1	1	نَحْنُ	PRON	us	
+88:25:2	1	هُمْ	PRON	their	
+88:26:2	0	عَلَى	P	upon	
+88:26:2	1	نَحْنُ	PRON	us	
+88:26:3	1	هُمْ	PRON	their	
+89:1:0	0	وَ	P	by (oath)	
+89:2:0	0	وَ	P	and	
+89:3:0	0	وَ	P	and	
+89:3:1	0	وَ	P	and	
+89:4:0	0	وَ	P	and	
+89:4:1	0	إِذَا	P	when	
+89:5:4	0	لِ	P	for	
+89:6:4	1	أَنْتَ	PRON	your	
+89:6:5	0	بِ	P	with	
+89:8:3	1	هِيَ	PRON	it	
+89:9:0	0	وَ	P	and	
+89:9:4	0	بِ	P	in	
+89:10:0	0	وَ	P	and	
+89:12:0	0	فَ	P	and	
+89:12:1	1	هِيَ	PRON	them	feminine singular refers to the lands, plural in English
+89:13:0	0	فَ	P	so	
+89:13:1	0	عَلَى	P	on	
+89:13:1	1	هُمْ	PRON	them	
+89:13:2	1	أَنْتَ	PRON	your	
+89:14:1	1	أَنْتَ	PRON	your	
+89:14:2	1	بِ	P	in	
+89:15:0	0	فَ	P	so	
+89:15:2	0	إِذَا	P	when	
+89:15:3	0	مَا	PRON	(adds emphasis)	ma after idha is not translated
+89:15:4	1	هُوَ	PRON	him	
+89:15:5	1	هُوَ	PRON	his	
+89:15:6	0	فَ	P	and	
+89:15:6	2	هُوَ	PRON	him	
+89:15:7	0	وَ	P	and	
+89:15:7	2	هُوَ	PRON	him	
+89:15:8	0	فَ	P	then	
+89:15:9	1	أَنَا	PRON	my	
+89:15:10	1	أَنَا	PRON	me	
+89:16:0	0	وَ	P	and	
+89:16:1	0	إِذَا	P	when	
+89:16:2	0	مَا	PRON	(adds emphasis)	ma after idha is not translated
+89:16:3	1	هُوَ	PRON	him	
+89:16:4	0	فَ	P	and	
+89:16:4	1	قَدَرَ	V	restrict	
+89:16:5	0	عَلَى	P	on	
+89:16:5	1	هُوَ	PRON	him	
+89:16:6	1	هُوَ	PRON	his	
+89:16:7	0	فَ	P	then	
+89:16:8	1	أَنَا	PRON	my	
+89:16:9	1	أَنَا	PRON	me	
+89:18:0	0	وَ	P	and	
+89:18:2	0	عَلَى	P	to	'ala after "urge one another" reads as "to"
+89:19:0	0	وَ	P	and	
+89:20:0	0	وَ	P	and	
+89:21:1	0	إِذَا	P	when	
+89:22:0	0	وَ	P	and	
+89:22:1	1	أَنْتَ	PRON	your	
+89:22:2	0	وَ	P	and	
+89:23:0	0	وَ	P	and	
+89:23:1	1	إِذ	P	then (at that time)	
+89:23:2	0	بِ	P	with	
+89:23:3	1	إِذ	P	then (at that time)	
+89:23:6	0	وَ	P	and	
+89:23:6	1	أَنَّى	P	how	
+89:23:7	0	لِ	P	for	
+89:23:7	1	هُوَ	PRON	him	
+89:24:1	2	أَنَا	PRON	I	
+89:24:3	0	لِ	P	for	
+89:24:3	2	أَنَا	PRON	my	
+89:25:0	0	فَ	P	so	
+89:25:0	2	إِذ	P	then (at that time)	
+89:25:3	1	هُوَ	PRON	his	
+89:26:0	0	وَ	P	and	
+89:26:2	1	هُوَ	PRON	his	
+89:28:2	1	أَنْتِ	PRON	your	
+89:29:0	0	فَ	P	so	
+89:29:2	1	أَنَا	PRON	my	
+89:30:0	0	وَ	P	and	
+89:30:1	1	أَنَا	PRON	my	
+90:1:2	0	بِ	P	by	
+90:2:0	0	وَ	P	and	
+90:2:0	1	أَنْتَ	PRON	you	
+90:2:1	0	حِلّ	N	dwelling	
+90:2:2	0	بِ	P	in	
+90:3:0	0	وَ	P	and	
+90:3:1	0	وَ	P	and	
+90:3:1	1	مَا	PRON	that which	
+90:5:3	0	قَدَرَ	V	have power over	
+90:5:4	0	عَلَى	P	over	over fits having power
+90:5:4	1	هُوَ	PRON	him	
+90:7:3	1	هُوَ	PRON	him	
+90:8:2	0	لِ	P	for	
+90:8:2	1	هُوَ	PRON	him	
+90:8:3	0	عَيْن	N	eye	
+90:9:0	0	وَ	P	and	
+90:9:1	0	وَ	P	and	
+90:10:0	0	وَ	P	and	
+90:10:0	2	هُوَ	PRON	him	
+90:11:0	0	فَ	P	so	
+90:12:0	0	وَ	P	and	
+90:12:0	1	مَا	PRON	what	
+90:12:1	1	أَنْتَ	PRON	you	
+90:12:2	0	مَا	PRON	what	
+90:13:1	0	رَقَبَة	N	slave	
+90:17:2	0	مِن	P	of	
+90:17:5	0	وَ	P	and	
+90:17:6	0	بِ	P	to	bi after "exhort" reads as "to"
+90:17:7	0	وَ	P	and	
+90:17:8	0	بِ	P	to	bi after "exhort" reads as "to"
+90:19:0	0	وَ	P	and	
+90:19:2	0	بِ	P	in	
+90:19:2	1	آيَة	N	sign	
+90:19:2	2	نَحْنُ	PRON	our	
+90:19:3	0	هُمْ	PRON	they	
+90:20:0	0	عَلَى	P	over	over fits a fire closed above them
+90:20:0	1	هُمْ	PRON	them	
+91:1:0	0	وَ	P	by (oath)	
+91:1:1	0	وَ	P	and	
+91:1:1	2	هِيَ	PRON	its	
+91:2:0	0	وَ	P	and	
+91:2:1	0	إِذَا	P	when	
+91:2:2	1	هِيَ	PRON	it	
+91:3:0	0	وَ	P	and	
+91:3:1	0	إِذَا	P	when	
+91:3:2	1	هِيَ	PRON	it	
+91:4:0	0	وَ	P	and	
+91:4:1	0	إِذَا	P	when	
+91:4:2	1	هِيَ	PRON	it	
+91:5:0	0	وَ	P	and	
+91:5:1	0	وَ	P	and	
+91:5:1	1	مَا	PRON	that which	
+91:5:2	1	هِيَ	PRON	it	
+91:6:0	0	وَ	P	and	
+91:6:1	0	وَ	P	and	
+91:6:1	1	مَا	PRON	that which	
+91:6:2	1	هِيَ	PRON	it	
+91:7:0	0	وَ	P	and	
+91:7:1	0	وَ	P	and	
+91:7:1	1	مَا	PRON	that which	
+91:7:2	1	هِيَ	PRON	it	
+91:8:0	0	فَ	P	then	
+91:8:0	2	هِيَ	PRON	it	
+91:8:1	1	هِيَ	PRON	its	
+91:8:2	0	وَ	P	and	
+91:8:2	2	هِيَ	PRON	its	
+91:9:3	1	هِيَ	PRON	it	
+91:10:0	0	وَ	P	and	
+91:10:3	1	هِيَ	PRON	it	
+91:11:2	0	بِ	P	by	
+91:11:2	2	هِيَ	PRON	its	
+91:12:0	0	إِذ	P	then (at that time)	
+91:12:2	1	هِيَ	PRON	its	
+91:13:0	0	فَ	P	so	
+91:13:1	0	لِ	P	to	
+91:13:1	1	هُمْ	PRON	them	
+91:13:6	0	وَ	P	and	
+91:13:6	2	هِيَ	PRON	her	
+91:14:0	0	فَ	P	and	
+91:14:0	2	هُوَ	PRON	him	
+91:14:1	0	فَ	P	then	
+91:14:1	2	هِيَ	PRON	her	
+91:14:2	0	فَ	P	so	
+91:14:3	0	عَلَى	P	upon	
+91:14:3	1	هُمْ	PRON	them	
+91:14:4	1	هُمْ	PRON	their	
+91:14:5	0	بِ	P	for	bi here gives the cause
+91:14:5	2	هُمْ	PRON	their	
+91:14:6	0	فَ	P	and	
+91:14:6	2	هِيَ	PRON	it	
+91:15:0	0	وَ	P	and	
+91:15:2	1	هِيَ	PRON	its	
+92:1:0	0	وَ	P	by (oath)	
+92:1:1	0	إِذَا	P	when	
+92:2:0	0	وَ	P	and	
+92:2:1	0	إِذَا	P	when	
+92:3:0	0	وَ	P	and	
+92:3:0	1	مَا	PRON	that which	
+92:3:3	0	وَ	P	and	
+92:4:1	1	أَنْتُمْ	PRON	your	
+92:5:0	0	فَ	P	so	
+92:5:3	0	وَ	P	and	
+92:6:0	0	وَ	P	and	
+92:6:1	0	بِ	P	in	
+92:7:0	0	فَ	P	then	
+92:7:0	3	هُوَ	PRON	him	
+92:7:1	0	لِ	P	to	
+92:8:0	0	وَ	P	and	
+92:8:3	0	وَ	P	and	
+92:9:0	0	وَ	P	and	
+92:9:1	0	بِ	P	in	
+92:10:0	0	فَ	P	then	
+92:10:0	3	هُوَ	PRON	him	
+92:10:1	0	لِ	P	to	
+92:11:0	0	وَ	P	and	
+92:11:0	1	مَا	PRON	not	
+92:11:1	0	أَغْنَى	V	avail	
+92:11:2	0	عَن	P	for	'an after "avail" reads as "for"
+92:11:2	1	هُوَ	PRON	him	
+92:11:3	1	هُوَ	PRON	his	
+92:11:4	0	إِذَا	P	when	
+92:12:1	0	عَلَى	P	upon	
+92:12:1	1	نَحْنُ	PRON	us	
+92:13:0	0	وَ	P	and	
+92:13:1	0	لِ	P	to	
+92:13:1	1	نَحْنُ	PRON	us	
+92:13:3	0	وَ	P	and	
+92:14:0	0	فَ	P	so	
+92:14:0	2	أَنْتُمْ	PRON	you	
+92:15:1	1	هِيَ	PRON	it	
+92:16:2	0	وَ	P	and	
+92:17:0	0	وَ	P	and	
+92:17:0	3	هِيَ	PRON	it	
+92:18:2	1	هُوَ	PRON	his	
+92:19:0	0	وَ	P	and	
+92:19:0	1	مَا	PRON	not	
+92:19:1	0	لِ	P	to	
+92:19:2	1	هُوَ	PRON	him	
+92:19:3	0	مِن	P	any	min after a negation stresses "any"
+92:20:3	1	هُوَ	PRON	his	
+92:21:0	0	وَ	P	and	

@@ -1,0 +1,36 @@
+n	at	result	why	lane
+1	88:13:2	ok		
+2	89:11:0	ok		
+3	114:1:1	ok		
+4	91:15:1	ok		
+5	101:10:1	ok	object -ka; English "you" serves subject and object	
+6	78:40:10	ok		
+7	85:7:4	ok		
+8	92:15:1	ok	yaslaha: form I salia, to be burned by / enter and endure the fire; "burn in" fits	
+9	87:9:3	ok		
+10	84:13:0	ok	-hu is the noun of inna, the subject in sense; "he" right	
+11	92:20:0	ok	exceptive (disjoined) illa; "except" fits	
+12	104:7:0	ok	allati (fem., refers to the fire) under alladhi; "which" right	
+13	85:19:0	ok		
+14	114:4:1	ok		
+15	81:21:0	ok		
+16	98:1:6	ok	ahl al-kitab; "book" right	
+17	81:24:1	ok		
+18	112:1:2	ok		
+19	96:1:0	ok	"read" (also recite) fits	
+20	89:16:2	ok	idha ma: extra ma; PRON tag follows METHOD-CHANGES 1c (most common pos), meaning "(adds emphasis)" right	
+21	94:1:2	ok		
+22	83:28:3	ok		
+23	80:5:2	ok	istaghna: to be / deem oneself free of need; Pickthall "thinketh himself independent"	
+24	82:17:2	ok	interrogative ma	
+25	83:12:3	ok	exception after negation (none ... except)	
+26	80:37:5	ok	close call: sha'nun yughnihi = a concern sufficient to occupy him (from others); "occupy fully" fits	
+27	86:2:0	ok	interrogative ma	
+28	78:37:4	ok	dual, heavens and earth	
+29	78:2:0	ok		
+30	83:17:4	ok	close call: kana as auxiliary ("used to"); "be" is its sense	
+E1	79:12:1	ok	tilka fem. sg. far demonstrative under dhalika; "that" (singular) right	
+E2	84:20:2	ok		
+E3	95:4:5	ok	taqwim: making upright, well-proportioned form; "proportioning" fits	
+#DONE ok=30 wrong=0
+#EXTRAS ok=3 wrong=0

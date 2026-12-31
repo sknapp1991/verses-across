@@ -1,0 +1,10 @@
+{
+ "plants": 20,
+ "caught": 19,
+ "missed": [
+  "79:28:2 drop"
+ ],
+ "minCaught": 18,
+ "passed": true,
+ "realFindings": 6
+}

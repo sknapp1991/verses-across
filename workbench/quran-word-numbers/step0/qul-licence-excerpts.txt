@@ -1,0 +1,167 @@
+== https://qul.tarteel.ai/resources/morphology/word-lemma (fetched 2026-12-31, signed out; the licence object embedded in the page, untruncated)
+{
+ "licence": {
+  "name": "GNU GPL + Corpus terms",
+  "title": "Quranic Arabic Corpus licence (GNU General Public License)",
+  "shortName": "GNU GPL + Corpus terms",
+  "summary": "Open data from the Quranic Arabic Corpus. Free to use in any website or app with credit and a link back. Work built on it must be shared under the same licence.",
+  "url": "https://corpus.quran.com/license.jsp",
+  "allowed": "<ul><li>Personal and commercial use</li><li>Copying and distributing the data</li></ul>",
+  "askFirst": "<ul><li>Distributing a changed version of the original file</li></ul>",
+  "prohibited": null,
+  "terms": "<ul><li>Name the Quranic Arabic Corpus as the source</li><li>Link to https://corpus.quran.com</li><li>Keep the copyright notice</li><li>Share derived work under the GNU GPL</li></ul>\n<blockquote>Permission is granted to copy and distribute verbatim copies of this file, but CHANGING IT IS NOT ALLOWED. This annotation can be used in any website or application, provided its source (the Quranic Arabic Corpus) is clearly indicated, and a link is made to http://corpus.quran.com to enable users to keep track of changes.</blockquote>",
+  "notes": "<p>Based on the Quranic Arabic Corpus by Kais Dukes, with corrections and additions by Mustafa Jibaly and QUL.</p>",
+  "copyrightHolders": "<ul><li>Kais Dukes, Quranic Arabic Corpus</li></ul>",
+  "credits": [],
+  "specialThanks": [],
+  "confidence": "published",
+  "contact": {
+   "label": "https://corpus.quran.com/feedback.jsp",
+   "href": "https://corpus.quran.com/feedback.jsp"
+  }
+ },
+ "attribution": {
+  "line": "Word lemma by Kais Dukes, Quranic Arabic Corpus",
+  "qul": "For the full licence, see https://qul.tarteel.ai/resources/morphology/word-lemma?tab=licence"
+ }
+}
+
+== https://qul.tarteel.ai/resources/morphology/quran-word-roots (fetched 2026-12-31, signed out; the licence object embedded in the page, untruncated)
+{
+ "licence": {
+  "name": "GNU GPL + Corpus terms",
+  "title": "Quranic Arabic Corpus licence (GNU General Public License)",
+  "shortName": "GNU GPL + Corpus terms",
+  "summary": "Open data from the Quranic Arabic Corpus. Free to use in any website or app with credit and a link back. Work built on it must be shared under the same licence.",
+  "url": "https://corpus.quran.com/license.jsp",
+  "allowed": "<ul><li>Personal and commercial use</li><li>Copying and distributing the data</li></ul>",
+  "askFirst": "<ul><li>Distributing a changed version of the original file</li></ul>",
+  "prohibited": null,
+  "terms": "<ul><li>Name the Quranic Arabic Corpus as the source</li><li>Link to https://corpus.quran.com</li><li>Keep the copyright notice</li><li>Share derived work under the GNU GPL</li></ul>\n<blockquote>Permission is granted to copy and distribute verbatim copies of this file, but CHANGING IT IS NOT ALLOWED. This annotation can be used in any website or application, provided its source (the Quranic Arabic Corpus) is clearly indicated, and a link is made to http://corpus.quran.com to enable users to keep track of changes.</blockquote>",
+  "notes": "<p>Based on the Quranic Arabic Corpus by Kais Dukes, with corrections and additions by Mustafa Jibaly and QUL.</p>",
+  "copyrightHolders": "<ul><li>Kais Dukes, Quranic Arabic Corpus</li></ul>",
+  "credits": [],
+  "specialThanks": [],
+  "confidence": "published",
+  "contact": {
+   "label": "https://corpus.quran.com/feedback.jsp",
+   "href": "https://corpus.quran.com/feedback.jsp"
+  }
+ },
+ "attribution": {
+  "line": "Word root by Kais Dukes, Quranic Arabic Corpus",
+  "qul": "For the full licence, see https://qul.tarteel.ai/resources/morphology/quran-word-roots?tab=licence"
+ }
+}
+
+== https://qul.tarteel.ai/resources/morphology/word-stem (fetched 2026-12-31, signed out; the licence object embedded in the page, untruncated)
+{
+ "licence": {
+  "name": "GNU GPL + Corpus terms",
+  "title": "Quranic Arabic Corpus licence (GNU General Public License)",
+  "shortName": "GNU GPL + Corpus terms",
+  "summary": "Open data from the Quranic Arabic Corpus. Free to use in any website or app with credit and a link back. Work built on it must be shared under the same licence.",
+  "url": "https://corpus.quran.com/license.jsp",
+  "allowed": "<ul><li>Personal and commercial use</li><li>Copying and distributing the data</li></ul>",
+  "askFirst": "<ul><li>Distributing a changed version of the original file</li></ul>",
+  "prohibited": null,
+  "terms": "<ul><li>Name the Quranic Arabic Corpus as the source</li><li>Link to https://corpus.quran.com</li><li>Keep the copyright notice</li><li>Share derived work under the GNU GPL</li></ul>\n<blockquote>Permission is granted to copy and distribute verbatim copies of this file, but CHANGING IT IS NOT ALLOWED. This annotation can be used in any website or application, provided its source (the Quranic Arabic Corpus) is clearly indicated, and a link is made to http://corpus.quran.com to enable users to keep track of changes.</blockquote>",
+  "notes": "<p>Based on the Quranic Arabic Corpus by Kais Dukes, with corrections and additions by Mustafa Jibaly and QUL.</p>",
+  "copyrightHolders": "<ul><li>Kais Dukes, Quranic Arabic Corpus</li></ul>",
+  "credits": [],
+  "specialThanks": [],
+  "confidence": "published",
+  "contact": {
+   "label": "https://corpus.quran.com/feedback.jsp",
+   "href": "https://corpus.quran.com/feedback.jsp"
+  }
+ },
+ "attribution": {
+  "line": "Word stem by Kais Dukes, Quranic Arabic Corpus",
+  "qul": "For the full licence, see https://qul.tarteel.ai/resources/morphology/word-stem?tab=licence"
+ }
+}
+
+== https://qul.tarteel.ai/resources/morphology/ayah-lemma (fetched 2026-12-31, signed out; the licence object embedded in the page, untruncated)
+{
+ "licence": {
+  "name": "GNU GPL + Corpus terms",
+  "title": "Quranic Arabic Corpus licence (GNU General Public License)",
+  "shortName": "GNU GPL + Corpus terms",
+  "summary": "Open data from the Quranic Arabic Corpus. Free to use in any website or app with credit and a link back. Work built on it must be shared under the same licence.",
+  "url": "https://corpus.quran.com/license.jsp",
+  "allowed": "<ul><li>Personal and commercial use</li><li>Copying and distributing the data</li></ul>",
+  "askFirst": "<ul><li>Distributing a changed version of the original file</li></ul>",
+  "prohibited": null,
+  "terms": "<ul><li>Name the Quranic Arabic Corpus as the source</li><li>Link to https://corpus.quran.com</li><li>Keep the copyright notice</li><li>Share derived work under the GNU GPL</li></ul>\n<blockquote>Permission is granted to copy and distribute verbatim copies of this file, but CHANGING IT IS NOT ALLOWED. This annotation can be used in any website or application, provided its source (the Quranic Arabic Corpus) is clearly indicated, and a link is made to http://corpus.quran.com to enable users to keep track of changes.</blockquote>",
+  "notes": "<p>Based on the Quranic Arabic Corpus by Kais Dukes, with corrections and additions by Mustafa Jibaly and QUL.</p>",
+  "copyrightHolders": "<ul><li>Kais Dukes, Quranic Arabic Corpus</li></ul>",
+  "credits": [],
+  "specialThanks": [],
+  "confidence": "published",
+  "contact": {
+   "label": "https://corpus.quran.com/feedback.jsp",
+   "href": "https://corpus.quran.com/feedback.jsp"
+  }
+ },
+ "attribution": {
+  "line": "Ayah Lemma by Kais Dukes, Quranic Arabic Corpus",
+  "qul": "For the full licence, see https://qul.tarteel.ai/resources/morphology/ayah-lemma?tab=licence"
+ }
+}
+
+== https://qul.tarteel.ai/resources/morphology/ayah-root (fetched 2026-12-31, signed out; the licence object embedded in the page, untruncated)
+{
+ "licence": {
+  "name": "GNU GPL + Corpus terms",
+  "title": "Quranic Arabic Corpus licence (GNU General Public License)",
+  "shortName": "GNU GPL + Corpus terms",
+  "summary": "Open data from the Quranic Arabic Corpus. Free to use in any website or app with credit and a link back. Work built on it must be shared under the same licence.",
+  "url": "https://corpus.quran.com/license.jsp",
+  "allowed": "<ul><li>Personal and commercial use</li><li>Copying and distributing the data</li></ul>",
+  "askFirst": "<ul><li>Distributing a changed version of the original file</li></ul>",
+  "prohibited": null,
+  "terms": "<ul><li>Name the Quranic Arabic Corpus as the source</li><li>Link to https://corpus.quran.com</li><li>Keep the copyright notice</li><li>Share derived work under the GNU GPL</li></ul>\n<blockquote>Permission is granted to copy and distribute verbatim copies of this file, but CHANGING IT IS NOT ALLOWED. This annotation can be used in any website or application, provided its source (the Quranic Arabic Corpus) is clearly indicated, and a link is made to http://corpus.quran.com to enable users to keep track of changes.</blockquote>",
+  "notes": "<p>Based on the Quranic Arabic Corpus by Kais Dukes, with corrections and additions by Mustafa Jibaly and QUL.</p>",
+  "copyrightHolders": "<ul><li>Kais Dukes, Quranic Arabic Corpus</li></ul>",
+  "credits": [],
+  "specialThanks": [],
+  "confidence": "published",
+  "contact": {
+   "label": "https://corpus.quran.com/feedback.jsp",
+   "href": "https://corpus.quran.com/feedback.jsp"
+  }
+ },
+ "attribution": {
+  "line": "Ayah Root by Kais Dukes, Quranic Arabic Corpus",
+  "qul": "For the full licence, see https://qul.tarteel.ai/resources/morphology/ayah-root?tab=licence"
+ }
+}
+
+== https://qul.tarteel.ai/resources/morphology/ayah-stem (fetched 2026-12-31, signed out; the licence object embedded in the page, untruncated)
+{
+ "licence": {
+  "name": "GNU GPL + Corpus terms",
+  "title": "Quranic Arabic Corpus licence (GNU General Public License)",
+  "shortName": "GNU GPL + Corpus terms",
+  "summary": "Open data from the Quranic Arabic Corpus. Free to use in any website or app with credit and a link back. Work built on it must be shared under the same licence.",
+  "url": "https://corpus.quran.com/license.jsp",
+  "allowed": "<ul><li>Personal and commercial use</li><li>Copying and distributing the data</li></ul>",
+  "askFirst": "<ul><li>Distributing a changed version of the original file</li></ul>",
+  "prohibited": null,
+  "terms": "<ul><li>Name the Quranic Arabic Corpus as the source</li><li>Link to https://corpus.quran.com</li><li>Keep the copyright notice</li><li>Share derived work under the GNU GPL</li></ul>\n<blockquote>Permission is granted to copy and distribute verbatim copies of this file, but CHANGING IT IS NOT ALLOWED. This annotation can be used in any website or application, provided its source (the Quranic Arabic Corpus) is clearly indicated, and a link is made to http://corpus.quran.com to enable users to keep track of changes.</blockquote>",
+  "notes": "<p>Based on the Quranic Arabic Corpus by Kais Dukes, with corrections and additions by Mustafa Jibaly and QUL.</p>",
+  "copyrightHolders": "<ul><li>Kais Dukes, Quranic Arabic Corpus</li></ul>",
+  "credits": [],
+  "specialThanks": [],
+  "confidence": "published",
+  "contact": {
+   "label": "https://corpus.quran.com/feedback.jsp",
+   "href": "https://corpus.quran.com/feedback.jsp"
+  }
+ },
+ "attribution": {
+  "line": "Ayah Stem by Kais Dukes, Quranic Arabic Corpus",
+  "qul": "For the full licence, see https://qul.tarteel.ai/resources/morphology/ayah-stem?tab=licence"
+ }
+}

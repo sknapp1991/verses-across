@@ -1,0 +1,306 @@
+{
+ "seed": "quran-juz-amma-places-2026-12-31",
+ "drawnAt": "2026-12-31T10:16:22.238Z",
+ "items": [
+  {
+   "n": 1,
+   "at": "85:7:0",
+   "word": "وَهُمْ",
+   "k": 0,
+   "lemma": "وَ",
+   "root": "-",
+   "pos": "P",
+   "meaning": "and"
+  },
+  {
+   "n": 2,
+   "at": "81:14:3",
+   "word": "أَحْضَرَتْ",
+   "k": 0,
+   "lemma": "أَحْضَرَ",
+   "root": "ح ض ر",
+   "pos": "V",
+   "meaning": "bring, present"
+  },
+  {
+   "n": 3,
+   "at": "101:1:0",
+   "word": "ٱلْقَارِعَةُ",
+   "k": 0,
+   "lemma": "قَارِعَة",
+   "root": "ق ر ع",
+   "pos": "N",
+   "meaning": "striking calamity"
+  },
+  {
+   "n": 4,
+   "at": "85:6:0",
+   "word": "إِذْ",
+   "k": 0,
+   "lemma": "إِذ",
+   "root": "-",
+   "pos": "P",
+   "meaning": "when"
+  },
+  {
+   "n": 5,
+   "at": "81:23:3",
+   "word": "ٱلْمُبِينِ",
+   "k": 0,
+   "lemma": "مُبِين",
+   "root": "ب ي ن",
+   "pos": "N",
+   "meaning": "clear"
+  },
+  {
+   "n": 6,
+   "at": "94:5:3",
+   "word": "يُسْرًا",
+   "k": 0,
+   "lemma": "يُسْر",
+   "root": "ي س ر",
+   "pos": "N",
+   "meaning": "ease"
+  },
+  {
+   "n": 7,
+   "at": "79:24:1",
+   "word": "أَنَا۠",
+   "k": 0,
+   "lemma": "أَنَا",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "I"
+  },
+  {
+   "n": 8,
+   "at": "85:11:8",
+   "word": "مِن",
+   "k": 0,
+   "lemma": "مِن",
+   "root": "-",
+   "pos": "P",
+   "meaning": "from"
+  },
+  {
+   "n": 9,
+   "at": "78:40:6",
+   "word": "ٱلْمَرْءُ",
+   "k": 0,
+   "lemma": "مَرْء",
+   "root": "م ر ء",
+   "pos": "N",
+   "meaning": "man, person"
+  },
+  {
+   "n": 10,
+   "at": "84:24:2",
+   "word": "أَلِيمٍ",
+   "k": 0,
+   "lemma": "أَلِيم",
+   "root": "ء ل م",
+   "pos": "N",
+   "meaning": "painful"
+  },
+  {
+   "n": 11,
+   "at": "91:1:1",
+   "word": "وَضُحَىٰهَا",
+   "k": 0,
+   "lemma": "وَ",
+   "root": "-",
+   "pos": "P",
+   "meaning": "and"
+  },
+  {
+   "n": 12,
+   "at": "81:4:1",
+   "word": "ٱلْعِشَارُ",
+   "k": 0,
+   "lemma": "عُشَرَاء",
+   "root": "ع ش ر",
+   "pos": "N",
+   "meaning": "pregnant camel"
+  },
+  {
+   "n": 13,
+   "at": "84:7:3",
+   "word": "كِتَـٰبَهُۥ",
+   "k": 0,
+   "lemma": "كِتَاب",
+   "root": "ك ت ب",
+   "pos": "N",
+   "meaning": "book, record"
+  },
+  {
+   "n": 14,
+   "at": "99:8:0",
+   "word": "وَمَن",
+   "k": 1,
+   "lemma": "مَن",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "who, whoever"
+  },
+  {
+   "n": 15,
+   "at": "79:12:1",
+   "word": "تِلْكَ",
+   "k": 0,
+   "lemma": "ذَٰلِكَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "that, those"
+  },
+  {
+   "n": 16,
+   "at": "83:32:1",
+   "word": "رَأَوْهُمْ",
+   "k": 1,
+   "lemma": "هُمْ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "them"
+  },
+  {
+   "n": 17,
+   "at": "106:4:0",
+   "word": "ٱلَّذِىٓ",
+   "k": 0,
+   "lemma": "ٱلَّذِي",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "who, which, that"
+  },
+  {
+   "n": 18,
+   "at": "90:7:2",
+   "word": "لَّمْ",
+   "k": 0,
+   "lemma": "لَم",
+   "root": "-",
+   "pos": "P",
+   "meaning": "not (past)"
+  },
+  {
+   "n": 19,
+   "at": "83:34:3",
+   "word": "مِنَ",
+   "k": 0,
+   "lemma": "مِن",
+   "root": "-",
+   "pos": "P",
+   "meaning": "at"
+  },
+  {
+   "n": 20,
+   "at": "78:6:2",
+   "word": "ٱلْأَرْضَ",
+   "k": 0,
+   "lemma": "أَرْض",
+   "root": "ء ر ض",
+   "pos": "N",
+   "meaning": "earth, land"
+  },
+  {
+   "n": 21,
+   "at": "85:10:13",
+   "word": "ٱلْحَرِيقِ",
+   "k": 0,
+   "lemma": "حَرِيق",
+   "root": "ح ر ق",
+   "pos": "N",
+   "meaning": "burning"
+  },
+  {
+   "n": 22,
+   "at": "90:5:4",
+   "word": "عَلَيْهِ",
+   "k": 0,
+   "lemma": "عَلَى",
+   "root": "-",
+   "pos": "P",
+   "meaning": "over"
+  },
+  {
+   "n": 23,
+   "at": "93:8:0",
+   "word": "وَوَجَدَكَ",
+   "k": 1,
+   "lemma": "وَجَدَ",
+   "root": "و ج د",
+   "pos": "V",
+   "meaning": "find"
+  },
+  {
+   "n": 24,
+   "at": "97:4:3",
+   "word": "فِيهَا",
+   "k": 1,
+   "lemma": "هِيَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "it"
+  },
+  {
+   "n": 25,
+   "at": "82:13:1",
+   "word": "ٱلْأَبْرَارَ",
+   "k": 0,
+   "lemma": "بَرّ",
+   "root": "ب ر ر",
+   "pos": "N",
+   "meaning": "righteous, dutiful"
+  },
+  {
+   "n": 26,
+   "at": "80:26:1",
+   "word": "شَقَقْنَا",
+   "k": 0,
+   "lemma": "شَقَّ",
+   "root": "ش ق ق",
+   "pos": "V",
+   "meaning": "split"
+  },
+  {
+   "n": 27,
+   "at": "84:20:2",
+   "word": "لَا",
+   "k": 0,
+   "lemma": "لَا",
+   "root": "-",
+   "pos": "P",
+   "meaning": "no, not"
+  },
+  {
+   "n": 28,
+   "at": "78:26:1",
+   "word": "وِفَاقًا",
+   "k": 0,
+   "lemma": "وِفَاق",
+   "root": "و ف ق",
+   "pos": "N",
+   "meaning": "fitting, in accord"
+  },
+  {
+   "n": 29,
+   "at": "110:3:4",
+   "word": "إِنَّهُۥ",
+   "k": 1,
+   "lemma": "هُوَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "he"
+  },
+  {
+   "n": 30,
+   "at": "79:31:2",
+   "word": "مَآءَهَا",
+   "k": 1,
+   "lemma": "هِيَ",
+   "root": "-",
+   "pos": "PRON",
+   "meaning": "its"
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+at	k	lemma	pos	here	ruling	reason
+93:1:0	1	ضُحَى	N	late morning	ok	
+93:2:2	0	سَجَا	V	be still	ok	
+93:3:1	0	وَدَّعَ	V	forsake	ok	
+93:3:4	0	قَلَى	V	hate	ok	
+93:4:0	1	لَ	P	surely	ok	
+93:4:4	0	أَوَّل	N	former	ok	
+93:5:0	1	لَ	P	surely	ok	
+93:6:3	1	آوَى	V	give refuge	ok	
+93:7:1	0	ضَالّ	N	astray	ok	
+93:8:1	0	عَائِل	N	poor	ok	
+93:10:1	0	سَائِل	N	one who asks	ok	
+93:10:3	0	نَهَرَ	V	repel	ok	
+93:11:1	1	نِعْمَة	N	favour	ok	
+93:11:3	1	حَدَّثَ	V	speak of	ok	
+94:1:1	0	شَرَحَ	V	open up	ok	
+94:1:3	0	صَدْر	N	breast	ok	
+94:2:0	1	وَضَعَ	V	remove	ok	
+94:3:0	0	ٱلَّذِي	PRON	which	ok	
+94:4:2	0	ذِكْر	N	remembrance	ok	
+94:5:0	1	إِنَّ	P	indeed	ok	
+94:6:0	0	إِنَّ	P	indeed	ok	
+94:7:1	0	فَرَغَ	V	be free	ok	
+94:7:2	1	نَصِبَ	V	toil	ok	
+94:8:0	1	إِلَى	P	to	ok	
+94:8:2	1	رَغِبَ	V	turn eagerly	ok	
+95:3:1	0	بَلَد	N	land	ok	
+95:4:0	0	لَ	P	surely	ok	
+95:4:0	1	قَد	P	indeed	ok	
+95:4:2	0	إِنْسَان	N	human being	ok	
+95:4:5	0	تَقْوِيم	N	proportioning	ok	
+95:5:1	0	رَدَّ	V	turn back	ok	
+95:5:3	0	سَافِل	N	low	changed	asfala sāfilīna: sāfilīn is the plain plural low ones; lowest is asfala
+95:6:0	0	إِلَّا	P	except	ok	
+95:6:1	0	ٱلَّذِي	PRON	those who	ok	
+95:6:3	1	عَمِلَ	V	do	ok	
+95:6:4	0	صَالِح	N	good (deed)	ok	
+95:6:6	0	أَجْر	N	reward	ok	
+95:6:7	0	غَيْر	N	not	ok	
+95:7:1	0	كَذَّبَ	V	call a lie	ok	
+95:8:2	1	أَحْكَم	N	most just	ok	
+95:8:3	0	حَاكِم	N	judge	ok	
+96:1:0	0	قَرَأَ	V	read	ok	
+96:1:3	0	ٱلَّذِي	PRON	who	ok	
+96:2:1	0	إِنْسَان	N	human being	ok	
+96:3:0	0	قَرَأَ	V	read	ok	
+96:4:0	0	ٱلَّذِي	PRON	who	ok	
+96:5:1	0	إِنْسَان	N	human being	ok	
+96:6:0	0	كَلَّا	P	no indeed	ok	
+96:6:1	0	إِنَّ	P	indeed	ok	
+96:6:2	0	إِنْسَان	N	human being	ok	
+96:6:3	0	لَ	P	surely	ok	
+96:6:3	1	طَغَى	V	transgress	ok	
+96:7:0	0	أَن	P	that	ok	
+96:8:0	0	إِنَّ	P	indeed	ok	
+96:8:1	0	إِلَى	P	to	ok	
+96:9:1	0	ٱلَّذِي	PRON	him who	changed	no antecedent; object of have you seen: him who forbids
+96:9:2	0	نَهَى	V	forbid	ok	
+96:10:0	0	عَبْد	N	servant	ok	
+96:13:2	0	كَذَّبَ	V	deny	ok	
+96:15:0	0	كَلَّا	P	no indeed	ok	
+96:15:1	0	لَ	P	surely	ok	
+96:15:3	0	اِنْتَهَى	V	desist	ok	
+96:15:4	0	لَ	P	surely	ok	
+96:15:4	1	سَفَعَ	V	seize	ok	
+96:17:0	2	دَعَا	V	call	ok	
+96:17:1	0	نَادِي	N	council	ok	
+96:18:0	1	دَعَا	V	call	ok	
+96:19:0	0	كَلَّا	P	no indeed	ok	
+97:1:0	0	إِنَّ	P	indeed	ok	
+97:4:7	0	كُلّ	N	every	ok	
+97:5:3	0	مَطْلَع	N	rising	ok	
+98:1:2	0	ٱلَّذِي	PRON	those who	ok	
+98:1:5	0	أَهْل	N	people	ok	
+98:1:6	0	كِتَاب	N	book	ok	
+98:1:7	1	مُشْرِك	N	one who associates	ok	
+98:1:8	0	مُنْفَكّ	N	leaving off	ok	
+98:2:4	0	صَحِيفَة	N	page	ok	
+98:3:1	0	كِتَاب	N	book	ok	
+98:3:2	0	قَيِّم	N	correct	ok	
+98:4:1	0	تَفَرَّقَ	V	divide	ok	
+98:4:2	0	ٱلَّذِي	PRON	those who	ok	
+98:4:4	0	كِتَاب	N	book	ok	
+98:4:5	0	إِلَّا	P	except	ok	
+98:5:2	0	إِلَّا	P	except	ok	
+98:5:3	1	عَبَدَ	V	worship	ok	
+98:5:5	0	مُخْلِص	N	sincere	ok	
+98:5:9	1	أَقَامَ	V	establish	ok	
+98:5:15	0	قَيِّم	N	upright	ok	
+98:6:0	0	إِنَّ	P	indeed	ok	
+98:6:1	0	ٱلَّذِي	PRON	those who	ok	
+98:6:4	0	أَهْل	N	people	ok	
+98:6:5	0	كِتَاب	N	book	ok	
+98:6:6	1	مُشْرِك	N	one who associates	ok	
+98:6:15	0	بَرِيَّة	N	creatures	ok	
+98:7:0	0	إِنَّ	P	indeed	ok	
+98:7:1	0	ٱلَّذِي	PRON	those who	ok	
+98:7:3	1	عَمِلَ	V	do	ok	
+98:7:4	0	صَالِح	N	good (deed)	ok	
+98:7:8	0	بَرِيَّة	N	creatures	ok	
+98:8:0	0	جَزَاء	N	reward	ok	
+98:8:1	0	عِنْدَ	N	with	ok	
+98:8:4	0	عَدْن	N	Eden	ok	
+98:8:11	0	أَبَد	N	forever	ok	
+98:8:18	1	مَن	PRON	whoever	ok	
+99:1:2	0	أَرْض	N	earth	ok	
+99:1:3	0	زِلْزَال	N	earthquake	ok	
+99:2:0	1	أَخْرَجَ	V	bring out	ok	
+99:2:1	0	أَرْض	N	earth	ok	
+99:2:2	0	ثِقْل	N	burden	ok	
+99:3:1	0	إِنْسَان	N	human being	ok	
+99:4:1	0	حَدَّثَ	V	tell	ok	
+99:4:2	0	خَبَر	N	news	ok	
+99:5:2	0	أَوْحَى	V	inspire	ok	
+99:6:1	0	صَدَرَ	V	come forth	ok	
+99:6:2	0	نَاس	N	mankind	ok	
+99:6:5	0	عَمَل	N	deed	ok	
+99:7:0	1	مَن	PRON	whoever	ok	
+99:7:1	0	عَمِلَ	V	do	ok	
+99:7:3	0	ذَرَّة	N	tiny particle	ok	
+99:8:0	1	مَن	PRON	whoever	ok	
+99:8:1	0	عَمِلَ	V	do	ok	
+99:8:3	0	ذَرَّة	N	tiny particle	ok	
+100:1:0	1	عَادِي	N	charger	ok	
+100:1:1	0	ضَبْح	N	panting	ok	
+100:4:0	1	أَثَارَ	V	raise	ok	
+100:5:0	1	وَسَطَ	V	reach the middle	ok	
+100:5:2	0	جَمْع	N	crowd	ok	
+100:6:0	0	إِنَّ	P	indeed	ok	
+100:6:1	0	إِنْسَان	N	human being	ok	
+100:6:3	0	لَ	P	surely	ok	
+100:7:0	1	إِنَّ	P	indeed	ok	
+100:7:3	0	لَ	P	surely	ok	
+100:8:0	1	إِنَّ	P	indeed	ok	
+100:8:3	0	لَ	P	surely	ok	
+100:8:3	1	شَدِيد	N	strong	ok	
+100:9:3	0	بَعْثَرَ	V	overturn	ok	
+100:10:0	1	حَصَّلَ	V	bring out	ok	
+100:10:3	0	صَدْر	N	breast	ok	
+100:11:0	0	إِنَّ	P	indeed	ok	
+100:11:4	0	لَ	P	surely	ok	
+101:4:2	0	نَاس	N	mankind	ok	
+101:4:3	0	كَ	P	like	ok	
+101:5:2	0	كَ	P	like	ok	
+101:5:3	0	مَنْفُوش	N	carded	ok	
+101:6:1	0	مَن	PRON	whoever	ok	
+101:6:3	0	مِيزَان	N	scale	ok	
+101:7:2	0	عِيشَة	N	life	ok	
+101:7:3	0	رَاضِي	N	pleasing	changed	describes the life itself: a pleasing life
+101:8:1	0	مَن	PRON	whoever	ok	
+101:8:3	0	مِيزَان	N	scale	ok	
+101:9:1	0	هَاوِيَة	N	abyss	ok	
+102:2:2	0	مَقْبَرَة	N	grave	ok	
+102:3:0	0	كَلَّا	P	no indeed	ok	
+102:4:1	0	كَلَّا	P	no indeed	ok	
+102:5:0	0	كَلَّا	P	no indeed	ok	
+102:6:0	0	لَ	P	surely	ok	
+102:7:1	0	لَ	P	surely	ok	
+102:8:1	0	لَ	P	surely	ok	
+102:8:4	0	نَعِيم	N	delight	ok	
+103:2:0	0	إِنَّ	P	indeed	ok	
+103:2:1	0	إِنْسَان	N	human being	ok	
+103:2:2	0	لَ	P	surely	ok	
+103:3:0	0	إِلَّا	P	except	ok	
+103:3:1	0	ٱلَّذِي	PRON	those who	ok	
+103:3:3	1	عَمِلَ	V	do	ok	
+103:3:4	0	صَالِح	N	good (deed)	ok	
+103:3:6	1	حَقّ	N	truth	ok	
+103:3:8	1	صَبْر	N	patience	ok	
+104:1:1	1	كُلّ	N	every	ok	
+104:1:2	0	هُمَزَة	N	backbiter	ok	
+104:2:0	0	ٱلَّذِي	PRON	who	ok	
+104:2:1	0	جَمَعَ	V	gather	ok	
+104:2:2	0	مَال	N	wealth	ok	
+104:3:0	0	حَسِبَ	V	think	ok	
+104:3:2	0	مَال	N	wealth	ok	
+104:4:0	0	كَلَّا	P	no indeed	ok	
+104:4:1	0	لَ	P	surely	ok	
+104:4:1	1	نَبَذَ	V	throw	ok	
+104:7:0	0	ٱلَّذِي	PRON	which	ok	
+104:7:1	0	اِطَّلَعَ	V	rise over	ok	
+104:8:0	0	إِنَّ	P	indeed	ok	
+104:8:2	0	مُؤْصَد	N	closed over	ok	
+104:9:1	0	عَمُود	N	column	ok	
+104:9:2	0	مُمَدَّد	N	stretched out	ok	
+105:2:1	0	جَعَلَ	V	make	ok	
+105:2:2	0	كَيْد	N	plot	ok	
+105:2:4	0	تَضْلِيل	N	going astray	ok	
+105:4:0	0	رَمَى	V	pelt	ok	
+105:5:0	1	جَعَلَ	V	make	ok	
+105:5:1	0	كَ	P	like	ok	
+105:5:1	1	عَصْف	N	straw	ok	
+106:1:0	1	إِيلَاف	N	custom	ok	
+106:2:0	0	إِيلَاف	N	custom	ok	
+106:3:0	2	عَبَدَ	V	worship	ok	
+106:4:0	0	ٱلَّذِي	PRON	who	ok	
+107:1:1	0	ٱلَّذِي	PRON	him who	changed	no antecedent; object of have you seen: him who denies
+107:1:2	0	كَذَّبَ	V	deny	ok	
+107:2:1	0	ٱلَّذِي	PRON	he who	changed	predicate after that is: he who repels the orphan
+107:3:4	0	مِسْكِين	N	needy	ok	
+107:5:0	0	ٱلَّذِي	PRON	those who	ok	
+107:6:0	0	ٱلَّذِي	PRON	those who	ok	
+107:7:1	0	مَاعُون	N	small kindness	ok	
+108:1:0	0	إِنَّ	P	indeed	ok	
+108:3:0	0	إِنَّ	P	indeed	ok	
+108:3:1	0	شَانِئ	N	hater	ok	
+109:2:1	0	عَبَدَ	V	worship	ok	
+109:2:3	0	عَبَدَ	V	worship	ok	
+109:3:4	0	عَبَدَ	V	worship	ok	
+109:4:4	0	عَبَدَ	V	worship	ok	
+109:5:4	0	عَبَدَ	V	worship	ok	
+110:1:2	0	نَصْر	N	help	ok	
+110:1:4	1	فَتْح	N	victory	ok	
+110:2:1	0	نَاس	N	mankind	ok	
+110:2:6	0	فَوْج	N	crowd	ok	
+110:3:4	0	إِنَّ	P	indeed	ok	
+111:2:3	0	مَال	N	wealth	ok	
+111:3:0	1	صَلِيَ	V	burn in	ok	
+111:3:2	0	ذُو	N	having	ok	
+111:4:0	1	اِمْرَأَة	N	wife	ok	
+112:1:3	0	أَحَد	N	one	ok	
+112:4:4	0	أَحَد	N	anyone	ok	
+113:3:2	0	غَاسِق	N	darkness	ok	
+113:3:4	0	وَقَبَ	V	become dark	ok	
+113:4:2	0	نَفَّاث	N	blower	ok	
+114:1:3	0	نَاس	N	mankind	ok	
+114:2:1	0	نَاس	N	mankind	ok	
+114:3:1	0	نَاس	N	mankind	ok	
+114:4:3	0	خَنَّاس	N	one who withdraws	ok	
+114:5:0	0	ٱلَّذِي	PRON	who	ok	
+114:5:3	0	صَدْر	N	breast	ok	
+114:5:4	0	نَاس	N	mankind	ok	
+114:6:2	1	نَاس	N	mankind	ok	
