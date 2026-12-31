@@ -2907,7 +2907,9 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
       accent over nearly every word, which letter spacing can pull off its letter, as with Hebrew's points. So is Chuj
       (cac, shown as published), which writes n̈ with a combining diaeresis; the other Latin-script Bibles shown as
       published (so, az, gub, ho, nch, gun, meu, ksd, nhw, agr) get it. Wave 2 likewise: Northern Emberá (emp, d̶
-      with a combining stroke) and Uduk (udu, p̱ with a combining macron below) are left out; the rest get it.
+      with a combining stroke) and Uduk (udu, p̱ with a combining macron below) are left out; the rest get it. Wave 3
+      too: Bribri (bzd, a̱ with a combining macron below) and Teribe (tfr, l̈ with a combining diaeresis) are left out;
+      the rest get it.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3085,6 +3087,19 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(cbu),
 .reader-text:lang(bps),
 .reader-text:lang(tdt),
+.reader-text:lang(bgs),
+.reader-text:lang(bmu),
+.reader-text:lang(iou),
+.reader-text:lang(ksr),
+.reader-text:lang(mna),
+.reader-text:lang(wal),
+.reader-text:lang(cbi),
+.reader-text:lang(mmx),
+.reader-text:lang(xsi),
+.reader-text:lang(yut),
+.reader-text:lang(ded),
+.reader-text:lang(gum),
+.reader-text:lang(kwf),
 .reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }

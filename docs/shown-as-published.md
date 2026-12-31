@@ -174,3 +174,16 @@ and held: its Old Testament uses French and Hebrew numbering and needs a reviewe
 whose plain-text file drops or adds words, types references into verses, prints verses out of order or gives an Old
 Testament summary were held. docs/errata/ebible.md ("Shown as published, wave 2") lists each, with the faults left as
 published. No fluent reader has checked any of them.
+
+## Wave 3 (2026-12-30)
+
+Fifteen more, each the only text in its language on eBible.org, thirteen under CC BY-NC-ND 4.0 and two under CC BY-ND 4.0
+(Tuma-Irumu, Kwara'ae; flagged `nd`): the New Testament with parts of the Old in Tagabawa, Burum-Mindik, Bribri,
+Tuma-Irumu, Borong, Teribe, Mbula, Chachi, Madak, Sio, Yopno, Dedua and Kwara'ae; portions of 58 books of both testaments
+in Wolaytta; and the New Testament alone in Guambiano, whose copyright page names only the New Testament (eBible.org's
+download also holds Genesis, left out). Mbula's Exodus 25-31 and 35-39 are given there only as summaries without verse
+numbers, which are not shown (those chapters carry a note saying so). Each was screened first (every book of
+eBible.org's plain-text file against the publisher's USFM, before import); after import every book of each is identical
+to the USFM (whitespace ignored) and 200 random verses each match. Ipili was held at the screen (chapter ranges typed into
+verse 1, verses divided in two). docs/errata/ebible.md ("Shown as published, wave 3") lists each, with the faults left as
+published. No fluent reader has checked any of them.

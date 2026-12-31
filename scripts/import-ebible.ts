@@ -1125,12 +1125,17 @@ async function main() {
     }
   }
   // Chapters with no verses because the source section was left out: write an explanatory placeholder.
+  // Each empty chapter gets the reason of the range that covers it (a book with two ranges, as Mbula's Exodus 25-31 and
+  // 35-39, needs each range's own note); a chapter no range covers keeps the book's first range's reason, as before.
+  const placed = new Set<string>();
   for (const r of imp.skipChapters ?? []) {
     const n = books.get(r.book) ?? 0;
     for (let ch = 1; ch <= n; ch++) {
-      if (chapters.get(r.book)?.has(ch)) continue;
+      if (chapters.get(r.book)?.has(ch) || placed.has(`${r.book} ${ch}`)) continue;
+      placed.add(`${r.book} ${ch}`);
+      const own = (imp.skipChapters ?? []).find((x) => x.book === r.book && ch >= x.from && ch <= (x.to ?? 999)) ?? r;
       await mkdir(path.join(outDir, r.book), { recursive: true });
-      const empty = chapterSchema.parse({ work: version.work, version: version.id, book: r.book, chapter: ch, verses: [], note: r.reason });
+      const empty = chapterSchema.parse({ work: version.work, version: version.id, book: r.book, chapter: ch, verses: [], note: own.reason });
       await writeFile(path.join(outDir, r.book, `${ch}.json`), JSON.stringify(empty) + "\n");
       chapterCount++;
     }

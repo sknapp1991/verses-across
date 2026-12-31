@@ -678,6 +678,80 @@ has checked any of these.
   iou, ipi, ksr, tfrNTpo, mna. mna (Mbula) has summary paragraphs between passages in Exodus and 1 Peter, outside the
   verses (the plain text leaves them out).
 
+## Shown as published, wave 3 (15 texts shown, more held at the screen)
+
+These texts are under CC BY-NC-ND 4.0 or CC BY-ND 4.0, which allow no changes, so nothing below was fixed: every fault is
+listed and left as published (docs/shown-as-published.md). Each is the only text in its language on eBible.org. Found by
+a first screen (every book of the plain-text file against the USFM, before import), the full compare with the
+publisher's USFM after import (every book of all 15 identical, whitespace ignored), a spot check of 200 verses each
+(200/200 in every one), the leftover scan, the repeated-verse check (no runs of repeats in any of them; every single
+repeat was read against the KJV references: quotations, parallels, refrains and a short verse inside a longer one, and
+allowed), a look at the longest verses for a second rendering inside one verse (none found: the long ones are joined
+verses, fuller wordings or repeated lists such as the tribes of Revelation 7), and a comparison with the KJV verse grid.
+Source files downloaded 2026-12-30; each copyright page read on eBible.org and again in the copr.htm inside the USFM
+download (the same text). "Left out" means Verses Across leaves it out (footnotes, cross-references, headings); no words
+are. No fluent reader has checked any of these.
+
+1. **bgs, bzdNTpo (Tagabawa, Bribri).** Exodus is given only up to 20:17 (Tagabawa) and 20:21 (Bribri), the rest of
+   chapter 20 and chapters 21-40 are not in the download ("Shorter Old Testament"). bzdNTpo: the "[" that opens Mark 16:9-20
+   stands at the end of 16:8; MAT 17:21 is an empty slot, as in many modern Bibles. Both write many numbers twice, in
+   words and in figures in brackets ("(930)"); that is the translation's own style.
+2. **iou, mna, xsi (Tuma-Irumu, Mbula, Sio).** A "[" that opens the bracketed words of the next verse stands at the end
+   of the verse before, as the USFM has it (`… [\v 14 …]`): iou LUK 17:35, MAT 23:13, MRK 9:43, 9:45, 11:25, 15:27,
+   16:8; mna ACT 8:35, 15:33, 28:28, LUK 17:34, 23:16, MAT 17:20, MRK 11:24, ROM 16:23; xsi ACT 8:36, 15:33, 28:28,
+   JHN 5:3, LUK 24:11, MAT 17:20, 18:10, 21:43, MRK 7:15, 9:43, 9:45, 11:25, 15:27, 16:8. Left as published (moving a
+   bracket would be a change).
+3. **mna (Mbula).** Exodus 25-31 and 35-39 are given only as summary paragraphs (`\pi1`, no verse numbers) between
+   chapters 24, 32-34 and 40, which are given verse by verse. The summaries are not verses and the plain-text file leaves
+   them out; they are not shown, and those chapters show a note saying so. (Wave 2's screen also named 1 Peter: there
+   the lines between passages are parallel-passage references, `\r`, left out as cross-references are.)
+4. **ksr (Borong).** Name meanings are given in brackets inside 19 verses of Genesis ("(Dan = Gosiŋ nono sokonjeŋ.)" at
+   GEN 30:6; also 2:23, 29:32-34 and others), in the USFM too: the translation's own explanations, shown as published.
+5. **cbiNTpo (Chachi).** After MRK 16:8 the USFM has a line of dashes and a note in brackets, "[Kayu tinbu kiikatala
+   griego palaachi manbiike' kayalanuya bersikulu 9-20bi putyuve.]" (apparently saying that some old Greek copies lack verses
+   9-20; our reading, not confirmed), as ordinary paragraphs, not as a footnote; the plain-text file gives it as part of 16:8, and it is shown there,
+   as published. 14 verses are empty slots, as in many modern Bibles (MAT 17:21, 18:11, 23:14, MRK 7:16, 9:44, 9:46,
+   11:26, 15:28, LUK 17:36, 23:17, ACT 8:37, 15:34, 28:29, ROM 16:24). The copyright page's title names "New Testament
+   + Genesis and Exodus", but its second copyright line names only "The New Testament in Chachi"; we read the title as
+   covering Genesis and Exodus (worth asking the publisher).
+6. **tfrNTpo (Teribe).** As with Chachi: the copyright page's title names the "New Testament and Shorter Old
+   Testament", its second copyright line only "The New Testament in Teribe"; Genesis, Ruth and Jonah are shown. Numbers
+   in words and figures, as in Tagabawa and Bribri.
+7. **wal (Wolaytta).** MRK 16:8 also holds what appears to be the "shorter ending" of Mark (the women report to Peter;
+   Jesus sends out the message of eternal salvation; our reading of names and a few words), in the USFM too; verses 9-20 follow. Shown as published. "Portions": the books it
+   lacks (Ruth, the Psalms, the Song of Songs, Zephaniah, Zechariah, Romans, Titus, Revelation) are not in the download.
+8. **xsi (Sio).** JHN 7:53 has no verse in the USFM (the bracketed account starts at 8:1).
+9. **kwf (Kwara'ae).** GEN 2:9 gives a word as two alternatives with a slash, "leꞋa/kwanga". Left as published.
+10. **gum (Guambiano).** The copyright page names only the "New Testament in Guambiano"; the download also has Genesis,
+    left out until that is clear. 3JN 1:14-15 and REV 12:17-18 are each one verse (shown under 14 and 12:17, with
+    their own numbers beside them). The title eBible.org gives it, "Nacom Pejume Diwesi po diwesi pena jume diwesi xua
+    Jesucristo yabara tinatsi", is the same as the title of its Cuiba text (ebible.org/cui/copr.htm), so it looks like a
+    mislabel; shown under the copyright page's own description, "New Testament in Guambiano". Worth telling eBible.org.
+11. **ksr, yut, kwf, bmu, bzdNTpo, tfrNTpo, cbiNTpo, ded (Borong, Yopno, Kwara'ae, Burum-Mindik, Bribri, Teribe,
+    Chachi, Dedua).** 2 Corinthians 13 ends at verse 13, as in many modern Bibles: its 13:12 holds the KJV's 13:12-13
+    (the kiss and the greeting of the saints) and its 13:13 the KJV's 13:14 (the grace). 13:12 is shown as 13:12-13 and
+    13:13 under 13:14, with their own numbers; in the last five the USFM numbers the grace "13-14" (shown as "13–14").
+    Read in all 15 texts (2 Corinthians 13:11-14): the other seven give 13:12, 13 and 14 apart, as the KJV does.
+12. **Every one:** 3 John 15 (where the source has it) is shown with 14 and Revelation 12:18 with 13:1, as in English
+    numbering; verses the source gives together are shown together. The source's own numbers are shown beside them.
+13. **bmu, mmx, ded (Burum-Mindik, Madak, Dedua).** Nothing to report beyond the joined verses and numbering above (a
+    "(1/10)" in HEB 7:2 and REV 11:13 is the translation's own): listed so that their /reuse pages point here like
+    the others'.
+
+**Held at the screen, not imported** (each the only text in its language, under an acceptable licence):
+
+- **ipi (Ipili, CC BY-NC-ND).** Its Old Testament books open with a chapter range in a `\d` line before verse 1
+  ("(Sapeta 1 - 4)" at EXO 1, "(Sapeta 5:1 - 15:21)" at EXO 5, "Sapeta 1-2" and "Sapeta 3-4" at JON 1 and 3, "Sapeta"
+  = chapter), which the plain-text file types into verse 1; it also divides verses in two (MAT 1:6a/b, MRK 6:5-6a,
+  LUK 9:43a/b, JHN 16:4a/b and others). Needs those verses read from the USFM without the range lines, and labels for
+  the halves.
+- **Screened only: the plain-text file differs from the USFM** (not read verse by verse): gnn, nop, yon, ntj, bch, wnc,
+  kpr, pwg, nss, rai, ptu.
+- **Clean on the screen, left for a later wave** (every book identical to the USFM in a first pass, each needing a
+  little more than a plain import): jae (Yabem; portions of 57 books), pjt and kgf (Mark 16 runs to verse 22; kgf also
+  carries alternate verse numbers), ntu (verses divided in two; braces around some words) and spp ("*" before glossary
+  words in about 180 verses; Genesis 32 runs to verse 33).
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

@@ -274,6 +274,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Ãcõrẽ Bed̶ea | Northern Emberá | 2011 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [empNTpo](https://ebible.org/Scriptures/details.php?id=empNTpo) |
 | I tnalù dwata | Sarangani Blaan | 1998 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bps](https://ebible.org/Scriptures/details.php?id=bps) |
 | Testamentu Foun ba Ema Hotu | Tetun Dili | 2021 | Biblia ba Ema Hotu | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [tdt](https://ebible.org/Scriptures/details.php?id=tdt) |
+| Kagi Ka Manama | Tagabawa | 2004 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bgs](https://ebible.org/Scriptures/details.php?id=bgs) |
+| Burum-Mindik Bible | Burum-Mindik | 1992, 2002 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bmu](https://ebible.org/Scriptures/details.php?id=bmu) |
+| Tte Pa̱'a̱li̱ Me' Skëköl tö Se' a̱ | Bribri | 2010 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [bzdNTpo](https://ebible.org/Scriptures/details.php?id=bzdNTpo) |
+| Tuma-Irumu | Tuma-Irumu | 1997, 2011 | Wycliffe Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [iou](https://ebible.org/Scriptures/details.php?id=iou) |
+| Uumeleembaa Buŋa Tere Soomoŋgo Gbilia | Borong | 2002, 2011 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ksr](https://ebible.org/Scriptures/details.php?id=ksr) |
+| Sbö Tjl̈õkwo | Teribe | 2007, 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [tfrNTpo](https://ebible.org/Scriptures/details.php?id=tfrNTpo) |
+| Anutu Sua Kini Potomaxana | Mbula | 1996 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mna](https://ebible.org/Scriptures/details.php?id=mna) |
+| Wolaytta Bible | Wolaytta | 2004 | SIM | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [wal](https://ebible.org/Scriptures/details.php?id=wal) |
+| Diosa' kiika; Génesis, Éxodo y El Nuevo Testamento | Chachi | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cbiNTpo](https://ebible.org/Scriptures/details.php?id=cbiNTpo) |
+| Lenavolo Lovoang Kaala Maxat La Sam | Madak | 1995, 2011 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mmx](https://ebible.org/Scriptures/details.php?id=mmx) |
+| MARO KINDENI KAWA ŊGUA | Sio | 1995 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [xsi](https://ebible.org/Scriptures/details.php?id=xsi) |
+| PIŊKOP GEN | Yopno | 2010 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [yut](https://ebible.org/Scriptures/details.php?id=yut) |
+| Yoac kekehagocac Dzadzahac gboria nga Mitiyegec | Dedua | 2005 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ded](https://ebible.org/Scriptures/details.php?id=ded) |
+| New Testament in Guambiano | Guambiano | 2010 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [gum](https://ebible.org/Scriptures/details.php?id=gum) |
+| Fau Alanga'inga Faolu Ana Ala'anga Kwara'ae | Kwara'ae | 2003 | SITAG | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [kwf](https://ebible.org/Scriptures/details.php?id=kwf) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -548,6 +563,21 @@ says why): Toma (its Old Testament needs a verse map), and at the first screen C
 Zulu, Paama, Kanasi, Iamalele, Bokobaru, Busa and others whose plain-text file drops or adds words, South Ucayali
 Ashéninka, Nunggubuyu and Bimin (references typed into verses), Kuku-Yalanji (verses out of order) and Achuar-Shiwiar (its
 Old Testament is a summary).
+
+**Shown as published, wave 3 (CC BY-NC-ND 4.0 and CC BY-ND 4.0).** The fifteen rows from Kagi Ka Manama down were added
+on 2026-12-30 under the same rule, each the only text in its language on eBible.org. Each licence was read on the
+version's eBible.org copyright page and again on the copr.htm inside its USFM download (the same text): thirteen are
+Creative Commons Attribution-Noncommercial-No Derivatives 4.0 (the Wycliffe and SIM pages of Tagabawa, Bribri, Teribe,
+Wolaytta, Chachi and Guambiano also carry the older 3.0 statement that allows porting "to different file formats"), and
+two (Tuma-Irumu, Kwara'ae) are Creative Commons Attribution-No Derivatives 4.0; we use them non-commercially anyway. The
+Guambiano page names only the New Testament, so only the New Testament is shown, though eBible.org's download also holds
+Genesis; it is listed under its page's own description, "New Testament in Guambiano", as the title eBible.org gives it is
+the title of its Cuiba text. The Teribe and Chachi pages name their Old Testament books in the title but only "The New Testament" in their
+second copyright line; we read the title as covering them (docs/errata/ebible.md). Mbula's Exodus 25-31 and 35-39, given
+only as summaries without verse numbers, are not shown. None calls itself a draft and no page adds terms beyond the
+licence. Everything said above for the pilot holds for these. Held back at the first screen (docs/errata/ebible.md says
+why): Ipili (chapter ranges typed into verse 1, verses divided in two), and others whose plain-text file differs from
+the USFM.
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

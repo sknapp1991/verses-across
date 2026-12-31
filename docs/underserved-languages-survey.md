@@ -82,7 +82,8 @@ Bengali (Assamese) and Cyrillic (a Cyrillic Romanian 1924). Together about 2.58 
 Decided 2026-12-30 by the owner: texts under CC BY-NC-ND or CC BY-ND may be carried, shown exactly as published,
 credited, and never offered for reuse (docs/shown-as-published.md, which also lists which copyright-page variants are
 acceptable). Pilot: 11 shown, 7 held (docs/errata/ebible.md, "Shown as published, the pilot"). Wave 2: 15 shown,
-Toma held after import, more held at the screen (docs/errata/ebible.md, "Shown as published, wave 2").
+Toma held after import, more held at the screen (docs/errata/ebible.md, "Shown as published, wave 2"). Wave 3: 15
+shown, Ipili and others held at the screen (docs/errata/ebible.md, "Shown as published, wave 3").
 
 ## Pilot: five imported, every check from the 382eaf623 batch
 

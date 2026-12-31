@@ -1,0 +1,23 @@
+{
+  "$comment": "Maps mmx-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "psa 7:3": "psa 7:3-4",
+    "psa 12:7": "psa 12:7-8",
+    "psa 42:6": "psa 42:6-7",
+    "psa 102:9": "psa 102:9-10",
+    "psa 105:5": "psa 105:5-6",
+    "mat 2:9": "mat 2:9-10",
+    "mat 14:3": "mat 14:3-4",
+    "mat 15:5": "mat 15:5-6",
+    "mrk 5:7": "mrk 5:7-8",
+    "luk 5:8": "luk 5:8-10",
+    "act 1:21": "act 1:21-22",
+    "act 14:6": "act 14:6-7",
+    "1co 15:51": "1co 15:51-52",
+    "heb 6:4": "heb 6:4-6",
+    "heb 9:16": "heb 9:16-17",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}
