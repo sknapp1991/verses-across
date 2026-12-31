@@ -1,0 +1,20 @@
+{
+  "$comment": "Maps fai-bspng verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mrk 11:25": "mrk 11:25-26",
+    "luk 2:22": "luk 2:22-23",
+    "jhn 6:2": "jhn 6:2-4",
+    "rom 9:11": "rom 9:11-12",
+    "rom 16:25": "rom 16:25-26",
+    "2co 1:15": "2co 1:15-16",
+    "jas 1:7": "jas 1:7-8",
+    "3jn 1:14": "3jn 1:14",
+    "jud 1:24": "jud 1:24-25",
+    "rev 12:17": "rev 12:17"
+  },
+  "labels": {
+    "3jn 1:14": "14–15",
+    "rev 12:17": "17–18"
+  }
+}

@@ -1227,6 +1227,162 @@ copyright lines short ("All rights rese") and names the translator without "Inc.
 Antipuáꞌarecaꞌa." apart after James 5:20 (possible closing lines). With these two, wave 6's "clean at the screen" list
 is used up; the next wave needs a new screen of eBible.org candidates, done the way wave 6's was.
 
+## Shown as published, wave 9 (15 texts shown, 1 held after reading, more held at the screen)
+
+These texts are under CC BY-NC-ND 4.0 or CC BY-ND 4.0 (eri, far), which allow no changes, so nothing below was fixed:
+every fault is listed and left as published (docs/shown-as-published.md). Each is the only text in its language on
+eBible.org (in a fresh copy of eBible.org's translations list, 2026-12-31), in a language Verses Across didn't have, and
+each is the New Testament only. Wave 6's list of texts clean at its screen was used up in wave 8, so this wave began with
+a new screen, done the way wave 6's was: from the fresh list, every text under CC BY-NC-ND, CC BY-ND or NC that is the
+only one in its language, in a language not on the site, the New Testament only and not called a draft, leaving out
+every text an earlier wave names (held, screened or not yet taken), taken in id order from where wave 6's screen stopped
+(after crnNT), with Pichis Ashéninka (cpuNT) and El Nayar Cora (crnNT) first and Western Arrarnta (are), which the
+earlier screens passed over, added: 90 in all. The fifteen taken are the first, in that order, with no flag, or only a few that
+proved on reading to be figures in brackets (dgz, fai, for) or a name ("Areópago" in ctaNT); Cubeo (cubNT), which sorts
+before Usila Chinantec, was passed over because the English-word count flagged it 26 times, and only afterwards were
+those words read as its own ("are", "be"), so it is listed clean for a later wave. The screen compared every book of eBible.org's plain-text file against
+the publisher's USFM, before import, and counted or flagged verses divided into a and b, `\vp` and `\va` numbers,
+references typed into verses, unusual marks, unbalanced square brackets, brackets in headings, words standing under a
+heading after a verse, open footnote and cross-reference marks, books the copyright page doesn't name, and (new this
+wave) English words inside verses, which found the typesetting leftover in El Nayar Cora below. Then, for the fifteen
+taken: the full compare after import (every book of all 15 identical to the publisher's USFM, whitespace ignored), a spot
+check of 200 verses each (200/200 in every one; and every cell the map moves, joins or labels, 890 in all, holding
+exactly the USFM verses sent to it), the leftover scan (figures only), a scan of every verse for combining marks (for the
+reader's letter spacing), a look at the longest verses against the KJV (fuller renderings of their own verse; the longest
+stretch any of them shares with a nearby verse is a phrase or a sentence said again in the translation's own words, so no
+pasted text found), the repeated-verse check (no runs of repeats in any of them; all 14 single repeats were read:
+parallels, quotations, refrains and retellings, and allowed) and a comparison with the KJV verse grid (every KJV verse
+has a cell in all 15). None of the 15 has a verse divided into a and b, a `\vp` or `\va` number, a square bracket, a
+reference typed into a verse, an unnumbered shorter ending of Mark, or words standing under a heading after Mark 16:20.
+Where a heading stands inside a verse (Luke 9:43, John 16:4, John 18:38, Acts 8:1 and the like, in most of them), the
+heading is left out and the verse's words on both sides of it are shown together, as eBible.org's plain-text file has
+them. Source files downloaded 2026-12-31; each copyright page read on eBible.org and again in the copr.htm inside the USFM
+download (the same text). 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their words in all
+15 before the maps were written; no fluent reader was available, so they were read by their names, loanwords and the
+shape of each verse against the KJV's. "Left out" means Verses Across leaves it out (footnotes, cross-references,
+headings); no words are. No fluent reader has checked any of these.
+
+1. **dgz (Daga): 2 Corinthians 13.** Its 13:12 holds the greeting of one another and the greeting of God's people (the
+   KJV's 13:12-13), and the verse it numbers 13:13-14 the grace: shown as 13:12-13 and under 13:14 ("13–14"), with their
+   own numbers.
+2. **eri, far, geb (Ogea, Fataleka, Kire): 2 Corinthians 13.** Each ends at 13: its 13:12 holds the greeting (with the
+   kiss) and the greeting of God's people (the KJV's 13:12-13), and its 13:13 the grace; shown as 13:12-13 and under
+   13:14, with their own numbers.
+3. **cpuNT, fai (Pichis Ashéninka, Faiwol): 3 John 14-15 and Revelation 12:17-18.** Each numbers the last verse of 3 John
+   14-15 (the visit, the peace and the greetings), shown under 14 with "14–15" beside it, and gives Revelation 12:17-18 as
+   one verse, shown under 12:17 ("17–18"), holding the war on the rest of her offspring and those who keep God's word
+   and hold to Jesus (both named), the words of the KJV's 12:17. cpuNT's 13:1 opens with the writer at the sea's edge
+   ("nokatziyapaaka inkaarethapyaaki", as in wave 8's two Ashéninka texts); fai's opens "Kale mátuw ayo matam yol wok
+   badang kal todsa", with the word its 12:17 uses for the dragon ("mátuw"), and then, by its words, the beast.
+4. **eseNT, guiNT (Ese Ejja, Eastern Bolivian Guaraní): Revelation 12:17-18.** Each gives Revelation 12:17-18 as one verse,
+   shown under 12:17 with "17–18" beside it, holding the war on the rest of her offspring and those who keep God's word
+   and hold to Jesus. eseNT's ends "Jamaya eyaya, Huaniya banaje.", naming the writer (Huani, John), and its 13:1 opens
+   "Majoya eya jjacahuibaquinaje bae aiꞌai sahuajo nequi." before the beast; guiNT's 13:1 opens "Jare jocuae maemɨmba guasu
+   oñemboɨ oi ɨ guasu jembeɨ pe.", with the word its 12:16-17 use for the dragon ("maemɨmba guasu"), and then the writer
+   sees another beast come out of the sea.
+5. **cutNT (Teutila Cuicatec): 3 John.** It joins 3 John 13-14, shown as one cell, and the words it numbers 3 John 15
+   (the peace and the greetings) follow as a row of their own with "15" beside them, as wave 7's Barasana-Eduria.
+6. **ctaNT, cucNT, cutNT, cuxNT, guh (Tataltepec Chatino, Usila Chinantec, Teutila Cuicatec, Tepeuxila Cuicatec,
+   Guahibo): Revelation 12.** Revelation 12 ends at verse 17, as in the KJV; each one's 13:1 opens, before the beast, with
+   a sentence that by its words is the writer by the sea ("toꞌ tyujoꞌo" in ctaNT, "o¹sag² quien¹ jm³ñih¹" in cucNT,
+   "yáⁿ'āa ndúútīi yeⁿ'e nuūⁿnīⁿ'yáⁿ'ā" in cuxNT, "manuamene" in guh, the words each uses for the sea later in the verse;
+   cutNT's "Va̱n ya̱hnde yáhn ne, anduhneca̱ ndete che chandí chihto nuniya̱hn.", whose last words are "stood" and "sea"
+   by its 12:4 and 12:12, the clause before them being the one that opens its 12:1).
+7. **Closing lines.** eseNT ends every book with a closing line, naming its writer in all but 2 Thessalonians, most
+   ending "Apoa." ("Mahuiso. Eyaya, Pabohua jiquio esohui tehueꞌyonaje. Apoa." after 2 Corinthians 13:14; "Eyaya Mateo
+   bajjaniya tehuejeyonaje. Apoa." after Matthew; Luke's ends "Eyaya, Nocaa tehuejeyonaje. Mahuisoya.", Philemon's
+   "Mahuisoya Pinemo, apoa. Eyaya Pabohua esohui tehuejeyonaje." and 1 Timothy's "... Apoa. Eya, Pabo esohui
+   tehuejji."), set apart after the last verse in all but 1
+   Corinthians and Philemon; for ends twenty letters with "Poro piya isa kaentiye." (thirteen of Paul's), "Yemisi ...",
+   "Pita ...", "Yoni ..." or "Yuta piya isa kaentiye." (James, 1 and 2 Peter, 1-3 John, Jude) (its John 21:25 ends
+   "..., Yoniba piyama kaentine.", after a comma inside the last sentence, so more likely the verse's own words); ctaNT sets "Tsa lo cua ti chaꞌ nacui̱ Jesús." apart after Matthew
+   28:20 and "Tsa lo cua ti chaꞌ." after Mark 16:20, and the same words end Luke 24:53, John 21:25 ("... nscua naꞌ
+   re.") and Revelation 22:21 ("... chcuiꞌ na.") inside the verse (they come elsewhere too, at the end of the letters in
+   Acts 15:29 and 23:30, so they may be the translation's own wording); cuxNT sets "Chuū carta chi 'úú Pablo dinguúⁿ
+   yeⁿ'e nī.", naming Paul, near the end of 2 Corinthians 13:14, before its closing "'Tíícā chii."; cutNT opens the last paragraph of 1 Timothy 6:21, before the grace,
+   with "Chu che dirún yehn.", which may be one; and guiNT ends Mark 16:20 with "Jaeño ma." (the words that open 2
+   Corinthians 13:11), which may be a closing line or may stand for the "Amen" with which the KJV ends all four
+   Gospels. Both the plain-text file and the USFM give them with the verse, so they are shown
+   there, as published, and each text's note says so. Several set a last verse's grace, peace or "Amen" in a paragraph of
+   its own (1 Timothy in ctaNT, cucNT, cutNT, dgz, eri, fai, far, for, geb, guh, guiNT and hixNT, and a few other letters):
+   those are the verse's own words.
+   Endings like "Ari onkantyaari." (cpuNT), "La⁴ne³pa²" (cucNT), "Tihca̱ co." (cutNT), "'Tíícā cuuvi." (cuxNT), "Ame
+   umap." (dgz), "Ngalenga." (eri), "Kale afan ko." (fai), "Iu, nia 'urinai." (far), "Tagane." (for), "Guigi guarara."
+   (geb), "Bajara itsi tsane." (guh), "Amén." (guiNT) and ctaNT's letter endings ("Juaꞌa̱ caca chaꞌ lacua.", "Juaꞌa̱ caca
+   tuꞌni.") stand where the KJV has "Amen" and are the verse's own.
+8. **for (Fore): round brackets.** It sets in round brackets Mark 16:9-20 (in four parts: 16:9-11, 16:12-13, 16:14-18 and
+   16:19-20), John 8:1-11 (its 7:53 is given with 7:52, outside them), Luke 22:19-20 (from "Naeka napima pipa nama
+   miyiyo" in 22:19), 22:43-44, Acts 24:6-8 (from the end of 24:6 to the start of 24:8), and Matthew 17:21, 18:11,
+   21:44, Mark 9:44, 9:46, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34, 28:29 and Romans 16:24, all kept as
+   published: the verses most modern translations leave out or mark, in the main. Its USFM has no footnotes, so nothing
+   explains them: a reader sees the brackets without their reason. Its reader note says the brackets are the source's
+   own and that it gives no note on them. Matthew 25:15 gives the talents in dollars in brackets ("($5,000)",
+   "($2,000)", "($1,000)"), the translation's own.
+9. **geb (Kire): Mark 16.** A footnote at Mark 16:8 (left out, as footnotes are) gives what appears to be the shorter
+   ending and says something about verses 9-20 in its own words; the words of 16:9-20 are numbered and shown as usual.
+   The copyright page says the translation was produced by Pioneer Bible Translators and published in 2001 by the Bible
+   Society of Papua New Guinea; the credit gives the copyright line as the page does ("copyright © 2001-2004 Pioneer
+   Bible Translators").
+10. **Parentheses, figures and marks of their own.** Many set an explanation in parentheses inside a verse (ctaNT and
+    cucNT keep Mark 7:3-4 in one pair, far Acts 1:18-19, 2 Corinthians 12:3-4 and John 7:22-23),
+    and several give figures after the number in words ("(100)", "(84)" in dgz and fai; "12 komo", "4000" in hixNT, whose
+    Revelation 21:16 writes "2. 200 kerometrus"): the translations' own. cucNT writes tone with superscript numbers
+    ("Jau²³"), cuxNT nasal vowels with a raised n ("yeⁿ'e"), ctaNT and eseNT the saltillo "ꞌ", and eri uses a
+    non-breaking hyphen inside words ("le‑lede"), all as published.
+11. **cpuNT (Pichis Ashéninka).** Its copyright page cuts one of its copyright lines short ("© 2008, Wycliffe Bible
+    Translators, Inc. All rights rese") and names the translator as "Wycliffe Bible Translators", without "Inc."; the
+    credit copies both as they stand, the cut line marked "(cut short on the page)".
+12. **far (Fataleka, CC BY-ND 4.0).** The copyright page credits the translation to SITAG; the copyright is Wycliffe's.
+    **fai, for (Faiwol, Fore).** The copyright is the Bible Society of Papua New Guinea's (fai) and Biblica's (for); each
+    page credits the translation to Wycliffe Bible Translators.
+13. **hixNT (Hixkaryána).** Nothing to report beyond the joined verses and numbering here: listed so that its /reuse
+    page points here like the others'.
+14. **Every one: 2 Corinthians 13, 3 John and Revelation 12-13, read in all 15.** 2 Corinthians 13:12-14 give the
+    greeting of one another (or the kiss), the greeting of the saints and the grace apart, as the KJV does, in cpuNT,
+    ctaNT, cucNT, cutNT, cuxNT, eseNT, fai, for, guh, guiNT and hixNT (dgz, eri, far and geb are under 1 and 2 above). 3
+    John 15, the peace and the greetings, is shown with 14, as in English numbering, in all but cpuNT and fai (3 above) and
+    cutNT (5 above). Revelation 12:18, the dragon standing on the shore, is shown with 13:1, as the KJV counts it, in dgz,
+    eri, far, for, geb and hixNT; cpuNT, fai, eseNT and guiNT join 12:17-18 (3 and 4 above); ctaNT, cucNT, cutNT, cuxNT and
+    guh have no 12:18 (6 above). Verses the source gives together are shown together, with the source's own numbers
+    beside them.
+
+**Held after reading, not imported:**
+
+- **crnNT (El Nayar Cora, CC BY-NC-ND 4.0).** It passed wave 8's automatic checks, but the words "Single Line Composer"
+  (or "Single line Composer", "single line composer", "Single Line Comp"), a leftover from the typesetting program, stand
+  in a paragraph after the words of twelve verses (2 Corinthians 11:7, 11:12, 11:24, Galatians 3:12, 6:15, 1 Peter 4:2,
+  5:4, 2 Peter 2:3, 2:9, 3:9, Revelation 6:3) or inside one (Revelation 14:8, before the angel's words), in the USFM
+  and in the plain-text file alike, so they would be shown as part of those verses. Shown as it is, a reader would meet
+  English printer's words as Scripture, and they can't be taken out under this licence. Worth telling the publisher.
+
+**Held at the screen, not imported:**
+
+- **Read at the screen and held:** dob (Dobu: "(1,4)" and "(1,14)" typed at the start of John 6:1 and 21:1), kgpNT
+  (Kaingang: after the grace, Revelation 22:21 runs on into a note of the translators about the New Testament, "Novo
+  Testamento"), dgc (Casiguran Dumagat Agta: the second half of a section title, set on a line of its own, stands as text
+  at the end of the verse before, as "... Bébe a Minangkébil Ni Jesus" at the end of Matthew 9:17, in 58 places by the
+  screen's count), gdn (Umanakaina: verse labels such as "(v14)" and "(v30)" typed into verses), gnwNT (Western
+  Bolivian Guaraní: a heading's references, "(Mt 26.14-16; Lc 22.3-6)", stand as text at the end of Mark 14:9), jvnNT
+  (Caribbean Javanese: an opening "(" stands under a heading after Mark 16:8, so it would be shown at the end of that
+  verse; it could come in later with Mark 16 left out, as wave 5 did for Helong, Lole and Tii), enq2 (Enga: Romans 14 runs to verse 26, the doxology given there, past the KJV's 23).
+- **Its files call its books a draft:** ebk (Eastern Bontok).
+- **Brackets in headings:** are (Western Arrarnta: in Mark 16 and before John 8; also English words such as "booking" and
+  "$50" inside verses, not read further), klv (Maskelynes: before Mark 16:9 and John 7:53).
+- **Screened only, the plain-text file differs from the USFM in at least one book** (in most, words the publisher sets
+  apart at a verse's start, such as the inscription on the cross or the song of Revelation 4:8, are missing from the
+  plain-text file: Matthew 27:37, Mark 15:26, Revelation 4:8, 17:5, 19:16; in others more differs; not read further): dad, dah, djkNT, dww, eskNT, gai, gam, gdr, ghs, gwiNT, gyrNT, hla, hot, hubNT, jicNT, kbcNT, kjeNT, kms, kpf,
+  kpw, kup, kvnNT.
+- **References typed into verses** (by the screen's count, not yet read): faa, khs, khz (and a few in gam and kms, above).
+- **Square brackets that don't close in the same verse** (by the screen's count, not yet read; often around Mark 16:9-20
+  or John 7:53-8:11): ctpNT, dikNT, ffm, gah, gaw, gvc, gvf, guoNT, gymNT, hnsNT, ikkNT, inb, kmk, knjNT, kpjNT, kto.
+- **Unusual marks in many verses, not yet read** (glossary "*", soft hyphens and the like): csoNT, daaNT, fuf, gngNT,
+  kenNT, ignNT.
+- **Clean at the screen, not yet taken** (for a later wave; each still needs the full checks): cubNT, hopNT, hto, huuNT,
+  ian, imo, jacNT, jivNT, kaqNT, kbh, kbm, kgkNT, kjs, kmo, kpx, ksj, kwd. To look at when they come up: the screen's
+  English-word count flagged cubNT, hto, huuNT, kbm and kjs, but the samples read are the languages' own words ("are",
+  "be", "were", and "note" inside a longer word); ian's copyright page names the language "Ngepma Kwundi (Iatmul)";
+  hopNT's headings are in English (left out, as headings are); jivNT, kpx and kwd give figures in brackets ("(5,000)").
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

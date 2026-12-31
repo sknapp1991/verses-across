@@ -86,7 +86,7 @@ Toma held after import, more held at the screen (docs/errata/ebible.md, "Shown a
 shown, Ipili and others held at the screen (docs/errata/ebible.md, "Shown as published, wave 3"). Wave 4: 14
 shown, Yabem held after import, Natügu and others at the screen (docs/errata/ebible.md, "Shown as published, wave 4"). Wave 5: 15
 shown (among them the six whose verses are divided into a and b), Ngindo and Ayautla Mazatec held after import, others at
-the screen (docs/errata/ebible.md, "Shown as published, wave 5"). Wave 6: 15 shown (all New Testaments), Garifuna held after import, others at the screen (docs/errata/ebible.md, "Shown as published, wave 6"). Wave 7: 15 shown (all New Testaments), Muinane and Balangao held after import (docs/errata/ebible.md, "Shown as published, wave 7"). Wave 8: 15 shown (all New Testaments), Kashinawa held after import (docs/errata/ebible.md, "Shown as published, wave 8").
+the screen (docs/errata/ebible.md, "Shown as published, wave 5"). Wave 6: 15 shown (all New Testaments), Garifuna held after import, others at the screen (docs/errata/ebible.md, "Shown as published, wave 6"). Wave 7: 15 shown (all New Testaments), Muinane and Balangao held after import (docs/errata/ebible.md, "Shown as published, wave 7"). Wave 8: 15 shown (all New Testaments), Kashinawa held after import (docs/errata/ebible.md, "Shown as published, wave 8"). Wave 9: 15 shown (all New Testaments) from a new screen of 90, El Nayar Cora held after reading, others at the screen (docs/errata/ebible.md, "Shown as published, wave 9").
 
 ## Pilot: five imported, every check from the 382eaf623 batch
 

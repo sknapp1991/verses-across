@@ -363,6 +363,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Iroaquerari Itioncacaantaqueca Aapani Irioshi: Tsavetacoquerica Amajirote Jesoquirishito | Caquinte | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cotNT](https://ebible.org/Scriptures/details.php?id=cotNT) |
 | Kameethari Ñaantsi: ikenkitha-takoitziri awinkatharite Jesucristo; Owakerari aapatziya-wakagaantsi | Ucayali-Yurúa Ashéninka | 2000 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cpbNT](https://ebible.org/Scriptures/details.php?id=cpbNT) |
 | KAMIITHARI ÑAANTSI | Ajyíninka Apurucayali | 2000 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cpcNT](https://ebible.org/Scriptures/details.php?id=cpcNT) |
+| KAMEETHARI ÑAANTSI: Iñaaventaitzirira Avinkatharite Jesucristo | Pichis Ashéninka | 2008 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cpuNT](https://ebible.org/Scriptures/details.php?id=cpuNT) |
+| Chaʼ tsoʼo nu nchcuiʼ jiʼi̱ Jesucristo nu xuʼna na | Tataltepec Chatino | 1981 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ctaNT](https://ebible.org/Scriptures/details.php?id=ctaNT) |
+| Jau²³ hm²³ i⁴ra³tya²³ nei² quieh¹ re¹ Jesucristo quian⁴-¹ | Usila Chinantec | 1983 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cucNT](https://ebible.org/Scriptures/details.php?id=cucNT) |
+| El Nuevo Testamento: Cuicateco de Teutila | Teutila Cuicatec | 1972 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cutNT](https://ebible.org/Scriptures/details.php?id=cutNT) |
+| Nduudu nʼdai yeⁿʼe Ndyuūs yeⁿʼe cuicateco yeⁿʼe Tepeuxila | Tepeuxila Cuicatec | 1974 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [cuxNT](https://ebible.org/Scriptures/details.php?id=cuxNT) |
+| Daga New Testament | Daga | 2004 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [dgz](https://ebible.org/Scriptures/details.php?id=dgz) |
+| ITOU NOMO HILOU BEELE | Ogea | 2013 | Wycliffe Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [eri](https://ebible.org/Scriptures/details.php?id=eri) |
+| Eyacuiñajjija Esohui | Ese Ejja | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [eseNT](https://ebible.org/Scriptures/details.php?id=eseNT) |
+| GOT WENG ABEM Alokso Abino Kalin | Faiwol | 1995 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [fai](https://ebible.org/Scriptures/details.php?id=fai) |
+| Farongoe Lea Ana Fataleka | Fataleka | 2017 | SITAG | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [far](https://ebible.org/Scriptures/details.php?id=far) |
+| Fore New Testament | Fore | 1974 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [for](https://ebible.org/Scriptures/details.php?id=for) |
+| Fhe Bakɨmen Kaman Kameŋ | Kire | 2004 | Pioneer Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [geb](https://ebible.org/Scriptures/details.php?id=geb) |
+| Dios pejumelivaisibaxuto pejanalivaisibaxuto | Guahibo | 2011 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [guh](https://ebible.org/Scriptures/details.php?id=guh) |
+| Nuevo Testamento Guaraní Pe | Eastern Bolivian Guaraní | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [guiNT](https://ebible.org/Scriptures/details.php?id=guiNT) |
+| Khoryenkom Karyehtanà | Hixkaryána | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [hixNT](https://ebible.org/Scriptures/details.php?id=hixNT) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -713,6 +728,20 @@ lines, and its credit gives both, as the page does. Ozumacín Chinantec's title 
 holds only the New Testament. None calls itself a draft and no page adds terms beyond the licence. Everything said above
 for the pilot holds for these. Held back (docs/errata/ebible.md says why): Kashinawa (its Philippians 1:19 gives nearly
 all of 1:20's words, and 1:20 gives them again).
+
+**Shown as published, wave 9 (CC BY-NC-ND 4.0 and CC BY-ND 4.0).** The fifteen rows from KAMEETHARI ÑAANTSI down were
+added on 2026-12-31 under the same rule, each the only text in its language on eBible.org, and each the New Testament
+only. Each licence was read on the version's eBible.org copyright page and again on the copr.htm inside its USFM download
+(the same text): Ogea's and Fataleka's are Creative Commons Attribution-No Derivatives 4.0, which we use
+non-commercially anyway, and the other thirteen are Creative Commons Attribution-Noncommercial-No Derivatives 4.0 (the
+Wycliffe pages of Pichis Ashéninka, Tataltepec Chatino, Usila Chinantec, Teutila Cuicatec, Tepeuxila Cuicatec, Ese Ejja,
+Guahibo, Eastern Bolivian Guaraní and Hixkaryána also carry the older 3.0 statement that allows porting "to different
+file formats"). Faiwol's copyright is the Bible Society of Papua New Guinea's, Fore's Biblica's and Kire's Pioneer Bible
+Translators' (published by the Bible Society of Papua New Guinea, its page says); Fataleka's translation is credited to
+SITAG. Pichis Ashéninka's page cuts one of its copyright lines short ("All rights rese"), and its credit copies the line
+as it stands, marked "(cut short on the page)". None calls itself a draft and no page adds terms beyond the licence. Everything said above for the pilot
+holds for these. Held back (docs/errata/ebible.md says why): El Nayar Cora (the words "Single Line Composer", a
+typesetting leftover, stand inside twelve of its verses).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

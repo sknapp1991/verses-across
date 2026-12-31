@@ -276,3 +276,25 @@ them. Every book of each is identical to the publisher's USFM (whitespace ignore
 every cell the map moves, joins or labels holds exactly the USFM verses sent to it. Kashinawa was imported and held (its
 Philippians 1:19 gives nearly all of 1:20's words, and 1:20 gives them again). docs/errata/ebible.md ("Shown as
 published, wave 8") lists each, with what was found. No fluent reader has checked any of them.
+
+## Wave 9 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org, each the New Testament only, thirteen under CC BY-NC-ND
+4.0 and two under CC BY-ND 4.0 (Ogea and Fataleka; flagged `nd`): Pichis Ashéninka, Tataltepec Chatino, Usila Chinantec,
+Teutila Cuicatec, Tepeuxila Cuicatec, Daga, Ogea, Ese Ejja, Faiwol, Fataleka, Fore, Kire, Guahibo, Eastern Bolivian
+Guaraní and Hixkaryána. Wave 6's list of texts clean at its screen was used up, so ninety new candidates were screened
+first, the way wave 6's were (every book of eBible.org's plain-text file against the publisher's USFM, before import,
+with counts of divided verses, printed numbers, typed references, unusual marks, unbalanced brackets, brackets in
+headings, words under a heading after a verse, open note marks, and now English words inside verses); the fifteen taken
+have none of these. 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their words in every one
+before the maps were written (Daga gives the greetings in 2 Corinthians 13:12, shown as 13:12-13, and the grace in the
+verse it numbers 13:13-14; Ogea, Fataleka and Kire end 2 Corinthians at 13:13). Four carry closing lines in a book's last
+verse (Ese Ejja in every book, Fore in twenty letters, Tataltepec Chatino and Tepeuxila Cuicatec), and Teutila Cuicatec
+and Eastern Bolivian Guaraní one each that may be one: all are shown with that verse as the source gives them and said
+so in their notes; Fore keeps round brackets around Mark 16:9-20, John 8:1-11 and other verses most modern
+translations leave out, with no note to explain them, and its reader note says so. Every book of each is identical to the
+publisher's USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins or labels holds
+exactly the USFM verses sent to it. El Nayar Cora, left over from wave 8, was held after reading (the words "Single Line
+Composer", a typesetting leftover, stand inside twelve of its verses), and others at the screen. docs/errata/ebible.md
+("Shown as published, wave 9") lists each, with what was found, and seventeen more clean at the screen for a later wave.
+No fluent reader has checked any of them.

@@ -1331,6 +1331,36 @@
   ],
   "cot-wbt": [
    "act 5:12~jhn 10:23"
+  ],
+  "cut-wbt": [
+   "luk 18:33~luk 9:22",
+   "rom 7:23~rom 7:25"
+  ],
+  "dgz-wbt": [
+   "mat 10:38~mat 16:24",
+   "act 2:8~act 2:10"
+  ],
+  "ese-wbt": [
+   "heb 10:4~heb 9:14"
+  ],
+  "fai-bspng": [
+   "act 23:13~act 23:21"
+  ],
+  "for-biblica": [
+   "luk 5:37~luk 5:38"
+  ],
+  "guh-wbt": [
+   "mrk 4:5~mrk 4:16"
+  ],
+  "gui-wbt": [
+   "1co 12:12~rom 12:4",
+   "mat 6:25~mat 6:31",
+   "mat 25:16~mat 25:17",
+   "luk 22:34~luk 22:61"
+  ],
+  "hix-wbt": [
+   "act 3:11~jhn 10:23",
+   "act 22:6~act 26:13"
   ]
  },
  "known": {
