@@ -1,0 +1,308 @@
+id	at	kind	here	source	note
+VA-SAN0002	2:1:1	here	say	part	
+VA-SAN0002	2:1:6	here	say	part	
+VA-SAN0002	2:2:0	here	say	part	
+VA-SAN0002	2:4:1	here	say	part	
+VA-SAN0002	2:9:1	here	say	part	
+VA-SAN0002	2:9:2	here	say	part	
+VA-SAN0002	2:9:9	here	say	part	
+VA-SAN0002	2:10:0	here	say	part	
+VA-SAN0002	2:11:0	here	say	part	
+VA-SAN0002	2:18:3	here	say	part	
+VA-SAN0002	2:25:0	here	call	part	is called
+VA-SAN0002	2:48:11	here	call	part	is called
+VA-SAN0002	2:54:1	here	say	part	
+VA-SAN0002	2:55:0	here	say	part	
+VA-SAN0002	2:55:7	here	call	part	is called
+VA-SAN0002	2:56:4	here	call	part	is called
+VA-SAN0002	1:1:2	here	say	part	
+VA-SAN0002	1:2:1	here	say	part	
+VA-SAN0002	1:21:5	here	say	part	
+VA-SAN0002	1:24:1	here	say	part	
+VA-SAN0002	1:24:2	here	say	part	
+VA-SAN0002	1:25:4	here	say	part	
+VA-SAN0002	1:28:4	here	say	part	
+VA-SAN0002	1:47:1	here	say	part	
+VA-SAN0002	1:47:2	here	say	part	
+VA-SAN0002	3:1:1	here	say	part	
+VA-SAN0002	3:3:0	here	say	part	
+VA-SAN0002	3:6:9	here	call	part	is called
+VA-SAN0002	3:10:3	here	say	part	
+VA-SAN0002	3:36:1	here	say	part	
+VA-SAN0002	3:37:0	here	say	part	
+VA-SAN0002	3:40:2	here	say	part	
+VA-SAN0002	4:1:0	here	say	part	
+VA-SAN0002	4:4:1	here	say	part	
+VA-SAN0002	4:5:0	here	say	part	
+VA-SAN0002	5:1:1	here	say	part	
+VA-SAN0002	5:2:0	here	say	part	
+VA-SAN0002	6:1:0	here	say	part	
+VA-SAN0002	6:3:2	here	call	part	is called
+VA-SAN0002	6:3:6	here	call	part	is called
+VA-SAN0002	6:4:6	here	call	part	is called
+VA-SAN0002	6:8:4	here	call	part	is called
+VA-SAN0002	6:18:6	here	call	part	is called
+VA-SAN0002	6:33:1	here	say	part	
+VA-SAN0002	6:35:0	here	say	part	
+VA-SAN0002	6:37:1	here	say	part	
+VA-SAN0002	6:40:0	here	say	part	
+VA-SAN0004	*	one-sense			so and thus one sense
+VA-SAN0020	*	one-sense			same sense
+VA-SAN0024	2:2:5	here	practise	part	anarya-justa: practised by the ignoble
+VA-SAN0042	*	one-sense			same sense
+VA-SAN0070	*	one-sense			both emphatic
+VA-SAN0128	*	one-sense			same sense
+VA-SAN0149	2:13:6	here	steadfast	part	Besant: steadfast
+VA-SAN0149	2:15:7	here	steadfast	part	Besant: steadfast
+VA-SAN0162	*	one-sense			same sense
+VA-SAN0184	2:17:8	here	cause	new	MW: cause, effect
+VA-SAN0184	2:33:5	here	do	part	
+VA-SAN0184	2:37:11	here	make	part	
+VA-SAN0184	2:38:2	here	make	part	
+VA-SAN0184	2:48:1	here	do	part	
+VA-SAN0184	1:1:9	here	do	part	
+VA-SAN0184	1:38:4	here	cause	new	MW: cause, effect
+VA-SAN0184	1:39:4	here	cause	new	MW: cause, effect
+VA-SAN0184	1:45:3	here	do	part	
+VA-SAN0184	3:8:1	here	do	part	
+VA-SAN0184	3:17:6	here	do	part	
+VA-SAN0184	3:18:2	here	do	part	
+VA-SAN0184	3:19:2	here	do	part	
+VA-SAN0184	3:20:5	here	do	part	
+VA-SAN0184	3:21:5	here	make	part	
+VA-SAN0184	3:22:3	here	do	part	
+VA-SAN0184	3:24:3	here	do	part	
+VA-SAN0184	3:25:3	here	do	part	
+VA-SAN0184	3:25:5	here	do	part	
+VA-SAN0184	3:27:1	here	do	part	
+VA-SAN0184	3:33:9	here	do	part	
+VA-SAN0184	4:15:2	here	do	part	
+VA-SAN0184	4:15:6	here	do	part	
+VA-SAN0184	4:15:11	here	do	part	
+VA-SAN0184	4:20:6	here	do	part	
+VA-SAN0184	4:21:5	here	do	part	
+VA-SAN0184	4:22:6	here	do	part	
+VA-SAN0184	4:37:1	here	make	part	
+VA-SAN0184	4:37:4	here	make	part	
+VA-SAN0184	5:7:5	here	do	part	
+VA-SAN0184	5:8:1	here	do	part	
+VA-SAN0184	5:10:4	here	do	part	
+VA-SAN0184	5:11:6	here	do	part	
+VA-SAN0184	5:13:9	here	do	part	
+VA-SAN0184	5:27:0	here	make	part	
+VA-SAN0184	5:27:5	here	make	part	
+VA-SAN0184	6:1:3	here	do	part	
+VA-SAN0184	6:1:5	here	do	part	
+VA-SAN0184	6:12:2	here	make	part	
+VA-SAN0184	6:25:5	here	make	part	
+VA-SAN0190	*	one-sense			same sense
+VA-SAN0210	*	one-sense			same sense
+VA-SAN0214	2:22:6	here	other	part	
+VA-SAN0214	4:4:2	here	later	part	later was your birth
+VA-SAN0214	4:25:0	here	other	part	
+VA-SAN0214	4:25:4	here	other	part	
+VA-SAN0214	4:27:2	here	other	part	
+VA-SAN0214	4:28:1	here	other	part	
+VA-SAN0214	4:29:4	here	other	part	
+VA-SAN0214	4:30:0	here	other	part	
+VA-SAN0214	6:22:2	here	other	part	
+VA-SAN0232	*	one-sense			same sense
+VA-SAN0233	2:26:0	here	but	part	atha ca: but if
+VA-SAN0233	2:33:0	here	but	part	atha cet: but if
+VA-SAN0233	1:20:0	here	then	def	
+VA-SAN0233	1:26:1	here	and	new	MW: copulative, and
+VA-SAN0233	3:36:2	here	now	part	opens a question
+VA-SAN0233	4:35:7	here	and also	new	atho = atha u
+VA-SAN0252	2:31:3	here	shrink from	part	should not waver
+VA-SAN0253	*	one-sense			same sense
+VA-SAN0265	2:33:6	here	then	part	
+VA-SAN0265	2:36:5	here	than that	part	
+VA-SAN0265	2:38:5	here	then	part	
+VA-SAN0265	1:13:0	here	then	part	
+VA-SAN0265	1:14:0	here	then	part	
+VA-SAN0265	6:22:6	here	than that	part	
+VA-SAN0265	6:26:4	here	from there	part	tatas tatas: from each
+VA-SAN0265	6:43:7	here	then	part	
+VA-SAN0265	6:45:3	here	then	part	
+VA-SAN0272	*	one-sense			same sense
+VA-SAN0284	*	one-sense			same sense
+VA-SAN0288	*	one-sense			same sense
+VA-SAN0300	*	one-sense			same sense
+VA-SAN0303	2:40:1	here	reverse	part	no loss, no setback
+VA-SAN0309	2:41:1	here	one	part	
+VA-SAN0309	3:2:5	here	one	part	
+VA-SAN0309	5:1:9	here	one	part	
+VA-SAN0309	5:4:5	here	one	part	
+VA-SAN0309	5:5:5	here	one	part	
+VA-SAN0309	6:31:3	here	one	part	
+VA-SAN0316	*	one-sense			same sense
+VA-SAN0330	2:43:4	here	obtaining	part	attaining enjoyment and lordship
+VA-SAN0330	4:17:10	here	way, course	part	
+VA-SAN0330	4:29:5	here	going	part	movement of the breaths
+VA-SAN0330	6:37:8	here	way, course	part	end, goal
+VA-SAN0330	6:45:6	here	way, course	part	the supreme goal
+VA-SAN0333	*	one-sense			same sense
+VA-SAN0335	2:44:6	here	fix	part	not fixed in samadhi
+VA-SAN0335	2:64:2	here	be governed	part	vidheyatman: self-governed
+VA-SAN0353	2:47:5	here	motive	part	
+VA-SAN0353	2:49:7	here	motive	part	
+VA-SAN0353	1:35:6	here	for the sake of	new	abl. hetoh
+VA-SAN0359	*	one-sense			same sense
+VA-SAN0368	*	one-sense			same sense
+VA-SAN0375	*	one-sense			same sense
+VA-SAN0376	*	one-sense			same sense
+VA-SAN0380	2:53:3	here	be firm	part	established, steady
+VA-SAN0380	2:54:2	here	be firm	part	established, steady
+VA-SAN0380	2:54:7	here	be firm	part	established, steady
+VA-SAN0380	2:55:7	here	be firm	part	established, steady
+VA-SAN0380	2:56:4	here	be firm	part	established, steady
+VA-SAN0380	2:72:7	here	to stay	def	remaining
+VA-SAN0380	1:14:4	here	stand	part	standing
+VA-SAN0380	1:26:0	here	stand	part	standing
+VA-SAN0380	3:5:4	here	to stay	def	remaining
+VA-SAN0380	5:19:5	here	be firm	part	established, steady
+VA-SAN0380	5:19:13	here	be firm	part	established, steady
+VA-SAN0380	5:20:7	here	be firm	part	established, steady
+VA-SAN0380	6:10:4	here	to stay	def	remaining
+VA-SAN0380	6:14:2	here	be firm	part	established, steady
+VA-SAN0380	6:21:7	here	be firm	part	established, steady
+VA-SAN0380	6:22:7	here	be firm	part	established, steady
+VA-SAN0380	6:31:0	here	to stay	def	remaining
+VA-SAN0385	*	one-sense			same sense
+VA-SAN0394	*	one-sense			same sense
+VA-SAN0397	2:56:4	here	sage	part	
+VA-SAN0397	2:69:12	here	sage	part	
+VA-SAN0397	5:6:4	here	sage	part	
+VA-SAN0397	5:28:0	here	sage	part	
+VA-SAN0397	6:3:0	here	sage	part	
+VA-SAN0398	2:57:1	here	everywhere	part	
+VA-SAN0398	6:29:5	here	everywhere	part	
+VA-SAN0398	6:30:3	here	everywhere	part	
+VA-SAN0398	6:32:1	here	everywhere	part	
+VA-SAN0405	*	one-sense			same sense
+VA-SAN0420	*	one-sense			same sense
+VA-SAN0421	*	one-sense			same sense
+VA-SAN0431	*	one-sense			same sense
+VA-SAN0439	*	one-sense			same sense
+VA-SAN0443	*	one-sense			same sense
+VA-SAN0448	*	one-sense			same sense
+VA-SAN0451	*	one-sense			same sense
+VA-SAN0455	*	one-sense			same sense
+VA-SAN0464	2:72:1	here	relating to Brahman	part	brahmi sthiti
+VA-SAN0470	*	one-sense			same sense
+VA-SAN0534	*	one-sense			same sense
+VA-SAN0551	*	one-sense			same sense
+VA-SAN0574	*	one-sense			same sense
+VA-SAN0591	1:20:5	here	raise	part	raising the bow
+VA-SAN0591	1:45:8	here	prepare	part	ready to kill
+VA-SAN0615	1:27:5	here	relative	part	kinsmen
+VA-SAN0615	6:5:4	here	friend	part	the self is its own friend
+VA-SAN0615	6:6:0	here	friend	part	the self is its own friend
+VA-SAN0615	6:9:0	here	relative	part	kinsmen
+VA-SAN0617	1:28:6	here	people	part	svajana: own people
+VA-SAN0617	1:31:9	here	people	part	svajana: own people
+VA-SAN0617	1:37:4	here	people	part	svajana: own people
+VA-SAN0617	1:45:8	here	people	part	svajana: own people
+VA-SAN0617	3:21:2	here	person	part	itaro janah
+VA-SAN0631	1:30:7	here	reel	part	the mind reels
+VA-SAN0653	*	one-sense			same sense
+VA-SAN0674	*	one-sense			same sense
+VA-SAN0699	*	one-sense			same sense
+VA-SAN0705	*	one-sense			same sense
+VA-SAN0721	*	one-sense			same sense
+VA-SAN0722	3:5:9	here	primal matter	part	gunas of prakriti
+VA-SAN0722	3:27:0	here	primal matter	part	gunas of prakriti
+VA-SAN0722	3:29:0	here	primal matter	part	gunas of prakriti
+VA-SAN0722	3:33:3	here	nature	part	one's own nature
+VA-SAN0722	3:33:4	here	nature	part	one's own nature
+VA-SAN0722	4:6:4	here	nature	part	one's own nature
+VA-SAN0726	*	one-sense			same sense
+VA-SAN0734	*	one-sense			same sense
+VA-SAN0737	*	one-sense			same sense
+VA-SAN0750	*	one-sense			same sense
+VA-SAN0760	*	one-sense			origin, noun and compound use
+VA-SAN0761	3:15:1	here	the Veda	part	Sankara: brahma = Veda
+VA-SAN0761	3:15:3	here	the Veda	part	Sankara: brahma = Veda
+VA-SAN0761	3:15:5	here	Brahman	part	
+VA-SAN0761	4:24:0	here	Brahman	part	
+VA-SAN0761	4:24:1	here	Brahman	part	
+VA-SAN0761	4:24:2	here	Brahman	part	
+VA-SAN0761	4:24:5	here	Brahman	part	
+VA-SAN0761	4:24:8	here	Brahman	part	
+VA-SAN0761	4:25:4	here	Brahman	part	
+VA-SAN0761	4:31:2	here	Brahman	part	
+VA-SAN0761	5:6:4	here	Brahman	part	
+VA-SAN0761	5:10:0	here	Brahman	part	
+VA-SAN0761	5:19:10	here	Brahman	part	
+VA-SAN0761	5:19:11	here	Brahman	part	
+VA-SAN0761	5:20:6	here	Brahman	part	
+VA-SAN0761	5:21:4	here	Brahman	part	
+VA-SAN0761	5:24:4	here	Brahman	part	
+VA-SAN0761	5:24:5	here	Brahman	part	
+VA-SAN0761	5:25:1	here	Brahman	part	
+VA-SAN0761	5:26:4	here	Brahman	part	
+VA-SAN0761	6:27:6	here	Brahman	part	
+VA-SAN0761	6:28:5	here	Brahman	part	
+VA-SAN0761	6:38:5	here	Brahman	part	
+VA-SAN0764	*	one-sense			same sense
+VA-SAN0771	*	one-sense			same sense
+VA-SAN0782	3:20:2	here	stand on, remain in	part	reached perfection
+VA-SAN0782	4:42:5	here	resort to	part	yogam atistha
+VA-SAN0782	5:4:5	here	stand on, remain in	part	established in one
+VA-SAN0782	6:31:3	here	stand on, remain in	part	established in unity
+VA-SAN0784	*	one-sense			lokasamgraha, one sense
+VA-SAN0787	*	one-sense			same sense
+VA-SAN0789	*	one-sense			same sense
+VA-SAN0800	3:26:4	here	delight in	part	causative: make delight in
+VA-SAN0815	*	one-sense			same sense
+VA-SAN0820	*	one-sense			same sense
+VA-SAN0823	*	one-sense			same sense
+VA-SAN0841	*	one-sense			same sense
+VA-SAN0848	*	one-sense			same sense
+VA-SAN0855	*	one-sense			same sense
+VA-SAN0861	*	one-sense			same sense
+VA-SAN0866	*	one-sense			same sense
+VA-SAN0870	*	one-sense			same sense
+VA-SAN0883	*	one-sense			same sense
+VA-SAN0894	*	one-sense			same sense
+VA-SAN0899	*	one-sense			same sense
+VA-SAN0913	*	one-sense			same sense
+VA-SAN0921	4:25:0	here	sacred to the gods	part	sacrifice to the gods
+VA-SAN0927	4:28:0	here	wealth	part	Besant: sacrifice of wealth
+VA-SAN0927	4:33:0	here	material	part	Besant: of any objects
+VA-SAN0930	*	one-sense			same sense
+VA-SAN0935	4:29:7	here	intent on	part	solely devoted to
+VA-SAN0935	5:17:0	here	intent on	part	solely devoted to
+VA-SAN0935	5:28:0	here	intent on	part	solely devoted to
+VA-SAN0944	*	one-sense			same sense
+VA-SAN0949	*	one-sense			same sense
+VA-SAN0957	*	one-sense			same sense
+VA-SAN0964	*	one-sense			same sense
+VA-SAN0973	4:42:1	here	the heart	new	seated in the heart
+VA-SAN1004	*	one-sense			same sense
+VA-SAN1017	*	one-sense			same sense
+VA-SAN1025	*	one-sense			same sense
+VA-SAN1030	*	one-sense			same sense
+VA-SAN1040	5:23:6	here	impulse	part	impulse of desire and anger
+VA-SAN1049	*	one-sense			same sense
+VA-SAN1063	*	one-sense			same sense
+VA-SAN1074	*	one-sense			composing the mind, one sense
+VA-SAN1080	6:8:6	here	gold	part	clod, stone and gold
+VA-SAN1087	*	one-sense			same sense
+VA-SAN1094	*	one-sense			same sense
+VA-SAN1099	*	one-sense			same sense
+VA-SAN1106	*	one-sense			same sense
+VA-SAN1115	*	one-sense			same sense
+VA-SAN1121	*	one-sense			same sense
+VA-SAN1126	*	one-sense			same sense
+VA-SAN1130	*	one-sense			same sense
+VA-SAN1138	*	one-sense			same sense
+VA-SAN1141	*	one-sense			same sense
+VA-SAN1146	6:28:4	here	easily	part	
+VA-SAN1151	*	one-sense			same sense
+VA-SAN1160	*	one-sense			same sense
+VA-SAN1167	*	one-sense			same sense
+VA-SAN1172	6:40:3	here	in the next world	part	neither here nor there
+VA-SAN1180	*	one-sense			same sense
+VA-SAN1188	*	one-sense			same sense
+#DONE entries=123 one_sense=90 several=33 here_lines=216

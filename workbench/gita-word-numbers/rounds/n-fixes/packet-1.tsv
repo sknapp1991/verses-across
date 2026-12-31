@@ -1,0 +1,378 @@
+at	word	kind	id	lemma	general_meaning	here_now
+2:1:2	तं	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:1:5	विषीदन्तमिदं	pronoun	VA-SAN0012	idam	this	
+2:2:1	कुतस्त्वा	pronoun	VA-SAN0018	tvad	you	
+2:2:2	कश्मलमिदं	pronoun	VA-SAN0012	idam	this	
+2:3:5	नैतत्त्वय्युपपद्यते	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+2:3:5	नैतत्त्वय्युपपद्यते	pronoun	VA-SAN0018	tvad	you	
+2:4:3	भीष्ममहं	pronoun	VA-SAN0046	mad	I	
+2:6:1	चैतद्विद्मः	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+2:6:2	कतरन्नो	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+2:6:8	नो	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+2:6:10	यानेव	pronoun	VA-SAN0082	yad	who; which	who
+2:6:14	तेऽवस्थिताः	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:7:2	त्वां	pronoun	VA-SAN0018	tvad	you	
+2:7:3	धर्मसम्मूढचेताः	loaded	VA-SAN0092	dharma	duty; right way	duty
+2:7:4	यच्छ्रेयः	pronoun	VA-SAN0082	yad	who; which	which
+2:7:7	तन्मे	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:7:7	तन्मे	pronoun	VA-SAN0046	mad	I	
+2:7:8	शिष्यस्तेऽहं	pronoun	VA-SAN0018	tvad	you	
+2:7:8	शिष्यस्तेऽहं	pronoun	VA-SAN0046	mad	I	
+2:7:10	मां	pronoun	VA-SAN0046	mad	I	
+2:7:11	त्वां	pronoun	VA-SAN0018	tvad	you	
+2:8:3	ममापनुद्याद्यच्छोकमुच्छोषणमिन्द्रियाणाम्	pronoun	VA-SAN0046	mad	I	
+2:8:3	ममापनुद्याद्यच्छोकमुच्छोषणमिन्द्रियाणाम्	pronoun	VA-SAN0082	yad	who; which	which
+2:10:0	तमुवाच	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:10:5	विषीदन्तमिदं	pronoun	VA-SAN0012	idam	this	
+2:11:1	अशोच्यानन्वशोचस्त्वं	pronoun	VA-SAN0018	tvad	you	
+2:12:1	त्वेवाहं	pronoun	VA-SAN0046	mad	I	
+2:12:5	त्वं	pronoun	VA-SAN0018	tvad	you	
+2:12:6	नेमे	pronoun	VA-SAN0012	idam	this	
+2:12:13	वयमतः	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+2:13:0	देहिनोऽस्मिन्यथा	pronoun	VA-SAN0012	idam	this	
+2:14:3	आगमापायिनोऽनित्यास्तांस्तितिक्षस्व	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:15:0	यं	pronoun	VA-SAN0082	yad	who; which	who
+2:15:3	व्यथयन्त्येते	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+2:15:4	पुरुषं	loaded	VA-SAN0165	puruṣa	man	
+2:15:5	पुरुषर्षभ	loaded	VA-SAN0165	puruṣa	man	
+2:15:8	सोऽमृतत्वाय	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:16:7	दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः	pronoun	VA-SAN0012	idam	this	
+2:17:2	तद्विद्धि	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:17:3	येन	pronoun	VA-SAN0082	yad	who; which	which
+2:17:4	सर्वमिदं	pronoun	VA-SAN0012	idam	this	
+2:17:6	विनाशमव्ययस्यास्य	pronoun	VA-SAN0012	idam	this	
+2:18:1	इमे	pronoun	VA-SAN0012	idam	this	
+2:19:0	य	pronoun	VA-SAN0082	yad	who; which	who
+2:19:1	एनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:19:4	यश्चैनं	pronoun	VA-SAN0082	yad	who; which	who
+2:19:4	यश्चैनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:19:8	तौ	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:19:11	नायं	pronoun	VA-SAN0012	idam	this	
+2:20:4	कदाचिन्नायं	pronoun	VA-SAN0012	idam	this	
+2:20:12	शाश्वतोऽयं	pronoun	VA-SAN0012	idam	this	
+2:21:2	य	pronoun	VA-SAN0082	yad	who; which	who
+2:21:3	एनमजमव्ययम्	pronoun	VA-SAN0192	enad	him; her; it	him
+2:21:5	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:21:6	पुरुषः	loaded	VA-SAN0165	puruṣa	man	
+2:21:8	कं	pronoun	VA-SAN0206	ka	who; what	who
+2:21:11	कम्	pronoun	VA-SAN0206	ka	who; what	who
+2:23:0	नैनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:23:3	नैनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:23:7	चैनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:24:0	अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य	pronoun	VA-SAN0012	idam	this	
+2:24:0	अच्छेद्योऽयमदाह्योऽयमक्लेद्योऽशोष्य	pronoun	VA-SAN0012	idam	this	
+2:24:5	स्थाणुरचलोऽयं	pronoun	VA-SAN0012	idam	this	
+2:25:0	अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते	pronoun	VA-SAN0012	idam	this	
+2:25:0	अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते	pronoun	VA-SAN0012	idam	this	
+2:25:0	अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते	pronoun	VA-SAN0012	idam	this	
+2:25:2	विदित्वैनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:26:1	चैनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:26:8	त्वं	pronoun	VA-SAN0018	tvad	you	
+2:26:10	नैनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:27:9	त्वं	pronoun	VA-SAN0018	tvad	you	
+2:28:6	का	pronoun	VA-SAN0206	ka	who; what	what
+2:29:1	कश्चिदेनमाश्चर्यवद्वदति	pronoun	VA-SAN0192	enad	him; her; it	him
+2:29:4	आश्चर्यवच्चैनमन्यः	pronoun	VA-SAN0192	enad	him; her; it	him
+2:29:6	श्रुत्वाऽप्येनं	pronoun	VA-SAN0192	enad	him; her; it	him
+2:30:1	नित्यमवध्योऽयं	pronoun	VA-SAN0012	idam	this	
+2:30:8	त्वं	pronoun	VA-SAN0018	tvad	you	
+2:33:1	चेत्त्वमिमं	pronoun	VA-SAN0018	tvad	you	
+2:33:1	चेत्त्वमिमं	pronoun	VA-SAN0012	idam	this	
+2:34:4	तेऽव्ययाम्	pronoun	VA-SAN0018	tvad	you	
+2:35:2	त्वां	pronoun	VA-SAN0018	tvad	you	
+2:35:4	येषां	pronoun	VA-SAN0082	yad	who; which	who
+2:35:6	त्वं	pronoun	VA-SAN0018	tvad	you	
+2:36:2	तवाहिताः	pronoun	VA-SAN0018	tvad	you	
+2:36:3	निन्दन्तस्तव	pronoun	VA-SAN0018	tvad	you	
+2:36:8	किम्	pronoun	VA-SAN0206	ka	who; what	what
+2:39:0	एषा	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+2:39:1	तेऽभिहिता	pronoun	VA-SAN0018	tvad	you	
+2:39:3	बुद्धिर्योगे	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+2:39:4	त्विमां	pronoun	VA-SAN0012	idam	this	
+2:39:8	यया	pronoun	VA-SAN0082	yad	who; which	which
+2:39:10	कर्मबन्धं	loaded	VA-SAN0298	karman	act; action	
+2:40:4	स्वल्पमप्यस्य	pronoun	VA-SAN0012	idam	this	
+2:40:5	धर्मस्य	loaded	VA-SAN0092	dharma	duty; right way	practice
+2:42:0	यामिमां	pronoun	VA-SAN0082	yad	who; which	which
+2:42:0	यामिमां	pronoun	VA-SAN0012	idam	this	
+2:43:0	कामात्मानः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+2:43:2	जन्मकर्मफलप्रदाम्	loaded	VA-SAN0298	karman	act; action	
+2:44:1	तयाऽपहृतचेतसाम्	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:46:6	ब्राह्मणस्य	loaded	VA-SAN0350	brāhmaṇa	brahmin; knower of Brahman	brahmin
+2:47:0	कर्मण्येवाधिकारस्ते	loaded	VA-SAN0298	karman	act; action	
+2:47:0	कर्मण्येवाधिकारस्ते	pronoun	VA-SAN0018	tvad	you	
+2:47:5	कर्मफलहेतुर्भूर्मा	loaded	VA-SAN0298	karman	act; action	
+2:47:6	ते	pronoun	VA-SAN0018	tvad	you	
+2:48:0	योगस्थः	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+2:48:2	कर्माणि	loaded	VA-SAN0298	karman	act; action	
+2:48:10	योग	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+2:49:2	कर्म	loaded	VA-SAN0298	karman	act; action	
+2:49:3	बुद्धियोगाद्धनञ्जय	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+2:50:4	तस्माद्योगाय	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+2:50:6	योगः	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+2:50:7	कर्मसु	loaded	VA-SAN0298	karman	act; action	
+2:51:0	कर्मजं	loaded	VA-SAN0298	karman	act; action	
+2:52:1	ते	pronoun	VA-SAN0018	tvad	you	
+2:53:1	ते	pronoun	VA-SAN0018	tvad	you	
+2:53:7	योगमवाप्स्यसि	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+2:54:3	का	pronoun	VA-SAN0206	ka	who; what	what
+2:54:8	किं	pronoun	VA-SAN0206	ka	who; what	what
+2:54:10	किमासीत	pronoun	VA-SAN0386	kim	what; how; why	how
+2:54:12	किम्	pronoun	VA-SAN0386	kim	what; how; why	how
+2:55:5	आत्मन्येवात्मना	loaded	VA-SAN0322	ātman	self; soul; mind	self
+2:55:5	आत्मन्येवात्मना	loaded	VA-SAN0322	ātman	self; soul; mind	self
+2:57:0	यः	pronoun	VA-SAN0082	yad	who; which	who
+2:57:1	सर्वत्रानभिस्नेहस्तत्तत्प्राप्य	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:57:1	सर्वत्रानभिस्नेहस्तत्तत्प्राप्य	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:57:6	तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:58:2	चायं	pronoun	VA-SAN0012	idam	this	
+2:58:5	इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:59:5	रसोऽप्यस्य	pronoun	VA-SAN0012	idam	this	
+2:60:3	पुरुषस्य	loaded	VA-SAN0165	puruṣa	man	
+2:61:0	तानि	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:61:5	मत्परः	pronoun	VA-SAN0046	mad	I	
+2:61:8	यस्येन्द्रियाणि	pronoun	VA-SAN0082	yad	who; which	who
+2:61:9	तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:62:2	सङ्गस्तेषूपजायते	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:64:2	आत्मवश्यैर्विधेयात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+2:64:2	आत्मवश्यैर्विधेयात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+2:65:2	हानिरस्योपजायते	pronoun	VA-SAN0012	idam	this	
+2:67:3	यन्मनोऽनु	pronoun	VA-SAN0082	yad	who; which	which
+2:67:5	तदस्य	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:67:5	तदस्य	pronoun	VA-SAN0012	idam	this	
+2:68:0	तस्माद्यस्य	pronoun	VA-SAN0082	yad	who; which	who
+2:68:4	इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:69:0	या	pronoun	VA-SAN0082	yad	who; which	which
+2:69:3	तस्यां	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:69:6	यस्यां	pronoun	VA-SAN0082	yad	who; which	which
+2:69:9	सा	pronoun	VA-SAN0003	tad	that; he, she, it	that
+2:70:5	यं	pronoun	VA-SAN0082	yad	who; which	who
+2:70:8	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:71:1	कामान्यः	pronoun	VA-SAN0082	yad	who; which	who
+2:71:6	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+2:72:0	एषा	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+2:72:4	नैनां	pronoun	VA-SAN0192	enad	him; her; it	it
+2:72:7	स्थित्वाऽस्यामन्तकालेऽपि	pronoun	VA-SAN0012	idam	this	
+2:72:8	ब्रह्म	loaded	VA-SAN0468	brahman	Brahman, the Absolute	
+2:72:9	निर्वाणमृच्छति	loaded	VA-SAN0469	nirvāṇa	extinction; release (nirvāṇa)	release (nirvāṇa)
+1:1:3	धर्मक्षेत्रे	loaded	VA-SAN0092	dharma	duty; right way	right way
+1:1:9	किमकुर्वत	pronoun	VA-SAN0206	ka	who; what	what
+1:3:0	पश्यैतां	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:3:6	तव	pronoun	VA-SAN0018	tvad	you	
+1:7:0	अस्माकं	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:7:3	ये	pronoun	VA-SAN0082	yad	who; which	who
+1:7:4	तान्निबोध	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+1:7:7	मम	pronoun	VA-SAN0046	mad	I	
+1:7:10	तान्ब्रवीमि	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+1:7:11	ते	pronoun	VA-SAN0018	tvad	you	
+1:8:0	भवान्भीष्मश्च	pronoun	VA-SAN0520	bhavat	you (respectful); your honour	you (respectful)
+1:9:4	मदर्थे	pronoun	VA-SAN0046	mad	I	
+1:10:1	तदस्माकं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+1:10:1	तदस्माकं	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:10:5	त्विदमेतेषां	pronoun	VA-SAN0012	idam	this	
+1:10:5	त्विदमेतेषां	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:11:5	भवन्तः	pronoun	VA-SAN0520	bhavat	you (respectful); your honour	you (respectful)
+1:12:0	तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+1:13:5	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+1:15:7	भीमकर्मा	loaded	VA-SAN0298	karman	act; action	
+1:19:0	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+1:21:2	वाक्यमिदमाह	pronoun	VA-SAN0012	idam	this	
+1:21:9	मेऽच्युत	pronoun	VA-SAN0046	mad	I	
+1:22:0	यावदेतान्निरीक्षेऽहं	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:22:0	यावदेतान्निरीक्षेऽहं	pronoun	VA-SAN0046	mad	I	
+1:22:2	कैर्मया	pronoun	VA-SAN0206	ka	who; what	who
+1:22:2	कैर्मया	pronoun	VA-SAN0046	mad	I	
+1:22:4	योद्धव्यमस्मिन्रणसमुद्यमे	pronoun	VA-SAN0012	idam	this	
+1:23:0	योत्स्यमानानवेक्षेऽहं	pronoun	VA-SAN0046	mad	I	
+1:23:1	य	pronoun	VA-SAN0082	yad	who; which	who
+1:23:2	एतेऽत्र	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:25:6	पश्यैतान्समवेतान्कुरूनिति	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:27:2	तान्समीक्ष्य	pronoun	VA-SAN0003	tad	that; he, she, it	that
+1:27:3	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+1:28:2	विषीदन्निदमब्रवीत्	pronoun	VA-SAN0012	idam	this	
+1:28:5	दृष्ट्वेमं	pronoun	VA-SAN0012	idam	this	
+1:29:1	मम	pronoun	VA-SAN0046	mad	I	
+1:29:8	मे	pronoun	VA-SAN0046	mad	I	
+1:30:9	मे	pronoun	VA-SAN0046	mad	I	
+1:32:9	किं	pronoun	VA-SAN0206	ka	who; what	what
+1:32:10	नो	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:32:13	किं	pronoun	VA-SAN0206	ka	who; what	what
+1:33:0	येषामर्थे	pronoun	VA-SAN0082	yad	who; which	who
+1:33:2	नो	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:33:7	त	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+1:33:8	इमेऽवस्थिता	pronoun	VA-SAN0012	idam	this	
+1:35:0	एतान्न	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:35:7	किं	pronoun	VA-SAN0206	ka	who; what	what
+1:36:1	धार्तराष्ट्रान्नः	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:36:2	का	pronoun	VA-SAN0206	ka	who; what	what
+1:36:5	पापमेवाश्रयेदस्मान्हत्वैतानाततायिनः	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:36:5	पापमेवाश्रयेदस्मान्हत्वैतानाततायिनः	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:37:0	तस्मान्नार्हा	pronoun	VA-SAN0003	tad	that; he, she, it	that
+1:37:1	वयं	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:38:0	यद्यप्येते	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:39:2	ज्ञेयमस्माभिः	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:39:3	पापादस्मान्निवर्तितुम्	pronoun	VA-SAN0012	idam	this	
+1:40:2	कुलधर्माः	loaded	VA-SAN0092	dharma	duty; right way	custom
+1:40:4	धर्मे	loaded	VA-SAN0092	dharma	duty; right way	custom
+1:42:7	ह्येषां	pronoun	VA-SAN0012	idam	this	
+1:43:0	दोषैरेतैः	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+1:43:4	जातिधर्माः	loaded	VA-SAN0092	dharma	duty; right way	custom
+1:43:5	कुलधर्माश्च	loaded	VA-SAN0092	dharma	duty; right way	custom
+1:44:0	उत्सन्नकुलधर्माणां	loaded	VA-SAN0092	dharma	duty; right way	custom
+1:45:5	वयम्	pronoun	VA-SAN0076	asmad	we, us (the first-person plural pronoun)	
+1:46:1	मामप्रतीकारमशस्त्रं	pronoun	VA-SAN0046	mad	I	
+1:46:5	हन्युस्तन्मे	pronoun	VA-SAN0003	tad	that; he, she, it	that
+1:46:5	हन्युस्तन्मे	pronoun	VA-SAN0046	mad	I	
+3:1:3	चेत्कर्मणस्ते	loaded	VA-SAN0298	karman	act; action	
+3:1:3	चेत्कर्मणस्ते	pronoun	VA-SAN0018	tvad	you	
+3:1:6	तत्किं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:1:6	तत्किं	pronoun	VA-SAN0386	kim	what; how; why	why
+3:1:7	कर्मणि	loaded	VA-SAN0298	karman	act; action	
+3:1:9	मां	pronoun	VA-SAN0046	mad	I	
+3:2:4	मे	pronoun	VA-SAN0046	mad	I	
+3:2:5	तदेकं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:2:8	येन	pronoun	VA-SAN0082	yad	who; which	which
+3:2:9	श्रेयोऽहमाप्नुयाम्	pronoun	VA-SAN0046	mad	I	
+3:3:1	लोकेऽस्मिन्द्विविधा	pronoun	VA-SAN0012	idam	this	
+3:3:5	मयाऽनघ	pronoun	VA-SAN0046	mad	I	
+3:3:6	ज्ञानयोगेन	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+3:3:8	कर्मयोगेन	loaded	VA-SAN0298	karman	act; action	
+3:3:8	कर्मयोगेन	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+3:3:9	योगिनाम्	loaded	VA-SAN0712	yogin	yogin	
+3:4:1	कर्मणामनारम्भान्नैष्कर्म्यं	loaded	VA-SAN0298	karman	act; action	
+3:4:2	पुरुषोऽश्नुते	loaded	VA-SAN0165	puruṣa	man	
+3:5:4	तिष्ठत्यकर्मकृत्	loaded	VA-SAN0298	karman	act; action	
+3:5:7	कर्म	loaded	VA-SAN0298	karman	act; action	
+3:5:9	प्रकृतिजैर्गुणैः	loaded	VA-SAN0722	prakṛti	nature; primal matter	primal matter
+3:5:9	प्रकृतिजैर्गुणैः	loaded	VA-SAN0723	guṇa	quality (of nature)	
+3:6:2	य	pronoun	VA-SAN0082	yad	who; which	who
+3:6:6	इन्द्रियार्थान्विमूढात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	mind
+3:6:8	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:7:0	यस्त्विन्द्रियाणि	pronoun	VA-SAN0082	yad	who; which	who
+3:7:4	कर्मयोगमसक्तः	loaded	VA-SAN0298	karman	act; action	
+3:7:4	कर्मयोगमसक्तः	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+3:7:5	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:8:2	कर्म	loaded	VA-SAN0298	karman	act; action	
+3:8:3	त्वं	pronoun	VA-SAN0018	tvad	you	
+3:8:4	कर्म	loaded	VA-SAN0298	karman	act; action	
+3:8:9	ते	pronoun	VA-SAN0018	tvad	you	
+3:8:11	प्रसिध्येदकर्मणः	loaded	VA-SAN0298	karman	act; action	
+3:9:0	यज्ञार्थात्कर्मणोऽन्यत्र	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+3:9:0	यज्ञार्थात्कर्मणोऽन्यत्र	loaded	VA-SAN0298	karman	act; action	
+3:9:1	लोकोऽयं	pronoun	VA-SAN0012	idam	this	
+3:9:2	कर्मबन्धनः	loaded	VA-SAN0298	karman	act; action	
+3:9:3	तदर्थं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:9:4	कर्म	loaded	VA-SAN0298	karman	act; action	
+3:10:0	सहयज्ञाः	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+3:10:5	अनेन	pronoun	VA-SAN0012	idam	this	
+3:10:6	प्रसविष्यध्वमेष	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+3:10:7	वोऽस्त्विष्टकामधुक्	pronoun	VA-SAN0742	yuṣmad	you (plural)	
+3:11:0	देवान्भावयतानेन	loaded	VA-SAN0744	deva	god; deity	
+3:11:0	देवान्भावयतानेन	pronoun	VA-SAN0012	idam	this	
+3:11:1	ते	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:11:2	देवा	loaded	VA-SAN0744	deva	god; deity	
+3:11:4	वः	pronoun	VA-SAN0742	yuṣmad	you (plural)	
+3:12:1	वो	pronoun	VA-SAN0742	yuṣmad	you (plural)	
+3:12:2	देवा	loaded	VA-SAN0744	deva	god; deity	
+3:12:4	यज्ञभाविताः	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+3:12:5	तैर्दत्तानप्रदायैभ्यो	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:12:5	तैर्दत्तानप्रदायैभ्यो	pronoun	VA-SAN0012	idam	this	
+3:12:6	यो	pronoun	VA-SAN0082	yad	who; which	who
+3:12:10	सः	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:13:0	यज्ञशिष्टाशिनः	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+3:13:5	ते	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:13:8	ये	pronoun	VA-SAN0082	yad	who; which	who
+3:13:9	पचन्त्यात्मकारणात्	loaded	VA-SAN0322	ātman	self; soul; mind	self
+3:14:3	यज्ञाद्भवति	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+3:14:5	यज्ञः	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+3:14:6	कर्मसमुद्भवः	loaded	VA-SAN0298	karman	act; action	
+3:15:0	कर्म	loaded	VA-SAN0298	karman	act; action	
+3:15:1	ब्रह्मोद्भवं	loaded	VA-SAN0761	brahman	Brahman; the Veda	the Veda
+3:15:3	ब्रह्माऽक्षरसमुद्भवम्	loaded	VA-SAN0761	brahman	Brahman; the Veda	the Veda
+3:15:4	तस्मात्सर्वगतं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:15:5	ब्रह्म	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+3:15:7	यज्ञे	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+3:16:4	यः	pronoun	VA-SAN0082	yad	who; which	who
+3:16:8	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:17:0	यस्त्वात्मरतिरेव	pronoun	VA-SAN0082	yad	who; which	who
+3:17:0	यस्त्वात्मरतिरेव	loaded	VA-SAN0322	ātman	self; soul; mind	self
+3:17:1	स्यादात्मतृप्तश्च	loaded	VA-SAN0322	ātman	self; soul; mind	self
+3:17:3	आत्मन्येव	loaded	VA-SAN0322	ātman	self; soul; mind	self
+3:17:5	सन्तुष्टस्तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:18:1	तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:18:6	चास्य	pronoun	VA-SAN0012	idam	this	
+3:19:0	तस्मादसक्तः	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:19:3	कर्म	loaded	VA-SAN0298	karman	act; action	
+3:19:6	ह्याचरन्कर्म	loaded	VA-SAN0298	karman	act; action	
+3:20:0	कर्मणैव	loaded	VA-SAN0298	karman	act; action	
+3:21:0	यद्यदाचरति	pronoun	VA-SAN0082	yad	who; which	which
+3:21:0	यद्यदाचरति	pronoun	VA-SAN0082	yad	who; which	which
+3:21:1	श्रेष्ठस्तत्तदेवेतरो	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:21:1	श्रेष्ठस्तत्तदेवेतरो	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:21:3	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:21:4	यत्प्रमाणं	pronoun	VA-SAN0082	yad	who; which	which
+3:21:6	लोकस्तदनुवर्तते	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:22:1	मे	pronoun	VA-SAN0046	mad	I	
+3:22:11	कर्मणि	loaded	VA-SAN0298	karman	act; action	
+3:23:1	ह्यहं	pronoun	VA-SAN0046	mad	I	
+3:23:5	कर्मण्यतन्द्रितः	loaded	VA-SAN0298	karman	act; action	
+3:23:6	मम	pronoun	VA-SAN0046	mad	I	
+3:24:0	उत्सीदेयुरिमे	pronoun	VA-SAN0012	idam	this	
+3:24:4	कर्म	loaded	VA-SAN0298	karman	act; action	
+3:24:5	चेदहम्	pronoun	VA-SAN0046	mad	I	
+3:24:9	स्यामुपहन्यामिमाः	pronoun	VA-SAN0012	idam	this	
+3:25:1	कर्मण्यविद्वांसो	loaded	VA-SAN0298	karman	act; action	
+3:26:3	कर्मसङ्गिनाम्	loaded	VA-SAN0298	karman	act; action	
+3:26:4	जोषयेत्सर्वकर्माणि	loaded	VA-SAN0298	karman	act; action	
+3:27:0	प्रकृतेः	loaded	VA-SAN0722	prakṛti	nature; primal matter	primal matter
+3:27:2	गुणैः	loaded	VA-SAN0723	guṇa	quality (of nature)	
+3:27:3	कर्माणि	loaded	VA-SAN0298	karman	act; action	
+3:27:5	अहङ्कारविमूढात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	mind
+3:27:6	कर्ताऽहमिति	pronoun	VA-SAN0046	mad	I	
+3:28:2	गुणकर्मविभागयोः	loaded	VA-SAN0723	guṇa	quality (of nature)	
+3:28:2	गुणकर्मविभागयोः	loaded	VA-SAN0298	karman	act; action	
+3:28:3	गुणा	loaded	VA-SAN0723	guṇa	quality (of nature)	
+3:28:4	गुणेषु	loaded	VA-SAN0723	guṇa	quality (of nature)	
+3:29:0	प्रकृतेर्गुणसम्मूढाः	loaded	VA-SAN0722	prakṛti	nature; primal matter	primal matter
+3:29:0	प्रकृतेर्गुणसम्मूढाः	loaded	VA-SAN0723	guṇa	quality (of nature)	
+3:29:2	गुणकर्मसु	loaded	VA-SAN0723	guṇa	quality (of nature)	
+3:29:2	गुणकर्मसु	loaded	VA-SAN0298	karman	act; action	
+3:29:3	तानकृत्स्नविदो	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:30:0	मयि	pronoun	VA-SAN0046	mad	I	
+3:30:2	कर्माणि	loaded	VA-SAN0298	karman	act; action	
+3:31:0	ये	pronoun	VA-SAN0082	yad	who; which	who
+3:31:1	मे	pronoun	VA-SAN0046	mad	I	
+3:31:2	मतमिदं	pronoun	VA-SAN0012	idam	this	
+3:31:7	तेऽपि	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:31:8	कर्मभिः	loaded	VA-SAN0298	karman	act; action	
+3:32:0	ये	pronoun	VA-SAN0082	yad	who; which	who
+3:32:1	त्वेतदभ्यसूयन्तो	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+3:32:3	मे	pronoun	VA-SAN0046	mad	I	
+3:32:5	सर्वज्ञानविमूढांस्तान्विद्धि	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:33:3	प्रकृतेर्ज्ञानवानपि	loaded	VA-SAN0722	prakṛti	nature; primal matter	nature
+3:33:4	प्रकृतिं	loaded	VA-SAN0722	prakṛti	nature; primal matter	nature
+3:33:8	किं	pronoun	VA-SAN0206	ka	who; what	what
+3:34:3	तयोर्न	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:34:4	वशमागच्छेत्तौ	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:34:5	ह्यस्य	pronoun	VA-SAN0012	idam	this	
+3:35:2	परधर्मात्स्वनुष्ठितात्	loaded	VA-SAN0092	dharma	duty; right way	duty
+3:35:6	परधर्मो	loaded	VA-SAN0092	dharma	duty; right way	duty
+3:36:3	केन	pronoun	VA-SAN0206	ka	who; what	what
+3:36:4	प्रयुक्तोऽयं	pronoun	VA-SAN0012	idam	this	
+3:37:2	एष	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	he,she,it (pers. pron.)
+3:37:4	एष	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	he,she,it (pers. pron.)
+3:37:5	रजोगुणसमुद्भवः	loaded	VA-SAN0723	guṇa	quality (of nature)	
+3:37:8	विद्ध्येनमिह	pronoun	VA-SAN0192	enad	him; her; it	it
+3:38:6	तेनेदमावृतम्	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:38:6	तेनेदमावृतम्	pronoun	VA-SAN0012	idam	this	
+3:39:1	ज्ञानमेतेन	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+3:40:2	बुद्धिरस्याधिष्ठानमुच्यते	pronoun	VA-SAN0012	idam	this	
+3:40:3	एतैर्विमोहयत्येष	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+3:40:3	एतैर्विमोहयत्येष	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+3:41:0	तस्मात्त्वमिन्द्रियाण्यादौ	pronoun	VA-SAN0003	tad	that; he, she, it	that
+3:41:0	तस्मात्त्वमिन्द्रियाण्यादौ	pronoun	VA-SAN0018	tvad	you	
+3:41:5	ह्येनं	pronoun	VA-SAN0192	enad	him; her; it	it
+3:42:6	बुद्धिर्यो	pronoun	VA-SAN0082	yad	who; which	who
+3:42:9	सः	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+3:43:4	संस्तभ्यात्मानमात्मना	loaded	VA-SAN0322	ātman	self; soul; mind	self
+3:43:4	संस्तभ्यात्मानमात्मना	loaded	VA-SAN0322	ātman	self; soul; mind	self

@@ -1,0 +1,32 @@
+n	id	lemma	result	mw_headword	page_col	seen	mw_sense_supporting	why
+1	VA-SAN0058	hi	ok	2. hi	1297,3	scan	for, because, on account of; indeed, assuredly, surely	2:61 vaśe hi = for; here meaning 'for' and short 'for; indeed' both MW senses
+2	VA-SAN0074	vid	ok	1. vid	963,2	scan	to know, understand, perceive, learn (ind. p. viditvā)	viditvā = having known; 'know' is MW's sense
+3	VA-SAN0243	paridevanā	ok	pari-devana, (ā) f. id.	595,3	scan	lamentation, bewailing, complaint; (ā), f. id.	'lament' = lamentation, sense used at 2:28
+4	VA-SAN0319	veda	ok	1. veda	1015,1	scan	knowledge, sacred knowledge; N. of certain celebrated works ... primarily three (the Vedas)	veda-vāda = words of the Vedas; both parts MW's sense
+5	VA-SAN0265	tatas	ok	tatas	432,2-3	scan	used for the abl. (sg., du. & pl.) of tad; from that place, thence; thereupon, then	2:36 tato duḥkhataram = more painful than that: abl. of tad after a comparative; MW gives tatas as the abl. of tad (and 'to another place than that'); short 'then; from there' are MW senses
+6	VA-SAN0003	tad	ok	tad	434,1	scan	m. he, f. she, n. it, that, this (tasya = mama shows gen. use)	tasya = gen. sg. m.; here meaning 'his' matches case and number; short 'that; he, she, it' is MW's sense
+7	VA-SAN0074	vid	ok	1. vid	963,2	scan	to know, understand (pf. veda often for pr. vetti)	2:29 veda = knows
+8	VA-SAN0183	kaścit	wrong	2. ka (kaścid under indefinite use)	240,3	scan	kaścid, any one; na kaścid, no one; yaḥ kaścid, any one whatsoever	2:29 na ... kaścit = no one: kaścit is nom. sg. m. pronoun 'any one/someone' (a person); card's 'any' is a determiner, not MW's pronoun sense 'any one' (rule 4, pronoun form)
+9	VA-SAN0190	pramā	ok	pra-√mā	685,3	scan	to measure, mete out, estimate	a-prameya = not to be measured; 'to measure; to mete out' both MW's words for this sense
+10	VA-SAN0070	eva	ok	1. eva	232,2	scan	so, just so; indeed, truly, really; just, exactly, very, same, only, even, alone	here 'only' (ātmany evātmanā = by the Self alone) is MW's sense; short 'indeed; surely' = indeed, truly
+11	VA-SAN0049	ca	ok	2. ca	380,1	scan	and, both, also, moreover, as well as	2:33 kīrtiṃ ca = and
+12	VA-SAN0247	śru	ok	1. śru	1100,3	scan	to hear, listen or attend to anything	śṛṇoti = hears
+13	VA-SAN0338	nistraiguṇya	ok	nis- -traiguṇya (under nis)	543,3	scan	mfn. destitute of the three Guṇas (sattva, rajas, tamas), Bhag. ii, 45	MW cites this verse
+14	VA-SAN0138	sarva	ok	sarva	1184,3	scan	whole, entire, all, every (m. sg. 'every one'; pl. 'all')	sarveṣu vedeṣu loc. pl. = in all; here 'all' right number; short 'all; each' = all, every
+15	VA-SAN0300	prahā	ok	pra-√3. hā	700,3	scan	to leave; to desert, quit, abandon, give up, renounce	karmabandhaṃ prahāsyasi = thou shalt cast off the bond; 'leave; desert' = MW's abandon sense
+16	VA-SAN0254	yuddha	ok	yuddha	854,3	scan	n. battle, fight, war	yuddhāt = than war/fight
+17	VA-SAN0309	eka	ok	eka	227,3	scan	one; alone, solitary, single	buddhir ekā = one (single) resolve; short 'one; alone' MW senses
+18	VA-SAN0329	aiśvarya	ok	aiśvarya	234,3	scan	the state of being a mighty lord, sovereignty, supremacy, power, sway; dominion	bhogaiśvarya = pleasure and power; 'lordship' = state of being a mighty lord
+19	VA-SAN0014	madhusūdana	ok	madhu- -sūdana	780,3	scan	'destroyer of the demon Madhu,' N. of Vishṇu-Kṛishṇa	vocative to Krishna
+20	VA-SAN0197	jan	ok	jan	410,1	scan	cl. 4 jāyate, to be born or produced, come into existence	na jāyate = is not born
+21	VA-SAN0002	vac	ok	vac	912,1	scan	to speak, say, tell; with double acc. 'to name, call'; Pass. to be called or accounted	yoga ucyate = is called yoga; here 'call' and short 'say; call' MW senses
+22	VA-SAN0100	prapad	ok	1. pra-√2. pad	682,1	scan	to resort to ...; to fly to for succour, take refuge with (acc.); prapanna, come to (śaraṇam) for protection	tvāṃ prapannam = who has taken refuge in thee
+23	VA-SAN0152	mātrā	wrong	mātrā	804,3	scan	an element (5 in number), BhP.; matter, the material world; -sparśa, m. material contact, the concurrence of material elements, Bhag.	here 'matter' OK (mātrā-sparśa, Bhag.); short meaning part 'sense element' is not an MW sense: MW gives 'an element (5 in number)' and 'matter', nothing tying mātrā to the senses (rule 3)
+24	VA-SAN0058	hi	ok	2. hi	1297,3	scan	for, because, on account of; indeed, assuredly	dharmyād dhi yuddhāt = for than a righteous war
+25	VA-SAN0058	hi	ok	2. hi	1297,3	scan	for, because, on account of; indeed, assuredly	jātasya hi = for to the born
+26	VA-SAN0429	praṇaś	ok	pra-ṇaś (√2. naś)	659,3	scan	to be lost, disappear, vanish; Caus. to cause to disappear or perish; pra-naṣṭa, perished, destroyed	praṇaśyati = he perishes; 'perish; be lost' = MW's be lost/vanish sense (its Caus. and pp. give 'perish')
+27	VA-SAN0286	prāp	ok	prāp (pra-√āp)	707,2	scan	to attain to, reach, arrive at, meet with, find	enāṃ prāpya = having attained this
+28	VA-SAN0237	janman	ok	janman	411,3	scan	n. birth, production, origin	dhruvaṃ janma = birth is certain
+29	VA-SAN0106	avāp	ok	avāp (√āp)	107,1	scan	to reach, attain, obtain, gain, get; to suffer (blame, pain)	pāpam avāpsyasi = thou shalt incur sin; 'get' is MW's word
+30	VA-SAN0131	prajñā	ok	pra-jñā	659,2	scan	f. wisdom, intelligence, knowledge, discrimination, judgment	tasya prajñā = his wisdom
+#DONE ok=28 wrong=2 not_found=0

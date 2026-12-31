@@ -1,0 +1,32 @@
+n	id	lemma	result	mw_headword	page_col	seen	mw_sense_supporting	why
+1	VA-SAN0065	iha	ok	iha	169,3	scan	in this place, here; ... in this world	here meaning "in this world" and short "in this world; here" both given; ihaiva = right here in this world
+2	VA-SAN0207	ghātay	wrong	Ghātaya (Nom. = Caus. of han); han Caus. ghātayati	377,2; 1287,2	scan	to cause to be slain or killed, kill, slay	"kill" is an MW sense, but at 2:21 the causative is contrasted with hanti ("whom does he cause to slay, whom does he slay"); the sense used here is "cause to be slain", not "kill"
+3	VA-SAN0403	dviṣ	ok	dvish	506,3	scan	to hate, show hatred against	both parts are the one MW sense; na dveṣṭi = does not hate
+4	VA-SAN0252	vikamp	ok	vi-kamp	953,3	scan	to tremble greatly, quiver ... change a position or place, shrink from	here "shrink from" given; na vikampitum arhasi = should not waver/shrink back; short "tremble; shrink from" both given
+5	VA-SAN0079	vā	ok	1. vā	934,2	scan	ind. or (... na vā—vā neither—nor)	disjunctive "or" in a negated clause, MW covers this use
+6	VA-SAN0114	hṛṣīkeśa	ok	Hṛishīkeśa	1303,2	scan	(= hṛishīka-nātha) 'lord of the senses', N. of Vishnu-Krishna	id. refers to hṛishīka-nātha just above
+7	VA-SAN0057	han	ok	1. han	1287,2	scan	to smite, slay, hit, kill, mar, destroy	hataḥ = slain; kill and destroy are in the same MW sense group
+8	VA-SAN0408	sarvaśas	ok	Sarvaśas	1189,2	scan	wholly, completely, entirely	senses completely restrained
+9	VA-SAN0224	māruta	ok	māruta	812,1	scan	wind, air, the god of wind	
+10	VA-SAN0293	yuj	ok	1. yuj	853,2	scan	to make ready, prepare; Pass. to be made ready or prepared for (dat.), Bhag.; to join; to concentrate the mind	here "make ready" = yuddhāya yujyasva; all three short parts given
+11	VA-SAN0184	kṛ	ok	1. kṛi	301,1	scan	to do, make, perform	
+12	VA-SAN0037	upapad	ok	1. upa-pad	201,3	scan	to approach, come to, arrive at; to be fit for; to become, be suitable; Upapanna: happened, fallen to one's share	here "to come to": upapannam = come (unsought) to them; short "suit; befit" = be fit/suitable
+13	VA-SAN0347	samplu	ok	sam-plu	1177,2	scan	Sam-pluta: flooded over, overspread; °tôdaka flooded with water, Bhag.	MW cites this very compound
+14	VA-SAN0003	tad	ok	Tad	434,1	scan	m. he, f. she, n. it, that, this	taṃ = him; short "that; he, she, it" given
+15	VA-SAN0236	mṛtyu	ok	Mṛityu	827,3	scan	death, dying	
+16	VA-SAN0346	sarvatas	ok	Sarvatas	1189,1	scan	from all sides, in every direction, everywhere	flooded on all sides
+17	VA-SAN0018	tvad	ok	2. tva (Tvad = tvat; tvát or tvád see col. 2)	463,2-3	scan	base of the 2nd personal pron. ... dat. te	te = to thee; you
+18	VA-SAN0244	āścarya	ok	1. āścarya	158,1	scan	(am) n. a wonder, miracle, marvel ... Bhag.	āścaryavat = as a wonder
+19	VA-SAN0099	śās	ok	1. śās	1068,3	scan	to teach, instruct, inform	
+20	VA-SAN0135	paṇḍita	ok	Paṇḍita	580,3	scan	learned, wise ... m. a scholar, a learned man, teacher, philosopher	wise man / learned both given
+21	VA-SAN0092	dharma	ok	1. Dharma	510,3	scan	prescribed conduct, duty; right, justice	here "duty" exact; short "right way" taken as MW "right" / "prescribed conduct" (wording not MW's)
+22	VA-SAN0064	api	ok	api	55,1	scan	emphasis in the sense of even, also, very	svalpam api = even a little
+23	VA-SAN0003	tad	ok	Tad	434,1	scan	m. he, f. she, n. it, that, this	tau = those two (he, both of them); cf. MW tāv imau
+24	VA-SAN0049	ca	ok	2. ca	380,1	scan	ind. and, both, also	
+25	VA-SAN0035	na	ok	2. na	523,1	scan	ind. not, no, nor, neither	
+26	VA-SAN0120	bhū	ok	1. bhū	760,1-2	scan	to become, be ... arise, come into being, exist	tūṣṇīṃ babhūva = became silent; short "exist; become; be" given
+27	VA-SAN0035	na	ok	2. na	523,1	scan	ind. not, no, nor, neither	
+28	VA-SAN0035	na	ok	2. na	523,1	scan	ind. not, no, nor, neither	
+29	VA-SAN0221	kleday	ok	klid (Caus. kledayati)	323,3	scan	Caus. kledayati, to bedew, wet, moisten, Bhag. ii, 23	MW cites this very verse
+30	VA-SAN0198	mṛ	ok	mṛi	827,2	scan	to die, decease	mṛtasya = of the dead
+#DONE ok=29 wrong=1 not_found=0

@@ -1,0 +1,404 @@
+id	at	decision	here	source	reason
+VA-SAN0002	2:1:1	yes	say	part	
+VA-SAN0002	2:1:6	yes	say	part	
+VA-SAN0002	2:2:0	yes	say	part	
+VA-SAN0002	2:4:1	yes	say	part	
+VA-SAN0002	2:9:1	yes	say	part	
+VA-SAN0002	2:9:2	yes	say	part	
+VA-SAN0002	2:9:9	yes	say	part	
+VA-SAN0002	2:10:0	yes	say	part	
+VA-SAN0002	2:11:0	yes	say	part	
+VA-SAN0002	2:18:3	yes	say	part	
+VA-SAN0002	2:25:0	yes	call	part	
+VA-SAN0002	2:48:11	yes	call	part	
+VA-SAN0002	2:54:1	yes	say	part	
+VA-SAN0002	2:55:0	yes	say	part	
+VA-SAN0002	2:55:7	yes	call	part	
+VA-SAN0002	2:56:4	yes	call	part	
+VA-SAN0002	1:1:2	yes	say	part	
+VA-SAN0002	1:2:1	yes	say	part	
+VA-SAN0002	1:21:5	yes	say	part	
+VA-SAN0002	1:24:1	yes	say	part	
+VA-SAN0002	1:24:2	yes	say	part	
+VA-SAN0002	1:25:4	yes	say	part	
+VA-SAN0002	1:28:4	yes	say	part	
+VA-SAN0002	1:47:1	yes	say	part	
+VA-SAN0002	1:47:2	yes	say	part	
+VA-SAN0002	3:1:1	yes	say	part	
+VA-SAN0002	3:3:0	yes	say	part	
+VA-SAN0002	3:6:9	yes	call	part	
+VA-SAN0002	3:10:3	yes	say	part	
+VA-SAN0002	3:36:1	yes	say	part	
+VA-SAN0002	3:37:0	yes	say	part	
+VA-SAN0002	3:40:2	yes	say	part	
+VA-SAN0002	4:1:0	yes	say	part	
+VA-SAN0002	4:4:1	yes	say	part	
+VA-SAN0002	4:5:0	yes	say	part	
+VA-SAN0002	5:1:1	yes	say	part	
+VA-SAN0002	5:2:0	yes	say	part	
+VA-SAN0002	6:1:0	yes	say	part	
+VA-SAN0002	6:3:2	yes	call	part	
+VA-SAN0002	6:3:6	yes	call	part	
+VA-SAN0002	6:4:6	yes	call	part	
+VA-SAN0002	6:8:4	yes	call	part	
+VA-SAN0002	6:18:6	yes	call	part	
+VA-SAN0002	6:33:1	yes	say	part	
+VA-SAN0002	6:35:0	yes	say	part	
+VA-SAN0002	6:37:1	yes	say	part	
+VA-SAN0002	6:40:0	yes	say	part	
+VA-SAN0004	*	several			"so; thus" not the sense where tathā = likewise in lists
+VA-SAN0004	2:1:3	add	thus	part	
+VA-SAN0004	2:13:5	add	so	part	
+VA-SAN0004	2:22:7	add	so	part	
+VA-SAN0004	2:26:7	add	so	part	
+VA-SAN0004	2:29:2	add	likewise	new	
+VA-SAN0004	1:8:6	add	likewise	new	
+VA-SAN0004	1:26:3	add	likewise	new	
+VA-SAN0004	1:34:2	add	likewise	new	
+VA-SAN0004	1:34:9	add	likewise	new	
+VA-SAN0004	3:25:5	add	so	part	
+VA-SAN0004	3:38:5	add	so	part	
+VA-SAN0004	4:11:4	add	so	part	
+VA-SAN0004	4:28:1	add	likewise	new	
+VA-SAN0004	4:29:4	add	likewise	new	
+VA-SAN0004	4:37:5	add	so	part	
+VA-SAN0004	5:24:0	add	likewise	new	
+VA-SAN0004	6:7:5	add	likewise	new	
+VA-SAN0020	*	agree			
+VA-SAN0024	2:2:5	yes	practise	part	
+VA-SAN0042	*	agree			
+VA-SAN0070	*	several			restrictive eva = only/very at many places
+VA-SAN0070	2:5:8	add	indeed	part	
+VA-SAN0070	2:6:10	add	very	new	
+VA-SAN0070	2:12:1	add	indeed	part	
+VA-SAN0070	2:12:9	add	indeed	part	
+VA-SAN0070	2:24:1	add	indeed	part	
+VA-SAN0070	2:28:4	add	indeed	part	
+VA-SAN0070	2:29:2	add	indeed	part	
+VA-SAN0070	2:29:9	add	indeed	part	
+VA-SAN0070	2:47:0	add	only	new	
+VA-SAN0070	2:55:5	add	only	new	
+VA-SAN0070	1:1:8	add	indeed	part	
+VA-SAN0070	1:6:7	add	indeed	part	
+VA-SAN0070	1:8:6	add	indeed	part	
+VA-SAN0070	1:11:4	add	indeed	part	
+VA-SAN0070	1:11:7	add	indeed	part	
+VA-SAN0070	1:13:4	add	indeed	part	
+VA-SAN0070	1:14:6	add	indeed	part	
+VA-SAN0070	1:19:7	add	indeed	part	
+VA-SAN0070	1:27:0	add	indeed	part	
+VA-SAN0070	1:30:2	add	indeed	part	
+VA-SAN0070	1:34:2	add	indeed	part	
+VA-SAN0070	1:36:5	add	only	new	
+VA-SAN0070	1:42:1	add	indeed	part	
+VA-SAN0070	3:4:5	add	only	new	
+VA-SAN0070	3:12:9	add	indeed	part	
+VA-SAN0070	3:17:0	add	only	new	
+VA-SAN0070	3:17:3	add	only	new	
+VA-SAN0070	3:18:0	add	indeed	part	
+VA-SAN0070	3:20:0	add	only	new	
+VA-SAN0070	3:20:4	add	indeed	part	
+VA-SAN0070	3:21:1	add	very	new	
+VA-SAN0070	3:22:9	add	indeed	part	
+VA-SAN0070	4:3:1	add	very	new	
+VA-SAN0070	4:11:4	add	indeed	part	
+VA-SAN0070	4:15:7	add	indeed	part	
+VA-SAN0070	4:20:5	add	indeed	part	
+VA-SAN0070	4:24:5	add	indeed	part	
+VA-SAN0070	4:25:0	add	only	new	
+VA-SAN0070	4:25:6	add	very	new	
+VA-SAN0070	4:36:6	add	only	new	
+VA-SAN0070	5:8:0	add	indeed	part	
+VA-SAN0070	5:13:8	add	indeed	part	
+VA-SAN0070	5:15:3	add	indeed	part	
+VA-SAN0070	5:18:5	add	indeed	part	
+VA-SAN0070	5:19:0	add	indeed	part	
+VA-SAN0070	5:22:5	add	indeed	part	
+VA-SAN0070	5:23:0	add	indeed	part	
+VA-SAN0070	5:24:0	add	indeed	part	
+VA-SAN0070	5:27:1	add	indeed	part	
+VA-SAN0070	5:28:5	add	indeed	part	
+VA-SAN0070	6:3:4	add	very	new	
+VA-SAN0070	6:5:2	add	indeed	part	
+VA-SAN0070	6:5:4	add	indeed	part	
+VA-SAN0070	6:6:1	add	indeed	part	
+VA-SAN0070	6:6:5	add	indeed	part	
+VA-SAN0070	6:16:7	add	indeed	part	
+VA-SAN0070	6:18:2	add	only	new	
+VA-SAN0070	6:20:5	add	indeed	part	
+VA-SAN0070	6:21:6	add	indeed	part	
+VA-SAN0070	6:24:2	add	indeed	part	
+VA-SAN0070	6:26:5	add	only	new	
+VA-SAN0070	6:40:2	add	indeed	part	
+VA-SAN0070	6:42:1	add	indeed	part	
+VA-SAN0070	6:44:1	add	very	new	
+VA-SAN0128	*	agree			
+VA-SAN0149	2:13:6	yes	steadfast	part	
+VA-SAN0149	2:15:7	yes	steadfast	part	
+VA-SAN0162	*	agree			
+VA-SAN0184	2:17:8	yes	cause	new	
+VA-SAN0184	2:33:5	yes	do	part	
+VA-SAN0184	2:37:11	yes	make	part	
+VA-SAN0184	2:38:2	yes	make	part	
+VA-SAN0184	2:48:1	yes	do	part	
+VA-SAN0184	1:1:9	yes	do	part	
+VA-SAN0184	1:38:4	yes	cause	new	
+VA-SAN0184	1:39:4	yes	cause	new	
+VA-SAN0184	1:45:3	yes	do	part	
+VA-SAN0184	3:8:1	yes	do	part	
+VA-SAN0184	3:17:6	yes	do	part	
+VA-SAN0184	3:18:2	yes	do	part	
+VA-SAN0184	3:19:2	yes	do	part	
+VA-SAN0184	3:20:5	yes	do	part	
+VA-SAN0184	3:21:5	yes	make	part	
+VA-SAN0184	3:22:3	yes	do	part	
+VA-SAN0184	3:24:3	yes	do	part	
+VA-SAN0184	3:25:3	yes	do	part	
+VA-SAN0184	3:25:5	yes	do	part	
+VA-SAN0184	3:27:1	yes	do	part	
+VA-SAN0184	3:33:9	yes	do	part	
+VA-SAN0184	4:15:2	yes	do	part	
+VA-SAN0184	4:15:6	yes	do	part	
+VA-SAN0184	4:15:11	yes	do	part	
+VA-SAN0184	4:20:6	yes	do	part	
+VA-SAN0184	4:21:5	yes	do	part	
+VA-SAN0184	4:22:6	yes	do	part	
+VA-SAN0184	4:37:1	yes	make	part	
+VA-SAN0184	4:37:4	yes	make	part	
+VA-SAN0184	5:7:5	yes	do	part	
+VA-SAN0184	5:8:1	yes	do	part	
+VA-SAN0184	5:10:4	yes	do	part	
+VA-SAN0184	5:11:6	yes	do	part	
+VA-SAN0184	5:13:9	yes	do	part	
+VA-SAN0184	5:27:0	yes	make	part	
+VA-SAN0184	5:27:5	yes	make	part	
+VA-SAN0184	6:1:3	yes	do	part	
+VA-SAN0184	6:1:5	yes	do	part	
+VA-SAN0184	6:12:2	yes	make	part	
+VA-SAN0184	6:25:5	yes	make	part	
+VA-SAN0190	*	agree			
+VA-SAN0210	*	agree			
+VA-SAN0214	2:22:6	yes	other	part	
+VA-SAN0214	4:4:2	yes	later	part	
+VA-SAN0214	4:25:0	yes	other	part	
+VA-SAN0214	4:25:4	yes	other	part	
+VA-SAN0214	4:27:2	yes	other	part	
+VA-SAN0214	4:28:1	yes	other	part	
+VA-SAN0214	4:29:4	yes	other	part	
+VA-SAN0214	4:30:0	yes	other	part	
+VA-SAN0214	6:22:2	yes	other	part	
+VA-SAN0232	*	agree			
+VA-SAN0233	2:26:0	yes	but	part	
+VA-SAN0233	2:33:0	yes	but	part	
+VA-SAN0233	1:20:0	yes	then	def	
+VA-SAN0233	1:26:1	fix	moreover	def	plain "and" not sure in MW; def item fits
+VA-SAN0233	3:36:2	yes	now	part	
+VA-SAN0233	4:35:7	yes	and also	new	
+VA-SAN0252	2:31:3	yes	shrink from	part	
+VA-SAN0253	*	agree			
+VA-SAN0265	2:33:6	yes	then	part	
+VA-SAN0265	2:36:5	yes	than that	part	
+VA-SAN0265	2:38:5	yes	then	part	
+VA-SAN0265	1:13:0	yes	then	part	
+VA-SAN0265	1:14:0	yes	then	part	
+VA-SAN0265	6:22:6	yes	than that	part	
+VA-SAN0265	6:26:4	yes	from there	part	
+VA-SAN0265	6:43:7	yes	then	part	
+VA-SAN0265	6:45:3	yes	then	part	
+VA-SAN0272	*	agree			
+VA-SAN0284	*	several			2:36 more painful, not more difficult
+VA-SAN0284	2:36:6	add	worse	part	
+VA-SAN0288	*	agree			
+VA-SAN0300	*	agree			
+VA-SAN0303	2:40:1	yes	reverse	part	
+VA-SAN0309	2:41:1	yes	one	part	
+VA-SAN0309	3:2:5	yes	one	part	
+VA-SAN0309	5:1:9	yes	one	part	
+VA-SAN0309	5:4:5	yes	one	part	
+VA-SAN0309	5:5:5	yes	one	part	
+VA-SAN0309	6:31:3	yes	one	part	
+VA-SAN0316	*	several			2:42 flowery speech; voice is not the sense
+VA-SAN0316	2:42:2	add	speech	part	
+VA-SAN0330	2:43:4	yes	obtaining	part	
+VA-SAN0330	4:17:10	yes	way, course	part	
+VA-SAN0330	4:29:5	yes	going	part	
+VA-SAN0330	6:37:8	yes	way, course	part	
+VA-SAN0330	6:45:6	yes	way, course	part	
+VA-SAN0333	*	agree			
+VA-SAN0335	2:44:6	yes	fix	part	
+VA-SAN0335	2:64:2	yes	be governed	part	
+VA-SAN0353	2:47:5	yes	motive	part	
+VA-SAN0353	2:49:7	yes	motive	part	
+VA-SAN0353	1:35:6	yes	for the sake of	new	
+VA-SAN0359	*	agree			
+VA-SAN0368	*	agree			
+VA-SAN0375	*	agree			
+VA-SAN0376	*	agree			
+VA-SAN0380	2:53:3	yes	be firm	part	
+VA-SAN0380	2:54:2	yes	be firm	part	
+VA-SAN0380	2:54:7	yes	be firm	part	
+VA-SAN0380	2:55:7	yes	be firm	part	
+VA-SAN0380	2:56:4	yes	be firm	part	
+VA-SAN0380	2:72:7	yes	to stay	def	
+VA-SAN0380	1:14:4	yes	stand	part	
+VA-SAN0380	1:26:0	yes	stand	part	
+VA-SAN0380	3:5:4	yes	to stay	def	
+VA-SAN0380	5:19:5	yes	be firm	part	
+VA-SAN0380	5:19:13	yes	be firm	part	
+VA-SAN0380	5:20:7	yes	be firm	part	
+VA-SAN0380	6:10:4	yes	to stay	def	
+VA-SAN0380	6:14:2	yes	be firm	part	
+VA-SAN0380	6:21:7	yes	be firm	part	
+VA-SAN0380	6:22:7	yes	be firm	part	
+VA-SAN0380	6:31:0	yes	to stay	def	
+VA-SAN0385	*	agree			
+VA-SAN0394	*	agree			
+VA-SAN0397	2:56:4	yes	sage	part	
+VA-SAN0397	2:69:12	yes	sage	part	
+VA-SAN0397	5:6:4	yes	sage	part	
+VA-SAN0397	5:28:0	yes	sage	part	
+VA-SAN0397	6:3:0	yes	sage	part	
+VA-SAN0398	2:57:1	yes	everywhere	part	
+VA-SAN0398	6:29:5	yes	everywhere	part	
+VA-SAN0398	6:30:3	yes	everywhere	part	
+VA-SAN0398	6:32:1	yes	everywhere	part	
+VA-SAN0405	*	agree			
+VA-SAN0420	*	agree			
+VA-SAN0421	*	agree			
+VA-SAN0431	*	agree			
+VA-SAN0439	*	agree			
+VA-SAN0443	*	agree			
+VA-SAN0448	*	several			5:10 water as substance, 2:67 the waters
+VA-SAN0448	2:67:8	add	body of water	part	
+VA-SAN0448	5:10:10	add	water	part	
+VA-SAN0451	*	several			to awake (wake up) vs to be awake
+VA-SAN0451	2:69:4	add	to be awake or watchful	part	
+VA-SAN0451	2:69:7	add	to be awake or watchful	part	
+VA-SAN0451	6:16:6	add	to be awake or watchful	part	
+VA-SAN0455	*	agree			
+VA-SAN0464	2:72:1	yes	relating to Brahman	part	
+VA-SAN0470	*	agree			
+VA-SAN0534	*	several			sufficient vs complete
+VA-SAN0534	1:10:4	add	be sufficient	part	
+VA-SAN0551	*	agree			
+VA-SAN0574	*	agree			
+VA-SAN0591	1:20:5	yes	raise	part	
+VA-SAN0591	1:45:8	yes	prepare	part	
+VA-SAN0615	1:27:5	yes	relative	part	
+VA-SAN0615	6:5:4	yes	friend	part	
+VA-SAN0615	6:6:0	yes	friend	part	
+VA-SAN0615	6:9:0	yes	relative	part	
+VA-SAN0617	1:28:6	yes	people	part	
+VA-SAN0617	1:31:9	yes	people	part	
+VA-SAN0617	1:37:4	yes	people	part	
+VA-SAN0617	1:45:8	yes	people	part	
+VA-SAN0617	3:21:2	yes	person	part	
+VA-SAN0631	1:30:7	yes	reel	part	
+VA-SAN0653	*	agree			
+VA-SAN0674	*	agree			
+VA-SAN0699	*	agree			
+VA-SAN0705	*	agree			
+VA-SAN0721	*	agree			
+VA-SAN0722	3:5:9	yes	primal matter	part	
+VA-SAN0722	3:27:0	yes	primal matter	part	
+VA-SAN0722	3:29:0	yes	primal matter	part	
+VA-SAN0722	3:33:3	yes	nature	part	
+VA-SAN0722	3:33:4	yes	nature	part	
+VA-SAN0722	4:6:4	yes	nature	part	
+VA-SAN0726	*	agree			
+VA-SAN0734	*	agree			
+VA-SAN0737	*	agree			
+VA-SAN0750	*	agree			
+VA-SAN0760	*	agree			
+VA-SAN0761	3:15:1	yes	the Veda	part	
+VA-SAN0761	3:15:3	yes	the Veda	part	
+VA-SAN0761	3:15:5	yes	Brahman	part	
+VA-SAN0761	4:24:0	yes	Brahman	part	
+VA-SAN0761	4:24:1	yes	Brahman	part	
+VA-SAN0761	4:24:2	yes	Brahman	part	
+VA-SAN0761	4:24:5	yes	Brahman	part	
+VA-SAN0761	4:24:8	yes	Brahman	part	
+VA-SAN0761	4:25:4	yes	Brahman	part	
+VA-SAN0761	4:31:2	yes	Brahman	part	
+VA-SAN0761	5:6:4	yes	Brahman	part	
+VA-SAN0761	5:10:0	yes	Brahman	part	
+VA-SAN0761	5:19:10	yes	Brahman	part	
+VA-SAN0761	5:19:11	yes	Brahman	part	
+VA-SAN0761	5:20:6	yes	Brahman	part	
+VA-SAN0761	5:21:4	yes	Brahman	part	
+VA-SAN0761	5:24:4	yes	Brahman	part	
+VA-SAN0761	5:24:5	yes	Brahman	part	
+VA-SAN0761	5:25:1	yes	Brahman	part	
+VA-SAN0761	5:26:4	yes	Brahman	part	
+VA-SAN0761	6:27:6	yes	Brahman	part	
+VA-SAN0761	6:28:5	yes	Brahman	part	
+VA-SAN0761	6:38:5	yes	Brahman	part	
+VA-SAN0764	*	agree			
+VA-SAN0771	*	agree			
+VA-SAN0782	3:20:2	yes	stand on, remain in	part	
+VA-SAN0782	4:42:5	yes	resort to	part	
+VA-SAN0782	5:4:5	yes	stand on, remain in	part	
+VA-SAN0782	6:31:3	yes	stand on, remain in	part	
+VA-SAN0784	*	agree			
+VA-SAN0787	*	several			3:21 other people, not other of two
+VA-SAN0787	3:21:1	add	another	part	
+VA-SAN0789	*	agree			
+VA-SAN0800	3:26:4	yes	delight in	part	
+VA-SAN0815	*	agree			
+VA-SAN0820	*	agree			
+VA-SAN0823	*	agree			
+VA-SAN0841	*	agree			
+VA-SAN0848	*	agree			
+VA-SAN0855	*	agree			
+VA-SAN0861	*	agree			
+VA-SAN0866	*	agree			
+VA-SAN0870	*	agree			
+VA-SAN0883	*	agree			
+VA-SAN0894	*	agree			
+VA-SAN0899	*	agree			
+VA-SAN0913	*	agree			
+VA-SAN0921	4:25:0	yes	sacred to the gods	part	
+VA-SAN0927	4:28:0	yes	wealth	part	
+VA-SAN0927	4:33:0	yes	material	part	
+VA-SAN0930	*	agree			
+VA-SAN0935	4:29:7	yes	intent on	part	
+VA-SAN0935	5:17:0	fix	final aim	part	tat-parayana: That as supreme aim
+VA-SAN0935	5:28:0	yes	intent on	part	
+VA-SAN0944	*	agree			
+VA-SAN0949	*	agree			
+VA-SAN0957	*	agree			
+VA-SAN0964	*	agree			
+VA-SAN0973	4:42:1	yes	the heart	new	
+VA-SAN1004	*	agree			
+VA-SAN1017	*	agree			
+VA-SAN1025	*	agree			
+VA-SAN1030	*	agree			
+VA-SAN1040	5:23:6	yes	impulse	part	
+VA-SAN1049	*	agree			
+VA-SAN1063	*	agree			
+VA-SAN1074	*	agree			
+VA-SAN1080	6:8:6	yes	gold	part	
+VA-SAN1087	*	several			6:11 a clean spot, not a region
+VA-SAN1087	6:11:1	add	place	part	
+VA-SAN1094	*	agree			
+VA-SAN1099	*	several			skull is not the sense at 6:13
+VA-SAN1099	6:13:1	add	the head	part	
+VA-SAN1106	*	agree			
+VA-SAN1115	*	agree			
+VA-SAN1121	*	agree			
+VA-SAN1126	*	agree			
+VA-SAN1130	*	agree			
+VA-SAN1138	*	agree			
+VA-SAN1141	*	several			mind restless: literal moving to and fro not the sense
+VA-SAN1141	6:26:3	add	unsteady	part	
+VA-SAN1141	6:33:10	add	unsteady	part	
+VA-SAN1141	6:34:0	add	unsteady	part	
+VA-SAN1146	6:28:4	yes	easily	part	
+VA-SAN1151	*	agree			
+VA-SAN1160	*	agree			
+VA-SAN1167	*	several			6:38 fallen from both; fail not the sense
+VA-SAN1167	6:38:0	add	to fall away	part	
+VA-SAN1172	6:40:3	yes	in the next world	part	
+VA-SAN1180	*	agree			
+VA-SAN1188	*	agree			
+#DONE agree=78 several=12 yes=214 fix=2 add=96

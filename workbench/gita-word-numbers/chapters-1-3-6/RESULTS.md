@@ -1,5 +1,29 @@
 # Results: Bhagavad Gita chapters 1, 3, 4, 5, 6 word numbers (2026-12-31)
 
+**Update, after the repair round (METHOD-CHANGES 4, frozen before any new draw): PASSED, wired.** The first word
+sample failed (7 of 30; below, kept as it was). The rule was not changed. Instead, round l gave every word whose short
+meaning has several senses a per-place "here" meaning (`../rounds/l-here-senses/`), and a new sample of 30 words never
+drawn before, with a new seed and the same strict per-place rule, found **0 wrong of 30** (bar: at most 2), all seen on
+the 1899 page images. Chapter 2 was put to the same new sample: 1 wrong of 30, pass (`../RESULTS.md`). Shipped with
+`scripts/gita-words/batch.mts ship` and `here.mts build`: chapters 1-6 are wired (they deploy with the commit), behind
+the numbers switch, with the beta label. **The rule is unchanged; what is judged at a place is now the meaning the card
+shows there: the here meaning when there is one.**
+
+**Disclosed after the Fable review:** api and vac were two of the 7 failed items given to round l's rulers as
+calibration, and both appear in sample 1b (api at 5:4:5, vac at 5:1:1; both ok). Without them sample 1b is **0 wrong of
+28**. Round n (`../rounds/n-fixes/`) then gave every pronoun place a here meaning for its form and number, gave dharma
+MW wording, made loaded readings neutral (brahman at 3:15, bhaj at 4:11...), and fixed api at 2:16 ("both") and 4:6
+("even"); those changes came after sample 1b and are not sampled in this record. No fluent reader of Sanskrit has checked any of it.
+
+| Repair round | Bar | Result |
+|---|---|---|
+| Round l: per-place meanings | every place of a several-sense entry has one, ruled | 615 entries read, 283 several-sense, **1,511 here meanings** (1,399 the entry's own wording, 26 its longer meaning, 86 places in new wording: 38 distinct, read on the scan, 32 ok, 6 reworded); 0 places left without one |
+| Sample 1b: 30 new words, strict per place, images only | at most 2 wrong | **0 wrong: pass** (close calls: para "other" at 4:40, chid "cut" of doubt, kula, dvijottama) |
+
+---
+
+The first report, as written before the repair round:
+
 **FAILED one line of its frozen bar: the first Monier-Williams sample (30 words, strict rule) found 7 wrong, and the
 bar allows at most 2. So this batch is NOT wired: the site shows numbers on chapter 2 only.** Every other line passed,
 including the sample of AI-written short meanings (1 wrong of 30). No fluent reader of Sanskrit has checked any of

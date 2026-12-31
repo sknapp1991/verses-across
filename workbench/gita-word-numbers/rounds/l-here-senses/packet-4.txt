@@ -1,0 +1,1182 @@
+## VA-SAN0002  vac  वच्  (src DCS)
+short meaning: say; call
+parts: (1) say  (2) call
+longer meaning: to speak; to say; to tell; to declare
+places (47):
+  2:1:1 उवाच (uvāca)
+  2:1:6 वाक्यमुवाच (vākyamuvāca)
+  2:2:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  2:4:1 उवाच (uvāca)
+  2:9:1 उवाच (uvāca)
+  2:9:2 एवमुक्त्वा (evamuktvā)
+  2:9:9 गोविन्दमुक्त्वा (govindamuktvā)
+  2:10:0 तमुवाच (tamuvāca)
+  2:11:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  2:18:3 नित्यस्योक्ताः (nityasyoktāḥ)
+  2:25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते (avyakto'yamacintyo'yamavikāryo'yamucyate)
+  2:48:11 उच्यते (ucyate)
+  2:54:1 उवाच (uvāca)
+  2:55:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  2:55:7 स्थितप्रज्ञस्तदोच्यते (sthitaprajñastadocyate)
+  2:56:4 स्थितधीर्मुनिरुच्यते (sthitadhīrmunirucyate)
+  1:1:2 उवाच (uvāca)
+  1:2:1 उवाच (uvāca)
+  1:21:5 उवाच (uvāca)
+  1:24:1 उवाच (uvāca)
+  1:24:2 एवमुक्तो (evamukto)
+  1:25:4 उवाच (uvāca)
+  1:28:4 उवाच (uvāca)
+  1:47:1 उवाच (uvāca)
+  1:47:2 एवमुक्त्वाऽर्जुनः (evamuktvā'rjunaḥ)
+  3:1:1 उवाच (uvāca)
+  3:3:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  3:6:9 उच्यते (ucyate)
+  3:10:3 पुरोवाच (purovāca)
+  3:36:1 उवाच (uvāca)
+  3:37:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  3:40:2 बुद्धिरस्याधिष्ठानमुच्यते (buddhirasyādhiṣṭhānamucyate)
+  4:1:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  4:4:1 उवाच (uvāca)
+  4:5:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  5:1:1 उवाच (uvāca)
+  5:2:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  6:1:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  6:3:2 कारणमुच्यते (kāraṇamucyate)
+  6:3:6 कारणमुच्यते (kāraṇamucyate)
+  6:4:6 योगारूढस्तदोच्यते (yogārūḍhastadocyate)
+  6:8:4 इत्युच्यते (ityucyate)
+  6:18:6 इत्युच्यते (ityucyate)
+  6:33:1 उवाच (uvāca)
+  6:35:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+  6:37:1 उवाच (uvāca)
+  6:40:0 श्रीभगवानुवाच (śrībhagavānuvāca)
+
+## VA-SAN0004  tathā  तथा  (src DCS)
+short meaning: so; thus
+parts: (1) so  (2) thus
+longer meaning: in that manner; so; thus; yes
+places (17):
+  2:1:3 तथा (tathā)
+  2:13:5 तथा (tathā)
+  2:22:7 तथा (tathā)
+  2:26:7 तथापि (tathāpi)
+  2:29:2 तथैव (tathaiva)
+  1:8:6 सौमदत्तिस्तथैव (saumadattistathaiva)
+  1:26:3 आचार्यान्मातुलान्भ्रातॄन्पुत्रान्पौत्रान्सखींस्तथा (ācāryānmātulānbhrātṝnputrānpautrānsakhīṃstathā)
+  1:34:2 पुत्रास्तथैव (putrāstathaiva)
+  1:34:9 सम्बन्धिनस्तथा (sambandhinastathā)
+  3:25:5 कुर्याद्विद्वांस्तथाऽसक्तश्चिकीर्षुर्लोकसङ्ग्रहम् (kuryādvidvāṃstathā'saktaścikīrṣurlokasaṅgraham)
+  3:38:5 गर्भस्तथा (garbhastathā)
+  4:11:4 तांस्तथैव (tāṃstathaiva)
+  4:28:1 योगयज्ञास्तथाऽपरे (yogayajñāstathā'pare)
+  4:29:4 तथाऽपरे (tathā'pare)
+  4:37:5 तथा (tathā)
+  5:24:0 योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव (yo'ntaḥsukho'ntarārāmastathāntarjyotireva)
+  6:7:5 तथा (tathā)
+
+## VA-SAN0020  viṣama  विषम  (src DCSVA)
+short meaning: crisis; difficult time
+parts: (1) crisis  (2) difficult time
+longer meaning: unevenness; uneven or rough ground or place; bad road; oddness (of numbers)
+places (1):
+  2:2:3 विषमे (viṣame)
+
+## VA-SAN0024  juṣ  जुष्  (src DCSVA)
+short meaning: be devoted to; practise
+parts: (1) be devoted to  (2) practise
+longer meaning: to be pleased or satisfied or favourable; to like; to be fond of delight in (acc. or gen.); to enjoy to like
+places (1):
+  2:2:5 अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन (anāryajuṣṭamasvargyamakīrtikaramarjuna)
+
+## VA-SAN0042  utthā  उत्था  (src DCSVA)
+short meaning: stand up; rise
+parts: (1) stand up  (2) rise
+longer meaning: to stand up; to spring up; to rise; to raise one's self
+places (3):
+  2:3:8 त्यक्त्वोत्तिष्ट (tyaktvottiṣṭa)
+  2:37:8 तस्मादुत्तिष्ठ (tasmāduttiṣṭha)
+  4:42:5 योगमातिष्ठोत्तिष्ठ (yogamātiṣṭhottiṣṭha)
+
+## VA-SAN0070  eva  एव  (src DCS)
+short meaning: indeed; surely
+parts: (1) indeed  (2) surely
+longer meaning: so; just so; exactly so (in the sense of the later evam); indeed
+places (64):
+  2:5:8 गुरूनिहैव (gurūnihaiva)
+  2:6:10 यानेव (yāneva)
+  2:12:1 त्वेवाहं (tvevāhaṃ)
+  2:12:9 चैव (caiva)
+  2:24:1 एव (eva)
+  2:28:4 अव्यक्तनिधनान्येव (avyaktanidhanānyeva)
+  2:29:2 तथैव (tathaiva)
+  2:29:9 चैव (caiva)
+  2:47:0 कर्मण्येवाधिकारस्ते (karmaṇyevādhikāraste)
+  2:55:5 आत्मन्येवात्मना (ātmanyevātmanā)
+  1:1:8 पाण्डवाश्चैव (pāṇḍavāścaiva)
+  1:6:7 एव (eva)
+  1:8:6 सौमदत्तिस्तथैव (saumadattistathaiva)
+  1:11:4 भीष्ममेवाभिरक्षन्तु (bhīṣmamevābhirakṣantu)
+  1:11:7 एव (eva)
+  1:13:4 सहसैवाभ्यहन्यन्त (sahasaivābhyahanyanta)
+  1:14:6 पाण्डवश्चैव (pāṇḍavaścaiva)
+  1:19:7 चैव (caiva)
+  1:27:0 श्वशुरान्सुहृदश्चैव (śvaśurānsuhṛdaścaiva)
+  1:30:2 हस्तात्त्वक्चैव (hastāttvakcaiva)
+  1:34:2 पुत्रास्तथैव (putrāstathaiva)
+  1:36:5 पापमेवाश्रयेदस्मान्हत्वैतानाततायिनः (pāpamevāśrayedasmānhatvaitānātatāyinaḥ)
+  1:42:1 नरकायैव (narakāyaiva)
+  3:4:5 संन्यसनादेव (saṃnyasanādeva)
+  3:12:9 एव (eva)
+  3:17:0 यस्त्वात्मरतिरेव (yastvātmaratireva)
+  3:17:3 आत्मन्येव (ātmanyeva)
+  3:18:0 नैव (naiva)
+  3:20:0 कर्मणैव (karmaṇaiva)
+  3:20:4 लोकसङ्ग्रहमेवापि (lokasaṅgrahamevāpi)
+  3:21:1 श्रेष्ठस्तत्तदेवेतरो (śreṣṭhastattadevetaro)
+  3:22:9 एव (eva)
+  4:3:1 एवाऽयं (evā'yaṃ)
+  4:11:4 तांस्तथैव (tāṃstathaiva)
+  4:15:7 कर्मैव (karmaiva)
+  4:20:5 नैव (naiva)
+  4:24:5 ब्रह्मैव (brahmaiva)
+  4:25:0 दैवमेवापरे (daivamevāpare)
+  4:25:6 यज्ञेनैवोपजुह्वति (yajñenaivopajuhvati)
+  4:36:6 ज्ञानप्लवेनैव (jñānaplavenaiva)
+  5:8:0 नैव (naiva)
+  5:13:8 नैव (naiva)
+  5:15:3 चैव (caiva)
+  5:18:5 चैव (caiva)
+  5:19:0 इहैव (ihaiva)
+  5:22:5 एव (eva)
+  5:23:0 शक्नोतीहैव (śaknotīhaiva)
+  5:24:0 योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव (yo'ntaḥsukho'ntarārāmastathāntarjyotireva)
+  5:27:1 बहिर्बाह्यांश्चक्षुश्चैवान्तरे (bahirbāhyāṃścakṣuścaivāntare)
+  5:28:5 एव (eva)
+  6:3:4 तस्यैव (tasyaiva)
+  6:5:2 आत्मैव (ātmaiva)
+  6:5:4 बन्धुरात्मैव (bandhurātmaiva)
+  6:6:1 येनात्मैवात्मना (yenātmaivātmanā)
+  6:6:5 वर्तेतात्मैव (vartetātmaiva)
+  6:16:7 नैव (naiva)
+  6:18:2 चित्तमात्मन्येवावतिष्ठते (cittamātmanyevāvatiṣṭhate)
+  6:20:5 चैवात्मनाऽऽत्मानं (caivātmanā''tmānaṃ)
+  6:21:6 चैवाऽयं (caivā'yaṃ)
+  6:24:2 मनसैवेन्द्रियग्रामं (manasaivendriyagrāmaṃ)
+  6:26:5 नियम्यैतदात्मन्येव (niyamyaitadātmanyeva)
+  6:40:2 नैवेह (naiveha)
+  6:42:1 योगिनामेव (yogināmeva)
+  6:44:1 तेनैव (tenaiva)
+
+## VA-SAN0128  vacas  वचस्  (src DCSVA)
+short meaning: word; speech
+parts: (1) word  (2) speech
+longer meaning: speech; voice; word; singing
+places (1):
+  2:10:6 वचः (vacaḥ)
+
+## VA-SAN0149  dhīra  धीर  (src DCSVA)
+short meaning: steadfast; wise
+parts: (1) steadfast  (2) wise
+longer meaning: steady; firm; resolute; courageous
+places (2):
+  2:13:6 देहान्तरप्राप्तिर्धीरस्तत्र (dehāntaraprāptirdhīrastatra)
+  2:15:7 धीरं (dhīraṃ)
+
+## VA-SAN0162  anitya  अनित्य  (src DCS)
+short meaning: not everlasting; transient
+parts: (1) not everlasting  (2) transient
+longer meaning: not everlasting; transient; occasional; incidental
+places (1):
+  2:14:3 आगमापायिनोऽनित्यास्तांस्तितिक्षस्व (āgamāpāyino'nityāstāṃstitikṣasva)
+
+## VA-SAN0184  kṛ  कृ  (src DCSVA)
+short meaning: do; make
+parts: (1) do  (2) make
+longer meaning: to make like or similar; to consider equivalent; to reduce anything to; to cause to become
+places (40):
+  2:17:8 कश्चित्कर्तुमर्हति (kaścitkartumarhati)
+  2:33:5 करिष्यसि (kariṣyasi)
+  2:37:11 कृतनिश्चयः (kṛtaniścayaḥ)
+  2:38:2 कृत्वा (kṛtvā)
+  2:48:1 कुरु (kuru)
+  1:1:9 किमकुर्वत (kimakurvata)
+  1:38:4 कुलक्षयकृतं (kulakṣayakṛtaṃ)
+  1:39:4 कुलक्षयकृतं (kulakṣayakṛtaṃ)
+  1:45:3 कर्तुं (kartuṃ)
+  3:8:1 कुरु (kuru)
+  3:17:6 कार्यं (kāryaṃ)
+  3:18:2 कृतेनार्थो (kṛtenārtho)
+  3:19:2 कार्यं (kāryaṃ)
+  3:20:5 सम्पश्यन्कर्तुमर्हसि (sampaśyankartumarhasi)
+  3:21:5 कुरुते (kurute)
+  3:22:3 कर्तव्यं (kartavyaṃ)
+  3:24:3 कुर्यां (kuryāṃ)
+  3:25:3 कुर्वन्ति (kurvanti)
+  3:25:5 कुर्याद्विद्वांस्तथाऽसक्तश्चिकीर्षुर्लोकसङ्ग्रहम् (kuryādvidvāṃstathā'saktaścikīrṣurlokasaṅgraham)
+  3:27:1 क्रियमाणानि (kriyamāṇāni)
+  3:33:9 करिष्यति (kariṣyati)
+  4:15:2 कृतं (kṛtaṃ)
+  4:15:6 कुरु (kuru)
+  4:15:11 कृतम् (kṛtam)
+  4:20:6 किञ्चित्करोति (kiñcitkaroti)
+  4:21:5 कुर्वन्नाप्नोति (kurvannāpnoti)
+  4:22:6 कृत्वाऽपि (kṛtvā'pi)
+  4:37:1 समिद्धोऽग्निर्भस्मसात्कुरुतेऽर्जुन (samiddho'gnirbhasmasātkurute'rjuna)
+  4:37:4 भस्मसात्कुरुते (bhasmasātkurute)
+  5:7:5 कुर्वन्नपि (kurvannapi)
+  5:8:1 किञ्चित्करोमीति (kiñcitkaromīti)
+  5:10:4 करोति (karoti)
+  5:11:6 कुर्वन्ति (kurvanti)
+  5:13:9 कुर्वन्न (kurvanna)
+  5:27:0 स्पर्शान्कृत्वा (sparśānkṛtvā)
+  5:27:5 कृत्वा (kṛtvā)
+  6:1:3 कार्यं (kāryaṃ)
+  6:1:5 करोति (karoti)
+  6:12:2 कृत्वा (kṛtvā)
+  6:25:5 कृत्वा (kṛtvā)
+
+## VA-SAN0190  pramā  प्रमा  (src DCS)
+short meaning: to measure; to mete out
+parts: (1) to measure  (2) to mete out
+longer meaning: to measure; to mete out; to estimate; to form
+places (1):
+  2:18:5 अनाशिनोऽप्रमेयस्य (anāśino'prameyasya)
+
+## VA-SAN0210  vihā  विहा  (src DCSVA)
+short meaning: cast off; leave
+parts: (1) cast off  (2) leave
+longer meaning: to leave behind; to relinquish; to quit; to abandon
+places (3):
+  2:22:3 विहाय (vihāya)
+  2:22:9 विहाय (vihāya)
+  2:71:0 विहाय (vihāya)
+
+## VA-SAN0214  apara  अपर  (src DCSVA)
+short meaning: other; later
+parts: (1) other  (2) later
+longer meaning: the other; another; future; next
+places (9):
+  2:22:6 नरोऽपराणि (naro'parāṇi)
+  4:4:2 अपरं (aparaṃ)
+  4:25:0 दैवमेवापरे (daivamevāpare)
+  4:25:4 ब्रह्माग्नावपरे (brahmāgnāvapare)
+  4:27:2 चापरे (cāpare)
+  4:28:1 योगयज्ञास्तथाऽपरे (yogayajñāstathā'pare)
+  4:29:4 तथाऽपरे (tathā'pare)
+  4:30:0 अपरे (apare)
+  6:22:2 चापरं (cāparaṃ)
+
+## VA-SAN0232  vikṛ  विकृ  (src DCS)
+short meaning: to make different; to transform
+parts: (1) to make different  (2) to transform
+longer meaning: to make different; to transform; to change the shape (or the mind); to cause to alter or change (esp. for the worse)
+places (1):
+  2:25:0 अव्यक्तोऽयमचिन्त्योऽयमविकार्योऽयमुच्यते (avyakto'yamacintyo'yamavikāryo'yamucyate)
+
+## VA-SAN0233  atha  अथ  (src DCSVA)
+short meaning: but; now
+parts: (1) but  (2) now
+longer meaning: an auspicious and inceptive particle (not easily expressed in English); now; then; moreover
+places (6):
+  2:26:0 अथ (atha)
+  2:33:0 अथ (atha)
+  1:20:0 अथ (atha)
+  1:26:1 पितॄनथ (pitṝnatha)
+  3:36:2 अथ (atha)
+  4:35:7 द्रक्ष्यस्यात्मन्यथो (drakṣyasyātmanyatho)
+
+## VA-SAN0252  vikamp  विकम्प्  (src DCSVA)
+short meaning: tremble; shrink from
+parts: (1) tremble  (2) shrink from
+longer meaning: to tremble greatly; to quiver; to move about; to become changed or deformed
+places (1):
+  2:31:3 विकम्पितुमर्हसि (vikampitumarhasi)
+
+## VA-SAN0253  dharmya  धर्म्य  (src DCSVA)
+short meaning: righteous; lawful
+parts: (1) righteous  (2) lawful
+longer meaning: legal; legitimate; usual; customary
+places (2):
+  2:31:4 धर्म्याद्धि (dharmyāddhi)
+  2:33:2 धर्म्यं (dharmyaṃ)
+
+## VA-SAN0265  tatas  ततस्  (src DCSVA)
+short meaning: then; from there; than that
+parts: (1) then  (2) from there  (3) than that
+longer meaning: from that; in consequence of that; for that reason; consequently
+places (9):
+  2:33:6 ततः (tataḥ)
+  2:36:5 ततो (tato)
+  2:38:5 ततो (tato)
+  1:13:0 ततः (tataḥ)
+  1:14:0 ततः (tataḥ)
+  6:22:6 ततः (tataḥ)
+  6:26:4 ततस्ततो (tatastato)
+  6:43:7 ततो (tato)
+  6:45:3 अनेकजन्मसंसिद्धस्ततो (anekajanmasaṃsiddhastato)
+
+## VA-SAN0272  atiric  अतिरिच्  (src DCSVA)
+short meaning: exceed; surpass
+parts: (1) exceed  (2) surpass
+longer meaning: to be left with a surplus; to surpass (in a good or bad sense with abl. or acc.); to be superior; to predominate
+places (1):
+  2:34:6 चाकीर्तिर्मरणादतिरिच्यते (cākīrtirmaraṇādatiricyate)
+
+## VA-SAN0284  duḥkhatara  दुःखतर  (src DCS)
+short meaning: more difficult; worse
+parts: (1) more difficult  (2) worse
+longer meaning: more difficult; worse; more painful
+places (1):
+  2:36:6 दुःखतरं (duḥkhataraṃ)
+
+## VA-SAN0288  niścaya  निश्चय  (src DCSVA)
+short meaning: resolve; determination
+parts: (1) resolve  (2) determination
+longer meaning: inquiry; ascertainment; fixed opinion; conviction
+places (2):
+  2:37:11 कृतनिश्चयः (kṛtaniścayaḥ)
+  6:23:5 निश्चयेन (niścayena)
+
+## VA-SAN0300  prahā  प्रहा  (src DCS)
+short meaning: to leave; to desert
+parts: (1) to leave  (2) to desert
+longer meaning: to leave; to desert; to quit; to abandon
+places (3):
+  2:39:11 प्रहास्यसि (prahāsyasi)
+  2:55:1 प्रजहाति (prajahāti)
+  3:41:4 प्रजहि (prajahi)
+
+## VA-SAN0303  pratyavāya  प्रत्यवाय  (src DCSVA)
+short meaning: offence; reverse
+parts: (1) offence  (2) reverse
+longer meaning: decrease; diminution; reverse; contrary course
+places (1):
+  2:40:1 प्रत्यवायो (pratyavāyo)
+
+## VA-SAN0309  eka  एक  (src DCS)
+short meaning: one; alone
+parts: (1) one  (2) alone
+longer meaning: one; alone; happening only once; single of its kind
+places (6):
+  2:41:1 बुद्धिरेकेह (buddhirekeha)
+  3:2:5 तदेकं (tadekaṃ)
+  5:1:9 एतयोरेकं (etayorekaṃ)
+  5:4:5 एकमप्यास्थितः (ekamapyāsthitaḥ)
+  5:5:5 एकं (ekaṃ)
+  6:31:3 भजत्येकत्वमास्थितः (bhajatyekatvamāsthitaḥ)
+
+## VA-SAN0316  vāc  वाच्  (src DCS)
+short meaning: speech; voice
+parts: (1) speech  (2) voice
+longer meaning: speech; voice; talk; language
+places (1):
+  2:42:2 वाचं (vācaṃ)
+
+## VA-SAN0330  gati  गति  (src DCSVA)
+short meaning: going; way, course; obtaining
+parts: (1) going  (2) way, course  (3) obtaining
+longer meaning: going; moving; gait; deportment
+places (5):
+  2:43:4 भोगैश्वर्यगतिं (bhogaiśvaryagatiṃ)
+  4:17:10 गतिः (gatiḥ)
+  4:29:5 प्राणापानगती (prāṇāpānagatī)
+  6:37:8 गतिं (gatiṃ)
+  6:45:6 गतिम् (gatim)
+
+## VA-SAN0333  apahṛ  अपहृ  (src DCS)
+short meaning: to snatch away; to carry off
+parts: (1) to snatch away  (2) to carry off
+longer meaning: to snatch away; to carry off; to plunder; to remove
+places (1):
+  2:44:1 तयाऽपहृतचेतसाम् (tayā'pahṛtacetasām)
+
+## VA-SAN0335  vidhā  विधा  (src DCSVA)
+short meaning: fix; establish; be governed
+parts: (1) fix  (2) establish  (3) be governed
+longer meaning: to distribute; to apportion; to grant; to bestow
+places (2):
+  2:44:6 विधीयते (vidhīyate)
+  2:64:2 आत्मवश्यैर्विधेयात्मा (ātmavaśyairvidheyātmā)
+
+## VA-SAN0353  hetu  हेतु  (src DCS)
+short meaning: motive; cause
+parts: (1) motive  (2) cause
+longer meaning: motive; cause; cause of; reason for
+places (3):
+  2:47:5 कर्मफलहेतुर्भूर्मा (karmaphalaheturbhūrmā)
+  2:49:7 फलहेतवः (phalahetavaḥ)
+  1:35:6 हेतोः (hetoḥ)
+
+## VA-SAN0359  dūra  दूर  (src DCS)
+short meaning: distant; far
+parts: (1) distant  (2) far
+longer meaning: distant; far; remote; long (away)
+places (1):
+  2:49:0 दूरेण (dūreṇa)
+
+## VA-SAN0368  manīṣin  मनीषिन्  (src DCS)
+short meaning: thoughtful; intelligent
+parts: (1) thoughtful  (2) intelligent
+longer meaning: thoughtful; intelligent; wise; sage
+places (1):
+  2:51:5 मनीषिणः (manīṣiṇaḥ)
+
+## VA-SAN0375  vyatitṛ  व्यतितृ  (src DCS)
+short meaning: to pass completely across; to overcome
+parts: (1) to pass completely across  (2) to overcome
+longer meaning: to pass completely across; to overcome
+places (1):
+  2:52:3 बुद्धिर्व्यतितरिष्यति (buddhirvyatitariṣyati)
+
+## VA-SAN0376  tadā  तदा  (src DCS)
+short meaning: at that time; then
+parts: (1) at that time  (2) then
+longer meaning: at that time; then; in that case (often used redundantly)
+places (8):
+  2:52:4 तदा (tadā)
+  2:53:6 बुद्धिस्तदा (buddhistadā)
+  2:55:7 स्थितप्रज्ञस्तदोच्यते (sthitaprajñastadocyate)
+  1:2:6 दुर्योधनस्तदा (duryodhanastadā)
+  1:21:1 तदा (tadā)
+  4:7:7 तदाऽऽत्मानं (tadā''tmānaṃ)
+  6:4:6 योगारूढस्तदोच्यते (yogārūḍhastadocyate)
+  6:18:7 तदा (tadā)
+
+## VA-SAN0380  sthā  स्था  (src DCSVA)
+short meaning: stand; be firm
+parts: (1) stand  (2) be firm
+longer meaning: to stand; to station one's self; to get upon; to stay
+places (17):
+  2:53:3 स्थास्यति (sthāsyati)
+  2:54:2 स्थितप्रज्ञस्य (sthitaprajñasya)
+  2:54:7 स्थितधीः (sthitadhīḥ)
+  2:55:7 स्थितप्रज्ञस्तदोच्यते (sthitaprajñastadocyate)
+  2:56:4 स्थितधीर्मुनिरुच्यते (sthitadhīrmunirucyate)
+  2:72:7 स्थित्वाऽस्यामन्तकालेऽपि (sthitvā'syāmantakāle'pi)
+  1:14:4 स्थितौ (sthitau)
+  1:26:0 तत्रापश्यत्स्थितान्पार्थः (tatrāpaśyatsthitānpārthaḥ)
+  3:5:4 तिष्ठत्यकर्मकृत् (tiṣṭhatyakarmakṛt)
+  5:19:5 स्थितं (sthitaṃ)
+  5:19:13 स्थिताः (sthitāḥ)
+  5:20:7 स्थितः (sthitaḥ)
+  6:10:4 स्थितः (sthitaḥ)
+  6:14:2 स्थितः (sthitaḥ)
+  6:21:7 स्थितश्चलति (sthitaścalati)
+  6:22:7 यस्मिन्स्थितो (yasminsthito)
+  6:31:0 सर्वभूतस्थितं (sarvabhūtasthitaṃ)
+
+## VA-SAN0385  prabhāṣ  प्रभाष्  (src DCS)
+short meaning: to speak; to tell
+parts: (1) to speak  (2) to tell
+longer meaning: to speak; to tell; to declare; to disclose
+places (1):
+  2:54:9 प्रभाषेत (prabhāṣeta)
+
+## VA-SAN0394  vī  वी  (src DCSVA)
+short meaning: go away; depart
+parts: (1) go away  (2) depart
+longer meaning: to pass through; to traverse; to go apart; to diverge
+places (2):
+  2:56:3 वीतरागभयक्रोधः (vītarāgabhayakrodhaḥ)
+  4:10:0 वीतरागभयक्रोधा (vītarāgabhayakrodhā)
+
+## VA-SAN0397  muni  मुनि  (src DCSVA)
+short meaning: sage; ascetic
+parts: (1) sage  (2) ascetic
+longer meaning: impulse; eagerness (?); any one who is moved by inward impulse; an inspired or ecstatic person
+places (5):
+  2:56:4 स्थितधीर्मुनिरुच्यते (sthitadhīrmunirucyate)
+  2:69:12 मुनेः (muneḥ)
+  5:6:4 मुनिर्ब्रह्म (munirbrahma)
+  5:28:0 यतेन्द्रियमनोबुद्धिर्मुनिर्मोक्षपरायणः (yatendriyamanobuddhirmunirmokṣaparāyaṇaḥ)
+  6:3:0 आरुरुक्षोर्मुनेर्योगं (ārurukṣormuneryogaṃ)
+
+## VA-SAN0398  sarvatra  सर्वत्र  (src DCS)
+short meaning: everywhere; in every case
+parts: (1) everywhere  (2) in every case
+longer meaning: everywhere; in every case; always; at all times
+places (4):
+  2:57:1 सर्वत्रानभिस्नेहस्तत्तत्प्राप्य (sarvatrānabhisnehastattatprāpya)
+  6:29:5 सर्वत्र (sarvatra)
+  6:30:3 सर्वत्र (sarvatra)
+  6:32:1 सर्वत्र (sarvatra)
+
+## VA-SAN0405  saṃhṛ  संहृ  (src DCSVA)
+short meaning: withdraw; draw in
+parts: (1) withdraw  (2) draw in
+longer meaning: to bring or draw together; to unite; to compress; to collect
+places (1):
+  2:58:1 संहरते (saṃharate)
+
+## VA-SAN0420  dhyā  ध्या  (src DCSVA)
+short meaning: dwell on; think of
+parts: (1) dwell on  (2) think of
+longer meaning: to think of; to imagine; to contemplate; to meditate on
+places (1):
+  2:62:0 ध्यायतो (dhyāyato)
+
+## VA-SAN0421  puṃs  पुंस्  (src DCS)
+short meaning: a man; a male being
+parts: (1) a man  (2) a male being
+longer meaning: a man; a male being; (in gram.) a masculine; a human being
+places (2):
+  2:62:1 विषयान्पुंसः (viṣayānpuṃsaḥ)
+  2:71:2 सर्वान्पुमांश्चरति (sarvānpumāṃścarati)
+
+## VA-SAN0431  viyuj  वियुज्  (src DCS)
+short meaning: to disjoin; to detach
+parts: (1) to disjoin  (2) to detach
+longer meaning: to disjoin; to detach; to divide; to separate from or deprive of
+places (2):
+  2:64:0 रागद्वेषवियुक्तैस्तुं (rāgadveṣaviyuktaistuṃ)
+  5:26:0 कामक्रोधवियुक्तानां (kāmakrodhaviyuktānāṃ)
+
+## VA-SAN0439  paryavasthā  पर्यवस्था  (src DCSVA)
+short meaning: become firm; be steady
+parts: (1) become firm  (2) be steady
+longer meaning: to become firm or steady; to fill; to pervade (acc.); to stay
+places (1):
+  2:65:6 पर्यवतिष्ठते (paryavatiṣṭhate)
+
+## VA-SAN0443  śānti  शान्ति  (src DCS)
+short meaning: tranquillity; peace
+parts: (1) tranquillity  (2) peace
+longer meaning: tranquillity; peace; quiet; peace or calmness of mind
+places (7):
+  2:66:7 शान्तिरशान्तस्य (śāntiraśāntasya)
+  2:70:9 शान्तिमाप्नोति (śāntimāpnoti)
+  2:71:7 शान्तिमधिगच्छति (śāntimadhigacchati)
+  4:39:7 शान्तिमचिरेणाधिगच्छति (śāntimacireṇādhigacchati)
+  5:12:3 शान्तिमाप्नोति (śāntimāpnoti)
+  5:29:7 शान्तिमृच्छति (śāntimṛcchati)
+  6:15:4 शान्तिं (śāntiṃ)
+
+## VA-SAN0448  ambhas  अम्भस्  (src DCS)
+short meaning: body of water; water
+parts: (1) body of water  (2) water
+longer meaning: water; the celestial waters; power; fruitfulness
+places (2):
+  2:67:8 वायुर्नावमिवाम्भसि (vāyurnāvamivāmbhasi)
+  5:10:10 पद्मपत्रमिवाम्भसा (padmapatramivāmbhasā)
+
+## VA-SAN0451  jāgṛ  जागृ  (src DCS)
+short meaning: to be awake or watchful; to awake
+parts: (1) to be awake or watchful  (2) to awake
+longer meaning: to be awake or watchful; to awake; to watch over; to be attentive to or intent on
+places (3):
+  2:69:4 जागर्ति (jāgarti)
+  2:69:7 जाग्रति (jāgrati)
+  6:16:6 जाग्रतो (jāgrato)
+
+## VA-SAN0455  samudra  समुद्र  (src DCSVA)
+short meaning: sea; ocean
+parts: (1) sea  (2) ocean
+longer meaning: the sea; ocean (in Veda also "the aerial waters"); name of the number four; a large Soma vessel
+places (1):
+  2:70:1 समुद्रमापः (samudramāpaḥ)
+
+## VA-SAN0464  brāhma  ब्राह्म  (src DCSVA)
+short meaning: relating to Brahman; divine
+parts: (1) relating to Brahman  (2) divine
+longer meaning: relating to Brahma or Brahmā; holy; sacred; divine
+places (1):
+  2:72:1 ब्राह्मी (brāhmī)
+
+## VA-SAN0470  ṛch  ऋछ्  (src DCSVA)
+short meaning: attain; reach
+parts: (1) attain  (2) reach
+longer meaning: to go; to send; to harm; to set in motion
+places (2):
+  2:72:9 निर्वाणमृच्छति (nirvāṇamṛcchati)
+  5:29:7 शान्तिमृच्छति (śāntimṛcchati)
+
+## VA-SAN0534  paryāp  पर्याप्  (src DCSVA)
+short meaning: be sufficient; be complete
+parts: (1) be sufficient  (2) be complete
+longer meaning: to reach; to obtain; to attain; to gain
+places (1):
+  1:10:4 पर्याप्तं (paryāptaṃ)
+
+## VA-SAN0551  sahasā  सहसा  (src DCSVA)
+short meaning: suddenly; all at once
+parts: (1) suddenly  (2) all at once
+longer meaning: by force; forcibly; suddenly
+places (1):
+  1:13:4 सहसैवाभ्यहन्यन्त (sahasaivābhyahanyanta)
+
+## VA-SAN0574  parama  परम  (src DCSVA)
+short meaning: highest; supreme
+parts: (1) highest  (2) supreme
+longer meaning: remotest; extreme; last; chief
+places (3):
+  1:17:1 परमेष्वासः (parameṣvāsaḥ)
+  6:15:5 निर्वाणपरमां (nirvāṇaparamāṃ)
+  6:32:12 परमो (paramo)
+
+## VA-SAN0591  udyam  उद्यम्  (src DCS)
+short meaning: raise; prepare
+parts: (1) raise  (2) prepare
+longer meaning: to lift up; to raise; to set up; to elevate
+places (2):
+  1:20:5 धनुरुद्यम्य (dhanurudyamya)
+  1:45:8 स्वजनमुद्यताः (svajanamudyatāḥ)
+
+## VA-SAN0615  bandhu  बन्धु  (src DCSVA)
+short meaning: relative; friend
+parts: (1) relative  (2) friend
+longer meaning: connection; relation; association; respect
+places (4):
+  1:27:5 सर्वान्बन्धूनवस्थितान् (sarvānbandhūnavasthitān)
+  6:5:4 बन्धुरात्मैव (bandhurātmaiva)
+  6:6:0 बन्धुरात्माऽऽत्मनस्तस्य (bandhurātmā''tmanastasya)
+  6:9:0 सुहृन्मित्रार्युदासीनमध्यस्थद्वेष्यबन्धुषु (suhṛnmitrāryudāsīnamadhyasthadveṣyabandhuṣu)
+
+## VA-SAN0617  jana  जन  (src DCSVA)
+short meaning: person; people
+parts: (1) person  (2) people
+longer meaning: living being; man; person; name of a man
+places (5):
+  1:28:6 स्वजनं (svajanaṃ)
+  1:31:9 स्वजनमाहवे (svajanamāhave)
+  1:37:4 स्वजनं (svajanaṃ)
+  1:45:8 स्वजनमुद्यताः (svajanamudyatāḥ)
+  3:21:2 जनः (janaḥ)
+
+## VA-SAN0631  bhram  भ्रम्  (src DCSVA)
+short meaning: reel; be perplexed
+parts: (1) reel  (2) be perplexed
+longer meaning: to wander or roam about; to rove; to ramble; to cause to wander or roam
+places (1):
+  1:30:7 भ्रमतीव (bhramatīva)
+
+## VA-SAN0653  kula  कुल  (src DCSVA)
+short meaning: family; clan
+parts: (1) family  (2) clan
+longer meaning: a herd; troop; flock; assemblage
+places (12):
+  1:38:4 कुलक्षयकृतं (kulakṣayakṛtaṃ)
+  1:39:4 कुलक्षयकृतं (kulakṣayakṛtaṃ)
+  1:40:0 कुलक्षये (kulakṣaye)
+  1:40:2 कुलधर्माः (kuladharmāḥ)
+  1:40:6 कुलं (kulaṃ)
+  1:41:2 कुलस्त्रियः (kulastriyaḥ)
+  1:42:2 कुलघ्नानां (kulaghnānāṃ)
+  1:42:3 कुलस्य (kulasya)
+  1:43:1 कुलघ्नानां (kulaghnānāṃ)
+  1:43:5 कुलधर्माश्च (kuladharmāśca)
+  1:44:0 उत्सन्नकुलधर्माणां (utsannakuladharmāṇāṃ)
+  6:42:2 कुले (kule)
+
+## VA-SAN0674  lup  लुप्  (src DCSVA)
+short meaning: lost; deprived of
+parts: (1) lost  (2) deprived of
+longer meaning: to break; to hurt; to spoil; to seize
+places (1):
+  1:42:8 लुप्तपिण्डोदकक्रियाः (luptapiṇḍodakakriyāḥ)
+
+## VA-SAN0699  jyāyas  ज्यायस्  (src DCS)
+short meaning: superior; more excellent
+parts: (1) superior  (2) more excellent
+longer meaning: superior; more excellent; greater; larger
+places (2):
+  3:1:2 ज्यायसी (jyāyasī)
+  3:8:5 ज्यायो (jyāyo)
+
+## VA-SAN0705  dvividha  द्विविध  (src DCS)
+short meaning: two fold; of 2 kinds
+parts: (1) two fold  (2) of 2 kinds
+longer meaning: two fold; of 2 kinds
+places (1):
+  3:3:1 लोकेऽस्मिन्द्विविधा (loke'smindvividhā)
+
+## VA-SAN0721  avaśa  अवश  (src DCSVA)
+short meaning: helpless; against one's will
+parts: (1) helpless  (2) against one's will
+longer meaning: unsubmissive to another's will; independent; unrestrained; free
+places (2):
+  3:5:6 ह्यवशः (hyavaśaḥ)
+  6:44:3 ह्यवशोऽपि (hyavaśo'pi)
+
+## VA-SAN0722  prakṛti  प्रकृति  (src DCSVA)
+short meaning: nature; primal matter
+parts: (1) nature  (2) primal matter
+longer meaning: the original or natural form or condition of anything; original or primary substance (opp. to vi-kṛti); cause; origin
+places (6):
+  3:5:9 प्रकृतिजैर्गुणैः (prakṛtijairguṇaiḥ)
+  3:27:0 प्रकृतेः (prakṛteḥ)
+  3:29:0 प्रकृतेर्गुणसम्मूढाः (prakṛterguṇasammūḍhāḥ)
+  3:33:3 प्रकृतेर्ज्ञानवानपि (prakṛterjñānavānapi)
+  3:33:4 प्रकृतिं (prakṛtiṃ)
+  4:6:4 प्रकृतिं (prakṛtiṃ)
+
+## VA-SAN0726  mithyā  मिथ्या  (src DCSVA)
+short meaning: falsely; wrongly
+parts: (1) falsely  (2) wrongly
+longer meaning: invertedly; contrarily; incorrectly; wrongly
+places (1):
+  3:6:7 मिथ्याचारः (mithyācāraḥ)
+
+## VA-SAN0734  anyatra  अन्यत्र  (src DCSVA)
+short meaning: except; other than
+parts: (1) except  (2) other than
+longer meaning: elsewhere; in another place (with abl.); on another occasion; at another time than
+places (1):
+  3:9:0 यज्ञार्थात्कर्मणोऽन्यत्र (yajñārthātkarmaṇo'nyatra)
+
+## VA-SAN0737  samācar  समाचर्  (src DCSVA)
+short meaning: perform; practise
+parts: (1) perform  (2) practise
+longer meaning: to act or behave or conduct one's self towards; to practise; to perform thoroughly; to do
+places (3):
+  3:9:7 समाचर (samācara)
+  3:19:4 समाचर (samācara)
+  3:26:6 समाचरन् (samācaran)
+
+## VA-SAN0750  śiṣ  शिष्  (src DCS)
+short meaning: to leave; to leave remaining
+parts: (1) to leave  (2) to leave remaining
+longer meaning: to leave; to leave remaining; to spare someone
+places (1):
+  3:13:0 यज्ञशिष्टाशिनः (yajñaśiṣṭāśinaḥ)
+
+## VA-SAN0760  samudbhava  समुद्भव  (src DCSVA)
+short meaning: origin; arising from
+parts: (1) origin  (2) arising from
+longer meaning: existence; production; origin; coming to life again
+places (3):
+  3:14:6 कर्मसमुद्भवः (karmasamudbhavaḥ)
+  3:15:3 ब्रह्माऽक्षरसमुद्भवम् (brahmā'kṣarasamudbhavam)
+  3:37:5 रजोगुणसमुद्भवः (rajoguṇasamudbhavaḥ)
+
+## VA-SAN0761  brahman  ब्रह्मन्  (src DCSVA)
+short meaning: Brahman; the Veda
+parts: (1) Brahman  (2) the Veda
+longer meaning: pious effusion or utterance; outpouring of the heart in worshipping the gods; prayer; the sacred word (as opp. to vāc)
+places (23):
+  3:15:1 ब्रह्मोद्भवं (brahmodbhavaṃ)
+  3:15:3 ब्रह्माऽक्षरसमुद्भवम् (brahmā'kṣarasamudbhavam)
+  3:15:5 ब्रह्म (brahma)
+  4:24:0 ब्रह्मार्पणं (brahmārpaṇaṃ)
+  4:24:1 ब्रह्म (brahma)
+  4:24:2 हविर्ब्रह्माग्नौ (havirbrahmāgnau)
+  4:24:5 ब्रह्मैव (brahmaiva)
+  4:24:8 ब्रह्मकर्मसमाधिना (brahmakarmasamādhinā)
+  4:25:4 ब्रह्माग्नावपरे (brahmāgnāvapare)
+  4:31:2 ब्रह्म (brahma)
+  5:6:4 मुनिर्ब्रह्म (munirbrahma)
+  5:10:0 ब्रह्मण्याधाय (brahmaṇyādhāya)
+  5:19:10 ब्रह्म (brahma)
+  5:19:11 तस्माद्ब्रह्मणि (tasmādbrahmaṇi)
+  5:20:6 ब्रह्मविद्ब्रह्मणि (brahmavidbrahmaṇi)
+  5:21:4 ब्रह्मयोगयुक्तात्मा (brahmayogayuktātmā)
+  5:24:4 ब्रह्मनिर्वाणं (brahmanirvāṇaṃ)
+  5:24:5 ब्रह्मभूतोऽधिगच्छति (brahmabhūto'dhigacchati)
+  5:25:1 ब्रह्मनिर्वाणमृषयः (brahmanirvāṇamṛṣayaḥ)
+  5:26:4 ब्रह्मनिर्वाणं (brahmanirvāṇaṃ)
+  6:27:6 ब्रह्मभूतमकल्मषम् (brahmabhūtamakalmaṣam)
+  6:28:5 ब्रह्मसंस्पर्शमत्यन्तं (brahmasaṃsparśamatyantaṃ)
+  6:38:5 ब्रह्मणः (brahmaṇaḥ)
+
+## VA-SAN0764  pravartay  प्रवर्तय्  (src DCSVA)
+short meaning: to set in motion; to set turning
+parts: (1) to set in motion  (2) to set turning
+longer meaning: to throw; to hurl; to pour forth; to send
+places (1):
+  3:16:1 प्रवर्तितं (pravartitaṃ)
+
+## VA-SAN0771  rati  रति  (src DCSVA)
+short meaning: delight; pleasure
+parts: (1) delight  (2) pleasure
+longer meaning: rest; repose; pleasure; enjoyment
+places (1):
+  3:17:0 यस्त्वात्मरतिरेव (yastvātmaratireva)
+
+## VA-SAN0782  āsthā  आस्था  (src DCSVA)
+short meaning: stand on, remain in; resort to; practise
+parts: (1) stand on, remain in  (2) resort to  (3) practise
+longer meaning: to stand or remain on or by; to ascend; to mount; to stay near
+places (4):
+  3:20:2 संसिद्धिमास्थिता (saṃsiddhimāsthitā)
+  4:42:5 योगमातिष्ठोत्तिष्ठ (yogamātiṣṭhottiṣṭha)
+  5:4:5 एकमप्यास्थितः (ekamapyāsthitaḥ)
+  6:31:3 भजत्येकत्वमास्थितः (bhajatyekatvamāsthitaḥ)
+
+## VA-SAN0784  saṃgraha  संग्रह  (src DCSVA)
+short meaning: holding together; maintenance
+parts: (1) holding together  (2) maintenance
+longer meaning: holding together; seizing; grasping; taking
+places (2):
+  3:20:4 लोकसङ्ग्रहमेवापि (lokasaṅgrahamevāpi)
+  3:25:5 कुर्याद्विद्वांस्तथाऽसक्तश्चिकीर्षुर्लोकसङ्ग्रहम् (kuryādvidvāṃstathā'saktaścikīrṣurlokasaṅgraham)
+
+## VA-SAN0787  itara  इतर  (src DCS)
+short meaning: the other (of two); another
+parts: (1) the other (of two)  (2) another
+longer meaning: the other (of two); another
+places (1):
+  3:21:1 श्रेष्ठस्तत्तदेवेतरो (śreṣṭhastattadevetaro)
+
+## VA-SAN0789  anuvṛt  अनुवृत्  (src DCS)
+short meaning: to go after; to follow
+parts: (1) to go after  (2) to follow
+longer meaning: to go after; to follow; to pursue; to follow from a previous rule
+places (3):
+  3:21:6 लोकस्तदनुवर्तते (lokastadanuvartate)
+  3:23:7 वर्त्मानुवर्तन्ते (vartmānuvartante)
+  4:11:7 वर्त्मानुवर्तन्ते (vartmānuvartante)
+
+## VA-SAN0800  joṣay  जोषय्  (src DCSVA)
+short meaning: delight in; approve of
+parts: (1) delight in  (2) approve of
+longer meaning: to love; to behave kindly towards; to delight in
+places (1):
+  3:26:4 जोषयेत्सर्वकर्माणि (joṣayetsarvakarmāṇi)
+
+## VA-SAN0815  abhyasūy  अभ्यसूय्  (src DCS)
+short meaning: to show indignation; to be indignant at
+parts: (1) to show indignation  (2) to be indignant at
+longer meaning: to show indignation; to be indignant at
+places (1):
+  3:32:1 त्वेतदभ्यसूयन्तो (tvetadabhyasūyanto)
+
+## VA-SAN0820  nigraha  निग्रह  (src DCS)
+short meaning: keeping down or back; restraining
+parts: (1) keeping down or back  (2) restraining
+longer meaning: keeping down or back; restraining; binding; coercion
+places (2):
+  3:33:7 निग्रहः (nigrahaḥ)
+  6:34:8 निग्रहं (nigrahaṃ)
+
+## VA-SAN0823  viguṇa  विगुण  (src DCSVA)
+short meaning: deficient; imperfect
+parts: (1) deficient  (2) imperfect
+longer meaning: without a string; deficient; imperfect; destitute of (comp.)
+places (1):
+  3:35:1 विगुणः (viguṇaḥ)
+
+## VA-SAN0841  adhiṣṭhāna  अधिष्ठान  (src DCSVA)
+short meaning: seat; abode
+parts: (1) seat  (2) abode
+longer meaning: standing by; being at hand; approach; standing or resting upon
+places (1):
+  3:40:2 बुद्धिरस्याधिष्ठानमुच्यते (buddhirasyādhiṣṭhānamucyate)
+
+## VA-SAN0848  paratas  परतस्  (src DCSVA)
+short meaning: beyond; higher than
+parts: (1) beyond  (2) higher than
+longer meaning: farther; far off; afterwards; behind
+places (1):
+  3:42:8 परतस्तु (paratastu)
+
+## VA-SAN0855  prāh  प्राह्  (src DCS)
+short meaning: to announce; to declare
+parts: (1) to announce  (2) to declare
+longer meaning: to announce; to declare; to utter; to express
+places (2):
+  4:1:6 प्राह (prāha)
+  6:2:2 प्राहुर्योगं (prāhuryogaṃ)
+
+## VA-SAN0861  bhakta  भक्त  (src DCSVA)
+short meaning: devotee; worshipper
+parts: (1) devotee  (2) worshipper
+longer meaning: a worshipper; votary (esp. as name of a division of the Śāktas)
+places (1):
+  4:3:7 भक्तोऽसि (bhakto'si)
+
+## VA-SAN0866  sambhū  सम्भू  (src DCSVA)
+short meaning: come into being; be born
+parts: (1) come into being  (2) be born
+longer meaning: to be or come together; to assemble; to meet; to be joined or united with (instr. with or without saha)
+places (3):
+  4:6:6 सम्भवाम्यात्ममायया (sambhavāmyātmamāyayā)
+  4:8:6 सम्भवामि (sambhavāmi)
+  4:42:0 तस्मादज्ञानसम्भूतं (tasmādajñānasambhūtaṃ)
+
+## VA-SAN0870  paritrāṇa  परित्राण  (src DCS)
+short meaning: rescue; preservation
+parts: (1) rescue  (2) preservation
+longer meaning: rescue; preservation; deliverance from (abl.); protection or means of protection
+places (1):
+  4:8:0 परित्राणाय (paritrāṇāya)
+
+## VA-SAN0883  devatā  देवता  (src DCSVA)
+short meaning: deity; divinity
+parts: (1) deity  (2) divinity
+longer meaning: godhead; divinity (abstr. & concr.); image of a deity; idol
+places (1):
+  4:12:5 देवताः (devatāḥ)
+
+## VA-SAN0894  pūrvatara  पूर्वतर  (src DCS)
+short meaning: earlier; previous
+parts: (1) earlier  (2) previous
+longer meaning: earlier; previous; prior; anterior
+places (1):
+  4:15:10 पूर्वतरं (pūrvataraṃ)
+
+## VA-SAN0899  samārambha  समारम्भ  (src DCS)
+short meaning: undertaking; enterprise
+parts: (1) undertaking  (2) enterprise
+longer meaning: undertaking; enterprise; spirit of enterprise; beginning
+places (1):
+  4:19:2 समारम्भाः (samārambhāḥ)
+
+## VA-SAN0913  atī  अती  (src DCSVA)
+short meaning: go beyond; get over
+parts: (1) go beyond  (2) get over
+longer meaning: to pass by; to elapse; to pass over; to overflow
+places (1):
+  4:22:1 द्वन्द्वातीतो (dvandvātīto)
+
+## VA-SAN0921  daiva  दैव  (src DCS)
+short meaning: divine; sacred to the gods
+parts: (1) divine  (2) sacred to the gods
+longer meaning: divine; sacred to the gods; royal; depending on fate
+places (1):
+  4:25:0 दैवमेवापरे (daivamevāpare)
+
+## VA-SAN0927  dravya  द्रव्य  (src DCSVA)
+short meaning: substance; material; wealth
+parts: (1) substance  (2) material  (3) wealth
+longer meaning: a substance; thing; object; the ingredients or materials of anything
+places (2):
+  4:28:0 द्रव्ययज्ञास्तपोयज्ञा (dravyayajñāstapoyajñā)
+  4:33:0 श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः (śreyāndravyamayādyajñājjñānayajñaḥ)
+
+## VA-SAN0930  saṃśo  संशो  (src VA)
+short meaning: firmly adhered to; rigid
+parts: (1) firmly adhered to  (2) rigid
+places (1):
+  4:28:4 संशितव्रताः (saṃśitavratāḥ)
+
+## VA-SAN0935  parāyaṇa  परायण  (src DCSVA)
+short meaning: final aim; intent on
+parts: (1) final aim  (2) intent on
+longer meaning: final end or aim; last resort or refuge; principal object; chief matter
+places (3):
+  4:29:7 प्राणायामपरायणाः (prāṇāyāmaparāyaṇāḥ)
+  5:17:0 तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः (tadbuddhayastadātmānastanniṣṭhāstatparāyaṇāḥ)
+  5:28:0 यतेन्द्रियमनोबुद्धिर्मुनिर्मोक्षपरायणः (yatendriyamanobuddhirmunirmokṣaparāyaṇaḥ)
+
+## VA-SAN0944  bahuvidha  बहुविध  (src DCS)
+short meaning: of many sorts or kinds; manifold
+parts: (1) of many sorts or kinds  (2) manifold
+longer meaning: of many sorts or kinds; manifold; various
+places (1):
+  4:32:1 बहुविधा (bahuvidhā)
+
+## VA-SAN0949  praṇipāta  प्रणिपात  (src DCS)
+short meaning: falling at a person's feet; prostration
+parts: (1) falling at a person's feet  (2) prostration
+longer meaning: falling at a person's feet; prostration; humble submission to (gen.); salutation
+places (1):
+  4:34:1 प्रणिपातेन (praṇipātena)
+
+## VA-SAN0957  plava  प्लव  (src DCSVA)
+short meaning: boat; raft
+parts: (1) boat  (2) raft
+longer meaning: a kind of aquatic bird; a frog; a monkey; sheep
+places (1):
+  4:36:6 ज्ञानप्लवेनैव (jñānaplavenaiva)
+
+## VA-SAN0964  svayam  स्वयम्  (src DCSVA)
+short meaning: oneself; by oneself
+parts: (1) oneself  (2) by oneself
+longer meaning: self; one's self (applicable to all persons); of or by one's self spontaneously; voluntarily
+places (1):
+  4:38:6 तत्स्वयं (tatsvayaṃ)
+
+## VA-SAN0973  hṛd  हृद्  (src DCS)
+short meaning: the heart (as the seat of feelings and emotions); soul
+parts: (1) the heart (as the seat of feelings and emotions)  (2) soul
+longer meaning: the heart (as the seat of feelings and emotions); soul; mind (as seat of thought and intellectual operations); breast
+places (1):
+  4:42:1 हृत्स्थं (hṛtsthaṃ)
+
+## VA-SAN1004  vaśin  वशिन्  (src DCSVA)
+short meaning: self-controlled; having mastery
+parts: (1) self-controlled  (2) having mastery
+longer meaning: having will or power; having authority; a ruler; lord
+places (1):
+  5:13:4 वशी (vaśī)
+
+## VA-SAN1017  vidyā  विद्या  (src DCSVA)
+short meaning: knowledge; learning
+parts: (1) knowledge  (2) learning
+longer meaning: knowledge; science; learning; scholarship
+places (1):
+  5:18:0 विद्याविनयसम्पन्ने (vidyāvinayasampanne)
+
+## VA-SAN1025  sāmya  साम्य  (src DCSVA)
+short meaning: equality; evenness
+parts: (1) equality  (2) evenness
+longer meaning: equality; evenness; equilibrium; equipoise
+places (2):
+  5:19:4 साम्ये (sāmye)
+  6:33:5 साम्येन (sāmyena)
+
+## VA-SAN1030  sthira  स्थिर  (src DCSVA)
+short meaning: firm; steady
+parts: (1) firm  (2) steady
+longer meaning: firm; hard; solid; compact
+places (4):
+  5:20:5 स्थिरबुद्धिरसंमूढो (sthirabuddhirasaṃmūḍho)
+  6:11:3 स्थिरमासनमात्मनः (sthiramāsanamātmanaḥ)
+  6:13:3 स्थिरः (sthiraḥ)
+  6:33:11 स्थिराम् (sthirām)
+
+## VA-SAN1040  vega  वेग  (src DCSVA)
+short meaning: force; impulse; rush
+parts: (1) force  (2) impulse  (3) rush
+longer meaning: violent agitation; shock; jerk; a stream
+places (1):
+  5:23:6 वेगं (vegaṃ)
+
+## VA-SAN1049  bahis  बहिस्  (src DCSVA)
+short meaning: outside; outwards
+parts: (1) outside  (2) outwards
+longer meaning: forth; outwards; outside (a house); apart from
+places (1):
+  5:27:1 बहिर्बाह्यांश्चक्षुश्चैवान्तरे (bahirbāhyāṃścakṣuścaivāntare)
+
+## VA-SAN1063  asaṃnyasta  असंन्यस्त  (src DCS)
+short meaning: not given up; not renounced
+parts: (1) not given up  (2) not renounced
+longer meaning: not given up; not renounced
+places (1):
+  6:2:7 ह्यसंन्यस्तसङ्कल्पो (hyasaṃnyastasaṅkalpo)
+
+## VA-SAN1074  samādhā  समाधा  (src DCSVA)
+short meaning: to compose; fix (the mind)
+parts: (1) to compose  (2) fix (the mind)
+longer meaning: to place or put or hold or fix together; to compose; to set right; to repair
+places (1):
+  6:7:3 समाहितः (samāhitaḥ)
+
+## VA-SAN1080  kāñcana  काञ्चन  (src DCS)
+short meaning: gold; money
+parts: (1) gold  (2) money
+longer meaning: gold; money; wealth; property
+places (1):
+  6:8:6 समलोष्टाश्मकाञ्चनः (samaloṣṭāśmakāñcanaḥ)
+
+## VA-SAN1087  deśa  देश  (src DCSVA)
+short meaning: place; region
+parts: (1) place  (2) region
+longer meaning: point; region; spot; place
+places (1):
+  6:11:1 देशे (deśe)
+
+## VA-SAN1094  ajina  अजिन  (src DCSVA)
+short meaning: antelope skin; animal hide
+parts: (1) antelope skin  (2) animal hide
+longer meaning: the hairy skin of an antelope; the hairy skin of a tiger; the hairy skin of any animal
+places (1):
+  6:11:6 चेलाजिनकुशोत्तरम् (celājinakuśottaram)
+
+## VA-SAN1099  śiras  शिरस्  (src DCS)
+short meaning: the head; skull
+parts: (1) the head  (2) skull
+longer meaning: the head; skull; the upper end or highest part of anything; top
+places (1):
+  6:13:1 कायशिरोग्रीवं (kāyaśirogrīvaṃ)
+
+## VA-SAN1106  bhī  भी  (src DCS)
+short meaning: fear; apprehension
+parts: (1) fear  (2) apprehension
+longer meaning: fear; apprehension; fright; alarm
+places (1):
+  6:14:1 विगतभीर्ब्रह्मचारिव्रते (vigatabhīrbrahmacārivrate)
+
+## VA-SAN1115  avabodha  अवबोध  (src DCS)
+short meaning: waking; being awake
+parts: (1) waking  (2) being awake
+longer meaning: waking; being awake; perception; knowledge
+places (1):
+  6:17:3 युक्तस्वप्नावबोधस्य (yuktasvapnāvabodhasya)
+
+## VA-SAN1121  upamā  उपमा  (src DCS)
+short meaning: comparison; resemblance
+parts: (1) comparison  (2) resemblance
+longer meaning: comparison; resemblance; equality; similarity
+places (1):
+  6:19:4 सोपमा (sopamā)
+
+## VA-SAN1126  cal  चल्  (src DCS)
+short meaning: to be moved; to stir
+parts: (1) to be moved  (2) to stir
+longer meaning: to be moved; to stir; to tremble; to shake
+places (2):
+  6:21:7 स्थितश्चलति (sthitaścalati)
+  6:37:4 योगाच्चलितमानसः (yogāccalitamānasaḥ)
+
+## VA-SAN1130  saṃjñita  संज्ञित  (src DCSVA)
+short meaning: called; named
+parts: (1) called  (2) named
+longer meaning: made known; communicated; apprised by a sign or gesture; called
+places (1):
+  6:23:3 योगसंज्ञितम् (yogasaṃjñitam)
+
+## VA-SAN1138  saṃstha  संस्थ  (src DCSVA)
+short meaning: resting in; abiding in
+parts: (1) resting in  (2) abiding in
+longer meaning: standing together; standing or staying or resting or being in or on; contained in; being in or with
+places (1):
+  6:25:3 आत्मसंस्थं (ātmasaṃsthaṃ)
+
+## VA-SAN1141  cañcala  चञ्चल  (src DCS)
+short meaning: moving to and fro; unsteady
+parts: (1) moving to and fro  (2) unsteady
+longer meaning: moving to and fro; unsteady; flickering; inconstant
+places (3):
+  6:26:3 मनश्चञ्चलमस्थिरम् (manaścañcalamasthiram)
+  6:33:10 चञ्चलत्वात्स्थितिं (cañcalatvātsthitiṃ)
+  6:34:0 चञ्चलं (cañcalaṃ)
+
+## VA-SAN1146  sukhena  सुखेन  (src DCS)
+short meaning: easily; pleasantly
+parts: (1) easily  (2) pleasantly
+longer meaning: easily; pleasantly
+places (1):
+  6:28:4 सुखेन (sukhena)
+
+## VA-SAN1151  aupamya  औपम्य  (src DCSVA)
+short meaning: comparison; likeness
+parts: (1) comparison  (2) likeness
+longer meaning: state or condition of resemblance or equality; similitude; comparison; analogy
+places (1):
+  6:32:0 आत्मौपम्येन (ātmaupamyena)
+
+## VA-SAN1160  asaṃyata  असंयत  (src DCSVA)
+short meaning: uncontrolled; unrestrained
+parts: (1) uncontrolled  (2) unrestrained
+longer meaning: not kept together; not shut (as a door); unbridled; recited inattentively
+places (1):
+  6:36:0 असंयतात्मना (asaṃyatātmanā)
+
+## VA-SAN1167  vibhraṃś  विभ्रंश्  (src DCSVA)
+short meaning: to fall away; fail
+parts: (1) to fall away  (2) fail
+longer meaning: to be unfortunate; to fail or be unsuccessful in; to be separated from; to desert (abl.)
+places (1):
+  6:38:0 कच्चिन्नोभयविभ्रष्टश्छिन्नाभ्रमिव (kaccinnobhayavibhraṣṭaśchinnābhramiva)
+
+## VA-SAN1172  amutra  अमुत्र  (src DCSVA)
+short meaning: there; in the next world
+parts: (1) there  (2) in the next world
+longer meaning: there; there above; in the other world; in the life to come
+places (1):
+  6:40:3 नामुत्र (nāmutra)
+
+## VA-SAN1180  geha  गेह  (src DCS)
+short meaning: a house; dwelling
+parts: (1) a house  (2) dwelling
+longer meaning: a house; dwelling; habitation; the house and the body
+places (1):
+  6:41:7 गेहे (gehe)
+
+## VA-SAN1188  prayatna  प्रयत्न  (src DCSVA)
+short meaning: effort; exertion
+parts: (1) effort  (2) exertion
+longer meaning: persevering effort; continued exertion or endeavour; exertion bestowed on; activity
+places (1):
+  6:45:0 प्रयत्नाद्यतमानस्तु (prayatnādyatamānastu)

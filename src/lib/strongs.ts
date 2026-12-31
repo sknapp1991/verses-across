@@ -96,7 +96,9 @@ export function tagFolder(version: string, book: string): string | null {
  * version whose own words carry numbers → its books. Beta: AI-built (and AI-checked against a printed dictionary
  * sample), not checked by a fluent reader, so they show only behind the numbers switch, with BETA_NOTE on the card and
  * the tip. Each entry is added only after its text passed its frozen bar (workbench/<text>-word-numbers/passbar.json).
- * Bhagavad Gita chapter 2 (Dec 30): ids VA-SAN, lemmas and meanings from the Digital Corpus of Sanskrit (CC BY 4.0);
+ * Bhagavad Gita chapters 1-6 (chapter 2 Dec 30; chapters 1 and 3-6 Dec 31, their own record in
+ * workbench/gita-word-numbers/chapters-1-3-6/, wired per batch by its own RESULTS.json; per-place "here" meanings in
+ * gita.here.json, round l): ids VA-SAN, lemmas and meanings from the Digital Corpus of Sanskrit (CC BY 4.0);
  * record: workbench/gita-word-numbers/. The tags file holds only the chapters done (data/strongs/sanskrit/gita.json).
  * Tao Te Ching (Dec 31): one number per Chinese character, its Kangxi Dictionary place (KX1262.060 = page 1262, 6th
  * character), with readings and meanings from Unicode's Unihan (Unicode License V3); nothing AI-written; record:
@@ -203,6 +205,26 @@ export function loadTags(version: string, book: string): Promise<BookTags | null
   return tagCache.get(k)!;
 }
 
+/**
+ * Per-place meanings of a beta text (the Gita: data/strongs/sanskrit/gita.here.json, workbench/gita-word-numbers/rounds/
+ * l-here-senses): where a word's short meaning has several senses ("even; also"), the one used at this place, written by
+ * AI and ruled. "ch:v" -> tag index in the verse -> number -> meaning here.
+ */
+export type HereSenses = Record<string, Record<string, Record<string, string>>>;
+const hereCache = new Map<string, Promise<HereSenses | null>>();
+export function loadHere(version: string, book: string): Promise<HereSenses | null> {
+  if (!betaLinked(version, book)) return Promise.resolve(null);
+  const k = `${version}/${book}`;
+  if (!hereCache.has(k))
+    hereCache.set(
+      k,
+      fetch(`/strongs/${version}/${book}.here.json`)
+        .then((r) => (r.ok ? (r.json() as Promise<HereSenses>) : null))
+        .catch(() => null),
+    );
+  return hereCache.get(k)!;
+}
+
 const lexCache = new Map<string, Promise<Record<string, LexEntry>>>();
 export async function lexicon(num: string): Promise<LexEntry | null> {
   const shard = lexiconShard(num);
@@ -254,7 +276,8 @@ export function linkedWords(text: string, tags: Tag[] | undefined, links: VerseL
   return [];
 }
 
-export type Span = { start: number; end: number; nums: string[] };
+/** A tag placed on the text; `tag` = its index in the verse's tags (the Gita's per-place meanings are keyed by it). */
+export type Span = { start: number; end: number; nums: string[]; tag?: number };
 
 const LETTER = /[\p{L}\p{M}\p{N}]/u;
 /** Chinese characters: written without spaces, so two of them side by side can be a word boundary. */
@@ -289,11 +312,11 @@ export function spans(text: string, tags: Tag[]): Span[] {
   const out: Span[] = [];
   const lower = text.toLowerCase();
   let pos = 0;
-  for (const [surface, ...nums] of tags) {
+  for (const [t, [surface, ...nums]] of tags.entries()) {
     if (!surface) continue;
     const i = findWhole(text, lower, surface, pos);
     if (i < 0) continue;
-    out.push({ start: i, end: i + surface.length, nums });
+    out.push({ start: i, end: i + surface.length, nums, tag: t });
     pos = i + surface.length;
   }
   return out;

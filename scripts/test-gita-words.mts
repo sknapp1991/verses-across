@@ -98,7 +98,9 @@ const verses = JSON.parse(read(textFile)).verses as { v: string; t: string }[];
 const rec = rows(read(`${WB}/current/gita-${ch}.tsv`));
 const tags = JSON.parse(read("data/strongs/sanskrit/gita.json")) as Record<string, Tag[]>;
 const lex = JSON.parse(read("data/lexicon/sanskrit-va.json")) as Record<string, Entry>;
-const real = problems(ch, verses, rec, tags, lex);
+// chapter 2's own gate: its data is checked on the site while its RESULTS.json says readyToShip; else it must be off
+const ch2Ready = (JSON.parse(read(`${WB}/RESULTS.json`)) as { readyToShip: boolean }).readyToShip;
+const real = ch2Ready ? problems(ch, verses, rec, tags, lex) : Object.keys(tags).filter((k) => k.startsWith("2:")).map((k) => `${k}: chapter 2 is not ready to ship but is in the tags file`);
 for (const p of real.slice(0, 20)) console.error(`  ${p}`);
 ok(real.length === 0, `chapter ${ch}: ${real.length} data problems`);
 eq(rec.length, verses.reduce((n, v) => n + words(v.t).length, 0), "the record has one row per surface word");
@@ -162,7 +164,7 @@ for (const [id, e] of Object.entries(blex)) {
 }
 if (bres.readyToShip) {
   ok(bres.passed, "batch: ready to ship only after its frozen bar passed");
-  eq(tagChapters, [1, 2, 3, 4, 5, 6], "batch shipped: the tags file holds chapters 1-6");
+  eq(tagChapters, ch2Ready ? [1, 2, 3, 4, 5, 6] : [1, 3, 4, 5, 6], "batch shipped: the tags file holds its chapters, plus chapter 2 while chapter 2 is ready");
   for (const [id, e] of Object.entries(blex)) eq(lex[id], e, `batch shipped: ${id} is in the site's dictionary as the batch has it`);
   for (const c of BATCH_CHAPTERS) {
     const tf = `data/texts/gita/sanskrit/gita/${c}.json`;
@@ -175,8 +177,60 @@ if (bres.readyToShip) {
     eq(sha256(readFileSync(path.join(root, tf))), fz, `chapter ${c}: the Sanskrit text is the one the tags were made for`);
   }
 } else {
-  eq(tagChapters, [2], "batch not shipped: the tags file holds chapter 2 only");
+  eq(tagChapters, ch2Ready ? [2] : [], "batch not shipped: the tags file holds chapter 2 only (none if chapter 2 is not ready)");
   ok(Object.keys(lex).every((id) => Number(id.slice(6)) <= ch2Given), "batch not shipped: the site's dictionary holds no id the batch gave");
+}
+
+/* ---- per-place meanings ("here:", round l): only on wired chapters, on the right word and number ---- */
+type Here = Record<string, Record<string, Record<string, string>>>;
+function hereProblems(h: Here, t: Record<string, Tag[]>): string[] {
+  const out: string[] = [];
+  for (const [cv, byIdx] of Object.entries(h)) {
+    const list = t[cv];
+    if (!list) out.push(`here ${cv}: no tags for this verse (chapter not wired)`);
+    for (const [i, byId] of Object.entries(byIdx)) {
+      const tag = list?.[Number(i)];
+      if (!tag) out.push(`here ${cv} word ${i}: no such tag`);
+      for (const [id, s] of Object.entries(byId)) {
+        if (tag && !tag.slice(1).includes(id)) out.push(`here ${cv} word ${i}: ${id} is not a number of ${tag[0]}`);
+        if (!s || s.split(/\s+/).length > 8) out.push(`here ${cv} word ${i} ${id}: empty or long meaning "${s}"`);
+        if (/[äöüß]|\[(ibc|gramm|alchemy)|\((a|p)\)/.test(s)) out.push(`here ${cv} word ${i} ${id}: German or a DCS marker`);
+      }
+    }
+  }
+  return out;
+}
+const hereFile = path.join(root, "data/strongs/sanskrit/gita.here.json");
+const here = (existsSync(hereFile) ? JSON.parse(readFileSync(hereFile, "utf8")) : {}) as Here;
+const hp = hereProblems(here, tags);
+for (const x of hp.slice(0, 10)) console.error(`  ${x}`);
+ok(hp.length === 0, `per-place meanings: ${hp.length} problems`);
+// the site's file holds exactly the round's ruled meanings for the chapters wired now (scripts/gita-words/here.mts build)
+const hereTsv = path.join(root, WB, "rounds/l-here-senses/here.tsv");
+if (existsSync(hereTsv)) {
+  const want: Here = {};
+  for (const l of readFileSync(hereTsv, "utf8").replace(/\r/g, "").split("\n").slice(1)) {
+    const [at, id, s] = l.split("\t");
+    if (!at || l.startsWith("#")) continue;
+    const [c, v, i] = at.split(":");
+    if (!tagChapters.includes(Number(c))) continue;
+    ((want[`${c}:${v}`] ??= {})[i] ??= {})[id] = s;
+  }
+  eq(JSON.stringify(Object.entries(here).sort()), JSON.stringify(Object.entries(want).sort()), "gita.here.json is the round's here.tsv for the wired chapters (rerun here.mts build)");
+}
+// the per-place file ships: it is in data/ whenever the Gita is wired, the pack copies every .json of a strongs folder
+// (scripts/build-strongs.ts pack), and a local pack that has the tags but not the here file is stale
+if (tagChapters.length) ok(existsSync(hereFile), "data/strongs/sanskrit/gita.here.json exists while the Gita is wired");
+ok(/for \(const f of await readdir\(path\.join\(DATA, d\.name\)\)\) \{\s*if \(!f\.endsWith\("\.json"\)\) continue;/.test(read("scripts/build-strongs.ts")), "build-strongs pack copies every .json of data/strongs/<folder> (so gita.here.json ships)");
+if (existsSync(path.join(root, "public/strongs/sanskrit/gita.json")))
+  ok(existsSync(path.join(root, "public/strongs/sanskrit/gita.here.json")), "public/strongs/sanskrit has gita.here.json beside gita.json (rerun npx tsx scripts/build-strongs.ts)");
+ok(/hereFailed &&/.test(read("src/components/word-study.tsx")) && /didn’t load/.test(read("src/components/word-study.tsx")), "the card says so when the per-place meanings fail to load");
+ok(hereProblems({ "2:1": { "0": { "VA-SAN9999": "x" } } }, tags).length > 0, "planted: a here meaning on a number the word does not carry is caught");
+ok(hereProblems({ "9:1": { "0": { "VA-SAN0001": "x" } } }, tags).length > 0, "planted: a here meaning on an unwired chapter is caught");
+eq(spans("a b", [["a", "X"], ["zz", "Y"], ["b", "Z"]]).map((s) => s.tag), [0, 2], "spans keep each tag's index in the verse (unplaced tags skipped)");
+{
+  const c = read("src/components/word-study.tsx");
+  ok(/here:<\/span> \{here\}/.test(c) && /chosen by AI for this verse/.test(c) && /in general: \{e\.gloss\}/.test(c), "the card shows 'here:' first, labelled as chosen by AI, and the general meaning under it");
 }
 
 /* ---- planted bad data: each must be caught ---- */
@@ -201,7 +255,10 @@ for (const [name, run] of plants) ok(run().length > 0, `planted bad data not cau
 for (const [work, r] of Object.entries(BETA_RECORDS)) {
   const res = JSON.parse(read(`${r.record}/RESULTS.json`)) as { passed: boolean; readyToShip: boolean };
   eq(typeof res.readyToShip, "boolean", `${work}: RESULTS.json says whether it is ready to ship`);
-  eq(!!BETA_LINKED[work], res.readyToShip, `${work} is wired (BETA_LINKED) exactly when ${r.record}/RESULTS.json says readyToShip`);
+  // (the Gita has two records, chapter 2 and chapters 1, 3-6: it is wired while either is ready; each record's
+  // chapters are in the tags file only while that record is ready, checked above)
+  const ready = work === "gita" ? res.readyToShip || bres.readyToShip : res.readyToShip;
+  eq(!!BETA_LINKED[work], ready, `${work} is wired (BETA_LINKED) exactly when ${r.record}/RESULTS.json (or, for the Gita, its second batch's) says readyToShip`);
   if (res.readyToShip) ok(res.passed, `${work}: ready to ship only after the frozen bar passed`);
   if (BETA_LINKED[work]) eq(Object.keys(BETA_LINKED[work]), [r.version], `${work}: BETA_LINKED names the version BETA_RECORDS names`);
   ok(existsSync(path.join(root, r.record, "passbar.json")) && existsSync(path.join(root, r.record, "freeze.sha256")), `${work}: its record has a frozen pass bar`);
@@ -210,7 +267,7 @@ for (const [work, r] of Object.entries(BETA_RECORDS)) {
 for (const work of Object.keys(BETA_LINKED)) ok(!!BETA_RECORDS[work], `${work}: wired only with a record (BETA_RECORDS)`);
 const results = JSON.parse(read(`${WB}/RESULTS.json`)) as { passed: boolean; readyToShip: boolean };
 ok(/AI-built, beta/.test(BETA_NOTE) && /not checked by a fluent reader/.test(BETA_NOTE), "the beta label says AI-built, beta, not checked by a fluent reader");
-if (results.readyToShip) {
+if (results.readyToShip || bres.readyToShip) {
   eq(aiNote("sanskrit"), BETA_NOTE, "the card and tip show the beta label on the Sanskrit Gita");
   ok(betaLinked("sanskrit", "gita") && tagFolder("sanskrit", "gita") === "sanskrit", "the Sanskrit Gita's tags load from data/strongs/sanskrit");
   ok(numsWork("gita") && numsButtonFor("sanskrit"), "the Gita's reader has the numbers switch");

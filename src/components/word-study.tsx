@@ -13,7 +13,7 @@ import { derivNums, padNum, placesOf, placesShown, renderings, unpadNum } from "
 import { openFeedback } from "@/lib/feedback";
 import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
-import { aiLinked, aiNote, AI_LINKED, APPROX, betaLinked, betaRecord, KX, numLang, numsWork, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
+import { aiLinked, aiNote, AI_LINKED, APPROX, betaLinked, betaRecord, KX, loadHere, numLang, numsWork, codePointBefore, codePointSpan, derivText, extendedNum, HAN, kjvRenderings, lexicon, linkedWords, loadLinks, loadTags, spans, TAGGED, tagFolder, tapWord, type LexEntry } from "@/lib/strongs";
 import { getLanguage } from "@/lib/languages";
 import { translit } from "@/lib/translit";
 import { ALPHABET_NAME, LETTER_LANGS, lettersOf } from "@/lib/alphabets";
@@ -25,7 +25,8 @@ import { openSearch } from "./search-store";
 import { useStrongsOn } from "./strongs-numbers";
 import { DRAWER_W, useStudyDrawerShowing } from "@/lib/study-drawer";
 
-export type WordPick = { work: string; book: string; chapter: number; v: string; version: string; word: string; offset: number };
+/** `tag`: the index of the tapped word's tag in the verse (a beta text's per-place meanings are keyed by it). */
+export type WordPick = { work: string; book: string; chapter: number; v: string; version: string; word: string; offset: number; tag?: number };
 /**
  * via "num": opened from a KJV+ number (strongs-numbers.tsx), so it shows with Words mode off and its lights fade.
  * base: the word's own numbers, while the card shows a related word tapped in it (a "back" chip returns).
@@ -135,7 +136,7 @@ export async function pickWord(x: number, y: number, at: { work: string; book: s
   const list = tags?.[`${at.chapter}:${at.v}`];
   const tw = list ? tapWord(text, offset, spans(text, list), han, char) : { word };
   // a Chinese tap's word is the tagged word once the tags are in (one character until then)
-  const done = tw.word && tw.word !== word ? { ...pick, word: tw.word } : pick;
+  const done = { ...pick, ...(tw.word && tw.word !== word ? { word: tw.word } : {}), ...(tw.hit?.tag !== undefined ? { tag: tw.hit.tag } : {}) };
   if (state?.pick === pick) set({ pick: done, nums: tw.hit?.nums ?? [] });
 }
 
@@ -561,9 +562,26 @@ function Deriv({ deriv, self }: { deriv: string; self: string }) {
   return <>{parts}</>;
 }
 
+/** A beta text's meaning of this number at the tapped place (lib/strongs.ts loadHere), when its short meaning has several senses. */
+/** failed: the per-place meanings could not be loaded, so the card must not pass the general meaning off as this place's. */
+function useHere(n: string, pick: WordPick): { here: string | null; failed: boolean } {
+  const [got, setGot] = useState<{ key: string; here: string | null; failed: boolean } | null>(null);
+  const key = `${pick.version}/${pick.book}/${pick.chapter}:${pick.v}/${pick.tag ?? ""}/${n}`;
+  useEffect(() => {
+    if (pick.tag === undefined || !betaLinked(pick.version, pick.book)) return;
+    let live = true;
+    loadHere(pick.version, pick.book).then((h) => live && setGot({ key, here: h?.[`${pick.chapter}:${pick.v}`]?.[String(pick.tag)]?.[n] ?? null, failed: !h }));
+    return () => {
+      live = false;
+    };
+  }, [key, n, pick]);
+  return got?.key === key ? { here: got.here, failed: got.failed } : { here: null, failed: false };
+}
+
 function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPick }) {
   const kids = useFamily(n);
   const beta = betaLinked(pick.version, pick.book);
+  const { here, failed: hereFailed } = useHere(n, pick);
   const usedAll = useRenderings(n, pick);
   const used = beta ? null : usedAll; // (beta: a printed word can hold several words, so the verses are listed instead)
   const places = usePlaces(n, pick);
@@ -591,7 +609,13 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
           {numName(n)}
         </span>
       </p>
-      {e?.gloss && <p className="mt-0.5 font-medium">{e.gloss}</p>}
+      {here && (
+        <p className="mt-0.5 font-medium">
+          <span className="text-muted">here:</span> {here} <span className="text-xs font-normal text-faint">(chosen by AI for this verse)</span>
+        </p>
+      )}
+      {hereFailed && <p className="mt-0.5 text-xs text-faint">This verse’s meanings didn’t load: the meaning below is the word’s general one, not necessarily this verse’s.</p>}
+      {e?.gloss && <p className={here || hereFailed ? "mt-0.5 text-muted" : "mt-0.5 font-medium"}>{here || hereFailed ? <>in general: {e.gloss}</> : e.gloss}</p>}
       {e?.def && <p className="mt-0.5">{e.def}</p>}
       {e?.src && (e.src === "DCS" || e.src === "DCSVA") ? (
         <p className="mt-0.5 text-xs text-faint">

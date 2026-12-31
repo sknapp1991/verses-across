@@ -1,0 +1,426 @@
+id	at	decision	here	source	reason
+VA-SAN0003	2:1:2	yes	he, she, it	part	
+VA-SAN0003	2:6:14	yes	he, she, it	part	
+VA-SAN0003	2:7:7	yes	that	part	
+VA-SAN0003	2:10:0	yes	he, she, it	part	
+VA-SAN0003	2:14:3	yes	he, she, it	part	
+VA-SAN0003	2:15:8	yes	he, she, it	part	
+VA-SAN0003	2:17:2	yes	that	part	
+VA-SAN0003	2:19:8	yes	he, she, it	part	
+VA-SAN0003	2:21:5	yes	that	part	
+VA-SAN0003	2:44:1	yes	that	part	
+VA-SAN0003	2:57:1	yes	that	part	
+VA-SAN0003	2:57:6	yes	he, she, it	part	
+VA-SAN0003	2:58:5	yes	he, she, it	part	
+VA-SAN0003	2:61:0	yes	he, she, it	part	
+VA-SAN0003	2:61:9	yes	he, she, it	part	
+VA-SAN0003	2:62:2	yes	he, she, it	part	
+VA-SAN0003	2:67:5	yes	that	part	
+VA-SAN0003	2:68:4	yes	he, she, it	part	
+VA-SAN0003	2:69:3	yes	that	part	
+VA-SAN0003	2:69:9	yes	that	part	
+VA-SAN0003	2:70:8	yes	he, she, it	part	
+VA-SAN0003	2:71:6	yes	he, she, it	part	
+VA-SAN0003	1:7:4	yes	he, she, it	part	
+VA-SAN0003	1:7:10	yes	he, she, it	part	
+VA-SAN0003	1:10:1	yes	that	part	
+VA-SAN0003	1:12:0	yes	he, she, it	part	
+VA-SAN0003	1:13:5	yes	that	part	
+VA-SAN0003	1:19:0	yes	that	part	
+VA-SAN0003	1:27:2	yes	that	part	
+VA-SAN0003	1:27:3	yes	he, she, it	part	
+VA-SAN0003	1:33:7	yes	he, she, it	part	
+VA-SAN0003	1:37:0	yes	that	part	
+VA-SAN0003	1:46:5	yes	that	part	
+VA-SAN0003	3:1:6	yes	that	part	
+VA-SAN0003	3:2:5	yes	that	part	
+VA-SAN0003	3:6:8	yes	he, she, it	part	
+VA-SAN0003	3:7:5	yes	he, she, it	part	
+VA-SAN0003	3:9:3	yes	that	part	
+VA-SAN0003	3:11:1	yes	that	part	
+VA-SAN0003	3:12:5	yes	he, she, it	part	
+VA-SAN0003	3:12:10	yes	he, she, it	part	
+VA-SAN0003	3:13:5	yes	he, she, it	part	
+VA-SAN0003	3:15:4	yes	that	part	
+VA-SAN0003	3:16:8	yes	he, she, it	part	
+VA-SAN0003	3:17:5	yes	he, she, it	part	
+VA-SAN0003	3:18:1	yes	he, she, it	part	
+VA-SAN0003	3:19:0	yes	that	part	
+VA-SAN0003	3:21:1	yes	that	part	
+VA-SAN0003	3:21:3	yes	he, she, it	part	
+VA-SAN0003	3:21:6	yes	that	part	
+VA-SAN0003	3:29:3	fix	that	part	tan with "those dull ones" (demonstrative)
+VA-SAN0003	3:31:7	yes	he, she, it	part	
+VA-SAN0003	3:32:5	yes	he, she, it	part	
+VA-SAN0003	3:34:3	yes	he, she, it	part	
+VA-SAN0003	3:34:4	yes	he, she, it	part	
+VA-SAN0003	3:38:6	yes	he, she, it	part	
+VA-SAN0003	3:41:0	yes	that	part	
+VA-SAN0003	3:42:9	yes	he, she, it	part	
+VA-SAN0003	4:2:4	yes	that	part	
+VA-SAN0003	4:3:0	yes	that	part	
+VA-SAN0003	4:5:7	yes	he, she, it	part	
+VA-SAN0003	4:9:13	yes	he, she, it	part	
+VA-SAN0003	4:11:4	yes	he, she, it	part	
+VA-SAN0003	4:13:4	yes	he, she, it	part	
+VA-SAN0003	4:14:12	yes	he, she, it	part	
+VA-SAN0003	4:15:8	yes	that	part	
+VA-SAN0003	4:16:5	yes	that	part	
+VA-SAN0003	4:18:6	yes	he, she, it	part	
+VA-SAN0003	4:18:8	yes	he, she, it	part	
+VA-SAN0003	4:19:5	yes	he, she, it	part	
+VA-SAN0003	4:20:7	yes	he, she, it	part	
+VA-SAN0003	4:24:6	yes	he, she, it	part	
+VA-SAN0003	4:32:7	yes	he, she, it	part	
+VA-SAN0003	4:34:0	yes	that	part	
+VA-SAN0003	4:38:6	yes	he, she, it	part	
+VA-SAN0003	4:39:2	yes	that	part	
+VA-SAN0003	4:42:0	yes	that	part	
+VA-SAN0003	5:1:10	yes	that	part	
+VA-SAN0003	5:2:4	yes	he, she, it	part	
+VA-SAN0003	5:3:1	yes	he, she, it	part	
+VA-SAN0003	5:5:3	yes	that	part	
+VA-SAN0003	5:5:12	yes	he, she, it	part	
+VA-SAN0003	5:10:8	yes	he, she, it	part	
+VA-SAN0003	5:15:8	yes	that	part	
+VA-SAN0003	5:16:2	yes	that	part	
+VA-SAN0003	5:16:5	yes	he, she, it	part	
+VA-SAN0003	5:16:7	yes	that	part	
+VA-SAN0003	5:17:0	yes	that	part	
+VA-SAN0003	5:19:1	yes	he, she, it	part	
+VA-SAN0003	5:19:11	yes	that	part	
+VA-SAN0003	5:19:12	yes	he, she, it	part	
+VA-SAN0003	5:21:3	yes	he, she, it	part	
+VA-SAN0003	5:22:6	yes	he, she, it	part	
+VA-SAN0003	5:22:10	yes	he, she, it	part	
+VA-SAN0003	5:23:7	yes	he, she, it	part	
+VA-SAN0003	5:23:9	yes	he, she, it	part	
+VA-SAN0003	5:24:2	yes	that	part	
+VA-SAN0003	5:28:6	yes	he, she, it	part	
+VA-SAN0003	6:1:7	yes	he, she, it	part	
+VA-SAN0003	6:2:3	yes	that	part	
+VA-SAN0003	6:3:4	yes	he, she, it	part	
+VA-SAN0003	6:6:0	yes	he, she, it	part	
+VA-SAN0003	6:19:4	yes	that	part	
+VA-SAN0003	6:21:1	yes	that	part	
+VA-SAN0003	6:23:0	yes	that	part	
+VA-SAN0003	6:23:4	yes	that	part	
+VA-SAN0003	6:30:8	yes	he, she, it	part	
+VA-SAN0003	6:30:11	yes	he, she, it	part	
+VA-SAN0003	6:31:6	yes	that	part	
+VA-SAN0003	6:32:10	yes	that	part	
+VA-SAN0003	6:34:7	yes	he, she, it	part	
+VA-SAN0003	6:40:4	yes	he, she, it	part	
+VA-SAN0003	6:43:1	yes	that	part	
+VA-SAN0003	6:44:1	yes	that	part	
+VA-SAN0003	6:44:4	yes	he, she, it	part	
+VA-SAN0003	6:46:6	yes	that	part	
+VA-SAN0003	6:47:6	yes	he, she, it	part	
+VA-SAN0013	*	agree			
+VA-SAN0059	*	several			"large" is physical size; not the sense in great-armed, great sin, great lord
+VA-SAN0059	2:5:2	add	great	part	
+VA-SAN0059	2:26:9	add	great	part	
+VA-SAN0059	2:35:3	add	great	part	
+VA-SAN0059	2:40:7	add	great	part	
+VA-SAN0059	2:68:1	add	great	part	
+VA-SAN0059	1:3:2	add	great	part	
+VA-SAN0059	1:4:2	add	great	part	
+VA-SAN0059	1:4:8	add	great	part	
+VA-SAN0059	1:6:8	add	great	part	
+VA-SAN0059	1:14:2	add	great	part	
+VA-SAN0059	1:15:6	add	great	part	
+VA-SAN0059	1:17:4	add	great	part	
+VA-SAN0059	1:18:5	add	great	part	
+VA-SAN0059	1:45:2	add	great	part	
+VA-SAN0059	3:28:1	add	great	part	
+VA-SAN0059	3:37:6	add	great	part	
+VA-SAN0059	3:37:7	add	great	part	
+VA-SAN0059	3:43:7	add	great	part	
+VA-SAN0059	4:2:6	add	great	part	
+VA-SAN0059	5:3:10	add	great	part	
+VA-SAN0059	5:6:1	add	great	part	
+VA-SAN0059	5:29:2	add	great	part	
+VA-SAN0059	6:35:2	add	great	part	
+VA-SAN0059	6:38:3	add	great	part	
+VA-SAN0077	2:6:3	yes	more valuable	part	
+VA-SAN0078	2:6:4	yes	whether	part	
+VA-SAN0078	1:45:6	yes	in that, because	part	
+VA-SAN0089	*	several			afflicted (mind) vs destroy (3:24)
+VA-SAN0089	2:7:0	add	afflict	part	
+VA-SAN0089	1:38:3	add	afflict	part	
+VA-SAN0089	3:24:9	add	ruin	new	
+VA-SAN0129	*	agree			
+VA-SAN0147	*	agree			
+VA-SAN0166	2:15:5	yes	best of	part	
+VA-SAN0166	3:41:2	yes	best of	part	
+VA-SAN0172	2:16:1	yes	be found, exist	part	
+VA-SAN0172	2:16:4	yes	be found, exist	part	
+VA-SAN0172	2:31:7	yes	be found, exist	part	
+VA-SAN0172	2:40:3	yes	be found, exist	part	
+VA-SAN0172	3:17:8	yes	be found, exist	part	
+VA-SAN0172	4:38:5	yes	be found, exist	part	
+VA-SAN0172	4:38:9	yes	find, obtain	part	
+VA-SAN0172	5:4:6	yes	find, obtain	part	
+VA-SAN0172	5:21:1	yes	find, obtain	part	
+VA-SAN0172	6:40:5	yes	be found, exist	part	
+VA-SAN0179	*	several			avinasi = imperishable (capacity), not "perishing"
+VA-SAN0179	2:17:0	add	perishable	part	
+VA-SAN0194	2:19:5	yes	think	part	
+VA-SAN0194	2:26:5	yes	think	part	
+VA-SAN0194	2:35:1	yes	think	part	
+VA-SAN0194	2:35:7	yes	regard	part	
+VA-SAN0194	3:1:4	yes	think	part	
+VA-SAN0194	3:27:7	yes	think	part	
+VA-SAN0194	3:28:7	yes	think	part	
+VA-SAN0194	5:8:3	yes	think	part	
+VA-SAN0194	6:22:4	yes	regard	part	
+VA-SAN0194	6:32:13	yes	regard	part	
+VA-SAN0194	6:34:9	yes	regard	part	
+VA-SAN0194	6:46:3	yes	regard	part	
+VA-SAN0194	6:47:9	yes	regard	part	
+VA-SAN0206	2:21:8	yes	who	part	
+VA-SAN0206	2:21:11	yes	who	part	
+VA-SAN0206	2:28:6	yes	what	part	
+VA-SAN0206	2:36:8	yes	what	part	
+VA-SAN0206	2:54:3	yes	what	part	
+VA-SAN0206	2:54:8	yes	what	part	
+VA-SAN0206	1:1:9	yes	what	part	
+VA-SAN0206	1:22:2	yes	who	part	
+VA-SAN0206	1:32:9	yes	what	part	
+VA-SAN0206	1:32:13	yes	what	part	
+VA-SAN0206	1:35:7	yes	what	part	
+VA-SAN0206	1:36:2	yes	what	part	
+VA-SAN0206	3:33:8	yes	what	part	
+VA-SAN0206	3:36:3	yes	what	part	
+VA-SAN0206	4:16:0	yes	what	part	
+VA-SAN0206	4:16:2	yes	what	part	
+VA-SAN0206	6:37:7	yes	what	part	
+VA-SAN0216	*	agree			
+VA-SAN0238	2:27:7	yes	avoid	part	
+VA-SAN0266	*	agree			
+VA-SAN0269	*	agree			
+VA-SAN0273	*	agree			
+VA-SAN0274	*	agree			
+VA-SAN0281	*	several			used as a noun: your enemies
+VA-SAN0281	2:36:2	add	enemy	part	
+VA-SAN0286	*	agree			
+VA-SAN0292	*	agree			
+VA-SAN0293	2:38:7	yes	make ready	part	
+VA-SAN0293	2:39:7	yes	join	part	
+VA-SAN0293	2:50:0	yes	join	part	
+VA-SAN0293	2:50:5	yes	join	part	
+VA-SAN0293	2:51:1	yes	join	part	
+VA-SAN0293	2:61:3	yes	concentrate the mind	part	
+VA-SAN0293	1:14:1	fix	yoke	new	chariot yoked to white horses; "join" too loose
+VA-SAN0293	3:26:5	yes	concentrate the mind	part	
+VA-SAN0293	4:18:9	yes	concentrate the mind	part	
+VA-SAN0293	5:6:3	yes	join	part	
+VA-SAN0293	5:7:0	yes	join	part	
+VA-SAN0293	5:8:2	yes	concentrate the mind	part	
+VA-SAN0293	5:12:0	yes	concentrate the mind	part	
+VA-SAN0293	5:12:5	yes	concentrate the mind	part	
+VA-SAN0293	5:21:4	yes	join	part	
+VA-SAN0293	5:23:8	yes	concentrate the mind	part	
+VA-SAN0293	6:8:3	yes	concentrate the mind	part	
+VA-SAN0293	6:10:1	yes	concentrate the mind	part	
+VA-SAN0293	6:12:5	yes	concentrate the mind	part	
+VA-SAN0293	6:14:6	yes	concentrate the mind	part	
+VA-SAN0293	6:15:0	yes	concentrate the mind	part	
+VA-SAN0293	6:17:0	yes	proper	new	
+VA-SAN0293	6:17:1	yes	proper	new	
+VA-SAN0293	6:17:3	yes	proper	new	
+VA-SAN0293	6:18:5	yes	concentrate the mind	part	
+VA-SAN0293	6:19:8	yes	concentrate the mind	part	
+VA-SAN0293	6:23:6	yes	concentrate the mind	part	
+VA-SAN0293	6:28:0	yes	concentrate the mind	part	
+VA-SAN0293	6:29:4	yes	join	part	
+VA-SAN0304	2:40:4	yes	very	part	
+VA-SAN0304	3:35:2	yes	good-	part	
+VA-SAN0304	5:1:12	yes	very	part	
+VA-SAN0304	6:34:11	yes	very	part	
+VA-SAN0306	*	agree			
+VA-SAN0317	*	agree			
+VA-SAN0319	*	agree			
+VA-SAN0325	*	agree			
+VA-SAN0346	*	agree			
+VA-SAN0362	*	several			seek refuge; "desire" not the sense
+VA-SAN0362	2:49:5	add	to seek	part	
+VA-SAN0367	*	agree			
+VA-SAN0370	2:51:7	yes	abode	part	
+VA-SAN0378	2:53:0	yes	scripture	part	
+VA-SAN0384	*	several			steady understanding; "thought" not the sense
+VA-SAN0384	2:54:7	add	understanding	part	
+VA-SAN0384	2:56:4	add	understanding	part	
+VA-SAN0399	*	agree			
+VA-SAN0403	*	agree			
+VA-SAN0407	*	agree			
+VA-SAN0408	*	several			on all sides (1:18, 3:23, 4:11) vs completely
+VA-SAN0408	2:58:4	add	completely	part	
+VA-SAN0408	2:68:3	add	completely	part	
+VA-SAN0408	1:18:2	add	on all sides	new	
+VA-SAN0408	3:23:10	add	on all sides	new	
+VA-SAN0408	3:27:4	add	wholly	part	
+VA-SAN0408	4:11:10	add	on all sides	new	
+VA-SAN0411	2:59:4	yes	relish	part	
+VA-SAN0411	2:59:5	yes	relish	part	
+VA-SAN0418	*	agree			
+VA-SAN0424	2:62:5	yes	arise	part	
+VA-SAN0424	6:41:8	yes	be born	part	
+VA-SAN0428	2:63:3	yes	loss	part	
+VA-SAN0434	2:64:3	yes	serenity	part	
+VA-SAN0434	2:65:0	yes	serenity	part	
+VA-SAN0449	*	agree			
+VA-SAN0458	*	agree			
+VA-SAN0461	*	agree			
+VA-SAN0466	*	agree			
+VA-SAN0508	1:5:5	yes	chief, best of	part	
+VA-SAN0520	*	several			pronoun of address; "your honour" is a title
+VA-SAN0520	1:8:0	add	you (respectful)	part	
+VA-SAN0520	1:11:5	add	you (respectful)	part	
+VA-SAN0520	4:4:3	add	you (respectful)	part	
+VA-SAN0537	*	agree			
+VA-SAN0580	1:18:7	yes	separately	part	
+VA-SAN0580	5:4:1	yes	differently	part	
+VA-SAN0596	1:22:0	yes	until	part	
+VA-SAN0650	*	several			desperadoes/aggressors; "murderer" not the sense
+VA-SAN0650	1:36:5	add	assailant	part	
+VA-SAN0652	*	several			greed; general "desire" not the sense
+VA-SAN0652	1:38:3	add	avarice	part	
+VA-SAN0652	1:45:6	add	avarice	part	
+VA-SAN0661	*	agree			
+VA-SAN0700	*	agree			
+VA-SAN0703	*	several			confuse; "stupefy" (dull) not the sense
+VA-SAN0703	3:2:3	add	to bewilder	part	
+VA-SAN0703	4:16:4	add	to bewilder	part	
+VA-SAN0716	*	several			renunciation; literal "throwing down" not the sense
+VA-SAN0716	3:4:5	add	laying aside	part	
+VA-SAN0719	*	several			doer of action/good; "making" not the sense
+VA-SAN0719	3:5:4	add	doing	part	
+VA-SAN0719	4:18:10	add	doing	part	
+VA-SAN0719	6:40:8	add	doing	part	
+VA-SAN0719	6:41:1	add	doing	part	
+VA-SAN0729	*	several			undertakes karma-yoga; not "begin"
+VA-SAN0729	3:7:2	add	to undertake	part	
+VA-SAN0733	3:9:0	yes	sacrifice	part	
+VA-SAN0733	3:10:0	yes	sacrifice	part	
+VA-SAN0733	3:12:4	yes	sacrifice	part	
+VA-SAN0733	3:13:0	yes	sacrifice	part	
+VA-SAN0733	3:14:3	yes	sacrifice	part	
+VA-SAN0733	3:14:5	yes	sacrifice	part	
+VA-SAN0733	3:15:7	yes	sacrifice	part	
+VA-SAN0733	4:23:3	yes	sacrifice	part	
+VA-SAN0733	4:25:1	yes	sacrifice	part	
+VA-SAN0733	4:25:5	yes	sacrifice	part	
+VA-SAN0733	4:25:6	yes	sacrifice	part	
+VA-SAN0733	4:28:0	yes	sacrifice	part	
+VA-SAN0733	4:28:1	yes	sacrifice	part	
+VA-SAN0733	4:28:2	yes	sacrifice	part	
+VA-SAN0733	4:30:5	yes	sacrifice	part	
+VA-SAN0733	4:30:6	yes	sacrifice	part	
+VA-SAN0733	4:31:0	yes	sacrifice	part	
+VA-SAN0733	4:32:2	yes	sacrifice	part	
+VA-SAN0733	4:33:0	yes	sacrifice	part	
+VA-SAN0733	5:29:1	yes	sacrifice	part	
+VA-SAN0738	3:10:1	yes	people	part	
+VA-SAN0738	3:24:10	yes	creatures	part	
+VA-SAN0740	*	several			name used here; Brahma is an identification
+VA-SAN0740	3:10:4	add	Prajapati	part	
+VA-SAN0752	*	agree			
+VA-SAN0755	*	several			cook food; "bake" not the sense
+VA-SAN0755	3:13:9	add	to cook	part	
+VA-SAN0767	*	agree			
+VA-SAN0776	3:18:4	yes	anything	part	
+VA-SAN0776	3:22:6	yes	anything	part	
+VA-SAN0776	6:2:10	yes	anyone	part	
+VA-SAN0777	*	agree			
+VA-SAN0792	3:22:8	yes	be engaged	part	
+VA-SAN0792	3:23:3	yes	be engaged	part	
+VA-SAN0792	3:28:5	yes	move	part	
+VA-SAN0792	5:9:2	yes	move	part	
+VA-SAN0792	5:26:5	yes	abide	part	
+VA-SAN0792	6:6:5	yes	abide	part	
+VA-SAN0792	6:31:5	yes	abide	part	
+VA-SAN0792	6:31:9	yes	abide	part	
+VA-SAN0796	3:26:1	yes	disturbance	part	
+VA-SAN0802	*	several			used as a noun (knower of ...)
+VA-SAN0802	3:28:0	add	knower	part	
+VA-SAN0802	3:29:3	add	knower	part	
+VA-SAN0802	3:29:4	add	knower	part	
+VA-SAN0802	4:30:5	add	knower	part	
+VA-SAN0802	5:8:4	add	knower	part	
+VA-SAN0802	5:20:6	add	knower	part	
+VA-SAN0803	*	several			divisions of qualities and functions
+VA-SAN0803	3:28:2	add	division	part	
+VA-SAN0806	*	several			unsettle (3:29) vs is not shaken (6:22)
+VA-SAN0806	3:29:5	add	unsettle	part	
+VA-SAN0806	6:22:11	add	shake	part	
+VA-SAN0812	*	several			practise teaching vs well carried out
+VA-SAN0812	3:31:3	add	practise	part	
+VA-SAN0812	3:32:2	add	practise	part	
+VA-SAN0812	3:35:2	add	carry out	part	
+VA-SAN0818	*	agree			
+VA-SAN0825	*	agree			
+VA-SAN0829	*	several			used as a noun (the enemy)
+VA-SAN0829	3:37:9	add	enemy	part	
+VA-SAN0829	3:39:3	add	enemy	part	
+VA-SAN0844	3:41:2	fix	descendants of Bharata	new	"pl. his descendants" has no antecedent alone
+VA-SAN0849	*	agree			
+VA-SAN0857	*	several			handed down in succession
+VA-SAN0857	4:2:1	add	succession	part	
+VA-SAN0863	*	agree			
+VA-SAN0873	*	agree			
+VA-SAN0876	4:9:11	yes	go	part	
+VA-SAN0876	4:9:12	yes	come	part	
+VA-SAN0881	*	several			God to men at 4:11 (not honour/revere); men worship Me at 6:31, 6:47
+VA-SAN0881	4:11:5	add	serve	new	
+VA-SAN0881	6:31:3	add	adore	part	
+VA-SAN0881	6:47:3	add	adore	part	
+VA-SAN0888	*	agree			
+VA-SAN0896	*	agree			
+VA-SAN0907	*	agree			
+VA-SAN0909	4:21:1	yes	possessions	part	
+VA-SAN0916	*	agree			
+VA-SAN0924	*	agree			
+VA-SAN0937	*	agree			
+VA-SAN0946	*	agree			
+VA-SAN0952	*	agree			
+VA-SAN0959	*	several			cross over sin; "together" and "pass through" not the sense
+VA-SAN0959	4:36:8	add	to cross	new	
+VA-SAN0965	*	several			perfected in yoga / through births
+VA-SAN0965	4:38:7	add	be perfected	new	
+VA-SAN0965	6:45:3	add	be perfected	new	
+VA-SAN0968	*	agree			
+VA-SAN0983	*	several			the place reached; "abode" not the sense
+VA-SAN0983	5:5:2	add	place	part	
+VA-SAN1011	*	agree			
+VA-SAN1024	5:19:2	yes	the created world	part	
+VA-SAN1044	*	agree			
+VA-SAN1054	*	agree			
+VA-SAN1067	*	agree			
+VA-SAN1072	*	agree			
+VA-SAN1077	*	agree			
+VA-SAN1082	6:9:0	yes	mediator	part	
+VA-SAN1086	6:11:0	yes	clean	part	
+VA-SAN1086	6:41:5	yes	pure	part	
+VA-SAN1091	*	agree			
+VA-SAN1096	6:11:6	yes	upper cover	part	
+VA-SAN1102	6:13:5	yes	the nose	part	
+VA-SAN1112	*	several			given to sleep; "custom" not the sense
+VA-SAN1112	6:16:5	add	habit	part	
+VA-SAN1118	*	agree			
+VA-SAN1124	*	agree			
+VA-SAN1134	*	agree			
+VA-SAN1139	*	agree			
+VA-SAN1142	6:26:3	yes	unsteady	part	
+VA-SAN1148	*	several			sees the Self in all; "look" not the sense
+VA-SAN1148	6:29:3	add	to see	part	
+VA-SAN1153	*	several			the mind is strong/obstinate; not fixed or firm
+VA-SAN1153	6:34:6	add	strong	def	
+VA-SAN1162	6:36:5	yes	opinion	part	
+VA-SAN1169	*	agree			
+VA-SAN1174	*	several			path of woe; "distress" not the sense
+VA-SAN1174	6:40:8	add	misfortune	part	
+VA-SAN1182	6:42:0	yes	or	part	
+VA-SAN1192	*	several			men of (ritual) action
+VA-SAN1192	6:46:4	add	performing a religious action	def	
+#DONE agree=56 several=31 yes=253 fix=3 add=81

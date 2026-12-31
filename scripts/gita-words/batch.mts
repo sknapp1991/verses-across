@@ -296,7 +296,13 @@ const listFile = (f: string) => {
   return m;
 };
 /** Gloss fixes (id, gloss, reason), in the order applied; a later round wins. */
-const GLOSS_FIX_FILES = ["f-check-rulings/gloss-fixes.tsv", "h-gloss-pass/gloss-fixes.tsv", "j-ai-gloss-recheck/gloss-fixes.tsv"];
+const GLOSS_FIX_FILES = [
+  "f-check-rulings/gloss-fixes.tsv",
+  "h-gloss-pass/gloss-fixes.tsv",
+  "j-ai-gloss-recheck/gloss-fixes.tsv",
+  // round n (chapter 2's record, ../rounds/n-fixes: dharma's general meaning in MW wording; METHOD-CHANGES 14)
+  "../../rounds/n-fixes/gloss-fixes.tsv",
+];
 
 export function baseLex(): Record<string, Entry> {
   return JSON.parse(readFileSync(LEX, "utf8"));

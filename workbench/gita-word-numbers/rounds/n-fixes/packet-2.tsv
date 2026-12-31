@@ -1,0 +1,383 @@
+at	word	kind	id	lemma	general_meaning	here_now
+4:1:1	इमं	pronoun	VA-SAN0012	idam	this	
+4:1:3	योगं	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+4:1:4	प्रोक्तवानहमव्ययम्	pronoun	VA-SAN0046	mad	I	
+4:2:1	परम्पराप्राप्तमिमं	pronoun	VA-SAN0012	idam	this	
+4:2:4	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+4:2:7	योगो	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+4:3:0	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+4:3:1	एवाऽयं	pronoun	VA-SAN0012	idam	this	
+4:3:2	मया	pronoun	VA-SAN0046	mad	I	
+4:3:3	तेऽद्य	pronoun	VA-SAN0018	tvad	you	
+4:3:4	योगः	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+4:3:7	भक्तोऽसि	loaded	VA-SAN0861	bhakta	devotee; worshipper	
+4:3:8	मे	pronoun	VA-SAN0046	mad	I	
+4:3:12	ह्येतदुत्तमम्	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+4:4:3	भवतो	pronoun	VA-SAN0520	bhavat	you (respectful); your honour	you (respectful)
+4:4:8	कथमेतद्विजानीयां	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+4:4:9	त्वमादौ	pronoun	VA-SAN0018	tvad	you	
+4:5:2	मे	pronoun	VA-SAN0046	mad	I	
+4:5:5	तव	pronoun	VA-SAN0018	tvad	you	
+4:5:7	तान्यहं	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:5:7	तान्यहं	pronoun	VA-SAN0046	mad	I	
+4:5:11	त्वं	pronoun	VA-SAN0018	tvad	you	
+4:6:1	सन्नव्ययात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:6:2	भूतानामीश्वरोऽपि	loaded	VA-SAN0864	īśvara	ruler	
+4:6:4	प्रकृतिं	loaded	VA-SAN0722	prakṛti	nature; primal matter	nature
+4:6:6	सम्भवाम्यात्ममायया	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:7:3	धर्मस्य	loaded	VA-SAN0092	dharma	duty; right way	right way
+4:7:7	तदाऽऽत्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:7:8	सृजाम्यहम्	pronoun	VA-SAN0046	mad	I	
+4:8:5	धर्मसंस्थापनार्थाय	loaded	VA-SAN0092	dharma	duty; right way	right way
+4:9:1	कर्म	loaded	VA-SAN0298	karman	act; action	
+4:9:3	मे	pronoun	VA-SAN0046	mad	I	
+4:9:5	यो	pronoun	VA-SAN0082	yad	who; which	who
+4:9:12	मामेति	pronoun	VA-SAN0046	mad	I	
+4:9:13	सोऽर्जुन	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:10:1	मन्मया	pronoun	VA-SAN0046	mad	I	
+4:10:2	मामुपाश्रिताः	pronoun	VA-SAN0046	mad	I	
+4:10:4	ज्ञानतपसा	loaded	VA-SAN0879	tapas	austerity; penance	austerity
+4:10:6	मद्भावमागताः	pronoun	VA-SAN0046	mad	I	
+4:11:0	ये	pronoun	VA-SAN0082	yad	who; which	who
+4:11:2	मां	pronoun	VA-SAN0046	mad	I	
+4:11:4	तांस्तथैव	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:11:5	भजाम्यहम्	loaded	VA-SAN0881	bhaj	honour; revere; adore	love
+4:11:5	भजाम्यहम्	pronoun	VA-SAN0046	mad	I	
+4:11:6	मम	pronoun	VA-SAN0046	mad	I	
+4:12:1	कर्मणां	loaded	VA-SAN0298	karman	act; action	
+4:12:11	कर्मजा	loaded	VA-SAN0298	karman	act; action	
+4:13:1	मया	pronoun	VA-SAN0046	mad	I	
+4:13:3	गुणकर्मविभागशः	loaded	VA-SAN0723	guṇa	quality (of nature)	
+4:13:3	गुणकर्मविभागशः	loaded	VA-SAN0298	karman	act; action	
+4:13:4	तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:13:6	मां	pronoun	VA-SAN0046	mad	I	
+4:14:1	मां	pronoun	VA-SAN0046	mad	I	
+4:14:2	कर्माणि	loaded	VA-SAN0298	karman	act; action	
+4:14:5	मे	pronoun	VA-SAN0046	mad	I	
+4:14:6	कर्मफले	loaded	VA-SAN0298	karman	act; action	
+4:14:9	मां	pronoun	VA-SAN0046	mad	I	
+4:14:10	योऽभिजानाति	pronoun	VA-SAN0082	yad	who; which	who
+4:14:11	कर्मभिर्न	loaded	VA-SAN0298	karman	act; action	
+4:14:12	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:15:3	कर्म	loaded	VA-SAN0298	karman	act; action	
+4:15:7	कर्मैव	loaded	VA-SAN0298	karman	act; action	
+4:15:8	तस्मात्त्वं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+4:15:8	तस्मात्त्वं	pronoun	VA-SAN0018	tvad	you	
+4:16:0	किं	pronoun	VA-SAN0206	ka	who; what	what
+4:16:1	कर्म	loaded	VA-SAN0298	karman	act; action	
+4:16:2	किमकर्मेति	pronoun	VA-SAN0206	ka	who; what	what
+4:16:5	तत्ते	pronoun	VA-SAN0003	tad	that; he, she, it	that
+4:16:5	तत्ते	pronoun	VA-SAN0018	tvad	you	
+4:16:6	कर्म	loaded	VA-SAN0298	karman	act; action	
+4:16:8	यज्ज्ञात्वा	pronoun	VA-SAN0082	yad	who; which	which
+4:17:0	कर्मणो	loaded	VA-SAN0298	karman	act; action	
+4:17:9	कर्मणो	loaded	VA-SAN0298	karman	act; action	
+4:18:0	कर्मण्यकर्म	loaded	VA-SAN0298	karman	act; action	
+4:18:1	यः	pronoun	VA-SAN0082	yad	who; which	who
+4:18:4	कर्म	loaded	VA-SAN0298	karman	act; action	
+4:18:5	यः	pronoun	VA-SAN0082	yad	who; which	who
+4:18:6	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:18:8	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:18:10	कृत्स्नकर्मकृत्	loaded	VA-SAN0298	karman	act; action	
+4:19:0	यस्य	pronoun	VA-SAN0082	yad	who; which	who
+4:19:4	ज्ञानाग्निदग्धकर्माणं	loaded	VA-SAN0298	karman	act; action	
+4:19:5	तमाहुः	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:20:1	कर्मफलासङ्गं	loaded	VA-SAN0298	karman	act; action	
+4:20:4	कर्मण्यभिप्रवृत्तोऽपि	loaded	VA-SAN0298	karman	act; action	
+4:20:7	सः	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:21:0	निराशीर्यतचित्तात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:21:4	कर्म	loaded	VA-SAN0298	karman	act; action	
+4:23:3	यज्ञायाचरतः	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:23:4	कर्म	loaded	VA-SAN0298	karman	act; action	
+4:24:0	ब्रह्मार्पणं	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+4:24:1	ब्रह्म	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+4:24:2	हविर्ब्रह्माग्नौ	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+4:24:3	ब्रह्मणा	loaded	VA-SAN0468	brahman	Brahman, the Absolute	
+4:24:5	ब्रह्मैव	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+4:24:6	तेन	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:24:8	ब्रह्मकर्मसमाधिना	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+4:24:8	ब्रह्मकर्मसमाधिना	loaded	VA-SAN0298	karman	act; action	
+4:25:1	यज्ञं	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:25:2	योगिनः	loaded	VA-SAN0712	yogin	yogin	
+4:25:4	ब्रह्माग्नावपरे	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+4:25:5	यज्ञं	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:25:6	यज्ञेनैवोपजुह्वति	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:27:0	सर्वाणीन्द्रियकर्माणि	loaded	VA-SAN0298	karman	act; action	
+4:27:1	प्राणकर्माणि	loaded	VA-SAN0298	karman	act; action	
+4:27:3	आत्मसंयमयोगाग्नौ	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:27:3	आत्मसंयमयोगाग्नौ	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+4:28:0	द्रव्ययज्ञास्तपोयज्ञा	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:28:0	द्रव्ययज्ञास्तपोयज्ञा	loaded	VA-SAN0879	tapas	austerity; penance	austerity
+4:28:0	द्रव्ययज्ञास्तपोयज्ञा	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:28:1	योगयज्ञास्तथाऽपरे	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+4:28:1	योगयज्ञास्तथाऽपरे	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:28:2	स्वाध्यायज्ञानयज्ञाश्च	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:30:4	सर्वेऽप्येते	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+4:30:5	यज्ञविदो	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:30:6	यज्ञक्षपितकल्मषाः	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:31:0	यज्ञशिष्टामृतभुजो	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:31:2	ब्रह्म	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+4:31:4	नायं	pronoun	VA-SAN0012	idam	this	
+4:32:2	यज्ञा	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:32:4	ब्रह्मणो	loaded	VA-SAN0468	brahman	Brahman, the Absolute	
+4:32:6	कर्मजान्विद्धि	loaded	VA-SAN0298	karman	act; action	
+4:32:7	तान्सर्वानेवं	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:33:0	श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:33:0	श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+4:33:3	कर्माखिलं	loaded	VA-SAN0298	karman	act; action	
+4:34:0	तद्विद्धि	pronoun	VA-SAN0003	tad	that; he, she, it	that
+4:34:5	ते	pronoun	VA-SAN0018	tvad	you	
+4:35:0	यज्ज्ञात्वा	pronoun	VA-SAN0082	yad	who; which	which
+4:35:5	येन	pronoun	VA-SAN0082	yad	who; which	which
+4:35:7	द्रक्ष्यस्यात्मन्यथो	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:35:8	मयि	pronoun	VA-SAN0046	mad	I	
+4:37:3	सर्वकर्माणि	loaded	VA-SAN0298	karman	act; action	
+4:38:6	तत्स्वयं	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+4:38:6	तत्स्वयं	pronoun	VA-SAN0964	svayam	oneself; by oneself	
+4:38:7	योगसंसिद्धः	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+4:38:8	कालेनात्मनि	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:39:2	तत्परः	pronoun	VA-SAN0003	tad	that; he, she, it	that
+4:40:1	संशयात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:40:3	नायं	pronoun	VA-SAN0012	idam	this	
+4:40:9	संशयात्मनः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:41:0	योगसंन्यस्तकर्माणं	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+4:41:0	योगसंन्यस्तकर्माणं	loaded	VA-SAN0298	karman	act; action	
+4:41:4	कर्माणि	loaded	VA-SAN0298	karman	act; action	
+4:42:0	तस्मादज्ञानसम्भूतं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+4:42:2	ज्ञानासिनाऽऽत्मनः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+4:42:3	छित्त्वैनं	pronoun	VA-SAN0192	enad	him; her; it	it
+4:42:5	योगमातिष्ठोत्तिष्ठ	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:1:2	संन्यासं	loaded	VA-SAN0975	saṃnyāsa	renunciation	
+5:1:3	कर्मणां	loaded	VA-SAN0298	karman	act; action	
+5:1:5	पुनर्योगं	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:1:8	यच्छ्रेय	pronoun	VA-SAN0082	yad	who; which	which
+5:1:9	एतयोरेकं	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+5:1:10	तन्मे	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:1:10	तन्मे	pronoun	VA-SAN0046	mad	I	
+5:2:1	संन्यासः	loaded	VA-SAN0975	saṃnyāsa	renunciation	
+5:2:2	कर्मयोगश्च	loaded	VA-SAN0298	karman	act; action	
+5:2:2	कर्मयोगश्च	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:2:4	तयोस्तु	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:2:5	कर्मसंन्यासात्कर्मयोगो	loaded	VA-SAN0298	karman	act; action	
+5:2:5	कर्मसंन्यासात्कर्मयोगो	loaded	VA-SAN0975	saṃnyāsa	renunciation	
+5:2:5	कर्मसंन्यासात्कर्मयोगो	loaded	VA-SAN0298	karman	act; action	
+5:2:5	कर्मसंन्यासात्कर्मयोगो	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:3:1	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:3:3	यो	pronoun	VA-SAN0082	yad	who; which	who
+5:4:0	साङ्ख्ययोगौ	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:5:0	यत्साङ्ख्यैः	pronoun	VA-SAN0082	yad	who; which	which
+5:5:3	तद्योगैरपि	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:5:3	तद्योगैरपि	loaded	VA-SAN0297	yoga	yoga; concentration of thought	follower of yoga
+5:5:8	योगं	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:5:10	यः	pronoun	VA-SAN0082	yad	who; which	who
+5:5:12	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:6:0	संन्यासस्तु	loaded	VA-SAN0975	saṃnyāsa	renunciation	
+5:6:2	दुःखमाप्तुमयोगतः	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:6:3	योगयुक्तो	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:6:4	मुनिर्ब्रह्म	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:7:0	योगयुक्तो	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:7:1	विशुद्धात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:7:2	विजितात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:7:4	सर्वभूतात्मभूतात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:7:4	सर्वभूतात्मभूतात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:10:0	ब्रह्मण्याधाय	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:10:1	कर्माणि	loaded	VA-SAN0298	karman	act; action	
+5:10:5	यः	pronoun	VA-SAN0082	yad	who; which	who
+5:10:8	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:11:4	योगिनः	loaded	VA-SAN0712	yogin	yogin	
+5:11:5	कर्म	loaded	VA-SAN0298	karman	act; action	
+5:11:8	त्यक्त्वाऽऽत्मशुद्धये	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:12:1	कर्मफलं	loaded	VA-SAN0298	karman	act; action	
+5:13:0	सर्वकर्माणि	loaded	VA-SAN0298	karman	act; action	
+5:14:3	कर्माणि	loaded	VA-SAN0298	karman	act; action	
+5:14:8	कर्मफलसंयोगं	loaded	VA-SAN0298	karman	act; action	
+5:15:8	तेन	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:16:2	तदज्ञानं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:16:3	येषां	pronoun	VA-SAN0082	yad	who; which	who
+5:16:4	नाशितमात्मनः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:16:5	तेषामादित्यवज्ज्ञानं	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:16:7	तत्परम्	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:17:0	तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:17:0	तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:17:0	तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:17:0	तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:17:0	तद्बुद्धयस्तदात्मानस्तन्निष्ठास्तत्परायणाः	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:18:1	ब्राह्मणे	loaded	VA-SAN0350	brāhmaṇa	brahmin; knower of Brahman	brahmin
+5:19:1	तैर्जितः	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:19:3	येषां	pronoun	VA-SAN0082	yad	who; which	who
+5:19:10	ब्रह्म	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:19:11	तस्माद्ब्रह्मणि	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:19:11	तस्माद्ब्रह्मणि	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:19:12	ते	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:20:6	ब्रह्मविद्ब्रह्मणि	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:20:6	ब्रह्मविद्ब्रह्मणि	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:21:0	बाह्यस्पर्शेष्वसक्तात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:21:1	विन्दत्यात्मनि	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:21:2	यत्सुखम्	pronoun	VA-SAN0082	yad	who; which	which
+5:21:3	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:21:4	ब्रह्मयोगयुक्तात्मा	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:21:4	ब्रह्मयोगयुक्तात्मा	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+5:21:4	ब्रह्मयोगयुक्तात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:22:0	ये	pronoun	VA-SAN0082	yad	who; which	which
+5:22:6	ते	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:22:10	तेषु	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:23:1	यः	pronoun	VA-SAN0082	yad	who; which	who
+5:23:7	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:23:9	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:24:0	योऽन्तःसुखोऽन्तरारामस्तथान्तर्ज्योतिरेव	pronoun	VA-SAN0082	yad	who; which	who
+5:24:1	यः	pronoun	VA-SAN0082	yad	who; which	who
+5:24:2	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+5:24:3	योगी	loaded	VA-SAN0712	yogin	yogin	
+5:24:4	ब्रह्मनिर्वाणं	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:24:4	ब्रह्मनिर्वाणं	loaded	VA-SAN0469	nirvāṇa	extinction; release (nirvāṇa)	release (nirvāṇa)
+5:24:5	ब्रह्मभूतोऽधिगच्छति	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:25:1	ब्रह्मनिर्वाणमृषयः	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:25:1	ब्रह्मनिर्वाणमृषयः	loaded	VA-SAN0469	nirvāṇa	extinction; release (nirvāṇa)	release (nirvāṇa)
+5:25:4	यतात्मानः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:26:4	ब्रह्मनिर्वाणं	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+5:26:4	ब्रह्मनिर्वाणं	loaded	VA-SAN0469	nirvāṇa	extinction; release (nirvāṇa)	release (nirvāṇa)
+5:26:6	विदितात्मनाम्	loaded	VA-SAN0322	ātman	self; soul; mind	self
+5:28:2	यः	pronoun	VA-SAN0082	yad	who; which	who
+5:28:6	सः	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+5:29:1	यज्ञतपसां	loaded	VA-SAN0733	yajña	sacrifice; worship	sacrifice
+5:29:1	यज्ञतपसां	loaded	VA-SAN0879	tapas	austerity; penance	austerity
+5:29:2	सर्वलोकमहेश्वरम्	loaded	VA-SAN0864	īśvara	ruler	
+5:29:6	मां	pronoun	VA-SAN0046	mad	I	
+6:1:2	कर्मफलं	loaded	VA-SAN0298	karman	act; action	
+6:1:4	कर्म	loaded	VA-SAN0298	karman	act; action	
+6:1:6	यः	pronoun	VA-SAN0082	yad	who; which	who
+6:1:7	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:1:10	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:2:0	यं	pronoun	VA-SAN0082	yad	who; which	which
+6:2:1	संन्यासमिति	loaded	VA-SAN0975	saṃnyāsa	renunciation	
+6:2:2	प्राहुर्योगं	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:2:3	तं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:2:8	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:3:0	आरुरुक्षोर्मुनेर्योगं	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:3:1	कर्म	loaded	VA-SAN0298	karman	act; action	
+6:3:3	योगारूढस्य	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:3:4	तस्यैव	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:4:4	कर्मस्वनुषज्जते	loaded	VA-SAN0298	karman	act; action	
+6:4:6	योगारूढस्तदोच्यते	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:5:0	उद्धरेदात्मनाऽऽत्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:5:0	उद्धरेदात्मनाऽऽत्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:5:1	नात्मानमवसादयेत्	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:5:2	आत्मैव	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:5:3	ह्यात्मनो	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:5:4	बन्धुरात्मैव	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:5:5	रिपुरात्मनः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:6:0	बन्धुरात्माऽऽत्मनस्तस्य	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:6:0	बन्धुरात्माऽऽत्मनस्तस्य	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:6:0	बन्धुरात्माऽऽत्मनस्तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:6:1	येनात्मैवात्मना	pronoun	VA-SAN0082	yad	who; which	who
+6:6:1	येनात्मैवात्मना	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:6:1	येनात्मैवात्मना	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:6:5	वर्तेतात्मैव	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:7:0	जितात्मनः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:8:0	ज्ञानविज्ञानतृप्तात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:8:5	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:10:0	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:10:2	सततमात्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:10:6	यतचित्तात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:11:3	स्थिरमासनमात्मनः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:12:5	युञ्ज्याद्योगमात्मविशुद्धये	loaded	VA-SAN0297	yoga	yoga; concentration of thought	concentration of thought
+6:12:5	युञ्ज्याद्योगमात्मविशुद्धये	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:14:0	प्रशान्तात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	mind
+6:14:5	मच्चित्तो	pronoun	VA-SAN0046	mad	I	
+6:14:8	मत्परः	pronoun	VA-SAN0046	mad	I	
+6:15:1	सदाऽऽत्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:15:2	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:15:5	निर्वाणपरमां	loaded	VA-SAN0469	nirvāṇa	extinction; release (nirvāṇa)	release (nirvāṇa)
+6:15:6	मत्संस्थामधिगच्छति	pronoun	VA-SAN0046	mad	I	
+6:16:1	योगोऽस्ति	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:17:2	कर्मसु	loaded	VA-SAN0298	karman	act; action	
+6:17:4	योगो	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:18:2	चित्तमात्मन्येवावतिष्ठते	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:19:4	सोपमा	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:19:6	योगिनो	loaded	VA-SAN0712	yogin	yogin	
+6:19:9	योगमात्मनः	loaded	VA-SAN0297	yoga	yoga; concentration of thought	concentration of thought
+6:19:9	योगमात्मनः	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:20:3	योगसेवया	loaded	VA-SAN0297	yoga	yoga; concentration of thought	concentration of thought
+6:20:5	चैवात्मनाऽऽत्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:20:5	चैवात्मनाऽऽत्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:20:6	पश्यन्नात्मनि	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:21:1	यत्तद्	pronoun	VA-SAN0082	yad	who; which	which
+6:21:1	यत्तद्	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:21:6	चैवाऽयं	pronoun	VA-SAN0012	idam	this	
+6:22:0	यं	pronoun	VA-SAN0082	yad	who; which	which
+6:22:7	यस्मिन्स्थितो	pronoun	VA-SAN0082	yad	who; which	which
+6:23:0	तं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:23:3	योगसंज्ञितम्	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:23:4	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:23:7	योगोऽनिर्विण्णचेतसा	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:25:3	आत्मसंस्थं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:26:5	नियम्यैतदात्मन्येव	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	he,she,it (pers. pron.)
+6:26:5	नियम्यैतदात्मन्येव	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:27:1	ह्येनं	pronoun	VA-SAN0192	enad	him; her; it	him
+6:27:2	योगिनं	loaded	VA-SAN0712	yogin	yogin	
+6:27:6	ब्रह्मभूतमकल्मषम्	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+6:28:1	सदाऽऽत्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:28:2	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:28:5	ब्रह्मसंस्पर्शमत्यन्तं	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+6:29:0	सर्वभूतस्थमात्मानं	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:29:2	चात्मनि	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:29:4	योगयुक्तात्मा	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:29:4	योगयुक्तात्मा	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:30:0	यो	pronoun	VA-SAN0082	yad	who; which	who
+6:30:1	मां	pronoun	VA-SAN0046	mad	I	
+6:30:6	मयि	pronoun	VA-SAN0046	mad	I	
+6:30:8	तस्याहं	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:30:8	तस्याहं	pronoun	VA-SAN0046	mad	I	
+6:30:11	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:30:13	मे	pronoun	VA-SAN0046	mad	I	
+6:31:1	यो	pronoun	VA-SAN0082	yad	who; which	who
+6:31:2	मां	pronoun	VA-SAN0046	mad	I	
+6:31:3	भजत्येकत्वमास्थितः	loaded	VA-SAN0881	bhaj	honour; revere; adore	adore
+6:31:6	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:31:7	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:31:8	मयि	pronoun	VA-SAN0046	mad	I	
+6:32:0	आत्मौपम्येन	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:32:4	योऽर्जुन	pronoun	VA-SAN0082	yad	who; which	who
+6:32:10	स	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:32:11	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:33:2	योऽयं	pronoun	VA-SAN0082	yad	who; which	which
+6:33:2	योऽयं	pronoun	VA-SAN0012	idam	this	
+6:33:3	योगस्त्वया	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:33:3	योगस्त्वया	pronoun	VA-SAN0018	tvad	you	
+6:33:7	एतस्याहं	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+6:33:7	एतस्याहं	pronoun	VA-SAN0046	mad	I	
+6:34:7	तस्याऽहं	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:34:7	तस्याऽहं	pronoun	VA-SAN0046	mad	I	
+6:36:0	असंयतात्मना	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:36:1	योगो	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:36:4	मे	pronoun	VA-SAN0046	mad	I	
+6:36:6	वश्यात्मना	loaded	VA-SAN0322	ātman	self; soul; mind	self
+6:37:4	योगाच्चलितमानसः	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:37:6	योगसंसिद्धिं	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:37:7	कां	pronoun	VA-SAN0206	ka	who; what	what
+6:38:5	ब्रह्मणः	loaded	VA-SAN0761	brahman	Brahman; the Veda	Brahman
+6:39:0	एतं	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+6:39:1	मे	pronoun	VA-SAN0046	mad	I	
+6:39:5	त्वदन्यः	pronoun	VA-SAN0018	tvad	you	
+6:39:6	संशयस्यास्य	pronoun	VA-SAN0012	idam	this	
+6:40:4	विनाशस्तस्य	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:41:8	योगभ्रष्टोऽभिजायते	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:42:1	योगिनामेव	loaded	VA-SAN0712	yogin	yogin	
+6:42:5	एतद्धि	pronoun	VA-SAN0036	etad	this; he,she,it (pers. pron.)	this
+6:42:9	यदीदृशम्	pronoun	VA-SAN0082	yad	who; which	which
+6:43:1	तं	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:44:1	तेनैव	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:44:4	सः	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:44:6	योगस्य	loaded	VA-SAN0297	yoga	yoga; concentration of thought	yoga
+6:45:1	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:46:1	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:46:5	योगी	loaded	VA-SAN0712	yogin	yogin	
+6:46:6	तस्माद्योगी	pronoun	VA-SAN0003	tad	that; he, she, it	that
+6:46:6	तस्माद्योगी	loaded	VA-SAN0712	yogin	yogin	
+6:47:0	योगिनामपि	loaded	VA-SAN0712	yogin	yogin	
+6:47:2	मद्गतेनान्तरात्मना	pronoun	VA-SAN0046	mad	I	
+6:47:3	श्रद्धावान्भजते	loaded	VA-SAN0881	bhaj	honour; revere; adore	adore
+6:47:4	यो	pronoun	VA-SAN0082	yad	who; which	who
+6:47:5	मां	pronoun	VA-SAN0046	mad	I	
+6:47:6	स	pronoun	VA-SAN0003	tad	that; he, she, it	he, she, it
+6:47:7	मे	pronoun	VA-SAN0046	mad	I	

@@ -57,3 +57,31 @@ Anything changed after the freeze is written here, dated, with the reason. The p
 12. **2026-12-30: round k, a third sample.** A new seed, recorded with the draw in `rounds/k-mw-sample-3/draw.json`
     before judging; 30 AI-written meanings not drawn in round i; the strict rule; at most 2 wrong. If it passes,
     `readyToShip` becomes true and the Gita is listed in `BETA_LINKED` again; if it fails, neither changes.
+13. **2026-12-31, before any new draw: a strict per-place sample for chapter 2 too (frozen here first).** The batch
+    for chapters 1 and 3-6 failed its strict per-place word sample (7 of 30; two of the five lemmas, api and vac, are
+    chapter 2's shipped meanings). Decided by the coordinator: chapter 2 is put to the same rule.
+    - **Round l, per-place senses** (`rounds/l-here-senses/`, one round for chapters 1-6): as
+      `chapters-1-3-6/METHOD-CHANGES.md` item 4. Chapter 2's general short meanings are not changed by it.
+    - **Round m, sample 4** (`rounds/m-mw-sample-4/`): seed **`gita2-mw-words-strict-2026-12-31`**, 30 surface words of
+      chapter 2 never drawn before (not among round g's 30 places), one member each (the same seed stream). The same
+      strict rule as the batch's sample 1b: the meaning the card shows for that place (the here meaning when there is
+      one, else the short meaning; every part) must be a sense Monier-Williams gives AND the sense used at that place;
+      where a here meaning is shown, the general short meaning must also be a sense MW gives. Page images only (not
+      seen on the image = wrong); not found = wrong. **Bar: at most 2 wrong.** Draw and seed in `draw.json` before
+      judging.
+    - **If it fails, `readyToShip` becomes false and the Gita is unwired**, reported as it is.
+14. **2026-12-31, after the Fable review of rounds l-m, before any fix or draw: round n (frozen here first).** The review
+    found round m's pass thinner than its count: items 14 and 23 passed "he, she, it" for taṃ ("him") and tau ("those
+    two"), and item 21 passed dharma's general meaning "right way", which is not MW's wording; counted strictly, 3-4
+    wrong. Round m's result stays as reported, with those listed as close calls. Then:
+    - **Fixes** (`rounds/n-fixes/`): every pronoun place in chapters 1-6 (tad, etad, idam, adas, yad, kim, ka, mad, tvad,
+      asmad, yuṣmad, enad, bhavat, svayam) gets a here meaning for its form and number ("him", "those two", "my"),
+      proposed and ruled by fresh helpers; dharma's general meaning gets MW wording; loaded readings of tradition terms
+      (brahman, bhaj, dharma, yoga, ātman, karman, īśvara, bhakti...) get neutral wording; the low items of the review.
+    - **Round n, sample 5** (`rounds/n-mw-sample-5/`): seed **`gita2-mw-words-round-n-2026-12-31`**, 30 surface words
+      of chapter 2 never drawn before (not among rounds g and m), one member each (the same seed stream), the same
+      strict per-place rule as round m (the meaning the card shows at that place, every part; the general meaning
+      must be an MW sense), page images only; the reader is told to count a pronoun's case or number mismatch as
+      wrong. **Bar: at most 2 wrong.** Draw and seed in `draw.json` before judging.
+    - **If it fails, chapter 2's `readyToShip` becomes false and chapter 2 comes off the site**; chapters 1 and 3-6
+      keep their own record and gate.

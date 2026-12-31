@@ -69,6 +69,33 @@ Sanskrit has checked any of it.** Numbers: `RESULTS.json`.
   (tatas "than that", nandana "son", praṇaś "perish"). Both misses are left as they are and listed below; changing
   them now would be unsampled.
 
+## Round l and round m (2026-12-31, METHOD-CHANGES 13)
+
+The batch for chapters 1 and 3-6 failed a strict per-place word sample (7 of 30), and two of its misses (api "even;
+also", vac "say; call") were chapter 2's own meanings. So chapter 2 was put to the same rule:
+- **Round l** (`rounds/l-here-senses/`, one round for chapters 1-6): every entry whose short meaning has several
+  senses got a short "here" meaning at each place: 362 in chapter 2, 1,511 in chapters 1-6. The card shows "here: …"
+  first (labelled "chosen by AI for this verse") and the general short meaning under it. Chapter 2's general
+  meanings are unchanged by it (16 shared entries now carry the batch's wording, since the batch shipped).
+- **Round m** (`rounds/m-mw-sample-4/`): seed `gita2-mw-words-strict-2026-12-31` (frozen in METHOD-CHANGES 13 before
+  the draw), 30 words of chapter 2 never drawn before, strict per-place rule, page images only. **29 ok, 1 wrong: pass**
+  (bar: at most 2). The miss: ghātay "kill" at 2:21, where the causative "cause to be slain" is set against hanti.
+  Had it failed, readyToShip would have become false.
+- **Round m was thinner than "1 wrong" (the Fable review).** Close calls the reader passed: item 14 tad at 2:1 (तं
+  "him") and item 23 tad at 2:19 (तौ "those two"), both shown as "he, she, it"; item 21 dharma at 2:7, whose general
+  meaning "right way" is not MW's wording. Counted strictly that is 3 or 4 wrong, over the bar. Also disclosed: api was
+  one of the failed items given to round l's rulers as calibration, and api is item 22 (2:40:4, ok); without it round m
+  is 1 wrong of 29. So round n followed (METHOD-CHANGES 14).
+- **Round n** (frozen first, METHOD-CHANGES 14): fixes in `rounds/n-fixes/` (two fresh proposers, two fresh rulers):
+  every pronoun place of chapters 1-6 got a here meaning for its form and number (तं "him", तौ "those two", मम "my"),
+  loaded words got neutral wording (brahman at 3:15 "Brahman", bhaj at 4:11 "favour"), dharma's general meaning is now
+  MW's "duty; law; custom", and api at 2:16 "both", 4:6 "even": 759 places ruled (756 yes, 3 reworded), 634 here
+  meanings set. Then a new sample (`rounds/n-mw-sample-5/`, seed `gita2-mw-words-round-n-2026-12-31`, 30 words never
+  drawn, strict per place, pronoun case or number mismatch counted wrong, page images only): **28 ok, 2 wrong: PASS at
+  the ceiling** (bar: at most 2). Wrong: kaścit "any" at 2:29 (MW gives the pronoun "any one"); mātrā's general meaning
+  "matter; sense element" ("sense element" is not an MW sense; MW "an element (5 in number)", "matter"). Both are left
+  as they are and listed (a change now would be unsampled). 2 of 30 is consistent with a true rate up to about 22%.
+
 ## Honest limits
 
 - **Passing at the ceiling is a narrow pass.** 2 of 30 is consistent with a true error rate anywhere from under 1% to

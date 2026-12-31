@@ -857,8 +857,9 @@ each verse in Sanskrit and English (`scripts/import-gita.ts`):
 - **Besant** – English, Annie Besant. Her footnotes are not included.
 - **Sanskrit** – the Devanagari text as printed in that edition.
 
-**Word numbers for the Sanskrit (beta, chapter 2 so far; added Dec 30 2026):** `data/strongs/sanskrit/gita.json`
-and `data/lexicon/sanskrit-va.json`. Lemmas, grammar and meanings from the Digital Corpus of Sanskrit (DCS), Oliver
+**Word numbers for the Sanskrit (beta, chapters 1-6 so far; chapter 2 added Dec 30 2026, chapters 1 and 3-6 Dec 31):** `data/strongs/sanskrit/gita.json`,
+`data/lexicon/sanskrit-va.json` and `data/strongs/sanskrit/gita.here.json` (per-verse "here" meanings, chosen by AI from
+the entry's own meanings or Monier-Williams 1899, labelled on the card). Lemmas, grammar and meanings from the Digital Corpus of Sanskrit (DCS), Oliver
 Hellwig, 2010-2024, https://github.com/OliverHellwig/sanskrit (commit 8aeed5a1), CC BY 4.0. Changed by Verses Across:
 mapped onto the Besant (1922) Devanagari, numbered with our own VA-SAN ids, meanings shortened (German items and DCS's
 markers removed), some short meanings rewritten by AI (Claude; marked `"src": "DCSVA"`, and `"VA"` where DCS has no
