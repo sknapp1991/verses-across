@@ -165,7 +165,10 @@ Eleven texts in languages Verses Across didn't have, each the only text in its l
 Somali, Azerbaijani, Chuj, Guajajára, Hiri Motu, Central and Western Huasteca Nahuatl, Motu and Kuanua; the New
 Testament in Mbyá Guaraní (its copyright page names only the New Testament, so the Old Testament books in eBible.org's
 download are left out); and the New Testament with 30 Old Testament books, some in selected chapters, in Awajún. Every book of each is identical to the publisher's USFM (whitespace ignored); 200 random verses each
-match. Seven more were held (Baatonum, Boko, Kilivila, Sunwar, Huli, Kankanaey, Huallaga Quechua): docs/errata/ebible.md
+match.
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (fifteen in Chuj, one each in Awajún and Azerbaijani, two in Guajajára).
+Seven more were held (Baatonum, Boko, Kilivila, Sunwar, Huli, Kankanaey, Huallaga Quechua): docs/errata/ebible.md
 says why. No fluent reader has checked any of them.
 
 ## Wave 2 (2026-12-30)
@@ -179,7 +182,11 @@ Luang page names Job where the download has Jonah, so Jonah is left out until th
 identical to the publisher's USFM (whitespace ignored); 200 random verses each match. Toma (a whole Bible) was imported
 and held: its Old Testament uses French and Hebrew numbering and needs a reviewed verse map. At the first screen, texts
 whose plain-text file drops or adds words, types references into verses, prints verses out of order or gives an Old
-Testament summary were held. docs/errata/ebible.md ("Shown as published, wave 2") lists each, with the faults left as
+Testament summary were held.
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (sixteen in Burarra, eleven in Candoshi-Shapra, four in three others; one more in Candoshi-Shapra
+can't be settled without a fluent reader).
+docs/errata/ebible.md ("Shown as published, wave 2") lists each, with the faults left as
 published. No fluent reader has checked any of them.
 
 ## Wave 3 (2026-12-30)
@@ -192,7 +199,10 @@ download also holds Genesis, left out). Mbula's Exodus 25-31 and 35-39 are given
 numbers, which are not shown (those chapters carry a note saying so). Each was screened first (every book of
 eBible.org's plain-text file against the publisher's USFM, before import); after import every book of each is identical
 to the USFM (whitespace ignored) and 200 random verses each match. Ipili was held at the screen (chapter ranges typed into
-verse 1, verses divided in two). docs/errata/ebible.md ("Shown as published, wave 3") lists each, with the faults left as
+verse 1, verses divided in two).
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (fifteen or sixteen each in Bribri, Teribe, Yopno and Kwara'ae, nineteen in five others).
+docs/errata/ebible.md ("Shown as published, wave 3") lists each, with the faults left as
 published. No fluent reader has checked any of them.
 
 ## Wave 4 (2026-12-31)
@@ -211,7 +221,10 @@ opens with an editor's query, "missing?", has one too). 2 Corinthians 13:11-14, 
 one before the maps were written. Every book of each is identical to the publisher's USFM (whitespace ignored); 200
 random verses each match, and every cell the map moves, joins or labels holds exactly the USFM verses sent to it. Yabem was
 imported and held: about 90 verses carry footnote words outside the footnote marks. Natügu and others were held at the
-screen (references typed into verses, or a plain-text file that differs from the USFM). docs/errata/ebible.md ("Shown as
+screen (references typed into verses, or a plain-text file that differs from the USFM).
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (sixteen each in Pitjantjatjara and Mussau-Emira, twenty-one in five others).
+docs/errata/ebible.md ("Shown as
 published, wave 4") lists each, with the faults left as published. No fluent reader has checked any of them.
 
 ## Wave 5 (2026-12-31)
@@ -232,7 +245,10 @@ Revelation 12:17-13:1 were read by their words in every one before the maps were
 to the publisher's USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins or labels
 holds exactly the USFM verses sent to it. Ngindo was imported and held (its 2 Corinthians 13:13 repeats the grace of 13:14
 in place of the saints' greeting), and Ayautla Mazatec too ("=" and "_" inside words in about 3,900 verses, not
-confirmed as its spelling). docs/errata/ebible.md ("Shown as published, wave 5") lists each, with the faults left as
+confirmed as its spelling).
+The five Kupang texts give the words of Matthew 18:11 and Luke 23:17 in square brackets, inside the cells they number
+together with a neighbour.
+docs/errata/ebible.md ("Shown as published, wave 5") lists each, with the faults left as
 published. No fluent reader has checked any of them.
 
 ## Wave 6 (2026-12-31)
@@ -248,7 +264,11 @@ words in every one before the maps were written (Bora's 2 Corinthians 13:13 hold
 13:13-14; Benabena and Baeggu give the kiss and the greeting in 13:12, shown as 13:12-13). Every book of each is
 identical to the publisher's USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins
 or labels holds exactly the USFM verses sent to it. Garifuna was imported and held (its 1 Timothy 5:22 holds a copy of
-most of 5:19 pasted inside its first word). docs/errata/ebible.md ("Shown as published, wave 6") lists each, with what
+most of 5:19 pasted inside its first word).
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (fifteen each in Arop-Lokep and Baeggu, four in Arabela and Benabena; two in Bora can't be settled
+without a fluent reader).
+docs/errata/ebible.md ("Shown as published, wave 6") lists each, with what
 was found. No fluent reader has checked any of them.
 
 ## Wave 7 (2026-12-31)
@@ -262,7 +282,10 @@ Koronadal Blaan give the kiss and the greeting in 2 Corinthians 13:12, shown as 
 Every book of each is identical to the publisher's USFM (whitespace ignored); 200 random verses each match, and every
 cell the map moves, joins or labels holds exactly the USFM verses sent to it. Muinane was imported and held (its Acts
 10:28 holds a copy of most of 10:25 pasted inside one of its words), and so was Balangao (its 3 John is a second copy of
-its 2 John). docs/errata/ebible.md ("Shown as published, wave 7") lists each, with what was found. No fluent reader has
+its 2 John).
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (twelve in Alamblak, seven in five others).
+docs/errata/ebible.md ("Shown as published, wave 7") lists each, with what was found. No fluent reader has
 checked any of them.
 
 ## Wave 8 (2026-12-31)
@@ -277,7 +300,10 @@ and the grace under 13:14). Four carry closing lines after a book's last verse (
 and Ashéninka Pajonal), shown with that verse as the source gives them and said so in their notes; Caluyanun keeps square brackets around Mark 16:9-20 and John 7:53-8:11, with no note to explain
 them. Every book of each is identical to the publisher's USFM (whitespace ignored); 200 random verses each match, and
 every cell the map moves, joins or labels holds exactly the USFM verses sent to it. Kashinawa was imported and held (its
-Philippians 1:19 gives nearly all of 1:20's words, and 1:20 gives them again). docs/errata/ebible.md ("Shown as
+Philippians 1:19 gives nearly all of 1:20's words, and 1:20 gives them again).
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (nine, in Chácobo, Highland Oaxaca Chontal and Caluyanun).
+docs/errata/ebible.md ("Shown as
 published, wave 8") lists each, with what was found. No fluent reader has checked any of them.
 
 ## Wave 9 (2026-12-31)
@@ -298,7 +324,10 @@ so in their notes; Fore keeps round brackets around Mark 16:9-20, John 8:1-11 an
 translations leave out, with no note to explain them, and its reader note says so. Every book of each is identical to the
 publisher's USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins or labels holds
 exactly the USFM verses sent to it. El Nayar Cora, left over from wave 8, was held after reading (the words "Single Line
-Composer", a typesetting leftover, stand inside twelve of its verses), and others at the screen. docs/errata/ebible.md
+Composer", a typesetting leftover, stand inside twelve of its verses), and others at the screen.
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (sixteen each in Fataleka and Kire, fourteen in Ogea, eleven in four others).
+docs/errata/ebible.md
 ("Shown as published, wave 9") lists each, with what was found, and seventeen more clean at the screen for a later wave.
 No fluent reader has checked any of them.
 
@@ -318,7 +347,10 @@ give with a verse nearby, shown as published. Iwal's 2 Corinthians 11:15-33 and 
 texts (given only in footnotes) and are shown as missing, with a note. Every book of each is identical to the publisher's
 USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins or labels holds exactly the
 USFM verses sent to it. Iatmul was held after reading (stretches of words typed twice or three times inside many verses,
-as in Matthew 25:16 and Acts 13:43). docs/errata/ebible.md ("Shown as published, wave 10") lists each, with what was
+as in Matthew 25:16 and Acts 13:43).
+Cells that join a verse most modern translations leave out to its neighbour but give one verse's words are shown as the
+source numbers them (three, in Kwoma and Cubeo; two in Mountain Koiali can't be settled without a fluent reader).
+docs/errata/ebible.md ("Shown as published, wave 10") lists each, with what was
 found. No fluent reader has checked any of them.
 
 ## Wave 11 (2026-12-31)

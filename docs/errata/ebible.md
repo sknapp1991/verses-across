@@ -588,6 +588,23 @@ fluent reader has checked any of these.
    apart, as the KJV does, except cac, which numbers the greeting of the saints and the grace "13-14" (shown as
    13:13-14). meu: its Revelation 12:17 ends with the dragon standing on the shore ("Bena kone ai e gini"), words the
    KJV counts in 13:1; left in 12:17, as published.
+10. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - cac: Matthew 17:20-21 (nothing of prayer and fasting), 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46 (nothing
+      of the worm), 11:25-26, 15:27-28, Luke 17:35-36 (the two women only), 23:16-17, John 5:3-4 (no angel), Acts
+      8:36-37, 15:33-34 (no Silas) and 28:28-29 hold the first verse's words only; Romans 16:24-25 holds 16:25's (the
+      start of the closing praise), with no grace.
+    - agr: John 5:3-4 holds 5:3's words only (the sick lying there; no angel).
+    - azb: Acts 24:7-8 holds 24:8's words only ("Onu istintaq etsən, ...", examining him), nothing of Lysias ("Lisiya",
+      as in its 23:26); its footnote (left out) gives the longer reading.
+    - gubBl: Mark 11:25-26 holds 11:25's words only (forgive, and the Father will forgive; not the "naheharaz kwaw" of
+      its Matthew 6:15); Mark 15:28-29 holds 15:29's (those passing by mocking), nothing of the scripture fulfilled.
+    The other texts number no such verse together with a neighbour.
 
 **Held, not imported** (each is CC BY-NC-ND 4.0 and could be shown, but not yet without a change or a doubt):
 
@@ -653,6 +670,33 @@ has checked any of these.
     numbering; verses the source gives together are shown together. The source's own numbers are shown beside them.
 12. **aguBl, kyg, bvr (Aguacateco, Keyagana, Burarra).** Nothing to report beyond the joined verses and numbering
     above: listed so that their /reuse pages point here like the others'.
+13. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - bvr: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46 (nothing of the worm, "bonga" in its
+      9:48), 11:25-26, 15:27-28, Luke 17:35-36 (the two women only), 23:16-17, Acts 8:36-37, 15:33-34, 24:6-7 (nothing
+      of Lysias), 28:28-29 and Romans 16:23-24 (no grace) hold the first verse's words only; John 5:4-5 holds 5:5's (the
+      man ill for "38" years), nothing of the angel.
+    - cbuNT: Matthew 17:20-21, Mark 9:43-44, 9:45-46, 11:25-26, 15:27-28, Luke 17:35-36, John 5:3-4, Acts 24:6-7 and
+      Romans 16:23-24 hold the first verse's words only (footnotes, left out, give several of the missing verses); Luke
+      23:17-19 holds 23:18-19's (the crowd's cry for Barabbas, "Parápsaatssha tshitungangcha"), nothing of the release
+      at the feast; Acts 8:37-38 holds 8:38's (into the water), its footnote giving 8:37. Its Acts 15:32-34 is a real
+      join: it ends with Silas staying in Antioch ("Itaru, Silas anshuri Ántiyukash taarangiya."). Its Acts 28:28-29
+      holds 28:28 and ends "Táyaru, kasaranganaya.", which may be a going away but not the Jews' reasoning among
+      themselves that its footnote (left out) gives: that can't be settled without a fluent reader.
+    - empNTpo: Mark 9:43-44 and 9:45-46 hold 9:43's and 9:45's words only (its footnotes, left out, give its 9:48's
+      words as what some Greek copies add).
+    - shpNTpo: Mark 9:45-46 holds 9:45's words only (nothing of "mawáyosma xenabo" in its 9:48).
+    - tgo: Acts 15:33-34 holds 15:33's words only (sent back to Jerusalem; no Silas, "Sailas" in its 15:40).
+    - kyg: Acts 28:28-29 is a real join: after Paul's words its last sentence names the Jews ("Yu vayaꞌmogi") and what
+      they did.
+    - lex: Mark 9:43-44 is a real join: 9:44's words stand inside it in square brackets ("[maka ta'eni rwarum nana me
+      oranni mak kden hande mana edonna nmati]", the words of its 9:48), as published.
+    The other texts number no such verse together with a neighbour.
 
 **Held after import:**
 
@@ -748,6 +792,43 @@ are. No fluent reader has checked any of these.
 13. **bmu, mmx, ded (Burum-Mindik, Madak, Dedua).** Nothing to report beyond the joined verses and numbering above (a
     "(1/10)" in HEB 7:2 and REV 11:13 is the translation's own): listed so that their /reuse pages point here like
     the others'.
+14. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - bzdNTpo: Matthew 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46, 11:25-26, 15:27-28, Luke 17:35-36, 23:16-17,
+      John 5:3-4, Acts 8:36-37, 15:33-34, 24:6-7, 28:28-29 and Romans 16:23-24 hold the first verse's words only;
+      footnotes (left out) give several of the missing verses.
+    - tfrNTpo: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46, 11:25-26, 15:27-28, Luke 17:35-36,
+      23:16-17, John 5:3-4, Acts 8:36-37, 15:33-34, 28:28-29 and Romans 16:23-24 hold the first verse's words only, and
+      Acts 24:6-8 holds 24:6 and the end of 24:8 (examining him), nothing of Lysias; a footnote (left out) at each gives
+      the missing words.
+    - yut: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46 (nothing of "namat" in its 9:48),
+      11:25-26, Luke 17:35-36, 23:16-17, John 5:3-4, Acts 8:36-37, 15:33-34, 24:6-7, 28:28-29 and Romans 16:23-24 hold
+      the first verse's words only.
+    - kwf: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46 (nothing of the worms, "ngwangwa", of
+      its 9:48), 11:25-26, 15:27-28, Luke 17:35-36, John 5:3-4, Acts 8:36-37, 15:33-34, 24:6-7, 28:28-29 and Romans
+      16:23-24 hold the first verse's words only; footnotes (left out) give several of the missing verses.
+    - iou: Matthew 17:20-21, 18:10-11, Luke 23:16-17, Acts 8:36-37, 15:33-34 and 28:28-29 hold the first verse's words
+      only; Acts 24:6-8 holds 24:6 and the end of 24:8, nothing of Lysias.
+    - cbiNTpo: John 5:3-4 holds 5:3's words only, and Acts 24:6-8 holds 24:6 and the end of 24:8, nothing of Lysias; its
+      footnotes (left out) give the missing words.
+    - mna: Mark 7:15-16, 9:43-44, 9:45-46 (nothing of "motmooto" in its 9:48) and 15:27-28 hold the first verse's words
+      only.
+    - bgs: Mark 9:43-44 and 9:45-46 hold the first verse's words only (nothing of the worms, "ulád", of its 9:48).
+    - xsi: Matthew 23:13-14 and Romans 16:23-24 hold the first verse's words only; Luke 17:36-37 holds 17:37's (the
+      disciples asking where), nothing of the two in the field, and Luke 23:17-18 holds 23:18's (the crowd's cry for
+      Barabbas), nothing of the release at the feast.
+    - wal: Mark 9:43-44 and 9:45-46 are real joins: inside each comparison stand the worm that never dies and the fire
+      never quenched ("guxunee mule haiqqennasaanne qassi mulekka to77enna" in 9:43-44; "guxunee", the worms of its Acts
+      12:23 and Isaiah 66:24, "haiqqenna", not dying, as in its John 11:26). Its 9:47-48 gives them the same way, so it
+      holds 9:48's words too.
+    - ded: Mark 15:27-28 and John 5:3-4 are real joins: the scripture fulfilled ("mitikibiu oho ohoya", as in its Luke
+      22:37) and God's angel ("Kebuac angero") stirring the water.
+    The other texts number no such verse together with a neighbour.
 
 **Held at the screen, not imported** (each the only text in its language, under an acceptable licence):
 
@@ -834,6 +915,29 @@ reader has checked any of these.
     12:17 with those words (1 above), ata and cbrNT join 12:17-18 (7 and 9 above), and zarNT has no 12:18 (its 13:1 opens
     with standing on the sand of the sea). Verses the source gives together are shown together, with the source's own
     numbers beside them.
+13. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - pjt: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46, 11:25-26, 15:27-28, Luke 17:35-36, John
+      5:3-4, Acts 8:36-37, 15:33-34, 28:28-29 and Romans 16:23-24 hold the first verse's words only; Luke 23:17-18 holds
+      23:18's (the crowd's cry for Barabbas, "Paṟapatjanya walatjura"), and Acts 24:6-8 holds 24:6 and the end of 24:8,
+      nothing of Lysias. A footnote (left out) at each gives the missing words.
+    - emi: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46, 11:25-26, 15:27-28, Luke 17:35-36,
+      23:16-17, John 5:3-4, Acts 8:36-37, 15:33-34, 24:6-7, 28:28-29 and Romans 16:23-24 hold the first verse's words
+      only; a footnote (left out) at each gives the missing words.
+    - ata: Matthew 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46 (nothing of "polikokasiꞌa" in its 9:48), 11:25-26, 15:27-28,
+      Luke 17:35-36, 23:16-17 and John 5:3-4 hold the first verse's words only.
+    - wos: Matthew 17:20-21, 18:10-11, Mark 7:15-16, 9:43-44, 9:45-46, Acts 8:36-37 and Romans 16:23-24 hold the first
+      verse's words only.
+    - mbs, qvsNT: Mark 9:43-44 and 9:45-46 hold 9:43's and 9:45's words only (nothing of "sapat" or "kurukuna" in their
+      9:48).
+    - usa: Mark 9:45-46 holds 9:45's words only. Its Matthew 18:10-14 is a real join: between the angels and the sheep
+      it gives the Son of Man come to save the lost ("Waayúkagon-Araakoma ... yauwéqma yiwiránéna", as its Luke 19:10).
+    The other texts number no such verse together with a neighbour.
 
 **Held after import:**
 
@@ -925,6 +1029,18 @@ checked any of these.
     huvNT, wmw and ziw (the five UBB texts are under 4 above). 3 John 15 (all 15), the peace and the greetings, is shown
     with 14, as in English numbering. Revelation 12:18 (all but huvNT, under 10), the dragon standing on the shore, is
     shown with 13:1, as the KJV counts it.
+14. **Joined cells over verses most modern translations leave out: both verses' words.** Every cell where one of these
+    texts numbers a verse most modern translations leave out (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26,
+    15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34, 24:7, 28:29, Romans 16:24) together with its neighbour was
+    read by its words on 2026-12-31, against the text's own parallels (Luke 19:10 for Matthew 18:11, Matthew 27:15 for
+    Luke 23:17) and the KJV, without a fluent reader. None gives only one verse's words (the rule for those is in
+    docs/shown-as-published.md and wave 11's item 16 below); the joins found hold the words of all their verses:
+    - aaz, hegNTpo, llg, nfa, txq: Matthew 18:11-13 and Luke 23:17-18 are real joins. Each gives the sheep of 18:12-13
+      and then, in square brackets, the words of 18:11 (the Son of Man come to save the lost; aaz "[Au, Mansian
+      Batuur-batuur reꞌ ia, ...]"), and the crowd's cry of 23:18 and then, in square brackets, the words of 23:17 (the
+      governor releasing a prisoner at the Passover). A footnote (left out) at each says the bracketed words are not in
+      the oldest Greek copies: shown as published, and a reader sees the brackets without their reason.
+    The other texts number no such verse together with a neighbour.
 
 **Held after import:**
 
@@ -996,6 +1112,31 @@ leaves it out (footnotes, cross-references, headings); no words are. No fluent r
     12:18, the dragon standing on the shore, is shown with 13:1, as the KJV counts it, in agm, apr, arlNT, atbNT, bef,
     bkd, bvd, cbk, cgc and caxNT; amrNT, capNT and boaNT join 12:17-18 (2 and 3 above); aucNT and cavNT have no 12:18 (6
     and 7 above). Verses the source gives together are shown together, with the source's own numbers beside them.
+12. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - apr: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46 (nothing of "motomoto" in its 9:48),
+      11:25-26, 15:27-28, Luke 17:35-36, 23:16-17, John 5:3-4, Acts 8:36-37, 15:33-34, 24:6-7 and 28:28-29 hold the
+      first verse's words only; footnotes (left out) give the missing words at all but Mark 7:15-16, 9:43-44 and
+      9:45-46, which have none.
+    - bvd: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46 (nothing of the worms, "wawaa", of its
+      9:48), 11:25-26, 15:27-28, Luke 17:35-36, John 5:3-4, Acts 8:36-37, 15:33-34, 24:6-7, 28:28-29 and Romans 16:23-24
+      hold the first verse's words only; footnotes (left out) give the missing words at Matthew 17:20-21, 23:13-14, John
+      5:3-4, Acts 8:36-37, 15:33-34, 24:6-7 and Romans 16:23-24, and the others have none.
+    - arlNT: Mark 9:43-44 and 9:45-46 hold 9:43's and 9:45's words only: 9:43-44 ends its hand with the fire that never
+      goes out ("Cuno mani quiquiojiniani, majaari mani maquesanu."), but not the worms its 9:47-48 gives ("majaari
+      porohua cusonuunu").
+    - bef: Mark 9:43-44 and 9:45-46 hold 9:43's and 9:45's words only (nothing of "enugufa" in its 9:48).
+    - boaNT: Mark 9:43-44 and 9:45-46 can't be settled without a fluent reader: each ends with the same sentence
+      ("Árónáa ihdyu tééwá pañe íjcyame tsá muhdú íjcyáityúne.", "tééwá" the fire of its 9:49), which ends its 9:47-48
+      too, as the KJV repeats its refrain; whether it is the refrain or each verse's own fire can't be told.
+    - amrNT: Mark 9:43-48 is one cell and a real join: one passage giving the hand, the foot and the eye together, and
+      the punishment at its end.
+    The other texts number no such verse together with a neighbour.
 
 **Held after import:**
 
@@ -1091,6 +1232,30 @@ leaves it out (footnotes, cross-references, headings); no words are. No fluent r
     bzj explains them, in footnotes (at John 8:11, that the bracketed words are not in some of the earliest copies; at
     Mark 16:20, the same, quoting the shorter ending), and footnotes are left out; the others give no note. A reader sees
     the brackets without their reason.
+14. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - amp: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46, 11:25-26, 15:27-28, Luke 23:16-17, John
+      5:3-4 and Romans 16:23-24 hold the first verse's words only, and Acts 24:6-8 holds 24:6 and the end of 24:8,
+      nothing of Lysias; footnotes (left out) give several of the missing verses. Its Acts 8:36-37 is a real join:
+      Philip's answer and the eunuch's "Jisas Kraisr Bro Nkifrarhu Yon mifer."
+    - aau: John 5:3-4 and Acts 8:36-37 hold the first verse's words only (its other such verses are empty or not
+      numbered, 3 above); its Acts 28:28-29 is a real join, ending with the Jews ("Juda") among themselves after Paul's
+      words.
+    - apb: Romans 16:23-24 holds 16:23's words only (Gaius, Erastus and Quartus; no grace).
+    - atdNT: Mark 9:43-44 and 9:45-46 hold 9:43's and 9:45's words only: 9:43-44 ends with the fire not put out ("Kono
+      ogkaparongan ka sika hapuy dut imperno."), not the worms ("ias") of its 9:48; its footnote (left out) says verses
+      44 and 46 are the same as 48.
+    - baoNT: Matthew 17:20-21 holds 17:20's words only.
+    - bsnNT: Mark 7:14-16 holds 7:14-15's words only. Its Acts 24:6-7 is a real join: Lysias ("surara ʉjʉ Lisias")
+      taking him away and sending them to Felix.
+    - bzj: John 5:3-4 is a real join: 5:4's words stand in square brackets after 5:3's ("[Dehn mi dehdeh di wayt fi wen
+      di waata ster op. ...]"), its footnote (left out) saying they are not in the first copies.
+    The other texts number no such verse together with a neighbour.
 
 **Held after import:**
 
@@ -1208,6 +1373,26 @@ leaves it out (footnotes, cross-references, headings); no words are. No fluent r
     ccoNT, chdNT, cjoNT, clu and cnlNT; caoNT, cofNT, cotNT, cpbNT and cpcNT join 12:17-18 (2 and 3 above); chfNT holds
     it in 12:17 (4 above); chqNT and chzNTps have no 12:18 (5 above). Verses the source gives together are shown together,
     with the source's own numbers beside them.
+15. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - caoNT: Matthew 17:20-21, Mark 11:25-26, Luke 17:35-36 (the two women only), John 5:3-4 and Acts 15:33-34 hold the
+      first verse's words only.
+    - chdNT: Mark 9:44-46 (12 above) holds 9:45's words (the foot), as its 9:43 holds the hand and its 9:47-48 the eye,
+      each ending "xonca al c'a toyaicota": nothing of 9:44 or 9:46 of its own.
+    - clu: Mark 7:14-16 holds 7:14-15's words only; Mark 9:43-44 and 9:45-46 hold 9:43's and 9:45's (9:43-44 ends "Doto
+      ang kalayo indi gid mapatay.", the fire, not the "oolodon" of its 9:48).
+    - cbv: Mark 9:43-44 and 9:45-46 are real joins: each holds the sentence "Caanná iigát dʉbcan, coyíwãbʉt wʉncannit ĩ
+      jʉmbipna caá.", which its 9:47-48 holds too, "coyíwã" the worms that eat Herod in its Acts 12:23.
+    - ccoNT: Acts 15:34-35 is a real join: Silas staying in Antioch with Paul and Barnabas ("Dsʉꞌ Silas có̱o̱ꞌ˜ Paaˉ
+      có̱o̱ꞌ˜ Bernabé dobɨ caje̱rˊ fɨˊ Antioquía").
+    - cofNT: Matthew 18:11-12 is a real join: inside the sheep it gives the saving of the lost ("se laribi jaca joyoe",
+      the words its Luke 19:9-10 uses).
+    The other texts number no such verse together with a neighbour.
 
 **Held after import:**
 
@@ -1345,6 +1530,33 @@ headings); no words are. No fluent reader has checked any of these.
     eri, far, for, geb and hixNT; cpuNT, fai, eseNT and guiNT join 12:17-18 (3 and 4 above); ctaNT, cucNT, cutNT, cuxNT and
     guh have no 12:18 (6 above). Verses the source gives together are shown together, with the source's own numbers
     beside them.
+15. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - far: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46 (nothing of the worms, "ngwongwa", of
+      its 9:48), 11:25-26, 15:27-28, Luke 17:35-36, 23:16-17, John 5:3-4, Acts 8:36-37, 15:33-34, 24:6-7, 28:28-29 and
+      Romans 16:23-24 hold the first verse's words only; footnotes (left out) give most of the missing verses.
+    - geb: Matthew 17:20-21, 18:10-11, 23:13-14, Mark 7:15-16, 9:43-44, 9:45-46, 11:25-26, 15:27-28, Luke 17:35-36,
+      23:16-17, John 5:3-4, Acts 8:36-37, 15:33-34, 28:28-29 and Romans 16:23-24 hold the first verse's words only, and
+      Acts 24:6-8 holds 24:6 and the end of 24:8, nothing of Lysias; footnotes (left out) give most of the missing
+      verses.
+    - eri: Matthew 18:10-11, 23:13-14, Mark 9:43-44, 9:45-46 (nothing of "maruma" in its 9:48), 11:25-26, 15:27-28, Luke
+      17:35-36, 23:16-17, John 5:3-4, Acts 8:36-37, 15:33-34, 28:28-29 and Romans 16:23-24 hold the first verse's words
+      only, and Acts 24:6-8 holds 24:6 and the end of 24:8, nothing of Lysias.
+    - dgz: Matthew 17:20-21, Mark 7:15-16, 9:43-44 and 9:45-46 hold the first verse's words only.
+    - hixNT: Mark 9:43-44, 9:45-46, Acts 15:33-34 and Romans 16:23-24 hold the first verse's words only.
+    - for: Mark 7:15-16 and 15:27-28 hold the first verse's words only (its bracketed verses are under 8).
+    - fai: Mark 11:25-26 holds 11:25's words only (forgive, and God will forgive: "kudáyamawo", "keikamokaba", as its
+      Matthew 6:14, not the "kudákamoma" of 6:15).
+    - cutNT: Mark 11:25-26 is a real join: its last sentence ("Ate ndete che hua nchahco nchuhn yahn ihyan ne, Dendiohs
+      hua nchahco ye yahn ne.") is 11:26's, as its Matthew 6:15.
+    - eseNT: Romans 16:22-24 is a real join: it ends with the grace ("Jesosa Quitoja epeejji, esejaya Emeshi Mese", as
+      in its 16:20).
+    The other texts number no such verse together with a neighbour.
 
 **Held after reading, not imported:**
 
@@ -1518,6 +1730,22 @@ these.
 13. **cubNT, hopNT, hto, huuNT, imo, jacNT, jivNT, kaqNT, kbh (Cubeo, Hopi, Minica Huitoto, Murui Huitoto, Imbo Ungu,
     Jakalteko, Shuar, Capanahua, Camsá).** Their numbering, endings, brackets and marks are under 3 to 6, 11 and 12
     above; named here so that their /reuse pages point to this section like the others'.
+14. **Joined cells that give one verse's words.** Where a source numbers a verse most modern translations leave out
+    (Matthew 17:21, 18:11, 23:14, Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34,
+    24:7, 28:29, Romans 16:24) together with its neighbour but, by its words, gives only one of the two, the cell is
+    shown as the source numbers it (its own numbers beside it) and is named here (docs/shown-as-published.md; wave 11's
+    item 16 below). Every such cell in these texts was read by its words on 2026-12-31, against the text's own parallels
+    (Mark 9:48 for the worm, Matthew 6:15 for Mark 11:26, Luke 19:10 for Matthew 18:11, Matthew 27:15 for Luke 23:17,
+    Acts 15:40 for Silas, Romans 16:20 for the grace) and the KJV, without a fluent reader:
+    - kmo: Matthew 17:20-21 holds 17:20's words only.
+    - cubNT: Mark 9:43-44 and 9:45-46 hold the first verse's words only (nothing of "júva yaibévʉ" in its 9:48). Its
+      John 5:3-4 is a real join: the angel ("ángele") stirring the water.
+    - kpx: Mark 9:43-44 and 9:45-46 can't be settled without a fluent reader: each ends "Veneu hodovavesite keu
+      hatihatie matama.", as its 9:47-48 does; whether that is the refrain or each verse's own fire can't be told.
+    - huuNT: Mark 9:43-48 is one cell and a real join: one passage giving the hand, the foot and the eye together.
+    - imo: Acts 28:25-29 is a real join: it ends with the Jews ("Juda imboma") going away after Paul's words.
+    - jivNT: Luke 23:16-17 is a real join: it gives the release of one prisoner at the feast first, then Pilate's words.
+    The other texts number no such verse together with a neighbour.
 
 **Held after reading, not imported:**
 
