@@ -1,0 +1,9 @@
+{
+  "$comment": "Maps miz-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "jhn 10:14": "jhn 10:14-15",
+    "rom 9:11": "rom 9:11-12",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

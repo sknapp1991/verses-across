@@ -2935,6 +2935,11 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
       and the like with a combining macron below; mxq also ʉ́ with a combining acute), Yosondúa Mixtec (mpm, ɨ̄ and ɨ́
       in three verses) and Macuna (myy, ʉ̃ with a combining tilde, ʉ́ with a combining acute) are left out the same way;
       the rest get it.
+      Wave 13: Coatzospan Mixtec (miz, ɨ́ and ɨ̄ with a combining acute and macron), Eastern Highland Otomi (otm, ɛ̨
+      with a combining ogonek), Tenango Otomi (otn), Highland Popoluca (poi) and San Juan Atzingo Popoloca (poe) (a̱ and
+      the like with a combining macron below; poi also t́ with a combining acute) and Folopa (ppo, i̧ with a combining
+      cedilla) are left out the same way, and so is Piapoco (pio), whose 1,400 verses with an invisible zero-width
+      joiner after the speech dash could show a wider gap there; the rest get it.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3215,6 +3220,14 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(npl),
 .reader-text:lang(ntp),
 .reader-text:lang(nvm),
+.reader-text:lang(mcr),
+.reader-text:lang(nsn),
+.reader-text:lang(nwi),
+.reader-text:lang(pad),
+.reader-text:lang(ncl),
+.reader-text:lang(qul),
+.reader-text:lang(qxh),
+.reader-text:lang(sab),
 .reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }

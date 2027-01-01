@@ -1,0 +1,29 @@
+{
+  "$comment": "Maps ncl-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 15:5": "mat 15:5-6",
+    "mrk 11:4": "mrk 11:4-5",
+    "mrk 13:18": "mrk 13:18-19",
+    "jhn 3:14": "jhn 3:14-15",
+    "jhn 3:23": "jhn 3:23-24",
+    "jhn 8:3": "jhn 8:3-4",
+    "jhn 11:49": "jhn 11:49-50",
+    "jhn 12:10": "jhn 12:10-11",
+    "jhn 13:2": "jhn 13:2-4",
+    "act 15:26": "act 15:26-27",
+    "rom 1:9": "rom 1:9-10",
+    "rom 8:38": "rom 8:38-39",
+    "rom 9:1": "rom 9:1-2",
+    "1co 10:25": "1co 10:25-26",
+    "2co 1:13": "2co 1:13-14",
+    "1ti 6:13": "1ti 6:13-14",
+    "2ti 4:1": "2ti 4:1-2",
+    "2ti 4:9": "2ti 4:9-10",
+    "phm 1:9": "phm 1:9-10",
+    "heb 3:9": "heb 3:9-10",
+    "rev 4:9": "rev 4:9-10",
+    "rev 14:9": "rev 14:9-10",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

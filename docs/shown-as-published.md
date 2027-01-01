@@ -403,3 +403,38 @@ random verses each match, and every cell the map moves, joins or labels holds ex
 (a reference typed into John 19:36), Ewage-Notu (English clock times inside verses), Obo Manobo (books its files call a
 draft) and others were held at the screen. docs/errata/ebible.md ("Shown as published, wave 12") lists each, with what
 was found, and nine more clean at the screen for a later wave. No fluent reader has checked any of them.
+
+## Wave 13 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org and each the New Testament only, fourteen under CC
+BY-NC-ND 4.0 and one under CC BY-ND 4.0 (Folopa; flagged `nd`): Menya, Coatzospan Mixtec, Nehan, Southwest Tanna,
+Eastern Highland Otomi, Tenango Otomi, Paumarí, Piapoco, Highland Popoluca, Folopa, Michoacán Nahuatl, San Juan Atzingo
+Popoloca, North Bolivian Quechua, Panao Huánuco Quechua and Buglere. The first nine are wave 12's list of texts clean at
+its screen, now used up; Nehan was held at wave 12's screen for its "(-)" and comes in with a note, as wave 10's Kaiwá
+did; the last five come from a new screen, done the way wave 12's was (with a scan for invisible characters and a
+reading of every figure against its words added), of the next twenty-three candidates after it and two that sort earlier
+but had been missed. 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their words in every one
+before the maps were written (Nehan gives the greeting of God's people and the grace in its 2 Corinthians 13:13, shown as
+13:13-14; Piapoco joins 3 John 13-14, its 15 following as a row of its own; Menya numbers Revelation 12:17-18 as one
+verse; Buglere's Revelation 12:18 is shown with its 13:1-2, one verse; Folopa's 3 John ends at 14, as the KJV's does).
+Five carry closing lines in a book's last verse (Paumarí and Buglere naming the writer, Highland Popoluca in every book,
+San Juan Atzingo Popoloca, Panao Huánuco Quechua, and three in Paumarí that may be), and two words that may be one
+(Coatzospan Mixtec in sixteen books, Eastern Highland Otomi in twenty-four, whose words also end the Lord's Prayer),
+shown with that verse as the source gives them and said so in their notes, each told apart from the text's own "Amen";
+Panao Huánuco Quechua keeps round brackets around Matthew 17:21, Acts 8:37 and readings in Luke 22-24, with no note to
+explain them, and its reader note says so. Folopa numbers none of the sixteen verses most modern translations leave out,
+and they are shown as missing, with a note; Nehan prints "(-)" for four verses whose words are not in its text, one of
+them 1 Corinthians 9:14, a verse most modern translations keep (a fault, named). Cells where the source numbers two verses
+together but gives one verse's words (fifteen in Menya, six in Nehan, seven in Panao Huánuco Quechua, one each in
+Southwest Tanna and Piapoco) are shown as it numbers them and named in their notes, and so is Panao Huánuco Quechua's
+Luke 17:36, which holds the disciples' question of 17:37; small slips are shown as published and named in their notes
+(the figure 0 for the letter O in Eastern Highland Otomi's Luke 2:21, stray figures opening San Juan Atzingo Popoloca's
+John 1:1 and Revelation 1:1, "(20)" after the words for twelve in Panao Huánuco Quechua's Matthew 26:53, small letters
+after a full stop, and, as possible slips, words said twice running in Coatzospan Mixtec's 1 Thessalonians 3:6, Tenango Otomi's "Da" for
+"Da̱" in 1 John 5:21 and Michoacán Nahuatl's "Yoque" in Hebrews 13:25; Panao Huánuco Quechua's "Chayllata ..." opening
+Philemon 25 and Revelation 22:21 may be closing words). Every book of each is
+identical to the publisher's USFM (whitespace ignored); 200 random verses each match, and every cell the map moves, joins
+or labels holds exactly the USFM verses sent to it. Huaylas Ancash Quechua (corner brackets across verses and around
+ordinary words), Rikbaktsa (words under a heading after a book's last verse) and others were held at the screen.
+docs/errata/ebible.md ("Shown as published, wave 13") lists each, with what was found, and one more clean at the screen
+for a later wave. No fluent reader has checked any of them.

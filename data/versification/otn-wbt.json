@@ -1,0 +1,22 @@
+{
+  "$comment": "Maps otn-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 15:37": "mat 15:37-38",
+    "mrk 2:19": "mrk 2:19-20",
+    "mrk 3:7": "mrk 3:7-8",
+    "mrk 3:9": "mrk 3:9-10",
+    "mrk 5:2": "mrk 5:2-3",
+    "mrk 5:27": "mrk 5:27-28",
+    "mrk 6:27": "mrk 6:27-28",
+    "mrk 8:8": "mrk 8:8-9",
+    "mrk 15:42": "mrk 15:42-43",
+    "jhn 10:14": "jhn 10:14-15",
+    "jhn 13:2": "jhn 13:2-3",
+    "rom 9:11": "rom 9:11-13",
+    "1co 5:12": "1co 5:12-13",
+    "eph 2:20": "eph 2:20-22",
+    "heb 6:13": "heb 6:13-16",
+    "3jn 1:15": "3jn 1:14"
+  }
+}
