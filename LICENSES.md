@@ -408,6 +408,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Mixtec, San Miguel el Grande | San Miguel el Grande Mixtec | 1951 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [migNT](https://ebible.org/Scriptures/details.php?id=migNT) |
 | Tnúhu ní cáháⁿ yǎ ndiǒxí xito cùu uú | Peñoles Mixtec | 2002 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [milNT](https://ebible.org/Scriptures/details.php?id=milNT) |
 | El Nuevo Testamento en mixe de Guichicovi | Isthmus Mixe | 1988 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mirNT](https://ebible.org/Scriptures/details.php?id=mirNT) |
+| Tu̱hun sa̱á ña̱ na̱jándacoo Jesucristo nu̱ yo̱: El Nuevo Testamento en el mixteco de Silacayoapan | Silacayoapan Mixtec | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mksNT](https://ebible.org/Scriptures/details.php?id=mksNT) |
+| Nuevo Testamento en mixteco de Yosondúa | Yosondúa Mixtec | 1988 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mpmNT](https://ebible.org/Scriptures/details.php?id=mpmNT) |
+| An Maayo na Barita Hali sa Dios | Masbatenyo | 1993 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [msb](https://ebible.org/Scriptures/details.php?id=msb) |
+| Yang Bago na Togon Kanatu | Mansaka | 1975 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [msk](https://ebible.org/Scriptures/details.php?id=msk) |
+| Ya̱ʼa̱ tseʼe je̱ nam ko̱jtstán juuʼ veʼe je̱ Nteʼyamˍ xyaktaajnjimdu je̱ nMa̱j Vintsá̱namda Jesucristo ka̱jx | Totontepec Mixe | 1989 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mtoNT](https://ebible.org/Scriptures/details.php?id=mtoNT) |
+| Ja øgyajpxy ja ømyadya̱ʼa̱ky midi xukpa̱a̱jtɨmp ja nɨtsoʼokʼajtɨn | Tlahuitoltepec Mixe | 1987 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mxpNT](https://ebible.org/Scriptures/details.php?id=mxpNT) |
+| Ja jembyʉ kajxy'átypyʉ mʉdʉ Jesukristʉkyʉjxm: El Nuevo Testamento de nuestro Señor Jesucristo en el mixe de Juquila | Juquila Mixe | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [mxqNT](https://ebible.org/Scriptures/details.php?id=mxqNT) |
+| Dios Oca Tuti | Macuna | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [myy](https://ebible.org/Scriptures/details.php?id=myy) |
+| In yancuic mononotzalistli ica Totecohtzin Jesucristo | Northern Puebla Nahuatl | 1979 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ncjNT](https://ebible.org/Scriptures/details.php?id=ncjNT) |
+| Ndagano mp'ya kwa wanth'u wose | Nguu | 2014 | Pioneer Bible Translators | **CC BY-ND 4.0**: shown as published, not offered for reuse (see below) | [ngp](https://ebible.org/Scriptures/details.php?id=ngp) |
+| In yencuic iyectlajtoltzin Dios itech ica toTeco Jesucristo | Guerrero Nahuatl | 1987 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [nguNT](https://ebible.org/Scriptures/details.php?id=nguNT) |
+| Irinibare Tosorintsi Ocomantëgotëri Antigomi Jesoquirisito | Nomatsiguenga | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [notNT](https://ebible.org/Scriptures/details.php?id=notNT) |
+| Itlajtol Totajtsi Dios | Southeastern Puebla Nahuatl | 2011 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [nplNT](https://ebible.org/Scriptures/details.php?id=nplNT) |
+| Diuusi ñiooquidʌ utuducami oodamicʌdʌ | Northern Tepehuan | 1981 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [ntpNT](https://ebible.org/Scriptures/details.php?id=ntpNT) |
+| Godon Vuak Ma Ijin | Namiae | 2004 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [nvm](https://ebible.org/Scriptures/details.php?id=nvm) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -796,6 +811,20 @@ and the credit copies both as they stand; the Kwaio page names the translator as
 "Inc.", and so does its row. None calls itself a draft and no page adds terms beyond the licence. Everything said above
 for the pilot holds for these. Held back (docs/errata/ebible.md says why): Chayuco Mixtec (words of 2 Peter 3:12 stand
 again after the closing "Amen" of 3:18).
+
+**Shown as published, wave 12 (CC BY-NC-ND 4.0 and CC BY-ND 4.0).** The fifteen rows from Tu̱hun sa̱á ña̱ na̱jándacoo
+Jesucristo nu̱ yo̱ down were added on 2026-12-31 under the same rule, each the only text in its language on eBible.org,
+and each the New Testament only. Each licence was read on the version's eBible.org copyright page and again on the
+copr.htm inside its USFM download (the same text in all fifteen): Nguu's is Creative Commons Attribution-No Derivatives
+4.0, which we use non-commercially anyway, and the other fourteen are Creative Commons Attribution-Noncommercial-No
+Derivatives 4.0 (every one of those but Namiae's also carries the older 3.0 statement that allows porting "to different
+file formats"). Nguu's copyright is The Word for the World's and Pioneer Bible Translators', and its page names Pioneer
+Bible Translators as the translator; the Nomatsiguenga page names Bible League International in its "Copyright
+Information" line and Wycliffe Bible Translators, Inc. in its copyright line, and the credit copies both as they stand;
+the Masbatenyo, Mansaka and Namiae pages name the translator as "Wycliffe Bible Translators", without "Inc.", and so do
+their rows. None calls itself a draft and no page adds terms beyond the licence. Everything said above for the pilot
+holds for these. Held back (docs/errata/ebible.md says why): others at the screen (a reference typed into a verse,
+English clock times, "(-)" for verses, a book its files call a draft, brackets that don't close).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).

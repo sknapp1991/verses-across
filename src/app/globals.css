@@ -2931,6 +2931,10 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
       acute and macron), San Miguel el Grande Mixtec (mig, a̱ and ɨ́), Peñoles Mixtec (mil, ɨ́, ɨ̀ and ɨ̌ with a combining
       acute, grave and caron) and Isthmus Mixe (mir, m̱ with a combining macron below, c̈ with a combining diaeresis) are
       left out the same way; the rest get it.
+      Wave 12: Silacayoapan Mixtec (mks), Totontepec Mixe (mto), Tlahuitoltepec Mixe (mxp) and Juquila Mixe (mxq) (a̱
+      and the like with a combining macron below; mxq also ʉ́ with a combining acute), Yosondúa Mixtec (mpm, ɨ̄ and ɨ́
+      in three verses) and Macuna (myy, ʉ̃ with a combining tilde, ʉ́ with a combining acute) are left out the same way;
+      the rest get it.
    2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
       those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
    And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
@@ -3202,6 +3206,15 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text:lang(mcd),
 .reader-text:lang(mcf),
 .reader-text:lang(mie),
+.reader-text:lang(msb),
+.reader-text:lang(msk),
+.reader-text:lang(ncj),
+.reader-text:lang(ngp),
+.reader-text:lang(ngu),
+.reader-text:lang(not),
+.reader-text:lang(npl),
+.reader-text:lang(ntp),
+.reader-text:lang(nvm),
 .reader-text:lang(ro) {
   letter-spacing: var(--reader-tracking, 0);
 }

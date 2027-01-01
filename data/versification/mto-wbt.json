@@ -1,0 +1,14 @@
+{
+  "$comment": "Maps mto-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 6:22": "mat 6:22-23",
+    "jhn 4:7": "jhn 4:7-8",
+    "jhn 6:22": "jhn 6:22-23",
+    "jhn 10:14": "jhn 10:14-15",
+    "jhn 13:2": "jhn 13:2-3",
+    "1co 5:12": "1co 5:12-13",
+    "1jn 3:19": "1jn 3:19-20",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

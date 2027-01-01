@@ -2002,6 +2002,242 @@ these.
   inside words, Mark 13:33 and 14:31), nhyNT (Spanish glosses in parentheses in about 590 verses and headings) and mitNT
   (parentheses in about 1,550 verses, figures among them) were not read far enough to list as clean.
 
+## Shown as published, wave 12 (15 texts shown, more held at the screen)
+
+These texts are under CC BY-NC-ND 4.0 (fourteen) or CC BY-ND 4.0 (Nguu, ngp), which allow no changes, so nothing below
+was fixed: every fault is listed and left as published (docs/shown-as-published.md). Each is the only text in its
+language on eBible.org (in a fresh copy of eBible.org's translations list, 2026-12-31), in a language Verses Across
+didn't have, and each is the New Testament only. The first eleven are wave 11's list of texts clean at its screen (mksNT,
+mpmNT, msb, msk, mtoNT, mxpNT, mxqNT, myy, ncjNT, ngp, nguNT), screened again with the same checks; the other four come
+from a new screen, done the way wave 11's was, of the next thirty-two candidates in id order after nii (nkoNT to priNT),
+taken in id order with no flag or only flags that proved on reading to be the text's own: Nomatsiguenga (notNT),
+Southeastern Puebla Nahuatl (nplNT, figures in parentheses after number words, as Kwaio's), Northern Tepehuan (ntpNT)
+and Namiae (nvm, the same). The screen compared every book of eBible.org's plain-text file against the publisher's
+USFM, before import, and counted or flagged verses divided into a and b, `\vp` and `\va` numbers, references typed into
+verses, "(-)" in place of a verse, unusual marks, unbalanced brackets and brackets that open in one verse and close in
+another, brackets in headings, words standing under a heading after a chapter's last verse, open footnote and
+cross-reference marks, English words inside verses (single words and runs of three), the last verse of every book (for
+closing lines), combining marks, a stretch of words typed twice inside one verse, a small letter after a full stop, and
+`\id` lines that call a book a draft. Four texts before nii in id order (mcr, mioNT, mizNT, mjcNT) are in the fresh list
+but were in no earlier screen; they were screened too and are listed below, not taken.
+
+Every copyright page was read on eBible.org and again in the copr.htm inside the USFM download (the same text in all
+fifteen). Then, for the fifteen taken: the full compare after import (every book of all 15 identical to the publisher's
+USFM, whitespace ignored), a spot check of 200 verses each (200/200 in every one; and every cell the map moves, joins or
+labels, 1,290 in all, holding exactly the USFM verses sent to it), the leftover scan (figures in parentheses only, in
+nplNT and nvm), a scan of every verse for combining marks (for the reader's letter spacing), a list of every bracket
+that opens in one verse and closes in another or holds a whole verse (under 16 below), the in-verse repeat scan (read:
+the translations' own linking of sentences, lists and refrains, with two possible slips named below), the small-letter
+scan (read: the slips named under 5 and 11), the repeated-verse check (no runs of repeats in any of them; all 24 single
+repeats were read: parallels, quotations, refrains and retellings, and allowed), a comparison with the KJV verse grid
+(every KJV verse has a cell in 12 of the 15; msk, mxqNT and nplNT under 4, 7 and 13), and a reading by their words of
+every cell where the source numbers one of the verses most modern translations leave out (Matthew 17:21, 18:11, 23:14,
+Mark 7:16, 9:44, 9:46, 11:26, 15:28, Luke 17:36, 23:17, John 5:4, Acts 8:37, 15:34, 24:7, 28:29, Romans 16:24) together
+with its neighbour (10 cells), of each such verse the source numbers on its own (by its opening words, which found
+notNT's Romans 16:24, under 12), and of each the source leaves out (7). Source files were downloaded on 2026-12-31, after
+eBible.org's rebuild of 2026-12-25; the eleven from wave 11's list were downloaded again that day and are byte-identical
+to the copies screened in wave 11. 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their
+words in all 15 before the maps were written; no fluent reader was available, so they were read by their names,
+loanwords, the words each uses elsewhere in the chapter and the shape of each verse against the KJV's. "Left out" means
+Verses Across leaves it out (footnotes, cross-references, headings); no words are. No fluent reader has checked any of
+these.
+
+1. **mksNT (Silacayoapan Mixtec).** It gives every verse under its own number (no joined verses at all), all sixteen
+   verses most modern translations leave out among them. Its "Já ná coo." (the words its Revelation 5:14 gives for the
+   beasts' "Amen") ends most books, inside Jesus' words at Matthew 28:20: the verse's own.
+2. **mpmNT (Yosondúa Mixtec): closing lines, two slips.** The four Gospels end their last verse with "Jaꞌa kuu jnuꞌun
+   Yandios ni chaa Mateo." ("... Marcos.", "... Lucas.", "... Juan."), after the verse's last sentence (in Matthew and
+   John after "Ti siaꞌan na koo", its "Amen", as Revelation 5:14 "¡Siaꞌan na koo!"): a closing line naming the writer;
+   shown in that verse, as published, and its note says so. "Ti siaꞌan na koo." ends every letter and Revelation: the
+   verse's own. Ephesians 6:24 ends "Ti siaꞌan na koo. Ti siukan na koo." (its "Amen" twice, the second with the
+   "siukan" of Hebrews 13:25's "Siukan na koo."), and 1 Corinthians 13:13 reads "... iyo uni jnuꞌun kendo kutu ja kuu
+   saa ni ja kuu saa ni: ...", the words "ja kuu saa ni" twice running: possible slips, left as published and named in
+   its note. Its Revelation has no 12:18: its 12:17 ends "... Yukan ti ni kendo tɨ kandichi tɨ nuu ñɨtɨ yuꞌu mar un."
+   (the dragon stayed standing on the sand at the sea's edge), and its 13:1 opens with the writer, named ("Yukan ti
+   ruꞌu Juan, ni jini ri ..."). Its Mark 7:15-16 and John 5:3-4 are under 17 below. 195 of its section headings stand
+   before the chapter number, not inside a verse. It sets short explanations in parentheses in 21 verses, the
+   translation's own (as Matthew 2:11 "(ja nani mirra)", Matthew 12:24 "(ja suni nani Beelzebú)").
+3. **msb (Masbatenyo): brackets, 3 John, Revelation 12.** Acts 8:37 stands wholly in round brackets (a verse most modern
+   translations leave out), with no note to explain them; its reader note says so, as Fore's in wave 9. It sets Luke
+   7:29-30 in one pair of parentheses, an explanation. It numbers the last verse of 3 John 14-15 (the hope to come soon,
+   the peace, the friends' greetings), shown under 14 ("14–15"), and Revelation 12:17-18 as one verse, shown under 12:17
+   ("17–18"), holding the war on the rest of her offspring only: its 13:1 opens "Niyan, nagtindog an dragon sa baybayon
+   sa higad san dagat." (the dragon stood on the shore), then the writer sees the beast. Its "Amen" is the verse's own.
+   Its Luke 17:35-36, 23:16-17 and John 5:3-4 are under 17 below. Parentheses stand in 24 verses,
+   Acts 8:37 among them; the others hold short explanations, the translation's own (as John 1:38 "(na an gusto
+   sabihon, Maestro)"). Its copyright page names
+   the translator as "Wycliffe Bible Translators", without "Inc." (with Wycliffe Bible Translators, Inc. as contributor),
+   and so do its credit and its row in LICENSES.md.
+4. **msk (Mansaka): John 7:53, 3 John.** Its John 7 has no verse 53: its 8:1 opens "Kayan yagsipagori yang manga otaw
+   sang kanaan kanaan baray." (then the people went each to his own house: the words of the KJV's 7:53), and then Jesus
+   goes to the Mount of Olives. So 7:53 is shown as missing, and its note says why. It joins 3 John 13-14 (both verses'
+   words), shown as one cell, and the words it numbers 3 John 15 (the peace and the greetings) follow as a row of their
+   own with "15" beside them, as Sharanahua's in wave 11. Its Revelation has no 12:18: its 12:17 ends "... Yakadto yang
+   pangoro nang mangkaraat sang dorog nang dagat aw pagindug disaan." (the dragon went to the seashore and stood there).
+   "said" in Matthew 26:38 ("asang said naan") is its own word. It sets three asides in parentheses, the translation's
+   own (to the reader in Matthew 24:15 and Mark 13:14; the meaning of Peter's name in John 1:42). Its copyright page names
+   the translator as "Wycliffe Bible Translators", without "Inc." (with Wycliffe Bible Translators, Inc. as contributor),
+   and so do its credit and its row in LICENSES.md.
+5. **mtoNT (Totontepec Mixe): slips.** Romans 7:9 ends "... a̱tseꞌe ku̱nꞌa̱a̱ꞌk joꞌn. j", a lone "j" after the full
+   stop, in the USFM and the plain-text file alike; and four sentences open with a small letter after a full stop
+   (Matthew 14:24 "... vyeꞌna. o̱o̱y tseꞌe ...", Luke 16:22 "e̱o̱ꞌknuva", John 8:52 "e̱o̱ꞌk xa", Revelation 6:8
+   "e̱o̱ꞌku̱nts"; each word opens with a vowel carrying a macron below). Left as published, and named in its note. Its
+   "Amén" is the verse's own. It sets Acts 1:18-19 in one pair of parentheses, and explanations in parentheses in 28
+   other verses (as Matthew 1:23, the meaning of "Emanuel"), the translation's own. Its Revelation has no 12:18: its 13:1
+   opens "Ku a̱tseꞌe nteni je̱m poꞌo jo̱o̱tm je̱ja maaxy na̱paꞌayi, ..." (as I stood in the sand by the sea), the writer.
+6. **mxpNT (Tlahuitoltepec Mixe): closing words.** "Jadeꞌen ɨdøꞌøn (ja) yꞌejxɨ (tyɨyɨ)." (the words its Romans 11:36 and
+   Revelation 7:12 give where the KJV has "Amen") and "Jadeꞌen ɨdøꞌøn (ja) yja̱tt." end most books: the verse's own. Four
+   letters, 2 Corinthians, Galatians, Ephesians and Philippians, put "Tɨɨgyajpxy ɨdøꞌøn," before that ending, words
+   found nowhere else in the text: they may be a closing line, and are shown in that verse, as published; its note says
+   so. It sets Mark 7:3-4 in one pair of parentheses, and explanations in parentheses in 11 other verses (12 in all, as
+   Acts 6:14 "(ja Nazaretɨt ja̱a̱ꞌy)"), the translation's own. Its Revelation has no 12:18: its 13:1 opens "Jam ø mejyꞌagøꞌøm
+   nwa̱ꞌkꞌøyɨyɨɨꞌñ ..." (there at the seashore I stood), the writer.
+7. **mxqNT (Juquila Mixe): John 5:4.** Its John 5 has no verse 4: its 5:3 ends with the sick waiting for the water to move
+   ("... es ja nʉʉ yuꞌxʉt"), and 5:5 follows; nothing of the angel. Shown as missing, and its note says so. It gives every
+   other verse under its own number (no joined verses). "Waꞌan dʉꞌʉnʉty." (its Romans 1:25 and Revelation 5:14
+   "Amen") is the verse's own. It sets explanations in parentheses in 16 verses (18 in all, as Matthew 16:18 "(diꞌibʉ
+   ꞌyandijpy tsa̱a̱)", John 1:42 "(diꞌibʉ yajꞌandijp Peedrʉ)"), the translation's own. Its Revelation has no 12:18: its
+   12:17 ends "Es ja sarpyentʉ tyʉna̱a̱y puꞌujótm
+   jikymyejyñbyʉꞌa̱a̱y." (the serpent stood in the sand at the seashore).
+8. **myy (Macuna): possible closing lines.** Every book ends its last verse with "Itocõ ña." (Mark "Itocõti ña."), the words its
+   John 19:30 gives for "It is finished" and its Matthew 6:13 and Revelation 7:12 put before "Amén" at the end of a
+   prayer ("... Itocõ ña. Amén."), so not its "Amen": "that is all", it may be a closing line; shown in that verse, as published, and its
+   note says so. Its Revelation 12:18 is the dragon ("jino robo bajigʉ", as in its 12:17) standing on the sand of the
+   sea: shown with 13:1. It joins James 5:19-20 and Jude 24-25.
+9. **ncjNT (Northern Puebla Nahuatl): Luke 24:53.** Luke ends "... Ijcon tlami." ("so it ends"), words found nowhere else
+   in the text: it may be a closing line, and is shown in that verse, as published; its note says so. "Huan ijcon
+   mayeto." (its Revelation 5:14 "¡Ijcon mayeto!") is the verse's own. Its Revelation has no 12:18: its 13:1 opens
+   "Huan oc sepa onimoquetz itentla in mar ..." (and I stood at the sea's edge), the writer. John 21:7 has one
+   explanation in parentheses ("(tleca oquiquixtihtoya ic tequiti)"), the translation's own.
+10. **ngp (Nguu, CC BY-ND 4.0): slips.** Romans 16:24 ends "Taile," with a comma, where its other "Taile" (its "Amen")
+    end with a full stop; Acts 28:31 has "zumbe yesu Kilisito" in small letters, where the text elsewhere has "Zumbe
+    Yesu Kilisito"; Luke 9:30 reads "Ahadya want'hu waidi wandaga want'hu waidi wandaga wakasimuila hamwenga na yehe.",
+    the words "want'hu waidi wandaga" twice running. Left as published, and named in its note. Its Revelation 12:18
+    ("Naho dizoka diya niyo dyakimala mnk'handa ye bahali.", the serpent at the sea, "bahali" as in its 13:1) is shown
+    with 13:1. The copyright page names the translator ("Translation by: Pioneer Bible Translators") and a contributor
+    (The Word For The World); the credit names the translator as the page does.
+11. **nguNT (Guerrero Nahuatl): slips.** Three sentences open with a small letter after a full stop (Mark 11:11 "... ipan
+    ojtli. ye tiotlac catca, ...", Ephesians 6:20 "... nicchihuas. nenmelajcanemisquej.", Colossians 3:16 "...
+    tlamatquilistli . xtlacuicatican ..."), and a space stands before a full stop in 2 Corinthians 13:12
+    ("tetlajsojtlalistli .") and 2 Timothy 4:22 ("nemochimej ."). Left as published, and named in its note. "Ma ijqui
+    nochihua." is its "Amen": the verse's own. Its Revelation has no 12:18: its 13:1 opens "Niman on dragón onotelquetz
+    ne itempan on mar." (the dragon stood at the sea's edge), and then the writer sees the beast. It sets explanations in
+    parentheses in six verses (as Mark 7:11, the meaning of "Corbán"; Mark 13:14, to the reader), the translation's own.
+12. **notNT (Nomatsiguenga): closing lines, Hebrews 7:9-10, Romans 16:24, 2 Corinthians 13, Revelation 12.** "Aro
+    ocarati" ("that is all") is also the translation's own wording where the KJV has "Amen" (Matthew 6:13 "Aro ocarati,
+    amen", Romans 15:33 "Aro ocarati, amen.", Ephesians 3:20-21 "Aro ocarati"), so it is not a closing line by itself.
+    Twenty-two books end their last verse with a line that reads as closing: "Aro ocarati ora nasanguenaque." ("that is
+    all I write", or the like) and the writer's name without a full stop: Matthew ("Mateo"), Mark ("Maricos"), Luke
+    ("Irocas"), the twelve letters 1 Corinthians to Philemon ("Paboro"), James ("Santiago"), 1 and 2 Peter ("Peroro"),
+    1, 2 and 3 John and Revelation ("Joan"). John ("... sanguenatënguichaneme. Joan") and Acts ("... Te irine ira
+    pëgatsatimarine. Irocas") end with the writer's name alone. Three are unsure: Romans ends "Aro ocarati, amen.
+    Paboro" and Jude "Yamai aro ocarati. Joras", where the words before the name may be the verse's own "Amen" (as at
+    Romans 15:33) and only the name a closing line; Hebrews ends "Aro ocarati." with no name, which may be the verse's
+    own "Amen". Its "Aro negaca" (Revelation 5:14, 22:21) is another word for "Amen". All are shown in that verse, as
+    published, and its note says so. Hebrews 7:9-10, one verse, gives the tenth as "arosata (110: aitica 10, ipëri
+    patiro)", where its 7:4, 7:6 and 7:8 give "1/10 (aitica 10, ipëri patiro)" or the like, in the USFM and the
+    plain-text file alike: "110" is very likely "1/10" with its slash dropped, a known fault left as published and named
+    in its note. It sets short explanations in parentheses in 19 verses, the translation's own: names ("(iriati Siras)"
+    three times, "(Satanás)" twice, as after "sogoroniro" in Revelation 13:2, "(Simón)", "(Sésar)" and the like), a gloss
+    ("(elefante)", Revelation 18:12), the tenth in Hebrews 7:4, 7:6, 7:8 and 7:9-10, and one whole sentence (2
+    Corinthians 11:28). Its Romans 16:24, numbered on its own, holds by its words the greetings of Erastus and Quartus
+    ("Ibetsataiguëmi aisati Erásito ... jitacha Coarato.", the words of the KJV's 16:23b; its 16:23 holds Gaius and
+    the church only), not the grace: kept as the source numbers it, and named in its note. Its 13:12 holds greeting
+    one another and the greeting of all the believers there (the KJV's 13:12-13), and the verse it numbers 13:13-14 the
+    grace: shown as 13:12-13 and under 13:14 ("13–14"). It numbers Revelation 12:17-18 as one verse, shown under 12:17
+    ("17–18"), holding the war on the rest of her offspring only: its 13:1 opens "Aique yaratianque sogoroniro cara
+    onamijaquë angaare." (then the serpent went and stood at the sea's edge). The copyright page's "Copyright
+    Information" line names Bible League International ("© 2008, Bible League International. All rights reserved."),
+    its copyright line Wycliffe Bible Translators, Inc.; the credit copies both, as Machiguenga's in wave 11.
+13. **nplNT (Southeastern Puebla Nahuatl): six verses, 2 Corinthians 13.** Its Matthew 17:21, 18:11, 23:14, Mark 9:44,
+    9:46 and 15:28 are numbered but hold no words: a footnote at each (left out, as footnotes are) says the oldest
+    writings lack the verse (at Matthew 17:21 it also gives it). Shown as missing, and its note says so, as Uare's in
+    wave 10. 2 Corinthians ends at 13: its 13:12 holds greeting one another and the greeting of all the believers (the
+    KJV's 13:12-13), and its 13:13 the grace: shown as 13:12-13 and under 13:14, with its own numbers. Its Revelation
+    12:18 ("N dragón omoketsato ipan xali itempa n weyi atl.", the dragon on the sand at the edge of the sea) is shown
+    with 13:1. It gives figures after the number in words, in parentheses ("(14)", "(99)"), in 45 verses, and short
+    explanations in parentheses in 8 other verses, the translation's own, some in Spanish ("(diez mandamientos)",
+    Matthew 23:5; "(mil años)", Revelation 20:7), some names ("(noiwa itoka Leví)", "(Kananista)", "(Adán)", "(Jesús)")
+    and one longer ("(... ijkó kemi abesedario pewa ika A iwa tlami ika Z,)", Revelation 1:8). "Ijkó
+    mamochiwa." is its "Amen": the verse's own. It has no joined verses.
+14. **ntpNT (Northern Tepehuan): possible closing lines, Mark 9.** Every book ends its last verse with "Mosʌcaasi."
+    (Mark "Dai mosʌcaasi."), a word its John 6:46 uses inside a sentence ("only"), while its "Amen" is "Poduucai ʌʌpʌ
+    duuna" or "Poduuquiava" (Revelation 5:14, 7:12; "poduuquiavʌr" in Matthew 6:13), and its doxologies inside the
+    letters (Romans 9:5, 11:36, Ephesians 3:21, 1 Timothy 1:17) end without it: it may be a closing line ("that is
+    all"), and is shown in that verse, as published; its note says so. Two explanations stand in parentheses (Mark
+    13:14, to the reader; John 14:22, which Judas), the translation's own. Its Mark 9:43-48 is one verse, giving the hand, the foot and the eye in one sentence
+    and the unending burning once ("tomastuigaco soimaasi gʌtaatacana dai tomastuigaco mʌʌcana"), nothing of the worm:
+    a real join over the wider range, shown as one cell as the source numbers it, as Lacandon's Mark 9:43-46 in wave 11.
+    Its Revelation has no 12:18: its 13:1 opens "Antai aanʌ ʌgʌʌ suudagi ugidana cʌquiva." (I stood at the edge of the
+    great water), the writer.
+15. **nvm (Namiae): possible closing words, parentheses.** "Mare." or "Mare!" (its Revelation 5:14 "Maremano kumen") is its "Amen": the
+    verse's own. Seven books, Romans (before "Mare."), 1 and 2 Thessalonians, 2 Timothy, Philemon and 2 and 3 John, end
+    their last verse with "Fun ijin.", the words that close the letters inside Acts (15:29, 23:30): they may be a
+    closing line, and are shown in that verse, as published; its note says so. It gives figures after the number in
+    words, in parentheses ("(2)", "(7)", "(40)"), in 527 verses, and joins more verses than any other text here (625
+    places, among them Matthew 1:4-6, 1:7-10, 1:11-14 and 1:15-17). Its 2 Corinthians 13:12-13 is one verse (the
+    greeting of one another and of God's people), as the KJV's words. Its Revelation 12:18 ("Fu e ijiena bijaikafa fu
+    va do saof irif jier azan ijia samuagdiame manin.", the serpent on the shore; "saof", the sea of its 13:1) is shown
+    with 13:1. It glosses the Sabbath as "(Satade)" 40 times in 37 verses, and sets other short explanations in
+    parentheses in 51 verses (meanings of names and words, as Mark 15:22 Golgotha; measures, as "(30kg)" in John 19:39,
+    "(300 kiromitas)" in Revelation 14:20), the translation's own. Its copyright page names the translator as "Wycliffe
+    Bible Translators", without "Inc.", and calls the
+    language "Namiai" in its own titles ("The New Testament in the Namiai Language of Papua New Guinea", "Nupela
+    Testamen long tokples Namiai (Barai) long Niugini").
+16. **Every one: 2 Corinthians 13, 3 John and Revelation 12-13, read in all 15; brackets.** 2 Corinthians 13:12-14 give
+    the greeting of one another (or the kiss), the greeting of the saints and the grace apart, as the KJV does, in all
+    but notNT and nplNT (12 and 13 above) and nvm, which joins 13:12-13 as the KJV's words run. 3 John 15, the peace and
+    the greetings, is shown with 14, as in English numbering, in all but msb (3) and msk (4). Revelation 12:18, the
+    dragon at the sea, is shown with 13:1, as the KJV counts it, in myy, ngp, nplNT and nvm; msb and notNT join 12:17-18
+    (3 and 12), the dragon at the sea opening their 13:1, as it opens nguNT's (11); mpmNT, msk and mxqNT give it at
+    the end of their 12:17 (2, 4 and 7); and mksNT, mtoNT, mxpNT, ncjNT and ntpNT have no 12:18, their 13:1 opening with
+    the writer by the sea. Verses the source gives together are shown together, with the source's own numbers beside
+    them. Brackets that open in one verse and close in another: Luke 7:29-30 (msb), Acts 1:18-19 (mtoNT) and Mark 7:3-4
+    (mxpNT), each one pair of parentheses around an explanation; a whole verse in brackets: only msb's Acts 8:37 (3
+    above). Short explanations in parentheses inside a verse, the translations' own, are named under each text (mpmNT,
+    msb, msk, mtoNT, mxpNT, mxqNT, ncjNT, nguNT, notNT, nplNT, ntpNT, nvm); mksNT, myy and ngp have none. None has square
+    brackets.
+
+17. **Joined cells that give one verse's words, and verses not in the text.** Where a source numbers a verse most modern
+    translations leave out together with its neighbour but, by its words, gives only one of the two, the cell is shown as
+    the source numbers it (its own numbers beside it), and the text's note names it. Read by their words, without a
+    fluent reader:
+    - mpmNT: Mark 7:15-16 holds 7:15 only (ends "―kachi ya.", no "ears to hear"); John 5:3-4 holds 5:3 only (the sick
+      lying there; no waiting, no angel).
+    - msb: Luke 17:35-36 holds 17:35 only (the two women grinding); Luke 23:16-17 holds 23:16 only; John 5:3-4 holds 5:3
+      only (no angel).
+    - nvm: Mark 9:43-44 and 9:45-46 hold 9:43 and 9:45 only (the hand, the foot, the fire; the worm is in its 9:48,
+      "ire nifun iji buba aoik"); Acts 15:33-34 holds 15:33 only (nothing of Silas staying). Its Acts 24:5-8, one verse,
+      holds all four verses' words, Lysias ("e bomana Raisias") among them.
+    - ntpNT's Mark 9:43-48 is a real join (14 above).
+    - Not in the text, shown as missing: mxqNT's John 5:4 (7), nplNT's six (13), and msk's John 7:53 (its words opening
+      its 8:1; 4). notNT's Romans 16:24 holds other words (12).
+    The other texts number every such verse on its own, with its own words.
+
+**Held at the screen, not imported** (from the new screen of nkoNT to priNT, and the four found before nii):
+
+- **Typed references, or English clock times:** nrz (Lala: "Ex 12: 46, Num 9: 12," typed at the end of John 19:36; and
+  parentheses across John 5:3-4, Acts 1:18-19 and 24:6-8), nou (Ewage-Notu, passed over as Wala was in wave 11: clock
+  times in English inside verses, "9 A.M." and "3 P.M." in Mark 15:25, 15:34, Luke 23:44, Acts 2:15 and 3:1; also "(-)"
+  for James 4:16 and a clause typed twice in Romans 1:32).
+- **"(-)" in place of a verse:** nsn (Nehan: Luke 17:36, John 5:4, Acts 28:29 and 1 Corinthians 9:14); otherwise clean
+  at the screen. It could come in with a note, as wave 10's Kaiwá, Kwoma and Mountain Koiali did.
+- **Its files call books a draft:** oboNT (Obo Manobo: the `\id` lines of 2 Corinthians, "initial draft", and
+  Revelation, "Revised Draft").
+- **`\vp`/`\va` numbers, or words under a heading after Mark 16:20** (the shorter ending, opening "[" or "[(9)"): ons
+  (Ono), oodNT (Tohono O'odham), prfNT (Paranan).
+- **Square brackets that don't close in the same verse** (by the screen's count, not yet read; often around Mark 16:9-20
+  or John 7:53-8:11): nkoNT, ong, pahNT, pirNT, otsNT, priNT (which also has 1,975 verses with unusual marks).
+- **Not read far enough to list as clean:** opm, oteNT, otqNT, plsNT, mjcNT (small letters after a full stop: 93, 115,
+  61, 32 and 9 verses, to read), paoNT, plu, pohNT (figures in parentheses in 135, 131 and 63 verses, to read; plu also
+  has words under a heading at the end of 1 Corinthians 12), mioNT (35 stretches typed twice in a verse, to read).
+- **Clean at the screen, not yet taken** (for a later wave; each still needs the full checks): nwi, otmNT, otnNT,
+  padNT, poiNT, ppo (CC BY-ND 4.0 by eBible's list), pioNT, mizNT, mcr. To look at when they come up: nwi, pioNT,
+  mizNT and mcr set explanations across two verses in one pair of parentheses (nwi: Mark 7:3-4, John 2:21-22,
+  11:51-52, Ephesians 4:9-10); padNT has 14 in-verse repeats and ppo 9, to read.
+- **Could come in with Mark 16 left out** (the wave 5 rule), not imported: abx (Inabaknon) and jvnNT (Caribbean
+  Javanese), each with a heading after Mark 16:8 or 16:20 that holds a bracket.
+
 ## Repeated and misplaced verses in versions added earlier (scan of 2026-12-29)
 
 `scripts/check-verse-repeats.mts` run on the pilot (vid, ahr, dhn, hoy, lbm), wave 1 and the 14 Bibles of commit

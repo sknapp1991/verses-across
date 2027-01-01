@@ -1,0 +1,29 @@
+{
+  "$comment": "Maps mxp-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 5:34": "mat 5:34-35",
+    "mat 20:26": "mat 20:26-27",
+    "luk 1:1": "luk 1:1-4",
+    "jhn 4:7": "jhn 4:7-8",
+    "jhn 10:14": "jhn 10:14-15",
+    "jhn 13:2": "jhn 13:2-4",
+    "jhn 14:16": "jhn 14:16-17",
+    "act 22:17": "act 22:17-18",
+    "rom 7:24": "rom 7:24-25",
+    "rom 9:6": "rom 9:6-7",
+    "rom 9:11": "rom 9:11-13",
+    "1co 5:12": "1co 5:12-13",
+    "1co 6:9": "1co 6:9-10",
+    "2co 12:2": "2co 12:2-3",
+    "eph 2:15": "eph 2:15-16",
+    "eph 5:8": "eph 5:8-9",
+    "phm 1:1": "phm 1:1-2",
+    "heb 13:20": "heb 13:20-21",
+    "1pe 3:1": "1pe 3:1-2",
+    "1jn 5:6": "1jn 5:6-7",
+    "jud 1:24": "jud 1:24-25",
+    "rev 19:7": "rev 19:7-8",
+    "3jn 1:15": "3jn 1:14"
+  }
+}

@@ -1520,6 +1520,52 @@
    "heb 5:6~heb 7:20",
    "heb 7:17~heb 7:20",
    "heb 5:10~heb 6:19"
+  ],
+  "mpm-wbt": [
+   "rev 2:28~rev 22:16"
+  ],
+  "msb-wbt": [
+   "luk 20:30~luk 20:31"
+  ],
+  "msk-wbt": [
+   "luk 20:42~luk 20:44",
+   "act 27:4~act 27:7"
+  ],
+  "mto-wbt": [
+   "heb 7:20~heb 7:21"
+  ],
+  "mxq-wbt": [
+   "1pe 1:22~heb 13:1",
+   "jas 2:21~rom 4:1",
+   "act 13:25~jhn 1:27",
+   "jhn 6:56~jhn 6:57",
+   "1co 10:7~1co 10:14"
+  ],
+  "myy-wbt": [
+   "mrk 4:15~mrk 4:18",
+   "jas 3:11~jas 3:12",
+   "luk 20:30~luk 20:31",
+   "mat 1:12~mat 1:17"
+  ],
+  "ngp-twftw": [
+   "mat 6:25~mat 6:31",
+   "act 2:43~act 5:12",
+   "heb 3:11~heb 3:18"
+  ],
+  "ngu-wbt": [
+   "luk 22:34~luk 22:61"
+  ],
+  "npl-wbt": [
+   "act 20:6~luk 22:7",
+   "1co 12:17~1co 12:19"
+  ],
+  "ntp-wbt": [
+   "heb 7:17~heb 7:20",
+   "mat 25:3~mat 25:4",
+   "1co 12:14~1co 12:20"
+  ],
+  "nvm-wbt": [
+   "mat 13:42~mat 13:49"
   ]
  },
  "known": {

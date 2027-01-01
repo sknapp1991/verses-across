@@ -374,3 +374,32 @@ the map moves, joins or labels holds exactly the USFM verses sent to it. Chayuco
 words of its 2 Peter 3:12 stand again after the closing "Amen" of 3:18). docs/errata/ebible.md ("Shown as published,
 wave 11") lists each, with what was found, and eleven more clean at the screen for a later wave. No fluent reader has
 checked any of them.
+
+## Wave 12 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org and each the New Testament only, fourteen under CC
+BY-NC-ND 4.0 and one under CC BY-ND 4.0 (Nguu; flagged `nd`): Silacayoapan Mixtec, Yosondúa Mixtec, Masbatenyo,
+Mansaka, Totontepec Mixe, Tlahuitoltepec Mixe, Juquila Mixe, Macuna, Northern Puebla Nahuatl, Nguu, Guerrero Nahuatl,
+Nomatsiguenga, Southeastern Puebla Nahuatl, Northern Tepehuan and Namiae. The first eleven are wave 11's list of texts
+clean at its screen, now used up; the last four come from a new screen, done the way wave 11's was, of the next
+thirty-two candidates after it. 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were read by their words
+in every one before the maps were written (Nomatsiguenga and Southeastern Puebla Nahuatl give the greetings in 2
+Corinthians 13:12, shown as 13:12-13, and the grace under 13:14; Masbatenyo and Nomatsiguenga number Revelation 12:17-18
+as one verse, with the dragon at the sea opening their 13:1). Two carry closing lines in a book's last verse
+(Yosondúa Mixtec after each Gospel; Nomatsiguenga in twenty-two books with the writer's name, and the name alone or
+words that may be its "Amen" in the rest), and five words that may be one (Macuna and Northern Tepehuan in every book,
+Namiae in seven, Tlahuitoltepec Mixe in four, Northern Puebla Nahuatl after Luke), shown with that verse as the source
+gives them and said so in their notes; Masbatenyo keeps round brackets around Acts 8:37, with no note to explain them, and its reader
+note says so. Juquila Mixe's John 5:4 and six verses of Southeastern Puebla Nahuatl are not in their texts (given only
+in footnotes, or not at all) and are shown as missing, with a note, and so is Mansaka's John 7:53, whose words open its
+8:1; Nomatsiguenga's Romans 16:24 holds the greetings of Erastus and Quartus, not the grace, and its note says so. Cells
+where the source numbers two verses together but gives one verse's words (in Yosondúa Mixtec, Masbatenyo and Namiae) are
+shown as it numbers them and named in their notes, and Northern Tepehuan's Mark 9:43-48, one verse, is shown as one
+cell; small slips are shown as published and named in their notes (a lone "j" ending Totontepec Mixe's Romans 7:9, "110"
+for "1/10" in Nomatsiguenga's Hebrews 7:9-10, words
+said twice running in Yosondúa Mixtec's 1 Corinthians 13:13 and Nguu's Luke 9:30, small letters after a full stop in
+Totontepec Mixe and Guerrero Nahuatl). Every book of each is identical to the publisher's USFM (whitespace ignored); 200
+random verses each match, and every cell the map moves, joins or labels holds exactly the USFM verses sent to it. Lala
+(a reference typed into John 19:36), Ewage-Notu (English clock times inside verses), Obo Manobo (books its files call a
+draft) and others were held at the screen. docs/errata/ebible.md ("Shown as published, wave 12") lists each, with what
+was found, and nine more clean at the screen for a later wave. No fluent reader has checked any of them.
