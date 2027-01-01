@@ -438,3 +438,39 @@ or labels holds exactly the USFM verses sent to it. Huaylas Ancash Quechua (corn
 ordinary words), Rikbaktsa (words under a heading after a book's last verse) and others were held at the screen.
 docs/errata/ebible.md ("Shown as published, wave 13") lists each, with what was found, and one more clean at the screen
 for a later wave. No fluent reader has checked any of them.
+
+## Wave 14 (2026-12-31)
+
+Fifteen more, each the only text in its language on eBible.org, each the New Testament only and each under CC BY-NC-ND
+4.0: Secoya, Siona, Siriano, Sranan, Southeastern Tepehuan, Eastern Tamang, Tatuyo, Ticuna, Huehuetla Tepehua, Timbe,
+Tiruray, Upper Necaxa Totonac, Tojolabal, Xicotepec de Juárez Totonac and Papantla Totonac. Secoya was wave 13's one text
+clean at its screen; the other fourteen come from a new screen, done the way wave 13's was (with a scan for the
+replacement character "�" added, and every chapter whose last verse number differs from the KJV's read), of the next
+forty-six candidates after it. Eastern Tamang is the first of these texts in Devanagari letters; it gets the reader's Devanagari font and, like Hindi, no letter spacing.
+In Eastern Tamang and Ticuna the end of 1 Corinthians 12:31 ("and I will show you a better way") stands under the
+heading over chapter 13, without a verse number; headings are left out, so those words are shown at the end of 12:31,
+where the KJV has them (unlike Rikbaktsa, held in wave 13, whose words under a heading follow a book's last verse and
+belong to no verse). 2 Corinthians 13:11-14, 3 John 13-15 and Revelation 12:17-13:1 were
+read by their words in every one before the maps were written (Sranan and Tiruray give the two greetings in 2
+Corinthians 13:12, shown as 13:12-13, and the grace under 13:14; Siona and Timbe number Revelation 12:17-18 as one verse
+with the dragon at the sea at its end, and Secoya and Tatuyo as one verse with only 12:17's words; Ticuna's 12:17 ends
+with the dragon at the sea). Seven carry closing lines in a book's last verse (Secoya in four books, Siriano in
+twenty-five, Tatuyo in twenty-six, Ticuna in twenty-one, Huehuetla Tepehua in two, Tiruray in seventeen with the
+writer's name alone, Tojolabal in every book), and Secoya's Matthew, Southeastern Tepehuan's 1 John and Timbe's 3 John
+and Revelation words that may be one, shown with that verse as the source gives them and said so in their notes, each
+told apart from the text's own "Amen"; Ticuna keeps square brackets around explanations of sayings in twelve verses,
+with no note to explain them, and its reader note says so. Tiruray's John 7:53 is not numbered (its words open its 8:1)
+and is shown as missing, with a note. Cells where the source numbers two verses together but gives one verse's words
+(Siona's Acts 15:34-35, Timbe's Matthew 17:20-21, Ticuna's Mark 9:43-44 and 9:45-46) are shown as it numbers them and
+named in their notes, and so is Tiruray's Mark 9:46, numbered on its own but holding the end of the foot's saying
+(Papantla Totonac's Mark 9:44, 9:46 and 9:48 are short phrases about the fire, none naming the worm, which may be its
+own rendering); small slips are shown as published and named in their notes (a stray "2"
+ending Secoya's Mark 9:19 and a stray "12" inside Siona's Acts 15:11, "Spetzani1" in Tojolabal's Acts 13:41, figures that seem to disagree with their words in Southeastern Tepehuan's Acts 13:20 and Romans 11:4 (possible slips), words said twice running in
+Siona's Matthew 1:13, Tiruray's John 19:17, Tojolabal's 2 Corinthians 10:15 and Papantla Totonac's Matthew 19:19, small
+letters after a full stop in several). Every book of each is identical to the publisher's USFM (whitespace ignored); 200
+random verses each match, and every cell the map moves, joins or labels holds exactly the USFM verses sent to it.
+Salt-Yui (verse numbers out of step with their words at four chapter ends), Sirionó (what looks like typing damage at the
+end of 1 Timothy), Seimat (a reference typed into 1 Corinthians 6:16), Tacana (figures inside words) and Nafe (a bracket
+that runs from John 1 into John 2) were held after reading, and others at the screen. docs/errata/ebible.md ("Shown as
+published, wave 14") lists each, with what was found, and one more clean at the screen for a later wave. No fluent reader
+has checked any of them.

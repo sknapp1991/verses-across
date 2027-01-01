@@ -1,0 +1,30 @@
+{
+  "$comment": "Maps srn-wbt verse slots onto the canonical \"eng\" grid used by kjv: verses the source joins span their slots, and where it numbers a verse differently the words go with their KJV verse. Format only: the words, their order and the source's own verse numbers (shown beside them) are unchanged; this text is shown as published (docs/shown-as-published.md).",
+  "reference": "kjv",
+  "map": {
+    "mat 2:9": "mat 2:9-10",
+    "mat 14:3": "mat 14:3-4",
+    "mrk 1:43": "mrk 1:43-44",
+    "mrk 6:17": "mrk 6:17-18",
+    "mrk 8:18": "mrk 8:18-19",
+    "luk 1:54": "luk 1:54-55",
+    "luk 1:70": "luk 1:70-71",
+    "jhn 4:7": "jhn 4:7-8",
+    "act 1:21": "act 1:21-22",
+    "act 1:24": "act 1:24-25",
+    "act 2:34": "act 2:34-35",
+    "act 4:34": "act 4:34-35",
+    "act 8:27": "act 8:27-28",
+    "2co 1:13": "2co 1:13-14",
+    "gal 1:1": "gal 1:1-2",
+    "col 1:1": "col 1:1-2",
+    "2th 2:16": "2th 2:16-17",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14"
+  },
+  "labels": {
+    "2co 13:13": "13–14"
+  }
+}

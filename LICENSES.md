@@ -438,6 +438,21 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Mosoj Testamento | North Bolivian Quechua | 1985 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [qulNT](https://ebible.org/Scriptures/details.php?id=qulNT) |
 | Mushug Testamento | Panao Huánuco Quechua | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [qxhNT](https://ebible.org/Scriptures/details.php?id=qxhNT) |
 | Chube gerua jagere Jesucristo giti degaba kwian ulita alin: El Nuevo Testamento de nuestro Señor Jesucristo en el idioma buglere | Buglere | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [sabNT](https://ebible.org/Scriptures/details.php?id=sabNT) |
+| Maija'quë Huajë Ca Nëose'e | Secoya | 2012 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [seyNT](https://ebible.org/Scriptures/details.php?id=seyNT) |
+| Riusu cocabera: mai ëjaguë Jesucristo ba'iyete toyani jo'case'e'ë | Siona | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [snnNT](https://ebible.org/Scriptures/details.php?id=snnNT) |
+| Marĩpʉya Kerere Wereri Turi | Siriano | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [sri](https://ebible.org/Scriptures/details.php?id=sri) |
+| Nyun Testamenti | Sranan | 2002 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [srnNT](https://ebible.org/Scriptures/details.php?id=srnNT) |
+| Gu ñio'ki'ñ gu Dios na bhaan tu a'ga guch xoi'kam | Southeastern Tepehuan | 2007 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [stpNT](https://ebible.org/Scriptures/details.php?id=stpNT) |
+| परमेश्वरला बचन छार कबुल | Eastern Tamang | 2011 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [taj](https://ebible.org/Scriptures/details.php?id=taj) |
+| Dio Wadarique | Tatuyo | 2009 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [tav](https://ebible.org/Scriptures/details.php?id=tav) |
+| Tupanaarü Ore i Tórü Cori ya Ngechuchu ya Cristuchiga | Ticuna | 2008 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [tcaNT](https://ebible.org/Scriptures/details.php?id=tcaNT) |
+| Ixchivinti Dios | Huehuetla Tepehua | 1976 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [teeNT](https://ebible.org/Scriptures/details.php?id=teeNT) |
+| Yusugât Pat Âlep Den | Timbe | 1987 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [tim](https://ebible.org/Scriptures/details.php?id=tim) |
+| I Fiyowe Uret | Tiruray | 2002 | Wycliffe Bible Translators | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [tiy](https://ebible.org/Scriptures/details.php?id=tiy) |
+| Xasāstiʼ testamento (Xatze tachihuīn ixpālacata Jesucristo) | Upper Necaxa Totonac | 1999 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [tkuNT](https://ebible.org/Scriptures/details.php?id=tkuNT) |
+| Ja yajcʼachil testamento sbaj ja cajualtic Jesucristo | Tojolabal | 1972 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [tojNT](https://ebible.org/Scriptures/details.php?id=tojNT) |
+| Huan Xasāstiʼ testamento: Huan xatzey tachihuīn ixpālacata Jesucristo | Xicotepec de Juárez Totonac | 1978 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [tooNT](https://ebible.org/Scriptures/details.php?id=tooNT) |
+| Xasasti talaccaxlan | Papantla Totonac | 1979 | Wycliffe Bible Translators, Inc. | **CC BY-NC-ND 4.0**: shown as published, not offered for reuse (see below) | [topNT](https://ebible.org/Scriptures/details.php?id=topNT) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -852,6 +867,19 @@ Nehan page names the translator as "Wycliffe Bible Translators", without "Inc.",
 draft and no page adds terms beyond the licence. Everything said above for the pilot holds for these. Held back
 (docs/errata/ebible.md says why): others at the screen (brackets that open in one verse and close in another, words under
 a heading after a book's last verse, a plain-text file that differs from the USFM).
+
+**Shown as published, wave 14 (CC BY-NC-ND 4.0).** The fifteen rows from Maija'quë Huajë Ca Nëose'e down were added
+on 2026-12-31 under the same rule, each the only text in its language on eBible.org, and each the New Testament only.
+Each licence was read on the version's eBible.org copyright page and again on the copr.htm inside its USFM download (the
+same text in all fifteen): all fifteen are Creative Commons Attribution-Noncommercial-No Derivatives 4.0, and all but
+Timbe's also carry the older 3.0 statement that allows porting "to different file formats". The Eastern Tamang page
+gives the copyright to the Eastern Tamang Language Team (its Copyright Information line: "© 2011, Wycliffe Bible
+Translators, Inc. and Eastern Tamang Language Team.") and names the translator as "Wycliffe Bible Translators"; the
+Timbe and Tiruray pages name the translator as "Wycliffe Bible Translators", without "Inc.", and so do their rows.
+None calls itself a draft and no page adds terms beyond the licence. Everything said above for the pilot holds for these.
+Held back (docs/errata/ebible.md says why): five after reading (verse numbers out of step with their words, a
+reference typed into a verse, figures or damage inside words, a bracket that runs from one chapter into the next) and
+others at the screen (brackets, marks inside words, a plain-text file that differs from the USFM).
 
 The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
 eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).
